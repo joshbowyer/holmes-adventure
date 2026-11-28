@@ -72,7 +72,7 @@ effects = ["clue:wragg_story"]
 
 [[characters.wragg.topics.wells]]
 aliases = ["the wells", "wells", "how we work 'em", "hatches", "keys", "padlocks", "courses", "returns"]
-text = '''"One well filling while the other's drawing. Every barge-load's a course: we lay the blocks edge to edge, straw on top, and pack the gaps at the wall with sawdust. Carts' returns go down into the well that's filling, by the crane, of an evening. Both hatches padlocked of a night, and the house locked. My keys, sir, and the duplicates on the board in the counting-house. It's all in my book on the desk."'''
+text = '''"One well filling while the other's drawing. Every barge-load's a course: we lay the blocks edge to edge, straw on top, and pack the gaps at the wall with sawdust. Carts' returns go down into the well that's filling, by the crane, of an evening. Both hatches padlocked of a night, and the house locked. My keys, sir, and the duplicates on the board in the counting-house. It's all in my well book, on my desk by the yard door, through the arch there."'''
 effects = ["clue:wragg_hatch"]
 
 [[characters.wragg.topics.melt]]
