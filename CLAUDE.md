@@ -99,7 +99,10 @@ must never learn it outside the game.
   is never wasted on something already found or solved. Repeated hints on the same step get
   firmer. A step that covers several finds gives its plainest tier as `parts`
   [{done, text}], and only the parts not yet done are told (user, 2026-11-27: hints
-  repeated things already done, and a step stuck on one missed piece). Hint commands
+  repeated things already done, and a step stuck on one missed piece). A step's vaguer
+  `texts` tiers must not point at a particular find that may already be done (user,
+  2026-11-28: a two-find hint sent them after the find they had); give such finds a step
+  each. If something the player will want to find is gone for good, the game says so. Hint commands
   must really work as typed; ASK HIM / ASK HER reach the one person present or the
   last one spoken to. Secret cheat word `persianslipper` (typed alone, spaces/case ignored) grants one
   coin of the current case's coinage, free of time; not listed in HELP (user, 2026-11-26).

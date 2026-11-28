@@ -454,7 +454,7 @@ aliases = ["drawer", "bunk", "drawers under the bunk"]
 location = "mate_cabin"
 scenery = true
 clue = "empty_drawer"
-description = "Two drawers under the bunk. The first held his clothes, folded square. The second held his papers, discharges, certificates, letters, all in order; and in the front of it, among the dust of a voyage, a clean rectangle the size of a small book, where a small book had lain until lately."
+description = "Two drawers under the bunk. The first held his clothes, folded square. The second held his papers, discharges, certificates, letters, all in order; and in the front of it, among the dust of a voyage, a clean rectangle the size of a small book, where a small book had lain until lately. I did not think I should see that book again. Whoever had taken it had had a night and a morning to put it in a fire or in the river; it was not the book that was to be found now, but the hand that took it."
 
 [items.photograph]
 name = "photograph"

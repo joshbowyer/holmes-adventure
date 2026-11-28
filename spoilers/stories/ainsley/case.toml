@@ -135,7 +135,7 @@ text = "The gangway book: 6:10 p.m. Capt. Haldane ashore; 6:30 painters ashore; 
 text = "The gap in the forecastle-head rail: the rope across it untouched, its hitches hard and dry, and the rust-dust at the deck edge unmarked. Nobody went through it."
 
 [clues.empty_drawer]
-text = "In the mate's second drawer, among his papers, a clean rectangle the size of a small book where one lay until lately."
+text = "In the mate's second drawer, among his papers, a clean rectangle the size of a small book where one lay until lately. The book itself is surely burnt or sunk by now; find the hand that took it."
 
 [clues.chart]
 text = "The chart of the River Plate: the ship's track for the night of 8 and 9 April has been rubbed out, but its furrow in the paper runs from her 2 a.m. position, on a course of S 62 W, straight on to the Ortiz Bank."
@@ -350,20 +350,22 @@ done = "clue:haldane_story"
 text = "In the owners' hut (EAST from the quay), TALK TO HALDANE and ASK HIM ABOUT THURSDAY."
 
 [[hints]]
-id = "lynchpin"
-when = ["clue:opening", "clue:pass_keys"]
-done = ["clue:tweed_shred", "clue:coat"]
+id = "shred"
+when = "clue:opening"
+done = "clue:tweed_shred"
 texts = [
-  "\"Whoever came through that hole on Thursday night left something of himself on it, and took something of it away with him. Look closer at the hole; and then ask yourself where a man would hide what he took away.\"",
+  "\"Whoever came through that hole on Thursday night left something of himself on it. Look closer at the hole, Watson: at its corners.\"",
+  "\"Under No. 1 hold, EXAMINE THE BURR at the corner of the hole.\"",
 ]
 
-[[hints.parts]]
-done = "clue:tweed_shred"
-text = "Under No. 1 hold, EXAMINE THE BURR at the corner of the hole."
-
-[[hints.parts]]
+[[hints]]
+id = "coat"
+when = ["clue:opening", "clue:pass_keys"]
 done = "clue:coat"
-text = "In the owners' hut, EXAMINE THE COAL BOX, TAKE THE COAT and EXAMINE it."
+texts = [
+  "\"Nobody came through that wet red lead without taking some of it away on his clothes. A man does not walk home through the streets in a coat like that. Where would he leave it?\"",
+  "\"In the owners' hut, EXAMINE THE COAL BOX, TAKE THE COAT and EXAMINE it.\"",
+]
 
 [[hints]]
 id = "reckoning"
