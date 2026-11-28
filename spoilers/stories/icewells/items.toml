@@ -494,7 +494,7 @@ description = "Blocks of clear green Norway ice, a hundredweight apiece by the l
 
 [items.well_lanterns]
 name = "lanterns"
-aliases = ["spikes", "spike", "lantern", "brickwork", "brick", "wall"]
+aliases = ["spikes", "spike", "brickwork", "brick", "wall"]
 location = "new_well"
 scenery = true
 cant_take = "They were the well-men's, and they needed the light more than I did."
