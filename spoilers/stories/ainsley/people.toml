@@ -56,6 +56,19 @@ aliases = ["the watch", "gold watch", "pawned", "pawnshop"]
 text = '''"A gold hunter, the mate's, with his name inside the case. Laverty pawned it at Brough's in Rotherhithe Street at eight this morning, for four pounds ten, and old Brough knew it for an officer's watch that no sailor of Laverty's sort ever owned, and sent for us. We took Laverty at ten, in the Angel, drinking the proceeds."'''
 effects = ["clue:pawned"]
 
+[[characters.lestrade.topics.padlock]]
+aliases = ["the padlock", "coal box", "the coal box", "coal-box", "search", "locks", "lock", "grounds", "warrant", "force", "break open", "owners' hut", "hut"]
+when = ["clue:opening", "clue:tweed_shred", "clue:pass_keys", "!flag:search_ok"]
+text = '''I told him of the hole in her bottom, its red lead scraped away, and the shred of grey tweed on the burr; and of the four pass-keys to the wicket. Lestrade heard me out, chewing his lip. "A man from outside, with a key, coming in under the watchman's nose. I don't believe a word of it, Doctor; but I'll not have it said at the inquest that I didn't look." He sent his constable round the quay with a cold chisel, and came back in a quarter of an hour, dusting his hands. "Sowerby's paint-locker: paint. The gatehouse cupboard: old Jessop's dinner. And the padlock on the owners' coal box is off, by Captain Haldane's leave. Look in it yourself, if you want coal. I've my report to write."'''
+effects = ["set:search_ok", "open:coal_box"]
+
+[[characters.lestrade.topics.padlock]]
+when = "flag:search_ok"
+text = '''"I've broken every lock on the quay for you, Doctor. What more do you want?"'''
+
+[[characters.lestrade.topics.padlock]]
+text = '''"Break open the owners' property? On what grounds, Doctor? I have my man. Show me that anybody came aboard that ship last night other than past the watchman, and show me who could have got into the yard after ten to do it, and I'll have every lock on this quay off. Not before."'''
+
 # ================================================================ Laverty
 
 [characters.laverty]

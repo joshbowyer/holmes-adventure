@@ -20,6 +20,7 @@ intro_note = "[The ship stands in a dry dock: the gangway goes UP to her deck, t
 
 [verbs]
 untie = ["untie", "unfasten", "cast off"]
+force = ["force", "break", "prise", "pry", "smash", "unlock", "pick"]
 
 # ================================================================ clues
 
@@ -150,6 +151,13 @@ id = "rope"
 verb = ["take", "untie", "use", "open"]
 target = "rail_gap"
 text = "I left the rope as it was. Lindqvist's hitches had a story to tell, and I did not mean to spoil it."
+
+[[actions]]
+id = "padlock"
+verb = ["open", "force", "use"]
+target = "coal_box"
+when = "!flag:search_ok"
+text = "The padlock held, and I did not try it further. It was the owners' property, and the case was Lestrade's; if any lock on this quay was to be forced, Lestrade must order it, and I should have to give him better grounds than a guess."
 
 [[actions]]
 id = "lift_body"
@@ -360,12 +368,20 @@ texts = [
 
 [[hints]]
 id = "coat"
-when = ["clue:opening", "clue:pass_keys"]
+when = ["clue:opening", "clue:pass_keys", "clue:tweed_shred"]
 done = "clue:coat"
 texts = [
-  "\"Nobody came through that wet red lead without taking some of it away on his clothes. A man does not walk home through the streets in a coat like that. Where would he leave it?\"",
-  "\"In the owners' hut, EXAMINE THE COAL BOX, TAKE THE COAT and EXAMINE it.\"",
+  "\"Nobody came through that wet red lead without taking some of it away on his clothes. A man does not walk home through the streets in a coat like that. Where would he leave it? And who could look, Watson, in places that are locked?\"",
+  "\"You can show Lestrade now that a man came in from outside, through her bottom, and who had keys to the yard. He will force the locks on the quay for you, if you ask him: ASK LESTRADE ABOUT THE COAL BOX.\"",
 ]
+
+[[hints.parts]]
+done = "flag:search_ok"
+text = "In the dock office, ASK LESTRADE ABOUT THE COAL BOX."
+
+[[hints.parts]]
+done = "clue:coat"
+text = "In the owners' hut, EXAMINE THE COAL BOX, TAKE THE COAT and EXAMINE it."
 
 [[hints]]
 id = "reckoning"
@@ -561,7 +577,7 @@ walkthrough = [
   "ask sowerby about where i was", "examine paint book", "examine red lead", "examine paint-kegs",
   "take florin", "e", "e", "talk to haldane", "ask haldane about thursday", "ask haldane about that man laverty",
   "ask haldane about the grounding", "ask haldane about the inquiry", "examine plans",
-  "examine pegs", "examine stove", "w", "up", "talk to kerr", "ask kerr about my book",
+  "examine pegs", "examine stove", "examine coal box", "w", "up", "talk to kerr", "ask kerr about my book",
   "ask kerr about thursday night", "ask kerr about the mate", "examine book", "examine sentry-box",
   "take lantern", "in", "talk to pennock", "ask pennock about his cocoa", "ask pennock about the captain",
   "ask pennock about poor mr fairlie", "examine sideboard", "take florin", "w", "examine desk",
@@ -579,7 +595,7 @@ walkthrough = [
   "ask dalziel about thursday night", "examine staging", "examine hole", "examine burr",
   "examine shores", "s", "examine rudder", "examine propeller", "take florin", "examine caisson",
   "n", "n", "examine outline", "examine anchors", "take florin", "examine bow", "up",
-  "e", "examine coal box", "take coat", "examine coat", "w",
+  "n", "ask lestrade about the coal box", "s", "e", "examine coal box", "take coat", "examine coat", "w",
   "hint", "y", "hint", "y", "hint", "y", "accuse", "haldane", "hold", "bottom", "cocoa",
   "black book", "nothing more", "y",
 ]

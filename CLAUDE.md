@@ -106,6 +106,12 @@ must never learn it outside the game.
   must really work as typed; ASK HIM / ASK HER reach the one person present or the
   last one spoken to. Secret cheat word `persianslipper` (typed alone, spaces/case ignored) grants one
   coin of the current case's coinage, free of time; not listed in HELP (user, 2026-11-26).
+- **Gate near-conclusive evidence** (user, 2026-11-28: the Margaret Ainsley's coat,
+  findable early, settled the case at once and the rest was "going through the required
+  motions"). Anything that all but names the culprit must be reachable only late (behind
+  a lock, a permission or a place that needs earlier finds) or mean nothing until other
+  chains supply its context. Ainsley now padlocks the coal box until Lestrade can be
+  given grounds. The user's friend may play these too.
 - **Never only two real suspects** (user, 2026-11-28, on the Margaret Ainsley): with two
   plausible culprits one piece of evidence settles it, which is too binary. Every case
   needs at least four or five people with a believable motive, opportunity and a hole in
@@ -301,7 +307,9 @@ Exploration premises:
     40 clues, 8 florins; `accuse` with six questions; a vertical maze from the
     forecastle head to the dock floor; aboard ship FORE/AFT/PORT/STARBOARD are parser
     directions (north/south/west/east); built per the lesson above, with several
-    independent strands; not yet played).
+    independent strands; played and finished 2026-11-28: one find early on settled it
+    and the rest was "going through the required motions"; that find is now gated, see
+    "Gate near-conclusive evidence". Also gave rise to withheld SHOW evidence).
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
     difficulty each time; just step it up.
@@ -331,6 +339,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here: the user plays The Margaret Ainsley in Dry Dock and gives
-  feedback. Remaining after it: E4 Ice Wells, Census Night (finale, needs record tables)
-  and Letters from Sussex (needs the telegram queue).
+- Next step from here: build E4 The Ice Wells of Battlebridge Basin (started
+  2026-11-28). Remaining after it: Census Night (finale, needs record tables) and
+  Letters from Sussex (needs the telegram queue).

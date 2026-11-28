@@ -85,3 +85,8 @@ HOW (the route through the bottom), WHO (Haldane); plus WHY (the scrap log).
 ## Final answers
 
 who = haldane; where = hold; route = bottom; when = after_cocoa; why = log; laverty = watch.
+
+## Revision 2026-11-28: the coat is gated
+
+The user's playtest: finding the coat early settled the case at once. The coal box is now padlocked. Lestrade forces it (along with Sowerby's paint-locker and the gatehouse cupboard, so the search points at no one) only when the player can show him the opening, the tweed shred and the four pass-keys: ASK LESTRADE ABOUT THE COAL BOX. Before that he names the grounds he wants.
+

@@ -104,8 +104,14 @@ aliases = ["coal-box", "box", "coal", "scuttle"]
 location = "owners_hut"
 scenery = true
 container = true
+openable = true
+open_text = "I lifted the broken hasp and raised the lid."
 description = "A wooden coal box beside the stove. The stove was cold, and had been, I judged, for weeks; yet the lid of the box was clean of coal-dust, as if it had lately been opened."
-details = [ { when = "loc:haldane_coat:coal_box", text = "I lifted the lid. There was no coal in it. Rolled up tight and pushed down to the bottom lay a coat of grey tweed." } ]
+details = [
+  { when = "!flag:search_ok", text = "Its hasp was fastened with a stout padlock, as coal is fastened on any quay where riveters' boys are about. It was the owners' property, and not mine to break open on a guess; any forcing of locks on this quay was for Lestrade to order, and Lestrade would want grounds." },
+  { when = "flag:search_ok", text = "Lestrade's constable had forced the padlock; the hasp hung loose." },
+  { when = ["open:coal_box", "loc:haldane_coat:coal_box"], text = "There was no coal in it. Rolled up tight and pushed down to the bottom lay a coat of grey tweed." },
+]
 
 [items.haldane_coat]
 name = "tweed coat"
