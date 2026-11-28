@@ -43,7 +43,7 @@ text = '''"Dr Watson. Mr Holmes said you'd be coming down. Well, I'll tell you w
 
 [[characters.macdonald.topics.case]]
 aliases = ["the case", "case", "theory", "soldier", "captain", "captain dacre"]
-text = '''"Varley was alive at half past four. Miss Fenwick's photograph shows it, and her book gives the time by the stable clock. At twenty-five past four Captain Dacre, who owed him eight hundred pounds and had words with him on the landing stage, walks off by himself along the towpath; at twenty-five to five the lock-keeper sees him at the lock, and at six Varley comes over the weir. The punt's found drifting empty in the backwater at five. The Captain says he went for a cigar. I'd like to know what the cigar cost."'''
+text = '''"Varley was alive at half past four. Miss Fenwick's photograph shows it, and her book gives the time. At twenty-five past four Captain Dacre, who owed him eight hundred pounds and had words with him on the landing stage, walks off by himself along the towpath; at twenty-five to five the lock-keeper sees him at the lock, and at six Varley comes over the weir. The punt's found drifting empty in the backwater at five. The Captain says he went for a cigar. I'd like to know what the cigar cost."'''
 effects = ["clue:mac_case"]
 
 [[characters.macdonald.topics.doctor]]
@@ -128,7 +128,7 @@ text = '''She turned from the window. "You're Dr Watson. Mr Holmes wanted my pho
 
 [[characters.nora.topics.photographs]]
 aliases = ["my photographs", "photographs", "the photographs", "plates", "prints", "album", "camera"]
-text = '''"I took eight plates on Saturday, one every twenty minutes, from half past two; I always write the time from the stable clock in my book, and the stop and the exposure. I developed them that night in my darkroom, under the stairs, and printed them on Sunday. The book's down there on the bench."'''
+text = '''"I took eight plates on Saturday, one every twenty minutes, from half past two; I always write the time in my book, and the stop and the exposure. I developed them that night in my darkroom, under the stairs, and printed them on Sunday. The book's down there on the bench."'''
 effects = ["clue:nora_story"]
 
 [[characters.nora.topics.saturday]]
