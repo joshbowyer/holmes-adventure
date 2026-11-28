@@ -55,6 +55,8 @@ BUILTIN_VERBS = {
     "cylinders": ["cylinders", "records"],
     "play": ["play", "listen"],
     "source": ["source"],
+    "plates": ["plates"],
+    "date": ["date"],
     "again": ["again", "g"],
 }
 

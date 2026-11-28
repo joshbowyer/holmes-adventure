@@ -16,7 +16,7 @@ from holmes.engine.parser import DIRECTIONS, Command, build_verb_map, parse
 PRONOUNS = {"him", "her", "them", "he", "she"}
 from holmes.engine.state import GameState
 from holmes.engine.story import Story, as_list
-from holmes.puzzles import cylinder, morse
+from holmes.puzzles import cylinder, morse, shadows
 from holmes.puzzles.seating import has_seating, seat, show_plan, unseat
 from holmes.puzzles.timeline import arrange, has_timeline, show_board
 
@@ -40,7 +40,7 @@ UNTIMED = {"notebook", "hint", "help", "save", "quit", "inventory", "exits", "ac
            "status", "look", "wait", "timeline", "arrange",
            "seating", "seat", "unseat",
            "tapes", "tape", "decode", "attribute", "codebook",
-           "cylinders", "play", "source"}
+           "cylinders", "play", "source", "plates", "date"}
 
 # Typed alone (spaces and case ignored), grants one hint coin. Not listed in HELP.
 CHEAT_WORD = "persianslipper"
@@ -451,6 +451,7 @@ class Game:
             self.add_clue(t["clue"])
             morse.show_item_tape(self, t["clue"])
             cylinder.note_item_cylinder(self, t["clue"])
+            shadows.note_item_plate(self, t["clue"])
         self.run_all(t.get("on_examine"), f"examine:{tid}")
 
     def do_take(self, cmd: Command) -> None:
@@ -757,6 +758,10 @@ class Game:
                      "\n|                 PLAY <letter> AT <speed> plays one at the machine"
                      "\n|                 SOURCE <number> FROM <letter> says where a part of"
                      "\n|                 the questioned cylinder was copied from")
+        if shadows.has_shadows(self):
+            text += ("\n| Plates:         PLATES lists the photographic plates you have found;"
+                     "\n|                 DATE <letter> AT <time> says when one was really taken,"
+                     "\n|                 DATE <letter> ANOTHER DAY that it was not taken that day")
         self.say(text, "system")
 
     def _no_tapes(self) -> bool:
@@ -802,6 +807,20 @@ class Game:
     def do_source(self, cmd: Command) -> None:
         if not self._no_cylinders():
             cylinder.source(self, self._rest(cmd))
+
+    def _no_plates(self) -> bool:
+        if shadows.has_shadows(self):
+            return False
+        self.fail("There are no photographic plates to be dated in this case.")
+        return True
+
+    def do_plates(self, cmd: Command) -> None:
+        if not self._no_plates():
+            shadows.show_board(self)
+
+    def do_date(self, cmd: Command) -> None:
+        if not self._no_plates():
+            shadows.date(self, self._rest(cmd))
 
     def do_timeline(self, cmd: Command) -> None:
         if not has_timeline(self):

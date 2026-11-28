@@ -468,6 +468,42 @@ class GameTests(unittest.TestCase):
         g.handle("accuse")
         self.assertTrue(g.state.solved)
 
+    def test_shadows_dating_and_final(self):
+        import copy
+        from holmes.puzzles.shadows import minutes
+        self.assertEqual(minutes("3:05"), minutes("3 05"))
+        self.assertEqual(minutes("305"), 15 * 60 + 5)
+        data = copy.deepcopy(FIXTURE)
+        del data["final"]["when"]
+        data["final"].update({"type": "shadows", "shadows": {
+            "plates": {"p1": {"deal": "found_key", "label": "The lawn.", "noted": "3:10"},
+                       "p2": {"deal": "found_key", "label": "The river.", "noted": "4:30"},
+                       "p3": {"deal": "rope_pulled", "label": "The cellar.", "noted": "5:00"}},
+            "answer": {"p1": "2:50", "p2": "another day", "p3": "5:20"},
+            "tolerance": 7, "wrong_ending": "lose", "incomplete_ending": "gaps"}})
+        data["endings"]["gaps"] = {"text": "Gaps."}
+        self.assertEqual(validate(data), [])
+        g = Game(Story(data), ScriptedConsole([]), autosave=False)
+        g.handle("date a at 3:00")
+        self.assertTrue(g.failed)                             # no plates yet
+        g.state.clues.append("found_key")
+        g.handle("date a at 2:55")
+        g.handle("date b another day")
+        self.assertEqual(g.state.attribution, {"p1": "2:55", "p2": "another day"})
+        g.io.inputs += ["", "bob", "y", ""]                   # right so far, p3 never found
+        g.handle("accuse")
+        self.assertIn("Gaps.", "".join(g.io.output))
+        self.assertFalse(g.state.solved)
+        g.handle("date a at 3:10")                            # the book's time: 20 minutes out
+        g.io.inputs += ["", "bob", "y", ""]
+        mark = len(g.io.output)
+        g.handle("accuse")
+        self.assertIn("Lost.", "".join(g.io.output[mark:]))
+        g.state.clues.append("rope_pulled")
+        g.io.inputs += ["date a at 2:46", "date c at 5:25", "", "bob", "y"]
+        g.handle("accuse")
+        self.assertTrue(g.state.solved)
+
     def test_wrong_then_right_accusation(self):
         g, _ = new_game(["2", "y", "", "1", "y"])
         g.handle("accuse")

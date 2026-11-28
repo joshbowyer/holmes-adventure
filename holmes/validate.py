@@ -164,7 +164,32 @@ def validate(data: dict) -> list[str]:
     final = data.get("final")
     if not final:
         errs.append("final: missing")
-    elif final.get("type", "accuse") in ("accuse", "timeline", "seating", "morse", "cylinder"):
+    elif final.get("type", "accuse") in ("accuse", "timeline", "seating", "morse", "cylinder",
+                                         "shadows"):
+        if final.get("type") == "shadows":
+            from holmes.puzzles.shadows import OTHER, minutes
+            ss = final.get("shadows", {})
+            plates, answer = ss.get("plates", {}), ss.get("answer", {})
+            if not plates:
+                errs.append("final shadows: no plates")
+            if len(plates) > 26:
+                errs.append("final shadows: more than 26 plates")
+            for pid, p in plates.items():
+                if p.get("deal") not in clues:
+                    errs.append(f"final shadows: plate {pid!r} is dealt by unknown clue {p.get('deal')!r}")
+                for k in ("label", "noted"):
+                    if not p.get(k):
+                        errs.append(f"final shadows: plate {pid!r} has no {k}")
+                if pid not in answer:
+                    errs.append(f"final shadows: plate {pid!r} has no answer")
+            for pid, t in answer.items():
+                if pid not in plates:
+                    errs.append(f"final shadows: answer for unknown plate {pid!r}")
+                elif t != OTHER and minutes(t) is None:
+                    errs.append(f"final shadows: plate {pid!r} answer {t!r} is not a time")
+            for key in ("wrong_ending", "incomplete_ending"):
+                if (key in ss or key == "wrong_ending") and ss.get(key) not in endings:
+                    errs.append(f"final shadows: {key} {ss.get(key)!r} does not exist")
         if final.get("type") == "cylinder":
             cs = final.get("cylinder", {})
             sounds, cyls, answer = cs.get("sounds", {}), cs.get("cylinders", {}), cs.get("answer", {})
