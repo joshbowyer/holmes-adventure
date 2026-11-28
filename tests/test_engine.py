@@ -191,6 +191,16 @@ class GameTests(unittest.TestCase):
         self.assertIn("asked", g.state.flags)
         self.assertIn("bob", g.state.met)
 
+    def test_names_are_read_as_typed(self):
+        """'No. 7' in a name is what the player gets by typing 'no. 7' or 'no 7'."""
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        data["items"]["key"]["aliases"] = ["No. 7 key"]
+        g = Game(Story(data), ScriptedConsole([]), autosave=False)
+        g.handle("open box")
+        g.handle("take no. 7 key")
+        self.assertEqual(g.state.loc("key"), "player")
+
     def test_withheld_evidence_stays_in_the_pocket(self):
         import copy
         data = copy.deepcopy(FIXTURE)

@@ -310,6 +310,12 @@ Exploration premises:
     independent strands; played and finished 2026-11-28: one find early on settled it
     and the rest was "going through the required motions"; that find is now gated, see
     "Gate near-conclusive evidence". Also gave rise to withheld SHOW evidence).
+    And `icewells` (E4, The Ice Wells of Battlebridge Basin, 1883, 19 rooms, 13 people,
+    45 clues, 8 half-crowns; `accuse` with six questions; built to the 2026-11-28 rules:
+    five plausible suspects narrowed in stages, nothing near-conclusive found alone,
+    no telling reactions; the yard's books are ruled tables to cross-check; not yet
+    played). Item names are now matched as the parser reads a typed line, so
+    "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
     difficulty each time; just step it up.
@@ -339,6 +345,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here: build E4 The Ice Wells of Battlebridge Basin (started
-  2026-11-28). Remaining after it: Census Night (finale, needs record tables) and
+- Next step from here: the user plays The Ice Wells of Battlebridge Basin and gives
+  feedback. Remaining after it: Census Night (finale, needs record tables) and
   Letters from Sussex (needs the telegram queue).

@@ -16,6 +16,8 @@ turns it. Never tell the user which cases these are. Space them irregularly.
 | cylinder | no | Quarrie obvious and guilty; proof by speeds, rain book, bell, his rooms |
 | ainsley | **YES** | Laverty obvious (watch, threats, aboard); Captain Haldane (left by gangway, 'only way aboard') did it; lynchpin = red-leaded tweed coat in the coal box + shred on the burr of the cut plating |
 
+| icewells | no | five-suspect field narrowed in stages (Bassett, Toller, Gilsland, Lamb cleared one by one); Wragg proved by the weighbridge/well-book weight cross-check; Gilsland's safe theft is a separate red herring |
+
 For later cases, decide when writing the bible and record it here and in the bible.
 Sketch for a twist case: the suspect the evidence points at has motive, means, a broken
 alibi and a damning physical clue that turns out to have an innocent explanation. The

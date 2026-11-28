@@ -1,0 +1,351 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Sherlock Holmes"
+aliases = ["holmes", "sherlock", "mr holmes", "sherlock holmes"]
+location = "yard"
+confidant = true
+description = "Holmes stood in the shade of the well-house wall with his hat tipped back, watching the yard as a cat watches a mouse-hole."
+presence = "Holmes stood in the shade of the well-house wall, watching the yard."
+unknown_topic = '''"Look, Watson, and weigh," said Holmes. "I can add nothing yet."'''
+unknown_show = '''Holmes turned it over. "Yes. And what does it weigh against?"'''
+
+[[characters.holmes.greeting]]
+text = '''"There you are, Watson. A cashier who ran away with the takings, as everyone said, and has been found at the bottom of his employers' ice. Ask me about the case, if you want it shortly; or about the yard, and how it lies; or about half-crowns, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "what happened", "tilley", "murder", "cashier"]
+text = '''"Augustus Tilley, cashier to Rusca & Co., ice merchants, paid the men their wages here at one o'clock on Saturday and was not seen again. On Monday the safe was found empty and he was posted as a thief. This morning the well-men, cutting out ice for the day's carts, found him frozen into the New Well. Jones has him in the well-house, and is very warm, in all senses, on the subject of a bargee. It is a business, Watson, in which everything is weighed. I should weigh everything."'''
+
+[[characters.holmes.topics.yard]]
+aliases = ["the yard", "how it lies", "layout", "find your way", "ice", "wells", "directions"]
+text = '''"North of us, the well-house, with the two wells under its floor: the New Well at the east end and the Old at the west, and a straw loft over all. Northwest, the counting-house, with the manager over it. West, the weigh-house on the weighbridge; east, the stables; southeast, the cart shed; and northeast, an alley down to the wharf on the basin. The dead man lodged at No. 31 in the Caledonian Road, east along New Wharf Road, and the carters drink at the Lord Raglan opposite. The Old Well is dark; take a lamp from the well-house."'''
+effects = ["clue:ice_ways"]
+
+[[characters.holmes.topics.half_crowns]]
+aliases = ["half-crowns", "half-crown", "half crowns", "half crown", "coins", "coin", "hint", "hints", "help", "advice"]
+text = '''"Half a crown a time, Watson. Carters drop their money everywhere, and so do bargees; I never saw a yard yet without some lying about it. HINT, when you want me."'''
+
+# ================================================================ Athelney Jones
+
+[characters.jones]
+name = "Inspector Jones"
+aliases = ["jones", "inspector", "inspector jones", "athelney jones", "police", "red-faced man", "stout man"]
+location = "well_house"
+confidant = true
+description = "Inspector Athelney Jones of Scotland Yard: stout, red-faced, in a check suit too warm for August, mopping himself and very sure of everything."
+presence = "Inspector Jones stood by the trestles, mopping his forehead."
+unknown_topic = '''"I don't see that it signifies, Doctor," said Jones.'''
+unknown_show = '''Jones glanced at it. "Hm. Well, keep it, Doctor, keep it."'''
+
+[[characters.jones.greeting]]
+text = '''"Dr Watson! So Mr Holmes is taking an interest. Well, it's a plain case, though an ugly one, and cold enough, ha! Ask me about the case, or about what the surgeon says; the body's here, if you've the stomach for it."'''
+
+[[characters.jones.topics.case]]
+aliases = ["the case", "case", "theory", "bargee", "toller"]
+text = '''"Tilley, the cashier. Paid the men on Saturday, went off at a quarter past two, and was never seen again. Monday morning the safe's found open and the week's takings gone, two hundred and twelve pounds four shillings; the manager says he's bolted, and posts him at noon. This morning at seven the well-men dig him out of the New Well, frozen like a mackerel. Now, that well is locked of a night, hatch and house, and the keys are the foreman's, and the duplicates in the counting-house. But a barge lay at that wharf all the weekend, and Tilley had docked the bargee's freight, and bargees are a rough lot. That's where I'm looking."'''
+effects = ["clue:jones_case"]
+
+[[characters.jones.topics.surgeon]]
+aliases = ["the surgeon", "surgeon", "doctor", "death", "when", "how long"]
+text = '''"Dr Farrant of the division. A single blow at the left temple with something pointed, which went into the brain and killed him at once. No fall: not a bone broken. As to when, he won't say. Frozen through; the ice has kept him like a side of beef. Dead three days, he says, or six, or anything between; the ice makes it guesswork."'''
+effects = ["clue:surgeon"]
+
+# ================================================================ Wragg
+
+[characters.wragg]
+name = "Wragg"
+aliases = ["wragg", "jonas wragg", "foreman", "mr wragg", "big man"]
+location = "west_end"
+description = "Jonas Wragg, foreman of the wells: a big, slow, heavy-shouldered man of fifty in a leather apron, with a frost-bitten red face, small pale eyes and hands like shovels."
+presence = "Wragg, the foreman, stood by the Old Well with a lantern, watching his men's ladder."
+unknown_topic = '''"Couldn't say, sir," said Wragg slowly.'''
+unknown_show = '''"Can't help you there, sir," said Wragg, and gave it back.'''
+
+[[characters.wragg.greeting]]
+text = '''Wragg touched his cap. "Foreman, sir. Bad business. You'll be wanting Saturday, I dare say, like the Inspector; or the wells, how we work 'em; or the melt, that the gentlemen always want to know about. Or Mr Tilley, God rest him."'''
+
+[[characters.wragg.topics.saturday]]
+aliases = ["saturday", "saturday afternoon", "saturday evening", "what you did"]
+text = '''"Pay at one. Mr Tilley stopped Bassett's money and I said I'd take his round myself, for the customers must have their ice in this heat. Out at half past two on No. 7, all round Barnsbury, and home at half past six. Saw the returns weighed and down into the New Well by the crane, locked the hatch and the house, and went home to Somers Town. Home by seven. I never saw Mr Tilley after the pay table, sir."'''
+effects = ["clue:wragg_story"]
+
+[[characters.wragg.topics.wells]]
+aliases = ["the wells", "wells", "how we work 'em", "hatches", "keys", "padlocks", "courses", "returns"]
+text = '''"One well filling while the other's drawing. Every barge-load's a course: we lay the blocks edge to edge, straw on top, and pack the gaps at the wall with sawdust. Carts' returns go down into the well that's filling, by the crane, of an evening. Both hatches padlocked of a night, and the house locked. My keys, sir, and the duplicates on the board in the counting-house. It's all in my book on the desk."'''
+effects = ["clue:wragg_hatch"]
+
+[[characters.wragg.topics.melt]]
+aliases = ["the melt", "melt", "wastage", "melting"]
+text = '''"In a summer like this, sir, a well loses a third of all that's put in it. A third. Ask anybody in the trade."'''
+
+[[characters.wragg.topics.tilley]]
+aliases = ["mr tilley", "tilley", "cashier"]
+text = '''"A close man, sir. Counted every block. We weren't friends; he thought a foreman ought to be a clerk. But I'd not have wished him that."'''
+
+# ================================================================ Bassett
+
+[characters.bassett]
+name = "Bassett"
+aliases = ["bassett", "ned bassett", "ned", "carter", "carter in a sleeved waistcoat"]
+location = "raglan"
+description = "Ned Bassett, carter of No. 7: a wiry, sunburnt man of thirty with a broken front tooth, a sleeved waistcoat and a grievance."
+presence = "Bassett, the carter, sat on the settle by the grate with his pot."
+unknown_topic = '''"Dunno nothing about that," said Bassett.'''
+unknown_show = '''Bassett looked at it and shrugged.'''
+
+[[characters.bassett.greeting]]
+text = '''Bassett looked up sourly. "You're with the 'tec. Well, I never touched him. Ask me about Saturday, if you like, everybody else has; or my cart, that they took off me; or Mr bloody Tilley."'''
+
+[[characters.bassett.topics.saturday]]
+aliases = ["saturday", "where you were", "saturday afternoon"]
+text = '''"He stopped my money at the pay table. Said my tickets was short. So Wragg says, I'll take the round myself, and off he goes on my cart, and me with nothing; so I come in here at half past one and I stopped till Ruddle put me out at eleven. You ask him."'''
+effects = ["clue:bassett_story"]
+
+[[characters.bassett.topics.cart]]
+aliases = ["my cart", "cart", "no. 7", "hook", "round"]
+text = '''"Had it back Tuesday, when they took me on again for the heat. There's a new hook on her. My old one had my mark on it, filed in, that I'd had nine year. This one's a stranger. Wragg says it got lost on the round. Lost!"'''
+effects = ["clue:bassett_cart"]
+
+[[characters.bassett.topics.tilley]]
+aliases = ["mr tilley", "tilley", "mr bloody tilley"]
+text = '''"Counted my blocks like a hen counts chicks. Maybe my tickets was short. Maybe there's reasons. I never touched him."'''
+
+[characters.bassett.shows.old_hook]
+text = '''Bassett took it, and his face changed. "That's mine. Three nicks on the shank, see: I filed 'em myself, nine year ago. That's my hook off No. 7." He turned it over and saw the dark crust in the angle of it, and put it down on the table very quickly.'''
+effects = ["clue:hook_owner"]
+
+[characters.bassett.shows.copybook]
+text = '''He read where I put my finger, "No. 7 delivers more than it tickets", slowly, with his lips moving, and then sat back. "All right," he said at last, low. "Tuesdays and Fridays, two in the morning, I took a load from the wells to Billingsgate for Wragg. Five bob a night. He loaded her himself and said it was a private order of the firm's, and I didn't ask. And by day I left a block or two here and there off the tickets, for him to collect on, he said. That's why my tickets was short. I never touched Tilley."'''
+effects = ["clue:bassett_nights"]
+
+# ================================================================ Ruddle
+
+[characters.ruddle]
+name = "Ruddle"
+aliases = ["ruddle", "landlord", "mr ruddle", "publican"]
+location = "raglan"
+description = "Mr Ruddle, the landlord of the Lord Raglan: a bald, mild man in shirt-sleeves and a green baize apron."
+presence = "Ruddle, the landlord, was polishing pewter behind the counter."
+unknown_topic = '''"Couldn't tell you, sir," said Ruddle.'''
+unknown_show = '''Ruddle looked at it politely. "No, sir."'''
+
+[[characters.ruddle.greeting]]
+text = '''"Afternoon, sir. If it's about Saturday, and Ned Bassett over there, the police have had it; and they've asked me about Toller, the bargee, as well. I'll tell you what I told them."'''
+
+[[characters.ruddle.topics.saturday]]
+aliases = ["saturday", "ned bassett", "bassett", "ned"]
+text = '''"Ned come in at half past one with a face like thunder and sat on that settle till I put him out at eleven, telling all comers about Mr Tilley. He went out the back once, about five, for twenty minutes or so; to the yard, or to see a man about a dog. Rusca's ice come in at three as usual, Mr Wragg driving Ned's cart himself, and Ned give him some lip about it. It's on the slate, the beer is."'''
+effects = ["clue:ruddle_bassett"]
+
+[[characters.ruddle.topics.toller]]
+aliases = ["toller", "the bargee", "bargee", "reuben toller"]
+text = '''"Toller? He drinks here when he's lying at the basin. But not Saturday, sir. Not that I saw, and I was behind this bar from noon to midnight."'''
+effects = ["clue:ruddle_toller"]
+
+# ================================================================ Lamb
+
+[characters.lamb]
+name = "Lamb"
+aliases = ["lamb", "percy lamb", "clerk", "young clerk", "junior clerk", "pale young clerk", "mr lamb"]
+location = "counting_house"
+description = "Percy Lamb, the junior clerk: a pale, thin young man of twenty with inky fingers, a high collar, and the air of someone who has not slept."
+presence = "Lamb, the junior clerk, sat at his desk over a ledger."
+unknown_topic = '''"I'm sure I don't know, sir," said Lamb.'''
+unknown_show = '''Lamb looked at it nervously. "I've never seen it, sir."'''
+
+[[characters.lamb.greeting]]
+text = '''Lamb started up. "Sir? Oh, from Mr Holmes. I'll tell you anything I can: about Saturday, or Monday, when we found the safe, or the keys. I can't believe it of him, sir. Mr Tilley never took a penny in his life."'''
+
+[[characters.lamb.topics.saturday]]
+aliases = ["saturday", "pay", "takings"]
+text = '''"We paid out at one, sir. Then Mr Tilley and I counted the week's takings, two hundred and twelve pounds four shillings, into the bank bag, and he sealed it and locked it in the safe himself at half past one, and pocketed his keys. He went out at a quarter past two, to see a customer, he said; he didn't say whom. He never went to the safe again; I was here till half past two. Then I went off to Highbury Fields; I play for the Highbury Ramblers. I was in at five and made eleven, and we had supper at the Cock after."'''
+effects = ["clue:lamb_saturday"]
+
+[[characters.lamb.topics.monday]]
+aliases = ["monday", "safe", "the safe", "when we found the safe"]
+text = '''"I came in at half past eight on Monday, my usual time, and Mr Gilsland was here before me, which he never is, and the safe was standing open and empty. He said Mr Tilley had bolted with the takings and we'd better say nothing till he'd seen the police. He went to them at noon."'''
+effects = ["clue:lamb_monday"]
+
+[[characters.lamb.topics.keys]]
+aliases = ["the keys", "keys", "safe keys", "key"]
+text = '''"There are two safe keys, sir: Mr Tilley's and Mr Gilsland's. Nobody else. The counting-house door, Mr Tilley, Mr Gilsland and I. And the duplicates for the well-house and the hatches hang on the board, there."'''
+effects = ["clue:lamb_keys"]
+
+# ================================================================ Gilsland
+
+[characters.gilsland]
+name = "Mr Gilsland"
+aliases = ["gilsland", "mr gilsland", "hector gilsland", "manager", "florid man", "large man"]
+location = "manager_room"
+description = "Mr Hector Gilsland, the manager: a large, handsome, florid man of fifty in a white waistcoat with a heavy gold chain, who sweated a good deal and smiled a good deal more."
+presence = "Mr Gilsland sat at his roll-top desk, fanning himself."
+unknown_topic = '''"I really couldn't say, Doctor," said Mr Gilsland, smiling.'''
+unknown_show = '''Mr Gilsland glanced at it and smiled. "I'm afraid it means nothing to me."'''
+
+[[characters.gilsland.greeting]]
+text = '''Mr Gilsland rose and shook hands warmly. "Doctor Watson; an honour. A shocking thing. I wronged poor Tilley; I posted him as a thief. Ask me anything you like: Saturday, or Monday, or the business."'''
+
+[[characters.gilsland.topics.saturday]]
+aliases = ["saturday", "saturday afternoon"]
+text = '''"I was here till three, then home to Highbury New Park. We had people to dine at seven; my wife will tell you, and so will they. I was not here again till Monday."'''
+effects = ["clue:gilsland_saturday"]
+
+[[characters.gilsland.topics.monday]]
+aliases = ["monday", "safe", "the safe", "takings"]
+text = '''"I came in at half past eight on Monday, as usual, and found the safe open and empty, and no Tilley. What was I to think? He had the other key. I went to the police at noon. I'm sorry for it now."'''
+effects = ["clue:gilsland_monday"]
+
+[[characters.gilsland.topics.business]]
+aliases = ["the business", "business", "wastage", "well book", "melt"]
+text = '''"The wells are Wragg's affair, Doctor. I sign his book of a Saturday; I'm not a well-man. Signor Rusca is in the Ticino for his health and leaves the yard to me, and I leave the ice to Wragg."'''
+
+# ================================================================ Toller
+
+[characters.toller]
+name = "Toller"
+aliases = ["toller", "reuben toller", "bargeman", "bargee", "big bargeman"]
+location = "wharf"
+description = "Reuben Toller, master of the narrow-boat Lark: a big, black-bearded, slow-spoken man in a moleskin waistcoat, with forearms like hams and a short clay pipe."
+presence = "Toller, the bargeman, sat on a bollard by the crane."
+unknown_topic = '''"Ain't my business," said Toller.'''
+unknown_show = '''Toller took his pipe out and looked at it. "Nope."'''
+
+[[characters.toller.greeting]]
+text = '''Toller looked me up and down. "The 'tec's been at me already. Go on, then. Saturday, is it? Or the ice? Or Mr Tilley, that I'm supposed to have done in?"'''
+
+[[characters.toller.topics.saturday]]
+aliases = ["saturday", "saturday evening", "weekend"]
+text = '''"Lay here Saturday to Monday, waiting on Wragg to take my cargo. Saturday evening I was aboard with the missus all the while. Saw Rusca's carts come home, I did: number seven last, half past six, with the foreman up on her alone and a tarpaulin over her."'''
+effects = ["clue:toller_saturday"]
+
+[[characters.toller.topics.ice]]
+aliases = ["the ice", "ice", "blocks", "norway ice", "melt", "wastage"]
+text = '''"Norway ice. They cut it on the lakes in winter, to gauge: a block's a hundredweight, near as makes no matter. Out all day on a cart in this weather a block comes home three-quarters, about. And in a good brick well like these, close-hatched, you lose a tenth in a season; a tenth is a bad season. A third's not melting, mister. A third's thieving."'''
+effects = ["clue:toller_ice"]
+
+[[characters.toller.topics.tilley]]
+aliases = ["mr tilley", "tilley", "done in"]
+text = '''"Docked me three ton on my freight, he did, for short delivery. Said I sold it on the way. Mean as a ferret. But I never laid a finger on him, and the 'tec can whistle."'''
+effects = ["clue:toller_docked"]
+
+[characters.toller.shows.copybook]
+text = '''He read the line about himself, and swore, and then laughed. "Well, he'd got me there, the little ferret. All right. Saturday I took two ton off the Lark in a hand-truck to the coal wharf by the road bridge, where they've an ice-room and don't ask questions, and sold it, between five and half past six. That's where I was. Ask 'em. I was walking back along the towpath when No. 7 come in. I never touched him."'''
+effects = ["clue:toller_admits"]
+
+# ================================================================ Martha Toller
+
+[characters.martha]
+name = "Mrs Toller"
+aliases = ["martha", "martha toller", "mrs toller", "bargewoman", "woman"]
+location = "lark_cabin"
+description = "Martha Toller, a small brown wiry woman in a cotton bonnet, with a needle going like a sewing-machine."
+presence = "Mrs Toller sat on the side-bed, mending a shirt."
+unknown_topic = '''"I couldn't say, I'm sure," said Mrs Toller.'''
+unknown_show = '''Mrs Toller looked at it and went on sewing.'''
+
+[[characters.martha.greeting]]
+text = '''"You'll be after Reuben, I suppose. He's on the wharf. If it's Saturday you want, I'll tell you, for there's nothing in it."'''
+
+[[characters.martha.topics.saturday]]
+aliases = ["saturday", "reuben", "saturday evening"]
+text = '''"Reuben went ashore about five, to the Raglan, he said, for a pint; and he was back at half past six, sober. That's all."'''
+effects = ["clue:martha"]
+
+# ================================================================ Sutch
+
+[characters.sutch]
+name = "Sutch"
+aliases = ["sutch", "alfie", "alfie sutch", "boy", "weigh-boy", "weigh boy"]
+location = "weigh_house"
+description = "Alfie Sutch, the weigh-boy: fourteen, freckled, sharp as a needle, in a cap too big for him."
+presence = "Alfie Sutch, the weigh-boy, sat on his stool by the beam."
+unknown_topic = '''"Dunno, sir," said Alfie.'''
+unknown_show = '''Alfie looked at it with interest. "Never seen it, sir."'''
+
+[[characters.sutch.greeting]]
+text = '''"Morning, sir. You want to know about the book, I s'pose, or Saturday. Or the chalk on the wall? That was Mr Tilley's lark."'''
+
+[[characters.sutch.topics.saturday]]
+aliases = ["saturday"]
+text = '''"Mr Tilley went out the gate a quarter past two, on foot, towards the Caledonian Road. Carts went out half past two, Mr Wragg on No. 7, because Ned was stopped. They come home six o'clock and after, and I weighed 'em: No. 7 last, at twenty-five to seven, Mr Wragg driving alone with the tarpaulin over his returns for the sun. I wrote her down and he said he'd see the returns down himself, and I could cut along. So I went home at a quarter to seven."'''
+effects = ["clue:sutch_saturday"]
+
+[[characters.sutch.topics.book]]
+aliases = ["the book", "book", "weigh book", "returns", "tare"]
+text = '''"Every cart's weighed out full and weighed home with what it's brought back. I take off the cart's tare, what's painted on the tailboard, and what's left is the returns, and the carter's credited with 'em. The weighbridge don't lie, sir; she'll tell a sparrow."'''
+
+[[characters.sutch.topics.chalk]]
+aliases = ["the chalk", "chalk", "chalk on the wall", "lark", "mr tilley's lark"]
+text = '''"New Year's Day Mr Tilley had us all weighed on the bridge for a lark, and chalked us up. He went on first himself, in his coat, and laughed at it. He weren't a man for larks as a rule."'''
+
+# ================================================================ Rennie
+
+[characters.rennie]
+name = "Rennie"
+aliases = ["rennie", "jem rennie", "jem", "old man", "horse-keeper", "horse keeper", "ostler"]
+location = "stables"
+description = "Jem Rennie, the horse-keeper: a little bow-legged old man with a white stubble and a fork, who slept in the loft over his horses."
+presence = "Old Rennie, the horse-keeper, was mucking out with a fork."
+unknown_topic = '''"Eh?" said Rennie. "Don't know."'''
+unknown_show = '''Rennie peered at it. "Don't know it."'''
+
+[[characters.rennie.greeting]]
+text = '''"Ah. You'll be wanting Saturday night, like the other one. Or Monday morning. I sleeps here, see, over the 'osses; I sees the comings and goings."'''
+
+[[characters.rennie.topics.saturday]]
+aliases = ["saturday night", "saturday", "night"]
+text = '''"Yard was quiet by seven. I fed the 'osses and had my supper and went up. There was a light in the well-house at nine, I noticed it from my window, through the roof. I took it somebody was seeing to the returns. Gone by ten, it was."'''
+effects = ["clue:rennie_saturday"]
+
+[[characters.rennie.topics.monday]]
+aliases = ["monday morning", "monday", "morning"]
+text = '''"Monday? The gang come in at seven for the Lark's cargo. And Mr Gilsland come in at half past seven, which I never knowed him do before nine, and went straight in the counting-house by himself."'''
+effects = ["clue:rennie_monday"]
+
+# ================================================================ Gammage
+
+[characters.gammage]
+name = "Gammage"
+aliases = ["gammage", "bill gammage", "bill", "well-man", "well man"]
+location = "new_well"
+description = "Bill Gammage, a well-man: square, short and silent, in a sack apron and leather mittens, with his breath smoking."
+presence = "Gammage, the well-man, stood in the pit, leaning on his pick."
+unknown_topic = '''Gammage shook his head.'''
+unknown_show = '''Gammage looked at it and shook his head.'''
+
+[[characters.gammage.greeting]]
+text = '''Gammage looked at me without much interest. "It was me found him. This morning. You'll want that, or about Monday, I s'pose."'''
+
+[[characters.gammage.topics.morning]]
+aliases = ["this morning", "morning", "found him", "found", "body", "him"]
+text = '''"We was drawing for the carts at seven, cutting out Monday's course here at the north side, and I put my pick into the gap at the wall, into the sawdust, and it fetched up on a boot. A boot with a foot in it. Lying on the straw atop of Friday's course, he was, packed round in sawdust, and Monday's blocks laid right over him."'''
+effects = ["clue:gammage_found"]
+
+[[characters.gammage.topics.monday]]
+aliases = ["about monday", "monday", "monday's course", "the lark's cargo"]
+text = '''"Monday we laid the Lark's cargo on top of Friday's, seven till eleven. The gaps round the north wall was packed already when we come to 'em. Often they are, after returns: there's always a bit of broke ice and sawdust goes down with the returns. We laid over 'em and thought nothing."'''
+effects = ["clue:gammage_monday"]
+
+# ================================================================ Mrs Gorringe
+
+[characters.gorringe]
+name = "Mrs Gorringe"
+aliases = ["gorringe", "mrs gorringe", "landlady", "stout woman", "woman in black"]
+location = "lodgings"
+description = "Mrs Gorringe, the landlady: a stout, decent woman in black, with red eyes."
+presence = "Mrs Gorringe stood at the foot of the stairs."
+unknown_topic = '''"I couldn't say, sir," said Mrs Gorringe.'''
+unknown_show = '''Mrs Gorringe looked at it and shook her head.'''
+
+[[characters.gorringe.greeting]]
+text = '''"You've come about Mr Tilley. Eleven years he lodged with me, sir, and never a day late with his rent. Ask me what you will, about him, or Saturday, and go up to his room if you like; the police have been, and left it all as it was."'''
+
+[[characters.gorringe.topics.tilley]]
+aliases = ["mr tilley", "him", "tilley", "lodger"]
+text = '''"A very exact gentleman, sir. Every night of his life he sat at that little table in his room and wrote up his books, the firm's business and his own, an hour by the clock, before he went to bed. Lately he'd go out late, eleven o'clock some nights, and come home with his boots all wet. He said it was the firm's business, and he'd tell me one day. Twelve stone four, he was, and he'd laugh about it; he'd had himself weighed on their machine."'''
+effects = ["clue:landlady"]
+
+[[characters.gorringe.topics.saturday]]
+aliases = ["saturday"]
+text = '''"He had his dinner at noon and went off to the yard to pay the men, and said he'd be home to his tea at six. He never came. When they said on Monday he'd run off with the money, I told the policeman to his face, Mr Tilley never did."'''

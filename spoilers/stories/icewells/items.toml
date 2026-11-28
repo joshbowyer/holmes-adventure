@@ -1,0 +1,577 @@
+# ================================================================ the street
+
+[items.gates]
+name = "gates"
+aliases = ["board", "painted board", "rusca & co.", "wooden gates", "rusca"]
+location = "road"
+scenery = true
+description = "Tall gates of tarred wood, folded back against the walls. RUSCA & CO., ICE MERCHANTS, said the board over them, in gold on green, and underneath, smaller: NORWAY ICE. FAMILIES, HOTELS & FISHMONGERS SUPPLIED."
+
+[items.traffic]
+name = "omnibuses"
+aliases = ["drays", "traffic", "omnibus"]
+location = "caledonian"
+scenery = true
+description = "A green Atlas omnibus, a brewer's dray, a hansom cab, a coster's barrow: the Caledonian Road at the height of an August afternoon, and all of it wilting."
+
+[items.card]
+name = "card"
+aliases = ["window", "apartments", "lodging-houses", "row"]
+location = "caledonian"
+scenery = true
+description = "A neat card in the ground-floor window of No. 31: APARTMENTS FOR A RESPECTABLE SINGLE GENTLEMAN. It had not, I fancied, been there long."
+
+# ================================================================ the Lord Raglan
+
+[items.slate]
+name = "slate"
+aliases = ["counter", "pewter"]
+location = "raglan"
+scenery = true
+description = "A slate behind the counter with the regulars' names chalked on it and what they owed. Against N. BASSETT, under Saturday, someone had chalked one and ninepence: a long afternoon's drinking, at a penny-ha'penny the pint."
+
+[items.settle]
+name = "settle"
+aliases = ["high-backed settle", "cushion"]
+location = "raglan"
+scenery = true
+container = true
+description = "A high-backed wooden settle by the grate, with a flattened cushion on it."
+details = [ { when = "loc:coin_raglan:settle", text = "Down between the cushion and the back of the settle, where some customer had lost it, was a half-crown." } ]
+
+[items.coin_raglan]
+name = "half-crown"
+aliases = ["coin", "half crown", "halfcrown"]
+location = "settle"
+coin = true
+description = "A half-crown."
+take_text = "I took the half-crown."
+
+[items.grate]
+name = "grate"
+aliases = ["empty grate", "fireplace"]
+location = "raglan"
+scenery = true
+description = "An empty grate with a paper fan in it. Nobody had lit a fire in the Lord Raglan since May."
+
+# ================================================================ the lodgings
+
+[items.hallstand]
+name = "hallstand"
+aliases = ["barometer", "staircase", "stairs"]
+location = "lodgings"
+scenery = true
+description = "A mahogany hallstand with a gentleman's umbrella still in it, and a barometer standing at SET FAIR, as it had stood, I suspected, for some time."
+
+[items.tilley_table]
+name = "table"
+aliases = ["little table", "inkstand", "account books", "books", "row of account books"]
+location = "tilley_room"
+scenery = true
+container = true
+description = "A little table under the window with an inkstand, a pen-wiper, a blotter, and a row of account books: Mr Tilley's own, not the firm's: a housekeeping book kept to the farthing, a savings-bank book, a book of his subscriptions."
+details = [ { when = "loc:copybook:tilley_table", text = "At the end of the row stood a stout black copybook with a label on its spine in his small square hand: WELLS." } ]
+
+[items.copybook]
+name = "copybook"
+aliases = ["black copybook", "wells", "book", "stout black copybook"]
+location = "tilley_table"
+clue = "tilley_book"
+withhold = true
+description = """
+It was a private record, kept, I judged, every night at this table. The first pages were soundings, taken with a weighted line from the kerb of the New Well, at night, in the cashier's own time:
+
+| Tue 31 July, 11 p.m.   ice 19 ft 2 in below the kerb
+| Wed 1 Aug, 5 a.m.      ice 20 ft 6 in below the kerb
+| Fri 3 Aug, 11 p.m.     ice 21 ft 0 in below the kerb
+| Sat 4 Aug, 5 a.m.      ice 22 ft 3 in below the kerb
+
+"No carts out between," he had written. "Sixteen inches of ice gone in six hours, and fifteen in the next; a closed well does not melt so in a night. The book will call it wastage. Who goes to the well at night?"
+
+Below that, other notes. "No. 7 delivers more than it tickets. Where does the extra go?" "Is G. in it? He signs the wastage." "Toller short 3 tons again on the Lark's cargo of the 4th: docked his freight." "Young L.: betting slips in his desk. Speak to him after the quarter." And the last entry, on the Friday: "Bassett's tickets short again. Stop his commission tomorrow. Sat.: see for myself."
+"""
+
+[items.room_things]
+name = "bed"
+aliases = ["narrow bed", "wash-stand", "washstand", "chest of drawers", "drawers"]
+location = "tilley_room"
+scenery = true
+description = "The bed had not been slept in since Saturday; his landlady had not had the heart to strip it. In the drawers his linen lay folded as if for inspection."
+
+# ================================================================ the yard
+
+[items.weighbridge]
+name = "weighbridge"
+aliases = ["plate", "iron plate", "weighing machine", "bridge"]
+location = "yard"
+scenery = true
+description = "An iron plate the size of a cart, let into the cobbles, with a little gap all round it. Every cart going out loaded and coming home with its returns stood on it while the boy in the weigh-house worked the beam."
+
+[items.trough]
+name = "horse-trough"
+aliases = ["trough", "horse trough", "water"]
+location = "yard"
+scenery = true
+container = true
+description = "A long stone trough, green inside, kept brimming by a tap."
+details = [ { when = "loc:coin_trough:trough", text = "At the bottom, under the green, something round gleamed: a half-crown, dropped by some carter watering his horse." } ]
+
+[items.coin_trough]
+name = "half-crown"
+aliases = ["coin", "half crown", "halfcrown"]
+location = "trough"
+coin = true
+description = "A half-crown."
+take_text = "I rolled up my cuff and fished out the half-crown."
+
+[items.yard_buildings]
+name = "buildings"
+aliases = ["gutters", "alley"]
+location = "yard"
+scenery = true
+description = "The well-house to the north, the counting-house to the northwest, the weigh-house to the west, stables east, cart shed southeast, and the alley down to the wharf to the northeast."
+
+# ================================================================ the weigh-house
+
+[items.weigh_book]
+name = "weigh book"
+aliases = ["book", "weigh-book", "returns"]
+location = "weigh_house"
+scenery = true
+clue = "weigh_book"
+description = """
+A long book ruled in red: every cart weighed out in the morning and weighed home at night, in a boy's careful copperplate. Returns were the unsold ice a cart brought home; the gross weight less the cart's tare was credited to the carter. I found the page for Saturday:
+
+| SATURDAY 11 AUGUST 1883. RETURNS.
+| Cart   In     Carter   Credited
+| No. 3  6:05   D.F.     2 cwt 3 qr 4 lb
+| No. 5  6:10   H.O.     nil
+| No. 9  6:20   W.P.     1 cwt 2 qr 0 lb
+| No. 7  6:35   J.W.     3 cwt 0 qr 6 lb
+| Weighed, A. Sutch.
+"""
+
+[items.chalk_marks]
+name = "chalk marks"
+aliases = ["chalk", "walls", "wall", "marks", "table of weights", "printed table", "table", "weights"]
+location = "weigh_house"
+scenery = true
+clue = "chalk_weights"
+description = """
+Most of the chalk on the whitewash was tallies; but by the window, boxed round, was a list headed in a neat square hand: WEIGHED ON THE BRIDGE, NEW YEAR'S DAY 1883.
+
+| A.T. (in his coat)   12 st  4 lb
+| J.W.                 13 st  1 lb
+| H.G.                 15 st  9 lb
+| P.L.                  9 st 12 lb
+| A.S.                  6 st 11 lb
+| the yard dog          4 st  2 lb
+
+Beside it the printed table, foxed with damp: 14 POUNDS ONE STONE. 28 POUNDS ONE QUARTER. 4 QUARTERS (112 LB) ONE HUNDREDWEIGHT. 20 HUNDREDWEIGHT ONE TON.
+"""
+
+[items.steelyard]
+name = "steelyard"
+aliases = ["beam", "brass beam", "stool", "desk", "sloping desk"]
+location = "weigh_house"
+scenery = true
+description = "A brass steelyard beam with sliding poises, so nicely balanced that a sparrow on the plate outside would have tipped it. Sutch polished it, I think, when he had nothing else to do."
+
+# ================================================================ the stables
+
+[items.horses]
+name = "horses"
+aliases = ["stalls", "rumps", "cart-horses", "horse"]
+location = "stables"
+scenery = true
+description = "Big, patient Shire crosses, the ones not out on the rounds, flicking flies off their flanks."
+
+[items.manger]
+name = "manger"
+aliases = ["hay"]
+location = "stables"
+scenery = true
+container = true
+description = "A long wooden manger with hay in it."
+details = [ { when = "loc:coin_manger:manger", text = "Pushed down in the hay at one end, where a horse had nosed it, was a half-crown." } ]
+
+[items.coin_manger]
+name = "half-crown"
+aliases = ["coin", "half crown", "halfcrown"]
+location = "manger"
+coin = true
+description = "A half-crown."
+take_text = "I took the half-crown, and the horse looked at me reproachfully."
+
+[items.horse_loft]
+name = "loft"
+aliases = ["ladder", "fork"]
+location = "stables"
+scenery = true
+description = "The horse-keeper's loft over the stalls: a pallet, a box, a candle-end, and a window on to the yard."
+
+# ================================================================ the cart shed
+
+[items.carts]
+name = "carts"
+aliases = ["cart", "no. 3", "no. 5", "no. 9", "tailboards", "tackle", "tarpaulin", "tarpaulins", "rope", "hooks", "ice-hooks", "tongs"]
+location = "cart_shed"
+scenery = true
+container = true
+description = "Deep green carts lined with zinc, each with its number and its tare painted on the tailboard, and its tackle hung on pegs at the side: a coil of rope, a tarpaulin to keep the sun off the ice, a pair of ice-tongs, and an ice-hook, which is a sharp iron spike and hook on a short ash handle, for pulling blocks about. The handles were black with use and the points worn bright. No. 7 stood among them."
+details = [ { when = "loc:coin_shed:carts", text = "On the footboard of No. 3, in a crack between the boards, a half-crown had lodged." } ]
+
+[items.coin_shed]
+name = "half-crown"
+aliases = ["coin", "half crown", "halfcrown"]
+location = "carts"
+coin = true
+description = "A half-crown."
+take_text = "I worked the half-crown out of the crack with my penknife."
+
+[items.cart7]
+name = "No. 7 cart"
+aliases = ["no. 7", "7", "number seven", "cart 7", "seven", "no. 7's"]
+location = "cart_shed"
+scenery = true
+clue = "new_hook"
+description = "Bassett's cart, by the tailboard: No. 7, TARE 19 CWT 3 QR. Its tackle hung on its pegs like the others'; but its ice-hook was new. The ash of the handle was clean and yellow, the iron still black from the forge, and the point had never been worn bright on ice."
+
+# ================================================================ the counting-house
+
+[items.safe]
+name = "safe"
+aliases = ["green safe", "iron safe", "green iron safe"]
+location = "counting_house"
+scenery = true
+clue = "safe"
+description = "A green iron safe by Milner, as high as my waist. I looked closely at the lock and the door. There was no mark of a tool on either: whoever had opened it on Monday morning, or before, had opened it with its key."
+
+[items.key_board]
+name = "board of keys"
+aliases = ["board", "keys", "key board", "keyboard", "duplicates"]
+location = "counting_house"
+scenery = true
+clue = "key_board"
+description = "A board of hooks with labelled keys: WELL-HOUSE DOOR, NEW WELL HATCH, OLD WELL HATCH, STABLES, YARD GATE, all duplicates, every hook with its key. The counting-house door had a stout lock of its own; there was no getting at the board without a key to that."
+
+[items.shelf]
+name = "shelf"
+aliases = ["firm's books", "books", "ledger", "ledgers", "copying press", "press"]
+location = "counting_house"
+scenery = true
+description = "The firm's books on a shelf over the desks: day book, cash book, ledgers, and two that were in daily use: the round book and the pay sheets."
+
+[items.round_book]
+name = "round book"
+aliases = ["rounds", "round-book"]
+location = "counting_house"
+scenery = true
+clue = "round_book"
+description = """
+A book of the carts' daily rounds, with the customers in the order the carts called and the hour, roughly, that each expected its ice:
+
+| No. 3: Great Northern Hotel (8), King's Cross Station refreshment rooms (9), the Midland Grand (11), Euston Road confectioners, home by York Road.
+| No. 5: Islington. Agricultural Hall (9), the Angel (10), Upper Street fishmongers and dairies, home by Penton Street.
+| No. 9: Somers Town and Camden. Bakeries, the Mother Red Cap, Camden fishmongers, home by the Hampstead Road.
+| No. 7: Caledonian Road and Barnsbury. Lord Raglan (3), Barnsbury dairies, Pratt, fishmonger, Copenhagen Street (about 4), Caledonian Market taverns, home by the canal towpath.
+"""
+
+[items.pay_sheet]
+name = "pay sheet"
+aliases = ["pay sheets", "pay-sheet", "wages"]
+location = "counting_house"
+scenery = true
+clue = "pay_sheet"
+description = "The pay sheet for Saturday the 11th, paid at one o'clock: well-men, carters, the horse-keeper, the weigh-boy, each signed or marked for his money, and each line initialled A.T. Against N. BASSETT, CARTER, NO. 7: COMMISSION STOPPED, TICKETS SHORT. A.T. Against J. WRAGG, FOREMAN: 38s."
+
+[items.tilley_desk]
+name = "bare desk"
+aliases = ["tilley's desk", "his desk", "dusted desk", "desks", "desk"]
+location = "counting_house"
+scenery = true
+description = "Tilley's desk, bare. The police had taken his pens and papers on Monday, when they thought him a thief, and given back nothing yet."
+
+# ================================================================ the manager's room
+
+[items.rolltop]
+name = "roll-top desk"
+aliases = ["roll-top", "rolltop", "turkey carpet", "carpet", "newspaper"]
+location = "manager_room"
+scenery = true
+description = "A handsome roll-top desk, mostly pigeon-holes of bills: coal, fodder, rates, a wine merchant's account marked THIRD APPLICATION."
+
+[items.overcoat]
+name = "overcoat"
+aliases = ["coat", "summer overcoat", "light summer overcoat", "peg", "hat", "pocket"]
+location = "manager_room"
+scenery = true
+container = true
+description = "A light summer overcoat of fawn alpaca on the peg by the door, with a straw hat over it."
+details = [ { when = "loc:receipt:overcoat", text = "From the breast pocket a folded paper stood up an inch." } ]
+
+[items.receipt]
+name = "receipt"
+aliases = ["folded paper", "paper", "crellin's"]
+location = "overcoat"
+clue = "receipt"
+withhold = true
+description = "A printed form: CRELLIN'S LOAN OFFICE, PENTONVILLE ROAD. LOANS ON NOTE OF HAND. Filled in: Received of Mr H. Gilsland the sum of One Hundred and Fifty Pounds, in gold, in full discharge. Monday, 13 August 1883, 10 a.m. J. Crellin."
+
+# ================================================================ the well-house
+
+[items.body]
+name = "body"
+aliases = ["sheet", "trestles", "dead man", "tilley", "augustus tilley", "mr tilley", "corpse", "cashier"]
+location = "well_house"
+scenery = true
+container = true
+clue = "body"
+description = "I turned back the sheet. Augustus Tilley had been a stout, neat, clean-shaven man of five-and-forty, in a black frock coat; the ice had kept him as it keeps fish, and he was frozen through and as stiff as a board, with sawdust and straw in every crease of him. He had been killed by a single blow at the left temple, which had left a small deep hole, such as a spike would make, and nothing else: no bruise, no broken bone. In his trouser pockets were a purse with eleven shillings in it, a silver watch, and his keys on a steel chain: the counting-house door, his desk, and the safe. Nobody had robbed him."
+details = [ { when = "loc:scrap:body", text = "In his waistcoat pocket, folded small, was a scrap of paper." } ]
+
+[items.scrap]
+name = "scrap of paper"
+aliases = ["scrap", "paper", "note"]
+location = "body"
+clue = "scrap"
+description = "A scrap torn from a notebook, in the dead man's small square hand: \"Sat. 4:15. P's. 4 off, no t.\""
+
+[items.crane]
+name = "crane"
+aliases = ["iron crane", "chain"]
+location = "well_house"
+scenery = true
+description = "A hand-crane of iron over the New Well, with a chain and a block and a big rope sling. Everything that went down into the well went down by it: new courses from the barges, and the carts' returns of an evening."
+
+[items.kerb]
+name = "kerb"
+aliases = ["round brick kerb", "new well", "hatch"]
+location = "well_house"
+scenery = true
+description = "A round brick kerb, knee-high, thirty feet across, with a hinged wooden hatch thrown back and a heavy padlock hanging open in its staple. Cold breathed up out of it."
+
+[items.loading_door]
+name = "loading door"
+aliases = ["old loading door", "door to the wharf", "bar", "barred door", "north wall"]
+location = "well_house"
+scenery = true
+clue = "chute"
+description = "A wide double door in the north wall, which had once let ice straight in from the wharf. It was barred across with an iron bar in two staples, and a spider had built between the bar and the door-post. The web was whole and grey with dust. Nobody had lifted that bar in weeks."
+
+[items.wragg_desk]
+name = "foreman's desk"
+aliases = ["desk", "foreman's"]
+location = "well_house"
+scenery = true
+description = "A high desk by the door with two books open on it: the well book and the wastage book."
+
+[items.well_book]
+name = "well book"
+aliases = ["well-book"]
+location = "well_house"
+scenery = true
+clue = "well_book"
+description = """
+The foreman's record of the New Well, in a heavy hand. I turned back a week:
+
+| COURSES LAID
+| Course 7, Fri 10 Aug, 2 to 4 p.m., barge Teal, 24 tons.
+| Course 8, Mon 13 Aug, 7 to 11 a.m., barge Lark, 25 tons.
+| Course 9, Tue 14 Aug, 8 a.m. to noon, barge Teal, 24 tons.
+| DRAWING BEGUN Wed 15 Aug.
+
+| RETURNS PUT DOWN, Sat 11 Aug, by crane:
+| No. 3, 4 blocks.  No. 5, none.  No. 9, 2 blocks.  No. 7, 2 blocks.
+| J.W.
+"""
+
+[items.wastage_book]
+name = "wastage book"
+aliases = ["wastage"]
+location = "well_house"
+scenery = true
+clue = "wastage"
+description = "Week by week, the ice laid in, the ice drawn, and the difference written off as WASTAGE (MELTED). Since June the wastage had run at a third of all that went down. At the foot of each week: Examined, H.G."
+
+[items.well_lamp]
+name = "well-lamp"
+aliases = ["lamp", "lantern", "well lamp", "well-lamps", "lamps"]
+location = "well_house"
+description = "A miner's sort of lamp with a wire guard and a hook, burning paraffin."
+take_text = "I lit one of the well-lamps from the foreman's matches and took it off its hook."
+
+# ================================================================ the west end
+
+[items.sawdust_bins]
+name = "sawdust bins"
+aliases = ["bins", "sawdust"]
+location = "west_end"
+scenery = true
+description = "Great wooden bins of pine sawdust, for packing the gaps at the wall of each course."
+
+[items.stores_cupboard]
+name = "stores cupboard"
+aliases = ["cupboard", "stores"]
+location = "west_end"
+scenery = true
+description = "A tall cupboard of stores: coils of rope, sacks, spare tongs and new ice-hooks hung up in a row, padlocks, a can of paraffin. On the inside of the door hung the stores book on a string."
+
+[items.stores_book]
+name = "stores book"
+aliases = ["stores-book"]
+location = "west_end"
+scenery = true
+clue = "stores_book"
+description = """
+The stores book, in the same heavy hand as the well book:
+
+| Fri 10 Aug. 2 sacks sawdust to New Well. J.W.
+| Mon 13 Aug. 1 ice-hook, new, to No. 7 cart. J.W.
+| Mon 13 Aug. Paraffin, 1 gal., to lamps. J.W.
+| Tue 14 Aug. Rope, 2 fathom, to crane sling. J.W.
+"""
+
+[items.old_hatch]
+name = "hatch"
+aliases = ["old well hatch", "old well", "kerb"]
+location = "west_end"
+scenery = true
+description = "The Old Well's kerb and hatch, the twin of the New Well's, with its padlock hanging open."
+
+# ================================================================ the straw loft
+
+[items.straw]
+name = "straw"
+aliases = ["trusses", "trusses of straw"]
+location = "straw_loft"
+scenery = true
+container = true
+description = "Trusses of wheat straw, tied and stacked."
+details = [ { when = "loc:coin_loft:straw", text = "Where a truss had burst, a half-crown lay in the loose straw." } ]
+
+[items.coin_loft]
+name = "half-crown"
+aliases = ["coin", "half crown", "halfcrown"]
+location = "straw"
+coin = true
+description = "A half-crown."
+take_text = "I took the half-crown."
+
+# ================================================================ the New Well
+
+[items.pit]
+name = "pit"
+aliases = ["north side", "hole"]
+location = "new_well"
+scenery = true
+clue = "pit"
+description = "The men had drawn the top course here and were part-way through the next. At the north side, against the brick, they had dug out the crescent gap where the corner of the square blocks fell short of the round wall, and there, the well-man showed me, the body had lain: on its side, on the straw that topped the course beneath, wedged in the gap and packed all round with sawdust, so that the blocks of the course above had been laid over it as if it were not there. The shape of him was still in the sawdust."
+
+[items.sawdust_heap]
+name = "sawdust"
+aliases = ["gaps", "crescent gaps", "heap of sawdust", "heap"]
+location = "new_well"
+scenery = true
+container = true
+description = "Sawdust packed into the gaps round the wall, and a heap of it shovelled out of the pit."
+details = [ { when = "loc:coin_newwell:sawdust_heap", text = "In the heap from the pit, frozen into a lump, was a half-crown." } ]
+
+[items.coin_newwell]
+name = "half-crown"
+aliases = ["coin", "half crown", "halfcrown"]
+location = "sawdust_heap"
+coin = true
+description = "A half-crown."
+take_text = "I broke the half-crown out of its lump."
+
+[items.well_ice]
+name = "ice"
+aliases = ["blocks", "courses", "layers", "lanterns", "spikes", "brickwork"]
+location = "new_well"
+scenery = true
+description = "Blocks of clear green Norway ice, a hundredweight apiece by the look of them, laid edge to edge with straw over each course. The cold came up through my boots."
+
+# ================================================================ the Old Well
+
+[items.grating]
+name = "grating"
+aliases = ["iron grating", "sump", "drain"]
+location = "old_well"
+scenery = true
+container = true
+description = "An iron grating over the sump, where the melt water ran away to the drain. The straw and sawdust from the gaps round the wall had come down with the last of the ice when the well was drawn out on Wednesday, and choked it; the melt water had washed them into a sodden heap against the bars."
+details = [
+  { when = "loc:old_hook:grating", text = "Half buried in the heap against the bars was an ice-hook." },
+  { when = "loc:coin_oldwell:grating", text = "In the straw caught against the bars was a half-crown." },
+]
+
+[items.old_hook]
+name = "old ice-hook"
+aliases = ["ice-hook", "hook", "ice hook", "old hook"]
+location = "grating"
+clue = "old_hook"
+withhold = true
+description = "A carter's ice-hook: a spike and a curved hook of iron on a short ash handle black with years of use. The point was worn bright; but for an inch up from it the iron was dark, with a dark crust in the angle of the hook, which the water had not washed out. On the iron shank, just above the ferrule, three nicks had been filed: an owner's mark."
+
+[items.coin_oldwell]
+name = "half-crown"
+aliases = ["coin", "half crown", "halfcrown"]
+location = "grating"
+coin = true
+description = "A half-crown."
+take_text = "I took the half-crown out of the straw."
+
+# ================================================================ the wharf and the Lark
+
+[items.wharf_crane]
+name = "hand-crane"
+aliases = ["crane", "bollard", "bollards"]
+location = "wharf"
+scenery = true
+description = "A hand-crane at the edge of the wharf, for swinging the blocks out of the boats on to the trucks that are wheeled up the alley and into the well-house by the yard door."
+
+[items.basin]
+name = "basin"
+aliases = ["battlebridge basin", "water", "timber yards", "coal wharves", "road bridge", "arches", "bridge", "regent's canal", "canal"]
+location = "wharf"
+scenery = true
+description = "A long still arm of green water off the Regent's Canal, walled in by wharves. At its mouth the Caledonian Road crossed the canal on a bridge, and the towpath ran under it."
+
+[items.outer_door]
+name = "loading door"
+aliases = ["old loading door", "outer face", "door"]
+location = "wharf"
+scenery = true
+description = "From this side the old loading door had neither handle nor keyhole. It was made to open only from within."
+
+[items.lark_view]
+name = "Lark"
+aliases = ["narrow-boat", "boat", "barge", "lark"]
+location = "wharf"
+scenery = true
+description = "A canal narrow-boat, seventy feet long and seven wide, painted red and green, with roses and castles on her cabin and her name on her stern. She sat low with ice."
+
+[items.hold]
+name = "hold"
+aliases = ["ice", "straw", "thatch", "bilge", "box of ice"]
+location = "lark"
+scenery = true
+container = true
+description = "Blocks of Norway ice under a thatch of straw, dripping."
+details = [ { when = "loc:coin_lark:hold", text = "In the straw by the cabin bulkhead lay a half-crown." } ]
+
+[items.coin_lark]
+name = "half-crown"
+aliases = ["coin", "half crown", "halfcrown"]
+location = "hold"
+coin = true
+description = "A half-crown."
+take_text = "I took the half-crown."
+
+[items.cabin_things]
+name = "roses"
+aliases = ["panels", "lace", "brass knobs", "range", "side-bed", "shirt"]
+location = "lark_cabin"
+scenery = true
+description = "Roses and castles painted on every door and panel, lace plates, brasses, a range like a toy. Everything in it had been scrubbed till it shone."

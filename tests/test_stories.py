@@ -53,7 +53,7 @@ SIGNPOSTED_VERBS = {"examine", "take", "open", "close", "use", "show", "talk", "
 
 
 def _norm(text):
-    return " ".join(text.lower().replace("’", "'").replace("-", " ").split())
+    return " ".join(re.sub(r"[^\w\s'?]", " ", text.lower().replace("’", "'")).split())
 
 
 def _mentioned(phrase, text):

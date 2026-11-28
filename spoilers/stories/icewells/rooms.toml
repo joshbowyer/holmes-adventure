@@ -1,0 +1,208 @@
+# ================================================================ the street
+
+[rooms.road]
+name = "New Wharf Road"
+aliases = ["new wharf road", "road", "street"]
+description = """
+New Wharf Road ran down from the Caledonian Road towards the canal between blank brick walls, white with dust and shimmering in the heat. Half-way along, a pair of tall wooden gates stood open under a painted board: RUSCA & CO., ICE MERCHANTS. Through them, to the north, I could see a cobbled yard and the tails of carts. The Caledonian Road was to the east.
+"""
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what Inspector Jones's note had told us.]", effects = ["clue:found"] },
+]
+[rooms.road.exits]
+north = { to = "yard", aliases = ["gates", "yard", "rusca's", "in"] }
+in = { to = "yard", aliases = ["yard"] }
+east = { to = "caledonian", aliases = ["caledonian road"] }
+
+[rooms.caledonian]
+name = "The Caledonian Road"
+aliases = ["caledonian road"]
+description = """
+The Caledonian Road roared with omnibuses and drays, and smelt of horses and hot tar. Across it stood a public-house with a gilt sign, THE LORD RAGLAN, to the north; and on this side a row of flat-fronted lodging-houses, where a card in the window of No. 31, to the east, said APARTMENTS. New Wharf Road went off to the west.
+"""
+[rooms.caledonian.exits]
+west = { to = "road", aliases = ["new wharf road"] }
+north = { to = "raglan", aliases = ["lord raglan", "raglan", "pub", "public-house", "public house"] }
+east = { to = "lodgings", aliases = ["no. 31", "31", "lodging-house", "lodgings", "apartments"] }
+
+[rooms.raglan]
+name = "The Lord Raglan"
+aliases = ["lord raglan", "raglan", "pub", "bar"]
+description = """
+A long dim bar, cool after the street, with sawdust on the floor and a slate behind the counter for what the regulars owed. A carter in a sleeved waistcoat sat by himself on a settle by the empty grate, with a pot in front of him. The landlord was polishing pewter. The door gave on to the Caledonian Road, to the south.
+"""
+[rooms.raglan.exits]
+south = { to = "caledonian", aliases = ["caledonian road", "street", "out"] }
+out = { to = "caledonian", aliases = ["street"] }
+
+[rooms.lodgings]
+name = "No. 31, Caledonian Road"
+aliases = ["no. 31", "lodgings", "hall"]
+description = """
+A narrow hall smelling of beeswax and boiled mutton, with a hallstand, a barometer and a staircase going up. A stout woman in black stood at the foot of the stairs with her hands folded. The street was to the west.
+"""
+[rooms.lodgings.exits]
+west = { to = "caledonian", aliases = ["street", "caledonian road", "out"] }
+out = { to = "caledonian", aliases = ["street"] }
+up = { to = "tilley_room", aliases = ["stairs", "staircase", "his room", "tilley's room", "upstairs"] }
+
+[rooms.tilley_room]
+name = "Mr Tilley's Room"
+aliases = ["tilley's room", "his room", "room"]
+description = """
+A first-floor back room, as neat as a ledger: a narrow bed squared off like a parade, a wash-stand, a chest of drawers, and under the window a little table with an inkstand and a row of account books. Everything stood at right angles to everything else. The stairs went down to the hall.
+"""
+[rooms.tilley_room.exits]
+down = { to = "lodgings", aliases = ["stairs", "hall", "downstairs"] }
+
+# ================================================================ the yard
+
+[rooms.yard]
+name = "The Carters' Yard"
+aliases = ["yard", "carters' yard", "cobbles"]
+description = """
+A cobbled yard, hot as an oven, with water running in the gutters from the dripping carts. In the middle of it was the iron plate of a weighbridge let into the cobbles, with a little weigh-house beside it to the west. To the east were the stables, and to the southeast a long open cart shed. To the north rose the well-house, a tall windowless brick building like a chapel, breathing cold air out of its doorway; to the northwest a small brick counting-house; and to the northeast an alley went down between the buildings to the wharf on the canal basin. A horse-trough stood by the stable door. The gates to New Wharf Road were to the south.
+"""
+[rooms.yard.exits]
+south = { to = "road", aliases = ["gates", "road", "new wharf road", "out"] }
+west = { to = "weigh_house", aliases = ["weigh-house", "weigh house"] }
+east = { to = "stables", aliases = ["stables", "stable"] }
+southeast = { to = "cart_shed", aliases = ["cart shed", "shed"] }
+north = { to = "well_house", aliases = ["well-house", "well house"] }
+northwest = { to = "counting_house", aliases = ["counting-house", "counting house", "office"] }
+northeast = { to = "wharf", aliases = ["alley", "wharf", "basin", "canal"] }
+
+[rooms.weigh_house]
+name = "The Weigh-House"
+aliases = ["weigh-house", "weigh house"]
+description = """
+A brick box hardly bigger than a sentry-box, with a window on the weighbridge, a steelyard beam of polished brass running through the wall to the machinery under the plate, and a stool and a sloping desk with the weigh book on it. The whitewashed walls were covered with chalk marks, and a printed table of weights was pasted up beside the window. A boy of fourteen sat on the stool. The yard was to the east.
+"""
+[rooms.weigh_house.exits]
+east = { to = "yard", aliases = ["yard", "out"] }
+out = { to = "yard", aliases = ["yard"] }
+
+[rooms.stables]
+name = "The Stables"
+aliases = ["stables", "stable"]
+description = """
+A long stable, dim and hot and sweet with hay, with a dozen stalls and the great quiet rumps of the cart-horses in them, and a manger running the length of the wall. A ladder went up to a loft where the horse-keeper slept. An old man with a fork was mucking out. The yard was to the west.
+"""
+[rooms.stables.exits]
+west = { to = "yard", aliases = ["yard", "out"] }
+out = { to = "yard", aliases = ["yard"] }
+
+[rooms.cart_shed]
+name = "The Cart Shed"
+aliases = ["cart shed", "shed"]
+description = """
+An open-fronted shed with the carts that were not out backed into it in a row, shafts down: four of them, painted green, with RUSCA & CO. on their sides and big white numbers on their tailboards, 3, 5, 7 and 9. They were deep-boxed and lined with zinc, with a coil of rope, a tarpaulin and the ice tackle hanging on each. The yard was to the northwest.
+"""
+[rooms.cart_shed.exits]
+northwest = { to = "yard", aliases = ["yard", "out"] }
+out = { to = "yard", aliases = ["yard"] }
+
+[rooms.counting_house]
+name = "The Counting-House"
+aliases = ["counting-house", "counting house", "office"]
+description = """
+A low, hot little office with two high desks, a copying press, a green iron safe in the corner and a board of keys on the wall. One desk was bare and dusted; at the other a pale young clerk sat over a ledger. A shelf held the firm's books. A steep stair went up to the manager's room. The yard was to the southeast.
+"""
+[rooms.counting_house.exits]
+southeast = { to = "yard", aliases = ["yard", "out"] }
+out = { to = "yard", aliases = ["yard"] }
+up = { to = "manager_room", aliases = ["stair", "stairs", "manager's room", "manager"] }
+
+[rooms.manager_room]
+name = "The Manager's Room"
+aliases = ["manager's room", "manager"]
+description = """
+A room over the counting-house with a Turkey carpet, a roll-top desk, a hat and a light summer overcoat on a peg, and a window looking down on the yard. A large, florid man in a white waistcoat sat at the desk, fanning himself with a newspaper. The stair went down.
+"""
+[rooms.manager_room.exits]
+down = { to = "counting_house", aliases = ["stair", "stairs", "counting-house"] }
+
+# ================================================================ the well-house
+
+[rooms.well_house]
+name = "The Well-House"
+aliases = ["well-house", "well house"]
+description = """
+It was like walking into a church in winter. The well-house was one great brick room, lofty and dim, lit from a lantern in the roof, and so cold after the yard that my breath smoked. The east half of its floor was taken up by the round brick kerb of the New Well, its hatch thrown open, with an iron crane over it and its chain going down into the dark; a ladder went down beside the chain. Against the north wall, the old loading door to the wharf was shut and barred. By the door to the yard stood the foreman's desk, with a row of well-lamps on hooks above it. In the middle of the floor, on two trestles, lay something under a sheet, and a stout, red-faced man in a check suit stood over it mopping his forehead. The west end of the house, with the Old Well, lay beyond a brick arch; a ladder went up to a straw loft. The yard was to the south.
+"""
+[rooms.well_house.exits]
+south = { to = "yard", aliases = ["yard", "out"] }
+out = { to = "yard", aliases = ["yard"] }
+down = { to = "new_well", aliases = ["new well", "ladder", "well", "hatch"] }
+west = { to = "west_end", aliases = ["arch", "west end", "old well"] }
+up = { to = "straw_loft", aliases = ["loft", "straw loft"] }
+
+[rooms.west_end]
+name = "The West End of the Well-House"
+aliases = ["west end"]
+description = """
+Beyond the arch the well-house went on, darker and colder still. Here was the Old Well, its hatch also open and an iron ladder going down into blackness; the gang had drawn it out on Wednesday, and it was to be cleaned. Against the wall stood great bins of sawdust, and a stores cupboard with its door ajar. The arch led back east.
+"""
+[rooms.west_end.exits]
+east = { to = "well_house", aliases = ["arch", "well-house"] }
+down = { to = "old_well", aliases = ["old well", "ladder", "well", "hatch"] }
+
+[rooms.straw_loft]
+name = "The Straw Loft"
+aliases = ["straw loft", "loft"]
+description = """
+A loft under the roof, stifling after the cold below, piled to the rafters with trusses of straw for laying between the courses. Dust hung in the light from a little window. The ladder went down.
+"""
+[rooms.straw_loft.exits]
+down = { to = "well_house", aliases = ["ladder", "well-house"] }
+
+[rooms.new_well]
+name = "In the New Well"
+aliases = ["new well", "well"]
+description = """
+I went down the ladder, rung after icy rung, into a great round brick shaft, thirty feet across, and stepped off on to ice. The well was full of it to within a dozen feet of the kerb: great square blocks laid edge to edge like paving, with straw between the layers, and lanterns hung from spikes driven into the brickwork. Round the edge, where square blocks met the round wall, the crescent gaps were packed with sawdust. At the north side the men had dug down through a course of blocks into a pit, and in the pit a well-man stood leaning on his pick. Far above me was the square of the hatch and the crane. The ladder went up.
+"""
+[rooms.new_well.exits]
+up = { to = "well_house", aliases = ["ladder", "well-house", "out"] }
+
+[rooms.old_well]
+name = "At the Bottom of the Old Well"
+aliases = ["old well", "bottom"]
+dark_when = "!has:well_lamp"
+dark_text = "It was black as a mine down there, and bitter cold. I could hear water trickling somewhere below my feet."
+description = """
+Forty feet down, at the bottom of an empty brick shaft that smelt of wet straw and old ice, I stood on a floor of sodden straw and broken blocks, with the melt water trickling away under my feet towards a drain. In the middle of the floor an iron grating covered the sump. The little square of the hatch was very far above me. The ladder went up.
+"""
+[rooms.old_well.exits]
+up = { to = "west_end", aliases = ["ladder", "out"] }
+
+# ================================================================ the wharf
+
+[rooms.wharf]
+name = "The Wharf"
+aliases = ["wharf", "basin"]
+description = """
+The alley came out on a stone wharf along the north wall of the well-house, on the still green water of Battlebridge Basin, with timber yards and coal wharves all round it and the arches of the road bridge at its mouth on the Regent's Canal. A hand-crane stood at the edge. Moored under it lay a narrow-boat with LARK painted on her stern, loaded to the gunwales with straw-covered ice, and a big bargeman in a moleskin waistcoat sat on a bollard watching her. In the wall of the well-house behind me was the outer face of the old loading door. The alley went back to the yard to the southwest.
+"""
+[rooms.wharf.exits]
+southwest = { to = "yard", aliases = ["alley", "yard"] }
+down = { to = "lark", aliases = ["lark", "boat", "narrow-boat", "barge", "aboard"] }
+
+[rooms.lark]
+name = "Aboard the Lark"
+aliases = ["lark", "boat", "narrow-boat"]
+description = """
+I stepped down on to the narrow-boat's counter. Her hold was a long box of ice under a thatch of straw, dripping steadily into the bilge; aft of it was a tiny cabin, its doors open, with a woman's head in a cotton bonnet bent over something inside. The wharf was up the side.
+"""
+[rooms.lark.exits]
+up = { to = "wharf", aliases = ["wharf", "ashore"] }
+in = { to = "lark_cabin", aliases = ["cabin"] }
+
+[rooms.lark_cabin]
+name = "The Lark's Cabin"
+aliases = ["cabin"]
+description = """
+A cabin as small and bright as the inside of a musical box, with painted roses on every panel, lace on the shelf, brass knobs gleaming, and a range no bigger than a hat-box. A bargewoman sat on the side-bed mending a shirt. The doors gave on to the counter.
+"""
+[rooms.lark_cabin.exits]
+out = { to = "lark", aliases = ["counter", "deck"] }

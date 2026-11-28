@@ -1,0 +1,695 @@
+[case]
+id = "icewells"
+title = "The Ice Wells of Battlebridge Basin"
+year = 1883
+order = 90
+start = "road"
+coin_name = "half-crown"
+coin_plural = "half-crowns"
+hint_intro = "I gave Holmes a half-crown. He spun it on his thumb-nail, caught it, and put it away."
+hint_none = "\"You have weighed it all, Watson,\" said Holmes. \"Now strike the balance. ACCUSE, when you are ready.\""
+hint_broke = "I had no half-crown about me. \"Carters drop their money in the oddest places,\" said Holmes. \"Look.\""
+intro = """
+The August of 1883 was the hottest that London had known for years. The pitch boiled in the roadways, the horses dropped in the shafts, and every fishmonger, confectioner and hotel-keeper in the town was crying out for ice; and it was on the hottest afternoon of all, a Thursday, that a note came round to Baker Street from Inspector Athelney Jones.
+
+"Mr Holmes," it ran. "You may remember the cashier of Rusca's, the ice people at Battlebridge Basin, who absconded on Saturday with the week's takings. He has not absconded. He was dug out of their ice well this morning, frozen stiff, with a hole in his head. I have my own ideas, but should be glad of yours, if you care to step round. New Wharf Road, King's Cross. A. Jones."
+
+"Jones always has his own ideas," said Holmes, reaching for his hat, "and they always want company. Come, Watson. There is one place in London today, at least, where it will be cool."
+"""
+intro_note = "[Rusca's yard lies north of New Wharf Road; the dead man's lodgings are along the Caledonian Road, to the east. The Old Well is dark: take a lamp from the well-house. Half-crowns found while exploring buy hints from Holmes with HINT.]"
+
+[verbs]
+lift = ["lift", "raise", "unbar"]
+
+# ================================================================ clues
+
+[clues.found]
+text = "Jones's note: Augustus Tilley, cashier to Rusca & Co., ice merchants of New Wharf Road, said to have absconded on Saturday with the week's takings, was dug out of their ice well on Thursday morning, frozen, with a wound in the head."
+
+[clues.ice_ways]
+text = "Holmes: the well-house is north of the yard (New Well east, Old Well west, straw loft above), the counting-house northwest with the manager over it, the weigh-house west, stables east, cart shed southeast, the wharf northeast. Tilley lodged at No. 31 Caledonian Road; the carters drink at the Lord Raglan. The Old Well is dark."
+
+[clues.jones_case]
+text = "Jones: Tilley paid the men on Saturday and left at 2:15. On Monday the safe was found open and the takings (£212 4s) gone; the manager posted him as an absconder at noon. Found Thursday at 7 a.m. in the New Well. Wells and well-house are locked at night: the foreman's keys and the duplicates in the counting-house. Jones suspects Toller, the bargee, whose freight Tilley had docked."
+
+[clues.surgeon]
+text = "The surgeon: killed by one blow at the left temple with something pointed, into the brain; no fall, no bones broken. Frozen through, so the time of death cannot be told: three days, or six, or between."
+
+[clues.body]
+text = "Tilley's body: a small deep hole at the left temple, as from a spike; no other hurt. Sawdust and straw in his clothes. Purse (11s), watch and keys on him: counting-house door, desk, and the safe. Not robbed."
+
+[clues.scrap]
+text = "In Tilley's waistcoat pocket, a scrap in his hand: \"Sat. 4:15. P's. 4 off, no t.\""
+
+[clues.gammage_found]
+text = "Gammage, well-man: at 7 on Thursday, cutting out Monday's course at the north side, his pick struck a boot in the sawdust gap at the wall. The body lay on the straw on top of Friday's course, packed in sawdust, with Monday's blocks laid over it."
+
+[clues.gammage_monday]
+text = "Gammage: on Monday (7 to 11) the gang laid the Lark's cargo over Friday's course. The gaps at the north wall were packed already: often so after returns, when broken ice and sawdust go down with them."
+
+[clues.pit]
+text = "The pit in the New Well: the body lay in the crescent gap between the square blocks and the round wall, on the straw of the course beneath, packed in sawdust, the next course laid over it."
+
+[clues.well_book]
+text = "The well book: course 7 laid Friday 10 Aug, 2 to 4 p.m. (Teal); course 8 Monday 13th, 7 to 11 a.m. (Lark); course 9 Tuesday 14th (Teal); drawing begun Wednesday. Returns put down by crane on Saturday 11th: No. 3, 4 blocks; No. 5, none; No. 9, 2 blocks; No. 7, 2 blocks. Signed J.W."
+
+[clues.wastage]
+text = "The wastage book: since June a third of all the ice laid in has been written off as melted. Each week signed \"Examined, H.G.\""
+
+[clues.chute]
+text = "The old loading door from the well-house to the wharf is barred inside, with a dusty spider's web unbroken across the bar; it has not been opened in weeks, and has no handle outside."
+
+[clues.weigh_book]
+text = "The weigh book, Saturday 11th, returns (gross less tare, credited to the carter): No. 3 in 6:05 (D.F.), 2 cwt 3 qr 4 lb; No. 5 in 6:10 (H.O.), nil; No. 9 in 6:20 (W.P.), 1 cwt 2 qr 0 lb; No. 7 in 6:35 (J.W.), 3 cwt 0 qr 6 lb."
+
+[clues.chalk_weights]
+text = "Chalked in the weigh-house, weighed on the bridge New Year's Day: A.T. (in his coat) 12 st 4 lb; J.W. 13 st 1 lb; H.G. 15 st 9 lb; P.L. 9 st 12 lb; A.S. 6 st 11 lb. Table: 14 lb a stone, 28 lb a quarter, 4 quarters (112 lb) a hundredweight."
+
+[clues.sutch_saturday]
+text = "Sutch, weigh-boy: Tilley went out of the gate on foot at 2:15 towards the Caledonian Road. Carts out at 2:30, Wragg driving No. 7 as Bassett was stopped. No. 7 came home last at 6:35, Wragg driving alone, a tarpaulin over the returns. Wragg said he would see the returns down himself; Sutch went home at 6:45."
+
+[clues.wragg_story]
+text = "Wragg, foreman: drove No. 7's round himself on Saturday, 2:30 to 6:30; saw the returns weighed and lowered into the New Well, locked hatch and house, and was home in Somers Town by seven. Never saw Tilley after the pay table."
+
+[clues.wragg_hatch]
+text = "Wragg: one well filling while the other is drawn; a course to each barge-load, straw between, gaps at the wall packed with sawdust. Carts' returns go down into the filling well by crane in the evening. Hatches padlocked and the house locked at night: his keys, and the duplicates in the counting-house."
+
+[clues.lamb_saturday]
+text = "Lamb, junior clerk: on Saturday Tilley sealed the takings (£212 4s) in the bank bag and locked it in the safe at 1:30, pocketing his keys; left at 2:15 'to see a customer' and never went to the safe again. Lamb left at 2:30 for cricket at Highbury Fields (batted at five; supper after)."
+
+[clues.lamb_monday]
+text = "Lamb: on Monday he came in at 8:30 to find Mr Gilsland there before him, which he never is, and the safe open and empty. Gilsland said Tilley had bolted."
+
+[clues.lamb_keys]
+text = "Lamb: two safe keys only, Tilley's and Mr Gilsland's. Counting-house door: Tilley, Gilsland and Lamb. Duplicate well keys on the board."
+
+[clues.safe]
+text = "The safe: no mark of a tool. Whoever emptied it used a key."
+
+[clues.key_board]
+text = "In the counting-house, duplicate keys to the well-house door and both hatches hang on a board; the counting-house has its own lock."
+
+[clues.round_book]
+text = "The round book: No. 7 (Caledonian Road and Barnsbury) calls at the Lord Raglan at 3, Barnsbury dairies, Pratt the fishmonger in Copenhagen Street about 4, Caledonian Market taverns, and comes home by the canal towpath. No other round has a customer beginning with P."
+
+[clues.pay_sheet]
+text = "Saturday's pay sheet, paid at one, initialled A.T.: Bassett, carter of No. 7, commission stopped, tickets short."
+
+[clues.new_hook]
+text = "In the cart shed, No. 7's ice-hook is brand new, never used on ice; every other cart's is old and worn."
+
+[clues.stores_book]
+text = "The stores book: Monday 13 Aug, one new ice-hook to No. 7 cart, J.W."
+
+[clues.old_hook]
+text = "At the bottom of the Old Well, in the straw and sawdust washed against the sump grating: an old ice-hook, a dark crust in the angle of the spike, three nicks filed on the shank."
+
+[clues.hook_owner]
+text = "Bassett knows the old ice-hook: his own three nicks. It is No. 7's hook."
+
+[clues.bassett_story]
+text = "Bassett: his commission was stopped at the pay table; Wragg took No. 7 and the round himself. Bassett drank in the Lord Raglan from 1:30 till eleven."
+
+[clues.bassett_cart]
+text = "Bassett: he had No. 7 back on Tuesday with a new hook on it. His old one had his mark filed on it. Wragg says it was lost on the round."
+
+[clues.bassett_nights]
+text = "Bassett, shown Tilley's copybook: on Tuesday and Friday nights at two he carted loads from the wells to Billingsgate for Wragg, 5s a night; Wragg loaded them himself. By day he left blocks off the tickets for Wragg to collect on."
+
+[clues.ruddle_bassett]
+text = "Ruddle, landlord: Bassett sat in the Raglan from 1:30 till eleven, except twenty minutes out the back about five. Rusca's ice came at three, Wragg driving No. 7."
+
+[clues.ruddle_toller]
+text = "Ruddle: Toller was not in the Raglan on Saturday."
+
+[clues.gilsland_saturday]
+text = "Mr Gilsland, manager: left the yard at three on Saturday; home to Highbury New Park; guests to dinner at seven."
+
+[clues.gilsland_monday]
+text = "Mr Gilsland: says he came in at 8:30 on Monday and found the safe open and empty; went to the police at noon."
+
+[clues.receipt]
+text = "In Mr Gilsland's overcoat: Crellin's Loan Office, Pentonville Road, received of Mr H. Gilsland £150 in gold, in full discharge, Monday 13 August, 10 a.m."
+
+[clues.rennie_saturday]
+text = "Rennie, horse-keeper: the yard was quiet by seven on Saturday, but there was a light in the well-house at nine, gone by ten."
+
+[clues.rennie_monday]
+text = "Rennie: on Monday Mr Gilsland came in at 7:30, never before nine as a rule, and went straight into the counting-house alone."
+
+[clues.toller_saturday]
+text = "Toller, bargee: lay at the wharf Saturday to Monday; says he was aboard all Saturday evening. Saw No. 7 come home last at half past six, the foreman alone, a tarpaulin over her."
+
+[clues.toller_ice]
+text = "Toller: a Norway block is a hundredweight; a block out all day on a cart comes home about three-quarters. A close brick well loses a tenth in a season, and that is a bad one; a third is thieving."
+
+[clues.toller_docked]
+text = "Toller: Tilley docked three tons from his freight for short delivery."
+
+[clues.toller_admits]
+text = "Toller, shown Tilley's copybook: on Saturday from five to half past six he was selling two tons off the Lark at the coal wharf by the road bridge; walking back along the towpath as No. 7 came in."
+
+[clues.martha]
+text = "Mrs Toller: Reuben went ashore about five 'to the Raglan', back at half past six."
+
+[clues.landlady]
+text = "Mrs Gorringe: Tilley wrote up his books, the firm's and his own, every night; lately went out late and came home with wet boots, on 'the firm's business'. He weighed twelve stone four. He said he would be home to tea at six on Saturday, and never came."
+
+[clues.tilley_book]
+text = "Tilley's copybook, WELLS: his own night soundings of the New Well show 15 or 16 inches of ice gone between 11 p.m. and 5 a.m. on Tuesday and Friday nights with no carts out. 'No. 7 delivers more than it tickets.' 'Is G. in it? He signs the wastage.' 'Toller short 3 tons: docked.' 'Young L.: betting slips.' Last: 'Stop Bassett's commission tomorrow. Sat.: see for myself.'"
+
+# ================================================================ actions
+
+[[actions]]
+id = "bar"
+verb = ["lift", "open", "take", "use"]
+target = "loading_door"
+text = "I left the bar where it lay. The spider had kept a better watch on that door than anyone in the yard, and I did not mean to dismiss him."
+
+[[actions]]
+id = "lift_body"
+verb = ["take", "use", "lift"]
+target = "body"
+text = "He was past my help, and Jones would not have thanked me."
+
+# ================================================================ hints
+
+[[hints]]
+id = "ways"
+done = "clue:ice_ways"
+texts = [ "\"Learn the lie of the yard before you go poking about it, Watson.\"" ]
+
+[[hints.parts]]
+done = "clue:ice_ways"
+text = "Go NORTH through the gates into the yard, TALK TO HOLMES and ASK HIM ABOUT THE YARD."
+
+[[hints]]
+id = "jones"
+done = ["clue:jones_case", "clue:surgeon", "clue:body"]
+texts = [ "\"Jones has had a morning's start of you, Watson, and you are the doctor. Begin where he began.\"" ]
+
+[[hints.parts]]
+done = "clue:jones_case"
+text = "In the well-house (NORTH from the yard), TALK TO JONES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:surgeon"
+text = "Ask Jones ABOUT THE SURGEON."
+
+[[hints.parts]]
+done = "clue:body"
+text = "In the well-house, EXAMINE THE SHEET on the trestles."
+
+[[hints]]
+id = "scrap"
+when = "clue:body"
+done = "clue:scrap"
+texts = [
+  "\"A man as exact as Tilley does not go out without writing something down. Did he carry nothing else?\"",
+  "\"In the well-house, TAKE THE SCRAP from his waistcoat pocket and EXAMINE it.\"",
+]
+
+[[hints]]
+id = "found"
+done = ["clue:gammage_found", "clue:gammage_monday", "clue:pit"]
+texts = [ "\"He was found somewhere this morning, Watson, by somebody. Begin there.\"" ]
+
+[[hints.parts]]
+done = "clue:gammage_found"
+text = "Go DOWN into the New Well from the well-house, TALK TO GAMMAGE and ASK HIM ABOUT THIS MORNING."
+
+[[hints.parts]]
+done = "clue:gammage_monday"
+text = "Ask Gammage ABOUT MONDAY."
+
+[[hints.parts]]
+done = "clue:pit"
+text = "In the New Well, EXAMINE THE PIT."
+
+[[hints]]
+id = "wellbook"
+done = ["clue:well_book", "clue:wragg_hatch"]
+texts = [ "\"Learn how those wells are worked, Watson, and how the work is written down.\"" ]
+
+[[hints.parts]]
+done = "clue:well_book"
+text = "In the well-house, EXAMINE THE WELL BOOK on the foreman's desk."
+
+[[hints.parts]]
+done = "clue:wragg_hatch"
+text = "Go WEST through the arch, TALK TO WRAGG and ASK HIM ABOUT THE WELLS."
+
+[[hints]]
+id = "saturday"
+done = ["clue:lamb_saturday", "clue:sutch_saturday", "clue:wragg_story"]
+texts = [ "\"Saturday, Watson: who saw Tilley go, and where everybody went after.\"" ]
+
+[[hints.parts]]
+done = "clue:lamb_saturday"
+text = "In the counting-house (NORTHWEST from the yard), TALK TO LAMB and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:sutch_saturday"
+text = "In the weigh-house (WEST from the yard), TALK TO SUTCH and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:wragg_story"
+text = "At the west end of the well-house, ASK WRAGG ABOUT SATURDAY."
+
+[[hints]]
+id = "lodgings"
+done = ["clue:landlady", "clue:tilley_book"]
+texts = [ "\"Where did a man so exact keep his own accounts? Not at the yard, I think.\"" ]
+
+[[hints.parts]]
+done = "clue:landlady"
+text = "Go EAST along New Wharf Road, EAST again into No. 31, TALK TO MRS GORRINGE and ASK HER ABOUT MR TILLEY."
+
+[[hints.parts]]
+done = "clue:tilley_book"
+text = "Go UP to his room, EXAMINE THE TABLE, TAKE THE COPYBOOK and EXAMINE it."
+
+[[hints]]
+id = "rounds"
+when = "clue:scrap"
+done = ["clue:round_book", "clue:pay_sheet"]
+texts = [ "\"'P's', Watson. A man who writes 'P's' expects to know what he meant. The firm keeps a book of where its carts call.\"" ]
+
+[[hints.parts]]
+done = "clue:round_book"
+text = "In the counting-house, EXAMINE THE SHELF and then THE ROUND BOOK."
+
+[[hints.parts]]
+done = "clue:pay_sheet"
+text = "In the counting-house, EXAMINE THE PAY SHEET."
+
+[[hints]]
+id = "weigh"
+done = "clue:weigh_book"
+texts = [
+  "\"In this yard everything that comes and goes is weighed, Watson. Look at what was weighed on Saturday.\"",
+  "\"In the weigh-house (WEST from the yard), EXAMINE THE WEIGH BOOK.\"",
+]
+
+[[hints]]
+id = "chalk"
+when = "clue:weigh_book"
+done = "clue:chalk_weights"
+texts = [
+  "\"Weights in hundredweights and quarters, Watson, and men in stones. That boy's wall has more on it than tallies.\"",
+  "\"In the weigh-house, EXAMINE THE CHALK MARKS.\"",
+]
+
+[[hints]]
+id = "blocks"
+when = ["clue:weigh_book", "clue:well_book"]
+done = "clue:toller_ice"
+texts = [
+  "\"You have the weight of what came home, and the number of blocks that went down. What does a block weigh, Watson, after a day on a cart? Ask a man who carries them for his living.\"",
+  "\"On the wharf (NORTHEAST from the yard), TALK TO TOLLER and ASK HIM ABOUT THE ICE.\"",
+]
+
+[[hints]]
+id = "bassett"
+done = ["clue:bassett_story", "clue:bassett_cart", "clue:ruddle_bassett"]
+texts = [ "\"The carter whose money was stopped will be where carters go when they have no money left. Hear him out, and whoever saw him.\"" ]
+
+[[hints.parts]]
+done = "clue:bassett_story"
+text = "In the Lord Raglan (NORTH off the Caledonian Road), TALK TO BASSETT and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:bassett_cart"
+text = "Ask Bassett ABOUT HIS CART."
+
+[[hints.parts]]
+done = "clue:ruddle_bassett"
+text = "TALK TO RUDDLE and ASK HIM ABOUT SATURDAY."
+
+[[hints]]
+id = "carts"
+done = "clue:new_hook"
+texts = [
+  "\"The carts are in the shed. Look them over: what is on each, and what is different on one.\"",
+  "\"In the cart shed (SOUTHEAST from the yard), EXAMINE THE CARTS and then NO. 7.\"",
+]
+
+[[hints]]
+id = "stores"
+when = "clue:new_hook"
+done = "clue:stores_book"
+texts = [
+  "\"A new hook comes out of a stores cupboard, and a well-kept yard writes down what comes out.\"",
+  "\"At the west end of the well-house, EXAMINE THE STORES CUPBOARD and the STORES BOOK.\"",
+]
+
+[[hints]]
+id = "oldwell"
+when = "clue:surgeon"
+done = "clue:old_hook"
+texts = [
+  "\"Something pointed killed him. Nobody keeps such a thing about him afterwards. There is a well in that house that was drawn out yesterday, and what was in its gaps went down with the last of the ice.\"",
+  "\"Take a WELL-LAMP from the well-house, go WEST and DOWN into the Old Well, EXAMINE THE GRATING, TAKE THE ICE-HOOK and EXAMINE it.\"",
+]
+
+[[hints]]
+id = "hookowner"
+when = "clue:old_hook"
+done = "clue:hook_owner"
+texts = [
+  "\"Whose mark is three nicks? A carter knows his own tackle as a shepherd knows his sheep.\"",
+  "\"In the Lord Raglan, SHOW THE ICE-HOOK TO BASSETT.\"",
+]
+
+[[hints]]
+id = "nights"
+when = ["clue:tilley_book", "clue:bassett_story"]
+done = "clue:bassett_nights"
+texts = [
+  "\"Tilley wrote that No. 7 delivers more than it tickets. No. 7 is Bassett's cart. Let Bassett read what Tilley wrote.\"",
+  "\"In the Lord Raglan, SHOW THE COPYBOOK TO BASSETT.\"",
+]
+
+[[hints]]
+id = "toller"
+done = ["clue:toller_saturday", "clue:toller_docked", "clue:martha", "clue:ruddle_toller"]
+texts = [ "\"Jones has his bargee. Hear the bargee, and his wife, and see whether they agree with each other and with the Raglan.\"" ]
+
+[[hints.parts]]
+done = "clue:toller_saturday"
+text = "On the wharf, TALK TO TOLLER and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:toller_docked"
+text = "Ask Toller ABOUT MR TILLEY."
+
+[[hints.parts]]
+done = "clue:martha"
+text = "Go DOWN to the Lark and IN to her cabin; TALK TO MRS TOLLER and ASK HER ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:ruddle_toller"
+text = "In the Lord Raglan, ASK RUDDLE ABOUT TOLLER."
+
+[[hints]]
+id = "tolleradmits"
+when = ["clue:tilley_book", "clue:ruddle_toller"]
+done = "clue:toller_admits"
+texts = [
+  "\"Toller was not where he says he was. Tilley knew something of Toller's business. Let Toller see that Tilley knew it.\"",
+  "\"On the wharf, SHOW THE COPYBOOK TO TOLLER.\"",
+]
+
+[[hints]]
+id = "takings"
+when = "clue:jones_case"
+done = ["clue:lamb_monday", "clue:lamb_keys", "clue:gilsland_monday", "clue:rennie_monday", "clue:safe"]
+texts = [ "\"The takings went out of a safe that was not forced, and only two keys open it. One of them was in a dead man's pocket.\"" ]
+
+[[hints.parts]]
+done = "clue:safe"
+text = "In the counting-house, EXAMINE THE SAFE."
+
+[[hints.parts]]
+done = "clue:lamb_keys"
+text = "Ask Lamb ABOUT THE KEYS."
+
+[[hints.parts]]
+done = "clue:lamb_monday"
+text = "Ask Lamb ABOUT MONDAY."
+
+[[hints.parts]]
+done = "clue:gilsland_monday"
+text = "Go UP to the manager's room, TALK TO MR GILSLAND and ASK HIM ABOUT MONDAY."
+
+[[hints.parts]]
+done = "clue:rennie_monday"
+text = "In the stables (EAST from the yard), TALK TO RENNIE and ASK HIM ABOUT MONDAY MORNING."
+
+[[hints]]
+id = "receipt"
+when = ["clue:lamb_monday", "clue:rennie_monday"]
+done = "clue:receipt"
+texts = [
+  "\"A man who comes in early, alone, to a safe he has a key to, has generally somewhere to take what he finds. Where did Mr Gilsland go on Monday morning?\"",
+  "\"In the manager's room, EXAMINE THE OVERCOAT on the peg, TAKE THE FOLDED PAPER and EXAMINE it.\"",
+]
+
+[[hints]]
+id = "loose_ends"
+done = ["clue:wastage", "clue:chute", "clue:rennie_saturday", "clue:gilsland_saturday", "clue:key_board"]
+texts = [ "\"There are things about that yard you have walked past, Watson. Walk it again, and leave nothing unlooked at and nobody unasked.\"" ]
+
+[[hints.parts]]
+done = "clue:wastage"
+text = "In the well-house, EXAMINE THE WASTAGE BOOK."
+
+[[hints.parts]]
+done = "clue:chute"
+text = "In the well-house, EXAMINE THE LOADING DOOR."
+
+[[hints.parts]]
+done = "clue:rennie_saturday"
+text = "In the stables, ASK RENNIE ABOUT SATURDAY NIGHT."
+
+[[hints.parts]]
+done = "clue:gilsland_saturday"
+text = "In the manager's room, ASK MR GILSLAND ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:key_board"
+text = "In the counting-house, EXAMINE THE BOARD OF KEYS."
+
+[[hints]]
+id = "reckoning"
+texts = [
+  "\"Six questions, Watson, and none answers another. When was he last alive, and when was he dead? Where was he killed, and how did he come into the well? Why? And who emptied the safe, which is a different question from who killed him.\"",
+  "\"At 4:15 he was at Pratt's, on No. 7's round, watching four blocks go off without a ticket. No. 7 came home at 6:35 and was credited three hundredweight and six pounds of returns, but only two blocks went down the well, which after a day on the cart weigh a hundredweight and a half between them. The rest is twelve stone six. His keys, with the safe key, were in his pocket all the while.\"",
+  "\"Wragg drove No. 7 on Saturday, and was alone with the returns. He killed Tilley on the round with No. 7's own hook, which is in the Old Well, brought him home among the returns, lowered him with them, and packed him into the gap at the wall, because Tilley had found him selling the firm's ice by night and writing it off as melted. Mr Gilsland only robbed the safe, on Monday morning, to pay Crellin. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "accuse"
+intro = "I came out of the cold of the well-house into the glare of the yard, and found Holmes sitting on the edge of the horse-trough, with his hat over his eyes. \"Well, Watson?\" said he."
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Augustus Tilley?"
+options = [
+  { id = "nobody", label = "Nobody: he fell into the well" },
+  { id = "bassett", label = "Ned Bassett, the carter", when = "met:bassett" },
+  { id = "toller", label = "Reuben Toller, the bargeman", when = "met:toller" },
+  { id = "gilsland", label = "Mr Gilsland, the manager", when = "met:gilsland" },
+  { id = "lamb", label = "Percy Lamb, the junior clerk", when = "met:lamb" },
+  { id = "wragg", label = "Jonas Wragg, the foreman", when = "met:wragg" },
+  { id = "rennie", label = "Jem Rennie, the horse-keeper", when = "met:rennie" },
+]
+
+[[final.questions]]
+id = "when"
+prompt = "When was he killed?"
+options = [
+  { id = "friday", label = "On Friday night" },
+  { id = "afternoon", label = "On Saturday afternoon, after 4:15 and before No. 7 came home at 6:35", when = "clue:scrap" },
+  { id = "night", label = "On Saturday night, after the yard was shut", when = "clue:rennie_saturday|clue:wragg_story" },
+  { id = "sunday", label = "On Sunday", when = "clue:jones_case" },
+  { id = "monday", label = "Early on Monday, before the new course went in", when = "clue:well_book|clue:gammage_monday" },
+]
+
+[[final.questions]]
+id = "where"
+prompt = "Where was he killed?"
+options = [
+  { id = "well", label = "In the New Well itself" },
+  { id = "counting", label = "In the counting-house, at the safe", when = "visited:counting_house" },
+  { id = "wharf", label = "On the wharf, by the barge", when = "visited:wharf" },
+  { id = "round", label = "Out on No. 7's round, away from the yard", when = "clue:scrap|clue:round_book" },
+]
+
+[[final.questions]]
+id = "how"
+prompt = "How did he come into the well?"
+options = [
+  { id = "hatch", label = "Thrown down the New Well hatch in the night" },
+  { id = "door", label = "Through the old loading door from the wharf", when = "visited:wharf|clue:chute" },
+  { id = "monday", label = "Laid in the gap on Monday morning, as the new course went in", when = "clue:gammage_monday" },
+  { id = "returns", label = "Brought home on No. 7 among its returns, lowered with them, and packed into the gap at the wall", when = "clue:weigh_book" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why was he killed?"
+options = [
+  { id = "robbery", label = "For the week's takings" },
+  { id = "freight", label = "Over the freight he had docked the bargeman", when = "clue:toller_docked|clue:tilley_book" },
+  { id = "betting", label = "Over the junior clerk's betting", when = "clue:tilley_book" },
+  { id = "stopped", label = "For stopping a carter's commission", when = "clue:pay_sheet|clue:bassett_story" },
+  { id = "nightsale", label = "He had found that ice written off as melted was being sold by night", when = "clue:tilley_book|clue:bassett_nights" },
+]
+
+[[final.questions]]
+id = "takings"
+prompt = "Who took the takings from the safe?"
+options = [
+  { id = "tilley", label = "Tilley himself, before he went" },
+  { id = "murderer", label = "His murderer, with his keys", when = "clue:jones_case" },
+  { id = "gilsland", label = "Mr Gilsland, on Monday morning", when = "met:gilsland" },
+  { id = "lamb", label = "Percy Lamb", when = "met:lamb" },
+]
+
+[final.solution]
+who = "wragg"
+when = "afternoon"
+where = "round"
+how = "returns"
+why = "nightsale"
+takings = "gilsland"
+
+[[final.wrong]]
+answers = { who = "nobody" }
+ending = "accident"
+
+[[final.wrong]]
+answers = { who = "bassett" }
+ending = "bassett_taken"
+
+[[final.wrong]]
+answers = { who = "toller" }
+ending = "toller_taken"
+
+[[final.wrong]]
+answers = { who = "gilsland" }
+ending = "gilsland_taken"
+
+[[final.wrong]]
+answers = { who = "lamb" }
+ending = "lamb_taken"
+
+[[final.wrong]]
+answers = { who = "rennie" }
+ending = "rennie_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "Twelve Stone Six"
+text = """
+"Everything in that yard is weighed, Holmes," said I, "and it was the weighing that told me. He was alive at a quarter past four on Saturday. He was at Pratt's in Copenhagen Street, on No. 7's round, watching four blocks go off the cart without a ticket; he wrote it down, and the paper was in his waistcoat pocket when they dug him out. He had been following that cart, because he had found out what No. 7 was used for.
+
+"No. 7 came home at twenty-five to seven, last of the carts, with Wragg driving it alone and a tarpaulin over the returns. The boy weighed it and credited three hundredweight and six pounds of returns. But only two blocks went down the well from No. 7 that night: the foreman's own book says so. Two blocks after a day's round in this heat weigh a hundredweight and a half between them, by Toller's reckoning and by the carts that came home before him. The rest, a hundredweight and a half and six pounds, is twelve stone six; and Tilley weighed twelve stone four in his coat on that same weighbridge on New Year's Day. He came home on No. 7, under the tarpaulin.
+
+"He was killed on the round, with the cart's own ice-hook; it is the only wound on him, a spike in the temple. Wragg let the boy go, lowered the two blocks and the body into the New Well by the crane, went down, and packed him into the gap at the north wall on top of Friday's course, where the gang would lay Monday's course over him without a thought; then he pushed the hook down into the sawdust of the Old Well, which was being drawn. Rennie saw his light at nine; he says he was home by seven. On Monday he gave No. 7 a new hook out of stores. The old one, with Bassett's three nicks on it, is in my pocket.
+
+"Why? Because Tilley had sounded the New Well himself, at night, and found it losing sixteen inches between eleven and five with no carts out; and Wragg was writing it off as wastage, a third of everything, while Bassett carted it to Billingsgate twice a week at two in the morning on Wragg's orders. Tilley was going to stop it, and Wragg stopped him.
+
+"And the takings had nothing to do with it. They were in the safe, sealed, when Tilley went out, and his own key was in his pocket under the ice all the week. There was one other key. Mr Gilsland came in at half past seven on Monday, alone, two hours before his time, and at ten o'clock he paid Crellin's Loan Office a hundred and fifty pounds in gold."
+
+Holmes took his hat off his eyes.
+
+"Excellent, Watson. Jones has been looking for a bargee all day," said he, "because a bargee is a rough sort of man. He might have saved himself the trouble by looking at the weighbridge. Of all the instruments in that yard it is the only one with no motive to lie."
+
+Jonas Wragg was taken that evening at his house in Somers Town, and in his kitchen copper they found the cinders of a pocket-book. He was hanged at Newgate in November. Mr Gilsland left the firm, and the country, before the police called a second time. Signor Rusca came home from the Ticino in September, and found his wells a third fuller than his books.
+"""
+
+[endings.wrong_tale]
+title = "Off the Ticket"
+text = """
+I told Holmes my story, and the name in it, and he heard me out with his hat over his eyes.
+
+"You have the right man, Watson," said he, "and you have built him a gallows out of matchwood. A counsel will push it over with one finger, and him with it, out of the dock. When, where, how, why, and the takings besides: every part must bear weight, or none of it will."
+
+He was right. The foreman was charged and acquitted at the Old Bailey; the defence made great play with the empty safe, and the jury went home believing that a cashier who robs his employers will come to a bad end by somebody's hand. Rusca's wells went on losing a third of their ice every summer for years.
+"""
+
+[endings.accident]
+title = "Misadventure"
+text = """
+"He fell," I said. "He went down in the dark on some errand of his own, and fell, and was covered over."
+
+"And packed himself in sawdust," said Holmes, "and laid a course of ice over himself, and put a hole in his own temple with a spike?" But it was the inquest's verdict, near enough: found dead, by what means no evidence to show. The cashier who had robbed the safe was buried quietly, still a thief in the eyes of the yard.
+"""
+
+[endings.bassett_taken]
+title = "Commission Stopped"
+text = """
+"Bassett," said I. "Tilley stopped his money in front of the whole yard, and it was his hook."
+
+"It was his hook," said Holmes, "on his cart, which he had not got. He was on Ruddle's settle all the afternoon, Watson, with half Caledonian Road for witnesses, while somebody else drove his cart round Barnsbury." Bassett was held a week and let go, and never got another place in the ice trade. The man who did it gave evidence against him at the police court, slowly and heavily, with his hat in his hands.
+"""
+
+[endings.toller_taken]
+title = "A Rough Sort of Man"
+text = """
+"Toller," I said. "He lied about Saturday evening, and Tilley had docked his freight."
+
+Jones was delighted. Toller's lie turned out to be about two tons of ice sold under a bridge; but by then the newspapers had him, and a bargee with a black beard is a very satisfactory murderer to a jury. He was acquitted at the Old Bailey, on the evidence of a coal-merchant's ice-room, and the case was never closed.
+"""
+
+[endings.gilsland_taken]
+title = "Full Discharge"
+text = """
+"Gilsland," I said. "He had a key to the safe, he lied about Monday, and he paid a moneylender in gold the same morning."
+
+"He did every one of those things," said Holmes, "and every one of them is about the safe. Who emptied the safe and who killed the cashier are two questions, Watson." Gilsland was convicted of the theft and served three years. The murder charge failed, and the man who had done it went on writing a third of Rusca's ice off as melted until the firm changed hands.
+"""
+
+[endings.lamb_taken]
+title = "Betting Slips"
+text = """
+"Lamb," I said. "Tilley had found him out in his betting, and he had a key to the counting-house."
+
+"And was bowled for eleven on Highbury Fields at a quarter past five, before twenty witnesses in flannels," said Holmes. Lamb was released the next day, and lost his place for the betting. Nobody was ever hanged for Augustus Tilley.
+"""
+
+[endings.rennie_taken]
+title = "The Light in the Well-House"
+text = """
+"Rennie," I said. "He was alone in the yard all night, and he says he saw a light."
+
+"He saw a light," said Holmes, "and was good enough to tell us so. Murderers are seldom so obliging." The old man was held two nights, and his horses fretted for him. The case was never closed.
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "n", "talk to holmes", "ask holmes about the yard", "ask holmes about the case",
+  "examine weighbridge", "examine horse-trough", "take half-crown",
+  "w", "talk to sutch", "ask sutch about saturday", "ask sutch about the book", "ask sutch about the chalk",
+  "examine weigh book", "examine chalk marks", "e",
+  "e", "talk to rennie", "ask rennie about saturday night", "ask rennie about monday morning",
+  "examine manger", "take half-crown", "w",
+  "se", "examine carts", "take half-crown", "examine no. 7", "nw",
+  "nw", "talk to lamb", "ask lamb about saturday", "ask lamb about monday", "ask lamb about the keys",
+  "examine safe", "examine board of keys", "examine shelf", "examine round book", "examine pay sheet",
+  "up", "talk to gilsland", "ask gilsland about saturday", "ask gilsland about monday", "ask gilsland about the business",
+  "examine roll-top desk", "examine overcoat", "take folded paper", "examine folded paper", "down", "se",
+  "n", "talk to jones", "ask jones about the case", "ask jones about the surgeon",
+  "examine sheet", "take scrap", "examine scrap", "examine crane", "examine kerb", "examine loading door",
+  "examine foreman's desk", "examine well book", "examine wastage book", "take well-lamp",
+  "down", "talk to gammage", "ask gammage about this morning", "ask gammage about monday",
+  "examine pit", "examine sawdust", "take half-crown", "examine ice", "up",
+  "up", "examine straw", "take half-crown", "down",
+  "w", "talk to wragg", "ask wragg about saturday", "ask wragg about the wells", "ask wragg about the melt",
+  "ask wragg about mr tilley", "examine bins", "examine stores cupboard", "examine stores book",
+  "down", "examine grating", "take ice-hook", "examine ice-hook", "take half-crown", "up", "e", "s",
+  "ne", "talk to toller", "ask toller about saturday", "ask toller about the ice", "ask toller about mr tilley",
+  "examine hand-crane", "examine loading door", "examine basin",
+  "down", "examine hold", "take half-crown", "in", "talk to mrs toller", "ask mrs toller about saturday",
+  "examine roses", "out", "up", "sw",
+  "s", "e", "examine card", "e", "talk to mrs gorringe", "ask mrs gorringe about mr tilley",
+  "ask mrs gorringe about saturday", "up", "examine table", "take copybook", "examine copybook", "down", "w",
+  "n", "talk to ruddle", "ask ruddle about saturday", "ask ruddle about toller", "examine slate",
+  "examine settle", "take half-crown", "talk to bassett", "ask bassett about saturday", "ask bassett about my cart",
+  "ask bassett about mr tilley", "show ice-hook to bassett", "show copybook to bassett", "s", "w",
+  "n", "ne", "show copybook to toller", "sw",
+  "hint", "y", "hint", "y", "hint", "y",
+  "accuse", "wragg", "afternoon", "round", "returns", "sold by night", "gilsland", "y",
+]
+wrong_path = [
+  "accuse", "nobody", "friday", "well", "hatch", "takings", "tilley", "y", "",
+]

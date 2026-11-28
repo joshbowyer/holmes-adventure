@@ -6,6 +6,8 @@ so a case can override anything (a locked drawer, a dark cellar, a special verb)
 
 from __future__ import annotations
 
+import re
+
 from holmes.engine import saves
 from holmes.engine.conditions import check, split_term
 from holmes.engine.hints import give_hint
@@ -207,7 +209,9 @@ class Game:
         words = phrase.replace("-", " ").split()
         exact, partial = [], []
         for tid in candidates:
-            names = self.story.names_for(tid)
+            # names are read as the parser reads a typed line: "No. 7" is "no 7"
+            names = [" ".join(re.sub(r"[^\w\s'?-]", " ", n).split())
+                     for n in self.story.names_for(tid)]
             if phrase in names:
                 exact.append(tid)
                 continue
