@@ -114,6 +114,9 @@ must never learn it outside the game.
   `confidant = true` character (Holmes, the police), at no cost in turns, unless that
   show has effects. Withhold it from everyone, not only the person it damns, so the
   refusal itself is no tell. Use sparingly; the validator flags dead show replies.
+  The user prefers **ambiguity to misdirection** here (2026-11-28): a held-back show that
+  leaves doubt beats a loud reaction meant to point the wrong way. Don't use character
+  reactions as misdirection; let the evidence carry it.
 - **Wrong final answer:** the player sees that answer's bad ending in full, then may resume
   the case and try again. Wrong attempts are counted and shown on the case-closed screen.
 - **Accusing is never blocked** (user, 2026-11-27): ACCUSE works from the first turn, so a
