@@ -337,7 +337,12 @@ Exploration premises:
     finished 2026-11-28: "very good". The user liked that almost everybody seemed
     suspicious about something, liked the second, separate crime (a red-herring crime
     with its own question), and could not narrow it to the culprit until the end.
-    **This is the model to follow.**).
+    **Take the principle, not the template** (user, 2026-11-28): uncertainty is good,
+    and it should be hard to narrow it down to anyone until the end. Don't make every
+    case "many suspicious people plus a second crime", or it becomes predictable. Vary
+    the source of doubt: someone being framed, people who plotted something but never
+    carried it out, a second crime sometimes, honest people with embarrassing secrets,
+    and so on).
     And `sunprints` (deduction 6, The Sun Prints, 1888, 16 rooms, 12 people, 39 clues,
     8 crowns; first `shadows` case: `final.shadows` has `plates` {pid: {deal, label,
     noted}}, `answer` {pid: "3:05" | "another day"}, `tolerance` (minutes), and
