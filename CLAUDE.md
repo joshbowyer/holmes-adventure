@@ -103,6 +103,11 @@ must never learn it outside the game.
   must really work as typed; ASK HIM / ASK HER reach the one person present or the
   last one spoken to. Secret cheat word `persianslipper` (typed alone, spaces/case ignored) grants one
   coin of the current case's coinage, free of time; not listed in HELP (user, 2026-11-26).
+- **Never only two real suspects** (user, 2026-11-28, on the Margaret Ainsley): with two
+  plausible culprits one piece of evidence settles it, which is too binary. Every case
+  needs at least four or five people with a believable motive, opportunity and a hole in
+  their story, and no single find should eliminate all but one; the field should narrow
+  in stages as the chains come together.
 - **No telling reactions for free** (user, 2026-11-28): a SHOW reply that all but names
   the answer, yet logs nothing and changes nothing, is just a spoiler. Mark such evidence
   `withhold = true` on the item: Watson then thinks better of showing it to anyone but a
