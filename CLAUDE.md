@@ -337,7 +337,15 @@ Exploration premises:
     finished 2026-11-28: "very good". The user liked that almost everybody seemed
     suspicious about something, liked the second, separate crime (a red-herring crime
     with its own question), and could not narrow it to the culprit until the end.
-    **This is the model to follow.**). Item names are now matched as the parser reads a typed line, so
+    **This is the model to follow.**).
+    And `sunprints` (deduction 6, The Sun Prints, 1888, 16 rooms, 12 people, 39 clues,
+    8 crowns; first `shadows` case: `final.shadows` has `plates` {pid: {deal, label,
+    noted}}, `answer` {pid: "3:05" | "another day"}, `tolerance` (minutes), and
+    `wrong_ending`/`incomplete_ending`; PLATES lists the plates found, DATE <letter> AT
+    <time> or DATE <letter> ANOTHER DAY fixes one (kept in `state.attribution`); the
+    case supplies a sun table and a garden plan in prose and the player works out each
+    plate's time from its shadow's bearing and length; seven questions after; not yet
+    played). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -368,6 +376,7 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-28): new premises are being added to the lineup.
-  Census Night stays the finale (built last of the main cases); Letters from Sussex
-  (the Wiggins unlockable) is put off further, at the user's wish.
+- Next step from here (2026-11-28): the user plays The Sun Prints and gives feedback.
+  Then the other new premises (The Chess Column, The Rock Light, The Panorama, The Cab
+  Yard). Census Night stays the finale (built last of the main cases); Letters from
+  Sussex (the Wiggins unlockable) is put off further, at the user's wish.

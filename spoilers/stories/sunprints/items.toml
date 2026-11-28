@@ -1,0 +1,468 @@
+# ================================================================ the lane and drive
+
+[items.gate]
+name = "gate"
+aliases = ["gate-post", "post", "riversmead", "garden walls", "walls"]
+location = "lane"
+scenery = true
+description = "A white wooden gate standing open, with RIVERSMEAD in black letters on the post."
+
+[items.dogcart]
+name = "dog-cart"
+aliases = ["dogcart", "dog cart", "wheel", "villa", "verandah", "shutters"]
+location = "drive"
+scenery = true
+description = "A smart dog-cart with red wheels and a bay cob dozing in the shafts. The villa behind it was white and green and very English, with a deep verandah."
+
+[items.laurels]
+name = "laurels"
+aliases = ["laurel", "bushes"]
+location = "drive"
+scenery = true
+container = true
+description = "Dusty laurels lining the drive."
+details = [ { when = "loc:coin_laurels:laurels", text = "In the gravel under the laurels by the door, where some caller had dropped it getting down, lay a silver crown." } ]
+
+[items.coin_laurels]
+name = "crown"
+aliases = ["coin", "silver crown", "crown piece"]
+location = "laurels"
+coin = true
+description = "A silver crown, the new Jubilee coinage."
+take_text = "I took the crown."
+
+# ================================================================ the hall
+
+[items.hall_table]
+name = "hall table"
+aliases = ["table", "bowl", "card bowl"]
+location = "hall"
+scenery = true
+container = true
+description = "A marble-topped hall table with a brass bowl for cards."
+details = [ { when = "loc:coin_hall:hall_table", text = "Among the cards in the bowl lay a silver crown." } ]
+
+[items.coin_hall]
+name = "crown"
+aliases = ["coin", "silver crown", "crown piece"]
+location = "hall_table"
+coin = true
+description = "A silver crown."
+take_text = "I took the crown."
+
+# ================================================================ the drawing-room
+
+[items.room_things]
+name = "French windows"
+aliases = ["windows", "chintz", "water-colours", "watercolours", "fans", "japanese fans", "sofa", "round table"]
+location = "drawing_room"
+scenery = true
+description = "French windows on the garden, open to the heat; chintz, water-colours of Swiss lakes, Japanese fans. A round table in the middle held the album."
+
+[items.album]
+name = "album"
+aliases = ["photograph album", "big photograph album", "photographs", "prints"]
+location = "drawing_room"
+scenery = true
+container = true
+description = "A big album bound in green morocco. On its last pages, newly mounted, were eight prints from Saturday, each a half-plate, each numbered on its mount in a small neat hand: No. 1, No. 2, No. 3, No. 4, No. 5, No. 6, No. 7 and No. 8. They were extraordinarily good: sharp, bright, every leaf on the cedar distinct. In almost every one, I noticed, the white flagstaff stood somewhere in the picture, with its long shadow lying across the grass; Miss Fenwick, it seemed, liked it in her compositions."
+
+[items.print1]
+name = "print No. 1"
+aliases = ["no. 1", "print 1", "first print", "terrace party"]
+location = "album"
+clue = "print_1"
+description = "No. 1, captioned in the album TERRACE PARTY. The whole company on the terrace steps, squinting into the sun: Mrs Fenwick with a blue parasol fringed with white, a lady in grey with a book, a stout clergyman, a soldierly man, a fair young man in flannels, and a heavy, smiling, black-whiskered man in a white waistcoat and a straw hat. Below them the lawn, and the flagstaff's shadow lying on it, its tip just touching the sundial."
+
+[items.print2]
+name = "print No. 2"
+aliases = ["no. 2", "print 2", "second print", "landing stage print"]
+location = "album"
+clue = "print_2"
+description = "No. 2, LANDING STAGE. The soldierly man and the man in the white waistcoat on the landing stage, face to face, close; the soldierly man had his fists clenched. Behind them a boatman in a jersey, at the punt, was carefully looking at nothing. In the foreground, the shadow of the flagstaff lay across the lawn with its tip on the stone bench."
+
+[items.print3]
+name = "print No. 3"
+aliases = ["no. 3", "print 3", "third print", "croquet"]
+location = "album"
+clue = "print_3"
+description = "No. 3, CROQUET. Mrs Fenwick in mid-stroke with her blue parasol laid on the grass, the clergyman leaning on his mallet, the young man in flannels watching from a deck-chair. The flagstaff's shadow ran up the lawn behind them, its tip at the near corner of the rose-bed."
+
+[items.print4]
+name = "print No. 4"
+aliases = ["no. 4", "print 4", "fourth print", "summer-house print"]
+location = "album"
+clue = "print_4"
+description = "No. 4, THE SUMMER-HOUSE. Taken from the middle of the lawn: the lady in grey in the summer-house door, looking up from her book with an expression of polite patience. In the foreground the flagstaff, and its shadow, its tip lying just on the painted croquet peg."
+
+[items.print5]
+name = "print No. 5"
+aliases = ["no. 5", "print 5", "fifth print", "tea"]
+location = "album"
+clue = "print_5"
+description = "No. 5, TEA ON THE LAWN. A white-clothed table under the cedar, and round it Mrs Fenwick pouring, the lady in grey, the clergyman, and the soldierly man with his cup. One wicker chair stood empty, with a straw boater on it. The flagstaff's shadow lay long across the grass, its tip on the rim of the bird-bath."
+
+[items.print6]
+name = "print No. 6"
+aliases = ["no. 6", "print 6", "sixth print"]
+location = "album"
+clue = "print_6"
+description = "No. 6, CROQUET AGAIN. The young man in flannels and the soldierly man at the hoops; the young man looked as if he had not slept for a week. Behind them the flagstaff's shadow stretched away east, its tip at the gate in the yew hedge."
+
+[items.print7]
+name = "print No. 7"
+aliases = ["no. 7", "print 7", "seventh print", "punt print", "mr varley in the punt"]
+location = "album"
+clue = "print_7"
+description = "No. 7, MR VARLEY IN THE PUNT. The lawn running down to the river, and on the river, just off the landing stage, the black-whiskered man standing in the punt with the pole in his hands and his straw hat on the back of his head, laughing at the camera. The cushions in the punt were striped, light and dark. The flagstaff's shadow lay up the lawn, its tip at the foot of the cedar."
+
+[items.print8]
+name = "print No. 8"
+aliases = ["no. 8", "print 8", "eighth print", "last print", "lawn print"]
+location = "album"
+clue = "print_8"
+description = "No. 8, THE LAWN FROM THE TERRACE. The lawn empty, the croquet abandoned, the river beyond. Far down at the bottom of the picture the boathouse door stood open, and against the post leaned a parasol, pale against the dark wood, with a fringe. The flagstaff's shadow was very long now, its tip on the step of the summer-house."
+
+# ================================================================ the library
+
+[items.garden_plan]
+name = "plan of the garden"
+aliases = ["plan", "garden plan", "framed plan", "map"]
+location = "library"
+scenery = true
+clue = "garden_plan"
+description = """
+A plan of the garden in Indian ink, framed, drawn by the late Mr Fenwick, who had been an engineer: everything to scale, with a compass rose, and a little table in the corner of what lay within forty feet of the flagstaff, by true bearing and distance from its foot:
+
+| THE FLAGSTAFF (twenty feet).   Bearing     Distance
+| the terrace steps              N 10° W     40 ft
+| the mulberry                   N 40° E     14 ft
+| the sundial                    N 56° E     16 ft
+| the stone bench                N 60° E     17 ft
+| the rose-bed, near corner      N 65° E     18 ft
+| the croquet peg                N 68° E     19½ ft
+| the cedar, foot of the trunk   N 68° E     25 ft
+| the bird-bath                  N 82° E     27 ft
+| the gate in the yew hedge      N 86° E     29½ ft
+| the summer-house step          S 88° E     35½ ft
+| the boathouse door             S 40° W     60 ft
+"""
+
+[items.writing_table]
+name = "writing-table"
+aliases = ["writing table", "table", "foolscap", "pile of foolscap", "statements"]
+location = "library"
+scenery = true
+description = "The Inspector's foolscap, the statements of everyone at Saturday's party, in a careful round hand. He covered them with his arm when he saw me looking."
+
+# ================================================================ the darkroom
+
+[items.sun_table]
+name = "table of figures"
+aliases = ["table", "printed table", "figures", "sun table", "table of the sun"]
+location = "darkroom"
+scenery = true
+clue = "sun_table"
+description = """
+A printed table from a photographic almanac, for timing exposures, with "Midsummer week" written over it in pencil:
+
+| THE SUN AT LONDON, MIDSUMMER WEEK.
+| Its true bearing, and the shadow cast on level ground by an upright pole ten feet high.
+| (A shadow falls directly away from the sun.)
+|  2:00   S 50° W    7 ft  2 in      3:40   S 77° W   11 ft 10 in
+|  2:10   S 53° W    7 ft  7 in      3:50   S 79° W   12 ft  6 in
+|  2:20   S 56° W    7 ft 11 in      4:00   S 81° W   13 ft  2 in
+|  2:30   S 59° W    8 ft  4 in      4:10   S 84° W   14 ft  0 in
+|  2:40   S 62° W    8 ft  8 in      4:20   S 86° W   14 ft 10 in
+|  2:50   S 65° W    9 ft  1 in      4:30   S 88° W   15 ft  8 in
+|  3:00   S 67° W    9 ft  7 in      4:40   due W     16 ft  8 in
+|  3:10   S 70° W   10 ft  1 in      4:50   N 88° W   17 ft  8 in
+|  3:20   S 72° W   10 ft  7 in      5:00   N 87° W   18 ft 11 in
+|  3:30   S 75° W   11 ft  2 in
+"""
+
+[items.exposure_book]
+name = "exposure book"
+aliases = ["book", "notebook", "exposure-book", "stub", "may pages"]
+location = "darkroom"
+scenery = true
+clue = "exposure_book"
+description = """
+A little black book on the bench, in which Miss Fenwick noted every plate she exposed. The last page:
+
+| SAT. 23 JUNE. Riversmead. Cloudless. f/16, 1/10 sec. Times by the stable clock.
+|   No. 1   2:30   Terrace party
+|   No. 2   2:50   Landing stage
+|   No. 3   3:10   Croquet
+|   No. 4   3:30   The summer-house
+|   No. 5   3:50   Tea on the lawn
+|   No. 6   4:10   Croquet again
+|   No. 7   4:30   Mr Varley in the punt
+|   No. 8   4:50   The lawn from the terrace
+
+I turned back. The pages before were in the same hand, a few plates every week or two. On a page headed "12 May. Riversmead. Bright, 3 p.m." were entries No. 1 to No. 8, the lawn, Mamma, "Capt. D. with his little camera", the river; and after No. 8 a leaf had been cut out, close in to the stitching, with a sharp knife.
+"""
+
+[items.plate_boxes]
+name = "plate boxes"
+aliases = ["boxes", "shelves", "box", "plate box", "may box", "box labelled may"]
+location = "darkroom"
+scenery = true
+clue = "may_box"
+description = "Yellow card boxes of plates on the shelves, each labelled. Most said UNEXPOSED, with a date of purchase. One said, in pencil, MAY. EXPOSED. 12. TO DEVELOP. I opened it under the ruby lamp. There were eleven plates in it, each in its paper wrapper, and a space for a twelfth."
+
+[items.dark_slides]
+name = "dark slides"
+aliases = ["slides", "slide", "camera", "printing frames"]
+location = "darkroom"
+scenery = true
+clue = "half_plate"
+description = "Her camera's dark slides, mahogany and brass, and her printing frames: all half-plate, six and a half inches by four and three-quarters, which is the size of every print in the album upstairs, No. 7 among them."
+
+[items.bench]
+name = "bench"
+aliases = ["dishes", "porcelain dishes", "bottles", "stoppered bottles", "sink", "lead-lined sink", "ruby lamp", "lamp", "rack"]
+location = "darkroom"
+scenery = true
+container = true
+description = "Developing dishes, bottles of pyro and hypo, a measuring glass, a lead-lined sink, and a rack of printing frames."
+details = [ { when = "loc:coin_dark:bench", text = "In the rack, behind the frames, someone had put down a silver crown and forgotten it." } ]
+
+[items.coin_dark]
+name = "crown"
+aliases = ["coin", "silver crown", "crown piece"]
+location = "bench"
+coin = true
+description = "A silver crown."
+take_text = "I took the crown."
+
+# ================================================================ the kitchen
+
+[items.range]
+name = "range"
+aliases = ["black range", "kitchen range", "ash-pan", "ash pan", "ashes", "copper pans", "pans"]
+location = "kitchen"
+scenery = true
+container = true
+description = "A great black range, roaring. Under the grate was the ash-pan, not yet emptied today."
+details = [ { when = "loc:ash_fragment:range", text = "At the back of the ash-pan, where the draught had blown it, was a scrap of paper burned at all its edges but one." } ]
+
+[items.ash_fragment]
+name = "scrap of burnt paper"
+aliases = ["scrap", "burnt paper", "paper", "fragment", "burnt scrap"]
+location = "range"
+clue = "ash"
+withhold = true
+description = "A scrap of stout blue paper, burned brown all round. On it, in a firm commercial hand: \"...on demand ... L. Varley ... the sum of Six Hundred Pounds ... (signed) H. Fenwick.\" Part of a note of hand."
+
+[items.deal_table]
+name = "deal table"
+aliases = ["table", "pastry", "flour"]
+location = "kitchen"
+scenery = true
+description = "A scrubbed deal table, white with flour."
+
+# ================================================================ the terrace and lawn
+
+[items.balustrade]
+name = "balustrade"
+aliases = ["urns", "geraniums", "stone balustrade", "flags", "garden", "view"]
+location = "terrace"
+scenery = true
+description = "A stone balustrade with urns of scarlet geraniums. From it I could see the whole garden: the flagstaff, the cedar, the summer-house in its hedge, the river."
+
+[items.flagstaff]
+name = "flagstaff"
+aliases = ["flag", "union jack", "staff", "pole", "white flagstaff", "mast"]
+location = "lawn"
+scenery = true
+description = "A white-painted flagstaff with a gilt truck, the Union Jack drooping from it in the still air. How tall it was I could not have said by eye: twenty feet, perhaps, or more."
+
+[items.sundial]
+name = "sundial"
+aliases = ["dial"]
+location = "lawn"
+scenery = true
+description = "A stone sundial on a pedestal, with a motto round the dial: I COUNT ONLY THE SUNNY HOURS."
+
+[items.stone_bench]
+name = "stone bench"
+aliases = ["bench"]
+location = "lawn"
+scenery = true
+description = "A curved stone bench, warm as an oven."
+
+[items.rose_bed]
+name = "rose-bed"
+aliases = ["rose bed", "roses"]
+location = "lawn"
+scenery = true
+description = "A bed of standard roses, heavy with scent."
+
+[items.croquet]
+name = "croquet peg"
+aliases = ["peg", "hoops", "croquet", "croquet ground", "iron hoops", "mallets"]
+location = "lawn"
+scenery = true
+description = "The iron hoops of a croquet ground and the painted winning-peg at its middle."
+
+[items.cedar]
+name = "cedar"
+aliases = ["great cedar", "tree", "trunk"]
+location = "lawn"
+scenery = true
+description = "A great cedar of Lebanon, flat-boughed, its trunk as thick as a man is tall."
+
+[items.bird_bath]
+name = "bird-bath"
+aliases = ["bird bath", "birdbath"]
+location = "lawn"
+scenery = true
+description = "A stone bird-bath, dry, with a sparrow sitting on its rim regretting it."
+
+# ================================================================ the summer-house
+
+[items.sh_bench]
+name = "bench"
+aliases = ["seat", "cushions", "cushion"]
+location = "summer_house"
+scenery = true
+container = true
+description = "A rustic bench round the inside of the summer-house, with faded cushions."
+details = [ { when = "loc:coin_sh:sh_bench", text = "Down behind a cushion was a silver crown." } ]
+
+[items.coin_sh]
+name = "crown"
+aliases = ["coin", "silver crown", "crown piece"]
+location = "sh_bench"
+coin = true
+description = "A silver crown."
+take_text = "I took the crown."
+
+[items.sh_step]
+name = "step"
+aliases = ["wooden step", "door"]
+location = "summer_house"
+scenery = true
+description = "A wooden step at the summer-house door, worn in the middle."
+
+# ================================================================ the river
+
+[items.punt]
+name = "punt"
+aliases = ["moored punt", "cushions", "green cushions"]
+location = "landing_stage"
+scenery = true
+description = "A long mahogany punt moored to the stage, with a pole laid along her and her cushions in new plain green rep, very smart."
+
+[items.river]
+name = "river"
+aliases = ["thames", "water", "weir", "stream"]
+location = "landing_stage"
+scenery = true
+description = "The Thames, broad and brown and running hard for the weir a quarter of a mile below. Anything that went into it here would go over."
+
+[items.skiff]
+name = "skiff"
+aliases = ["slings"]
+location = "boathouse"
+scenery = true
+container = true
+description = "A varnished skiff hung up in its slings."
+details = [ { when = "loc:coin_boat:skiff", text = "In the bottom boards of the skiff lay a silver crown." } ]
+
+[items.coin_boat]
+name = "crown"
+aliases = ["coin", "silver crown", "crown piece"]
+location = "skiff"
+coin = true
+description = "A silver crown."
+take_text = "I reached up and took the crown."
+
+[items.rack]
+name = "rack"
+aliases = ["oars", "punt-poles", "punt poles", "poles"]
+location = "boathouse"
+scenery = true
+clue = "pole"
+description = "A rack of oars and two punt-poles. One of the poles was shod at the foot with a heavy brass shoe, as punt-poles are, and the brass of the shoe was freshly dented on one side, and the wood above it had been scrubbed."
+
+[items.pegs]
+name = "pegs"
+aliases = ["coat pegs", "row of pegs"]
+location = "boathouse"
+scenery = true
+description = "A row of pegs for boating coats. All were empty."
+
+[items.slip]
+name = "slip"
+aliases = ["stone slip", "edge"]
+location = "backwater"
+scenery = true
+clue = "slip"
+description = "A stone slip running down into the backwater, green with weed below the waterline. At its edge the weed had been scraped and torn, as if somebody had stood in the water there, or struggled. Pressed into the green slime of the stone, near the edge, was a small round dent with a ring to it, the size of a crown."
+
+[items.willows]
+name = "willows"
+aliases = ["willow", "nettles", "path", "reeds"]
+location = "backwater"
+scenery = true
+description = "Willows trailing their leaves in still green water, and a path coming down through nettles that somebody had lately trodden flat."
+
+[items.potting_shed]
+name = "potting shed"
+aliases = ["shed", "beans", "lettuces", "gooseberry bushes", "rows"]
+location = "kitchen_garden"
+scenery = true
+container = true
+description = "A potting shed full of pots, twine and seed-trays."
+details = [ { when = "loc:coin_shed:potting_shed", text = "On a shelf among the seed-packets lay a silver crown." } ]
+
+[items.coin_shed]
+name = "crown"
+aliases = ["coin", "silver crown", "crown piece"]
+location = "potting_shed"
+coin = true
+description = "A silver crown."
+take_text = "I took the crown."
+
+[items.tp_willows]
+name = "pollard willows"
+aliases = ["willows", "willow", "bank"]
+location = "towpath"
+scenery = true
+container = true
+description = "Pollard willows along the towpath, their heads like mops."
+details = [ { when = "loc:coin_tow:tp_willows", text = "In the hollow head of one, at the height of my hand, lay a silver crown, put there by some boy and forgotten." } ]
+
+[items.coin_tow]
+name = "crown"
+aliases = ["coin", "silver crown", "crown piece"]
+location = "tp_willows"
+coin = true
+description = "A silver crown."
+take_text = "I took the crown."
+
+[items.lock_things]
+name = "lock-keeper's cottage"
+aliases = ["cottage", "geraniums", "beams", "balance-beam", "lock gates"]
+location = "lock"
+scenery = true
+container = true
+description = "The lock-keeper's cottage, with geraniums in boxes, and the great white balance-beams of the lock gates."
+details = [ { when = "loc:coin_lock:lock_things", text = "In one of the geranium boxes, half buried, was a silver crown." } ]
+
+[items.coin_lock]
+name = "crown"
+aliases = ["coin", "silver crown", "crown piece"]
+location = "lock_things"
+coin = true
+description = "A silver crown."
+take_text = "I took the crown."
+
+[items.weir]
+name = "weir"
+aliases = ["white water", "tideway"]
+location = "lock"
+scenery = true
+description = "The weir, a long wall of white roaring water. Everything the upper river lets go of comes over it in the end."

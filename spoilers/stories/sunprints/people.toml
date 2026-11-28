@@ -1,0 +1,309 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Sherlock Holmes"
+aliases = ["holmes", "sherlock", "mr holmes", "sherlock holmes"]
+location = "terrace"
+confidant = true
+description = "Holmes leaned on the balustrade with his chin on his hands, looking down the garden as if it were a chess-board."
+presence = "Holmes leaned on the balustrade, looking down the garden."
+unknown_topic = '''"Look at the pictures, Watson," said Holmes. "I have nothing to add to them yet."'''
+unknown_show = '''Holmes glanced at it. "Yes. And at what hour?"'''
+
+[[characters.holmes.greeting]]
+text = '''"Here we are, Watson: a garden party, a drowned man, and eight photographs, every one of them as sharp as a needle. Ask me about the case, if you want it shortly; or about the garden, and how the place lies; or about crowns, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "what happened", "varley", "drowned man"]
+text = '''"Leopold Varley, of Throgmorton Street, a guest at Mrs Fenwick's party on Saturday, was taken out of the river at Teddington weir at six in the evening, drowned, with a bruise on his head. The inquest is adjourned. MacDonald of the Yard has a theory and a soldier to fit it, and he has Miss Fenwick's photographs, which show the dead man alive and laughing in a punt at half past four. Photographs, Watson, are the most truthful witnesses in the world. They tell us exactly what was in front of the lens. It is everything else about them we must find out for ourselves."'''
+
+[[characters.holmes.topics.garden]]
+aliases = ["the garden", "how the place lies", "layout", "house", "directions"]
+text = '''"The house faces north on the lane; behind it the terrace looks south down the lawn to the river. In the house: the drawing-room west of the hall, the library east, the kitchen northwest, and a darkroom down under the stairs. In the garden: the lawn below us, the summer-house east through the yew hedge, the landing stage south, the boathouse southwest with a backwater behind it, and the kitchen garden west. The towpath runs east along the bank to the lock and the weir."'''
+effects = ["clue:ways"]
+
+[[characters.holmes.topics.crowns]]
+aliases = ["crowns", "crown", "coins", "coin", "hint", "hints", "help", "advice"]
+text = '''"A crown a time, Watson; Jubilee coinage, five shillings, and worth it. There will be a few lying about; garden parties shed money as cedars shed needles. HINT, when you want me."'''
+
+# ================================================================ MacDonald
+
+[characters.macdonald]
+name = "Inspector MacDonald"
+aliases = ["macdonald", "inspector", "inspector macdonald", "scotsman", "police", "mr mac"]
+location = "library"
+confidant = true
+description = "Inspector MacDonald of Scotland Yard: a big, bony, sandy Aberdonian, young for his rank, slow of speech and quick of eye."
+presence = "Inspector MacDonald sat at the writing-table with his foolscap."
+unknown_topic = '''"I couldna say, Doctor," said MacDonald.'''
+unknown_show = '''MacDonald looked at it with care. "Aye. I'll make a note of it."'''
+
+[[characters.macdonald.greeting]]
+text = '''"Dr Watson. Mr Holmes said you'd be coming down. Well, I'll tell you what I have: the case, and the doctor's report, and the dead man's coat, and what the others say; and there's a soldier I'd like a word with."'''
+
+[[characters.macdonald.topics.case]]
+aliases = ["the case", "case", "theory", "soldier", "captain", "captain dacre"]
+text = '''"Varley was alive at half past four. Miss Fenwick's photograph shows it, and her book gives the time by the stable clock. At twenty-five past four Captain Dacre, who owed him eight hundred pounds and had words with him on the landing stage, walks off by himself along the towpath; at twenty-five to five the lock-keeper sees him at the lock, and at six Varley comes over the weir. The punt's found drifting empty in the backwater at five. The Captain says he went for a cigar. I'd like to know what the cigar cost."'''
+effects = ["clue:mac_case"]
+
+[[characters.macdonald.topics.doctor]]
+aliases = ["the doctor's report", "doctor", "doctor's report", "surgeon", "death", "report"]
+text = '''"Drowned. Water in the lungs. But before he went in, he took a blow on the left side of the head, a round, heavy blow, enough to stun a man; a ring-shaped bruise, the doctor says, the size of a crown piece. In the water some hours; he'll not say how many, with the river as warm as it is."'''
+effects = ["clue:surgeon"]
+
+[[characters.macdonald.topics.coat]]
+aliases = ["the dead man's coat", "coat", "pocket-book", "pocketbook", "his coat"]
+text = '''"He'd hung his coat on a peg in the boathouse when he took the punt out. Watch-chain, card-case, cigar-case all there. But his pocket-book's gone, and his man in the City says he never went out without it: a fat one, full of other folks' paper. Somebody took it, and it wasna the river."'''
+effects = ["clue:coat"]
+
+[[characters.macdonald.topics.others]]
+aliases = ["what the others say", "others", "statements", "the others", "rector", "alibis"]
+text = '''"I've them all here. The Rector, Mr Hollings, gone home to Hampton, says he sat with Lady Sybil Thane in the summer-house from three until tea, and talked about ferns. Mrs Fenwick was in the house getting the tea with the maid. The boatman was in the kitchen. Mr Hartigan carried the tea out and then went looking for Miss Fenwick. Miss Fenwick was at her camera the whole afternoon; her book shows it, a plate every twenty minutes. And the Captain, as I say."'''
+effects = ["clue:mac_others"]
+
+# ================================================================ Polly
+
+[characters.polly]
+name = "Polly"
+aliases = ["polly", "polly spurling", "maid", "parlourmaid"]
+location = "hall"
+description = "Polly Spurling, the parlourmaid: a pert, pretty, freckled girl in a white cap and apron, very full of Saturday."
+presence = "Polly, the parlourmaid, stood by the hall table."
+unknown_topic = '''"I'm sure I don't know, sir," said Polly.'''
+unknown_show = '''Polly looked at it and shook her head.'''
+
+[[characters.polly.greeting]]
+text = '''"Yes, sir? It's about Saturday, I suppose. I was getting the tea with the mistress, sir, and I saw the garden, and the paths; ask me what you like."'''
+
+[[characters.polly.topics.tea]]
+aliases = ["the tea", "tea", "saturday", "getting the tea", "the mistress"]
+text = '''"The mistress and me was in the pantry and the drawing-room getting tea from ten past three, sir, and Mr Hartigan helping carry, a regular angel, till twenty to four, when the table was laid under the cedar. Then he said, where's Nora, she'll want to take it, and went off to look for her."'''
+effects = ["clue:polly_tea"]
+
+[[characters.polly.topics.paths]]
+aliases = ["the paths", "paths", "path", "garden", "the garden", "saw"]
+text = '''"Going to and fro with the trays, sir, you can see down the boathouse path and the kitchen-garden door. About twenty past three I saw a lady in grey going down the boathouse path. I couldn't say who; there was two ladies in grey on Saturday, sir, Lady Sybil and Miss Nora. And about five to four I saw Mr Hartigan come up from the backwater path through the kitchen garden, looking like a ghost."'''
+effects = ["clue:polly_path"]
+
+# ================================================================ Mrs Fenwick
+
+[characters.mrs_fenwick]
+name = "Mrs Fenwick"
+aliases = ["mrs fenwick", "adela fenwick", "faded woman", "woman in grey silk", "mother", "mrs f"]
+location = "drawing_room"
+description = "Mrs Adela Fenwick: a handsome, faded woman of fifty in grey silk, very upright, with a fixed bright social smile that did not reach her eyes."
+presence = "Mrs Fenwick sat upright on the sofa."
+unknown_topic = '''"I'm afraid I can't help you there, Dr Watson," said Mrs Fenwick.'''
+unknown_show = '''Mrs Fenwick looked at it politely. "I'm afraid I don't know it."'''
+
+[[characters.mrs_fenwick.greeting]]
+text = '''"Dr Watson. How very kind of Mr Holmes. You'll want to know about Saturday, I suppose; and about poor Mr Varley; everybody does."'''
+
+[[characters.mrs_fenwick.topics.saturday]]
+aliases = ["saturday", "the party", "party"]
+text = '''"We lunched at one and went out at two. I played croquet with the Rector. At ten past three I came in to see to the tea with Polly, and we had it under the cedar at a quarter to four. Afterwards I walked about the garden a little, and sat in the drawing-room with a headache. Nobody missed Mr Varley until the boatman found the punt."'''
+effects = ["clue:fenwick_story"]
+
+[[characters.mrs_fenwick.topics.varley]]
+aliases = ["poor mr varley", "mr varley", "varley", "him"]
+text = '''"A friend of my late husband's. In business. He was very generous to us after my husband died." The smile stayed exactly where it was.'''
+
+[characters.mrs_fenwick.shows.ash_fragment]
+text = '''She looked at the scrap of blue paper for a long time, and the smile went at last. "Yes," she said. "I burned them. They were my husband's notes, two thousand four hundred pounds of them; Mr Varley had bought them all up. I saw his coat on the peg in the boathouse at half past four, when I was walking, and the pocket-book in it, and I took it, and I burned everything in it in the kitchen range. I'd have done it a hundred times." She folded her hands. "He would tear them up, he said, on the day Nora married him. At lunch on Saturday she told him she would not. He laughed and said she should have one more chance, at the boathouse, at half past three. I don't know if she went. I didn't ask her. I took his pocket-book because I thought he would ruin us on Monday. I did not know he was dead."'''
+effects = ["clue:terms"]
+
+# ================================================================ Nora
+
+[characters.nora]
+name = "Miss Fenwick"
+aliases = ["miss fenwick", "nora", "eleanor", "eleanor fenwick", "nora fenwick", "fair girl", "girl", "photographer"]
+location = "drawing_room"
+description = "Miss Eleanor Fenwick, Nora to everyone: slight, fair, grave, nineteen, with clever grey eyes and stained fingers; the photographer."
+presence = "Miss Fenwick stood by the window, looking out at the river."
+unknown_topic = '''"I don't know," said Miss Fenwick quietly.'''
+unknown_show = '''Miss Fenwick looked at it. "I don't know it, Dr Watson."'''
+
+[[characters.nora.greeting]]
+text = '''She turned from the window. "You're Dr Watson. Mr Holmes wanted my photographs; they're in the album. Ask me about them, or about Saturday, if you like. I told the Inspector everything."'''
+
+[[characters.nora.topics.photographs]]
+aliases = ["my photographs", "photographs", "the photographs", "plates", "prints", "album", "camera"]
+text = '''"I took eight plates on Saturday, one every twenty minutes, from half past two; I always write the time from the stable clock in my book, and the stop and the exposure. I developed them that night in my darkroom, under the stairs, and printed them on Sunday. The book's down there on the bench."'''
+effects = ["clue:nora_story"]
+
+[[characters.nora.topics.saturday]]
+aliases = ["saturday", "the party", "afternoon"]
+text = '''"I was at my camera all afternoon. I went about the garden with it; nobody looks at the photographer." She said it without any expression at all.'''
+
+# ================================================================ Dacre
+
+[characters.dacre]
+name = "Captain Dacre"
+aliases = ["dacre", "captain dacre", "roger dacre", "captain", "soldier", "soldierly man", "brown man"]
+location = "drive"
+description = "Captain Roger Dacre, late of the Rifle Brigade: lean, brown, hard and angry, with a cropped moustache and a small leather camera-case on a strap over his shoulder."
+presence = "Captain Dacre leaned against the dog-cart, smoking."
+unknown_topic = '''"No idea," said the Captain shortly.'''
+unknown_show = '''Dacre glanced at it. "Never saw it before."'''
+
+[[characters.dacre.greeting]]
+text = '''"You're Holmes's man. Well, I didn't kill Varley, though I'd not have wept to see him hanged. Ask me about Saturday, or Varley, or the camera, since that Scotch fellow seems to think I go about faking photographs."'''
+
+[[characters.dacre.topics.saturday]]
+aliases = ["saturday", "the afternoon", "afternoon"]
+text = '''"I had words with Varley on the landing stage, early on; he wanted his eight hundred, and I told him where to put it. Then I walked down to the lock to cool off, and sat with old Hebditch on his beam till twenty to four, and came back for tea. I played croquet with young Hartigan after, and at twenty-five past four I walked down to the lock again for a cigar, and to be out of Varley's way. I never saw him after the landing stage."'''
+effects = ["clue:dacre_story"]
+
+[[characters.dacre.topics.varley]]
+aliases = ["varley", "mr varley", "him"]
+text = '''"A moneylender in a white waistcoat. He had paper on half the people at that party. Mine was eight hundred pounds of cards and a horse that should have won."'''
+
+[[characters.dacre.topics.camera]]
+aliases = ["the camera", "camera", "camera-case", "detective camera", "photographs"]
+text = '''He unslung it and showed me: a little box covered in leather, a detective camera, as they call them. "Quarter-plate. Four and a quarter by three and a quarter. I took a dozen here in May, when we were all down for the day; I've the prints at home. Miss Fenwick's are half-plate, twice the size, as anybody can see. I couldn't fake one of hers with this if I tried."'''
+effects = ["clue:dacre_camera"]
+
+# ================================================================ Lady Sybil
+
+[characters.sybil]
+name = "Lady Sybil"
+aliases = ["lady sybil", "sybil", "lady sybil thane", "thane", "lady", "elegant lady", "dark lady"]
+location = "summer_house"
+description = "Lady Sybil Thane: tall, dark, thirty-five, very elegant in grey, with a low voice and a way of looking at one as if one were rather amusing."
+presence = "Lady Sybil sat in the summer-house with a book."
+unknown_topic = '''"I really couldn't say," said Lady Sybil.'''
+unknown_show = '''Lady Sybil glanced at it. "How interesting."'''
+
+[[characters.sybil.greeting]]
+text = '''"Dr Watson. Do sit down. You'll want my afternoon, I suppose, and my opinion of Mr Varley, which I can give you in one word, though not in a summer-house."'''
+
+[[characters.sybil.topics.afternoon]]
+aliases = ["my afternoon", "afternoon", "saturday"]
+text = '''"I sat here from three o'clock until tea, with the Rector, being told about ferns. From here one sees the mouth of the backwater. At about a quarter past three Mr Varley went by in the punt, poling himself into it, alone, with his hat on the back of his head. I said to the Rector, there goes a man who is waiting for somebody. That's all I saw. I didn't stir till tea."'''
+effects = ["clue:sybil_story"]
+
+[[characters.sybil.topics.varley]]
+aliases = ["my opinion of mr varley", "mr varley", "varley", "opinion", "him"]
+text = '''"He had some letters of mine. Silly letters, ten years old. He was going to sell them back to me, a little at a time, for the rest of my life. I'm sorry he's dead in the way one is sorry about a wasp."'''
+
+# ================================================================ Hartigan
+
+[characters.hartigan]
+name = "Mr Hartigan"
+aliases = ["hartigan", "mr hartigan", "clement", "clement hartigan", "young man", "young man in flannels", "fiance"]
+location = "landing_stage"
+description = "Mr Clement Hartigan, Miss Fenwick's fiancé: a fair, nice-looking young barrister of twenty-five in flannels, with a white, exhausted face."
+presence = "Mr Hartigan sat on the end of the landing stage."
+unknown_topic = '''"I don't know," said Hartigan dully.'''
+unknown_show = '''Hartigan looked at it and looked away. "No."'''
+
+[[characters.hartigan.greeting]]
+text = '''He got up. "Dr Watson. If you've come about Saturday, I've told MacDonald all I know. I was carrying the tea, and then I went to look for Nora. That's all."'''
+
+[[characters.hartigan.topics.saturday]]
+aliases = ["saturday", "look for nora", "nora", "carrying the tea", "tea"]
+text = '''"I helped with the tea till twenty to four; then I went to find Nora, to tell her tea was ready. I looked in the kitchen garden and round about, and I didn't find her, and I came back, and she was at tea with her camera by the time I sat down." He did not meet my eye.'''
+effects = ["clue:hartigan_story"]
+
+[[characters.hartigan.shows.print7]]
+when = ["clue:cushions", "clue:may_box"]
+text = '''I told him what the shadow said, and the cushions, and the box in the darkroom with a plate gone out of it. He listened, and his face went from white to grey. "I met her," he said at last, very low. "On the backwater path, coming up, at five to four. She was wet to the knees, and white, and she had her camera. She said she'd slipped off the slip. I didn't ask her anything. I said I'd not tell, and I haven't." He put his face in his hands. "I don't know what happened. I don't want to know."'''
+effects = ["clue:hartigan_admits"]
+
+[[characters.hartigan.shows.print7]]
+text = '''Hartigan looked at it. "Varley in the punt. That was the last of him, they say." He gave it back.'''
+
+# ================================================================ Pether
+
+[characters.pether]
+name = "Pether"
+aliases = ["pether", "sid pether", "sid", "boatman", "squat man", "man in a jersey"]
+location = "boathouse"
+description = "Sid Pether, the boatman: squat, weather-beaten, close-mouthed, with a tarry jersey and enormous hands."
+presence = "Pether, the boatman, sat splicing a rope."
+unknown_topic = '''"Couldn't say," said Pether.'''
+unknown_show = '''Pether looked at it. "No."'''
+
+[[characters.pether.greeting]]
+text = '''"Morning. You'll be wanting Saturday, I s'pose, or the punt. I never touched him, if that's what you're after, though he give me the cane last month for splashing his trousers."'''
+
+[[characters.pether.topics.saturday]]
+aliases = ["saturday", "afternoon", "where you were"]
+text = '''"Mr Varley come down at a quarter past three and took the punt himself; said he didn't want me. So I went up to the kitchen for my tea, and sat with Cook till near four. After, I was round and about. At five I went to see after the punt, and she was drifting empty in the backwater, and the pole on the slip."'''
+effects = ["clue:pether_story"]
+
+[[characters.pether.topics.punt]]
+aliases = ["the punt", "punt", "cushions", "pole"]
+text = '''"Mahogany, the best on this reach. The mistress had her cushions new done in green rep on the first of June; the old ones was striped, red and white, and the moth had 'em. The pole I put back in the rack. Somebody'd scrubbed the shoe, I noticed."'''
+effects = ["clue:cushions"]
+
+# ================================================================ Mrs Budge
+
+[characters.budge]
+name = "Mrs Budge"
+aliases = ["budge", "mrs budge", "cook", "stout cook"]
+location = "kitchen"
+description = "Mrs Budge, the cook: stout, red, floury and talkative."
+presence = "Mrs Budge, the cook, was rolling pastry."
+unknown_topic = '''"Don't ask me, sir," said Mrs Budge.'''
+unknown_show = '''Mrs Budge wiped her hands and looked. "Can't say I know it, sir."'''
+
+[[characters.budge.greeting]]
+text = '''"Mind the flour, sir. If it's Saturday you want, I was in this kitchen from dawn to dark, and I can tell you who came in, and what the mistress did with my range."'''
+
+[[characters.budge.topics.saturday]]
+aliases = ["saturday", "who came in", "pether", "boatman"]
+text = '''"Sid Pether come in for his tea at a quarter past three and sat at that table eating my seed-cake till near four o'clock, telling me how Mr Varley'd caned him. He never stirred."'''
+effects = ["clue:budge_pether"]
+
+[[characters.budge.topics.range]]
+aliases = ["my range", "range", "the mistress", "mistress", "burned", "papers"]
+text = '''"At a quarter past five the mistress come in here, which she never does, with a handful of papers, and put 'em in my range herself, and stood there with the poker till they was gone. Blue papers. Then she went out without a word."'''
+effects = ["clue:budge_burn"]
+
+# ================================================================ Tench
+
+[characters.tench]
+name = "Tench"
+aliases = ["tench", "gardener", "old man", "old man in a smock"]
+location = "kitchen_garden"
+description = "Old Tench, the gardener: bent, brown and silent, in a smock, with a hoe."
+presence = "Old Tench was hoeing between the rows."
+unknown_topic = '''"Ar," said Tench, and went on hoeing.'''
+unknown_show = '''Tench looked at it. "Ar."'''
+
+[[characters.tench.greeting]]
+text = '''Tench straightened his back by an inch. "Ar. Gentleman from London. Want to know about the flagstaff, I s'pose, like the young miss always does for her pictures. Or the garden."'''
+
+[[characters.tench.topics.flagstaff]]
+aliases = ["the flagstaff", "flagstaff", "flag", "staff"]
+text = '''"Twenty foot. Twenty foot from the grass to the truck, I put her up myself for the old master, and he measured her, being an engineer, and drawed her on his plan. Stands true as a plumb-line."'''
+effects = ["clue:flagstaff"]
+
+[[characters.tench.topics.garden]]
+aliases = ["the garden", "garden", "saturday"]
+text = '''"Garden's all on the old master's plan in the library. Saturday I was at home, being the half-day."'''
+
+# ================================================================ Hebditch
+
+[characters.hebditch]
+name = "Hebditch"
+aliases = ["hebditch", "lock-keeper", "lock keeper", "grizzled man", "man in a peaked cap"]
+location = "lock"
+description = "Hebditch, the lock-keeper: grizzled, slow, deliberate, in a peaked cap and a blue jersey, with a short pipe."
+presence = "Hebditch, the lock-keeper, sat on a balance-beam of the lock."
+unknown_topic = '''"Can't say, sir," said Hebditch.'''
+unknown_show = '''Hebditch looked at it. "No, sir."'''
+
+[[characters.hebditch.greeting]]
+text = '''"Afternoon, sir. You'll be from London, about the gentleman that come over the weir. Ask away: about him, or Saturday, or the Captain, that the police keep on at me about."'''
+
+[[characters.hebditch.topics.him]]
+aliases = ["about him", "him", "the gentleman", "body", "weir"]
+text = '''"Come over the weir at six o'clock, sir, and I got him out at the bottom with the boat-hook. Been in the water some while, I'd say. Nothing come through my lock all the afternoon that could have been him; he come down the weir stream from above."'''
+effects = ["clue:hebditch_body"]
+
+[[characters.hebditch.topics.saturday]]
+aliases = ["saturday", "the captain", "captain", "dacre", "afternoon"]
+text = '''"The Captain come down about ten past three, in a temper, and sat on this beam with me and smoked till twenty to four. And at half past three, while we was sitting here, we both of us heard a cry, from up the backwater by Riversmead: just the one, sharp. The Captain says, that's a moorhen. I says, that's no moorhen. Then nothing. And he come down again, the Captain, at twenty-five to five, for his cigar, quite easy."'''
+effects = ["clue:hebditch_cry"]

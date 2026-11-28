@@ -1,0 +1,635 @@
+[case]
+id = "sunprints"
+title = "The Sun Prints"
+year = 1888
+order = 100
+start = "lane"
+coin_name = "crown"
+coin_plural = "crowns"
+hint_intro = "I gave Holmes a crown. He held the new coin up to the light, admired the Queen's Jubilee profile, and pocketed it."
+hint_none = "\"You have every plate and every witness, Watson,\" said Holmes. \"Develop them. ACCUSE, when you are ready.\""
+hint_broke = "I had no crown about me. \"Garden parties shed money,\" said Holmes. \"Look under things.\""
+intro = """
+It was on the Monday after the hottest Saturday of June, in the year 1888, that a wire came to Baker Street from Inspector MacDonald, of the Yard.
+
+"Leopold Varley, financier, drowned Saturday at Teddington, guest at a garden party at Riversmead, Mrs Fenwick's. Have a suspect but would value your view of the photographs. Varley appears in them alive at a time which settles a good deal. MacDonald."
+
+"Photographs!" said Holmes, flinging down the wire with every appearance of delight. "A camera, Watson, is the one witness in England that cannot be bribed, frightened or confused. It can only be misunderstood. Get your hat; there is a train at eleven from Waterloo."
+"""
+intro_note = "[Riversmead lies south of Ferry Lane; the garden runs down to the river behind the house. Every plate can be dated: PLATES lists those you have found, and DATE <letter> AT <time> (or ANOTHER DAY) says when one was really taken. Crowns found while exploring buy hints from Holmes with HINT.]"
+
+# ================================================================ clues
+
+[clues.found]
+text = "MacDonald's wire: Leopold Varley, financier, drowned on Saturday 23 June at Teddington, a guest at Mrs Fenwick's garden party at Riversmead. Miss Fenwick's photographs show him alive at a time that 'settles a good deal'."
+
+[clues.ways]
+text = "Holmes: the house faces the lane; drawing-room west of the hall, library east, kitchen northwest, darkroom down under the stairs. Terrace behind; the lawn below it; summer-house east, landing stage south, boathouse southwest with a backwater behind it, kitchen garden west. The towpath runs east to the lock and weir."
+
+[clues.mac_case]
+text = "MacDonald: Miss Fenwick's plate No. 7 shows Varley alive in the punt at 4:30 by her book. At 4:25 Captain Dacre (who owed Varley £800 and had words with him on the landing stage) walked off alone along the towpath; the lock-keeper saw him at 4:35. The punt was found drifting empty in the backwater at five; Varley came over the weir at six."
+
+[clues.surgeon]
+text = "The doctor: drowned, but first stunned by a round heavy blow on the left side of the head, leaving a ring-shaped bruise the size of a crown piece. In the water some hours; no closer."
+
+[clues.coat]
+text = "MacDonald: Varley hung his coat on a peg in the boathouse when he took the punt. Watch-chain and cases there; his pocket-book, full of other people's paper, is gone."
+
+[clues.mac_others]
+text = "MacDonald's statements: the Rector sat with Lady Sybil in the summer-house from three until tea. Mrs Fenwick was in the house getting tea with the maid. The boatman was in the kitchen. Hartigan carried the tea, then went to look for Miss Fenwick. Miss Fenwick was at her camera all afternoon, a plate every twenty minutes by her book."
+
+[clues.polly_tea]
+text = "Polly, parlourmaid: Mrs Fenwick and she were getting tea from 3:10, with Mr Hartigan helping until 3:40, when tea was laid under the cedar and he went to look for Miss Nora."
+
+[clues.polly_path]
+text = "Polly: about 3:20 she saw a lady in grey go down the boathouse path (both Lady Sybil and Miss Nora wore grey). About 3:55 she saw Mr Hartigan come up from the backwater path through the kitchen garden, looking like a ghost."
+
+[clues.fenwick_story]
+text = "Mrs Fenwick: croquet with the Rector, then from 3:10 getting tea with Polly; tea under the cedar at 3:45; afterwards walked in the garden and sat with a headache."
+
+[clues.terms]
+text = "Mrs Fenwick, shown the burnt scrap: Varley had bought up her late husband's notes, £2,400, and would tear them up the day Nora married him. Nora refused him at lunch; he said she should have one more chance, at the boathouse at half past three. Mrs Fenwick took his pocket-book from his coat at 4:30 and burned the notes, not knowing he was dead."
+
+[clues.nora_story]
+text = "Miss Fenwick: eight plates on Saturday, one every twenty minutes from 2:30, times from the stable clock written in her book; developed alone that night in her darkroom, printed on Sunday."
+
+[clues.dacre_story]
+text = "Captain Dacre: words with Varley on the landing stage early on; then walked to the lock and sat with Hebditch till 3:40; back for tea; croquet with Hartigan; at 4:25 walked to the lock again for a cigar. Never saw Varley after the landing stage."
+
+[clues.dacre_camera]
+text = "Captain Dacre's detective camera takes quarter-plates, 4¼ by 3¼ inches. He took a dozen at Riversmead in May. Miss Fenwick's are half-plate."
+
+[clues.sybil_story]
+text = "Lady Sybil: in the summer-house with the Rector from three until tea. At about 3:15 she saw Varley pole the punt alone into the backwater, 'a man waiting for somebody'. Varley held old letters of hers."
+
+[clues.hartigan_story]
+text = "Mr Hartigan: helped with tea till 3:40, then looked for Miss Fenwick in the kitchen garden and round about, did not find her, and came back to find her at tea with her camera."
+
+[clues.hartigan_admits]
+text = "Mr Hartigan, shown that plate No. 7 is false: he met Nora coming up the backwater path at 3:55, wet to the knees, white, with her camera. She said she had slipped off the slip. He promised to say nothing."
+
+[clues.pether_story]
+text = "Pether, boatman: Varley took the punt himself at 3:15. Pether had tea in the kitchen till near four. At five he found the punt drifting empty in the backwater and the pole lying on the slip. Varley had caned him last month."
+
+[clues.cushions]
+text = "Pether: the punt's cushions were re-covered in plain green rep on 1 June. The old ones were striped, red and white."
+
+[clues.budge_pether]
+text = "Mrs Budge, cook: Pether sat in the kitchen eating seed-cake from 3:15 till near four."
+
+[clues.budge_burn]
+text = "Mrs Budge: at 5:15 Mrs Fenwick came into the kitchen, which she never does, and burned a handful of blue papers in the range herself."
+
+[clues.flagstaff]
+text = "Tench, gardener: the flagstaff is twenty feet from the grass to the truck, measured by the late Mr Fenwick, and stands plumb."
+
+[clues.hebditch_body]
+text = "Hebditch, lock-keeper: Varley came over the weir at six, from the weir stream above; nothing came through the lock."
+
+[clues.hebditch_cry]
+text = "Hebditch: Captain Dacre sat with him on the lock beam from about 3:10 to 3:40, and at 3:30 they both heard a single sharp cry from up the backwater by Riversmead. Dacre came down again at 4:35."
+
+[clues.print_1]
+text = "Print No. 1, 'Terrace party' (book: 2:30): the whole company on the terrace steps. The flagstaff's shadow ends at the sundial."
+
+[clues.print_2]
+text = "Print No. 2, 'Landing stage' (book: 2:50): Dacre and Varley face to face, Pether at the punt behind. The flagstaff's shadow ends at the stone bench."
+
+[clues.print_3]
+text = "Print No. 3, 'Croquet' (book: 3:10): Mrs Fenwick and the Rector; Hartigan watching; Mrs Fenwick's blue parasol with a white fringe. The flagstaff's shadow ends at the near corner of the rose-bed."
+
+[clues.print_4]
+text = "Print No. 4, 'The summer-house' (book: 3:30): Lady Sybil in the summer-house door. The flagstaff's shadow ends at the croquet peg."
+
+[clues.print_5]
+text = "Print No. 5, 'Tea on the lawn' (book: 3:50): Mrs Fenwick, Lady Sybil, the Rector and Dacre at tea; one chair empty, with a boater on it. The flagstaff's shadow ends at the bird-bath."
+
+[clues.print_6]
+text = "Print No. 6, 'Croquet again' (book: 4:10): Hartigan and Dacre at croquet. The flagstaff's shadow ends at the gate in the yew hedge."
+
+[clues.print_7]
+text = "Print No. 7, 'Mr Varley in the punt' (book: 4:30): Varley standing in the punt off the landing stage, laughing; the cushions striped. The flagstaff's shadow ends at the foot of the cedar."
+
+[clues.print_8]
+text = "Print No. 8, 'The lawn from the terrace' (book: 4:50): the lawn empty; the boathouse door open with a fringed parasol leaning by it. The flagstaff's shadow ends at the summer-house step."
+
+[clues.garden_plan]
+text = "The garden plan, from the foot of the 20-ft flagstaff: terrace steps N 10° W 40 ft; mulberry N 40° E 14 ft; sundial N 56° E 16 ft; stone bench N 60° E 17 ft; rose-bed corner N 65° E 18 ft; croquet peg N 68° E 19½ ft; cedar N 68° E 25 ft; bird-bath N 82° E 27 ft; yew-hedge gate N 86° E 29½ ft; summer-house step S 88° E 35½ ft; boathouse door S 40° W 60 ft."
+
+[clues.sun_table]
+text = "Miss Fenwick's sun table, midsummer week (sun's bearing; shadow of a 10-ft pole): 2:00 S50W 7'2\"; 2:10 S53W 7'7\"; 2:20 S56W 7'11\"; 2:30 S59W 8'4\"; 2:40 S62W 8'8\"; 2:50 S65W 9'1\"; 3:00 S67W 9'7\"; 3:10 S70W 10'1\"; 3:20 S72W 10'7\"; 3:30 S75W 11'2\"; 3:40 S77W 11'10\"; 3:50 S79W 12'6\"; 4:00 S81W 13'2\"; 4:10 S84W 14'0\"; 4:20 S86W 14'10\"; 4:30 S88W 15'8\"; 4:40 due W 16'8\"; 4:50 N88W 17'8\"; 5:00 N87W 18'11\". A shadow falls directly away from the sun."
+
+[clues.exposure_book]
+text = "Miss Fenwick's exposure book, Saturday 23 June, times by the stable clock: No. 1 2:30, No. 2 2:50, No. 3 3:10, No. 4 3:30, No. 5 3:50, No. 6 4:10, No. 7 4:30, No. 8 4:50. On the page for 12 May (Riversmead, bright, 3 p.m.), entries No. 1 to No. 8, then a leaf cut out close to the stitching."
+
+[clues.may_box]
+text = "In the darkroom, a plate box labelled MAY. EXPOSED. 12. TO DEVELOP, holding eleven plates and a space for a twelfth."
+
+[clues.half_plate]
+text = "Miss Fenwick's dark slides and printing frames are half-plate, 6½ by 4¾ inches, the size of every print in the album, No. 7 among them."
+
+[clues.ash]
+text = "In the ash-pan of the kitchen range, a scrap of burnt blue paper: part of a note of hand to L. Varley for £600, signed H. Fenwick."
+
+[clues.pole]
+text = "In the boathouse rack, a punt-pole whose heavy brass shoe is freshly dented on one side, and the wood above it scrubbed."
+
+[clues.slip]
+text = "The boathouse slip into the backwater: the weed at its edge scraped and torn as if by a struggle, and a small ring-shaped dent the size of a crown pressed into the slime near the edge."
+
+# ================================================================ actions
+
+[[actions]]
+id = "body_pole"
+verb = ["take", "use"]
+target = "rack"
+text = "I left the pole where Pether had put it. MacDonald would want it as it was."
+
+# ================================================================ hints
+
+[[hints]]
+id = "ways"
+done = "clue:ways"
+texts = [ "\"Learn the lie of the garden first, Watson; it is what every one of these photographs is of.\"" ]
+
+[[hints.parts]]
+done = "clue:ways"
+text = "Go SOUTH through the house to the terrace, TALK TO HOLMES and ASK HIM ABOUT THE GARDEN."
+
+[[hints]]
+id = "macdonald"
+done = ["clue:mac_case", "clue:surgeon", "clue:coat", "clue:mac_others"]
+texts = [ "\"MacDonald has had two days' start of you. Hear all he has.\"" ]
+
+[[hints.parts]]
+done = "clue:mac_case"
+text = "In the library (EAST of the hall), TALK TO MACDONALD and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:surgeon"
+text = "Ask MacDonald ABOUT THE DOCTOR'S REPORT."
+
+[[hints.parts]]
+done = "clue:coat"
+text = "Ask MacDonald ABOUT THE DEAD MAN'S COAT."
+
+[[hints.parts]]
+done = "clue:mac_others"
+text = "Ask MacDonald ABOUT WHAT THE OTHERS SAY."
+
+[[hints]]
+id = "prints"
+done = ["clue:print_1", "clue:print_2", "clue:print_3", "clue:print_4", "clue:print_5", "clue:print_6", "clue:print_7", "clue:print_8"]
+texts = [ "\"The photographs, Watson. Every one of them.\"" ]
+
+[[hints.parts]]
+done = ["clue:print_1", "clue:print_2", "clue:print_3", "clue:print_4", "clue:print_5", "clue:print_6", "clue:print_7", "clue:print_8"]
+text = "In the drawing-room (WEST of the hall), EXAMINE THE ALBUM, then EXAMINE NO. 1, NO. 2 and so on to NO. 8."
+
+[[hints]]
+id = "book"
+done = "clue:exposure_book"
+texts = [
+  "\"A careful photographer writes down every plate. Where does Miss Fenwick do her work?\"",
+  "\"Go DOWN from the hall to the darkroom and EXAMINE THE EXPOSURE BOOK.\"",
+]
+
+[[hints]]
+id = "plan"
+when = "clue:print_1"
+done = "clue:garden_plan"
+texts = [
+  "\"Every one of those prints shows the flagstaff's shadow ending at some fixed thing in the garden. Somebody in this house was an engineer, and engineers draw plans.\"",
+  "\"In the library, EXAMINE THE PLAN OF THE GARDEN.\"",
+]
+
+[[hints]]
+id = "staff"
+when = "clue:garden_plan"
+done = "clue:flagstaff"
+texts = [
+  "\"A shadow's length is nothing until you know the height of what casts it. Ask the man who put the flagstaff up.\"",
+  "\"In the kitchen garden (WEST of the lawn), TALK TO TENCH and ASK HIM ABOUT THE FLAGSTAFF.\"",
+]
+
+[[hints]]
+id = "suntable"
+when = "clue:print_1"
+done = "clue:sun_table"
+texts = [
+  "\"Photographers must know where the sun is, Watson, or they cannot time their exposures. Miss Fenwick is a very good photographer.\"",
+  "\"In the darkroom, EXAMINE THE TABLE OF FIGURES.\"",
+]
+
+[[hints]]
+id = "witnesses"
+done = ["clue:polly_tea", "clue:polly_path", "clue:fenwick_story", "clue:nora_story"]
+texts = [ "\"Hear the house: the maid who saw the garden from the tea-table, and the two ladies of the family.\"" ]
+
+[[hints.parts]]
+done = "clue:polly_tea"
+text = "In the hall, TALK TO POLLY and ASK HER ABOUT THE TEA."
+
+[[hints.parts]]
+done = "clue:polly_path"
+text = "Ask Polly ABOUT THE PATHS."
+
+[[hints.parts]]
+done = "clue:fenwick_story"
+text = "In the drawing-room, TALK TO MRS FENWICK and ASK HER ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:nora_story"
+text = "In the drawing-room, TALK TO MISS FENWICK and ASK HER ABOUT MY PHOTOGRAPHS."
+
+[[hints]]
+id = "guests"
+done = ["clue:dacre_story", "clue:sybil_story", "clue:hartigan_story"]
+texts = [ "\"Hear the guests, Watson, every one; each was somewhere, and says so.\"" ]
+
+[[hints.parts]]
+done = "clue:dacre_story"
+text = "In the drive, TALK TO DACRE and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:sybil_story"
+text = "In the summer-house (EAST of the lawn), TALK TO LADY SYBIL and ASK HER ABOUT MY AFTERNOON."
+
+[[hints.parts]]
+done = "clue:hartigan_story"
+text = "On the landing stage (SOUTH of the lawn), TALK TO HARTIGAN and ASK HIM ABOUT SATURDAY."
+
+[[hints]]
+id = "river"
+done = ["clue:pether_story", "clue:hebditch_cry", "clue:hebditch_body"]
+texts = [ "\"The river people see what the garden does not: the boatman, and the man at the lock.\"" ]
+
+[[hints.parts]]
+done = "clue:pether_story"
+text = "In the boathouse (SOUTHWEST of the lawn), TALK TO PETHER and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:hebditch_cry"
+text = "Go EAST from the landing stage along the towpath to the lock, TALK TO HEBDITCH and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:hebditch_body"
+text = "Ask Hebditch ABOUT HIM."
+
+[[hints]]
+id = "punt"
+when = "clue:print_7"
+done = "clue:cushions"
+texts = [
+  "\"Look at what is in No. 7 besides Mr Varley, and ask the man who keeps the punt about it.\"",
+  "\"In the boathouse, ASK PETHER ABOUT THE PUNT.\"",
+]
+
+[[hints]]
+id = "camera"
+when = "clue:mac_case"
+done = "clue:dacre_camera"
+texts = [
+  "\"MacDonald fancies the Captain fakes photographs. A camera has a size, Watson.\"",
+  "\"In the drive, ASK DACRE ABOUT THE CAMERA.\"",
+]
+
+[[hints]]
+id = "darkroom"
+when = "clue:exposure_book"
+done = ["clue:may_box", "clue:half_plate"]
+texts = [ "\"You have been in the darkroom. Look at everything on its shelves, and at what her camera takes.\"" ]
+
+[[hints.parts]]
+done = "clue:may_box"
+text = "In the darkroom, EXAMINE THE PLATE BOXES."
+
+[[hints.parts]]
+done = "clue:half_plate"
+text = "In the darkroom, EXAMINE THE DARK SLIDES."
+
+[[hints]]
+id = "where"
+when = "clue:sybil_story|clue:pether_story"
+done = ["clue:pole", "clue:slip"]
+texts = [ "\"The punt went into the backwater and came out empty. Look where it went, and at what came back.\"" ]
+
+[[hints.parts]]
+done = "clue:pole"
+text = "In the boathouse, EXAMINE THE RACK."
+
+[[hints.parts]]
+done = "clue:slip"
+text = "Go SOUTH from the boathouse to the backwater and EXAMINE THE SLIP."
+
+[[hints]]
+id = "pocketbook"
+when = "clue:coat"
+done = ["clue:budge_pether", "clue:budge_burn", "clue:ash"]
+texts = [ "\"A pocket-book full of paper is a thing a person would want to be rid of in a hurry. Where in a house does paper go?\"" ]
+
+[[hints.parts]]
+done = "clue:budge_pether"
+text = "In the kitchen (NORTHWEST of the hall), TALK TO MRS BUDGE and ASK HER ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:budge_burn"
+text = "Ask Mrs Budge ABOUT MY RANGE."
+
+[[hints.parts]]
+done = "clue:ash"
+text = "In the kitchen, EXAMINE THE RANGE, TAKE THE SCRAP and EXAMINE it."
+
+[[hints]]
+id = "terms"
+when = "clue:ash"
+done = "clue:terms"
+texts = [
+  "\"That scrap was somebody's debt. Whose name is on it?\"",
+  "\"In the drawing-room, SHOW THE SCRAP TO MRS FENWICK.\"",
+]
+
+[[hints]]
+id = "hartigan"
+when = ["clue:polly_path", "clue:cushions", "clue:may_box", "clue:print_7"]
+done = "clue:hartigan_admits"
+texts = [
+  "\"A young man who came up from the backwater looking like a ghost, and says he found nobody. Show him that the last picture of Varley is a lie.\"",
+  "\"Carry print No. 7 (TAKE NO. 7 from the album) to the landing stage and SHOW NO. 7 TO HARTIGAN.\"",
+]
+
+[[hints]]
+id = "reckoning"
+texts = [
+  "\"Date the plates by the sun, Watson, not by the book. The plan tells you which way each shadow points and how long it is; a shadow points directly away from the sun; the table gives the sun's bearing every ten minutes, and the shadow of a ten-foot pole, and the flagstaff is twenty. Take No. 1: the shadow ends at the sundial, N 56° E, sixteen feet off. So the sun stood S 56° W, which the table makes 2:20, and a twenty-foot staff throws near sixteen feet then. It agrees; the book says 2:30. DATE A AT 2:20, and so with every plate. If a plate's shadow is the wrong length for its direction, it was not taken that day. Then ask where each of them was at half past three, when the cry was heard.\"",
+  "\"No. 7 points N 68° E, which is three o'clock by the table; but at three a twenty-foot staff throws nineteen feet and a half, to the croquet peg, as No. 4 shows, not twenty-five to the cedar. And the cushions in it were taken off on the first of June. It was taken another day: in May, by a half-plate camera, out of a box that is one plate short. Then look at the true times of the others. Between five past three and five past four nobody took a single plate.\"",
+  "\"Miss Fenwick met Varley at the slip at half past three, and struck him down with the punt-pole, and he went into the backwater. She put a May plate of him in among Saturday's and wrote her book at even times. Hartigan met her coming up and has held his tongue. Her mother took the pocket-book at half past four and burned the notes. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "shadows"
+intro = "I came up from the garden into the cool of the hall, and found Holmes in the library window, turning the album's pages. \"Well, Watson?\" said he. \"Begin with the plates.\""
+good = "solved"
+default_wrong = "wrong_tale"
+
+[final.shadows]
+intro = "\"Every plate, Watson, and the true time of each; or, if it was not taken that afternoon at all, say so.\""
+tolerance = 7
+wrong_ending = "wrong_plates"
+incomplete_ending = "unfinished_plates"
+
+[final.shadows.plates]
+p1 = { deal = "print_1", label = "No. 1, terrace party", noted = "2:30" }
+p2 = { deal = "print_2", label = "No. 2, landing stage", noted = "2:50" }
+p3 = { deal = "print_3", label = "No. 3, croquet", noted = "3:10" }
+p4 = { deal = "print_4", label = "No. 4, the summer-house", noted = "3:30" }
+p5 = { deal = "print_5", label = "No. 5, tea on the lawn", noted = "3:50" }
+p6 = { deal = "print_6", label = "No. 6, croquet again", noted = "4:10" }
+p7 = { deal = "print_7", label = "No. 7, Mr Varley in the punt", noted = "4:30" }
+p8 = { deal = "print_8", label = "No. 8, the lawn from the terrace", noted = "4:50" }
+
+[final.shadows.answer]
+p1 = "2:20"
+p2 = "2:35"
+p3 = "2:50"
+p4 = "3:05"
+p5 = "4:05"
+p6 = "4:20"
+p7 = "another day"
+p8 = "4:50"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Leopold Varley?"
+options = [
+  { id = "nobody", label = "Nobody: he fell from the punt and drowned" },
+  { id = "dacre", label = "Captain Dacre", when = "met:dacre" },
+  { id = "pether", label = "Pether, the boatman", when = "met:pether" },
+  { id = "mrs_fenwick", label = "Mrs Fenwick", when = "met:mrs_fenwick" },
+  { id = "sybil", label = "Lady Sybil Thane", when = "met:sybil" },
+  { id = "hartigan", label = "Mr Hartigan", when = "met:hartigan" },
+  { id = "nora", label = "Miss Fenwick", when = "met:nora" },
+]
+
+[[final.questions]]
+id = "when"
+prompt = "When was he struck down?"
+options = [
+  { id = "after", label = "After 4:30, when he was photographed in the punt" },
+  { id = "captain", label = "Between 4:25 and 4:35, while the Captain was away from the lawn", when = "clue:mac_case|clue:dacre_story" },
+  { id = "gap", label = "At about half past three, while no plate was being taken", when = "clue:hebditch_cry|clue:exposure_book" },
+  { id = "tea", label = "During tea, at about four", when = "clue:polly_tea|clue:fenwick_story" },
+]
+
+[[final.questions]]
+id = "where"
+prompt = "Where?"
+options = [
+  { id = "weir", label = "At the weir" },
+  { id = "river", label = "On the open river, off the landing stage", when = "visited:landing_stage" },
+  { id = "backwater", label = "In the backwater, at the boathouse slip", when = "visited:backwater" },
+  { id = "lock", label = "By the lock", when = "visited:lock" },
+]
+
+[[final.questions]]
+id = "plate7"
+prompt = "Where did plate No. 7 come from?"
+options = [
+  { id = "taken", label = "It was taken on Saturday at 4:30, as the book says" },
+  { id = "dacre", label = "Captain Dacre made it with his own camera", when = "clue:dacre_camera" },
+  { id = "may", label = "It was taken in May, kept undeveloped, and put in among Saturday's plates", when = "clue:may_box|clue:cushions" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why?"
+options = [
+  { id = "money", label = "For his money" },
+  { id = "debt", label = "Over the Captain's debt", when = "clue:dacre_story|clue:mac_case" },
+  { id = "letters", label = "Over Lady Sybil's letters", when = "met:sybil" },
+  { id = "cane", label = "For the caning he gave the boatman", when = "met:pether" },
+  { id = "terms", label = "He would forgive the family's debts only if she married him, and would not take no", when = "clue:terms" },
+]
+
+[[final.questions]]
+id = "pocketbook"
+prompt = "What became of his pocket-book?"
+options = [
+  { id = "river", label = "It went into the river with him" },
+  { id = "murderer", label = "His murderer took it", when = "clue:coat" },
+  { id = "fenwick", label = "Mrs Fenwick took it from his coat, to burn her husband's notes", when = "clue:budge_burn|clue:ash" },
+  { id = "pether", label = "Pether took it when he found the punt", when = "met:pether" },
+]
+
+[[final.questions]]
+id = "hartigan"
+prompt = "What did Mr Hartigan do?"
+options = [
+  { id = "nothing", label = "Nothing: he looked for Miss Fenwick and never found her" },
+  { id = "silent", label = "He met her coming up from the backwater, and has said nothing since", when = "clue:polly_path" },
+]
+
+[final.solution]
+who = "nora"
+when = "gap"
+where = "backwater"
+plate7 = "may"
+why = "terms"
+pocketbook = "fenwick"
+hartigan = "silent"
+
+[[final.wrong]]
+answers = { who = "nobody" }
+ending = "accident"
+
+[[final.wrong]]
+answers = { who = "dacre" }
+ending = "dacre_taken"
+
+[[final.wrong]]
+answers = { who = "pether" }
+ending = "pether_taken"
+
+[[final.wrong]]
+answers = { who = "mrs_fenwick" }
+ending = "fenwick_taken"
+
+[[final.wrong]]
+answers = { who = "sybil" }
+ending = "sybil_taken"
+
+[[final.wrong]]
+answers = { who = "hartigan" }
+ending = "hartigan_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "The Sunny Hours"
+text = """
+"The plates first," said I. "Every one of them has the flagstaff's shadow in it, ending at something on the late Mr Fenwick's plan, and Miss Fenwick's own table gives the sun for every ten minutes of the afternoon. No. 1 was taken at twenty past two, not half past; No. 2 at twenty-five to three; No. 3 at ten to three; No. 4, Lady Sybil in the summer-house, at five past three, not half past. Then nothing. The next is the tea, No. 5, at five past four, not ten to; and No. 6 at twenty past four, and No. 8 at ten to five, as the book says.
+
+"And No. 7 was never taken on Saturday at all. Its shadow points N 68° E, which is five past three by the table; but at five past three the shadow of a twenty-foot staff is nineteen feet and a half long and ends at the croquet peg, as No. 4 shows. In No. 7 it runs on to the foot of the cedar, twenty-five feet: the sun was lower than it ever is at that bearing in midsummer week. And the cushions in that punt are the striped ones that went to the moth on the first of June. It is a May plate, a half-plate, from a box in the darkroom labelled twelve and holding eleven, and the page of the book that listed it has been cut out with a knife.
+
+"So the book is false, and the photographer who kept it was not at her camera between five past three and five past four. Everyone else was somewhere at half past three, when Hebditch and the Captain heard the cry from the backwater: the Captain at the lock, Lady Sybil with the Rector, Mrs Fenwick and Hartigan with Polly at the tea, Pether eating Mrs Budge's seed-cake. The lady in grey on the boathouse path at twenty past three was not Lady Sybil. Varley had told Miss Fenwick to meet him at the slip at half past three for her last answer; he would tear up her father's notes the day she married him, and her mother would be ruined on Monday if she would not. There is a crown-sized ring in the slime of the slip, and a crown-sized ring on his head, and a dent in the brass shoe of the punt-pole.
+
+"Hartigan met her coming up the backwater path at five to four, wet to the knees, and has said nothing. And the pocket-book had nothing to do with it: Mrs Fenwick took it out of the coat at half past four, not knowing he was dead, and burned her husband's notes in Mrs Budge's range."
+
+Holmes closed the album.
+
+"The camera never lied, Watson," said he. "Only the girl who held it, and she lied very little, and very well." He was silent a while, looking down the garden at the slip and the willows. "I think, from the state of that weed, that he took hold of her. I think she will say so, and I think she will be believed."
+
+She said so, to MacDonald, that evening, quite steadily; and she was believed. The jury at the Old Bailey brought in manslaughter, under the gravest provocation, with a strong recommendation to mercy, and she served eighteen months. Clement Hartigan was waiting for her at the gate of Woking when she came out, and they were married that spring, very quietly, at Teddington.
+"""
+
+[endings.wrong_tale]
+title = "A Faulty Exposure"
+text = """
+I gave Holmes my answer, and he heard me out with his chin on his hands.
+
+"You have the right name, Watson," said he, "and a picture of the thing that is all fog and fingermarks. A counsel will hold it up to the light and the jury will see straight through it." He was right. The case was put, and failed; and the question of who killed Leopold Varley was left, as the coroner put it, to a higher court.
+"""
+
+[endings.wrong_plates]
+title = "Under-Exposed"
+text = """
+"Your plates, Watson," said Holmes gently, "will not bear the weight you put on them. One of them at least is not when you say it is; and a story built on the wrong hour is built on sand." He handed back the album. "Go back to the shadows. They do not lie, but they must be read."
+"""
+
+[endings.unfinished_plates]
+title = "Plates Missing"
+text = """
+"So far as you have gone, you have read them rightly," said Holmes. "But there are plates you have not yet looked at, Watson, and a case of this kind is the whole roll or nothing. Go and find the rest."
+"""
+
+[endings.accident]
+title = "Found Drowned"
+text = """
+"An accident," I said. "He stood up in the punt, as men will, and fell, and struck his head, and drowned."
+
+"And scrubbed the punt-pole afterwards," said Holmes, "and was photographed laughing an hour after he was dead." But the coroner's jury agreed with me: found drowned, by misadventure. The notes that had died with him stayed burned, and nobody at Riversmead ever spoke of Saturday again.
+"""
+
+[endings.dacre_taken]
+title = "The Price of a Cigar"
+text = """
+"Captain Dacre," I said. "He owed Varley eight hundred pounds, he quarrelled with him, and he walked off alone at twenty-five past four, just before Varley was last photographed."
+
+MacDonald was delighted. Holmes was not. "He was sitting on a lock-beam with Hebditch, Watson, when the cry came up the backwater." The Captain stood his trial and was acquitted on the lock-keeper's evidence; but he left the Army, and England, within the year, and the person who struck Leopold Varley down went on taking very good photographs.
+"""
+
+[endings.pether_taken]
+title = "The Boatman"
+text = """
+"Pether," I said. "Varley caned him, and he found the punt."
+
+"He found the punt at five o'clock," said Holmes, "and was eating seed-cake under Mrs Budge's eye when it lost its passenger." Pether was held a week and let go, and lost his place on the river. The case was never closed.
+"""
+
+[endings.fenwick_taken]
+title = "Blue Paper"
+text = """
+"Mrs Fenwick," I said. "Varley held her husband's notes, and she took his pocket-book and burned them."
+
+"She did," said Holmes. "At half past four, and at a quarter past five, when he had been in the river an hour. She is a thief, Watson, and a very natural one, but she was pouring tea when he died." Mrs Fenwick was charged with the theft and acquitted, the notes being worthless with their holder dead. The case was never closed.
+"""
+
+[endings.sybil_taken]
+title = "Ten-Year-Old Letters"
+text = """
+"Lady Sybil," I said. "He held her letters, and a lady in grey was seen on the boathouse path."
+
+"A lady in grey," said Holmes, "while Lady Sybil was being told about ferns by a clergyman of unimpeachable dullness." Nothing could be proved against her, and the Rector would not be shaken. The case was never closed.
+"""
+
+[endings.hartigan_taken]
+title = "The Young Man in Flannels"
+text = """
+"Hartigan," I said. "He came up from the backwater looking like a ghost, and he lies about it."
+
+"He lies about it," said Holmes, "because of what he saw there, not what he did. He was carrying the tea when the cry came." Hartigan was arrested, and would say nothing at all, even to save himself; and he was acquitted only because the Crown could not show him away from the tea-table at half past three. The case was never closed.
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "s", "talk to dacre", "ask dacre about saturday", "ask dacre about varley", "ask dacre about the camera",
+  "examine dog-cart", "examine laurels", "take crown",
+  "s", "talk to polly", "ask polly about the tea", "ask polly about the paths", "examine hall table", "take crown",
+  "s", "talk to holmes", "ask holmes about the garden", "ask holmes about the case", "examine balustrade",
+  "n", "e", "talk to macdonald", "ask macdonald about the case", "ask macdonald about the doctor's report",
+  "ask macdonald about the dead man's coat", "ask macdonald about the others",
+  "examine plan", "examine writing-table", "w",
+  "w", "talk to mrs fenwick", "ask mrs fenwick about saturday", "ask mrs fenwick about poor mr varley",
+  "talk to miss fenwick", "ask miss fenwick about my photographs", "ask miss fenwick about saturday",
+  "examine album", "examine no. 1", "examine no. 2", "examine no. 3", "examine no. 4",
+  "examine no. 5", "examine no. 6", "examine no. 7", "examine no. 8", "take no. 7", "e",
+  "down", "examine table of figures", "examine exposure book", "examine plate boxes", "examine dark slides",
+  "examine bench", "take crown", "up",
+  "nw", "talk to mrs budge", "ask mrs budge about saturday", "ask mrs budge about my range",
+  "examine range", "take scrap", "examine scrap", "examine deal table",
+  "s", "talk to tench", "ask tench about the flagstaff", "ask tench about the garden",
+  "examine potting shed", "take crown",
+  "e", "examine flagstaff", "examine sundial", "examine cedar",
+  "e", "talk to lady sybil", "ask lady sybil about my afternoon", "ask lady sybil about mr varley",
+  "examine bench", "take crown", "w",
+  "sw", "talk to pether", "ask pether about saturday", "ask pether about the punt", "examine rack",
+  "examine skiff", "take crown", "examine pegs",
+  "s", "examine slip", "examine willows", "n", "ne",
+  "s", "talk to hartigan", "ask hartigan about saturday", "examine punt", "examine river",
+  "show no. 7 to hartigan",
+  "e", "examine pollard willows", "take crown",
+  "e", "talk to hebditch", "ask hebditch about him", "ask hebditch about saturday",
+  "examine lock-keeper's cottage", "take crown", "examine weir", "w", "w",
+  "n", "n", "n", "w", "show scrap to mrs fenwick",
+  "date a at 2:20", "date b at 2:35", "date c at 2:50", "date d at 3:05",
+  "date e at 4:05", "date f at 4:20", "date g another day", "date h at 4:50",
+  "hint", "y", "hint", "y", "hint", "y",
+  "accuse", "", "miss fenwick", "half past three", "backwater", "may", "married", "burn", "said nothing", "y",
+]
+wrong_path = [
+  "accuse", "", "nobody", "after", "weir", "taken", "money", "river", "nothing", "y", "",
+]

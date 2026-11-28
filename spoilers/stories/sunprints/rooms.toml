@@ -1,0 +1,174 @@
+# ================================================================ the approach
+
+[rooms.lane]
+name = "Ferry Lane, Teddington"
+aliases = ["lane", "ferry lane"]
+description = """
+A quiet lane running down between high garden walls towards the river, white with dust, with the noise of the weir coming up it like the sound of a distant crowd. A gate stood open on the south side, with RIVERSMEAD painted on the post, and a gravel drive beyond.
+"""
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what Inspector MacDonald's wire had told us.]", effects = ["clue:found"] },
+]
+[rooms.lane.exits]
+south = { to = "drive", aliases = ["gate", "riversmead", "drive", "in"] }
+in = { to = "drive", aliases = ["gate", "drive"] }
+
+[rooms.drive]
+name = "The Drive"
+aliases = ["drive", "gravel drive"]
+description = """
+A short gravel drive between laurels to a white stucco villa with a deep verandah and green shutters. A dog-cart stood at the door, and a lean, brown, soldierly man was leaning against its wheel, smoking. The front door of the house was open to the south; the lane was to the north.
+"""
+[rooms.drive.exits]
+north = { to = "lane", aliases = ["lane", "gate", "out"] }
+south = { to = "hall", aliases = ["house", "front door", "door", "villa", "in"] }
+in = { to = "hall", aliases = ["house"] }
+
+# ================================================================ the house
+
+[rooms.hall]
+name = "The Hall"
+aliases = ["hall"]
+description = """
+A cool, dim hall with a black-and-white floor, smelling of roses and beeswax. A parlourmaid in a white cap stood by the hall table. Doors opened west into the drawing-room and east into the library; a glass door at the back gave on to the terrace and the garden to the south; a passage went off northwest to the kitchen; and a door under the stairs, with a red glass pane in it, led down. The front door was to the north.
+"""
+[rooms.hall.exits]
+north = { to = "drive", aliases = ["front door", "drive", "out"] }
+west = { to = "drawing_room", aliases = ["drawing-room", "drawing room"] }
+east = { to = "library", aliases = ["library"] }
+south = { to = "terrace", aliases = ["terrace", "garden", "glass door"] }
+northwest = { to = "kitchen", aliases = ["kitchen", "passage"] }
+down = { to = "darkroom", aliases = ["door under the stairs", "red door", "darkroom", "cellar", "stairs"] }
+
+[rooms.drawing_room]
+name = "The Drawing-Room"
+aliases = ["drawing-room", "drawing room"]
+description = """
+A long, pretty room with French windows on the garden, all chintz and water-colours and Japanese fans. On a round table lay a big photograph album, open. A handsome, faded woman in grey silk sat upright on a sofa with her hands in her lap, and by the window a slight fair girl of nineteen stood looking out at the river. The hall was to the east.
+"""
+[rooms.drawing_room.exits]
+east = { to = "hall", aliases = ["hall", "out"] }
+
+[rooms.library]
+name = "The Library"
+aliases = ["library"]
+description = """
+A small library, all calf bindings and tobacco, with a framed plan of the garden hanging over the writing-table. A sandy, long-legged Scotsman in a tweed suit sat at the table with a pile of foolscap, writing laboriously. The hall was to the west.
+"""
+[rooms.library.exits]
+west = { to = "hall", aliases = ["hall", "out"] }
+
+[rooms.darkroom]
+name = "The Darkroom"
+aliases = ["darkroom", "dark room", "cellar"]
+description = """
+An old wine-cellar fitted up as a photographer's darkroom: a ruby lamp, a lead-lined sink, a bench of porcelain dishes and stoppered bottles, a little black exposure book lying open, her camera's dark slides stacked in a corner, and shelves of plate boxes, neatly labelled. Pinned on the whitewash over the bench was a printed table of figures. It smelt of hypo and damp. The stairs went up to the hall.
+"""
+[rooms.darkroom.exits]
+up = { to = "hall", aliases = ["stairs", "hall", "out"] }
+
+[rooms.kitchen]
+name = "The Kitchen"
+aliases = ["kitchen"]
+description = """
+A big hot kitchen with a black range roaring under the copper pans, a deal table, and a stout cook with floury arms rolling pastry on it. A back door stood open on the kitchen garden to the south. The passage went back southeast to the hall.
+"""
+[rooms.kitchen.exits]
+southeast = { to = "hall", aliases = ["hall", "passage"] }
+south = { to = "kitchen_garden", aliases = ["kitchen garden", "back door", "garden", "out"] }
+
+# ================================================================ the garden
+
+[rooms.terrace]
+name = "The Terrace"
+aliases = ["terrace"]
+description = """
+A flagged terrace along the back of the house, with a stone balustrade and urns of geraniums, and steps going down to the lawn. From here the whole garden lay below me in the sun: the lawn with its flagstaff in the middle, the croquet hoops, a big cedar, a summer-house half hidden in a yew hedge to the east, and at the bottom the river, glittering, with the boathouse and the landing stage. The glass door of the hall was to the north.
+"""
+[rooms.terrace.exits]
+north = { to = "hall", aliases = ["hall", "house", "glass door", "in"] }
+south = { to = "lawn", aliases = ["lawn", "steps", "garden"] }
+down = { to = "lawn", aliases = ["steps"] }
+
+[rooms.lawn]
+name = "The Lawn"
+aliases = ["lawn"]
+description = """
+A broad lawn sloping gently to the river, as smooth as a billiard-table. In the middle of it a white flagstaff went up with the Union Jack hanging limp at the top, and about it, as if set out for a photograph, were a sundial, a stone bench, a rose-bed, the iron hoops and painted peg of a croquet ground, the great cedar, and a bird-bath. To the east a gate in a yew hedge led to the summer-house; to the south the lawn ran down to the landing stage, and to the southwest a path went to the boathouse. The kitchen garden lay behind a wall to the west. The terrace was to the north.
+"""
+[rooms.lawn.exits]
+north = { to = "terrace", aliases = ["terrace", "steps", "house"] }
+east = { to = "summer_house", aliases = ["gate", "yew hedge", "summer-house", "summer house", "hedge"] }
+south = { to = "landing_stage", aliases = ["landing stage", "river", "stage"] }
+southwest = { to = "boathouse", aliases = ["boathouse", "path"] }
+west = { to = "kitchen_garden", aliases = ["kitchen garden", "wall", "door in the wall"] }
+
+[rooms.summer_house]
+name = "The Summer-House"
+aliases = ["summer-house", "summer house"]
+description = """
+A little octagonal summer-house of rustic wood, open on the side towards the river, with a bench round the inside and a wooden step at its door. A tall, dark, very elegant lady sat in it with a book she was not reading. Through the gate in the yew hedge the lawn lay to the west.
+"""
+[rooms.summer_house.exits]
+west = { to = "lawn", aliases = ["lawn", "gate", "out"] }
+out = { to = "lawn", aliases = ["lawn"] }
+
+[rooms.landing_stage]
+name = "The Landing Stage"
+aliases = ["landing stage", "stage"]
+description = """
+A timber landing stage at the foot of the lawn, with the river sliding past, broad and brown and quick, towards the weir. A punt was moored to it. A young man in flannels sat on the end of the stage with his arms round his knees, staring at the water. The lawn was to the north; a towpath ran away east along the bank towards the lock.
+"""
+[rooms.landing_stage.exits]
+north = { to = "lawn", aliases = ["lawn", "garden"] }
+east = { to = "towpath", aliases = ["towpath", "lock", "bank"] }
+
+[rooms.boathouse]
+name = "The Boathouse"
+aliases = ["boathouse"]
+description = """
+A dark timber boathouse built out over the water, smelling of tar and wet wood, with a skiff on its slings, a rack of oars and punt-poles, and a row of pegs for coats. A squat, weather-beaten man in a jersey was splicing a rope. Its water door opened to the south on a slip and a quiet backwater under willows. The path went back northeast to the lawn.
+"""
+[rooms.boathouse.exits]
+northeast = { to = "lawn", aliases = ["lawn", "path"] }
+south = { to = "backwater", aliases = ["slip", "backwater", "water door", "out"] }
+
+[rooms.backwater]
+name = "The Backwater"
+aliases = ["backwater", "slip"]
+description = """
+Behind the boathouse a narrow arm of the river ran in under willows, still and green and shadowed, the main stream showing bright beyond its mouth. A stone slip went down from the boathouse into it. A narrow path came down to the water's edge through the nettles from the north-west, from the kitchen garden. The boathouse was to the north.
+"""
+[rooms.backwater.exits]
+north = { to = "boathouse", aliases = ["boathouse"] }
+northwest = { to = "kitchen_garden", aliases = ["path", "kitchen garden", "nettles"] }
+
+[rooms.kitchen_garden]
+name = "The Kitchen Garden"
+aliases = ["kitchen garden"]
+description = """
+A walled kitchen garden of beans and lettuces and gooseberry bushes, with a potting shed in the corner and an old man in a smock hoeing between the rows. A door in the east wall led to the lawn; the kitchen door was to the north; and a narrow path went out at the bottom, southeast, down to the backwater.
+"""
+[rooms.kitchen_garden.exits]
+east = { to = "lawn", aliases = ["lawn", "door"] }
+north = { to = "kitchen", aliases = ["kitchen", "kitchen door"] }
+southeast = { to = "backwater", aliases = ["path", "backwater"] }
+
+[rooms.towpath]
+name = "The Towpath"
+aliases = ["towpath"]
+description = """
+A grassy towpath along the bank, between the river and a line of pollard willows. The roar of the weir grew louder to the east, where I could see the white beams of the lock. The landing stage was back to the west.
+"""
+[rooms.towpath.exits]
+west = { to = "landing_stage", aliases = ["landing stage", "riversmead"] }
+east = { to = "lock", aliases = ["lock", "weir"] }
+
+[rooms.lock]
+name = "Teddington Lock"
+aliases = ["lock", "teddington lock", "weir"]
+description = """
+The great lock at Teddington, with its white-painted beams and the lock-keeper's cottage beside it, gay with geraniums; and beyond, the weir, a long wall of white roaring water, where the Thames falls into the tideway. A grizzled man in a peaked cap sat on a balance-beam of the lock. The towpath went back west.
+"""
+[rooms.lock.exits]
+west = { to = "towpath", aliases = ["towpath"] }

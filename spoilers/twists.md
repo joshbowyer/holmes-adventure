@@ -18,6 +18,8 @@ turns it. Never tell the user which cases these are. Space them irregularly.
 
 | icewells | no | five-suspect field narrowed in stages (Bassett, Toller, Gilsland, Lamb cleared one by one); Wragg proved by the weighbridge/well-book weight cross-check; Gilsland's safe theft is a separate red herring |
 
+| sunprints | **YES** | Captain Dacre obvious (debt, quarrel, walked off at 4:25 just before Varley's "4:30" plate); Nora Fenwick, the photographer whose book has her at her camera all afternoon, did it; lynchpin = the shadow-dated plates (No. 7 another day; no plate 3:05-4:05) with the May box, cushions and half-plate size |
+
 For later cases, decide when writing the bible and record it here and in the bible.
 Sketch for a twist case: the suspect the evidence points at has motive, means, a broken
 alibi and a damning physical clue that turns out to have an innocent explanation. The
