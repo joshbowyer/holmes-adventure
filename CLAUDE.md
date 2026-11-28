@@ -103,6 +103,12 @@ must never learn it outside the game.
   must really work as typed; ASK HIM / ASK HER reach the one person present or the
   last one spoken to. Secret cheat word `persianslipper` (typed alone, spaces/case ignored) grants one
   coin of the current case's coinage, free of time; not listed in HELP (user, 2026-11-26).
+- **No telling reactions for free** (user, 2026-11-28): a SHOW reply that all but names
+  the answer, yet logs nothing and changes nothing, is just a spoiler. Mark such evidence
+  `withhold = true` on the item: Watson then thinks better of showing it to anyone but a
+  `confidant = true` character (Holmes, the police), at no cost in turns, unless that
+  show has effects. Withhold it from everyone, not only the person it damns, so the
+  refusal itself is no tell. Use sparingly; the validator flags dead show replies.
 - **Wrong final answer:** the player sees that answer's bad ending in full, then may resume
   the case and try again. Wrong attempts are counted and shown on the case-closed screen.
 - **Accusing is never blocked** (user, 2026-11-27): ACCUSE works from the first turn, so a

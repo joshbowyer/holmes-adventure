@@ -124,6 +124,10 @@ def validate(data: dict) -> list[str]:
             if key not in items:
                 errs.append(f"character {cid}: show for unknown item {key!r}")
             events(f"character {cid} show {key}", vs)
+            if (items.get(key, {}).get("withhold") and not ch.get("confidant")
+                    and not any(v.get("effects") for v in as_list(vs))):
+                errs.append(f"character {cid}: show for withheld item {key!r} never plays "
+                            f"(give it effects, make {cid} a confidant, or drop it)")
         if "clue" in ch and ch["clue"] not in clues:
             errs.append(f"character {cid}: unknown clue {ch['clue']!r}")
 

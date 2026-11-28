@@ -112,6 +112,7 @@ name = "tweed coat"
 aliases = ["coat", "grey coat", "overcoat", "tweed", "grey tweed coat", "tweed overcoat"]
 location = "coal_box"
 clue = "coat"
+withhold = true
 description = "A gentleman's overcoat of grey tweed, good cloth, well cut, by a Leadenhall Street tailor. I unrolled it. Both cuffs were smeared with red lead, dry on top but still tacky in the weave, and so was the skirt in front, at the height of a man's knees, as if he had crawled on them. In the right cuff a little three-cornered tear had been made, the size of my fingernail, as by a nail or a snag of iron. In the pocket was a pass-key on a ring, with a brass tag: PELLEW'S, No. 4."
 
 # ================================================================ the painters' shed
@@ -284,6 +285,7 @@ name = "hand-lantern"
 aliases = ["hand lantern", "ship's lantern", "his lantern", "mate's lantern"]
 location = "tank_top"
 clue = "lantern_dry"
+withhold = true
 description = "A ship's hand-lantern, stamped MARGARET AINSLEY. It had burned until it was dry: the wick was charred to the collar, the glass black with soot. Somebody had set it down here alight, and left it to burn out."
 
 [items.cocoa_can]
@@ -291,6 +293,7 @@ name = "cocoa can"
 aliases = ["can", "tin can", "cocoa", "tin"]
 location = "tank_top"
 clue = "cocoa_can"
+withhold = true
 description = "A tin can with a wire handle, half full of cocoa, stone cold, with a skin on it. The pantry's, by the look of it."
 
 [items.rivet_gear]

@@ -577,7 +577,7 @@ walkthrough = [
   "ask dalziel about thursday night", "examine staging", "examine hole", "examine burr",
   "examine shores", "s", "examine rudder", "examine propeller", "take florin", "examine caisson",
   "n", "n", "examine outline", "examine anchors", "take florin", "examine bow", "up",
-  "e", "examine coal box", "take coat", "examine coat", "show coat to haldane", "w",
+  "e", "examine coal box", "take coat", "examine coat", "w",
   "hint", "y", "hint", "y", "hint", "y", "accuse", "haldane", "hold", "bottom", "cocoa",
   "black book", "nothing more", "y",
 ]

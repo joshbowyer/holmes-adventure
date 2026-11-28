@@ -14,7 +14,9 @@ Story data shape (authored as TOML, shipped encoded as JSON):
               cant_take, open_text, on_take
   characters.ID  name, aliases, location, description, details[], presence, clue,
               on_examine[], greeting[], topics{key: [variant]}, shows{item: [variant]},
-              unknown_topic, unknown_show
+              unknown_topic, unknown_show, confidant (sees withheld evidence)
+  items.withhold  Watson won't SHOW it to anyone but a confidant, unless that show has
+              effects; case.withhold_texts may replace the stock lines ({item}, {name})
   clues.ID    text (the notebook entry)
   verbs       extra verb words: {verb: [synonyms]}
   actions[]   verb, target, with, when, text, effects, once, id

@@ -191,6 +191,29 @@ class GameTests(unittest.TestCase):
         self.assertIn("asked", g.state.flags)
         self.assertIn("bob", g.state.met)
 
+    def test_withheld_evidence_stays_in_the_pocket(self):
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        data["items"]["key"]["withhold"] = True
+        data["characters"]["bob"]["shows"] = {"key": [{"text": "Bob gasps."}]}
+        self.assertTrue(any("never plays" in e for e in validate(data)))
+        data["characters"]["bob"]["shows"] = {}
+        self.assertEqual(validate(data), [])
+        g = Game(Story(data), ScriptedConsole([]), autosave=False)
+        for cmd in ("open box", "take key", "n"):
+            g.handle(cmd)
+        turns = g.state.turns
+        mark = len(g.io.output)
+        g.handle("show key to bob")
+        said = "".join(g.io.output[mark:])
+        self.assertIn("the key", said)
+        self.assertNotIn("glances at it", said)
+        self.assertEqual(g.state.turns, turns)                  # costs no turn
+        g.story.characters["bob"]["confidant"] = True
+        mark = len(g.io.output)
+        g.handle("show key to bob")
+        self.assertIn("glances at it", "".join(g.io.output[mark:]))
+
     def test_cheat_word_grants_a_free_coin(self):
         g, _ = new_game()
         g.handle("Persian Slipper")

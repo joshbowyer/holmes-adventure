@@ -641,8 +641,35 @@ class Game:
         if tid is None or self.try_actions("show", item, tid):
             return
         ch = self.story.characters[tid]
+        if self._withheld(item, tid):
+            return
         if not self.run_first(ch["shows"].get(item), f"show:{tid}:{item}"):
             self.fail(ch.get("unknown_show") or f"{ch['name']} glances at it without interest.")
+
+    WITHHOLD_TEXTS = [
+        "I had {item} half out before I thought better of it. Holmes holds that one should "
+        "never show a man the evidence until one has heard what he will say without it; "
+        "and I put it away again.",
+        "I considered laying {item} before {name}, and decided against it. Whatever came of "
+        "it would warn more than it would tell, and that card would keep.",
+        "My hand went to {item}, and stopped. It is one thing to hold a piece of evidence and "
+        "another to spend it, and I did not mean to spend this one idly. I left it where it was.",
+    ]
+
+    def _withheld(self, item: str, tid: str) -> bool:
+        """Watson keeps telling evidence back from all but confidants (Holmes, the police),
+        unless showing it there does something. Costs no turn."""
+        ch = self.story.characters[tid]
+        if not self.story.items.get(item, {}).get("withhold") or ch.get("confidant"):
+            return False
+        if any(v.get("effects") for v in ch["shows"].get(item, [])):
+            return False
+        texts = self.story.case.get("withhold_texts") or self.WITHHOLD_TEXTS
+        pick = sum(map(ord, item + tid)) % len(texts)
+        it = self.story.items[item]
+        the = it["name"] if it.get("article") == "" else "the " + it["name"]
+        self.fail(texts[pick].format(item=the, name=ch["name"]))
+        return True
 
     def do_use(self, cmd: Command) -> None:
         if not cmd.obj:

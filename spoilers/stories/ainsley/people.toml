@@ -4,6 +4,7 @@
 name = "Sherlock Holmes"
 aliases = ["holmes", "sherlock", "mr holmes", "sherlock holmes"]
 location = "quay"
+confidant = true
 description = "Holmes stood at the edge of the dock with his hands behind him, looking down into it as a man looks into a well."
 presence = "Holmes stood at the edge of the dock, looking down at the ship."
 unknown_topic = '''"Go and look, Watson. She will tell you more than I can."'''
@@ -31,6 +32,7 @@ text = '''"A florin a time, Watson. Riggers and painters drop their money everyw
 name = "Inspector Lestrade"
 aliases = ["lestrade", "inspector", "inspector lestrade", "police"]
 location = "dock_office"
+confidant = true
 description = "Lestrade, lean and ferrety, very pleased with himself, stood with his back to the stove."
 presence = "Lestrade stood with his back to the stove."
 unknown_topic = '''"I don't see what that's got to do with it, Doctor," said Lestrade.'''
@@ -116,12 +118,6 @@ text = '''"A bad current on the Ortiz Bank, unknown and unforeseen. It happens i
 [[characters.haldane.topics.inquiry]]
 aliases = ["the inquiry", "inquiry", "monday", "board of trade"]
 text = '''"The Board of Trade inquiry into the grounding opens on Monday. Fairlie was to give evidence. Now he can't; and they'll make of that what they like."'''
-
-[characters.haldane.shows.haldane_coat]
-text = '''Haldane looked at the coat, and then at me, and for a long moment said nothing at all. Then he sat down, slowly, and put his hands flat on the table. "I think, Doctor," he said quietly, "that I had better wait for your friend."'''
-
-[characters.haldane.shows.mate_lantern]
-text = '''Haldane looked at it steadily. "One of the ship's lanterns. They are everywhere aboard, Doctor."'''
 
 # ================================================================ Jessop
 
