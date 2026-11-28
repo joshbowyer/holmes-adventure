@@ -124,7 +124,7 @@ unknown_topic = '''"I don't know," said Miss Fenwick quietly.'''
 unknown_show = '''Miss Fenwick looked at it. "I don't know it, Dr Watson."'''
 
 [[characters.nora.greeting]]
-text = '''She turned from the window. "You're Dr Watson. Mr Holmes wanted my photographs; they're in the album. Ask me about them, or about Saturday, if you like. I told the Inspector everything."'''
+text = '''She turned from the window. "You're Dr Watson. I'm Nora Fenwick; Eleanor, really, but nobody calls me that. Mr Holmes wanted my photographs; they're in the album. Ask me about them, or about Saturday, if you like. I told the Inspector everything."'''
 
 [[characters.nora.topics.photographs]]
 aliases = ["my photographs", "photographs", "the photographs", "plates", "prints", "album", "camera"]
