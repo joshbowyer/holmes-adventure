@@ -487,10 +487,18 @@ take_text = "I broke the half-crown out of its lump."
 
 [items.well_ice]
 name = "ice"
-aliases = ["blocks", "courses", "layers", "lanterns", "spikes", "brickwork"]
+aliases = ["blocks", "courses", "layers"]
 location = "new_well"
 scenery = true
 description = "Blocks of clear green Norway ice, a hundredweight apiece by the look of them, laid edge to edge with straw over each course. The cold came up through my boots."
+
+[items.well_lanterns]
+name = "lanterns"
+aliases = ["spikes", "spike", "lantern", "brickwork", "brick", "wall"]
+location = "new_well"
+scenery = true
+cant_take = "They were the well-men's, and they needed the light more than I did."
+description = "Iron spikes driven into the joints of the brickwork all round the shaft, a little above the ice, each with a well-lamp hanging from it. The men move them down the wall as the ice goes down. The bricks were black and wet with the cold."
 
 # ================================================================ the Old Well
 
