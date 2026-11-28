@@ -504,6 +504,50 @@ class GameTests(unittest.TestCase):
         g.handle("accuse")
         self.assertTrue(g.state.solved)
 
+    def test_cipher_reading_and_final(self):
+        import copy
+        from holmes.puzzles.cipher import read
+        key = "ABCDEFGH" * 8
+        board = ["k.......", "........", "...p....", "........",
+                 "........", "........", "........", "K......q"]
+        self.assertEqual(read(board, key, False), "ADH")      # top row first, left to right
+        self.assertEqual(read(board, key, True), "AEH")       # from Black's side
+        data = copy.deepcopy(FIXTURE)
+        del data["final"]["when"]
+        data["final"].update({"type": "cipher", "cipher": {
+            "problems": {
+                "p1": {"deal": "found_key", "label": "No. 1", "stipulation": "White to play",
+                       "board": board, "text": "a dh", "key": "k", "turned": False,
+                       "clue": "rope_pulled"},
+                "p2": {"deal": "found_key", "label": "No. 2", "stipulation": "Black to play",
+                       "board": [r.replace("q", "?") for r in board], "text": "eh",
+                       "key": "k", "turned": True}},
+            "keys": {"k": {"deal": "found_key", "label": "The key.", "letters": key,
+                           "grid": "?" + key[1:]}},
+            "incomplete_ending": "gaps"}})
+        data["endings"]["gaps"] = {"text": "Gaps."}
+        self.assertEqual(validate(data), [])
+        g = Game(Story(data), ScriptedConsole([]), autosave=False)
+        g.handle("decode a as adh")
+        self.assertTrue(g.failed)                             # nothing found yet
+        g.state.clues.append("found_key")
+        g.handle("keys")
+        self.assertFalse(g.failed)
+        g.handle("decode a as abc")                           # wrong, though the right length
+        self.assertTrue(g.failed)
+        g.handle("decode a as a d h")
+        self.assertEqual(g.state.decoded, ["p1"])
+        self.assertIn("rope_pulled", g.state.clues)
+        g.io.inputs += ["bob", "y", ""]                       # p2 not yet read
+        g.handle("accuse")
+        self.assertIn("Gaps.", "".join(g.io.output))
+        g.handle("decode b as aeh")                           # the smudged man read as black
+        self.assertTrue(g.failed)
+        g.handle("decode b as eh")
+        g.io.inputs += ["bob", "y"]
+        g.handle("accuse")
+        self.assertTrue(g.state.solved)
+
     def test_wrong_then_right_accusation(self):
         g, _ = new_game(["2", "y", "", "1", "y"])
         g.handle("accuse")

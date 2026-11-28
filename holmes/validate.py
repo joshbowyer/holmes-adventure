@@ -165,7 +165,53 @@ def validate(data: dict) -> list[str]:
     if not final:
         errs.append("final: missing")
     elif final.get("type", "accuse") in ("accuse", "timeline", "seating", "morse", "cylinder",
-                                         "shadows"):
+                                         "shadows", "cipher"):
+        if final.get("type") == "cipher":
+            from holmes.puzzles.cipher import read as cipher_read
+            cs = final.get("cipher", {})
+            problems, keys = cs.get("problems", {}), cs.get("keys", {})
+            if not problems:
+                errs.append("final cipher: no problems")
+            if len(problems) > 26:
+                errs.append("final cipher: more than 26 problems")
+            for kid, k in keys.items():
+                if k.get("deal") not in clues:
+                    errs.append(f"final cipher: key {kid!r} is dealt by unknown clue {k.get('deal')!r}")
+                lt = k.get("letters", "")
+                if len(lt) != 64 or not lt.isalpha() or not lt.isupper():
+                    errs.append(f"final cipher: key {kid!r} needs 64 capital letters")
+                g = k.get("grid")
+                if g is not None and (len(g) != 64 or any(a != b and a != "?" for a, b in zip(g, lt))):
+                    errs.append(f"final cipher: key {kid!r} grid must match its letters but for ?s")
+                if not k.get("label"):
+                    errs.append(f"final cipher: key {kid!r} has no label")
+            for pid, p in problems.items():
+                if p.get("deal") not in clues:
+                    errs.append(f"final cipher: problem {pid!r} is dealt by unknown clue {p.get('deal')!r}")
+                if p.get("clue") and p["clue"] not in clues:
+                    errs.append(f"final cipher: problem {pid!r} notes unknown clue {p['clue']!r}")
+                if p.get("clue"):
+                    clue_from_decoding.add(p["clue"])
+                for kk in ("label", "stipulation", "text"):
+                    if not p.get(kk):
+                        errs.append(f"final cipher: problem {pid!r} has no {kk}")
+                b = p.get("board", [])
+                if len(b) != 8 or any(len(r) != 8 or any(c not in "KQRBNPkqrbnp.?" for c in r) for r in b):
+                    errs.append(f"final cipher: problem {pid!r} board must be 8 rows of 8 men")
+                    continue
+                if any(r.count("k") for r in b) and sum(r.count("k") for r in b) != 1 or sum(r.count("K") for r in b) > 1:
+                    errs.append(f"final cipher: problem {pid!r} has too many kings")
+                if any(c in "Pp" for c in b[0] + b[7]):
+                    errs.append(f"final cipher: problem {pid!r} has a pawn on an end rank")
+                if p.get("key") not in keys:
+                    errs.append(f"final cipher: problem {pid!r} names unknown key {p.get('key')!r}")
+                else:
+                    got = cipher_read(b, keys[p["key"]]["letters"], bool(p.get("turned")))
+                    want = "".join(c for c in p["text"].upper() if c.isalpha())
+                    if got != want:
+                        errs.append(f"final cipher: problem {pid!r} does not read as its text with its key")
+            if cs.get("incomplete_ending") not in endings:
+                errs.append(f"final cipher: incomplete_ending {cs.get('incomplete_ending')!r} does not exist")
         if final.get("type") == "shadows":
             from holmes.puzzles.shadows import OTHER, minutes
             ss = final.get("shadows", {})

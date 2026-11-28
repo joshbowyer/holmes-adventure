@@ -16,7 +16,7 @@ from holmes.engine.parser import DIRECTIONS, Command, build_verb_map, parse
 PRONOUNS = {"him", "her", "them", "he", "she"}
 from holmes.engine.state import GameState
 from holmes.engine.story import Story, as_list
-from holmes.puzzles import cylinder, morse, shadows
+from holmes.puzzles import cipher, cylinder, morse, shadows
 from holmes.puzzles.seating import has_seating, seat, show_plan, unseat
 from holmes.puzzles.timeline import arrange, has_timeline, show_board
 
@@ -40,7 +40,8 @@ UNTIMED = {"notebook", "hint", "help", "save", "quit", "inventory", "exits", "ac
            "status", "look", "wait", "timeline", "arrange",
            "seating", "seat", "unseat",
            "tapes", "tape", "decode", "attribute", "codebook",
-           "cylinders", "play", "source", "plates", "date"}
+           "cylinders", "play", "source", "plates", "date",
+           "problems", "problem", "keys"}
 
 # Typed alone (spaces and case ignored), grants one hint coin. Not listed in HELP.
 CHEAT_WORD = "persianslipper"
@@ -452,6 +453,7 @@ class Game:
             morse.show_item_tape(self, t["clue"])
             cylinder.note_item_cylinder(self, t["clue"])
             shadows.note_item_plate(self, t["clue"])
+            cipher.note_item_problem(self, t["clue"])
         self.run_all(t.get("on_examine"), f"examine:{tid}")
 
     def do_take(self, cmd: Command) -> None:
@@ -762,6 +764,10 @@ class Game:
             text += ("\n| Plates:         PLATES lists the photographic plates you have found;"
                      "\n|                 DATE <letter> AT <time> says when one was really taken,"
                      "\n|                 DATE <letter> ANOTHER DAY that it was not taken that day")
+        if cipher.has_cipher(self):
+            text += ("\n| Problems:       PROBLEMS lists the chess problems you have found;"
+                     "\n|                 PROBLEM <letter> draws one; KEYS lays out your keys"
+                     "\n|                 DECODE <letter> AS <words> tries a reading")
         self.say(text, "system")
 
     def _no_tapes(self) -> bool:
@@ -779,8 +785,28 @@ class Game:
             morse.show_tapes(self, self._rest(cmd))
 
     def do_decode(self, cmd: Command) -> None:
-        if not self._no_tapes():
+        if cipher.has_cipher(self):
+            cipher.decode(self, self._rest(cmd))
+        elif not self._no_tapes():
             morse.decode(self, self._rest(cmd))
+
+    def _no_problems(self) -> bool:
+        if cipher.has_cipher(self):
+            return False
+        self.fail("There are no chess problems to be read in this case.")
+        return True
+
+    def do_problems(self, cmd: Command) -> None:
+        if not self._no_problems():
+            cipher.show_list(self)
+
+    def do_problem(self, cmd: Command) -> None:
+        if not self._no_problems():
+            cipher.show_problems(self, self._rest(cmd))
+
+    def do_keys(self, cmd: Command) -> None:
+        if not self._no_problems():
+            cipher.show_keys(self)
 
     def do_attribute(self, cmd: Command) -> None:
         if not self._no_tapes():

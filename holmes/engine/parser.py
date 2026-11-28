@@ -57,6 +57,9 @@ BUILTIN_VERBS = {
     "source": ["source"],
     "plates": ["plates"],
     "date": ["date"],
+    "problems": ["problems", "diagrams"],
+    "problem": ["problem", "diagram"],
+    "keys": ["keys"],
     "again": ["again", "g"],
 }
 
