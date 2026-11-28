@@ -1,0 +1,408 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "sitting_room"
+confidant = true
+description = "Holmes, on his knees by the dead man's chair, his lens in his hand and his eyes very bright."
+presence = "Holmes was going over the room inch by inch."
+unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes. "Bring me facts."'''
+unknown_show = '''Holmes glanced at it. "Yes. And what does it tell you?"'''
+
+[[characters.holmes.greeting]]
+text = '''"Gregson calls it an accident, Watson, and would like me to agree with him by luncheon. Ask me about the case, if you want it in brief; or about the column, for the man made his living from chess problems, and you had better know what a chess problem is; or about double florins, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "accident", "what happened"]
+text = '''"Lucius Pardew, chess editor of The Ludgate Weekly, a professional at Simpson's Divan, was found dead in that chair at seven on Sunday morning, the room full of gas and the tap open. He took chloral on Saturday nights and slept in his chair. Gregson says the gas blew out and he was too stupid with the drug to notice. Gas does not blow out in a shut room, Watson. And somebody has been into his desk."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.column]]
+aliases = ["the column", "column", "chess problem", "chess problems", "problem", "problems", "a chess problem"]
+text = '''"A chess problem, Watson, is a position on a board, printed in a diagram, with a task: 'White to play and mate in two moves.' White always plays first in a problem; that is the convention, and composers break it as seldom as poets break the sonnet. And the art of it is economy. Every man on the board must have his work to do; a man who does nothing is a blemish, and the critics will tell you so. Pardew printed one every Wednesday for twelve years, and solvers all over England sent him their answers by post."'''
+effects = ["clue:holmes_column"]
+
+[[characters.holmes.topics.florins]]
+aliases = ["double florins", "double florin", "florins", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"Four shillings a time, Watson, in the new double florins; there are a few about, if you look under things. HINT, when you want me."'''
+
+# ================================================================ Gregson
+
+[characters.gregson]
+name = "Inspector Gregson"
+aliases = ["gregson", "inspector", "inspector gregson", "police", "tobias gregson"]
+location = "hall"
+confidant = true
+description = "Inspector Gregson of the Yard: tall, tow-haired, quick and self-satisfied, the smartest of the Scotland Yarders, as Holmes once called him, which is not saying much."
+presence = "Gregson stood by the hat-stand with his notebook."
+unknown_topic = '''"Couldn't tell you, Doctor," said Gregson.'''
+unknown_show = '''Gregson looked at it. "I'll make a note of it."'''
+
+[[characters.gregson.greeting]]
+text = '''"Dr Watson. It's an accident, and Mr Holmes knows it, and he'll find a murder in it to spite me. Ask me what you like: the case, the doctor, the house and its doors, the visitors he had on Saturday night. But I'll not have Pardew's locker at Simpson's opened on an accident, nor anybody's rooms turned over on a fancy. Grounds, Doctor. Give me grounds."'''
+
+[[characters.gregson.topics.case]]
+aliases = ["the case", "case", "accident", "pardew", "mr pardew"]
+text = '''"Found at seven Sunday morning by the girl, Hetty, in his chair, dead, with the gas pouring out of his bracket unlit and the window shut. A chemist's bottle of chloral on the mantel; he took it every Saturday. The door wasn't locked. Nothing taken that anybody can name; his watch was on him. Gas goes out, Doctor: the pressure drops, a draught, I don't know. He was asleep and he never woke."'''
+effects = ["clue:g_case"]
+
+[[characters.gregson.topics.doctor]]
+aliases = ["the doctor", "doctor", "surgeon", "post-mortem", "post mortem"]
+text = '''"Poisoned by coal-gas: cherry-red, all the signs. Chloral in him too, about his usual dose, thirty grains or so; not enough to kill him, enough to keep him asleep. Died about one in the morning, the doctor thinks, give or take an hour."'''
+effects = ["clue:surgeon"]
+
+[[characters.gregson.topics.house]]
+aliases = ["the house", "house", "its doors", "doors", "door", "the house and its doors", "who was in the house"]
+text = '''"Mrs Prothero, the landlady, sleeps in her parlour in the basement; the girl Hetty in the attic. One other lodger, Mr Gilchrist, top floor, a chess gentleman too. Mrs Prothero bolted the street door at ten past eleven, after the last visitor went; the girl says she bolted the area door at ten. Both bolted in the morning. Nobody broke in, Doctor."'''
+effects = ["clue:house"]
+
+[[characters.gregson.topics.visitors]]
+aliases = ["the visitors", "visitors", "visitor", "saturday night", "saturday", "veiled lady", "lady"]
+text = '''"Two. A lady in a veil at half past nine, who gave no name and left at ten to ten; Mrs Prothero let her in and out. My men found her cabman: he took her home to Kensington Square, to Mr Mallender's door. Mr Mallender's in Scotland; it's his wife, and I'll not go bothering a lady like that over an accident. Then Mr Reisz, the chess champion, at half past ten, about some match, gone at five past eleven. That's all."'''
+effects = ["clue:visitors"]
+
+[[characters.gregson.topics.locker]]
+aliases = ["the locker", "locker", "pardew's locker", "locker at simpson's", "simpson's", "divan", "grounds"]
+when = ["clue:kitchen_gas", "clue:meter", "clue:gas_tap", "!open:lockers"]
+text = '''I told him: the tap open because the gas had been burning; the kitchen gas gone out at twenty to twelve and coming back a quarter of an hour later; the meter in the cellar, with its cock that puts out every light in the house at a turn and fills every open tap at the next. Gregson's self-satisfaction went out of his face by degrees, like the gas. "Somebody in this house turned it off and on again," he said slowly. "And left him to it. That's murder, Doctor." He wrote on a card. "Give that to Mouncey at the Divan, or I will. He'll open the locker."'''
+effects = ["set:locker_ok", "open:lockers", "clue:murder"]
+
+[[characters.gregson.topics.locker]]
+when = "open:lockers"
+text = '''"Mouncey has my card. The locker's yours, Doctor."'''
+
+[[characters.gregson.topics.locker]]
+text = '''"His locker at the Divan? It's his own property and his own business, and he died of an accident. Show me it wasn't, and I'll have it open."'''
+
+[[characters.gregson.topics.search]]
+aliases = ["search", "rooms", "anybody's rooms", "gilchrist's rooms", "gilchrist's bedroom", "turned over", "warrant", "a fancy"]
+when = ["clue:murder", "clue:stakeholder", "clue:c1_read", "clue:pc_tread", "!flag:search_ok"]
+text = '''I gave him the study read through the card in the black king, and the stakes it spoke of, and who held them; and what Strudwick had heard on the back stairs, and Mrs Prothero snoring through it all. Gregson heard me out without a word. Then he went up the stairs two at a time, and I heard him knock at Mr Gilchrist's door and ask, quite civilly, for the key of his bedroom. "Go on up, Doctor," he called down. "My sergeant will stand by while you look."'''
+effects = ["set:search_ok"]
+
+[[characters.gregson.topics.search]]
+when = "flag:search_ok"
+text = '''"His bedroom's open. My sergeant's there."'''
+
+[[characters.gregson.topics.search]]
+text = '''"Search a gentleman's rooms? Whose, and why? I want a motive I can say out loud, and a reason to think it was somebody inside this house. Not a feeling, Doctor."'''
+
+# ================================================================ Mrs Prothero
+
+[characters.prothero]
+name = "Mrs Prothero"
+aliases = ["mrs prothero", "prothero", "landlady", "stout woman", "woman", "anxious woman"]
+location = "hall"
+description = "Mrs Prothero, the landlady: stout, fifty, in rusty black, with a frightened respectable face."
+presence = "Mrs Prothero hovered at the foot of the stairs."
+unknown_topic = '''"I'm sure I couldn't say, sir," said Mrs Prothero.'''
+unknown_show = '''Mrs Prothero looked at it. "I never saw it before, sir."'''
+
+[[characters.prothero.greeting]]
+text = '''"Oh, sir. Eleven years Mr Pardew was with me, and never a day's trouble, only the gas. You'll want to know about Saturday night, I dare say; and his ways, poor gentleman. And my other gentleman, Mr Gilchrist, upstairs, if you like, though he's that upset."'''
+
+[[characters.prothero.topics.saturday]]
+aliases = ["saturday night", "saturday", "night", "last night"]
+text = '''"He come in from the Divan at nine. At half past a lady called, in a veil, and wouldn't give her name; I took her up, and let her out again at ten to ten. Then at half past ten Mr Reisz, that plays chess, and I let him up too. He went at five past eleven; I heard the door slam, and I come up and bolted it, ten past by the hall clock. Then I went down to my parlour and to bed. I sleep sound, sir. I never heard a thing till Hetty screamed in the morning."'''
+effects = ["clue:prothero_night"]
+
+[[characters.prothero.topics.ways]]
+aliases = ["his ways", "ways", "mr pardew", "pardew", "poor gentleman", "only the gas", "the gas", "gas"]
+text = '''"Saturdays he sat up making his chess puzzle for the paper, under the gas, and at eleven he took his chloral, thirty grains, the doctor ordered it; and nine Saturdays in ten he fell asleep in his chair with the gas burning till morning. The gas bills, sir! Mr Gilchrist reads the meter for me every quarter, him being so good with figures; it's in the cellar, and I can't abide the cellar. And Mr Pardew kept his accounts in a little red book in the drawer of his desk, always locked. Hetty says the drawer's open now."'''
+effects = ["clue:habits"]
+
+[[characters.prothero.topics.gilchrist]]
+aliases = ["my other gentleman", "mr gilchrist", "gilchrist", "other gentleman", "lodger"]
+text = '''"Three years he's had the top floor. Very particular, very quiet; makes chess puzzles himself, and writes to the magazines about Mr Pardew's, which they quarrelled over something dreadful in print, but at home they were civil enough. He's treasurer of the chess club at the Divan. He was in all Saturday, writing."'''
+
+# ================================================================ Hetty
+
+[characters.hetty]
+name = "Hetty"
+aliases = ["hetty", "maid", "girl", "red-armed maid", "servant"]
+location = "kitchen"
+description = "Hetty, the maid-of-all-work: nineteen, red-armed, round-faced, frightened half out of her wits and doing her best not to show it."
+presence = "Hetty was blacking the range."
+unknown_topic = '''"I don't know, sir," said Hetty.'''
+unknown_show = '''Hetty looked at it. "No, sir."'''
+
+[[characters.hetty.greeting]]
+text = '''She bobbed, black-lead to the elbows. "It was me found him, sir. You'll want to know about Saturday night, I s'pose, and the gas. Oh, the gas!"'''
+
+[[characters.hetty.topics.saturday]]
+aliases = ["saturday night", "saturday", "night", "found him", "finding him", "morning"]
+text = '''"I took Mr Pardew up his hot water at a quarter to eleven, and he was measuring his chloral, and said goodnight, Hetty, kind as anything. I bolted the area door at ten, same as always, and I went up to bed at half past twelve, after I'd done my mending. And at seven I went in to do his fire, and the gas, sir, it fair knocked me down, and him in his chair." She swallowed. "Mr Gilchrist come down and opened the window."'''
+effects = ["clue:hetty_night"]
+
+[[characters.hetty.topics.gas]]
+aliases = ["the gas", "gas", "kitchen gas", "jet"]
+text = '''"Ours went out, sir, in the kitchen, on Saturday night, at twenty to twelve by the kitchen clock. Just went down to nothing and out. I sat in the dark. And then about five to twelve I smelt it coming, and I lit it again, and it burned all right. I thought it was the company. It's happened before, the company."'''
+effects = ["clue:kitchen_gas"]
+
+[[characters.hetty.shows.armlet]]
+text = '''She went white, then scarlet. "Oh, sir. Oh, don't tell the missis." It came out in a rush. "It's Jim's: Jim Strudwick, he's the constable on the door now, he's my young man, we're walking out. He comes in by the area of a night when he's on the beat, just for a warm and a cup of tea. I unbolted the door for him at eleven, sir, I didn't bolt it at ten at all, and he went at twenty past twelve and I bolted it after. He was with me when the gas went out. He'll lose his place if they know, sir!"'''
+effects = ["clue:hetty_admits"]
+
+# ================================================================ Strudwick
+
+[characters.strudwick]
+name = "Constable Strudwick"
+aliases = ["strudwick", "constable", "constable strudwick", "jim", "jim strudwick", "policeman", "young constable", "pc strudwick"]
+location = "street"
+description = "Police-constable Strudwick: very young, very large, very pink, with a fair moustache he was evidently proud of."
+presence = "A young constable stood at the door of No. 14."
+unknown_topic = '''"Couldn't say, sir," said the constable.'''
+unknown_show = '''The constable looked at it. "No, sir."'''
+
+[[characters.strudwick.greeting]]
+text = '''He saluted. "Constable Strudwick, sir, on the door by the Inspector's orders. This is my beat, sir, nights, as a rule. Saturday night was quiet, sir. Nothing to report."'''
+
+[[characters.strudwick.topics.saturday]]
+aliases = ["saturday night", "saturday", "night", "beat", "the beat", "my beat", "quiet"]
+text = '''He looked straight past my ear. "Quiet, sir. I passed the house a few times. Lights in the windows. Nothing out of the way."'''
+
+[[characters.strudwick.shows.armlet]]
+when = "clue:hetty_admits"
+text = '''He looked at it, and at me, and then at his boots. "Hetty told you, then." He let his breath go. "All right, sir. I'll lose my place, but I'll not have it said I hid anything in a murder. I was in that kitchen from eleven till twenty past twelve, with the door shut. At twenty to twelve the gas went out. And just then, sir, as it went, I heard someone go along the passage past the kitchen door: a light step, soft, like slippers, no light with it, coming from the back stairs. Then the cellar door; it creaks. About a quarter of an hour, and the step come back, past the door and up the back stairs, and a minute after, Hetty smelt the gas and I lit it. Nobody came in by the area door, sir: it screams like a gull, and the gate chain rattles, and we were sat right by it. And the missis was snoring in her parlour the whole time, across the passage; Hetty laughed at it, when the step went by."'''
+effects = ["clue:pc_tread"]
+
+[[characters.strudwick.shows.armlet]]
+text = '''The constable looked at it without expression. "A duty armlet, sir. Lots of men lose 'em. I'd not know whose."'''
+
+# ================================================================ Gilchrist
+
+[characters.gilchrist]
+name = "Mr Gilchrist"
+aliases = ["gilchrist", "mr gilchrist", "simeon gilchrist", "thin man", "grey man", "lodger"]
+location = "gilchrist_room"
+description = "Mr Simeon Gilchrist: thin, grey, fifty, very precise, with cold pale eyes behind gold spectacles and long, clean, restless hands."
+presence = "Mr Gilchrist sat at his table with a pen."
+unknown_topic = '''"I have no idea," said Mr Gilchrist.'''
+unknown_show = '''Mr Gilchrist glanced at it. "I cannot help you."'''
+
+[[characters.gilchrist.greeting]]
+text = '''He rose and bowed stiffly. "Dr Watson. A shocking business. You will wish to ask me about Saturday, I suppose; or about poor Pardew's column, on which I have expressed myself in print; or about the match, which I have had to put off. I am at your disposal."'''
+
+[[characters.gilchrist.topics.saturday]]
+aliases = ["saturday", "saturday night", "night"]
+text = '''"I was in these rooms all day and all evening, composing. I turned out my gas at eleven and went to bed, and slept until Hetty's screaming woke me at seven. I went down and opened his window. That is all I can tell you."'''
+effects = ["clue:gil_story"]
+
+[[characters.gilchrist.topics.column]]
+aliases = ["poor pardew's column", "column", "pardew's column", "pardew", "problems", "print", "quarrel"]
+text = '''"His problems had gone to pieces this autumn. Crowded with men that did nothing. Studies with Black to play, if you please. I said so in the Chess Monthly, and I do not withdraw it because he is dead. It was a matter of art, Dr Watson, not of persons. We were perfectly civil on the stairs."'''
+
+[[characters.gilchrist.topics.match]]
+aliases = ["the match", "match", "put off", "stakes", "reisz", "dewhurst"]
+text = '''"Mr Reisz and the American, Mr Dewhurst, for two hundred and fifty a side, at the Divan. It was to have begun this afternoon, with poor Pardew as umpire. I proposed to the committee that it be put off a week, out of respect. They agreed."'''
+effects = ["clue:gil_match"]
+
+# ================================================================ Mouncey
+
+[characters.mouncey]
+name = "Mouncey"
+aliases = ["mouncey", "attendant", "elderly attendant", "old man", "waiter"]
+location = "divan"
+description = "Mouncey, the attendant at Simpson's for thirty-five years: small, brown, wrinkled, in a white apron, knowing every member's game and most of his secrets."
+presence = "Mouncey was trimming cigars at the counter."
+unknown_topic = '''"Couldn't say, sir," said Mouncey.'''
+unknown_show = '''Mouncey looked at it. "Not one of ours, sir."'''
+
+[[characters.mouncey.greeting]]
+text = '''"Mr Pardew's friend, sir? Mouncey, sir, at your service. Ah. Thirty years he come here. You'll want Saturday, I dare say, when he was last in; or the match, which is put off; or his locker, which I'll not open without the police, sir, begging your pardon."'''
+
+[[characters.mouncey.topics.saturday]]
+aliases = ["saturday", "last in", "when he was last in", "saturday afternoon", "row", "quarrel"]
+text = '''"He played all afternoon, sir, as usual, and give a lesson at five. At eight Mr Carbury come in, the sporting gentleman, and had him in a corner over a bottle, and they had words, sir: money, it sounded like, Mr Carbury saying he'd paid for something and been made a fool of. Mr Pardew went off at half past eight. After, I found a card under the settee where Mr Carbury'd been sat: all little letters in squares. I put it in lost property. He never asked for it."'''
+effects = ["clue:divan_row"]
+
+[[characters.mouncey.topics.card]]
+aliases = ["card", "the card", "lost property", "little letters", "letters in squares"]
+text = '''"Here it is, sir." He took it from a drawer under the counter. "You give it back to him, if he wants it. I don't want it."'''
+effects = ["give:card_a", "clue:card_a"]
+once = true
+
+[[characters.mouncey.topics.card]]
+text = '''"You have it, sir. I've no more."'''
+
+[[characters.mouncey.topics.match]]
+aliases = ["the match", "match", "put off", "stakes", "stakeholder", "reisz", "dewhurst"]
+text = '''"Mr Reisz against the American, Mr Dewhurst: two hundred and fifty a side, sir, the biggest money in this room since Mr Morphy's day. Mr Gilchrist holds the stakes, being treasurer of the club; he's had 'em at the bank since August. Was to have started today, with Mr Pardew umpiring, and the stakes put down on the table before him, all in notes, sir, so the gentlemen could see 'em. Now it's put off a week. Mr Gilchrist proposed it, out of respect. There's a deal of money on it, sir, in the town. Mr Carbury's got a pile on the American."'''
+effects = ["clue:stakeholder"]
+
+[[characters.mouncey.topics.locker]]
+aliases = ["his locker", "locker", "lockers", "the locker", "pardew's locker"]
+when = "open:lockers"
+text = '''"The Inspector's sent his card, sir. It's open for you."'''
+
+[[characters.mouncey.topics.locker]]
+text = '''"Not without the police, sir. A dead gentleman's locker. More than my place is worth."'''
+
+# ================================================================ Reisz
+
+[characters.reisz]
+name = "Mr Reisz"
+aliases = ["reisz", "mr reisz", "anton reisz", "bearded man", "black-bearded man", "big man", "champion"]
+location = "chess_room"
+description = "Anton Reisz, the champion of the Divan: a huge, black-bearded Hungarian with a deep, slow voice and the gentlest hands I ever saw on a chessboard."
+presence = "Mr Reisz sat analysing at a board."
+unknown_topic = '''"I do not know," said Reisz heavily.'''
+unknown_show = '''Reisz looked at it. "So?"'''
+
+[[characters.reisz.greeting]]
+text = '''He rose, enormous. "Doctor. I am Reisz. Poor Pardew. You come about Saturday night, when I went to see him; yes. Or about the match. Ask."'''
+
+[[characters.reisz.topics.saturday]]
+aliases = ["saturday night", "saturday", "night", "went to see him", "visit"]
+text = '''"I went to his house at half past ten, to talk of the umpiring on Monday: where the board, where the clock, such things. He was sleepy; he had his medicine. I left him at five past eleven and walked home to Soho, alone. I was in bed at midnight." He looked at the board and not at me.'''
+effects = ["clue:reisz_story"]
+
+[[characters.reisz.topics.match]]
+aliases = ["the match", "match", "dewhurst", "stakes"]
+text = '''"Dewhurst is strong. I will beat him. It is put off a week; that is Gilchrist's idea, out of respect for Pardew. So. A week more to prepare."'''
+
+[[characters.reisz.shows.scrapbook]]
+when = "clue:a2_read"
+text = '''I showed him what his "Fortuna" problems said. He sat very still; then he laughed, a short, sad laugh in his beard. "So. You read it. Yes. Carbury, the betting man: he has a great deal on Dewhurst, and he wished me to lose, and Pardew carried his letters in the problems for a fee. I answered him the same way: I play to win. That is all I ever said to him. I am ashamed only that I did not go to the committee." He spread his hands. "And Saturday: I did not walk home alone. When I came out of Pardew's door at five past eleven, Carbury was waiting at the railings, and he walked with me to Holborn, talking, talking, a thousand pounds now; and at the coffee-stall at Holborn I threw his coffee in the gutter, at ten minutes to twelve, and went home. I did not say so because then I must say why."'''
+effects = ["clue:reisz_admits"]
+
+[[characters.reisz.shows.scrapbook]]
+text = '''Reisz turned the pages. "Pardew's column. His problems were bad, lately. Everybody says so." He gave it back.'''
+
+# ================================================================ Carbury
+
+[characters.carbury]
+name = "Mr Carbury"
+aliases = ["carbury", "mr carbury", "rufus carbury", "florid man", "sporting gentleman", "betting man", "man in a check suit"]
+location = "chess_room"
+description = "Mr Rufus Carbury: florid, prosperous, loud, in a check suit you could hear across the room, with a horseshoe pin in his tie and very hard little eyes."
+presence = "Mr Carbury lounged on a settee with a cigar."
+unknown_topic = '''"Ask me another," said Carbury.'''
+unknown_show = '''Carbury looked at it. "Never seen it. What's it worth?"'''
+
+[[characters.carbury.greeting]]
+text = '''"Doctor! Rufus Carbury; sit down. Shocking about old Pardew. Gas, wasn't it? You'll want to know where I was on Saturday, I suppose, the way the police do. Or about the match: I've a bit on it, I don't mind telling you."'''
+
+[[characters.carbury.topics.saturday]]
+aliases = ["where i was on saturday", "saturday", "saturday night", "where you were", "night"]
+text = '''"Here till half past eight; had a glass with Pardew, very friendly. Then supper at Romano's, and the Empire, and bed. Never near Bloomsbury. Ask anybody." He blew smoke at the ceiling.'''
+effects = ["clue:carbury_story"]
+
+[[characters.carbury.topics.match]]
+aliases = ["the match", "match", "a bit on it", "bet", "dewhurst", "reisz"]
+text = '''"Dewhurst at six to four, and I took a deal of it. Reisz is past it. Put off a week now, worse luck; I'm not a patient man."'''
+
+[[characters.carbury.shows.scrapbook]]
+when = "clue:a1_read"
+text = '''I showed him "Fortuna" read through his own card. His colour went from red to purple and back. "Well, and what of it?" he said at last, low. "A man may make an offer. He didn't take it, did he, the great Hungarian ox; he sent back 'I play to win', and Pardew took my money for carrying it and laughed at me. So I had words with Pardew, and I waited for Reisz outside the old fool's house on Saturday to try him once more, and walked him to Holborn, and he chucked a cup of coffee in my face at ten to twelve. There. That's where I was. I never touched Pardew, and there's no law against an offer."'''
+effects = ["clue:carbury_admits"]
+
+[[characters.carbury.shows.scrapbook]]
+text = '''"Chess puzzles," said Carbury. "Not my line." He did not look at it long.'''
+
+[[characters.carbury.shows.card_a]]
+text = '''Carbury's eyes went to it and away. "Never seen it before. Somebody's laundry list."'''
+
+# ================================================================ Vesey
+
+[characters.vesey]
+name = "Mr Vesey"
+aliases = ["vesey", "mr vesey", "cyril vesey", "pale young man", "young man", "poet"]
+location = "chess_room"
+description = "Mr Cyril Vesey: twenty-six, pale, long-haired, with a velvet coat and a soft tie and the eyes of a young man who has not slept."
+presence = "Mr Vesey stood by the window."
+unknown_topic = '''"I don't know," said Vesey wearily.'''
+unknown_show = '''Vesey looked at it without interest. "No."'''
+
+[[characters.vesey.greeting]]
+text = '''"Dr Watson? Cyril Vesey. I play here, a little, badly. Pardew was kind to me. If you want to know where I was on Saturday night, I was at home; if you want my book, it is called Amaranth, and nobody has bought it."'''
+
+[[characters.vesey.topics.saturday]]
+aliases = ["where i was on saturday night", "saturday", "saturday night", "at home", "night"]
+text = '''"At home, in my rooms in Great Ormond Street, writing. Alone. There's nobody to say so." He laughed without pleasure.'''
+effects = ["clue:vesey_story"]
+
+[[characters.vesey.topics.book]]
+aliases = ["my book", "book", "amaranth", "poems", "poem", "verse"]
+text = '''"Amaranth and Other Poems. The amaranth is the flower that never fades. I gave Pardew a copy; he was one of the eleven people who have one." He turned back to the window.'''
+
+[[characters.vesey.shows.scrapbook]]
+when = "clue:b2_read"
+text = '''I told him what the "Amaranth" problems said, and how I had read them. He sat down suddenly on the settee. "Yes," he said. "We were to go on Friday, by the boat train. And then: I cannot come. In Pardew's column, where anyone might read it who had the key." He looked up. "I thought Pardew had altered it. I thought her husband had bought him. On Saturday night I went to Coram Street to make him tell me, and I stood across the street from eleven o'clock and could not bring myself to ring. I saw a big bearded man come out at five past eleven, and a man in a loud check coat who'd been waiting at the railings went off with him, arguing. Then nothing. At twenty to twelve Pardew's window went dark, all at once, and the light in the basement too, as if the gas had failed; but the street lamps burned steady all along the street. It never came on again. At midnight I went home." He put his face in his hands. "If I had rung the bell."'''
+effects = ["clue:vesey_watch"]
+
+[[characters.vesey.shows.scrapbook]]
+text = '''Vesey turned the pages of the column. "His problems. I never could solve them." He gave it back.'''
+
+# ================================================================ Breary
+
+[characters.breary]
+name = "Mr Breary"
+aliases = ["breary", "mr breary", "editor", "red-bearded man", "watkin breary"]
+location = "editor"
+description = "Mr Watkin Breary, editor of The Ludgate Weekly: red-bearded, shirt-sleeved, inky, harassed, kind."
+presence = "Mr Breary sat at his desk among the proofs."
+unknown_topic = '''"No idea," said Breary, writing.'''
+unknown_show = '''Breary glanced at it. "Not mine."'''
+
+[[characters.breary.greeting]]
+text = '''"Watson? Holmes's Watson? Breary; I edit this rag. Sit down if you can find a chair. Pardew, yes. Twelve years he did my chess column and I never understood a word of it. Ask me about the column if you like; it's held over this week."'''
+
+[[characters.breary.topics.column]]
+aliases = ["the column", "column", "chess column", "held over", "proof", "next week"]
+text = '''"He posted his copy every Thursday, problem and all, in a diagram written out in his own shorthand, a letter for each man, and Grout in the composing room set it up in type. Last Thursday's came in as usual: No. 406. Grout pulled a proof Saturday. Then poor Pardew died, and I held the column over; I'll not print a dead man's puzzle without his solution. The proof will be on Grout's stone, through there."'''
+effects = ["clue:breary_column"]
+
+[[characters.breary.topics.letters]]
+aliases = ["letters", "gilchrist", "complaints", "solvers"]
+text = '''"Gilchrist? He wrote to me twice this autumn complaining of Pardew's problems. I told him to write to the Chess Monthly, and he did."'''
+
+# ================================================================ Grout
+
+[characters.grout]
+name = "Grout"
+aliases = ["grout", "abner grout", "old man", "compositor", "printer"]
+location = "composing"
+description = "Old Abner Grout, the compositor who had set every chess diagram the paper ever printed: bent, spectacled, with a paper cap and hands as clean as a surgeon's."
+presence = "Old Grout was sorting chess type by the stone."
+unknown_topic = '''"Couldn't tell you, sir," said Grout.'''
+unknown_show = '''Grout peered at it. "Not my work, sir."'''
+
+[[characters.grout.greeting]]
+text = '''"The chess? That's me, sir, these twenty years. Mr Pardew's last is on the stone, in proof, if you want it; I pulled it Saturday. Don't ask me about the smudge."'''
+
+[[characters.grout.topics.smudge]]
+aliases = ["the smudge", "smudge", "thumb", "proof", "the proof"]
+text = '''"My thumb, sir. I'd been at the ink. I'd have pulled another, but the guv'nor held the column, and I'd distributed the type by then: every man back in his case. So that's the only one there is. Whether that man's black or white under my thumb, I couldn't tell you now; I set a hundred diagrams a year."'''
+
+[[characters.grout.topics.type]]
+aliases = ["chess type", "type", "chess-men", "diagrams", "shorthand"]
+text = '''"Mr Pardew wrote his diagrams in a kind of shorthand, sir, a letter for each man, capitals for White, small for Black, a row at a time from the top. I set 'em exact. I never set a wrong man for him in twenty years."'''
+
+# ================================================================ Mrs Mallender
+
+[characters.isobel]
+name = "Mrs Mallender"
+aliases = ["mrs mallender", "mallender", "isobel", "isobel mallender", "young woman", "lady", "woman"]
+location = "drawing_room"
+description = "Mrs Isobel Mallender: twenty-four, dark-haired, very lovely and very pale, married to a man forty years older who collected porcelain."
+presence = "Mrs Mallender sat by the fire, very still."
+unknown_topic = '''"I don't know," said Mrs Mallender.'''
+unknown_show = '''Mrs Mallender looked at it. "I don't understand."'''
+
+[[characters.isobel.greeting]]
+text = '''She did not rise. "Dr Watson. I suppose the police have told you I was in Coram Street on Saturday night. I suppose you want to know why. I bought a chess book for my husband from Mr Pardew; that is all."'''
+
+[[characters.isobel.topics.saturday]]
+aliases = ["coram street", "saturday night", "saturday", "why", "chess book", "a chess book", "night"]
+text = '''"I went at half past nine and left at ten to ten, and came home in a cab, and my maid let me in at twenty past ten. I bought a book of problems for my husband's birthday. That's all." Her hands were white at the knuckles.'''
+effects = ["clue:isobel_story"]
+
+[[characters.isobel.shows.scrapbook]]
+when = "clue:b2_read"
+text = '''I told her, as gently as I could, what the "Amaranth" problems said. She was silent so long I thought she would not answer. "Yes," she said. "Cyril and I. Mr Pardew carried our letters for us, for money, and we were to go away on Friday. And I could not. I sent: I cannot come." Her voice did not shake. "On Saturday I went to pay Mr Pardew, and to ask for my letters, the ones I'd written out for him to put in his puzzles; he said he had burned them. I didn't believe him. I left at ten to ten. As I went down, there was a man on the stair above, a thin man in a dressing-gown, standing quite still in the dark, listening. Then I came home." She looked at me. "Is that what you wanted?"'''
+effects = ["clue:isobel_admits"]
+
+[[characters.isobel.shows.scrapbook]]
+text = '''She looked at the chess column without seeing it. "My husband plays. I don't."'''

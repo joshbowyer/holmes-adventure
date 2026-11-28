@@ -1,0 +1,199 @@
+# ================================================================ Coram Street
+
+[rooms.street]
+name = "Coram Street"
+aliases = ["coram street", "street", "no. 14", "number fourteen"]
+description = """
+A quiet, respectable, rather dingy Bloomsbury street of flat-fronted brick houses, all alike, with iron railings and area steps before each, and the November fog lying in it like dirty wool. A young constable stood at the door of No. 14, which was open to the north. Through the railings the area steps went down to a kitchen door. At the corner a cab rank waited: a cab would take me south to Simpson's Divan in the Strand, southeast to the newspaper offices in Fleet Street, or west to Kensington.
+"""
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what Gregson's note had told us.]", effects = ["clue:found"] },
+]
+[rooms.street.exits]
+north = { to = "hall", aliases = ["house", "door", "no. 14", "in", "front door"] }
+in = { to = "hall", aliases = ["house"] }
+down = { to = "area", aliases = ["area", "area steps", "steps"] }
+south = { to = "strand", aliases = ["strand", "simpson's", "simpsons", "divan", "simpson's divan"], text = "I took a cab down to the Strand." }
+southeast = { to = "fleet", aliases = ["fleet street", "fleet", "office", "newspaper", "ludgate weekly"], text = "I took a cab to Fleet Street." }
+west = { to = "kensington", aliases = ["kensington", "kensington square"], text = "I took a cab out to Kensington." }
+
+[rooms.hall]
+name = "The Hall at No. 14"
+aliases = ["hall", "front hall"]
+description = """
+A narrow hall smelling of cabbage and gas, with brown linoleum, a hat-stand, and a steep stair going up. A stout, anxious woman in black hovered at the foot of it, and Inspector Gregson stood by the hat-stand with his notebook. At the back of the hall the back stairs went down to the kitchen. The street door was to the south.
+"""
+[rooms.hall.exits]
+south = { to = "street", aliases = ["street", "out", "front door", "door"] }
+up = { to = "landing", aliases = ["stairs", "stair", "upstairs", "first floor"] }
+down = { to = "kitchen", aliases = ["back stairs", "kitchen", "basement"] }
+
+[rooms.landing]
+name = "The First-Floor Landing"
+aliases = ["landing", "first floor"]
+description = """
+A dim landing with a window on the fog. Mr Pardew's sitting-room door stood open to the north, at the front of the house, and his bedroom was to the south. The stair went on up to the second floor, and down to the hall; a narrow back stair dropped steeply away to the basement.
+"""
+[rooms.landing.exits]
+north = { to = "sitting_room", aliases = ["sitting-room", "sitting room", "pardew's room", "front room"] }
+south = { to = "bedroom", aliases = ["bedroom", "pardew's bedroom"] }
+up = { to = "gilchrist_room", aliases = ["second floor", "upstairs", "stairs", "gilchrist"] }
+down = { to = "hall", aliases = ["hall", "stairs"] }
+
+[rooms.sitting_room]
+name = "Mr Pardew's Sitting-Room"
+aliases = ["sitting-room", "sitting room", "pardew's room", "front room"]
+description = """
+A shabby, comfortable bachelor's room, still faintly sweet with gas though the window had been open all Sunday. A worn armchair stood by the fire under a gas bracket, and before it a little table with a chessboard on it, the men set out. Against the wall were a writing-desk, a shelf of books, and on a side table a fat scrapbook. A medicine bottle stood on the mantelpiece. Holmes was kneeling by the armchair with his lens. The landing was to the south.
+"""
+[rooms.sitting_room.exits]
+south = { to = "landing", aliases = ["landing", "out", "door"] }
+
+[rooms.bedroom]
+name = "Mr Pardew's Bedroom"
+aliases = ["bedroom", "pardew's bedroom"]
+description = """
+A narrow back bedroom with an iron bedstead that had not been slept in, a wash-stand, and a wardrobe with its door ajar. A pair of carpet slippers stood side by side at the foot of the bed. The landing was to the north.
+"""
+[rooms.bedroom.exits]
+north = { to = "landing", aliases = ["landing", "out"] }
+
+[rooms.gilchrist_room]
+name = "Mr Gilchrist's Sitting-Room"
+aliases = ["gilchrist's room", "gilchrist's sitting-room", "second floor", "second-floor room"]
+description = """
+A neat, cold, bookish room at the top of the house, all chess: diagrams pinned on the walls, a board with a problem half composed, and magazines in piles. A thin, grey, precise man in a quilted dressing-gown sat at the table with a pen. A door on the west, shut, led into his bedroom. The stair went down to the landing.
+"""
+[rooms.gilchrist_room.exits]
+down = { to = "landing", aliases = ["landing", "stairs", "out"] }
+west = { to = "gilchrist_bedroom", aliases = ["bedroom", "door", "gilchrist's bedroom"], when = "flag:search_ok", blocked = "The bedroom door was locked, and Mr Gilchrist had the key in his pocket. Nobody would be turning over his rooms on my word: that was for Gregson, and Gregson would want grounds." }
+
+[rooms.gilchrist_bedroom]
+name = "Mr Gilchrist's Bedroom"
+aliases = ["gilchrist's bedroom", "bedroom"]
+description = """
+A small bare bedroom, as neat as its owner: a camp bed, a chest of drawers, a little grate with a dead fire in it, and a pair of felt slippers under a chair. Gregson's sergeant stood at the door while I looked. The sitting-room was to the east.
+"""
+[rooms.gilchrist_bedroom.exits]
+east = { to = "gilchrist_room", aliases = ["sitting-room", "sitting room", "out"] }
+
+# ================================================================ below stairs
+
+[rooms.kitchen]
+name = "The Kitchen"
+aliases = ["kitchen", "basement"]
+description = """
+A low basement kitchen, warm and steamy, with a range, a dresser of plates, a high-backed settle by the fire and a gas jet over the table. A red-armed maid with a frightened face was blacking the range. Across the passage was Mrs Prothero's parlour, and at the passage end a low door led to the cellar, to the north. The kitchen door opened south into the area, and the back stairs went up.
+"""
+[rooms.kitchen.exits]
+up = { to = "hall", aliases = ["back stairs", "stairs", "hall"] }
+north = { to = "cellar", aliases = ["cellar", "cellar door", "passage", "low door"] }
+south = { to = "area", aliases = ["area", "kitchen door", "door", "out"] }
+
+[rooms.cellar]
+name = "The Cellar"
+aliases = ["cellar", "coal cellar"]
+description = """
+A black, low vault running out under the pavement, smelling of coal and damp. A heap of coal lay under the round coal-hole in the roof, and on the wall by the door, in the grey light from the passage, stood the gas meter with its pipes. The kitchen passage was to the south.
+"""
+[rooms.cellar.exits]
+south = { to = "kitchen", aliases = ["kitchen", "passage", "out"] }
+
+[rooms.area]
+name = "The Area"
+aliases = ["area"]
+description = """
+A damp flagged well below the street, with a dustbin, a stack of empty bottles, and the kitchen door, which had heavy bolts on its inner side. Steps went up through a gate in the railings to the street; the kitchen was to the north.
+"""
+[rooms.area.exits]
+up = { to = "street", aliases = ["street", "steps", "gate", "railings"] }
+north = { to = "kitchen", aliases = ["kitchen", "kitchen door", "door", "in"] }
+in = { to = "kitchen", aliases = ["kitchen"] }
+
+# ================================================================ the Strand
+
+[rooms.strand]
+name = "The Strand"
+aliases = ["strand"]
+description = """
+The Strand in the fog, roaring with omnibuses, the shop lamps lit at noon. Before me was the door of Simpson's Divan, the famous chess resort, to the south. Fleet Street lay east; a cab would take me back north to Coram Street.
+"""
+[rooms.strand.exits]
+south = { to = "divan", aliases = ["simpson's", "simpsons", "divan", "door", "in", "simpson's divan"] }
+in = { to = "divan", aliases = ["divan"] }
+east = { to = "fleet", aliases = ["fleet street", "fleet"], text = "I walked on east into Fleet Street." }
+north = { to = "street", aliases = ["coram street", "cab", "bloomsbury"], text = "I took a cab back to Coram Street." }
+
+[rooms.divan]
+name = "Simpson's Divan"
+aliases = ["divan", "simpson's", "simpsons", "cigar divan"]
+description = """
+A long, low, handsome room, blue with cigar smoke, with red plush settees along the walls and little tables. On a rack by the door hung the files of the newspapers, and at the back stood a tall cupboard of members' lockers. An elderly attendant in a white apron, with a face like a walnut, was trimming cigars at a counter. A stair went up to the chess room; the Strand was north.
+"""
+[rooms.divan.exits]
+north = { to = "strand", aliases = ["strand", "out", "street"] }
+up = { to = "chess_room", aliases = ["chess room", "stair", "stairs", "upstairs"] }
+
+[rooms.chess_room]
+name = "The Chess Room"
+aliases = ["chess room", "upstairs"]
+description = """
+A quiet upper room, lit by gas even at midday, with a dozen boards on green tables and an absorbed silence broken only by the click of men set down. At one board a big, black-bearded man was analysing alone. On a settee a florid man in a loud check suit smoked a cigar and watched the door. By the window a pale young man with long hair stood looking at a game he was not following. The stair went down.
+"""
+[rooms.chess_room.exits]
+down = { to = "divan", aliases = ["divan", "stairs", "stair", "out"] }
+
+# ================================================================ Fleet Street
+
+[rooms.fleet]
+name = "Fleet Street"
+aliases = ["fleet street", "fleet"]
+description = """
+Fleet Street, all hurry and printer's ink, with the dome of St Paul's floating in the fog at the top of Ludgate Hill. A brass plate at a narrow door said THE LUDGATE WEEKLY, and the stairs inside went up to the editor's room. The Strand lay west; a cab would take me back to Coram Street to the northwest.
+"""
+[rooms.fleet.exits]
+up = { to = "editor", aliases = ["office", "door", "stairs", "ludgate weekly", "editor's room", "in"] }
+in = { to = "editor", aliases = ["office"] }
+west = { to = "strand", aliases = ["strand"], text = "I walked back west along the Strand." }
+northwest = { to = "street", aliases = ["coram street", "cab", "bloomsbury"], text = "I took a cab back to Coram Street." }
+
+[rooms.editor]
+name = "The Editor's Room"
+aliases = ["editor's room", "office", "editor"]
+description = """
+A little room choked with newspapers, proofs and pipe-smoke. A harassed, red-bearded man with his coat off sat at a desk with a spike of proofs on it and a waste-paper basket at his feet. Below, the floor shook with the presses. A door on the east led to the composing room; the stairs went down to the street.
+"""
+[rooms.editor.exits]
+down = { to = "fleet", aliases = ["street", "stairs", "fleet street", "out"] }
+east = { to = "composing", aliases = ["composing room", "composing-room", "door"] }
+
+[rooms.composing]
+name = "The Composing Room"
+aliases = ["composing room", "composing-room"]
+description = """
+A long room under skylights, with sloping cases of type in rows and compositors at them in paper caps, picking letters with a noise like rain. In a corner by the stone, an old man in a paper cap with very clean hands was sorting a case of little chess-men cast in type. Beside him stood the hell-box, half full of broken letters. The editor's room was to the west.
+"""
+[rooms.composing.exits]
+west = { to = "editor", aliases = ["editor's room", "editor", "office", "out"] }
+
+# ================================================================ Kensington
+
+[rooms.kensington]
+name = "Kensington Square"
+aliases = ["kensington square", "kensington", "square"]
+description = """
+A quiet old square of tall red houses round a garden of wet plane-trees, where a bench stood under the trees. The house I wanted, the Mallenders', had its door open to the north and a footman on the step. A cab would take me back east to Coram Street.
+"""
+[rooms.kensington.exits]
+north = { to = "drawing_room", aliases = ["house", "mallenders'", "door", "in", "mallender house"] }
+in = { to = "drawing_room", aliases = ["house"] }
+east = { to = "street", aliases = ["coram street", "cab", "bloomsbury"], text = "I took a cab back to Coram Street." }
+
+[rooms.drawing_room]
+name = "Mrs Mallender's Drawing-Room"
+aliases = ["drawing-room", "drawing room"]
+description = """
+A big, quiet, beautiful room full of other people's taste: old Chinese porcelain in cabinets, Dutch pictures, an ebony work-table. Her husband collected things, I learned, and was in Scotland collecting more. A young woman, very lovely and very pale, sat by the fire with her hands clasped tight in her lap. The square was to the south.
+"""
+[rooms.drawing_room.exits]
+south = { to = "kensington", aliases = ["square", "out", "door"] }

@@ -349,8 +349,24 @@ Exploration premises:
     `wrong_ending`/`incomplete_ending`; PLATES lists the plates found, DATE <letter> AT
     <time> or DATE <letter> ANOTHER DAY fixes one (kept in `state.attribution`); the
     case supplies a sun table and a garden plan in prose and the player works out each
-    plate's time from its shadow's bearing and length; seven questions after; not yet
-    played). Item names are now matched as the parser reads a typed line, so
+    plate's time from its shadow's bearing and length; seven questions after; played
+    and finished 2026-11-28: "that was a good case". Fixed in play: a "stable clock"
+    named in text with no stable or clock behind it (stray texture, removed); the
+    culprit's Christian name used by others but never given by her (now in her
+    greeting: **anyone referred to by another name must be introduced by it**). The
+    user misread one plate by missing the table rows past due west: "a little sneaky
+    but not really", which is about the right pitch for a trap in the working).
+    And `chess` (deduction 7, The Chess Column, 1889, 18 rooms, 13 people, 51 clues,
+    8 double florins; first `cipher` case: `final.cipher` has `problems` {pid: {deal,
+    label, stipulation, board (8 strings, rank 8 first; KQRBNP White, kqrbnp Black,
+    `.` empty, `?` a man of unknown colour), text, key, turned, clue}} and `keys`
+    {kid: {deal, label, letters (64), grid (as seen, `?` illegible)}}, plus
+    `incomplete_ending`. PROBLEMS lists, PROBLEM <letter> draws a diagram, KEYS lays
+    out keys found, DECODE <letter> AS <words> checks a reading (on a miss it says only
+    whether the letter count fits the black men). `key`/`turned` are for the
+    validator, which checks each board reads as its text. The final needs every
+    problem read, then seven questions; built a step harder than the Sun Prints,
+    with several independent insights in the reading; not yet played). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -381,7 +397,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-28): the user plays The Sun Prints and gives feedback.
-  Then the other new premises (The Chess Column, The Rock Light, The Panorama, The Cab
-  Yard). Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-28): the user plays The Chess Column and gives feedback.
+  Then the other new premises (The Rock Light, The Panorama, The Cab Yard). Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

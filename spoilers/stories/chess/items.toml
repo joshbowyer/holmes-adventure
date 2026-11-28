@@ -1,0 +1,436 @@
+# ================================================================ Coram Street
+
+[items.railings]
+name = "railings"
+aliases = ["iron railings", "area steps", "houses", "fog", "cab rank", "cab", "cabs"]
+location = "street"
+scenery = true
+description = "Iron railings before every house, with a gate in each and steps going down to the area. Across the way the houses stared back blankly; a man standing in a doorway opposite No. 14 would see every window on its front. At the corner, the cab rank."
+
+[items.hat_stand]
+name = "hat-stand"
+aliases = ["hat stand", "hatstand", "linoleum", "umbrella stand", "umbrellas"]
+location = "hall"
+scenery = true
+container = true
+description = "A bentwood hat-stand with an umbrella stand at its foot."
+details = [ { when = "loc:coin_hall:hat_stand", text = "In the drip-tray of the umbrella stand, among the rust, lay a double florin." } ]
+
+[items.coin_hall]
+name = "double florin"
+aliases = ["coin", "florin", "double florin", "four shillings"]
+location = "hat_stand"
+coin = true
+description = "A double florin, four shillings in silver: one of the new Jubilee coins nobody can tell from a crown."
+take_text = "I took the double florin."
+
+# ================================================================ Mr Pardew's sitting-room
+
+[items.armchair]
+name = "armchair"
+aliases = ["chair", "worn armchair", "fire", "fireplace"]
+location = "sitting_room"
+scenery = true
+description = "A worn leather armchair by the dead fire, the seat still holding the shape of the man who had sat in it on Saturday night and never got up."
+
+[items.gas_bracket]
+name = "gas bracket"
+aliases = ["bracket", "gas", "burner", "tap", "gas tap", "jet", "gas jet"]
+location = "sitting_room"
+scenery = true
+clue = "gas_tap"
+description = """
+A brass gas bracket on the chimney-breast, close over the armchair, with a common fishtail burner. Its tap was turned full on, exactly as Hetty had found it on Sunday morning.
+
+"Observe, Watson," said Holmes, without looking up. "He did not turn the tap on and forget to light it. He lit it at dusk, as he did every night, and sat under it. The tap was open because the gas was burning. Then, at some hour of the night, the flame went out, and the gas did not."
+"""
+
+[items.chessboard]
+name = "chessboard"
+aliases = ["board", "chess board", "men", "chessmen", "little table", "table", "position"]
+location = "sitting_room"
+scenery = true
+clue = "board_turned"
+description = "A small board on a little table before the armchair, with a position half set up: a study, I supposed, that he had been composing when he died. It struck me as odd only after I had looked a while. The board stood with Black's men on the side nearest the chair and White's towards the fire, as if Pardew had sat to play Black."
+
+[items.writing_desk]
+name = "writing-desk"
+aliases = ["writing desk", "desk", "drawer", "lock"]
+location = "sitting_room"
+scenery = true
+clue = "drawer_picked"
+description = "An old mahogany writing-desk, full of column copy and letters from solvers, all in order. Its one locked drawer stood open and empty, and the little brass lock of it was scratched bright round the keyhole. Someone had opened it lately without the key."
+
+[items.bookshelf]
+name = "shelf of books"
+aliases = ["shelf", "books", "bookshelf", "book-shelf"]
+location = "sitting_room"
+scenery = true
+container = true
+description = "Chess books, mostly: Staunton, Lowenthal, bound volumes of problems. Among them, out of place, a slim volume of verse in green cloth, Amaranth and Other Poems."
+
+[items.amaranth]
+name = "Amaranth and Other Poems"
+aliases = ["amaranth", "verse", "volume of verse", "poems", "book of verse", "green volume", "poem"]
+location = "bookshelf"
+description = """
+A slim volume in green cloth, Amaranth and Other Poems, by Cyril Vesey, 1888. On the flyleaf: "To L. Pardew, Esq., with the author's compliments." The title poem began:
+
+| Must every sweet thing come to frost,
+|   And not come back by night or day?
+| Not so the amaranth: though lost,
+|   It cannot fade, nor pass away.
+"""
+on_examine = [
+  { when = ["clue:card_a", "clue:scrapbook"], once = true, text = "\"Amaranth\": the very motto on two of Pardew's problems. And the first lines of a poem are as good a key as any card, to two people who both own the book. I counted the letters of the title poem from the top, sixty-four of them, and wrote them out in eight rows of eight, as Carbury's card was ruled.", effects = ["clue:key_b"] },
+]
+
+[items.scrapbook]
+name = "scrapbook"
+aliases = ["fat scrapbook", "side table", "cuttings", "column", "problems", "cutting", "chess column"]
+location = "sitting_room"
+clue = "scrapbook"
+description = """
+Pardew's scrapbook of his own column, every week pasted in for twelve years. I turned to the end. The last problems were No. 401, by "Fortuna"; No. 402, by "Amaranth"; No. 403, by "Fortuna"; then a stub where a leaf had been cut out close to the binding with a knife; then No. 405, by "Amaranth", from last Wednesday's paper. Even I, who play a poor game, could see they were crowded, every one of them, with Black's men.
+
+"Four problems, Watson, and the fifth cut away," said Holmes. "Somebody did not care for No. 404."
+"""
+
+[items.medicine]
+name = "medicine bottle"
+aliases = ["bottle", "chloral", "medicine", "mantelpiece", "mantel"]
+location = "sitting_room"
+scenery = true
+clue = "chloral"
+description = "A chemist's bottle of chloral hydrate, with the label: THIRTY GRAINS IN WATER AT BEDTIME. It was about a third gone, which was, Holmes said, very much what a man would use in a month of such bedtimes."
+
+# ================================================================ Mr Pardew's bedroom
+
+[items.slippers]
+name = "carpet slippers"
+aliases = ["slippers", "pardew's slippers"]
+location = "bedroom"
+scenery = true
+clue = "pardew_slippers"
+description = "Pardew's carpet slippers, which Hetty had taken off him on Sunday and set by his bed. The soles were worn and clean: not a grain of coal-dust on them."
+
+[items.wardrobe]
+name = "wardrobe"
+aliases = ["coat", "pocket", "letter", "wash-stand", "bedstead", "bed"]
+location = "bedroom"
+scenery = true
+clue = "umpire_letter"
+description = """
+In the pocket of a coat hanging in the wardrobe I found a letter from the Divan Chess Club:
+
+"Dear Mr Pardew, the Committee are obliged by your consenting to act as umpire in the match between Mr Reisz and Mr Dewhurst, for two hundred and fifty pounds a side, to begin at the Divan on Monday the 18th inst. As agreed, the stakes will be produced by the stakeholder before the umpire and both players on that afternoon, and lodged with you for the duration."
+"""
+
+# ================================================================ Mr Gilchrist's rooms
+
+[items.magazines]
+name = "magazines"
+aliases = ["piles", "magazine", "chess monthly", "diagrams", "walls", "board", "problem"]
+location = "gilchrist_room"
+scenery = true
+clue = "gil_letter"
+description = """
+Piles of chess magazines. On top lay this month's Chess Monthly, open at a letter signed S. GILCHRIST and marked in the margin by its proud author:
+
+"Sir, I must once more protest at the state into which a once respectable column has fallen. Mr Pardew's late problems are a disgrace to the art: Black's men strewn about the board like currants in a bun, doing nothing whatever, and now a 'Study' with Black to play, an absurdity no composer of standing would commit. Economy, Sir, is the soul of a problem: every man on the board should have his work to do."
+"""
+
+[items.gil_grate]
+name = "grate"
+aliases = ["little grate", "dead fire", "ash", "ashes", "fire"]
+location = "gilchrist_bedroom"
+scenery = true
+clue = "red_ash"
+description = "A little grate, the fire dead in it. Something had been burned there that was not coal: among the ash were curled black flakes of leather that showed red at their edges, and a small brass clasp, the kind that shuts a pocket-book or a little diary."
+
+[items.gil_slippers]
+name = "felt slippers"
+aliases = ["slippers", "gilchrist's slippers", "chair"]
+location = "gilchrist_bedroom"
+scenery = true
+clue = "gil_slippers"
+description = "A pair of grey felt slippers. Turning them over, I found the felt of both soles ground full of black coal-dust; and there was no coal in this house above the basement, for Hetty carried every scuttle up herself."
+
+[items.drawers]
+name = "chest of drawers"
+aliases = ["chest", "drawers", "camp bed", "bed"]
+location = "gilchrist_bedroom"
+scenery = true
+container = true
+description = "A plain chest of drawers, everything in it folded square."
+details = [ { when = "loc:passbook:drawers", text = "Under the shirts in the top drawer was a bank passbook." } ]
+
+[items.passbook]
+name = "passbook"
+aliases = ["bank passbook", "bank book", "pass-book"]
+location = "drawers"
+clue = "passbook"
+withhold = true
+description = """
+A passbook of the London and Westminster Bank:
+
+| DIVAN CHESS CLUB, STAKES ACCOUNT.  S. Gilchrist, Hon. Treasurer.
+|   2 Aug.   By cash, stakes, Reisz and Dewhurst     £500   0s  0d
+|   9 Sept.  To cheque, self                          £300   0s  0d
+|  23 Sept.  To cheque, self                          £200   0s  0d
+|            Balance                                   £0   4s  2d
+"""
+
+# ================================================================ below stairs
+
+[items.settle]
+name = "settle"
+aliases = ["high-backed settle", "range", "gas jet", "jet", "table", "kitchen table"]
+location = "kitchen"
+scenery = true
+description = "A high-backed wooden settle by the range, and over the table the kitchen's one gas jet, burning even now against the basement gloom."
+
+[items.dresser]
+name = "dresser"
+aliases = ["plates", "dresser of plates"]
+location = "kitchen"
+scenery = true
+container = true
+description = "A deal dresser of willow-pattern plates."
+details = [ { when = "loc:coin_kitchen:dresser", text = "Behind the gravy-boat on the second shelf lay a double florin." } ]
+
+[items.coin_kitchen]
+name = "double florin"
+aliases = ["coin", "florin", "double florin", "four shillings"]
+location = "dresser"
+coin = true
+description = "A double florin."
+take_text = "I took the double florin."
+
+[items.parlour]
+name = "parlour"
+aliases = ["mrs prothero's parlour", "prothero's parlour"]
+location = "kitchen"
+scenery = true
+description = "I looked across the passage into Mrs Prothero's parlour: a stuffy little room with a bed in an alcove, a canary, and a text over the mantel. Its door was not six feet from the kitchen's."
+
+[items.meter]
+name = "gas meter"
+aliases = ["meter", "pipes", "main cock", "cock", "lever", "main"]
+location = "cellar"
+scenery = true
+clue = "meter"
+description = "A wet gas meter the size of a small trunk, with the main pipe coming in from the street through the wall. On the pipe beside it was the main cock, a brass lever. Turned across the pipe, it would put out every jet in the house at once; turned back, it would send the gas again to every tap that had been left open. The dust on the lever had been rubbed off lately by a hand."
+
+[items.coal_heap]
+name = "coal heap"
+aliases = ["coal", "heap", "coal-hole", "coal hole", "vault"]
+location = "cellar"
+scenery = true
+container = true
+description = "A heap of coal under the round iron plate of the coal-hole, and coal-dust thick over the whole floor."
+details = [ { when = "loc:coin_cellar:coal_heap", text = "At the edge of the heap, where a coalman's pocket had emptied itself, a double florin showed black and silver." } ]
+
+[items.coin_cellar]
+name = "double florin"
+aliases = ["coin", "florin", "double florin", "four shillings"]
+location = "coal_heap"
+coin = true
+description = "A double florin, grimy with coal-dust."
+take_text = "I took the double florin and wiped it."
+
+[items.area_door]
+name = "kitchen door"
+aliases = ["bolts", "bolt", "door"]
+location = "area"
+scenery = true
+description = "A stout door with two heavy bolts on the inside, both well greased. Its hinges, I found when I swung it, gave a long shriek like a gull's, and the gate up to the street had a chain on it that rattled at a touch."
+
+[items.dustbin]
+name = "dustbin"
+aliases = ["bin", "bottles", "empty bottles", "stack of bottles"]
+location = "area"
+scenery = true
+container = true
+description = "An iron dustbin and a stack of empty bottles against the wall."
+details = [ { when = "loc:armlet:dustbin", text = "Down between the dustbin and the wall, where it had slipped, was a strip of blue and white cloth." } ]
+
+[items.armlet]
+name = "duty armlet"
+aliases = ["armlet", "blue and white cloth", "cloth", "strip", "strip of cloth", "police armlet"]
+location = "dustbin"
+clue = "armlet"
+description = "A duty armlet of the Metropolitan Police, striped blue and white, such as a constable buttons on his left cuff while he is on duty. It was damp, but not muddy or rotten: it had not lain there more than a day or two."
+
+# ================================================================ Simpson's Divan
+
+[items.news_file]
+name = "newspaper file"
+aliases = ["files", "file", "rack", "newspapers", "files of the newspapers", "ludgate weekly", "back numbers"]
+location = "divan"
+scenery = true
+clue = "file_404"
+description = "Long wooden files of the papers, a week's or a month's on each. I found The Ludgate Weekly and turned back to the sixth of November. There in its column was the problem cut out of Pardew's scrapbook: No. 404, headed simply \"Study\", with no motto at all."
+
+[items.lockers]
+name = "lockers"
+aliases = ["cupboard", "locker", "members' lockers", "pardew's locker"]
+location = "divan"
+scenery = true
+container = true
+openable = true
+open_text = "Mouncey unlocked Pardew's locker for me with the Inspector's card in his hand."
+description = "A tall cupboard of members' lockers, each with its own lock and a card with the member's name. One said L. PARDEW."
+details = [
+  { when = "!open:lockers", text = "Mouncey had the keys on his chain, and he would no more open a dead member's locker without the police than he would open his own heart." },
+  { when = ["open:lockers", "loc:chess_set:lockers"], text = "Inside Pardew's locker was a box chess set." },
+]
+
+[items.chess_set]
+name = "box chess set"
+aliases = ["chess set", "set", "box", "travelling set", "chessmen", "men"]
+location = "lockers"
+container = true
+description = "Pardew's own set, in a worn mahogany box: big, handsome, old-fashioned Staunton men in boxwood and ebony, much handled. One of them, the black king, was heavier in my hand than any king has a right to be, and its green felt base was loose."
+
+[items.black_king]
+name = "black king"
+aliases = ["king", "ebony king", "base", "felt base"]
+location = "chess_set"
+clue = "key_c"
+description = "I turned the base. It unscrewed, and the king was hollow. Rolled tight inside was a slip of thin card, ruled in sixty-four squares with a letter in each, and nothing written on the back at all."
+on_examine = [ { once = true, effects = ["give:card_c"] } ]
+
+[items.card_c]
+name = "slip of card"
+aliases = ["card", "slip", "pardew's card", "king's card", "slip of thin card"]
+withhold = true
+description = "The slip of card from the black king: sixty-four squares, a letter in each, and nothing else. KEYS lays it out."
+
+[items.settees]
+name = "settees"
+aliases = ["settee", "plush settees", "red plush settees", "tables", "little tables", "counter", "cigars"]
+location = "divan"
+scenery = true
+container = true
+description = "Red plush settees along the walls, worn shiny by forty years of chess players."
+details = [ { when = "loc:coin_divan:settees", text = "Down the back of one, among the cigar ash, was a double florin." } ]
+
+[items.coin_divan]
+name = "double florin"
+aliases = ["coin", "florin", "double florin", "four shillings"]
+location = "settees"
+coin = true
+description = "A double florin."
+take_text = "I took the double florin."
+
+[items.card_a]
+name = "card of letters"
+aliases = ["card", "carbury's card", "lost card", "letters", "wine-stained card"]
+description = """
+A slip of card ruled in sixty-four squares, eight by eight, with a capital letter in each, in a small neat hand. A wine-glass had been set down on it twice, leaving two red rings, and in those rings four of the letters could not be read. On the back, in the same hand:
+
+"Black men only, the king with them. Lay this on the board as you sit to play, and read it as a book."
+"""
+
+# ================================================================ the chess room
+
+[items.green_tables]
+name = "green tables"
+aliases = ["tables", "boards", "board", "game", "games"]
+location = "chess_room"
+scenery = true
+container = true
+description = "A dozen boards on green baize tables, each with a drawer for the men."
+details = [ { when = "loc:coin_chess:green_tables", text = "In one drawer, among the spare pawns, was a double florin: some loser's stake, never paid." } ]
+
+[items.coin_chess]
+name = "double florin"
+aliases = ["coin", "florin", "double florin", "four shillings"]
+location = "green_tables"
+coin = true
+description = "A double florin."
+take_text = "I took the double florin."
+
+# ================================================================ Fleet Street
+
+[items.spike]
+name = "spike"
+aliases = ["spike of proofs", "proofs", "desk"]
+location = "editor"
+scenery = true
+description = "A spike of galley proofs for Wednesday's paper. There was no chess column among them."
+
+[items.wpb]
+name = "waste-paper basket"
+aliases = ["basket", "waste paper basket", "wastepaper basket"]
+location = "editor"
+scenery = true
+container = true
+description = "A waste-paper basket overflowing with rejected verse."
+details = [ { when = "loc:coin_office:wpb", text = "At the bottom of it, under the verse, lay a double florin." } ]
+
+[items.coin_office]
+name = "double florin"
+aliases = ["coin", "florin", "double florin", "four shillings"]
+location = "wpb"
+coin = true
+description = "A double florin."
+take_text = "I took the double florin."
+
+[items.type_case]
+name = "chess type"
+aliases = ["case", "type", "chess-men", "case of chess-men", "stone", "cases"]
+location = "composing"
+scenery = true
+description = "A shallow case of chess-men cast in type: kings, queens, rooks and so on, in black and in white, each on its own little square, ready to be locked up in a diagram."
+
+[items.hellbox]
+name = "hell-box"
+aliases = ["hell box", "hellbox", "broken letters", "box"]
+location = "composing"
+scenery = true
+container = true
+description = "The hell-box, where broken and worn type is thrown to be melted down."
+details = [ { when = "loc:coin_press:hellbox", text = "Among the broken letters was a double florin, gone to hell with the rest." } ]
+
+[items.coin_press]
+name = "double florin"
+aliases = ["coin", "florin", "double florin", "four shillings"]
+location = "hellbox"
+coin = true
+description = "A double florin, slightly inky."
+take_text = "I fished out the double florin."
+
+[items.proof]
+name = "proof"
+location = "composing"
+aliases = ["pulled proof", "proof of no. 406", "no. 406", "next week's column", "galley"]
+clue = "proof_406"
+description = "A pulled proof of the chess column that should have appeared on Wednesday: Problem No. 406, a \"Study\", Black to play and win; and over one of the men, square in the middle of the board, the black print of a compositor's thumb, so that I could not tell whether the man under it was white or black."
+
+# ================================================================ Kensington
+
+[items.square_bench]
+name = "bench"
+aliases = ["plane-trees", "plane trees", "trees", "garden"]
+location = "kensington"
+scenery = true
+container = true
+description = "A wet iron bench under the plane-trees."
+details = [ { when = "loc:coin_square:square_bench", text = "Under it, in the dead leaves, lay a double florin." } ]
+
+[items.coin_square]
+name = "double florin"
+aliases = ["coin", "florin", "double florin", "four shillings"]
+location = "square_bench"
+coin = true
+description = "A double florin."
+take_text = "I took the double florin."
+
+[items.porcelain]
+name = "porcelain"
+aliases = ["cabinets", "chinese porcelain", "pictures", "dutch pictures", "work-table", "ebony work-table"]
+location = "drawing_room"
+scenery = true
+description = "Ming porcelain, Dutch interiors, an ebony work-table inlaid with ivory: a rich old man's collection, and a young wife among the rest of it."

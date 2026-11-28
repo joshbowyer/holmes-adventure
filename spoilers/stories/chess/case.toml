@@ -1,0 +1,863 @@
+[case]
+id = "chess"
+title = "The Chess Column"
+year = 1889
+order = 110
+start = "street"
+coin_name = "double florin"
+coin_plural = "double florins"
+hint_intro = "I gave Holmes a double florin. He weighed it in his palm. \"Four shillings,\" said he, \"and the Mint cannot tell it from a crown, which is more than can be said for most of Pardew's solvers.\""
+hint_none = "\"You have read every problem and heard every witness, Watson,\" said Holmes. \"ACCUSE, when you are ready.\""
+hint_broke = "I had no double florin about me. \"Look under things, Watson,\" said Holmes. \"London is full of dropped silver.\""
+intro = """
+It was a raw, foggy Monday in November of 1889 when Inspector Gregson's note found us at breakfast.
+
+"Mr Lucius Pardew, chess editor of The Ludgate Weekly, found dead of gas in his rooms at 14 Coram Street on Sunday. Accident, in my opinion. But his landlady will have it that somebody has been at his desk, and his column has been talked about. If Mr Holmes cares to look in, I shall be there till noon. T. Gregson."
+
+"Talked about!" said Holmes, reaching for his coat. "I have read it, Watson. For two months that column has printed the worst chess problems in England, week after week, from a man who for twelve years printed some of the best. A good composer does not go bad all at once. Come; I think the fog will lift by the time we reach Bloomsbury."
+"""
+intro_note = "[No. 14 is north of Coram Street. A cab from the street will take you to the Strand, Fleet Street or Kensington. Chess problems you find are listed by PROBLEMS and drawn by PROBLEM <letter>; KEYS lays out any cipher keys you find; DECODE <letter> AS <words> tries a reading. Double florins found while exploring buy hints from Holmes with HINT.]"
+
+# ================================================================ clues
+
+[clues.found]
+text = "Gregson's note: Lucius Pardew, chess editor of The Ludgate Weekly, found dead of gas at 14 Coram Street on Sunday morning. Gregson thinks it an accident; the landlady says someone has been at his desk."
+
+[clues.holmes_case]
+text = "Holmes: Pardew was found in his chair at seven on Sunday, the room full of gas, the tap open. He took chloral on Saturday nights and slept in his chair. Gas does not blow out in a shut room."
+
+[clues.holmes_column]
+text = "Holmes: a chess problem is a position with a task. White always plays first in a problem, by convention. Economy is its art: every man should have work to do; an idle man is a blemish."
+
+[clues.g_case]
+text = "Gregson: Hetty found Pardew dead at seven on Sunday, in his chair, gas pouring unlit from his bracket, the window shut, the door unlocked. Chloral on the mantel. Nothing missing that anyone can name."
+
+[clues.surgeon]
+text = "The doctor: coal-gas poisoning; chloral too, about Pardew's usual thirty grains, enough to keep him asleep. Died about one in the morning, give or take an hour."
+
+[clues.house]
+text = "Gregson: in the house were Mrs Prothero (basement parlour), Hetty (attic) and one other lodger, Mr Gilchrist (top floor). Mrs Prothero bolted the street door at 11:10; Hetty says she bolted the area door at ten. Both were bolted in the morning."
+
+[clues.visitors]
+text = "Gregson: Pardew's visitors on Saturday night: a veiled lady, 9:30 to 9:50, whom her cabman took home to Mr Mallender's in Kensington Square (Mrs Mallender, her husband being in Scotland); then Mr Reisz, the chess champion, 10:30 to 11:05."
+
+[clues.gas_tap]
+text = "Pardew's gas tap was full on. It was open because the gas had been burning over his chair; the flame went out at some hour of the night, and the gas did not."
+
+[clues.board_turned]
+text = "On the little table before Pardew's chair, a study half set up, with Black's men on the side nearest the chair, as if he sat to play Black."
+
+[clues.drawer_picked]
+text = "The one locked drawer of Pardew's writing-desk stands open and empty, its lock scratched bright: picked."
+
+[clues.scrapbook]
+text = "Pardew's scrapbook of his column: Nos. 401 and 403 by 'Fortuna', 402 and 405 by 'Amaranth', all crowded with Black's men; between 403 and 405 a leaf, No. 404, cut out with a knife."
+
+[clues.chloral]
+text = "Pardew's chloral hydrate: thirty grains in water at bedtime."
+
+[clues.pardew_slippers]
+text = "Pardew's carpet slippers, which he died in, have clean soles: no coal-dust."
+
+[clues.umpire_letter]
+text = "Letter in Pardew's coat: he was to umpire the match between Reisz and Dewhurst, £250 a side, beginning at the Divan on Monday 18th; the stakeholder was to produce the stakes before him that afternoon."
+
+[clues.prothero_night]
+text = "Mrs Prothero: Pardew home from the Divan at nine. A veiled lady 9:30 to 9:50. Mr Reisz 10:30 to 11:05; she heard the door slam, bolted it at 11:10, went to bed in her basement parlour. Heard nothing till morning."
+
+[clues.habits]
+text = "Mrs Prothero: on Saturdays Pardew sat up composing under the gas, took his chloral at eleven, and nine times in ten fell asleep in his chair with the gas burning. Mr Gilchrist reads the gas meter for her every quarter; it is in the cellar. Pardew kept his accounts in a little red book in his locked desk drawer."
+
+[clues.hetty_night]
+text = "Hetty: took Pardew his hot water at 10:45; he was measuring his chloral. Says she bolted the area door at ten and went up to bed at 12:30. Found him at seven; Mr Gilchrist came down and opened the window."
+
+[clues.kitchen_gas]
+text = "Hetty: the kitchen gas went out on Saturday night at 11:40 by the kitchen clock. About 11:55 she smelt gas coming and lit it again. She thought it was the company."
+
+[clues.meter]
+text = "The gas meter in the cellar has a main cock: turned off, it puts out every jet in the house at once; turned on again, it sends gas to every tap left open. The dust on its lever has lately been rubbed off by a hand."
+
+[clues.murder]
+text = "Gregson now agrees it was murder: somebody turned the gas off at the meter and on again, and left Pardew to it."
+
+[clues.armlet]
+text = "A police duty armlet, blue and white, lying a day or two behind the dustbin in the area at No. 14."
+
+[clues.hetty_admits]
+text = "Hetty, shown the armlet: it is Constable Strudwick's, her young man. She unbolted the area door for him at eleven on Saturday; he was with her in the kitchen when the gas went out, and left at 12:20, when she bolted the door."
+
+[clues.pc_tread]
+text = "Constable Strudwick: in the kitchen 11:00 to 12:20. At 11:40, as the gas went out, a light soft step, like slippers, with no light, came from the back stairs along the passage to the cellar; the cellar door creaked. About a quarter of an hour later the step went back up the back stairs, and soon after Hetty smelt gas. Nobody came in by the shrieking area door. Mrs Prothero snored in her parlour the whole time."
+
+[clues.gil_story]
+text = "Mr Gilchrist: in his rooms all Saturday, composing; turned out his gas at eleven and slept until Hetty's screams at seven; went down and opened Pardew's window."
+
+[clues.gil_letter]
+text = "Gilchrist's letter in the Chess Monthly: Pardew's late problems have Black's men 'strewn about the board like currants in a bun, doing nothing', and now a 'Study' with Black to play."
+
+[clues.gil_match]
+text = "Gilchrist: the match was to begin today with Pardew as umpire; Gilchrist proposed it be put off a week, out of respect."
+
+[clues.divan_row]
+text = "Mouncey: on Saturday at eight Mr Carbury had words with Pardew at the Divan about money ('paid for something and made a fool of'). Pardew left at 8:30. Mouncey found a card of letters in squares where Carbury had sat."
+
+[clues.card_a]
+text = "Carbury's card: sixty-four letters in squares, four hidden under two wine-rings. On the back: 'Black men only, the king with them. Lay this on the board as you sit to play, and read it as a book.'"
+
+[clues.stakeholder]
+text = "Mouncey: Mr Gilchrist, as treasurer of the club, holds the stakes for the match, £500, at the bank since August; they were to be put down before Pardew today. Gilchrist proposed the week's delay. Carbury has a pile on the American."
+
+[clues.file_404]
+text = "In the Divan's file of The Ludgate Weekly for 6 November: No. 404, the problem cut from the scrapbook, a 'Study' with no motto."
+
+[clues.key_c]
+text = "In Pardew's locker, in his box chess set, the black king is hollow; inside, a card of sixty-four letters in squares with nothing on the back."
+
+[clues.reisz_story]
+text = "Mr Reisz: called on Pardew 10:30 to 11:05 about the umpiring; says he walked home alone to Soho and was in bed at midnight."
+
+[clues.reisz_admits]
+text = "Mr Reisz, shown the 'Fortuna' problems read: Carbury tried to buy him to lose the match, through Pardew's column; Reisz answered 'I play to win'. On Saturday Carbury was waiting at the railings when Reisz left at 11:05; they walked to Holborn, quarrelling, till 11:50 at the coffee-stall."
+
+[clues.carbury_story]
+text = "Mr Carbury: at the Divan till 8:30, then supper at Romano's, the Empire, and bed. Never near Bloomsbury."
+
+[clues.carbury_admits]
+text = "Mr Carbury, shown the 'Fortuna' problems read: admits his offer to Reisz, refused. He waited outside Pardew's for Reisz on Saturday and walked with him to Holborn till Reisz threw coffee at him at 11:50."
+
+[clues.vesey_story]
+text = "Mr Vesey: at home in Great Ormond Street on Saturday night, writing, alone."
+
+[clues.vesey_watch]
+text = "Mr Vesey, shown the 'Amaranth' problems read: he and Mrs Mallender meant to elope on Friday; she called it off. On Saturday he stood across Coram Street from eleven. At 11:05 a big bearded man came out and went off with a man in a check coat who had waited at the railings. At 11:40 Pardew's window and the basement went dark at once, though the street lamps burned steady; they never relit. He left at midnight."
+
+[clues.isobel_story]
+text = "Mrs Mallender: at Coram Street 9:30 to 9:50 to buy a chess book for her husband; home by cab, let in by her maid at 10:20."
+
+[clues.isobel_admits]
+text = "Mrs Mallender, shown the 'Amaranth' problems read: Pardew carried her letters with Vesey for money; she could not go. On Saturday she paid Pardew and asked for her letters; he said he had burned them. Leaving at 9:50 she saw a thin man in a dressing-gown standing still on the stair above, listening."
+
+[clues.breary_column]
+text = "Mr Breary: Pardew posted his copy every Thursday; last Thursday's was No. 406, which Grout set and proofed on Saturday. The column is held over."
+
+[clues.proof_406]
+text = "The proof of No. 406, a 'Study', Black to play and win; a compositor's thumb smudges one man so that his colour cannot be seen. The type has been distributed."
+
+[clues.key_b]
+text = "'Amaranth', the motto on Nos. 402 and 405, is the title poem of Cyril Vesey's book, inscribed to Pardew. Its first sixty-four letters, eight rows of eight, would serve as a key."
+
+[clues.red_ash]
+text = "In Gilchrist's bedroom grate: curled flakes of burnt leather, red at the edges, and the small brass clasp of a pocket-book or diary."
+
+[clues.gil_slippers]
+text = "Gilchrist's felt slippers have coal-dust ground into both soles; there is no coal above the basement at No. 14."
+
+[clues.passbook]
+text = "Gilchrist's passbook, Divan Chess Club stakes account: £500 paid in on 2 August; £300 drawn on 9 September and £200 on 23 September; balance 4s. 2d."
+
+[clues.a1_read]
+text = "No. 401, by 'Fortuna', read with Carbury's card: NAME YOUR PRICE."
+
+[clues.b1_read]
+text = "No. 402, by 'Amaranth', read with the poem: MEET ME FRIDAY."
+
+[clues.a2_read]
+text = "No. 403, by 'Fortuna', read with Carbury's card: I PLAY TO WIN."
+
+[clues.c1_read]
+text = "No. 404, the 'Study', read with the card from the black king, from Black's side of the board: STAKES ARE GONE."
+
+[clues.b2_read]
+text = "No. 405, by 'Amaranth', read with the poem: I CANNOT COME."
+
+[clues.c2_read]
+text = "No. 406, the proof, read with the card from the black king, from Black's side, the smudged man being White: FIFTY OR I SPEAK."
+
+[verbs]
+force = ["force", "prise", "pick"]
+
+# ================================================================ actions
+
+[[actions]]
+id = "locker_shut"
+verb = ["open", "force", "use"]
+target = "lockers"
+when = "!open:lockers"
+text = "Mouncey watched me like a terrier. Nobody was opening a dead member's locker in his Divan without the police, and Gregson had told me what he wanted first: grounds."
+
+# ================================================================ hints
+
+[[hints]]
+id = "holmes"
+done = ["clue:holmes_case", "clue:holmes_column"]
+texts = [ "\"Begin with me, Watson; I have been here an hour.\"" ]
+
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "Go NORTH into No. 14, UP the stairs and NORTH into Pardew's sitting-room; TALK TO HOLMES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:holmes_column"
+text = "Ask Holmes ABOUT THE COLUMN."
+
+[[hints]]
+id = "gregson"
+done = ["clue:g_case", "clue:surgeon", "clue:house", "clue:visitors"]
+texts = [ "\"Gregson has had a day's start of you. Take what he has.\"" ]
+
+[[hints.parts]]
+done = "clue:g_case"
+text = "In the hall of No. 14, TALK TO GREGSON and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:surgeon"
+text = "Ask Gregson ABOUT THE DOCTOR."
+
+[[hints.parts]]
+done = "clue:house"
+text = "Ask Gregson ABOUT THE HOUSE."
+
+[[hints.parts]]
+done = "clue:visitors"
+text = "Ask Gregson ABOUT THE VISITORS."
+
+[[hints]]
+id = "scene"
+done = ["clue:gas_tap", "clue:board_turned", "clue:drawer_picked", "clue:scrapbook", "clue:chloral"]
+texts = [ "\"The room he died in, Watson. Every object in it.\"" ]
+
+[[hints.parts]]
+done = "clue:gas_tap"
+text = "In Pardew's sitting-room, EXAMINE THE GAS BRACKET."
+
+[[hints.parts]]
+done = "clue:board_turned"
+text = "In the sitting-room, EXAMINE THE CHESSBOARD."
+
+[[hints.parts]]
+done = "clue:drawer_picked"
+text = "In the sitting-room, EXAMINE THE WRITING-DESK."
+
+[[hints.parts]]
+done = "clue:scrapbook"
+text = "In the sitting-room, EXAMINE THE SCRAPBOOK, and TAKE it with you."
+
+[[hints.parts]]
+done = "clue:chloral"
+text = "In the sitting-room, EXAMINE THE MEDICINE BOTTLE."
+
+[[hints]]
+id = "household"
+done = ["clue:prothero_night", "clue:habits", "clue:hetty_night", "clue:kitchen_gas"]
+texts = [ "\"Hear the women of the house: the one who keeps it and the one who works in it.\"" ]
+
+[[hints.parts]]
+done = "clue:prothero_night"
+text = "In the hall, TALK TO MRS PROTHERO and ASK HER ABOUT SATURDAY NIGHT."
+
+[[hints.parts]]
+done = "clue:habits"
+text = "Ask Mrs Prothero ABOUT HIS WAYS."
+
+[[hints.parts]]
+done = "clue:hetty_night"
+text = "Go DOWN the back stairs from the hall to the kitchen, TALK TO HETTY and ASK HER ABOUT SATURDAY NIGHT."
+
+[[hints.parts]]
+done = "clue:kitchen_gas"
+text = "Ask Hetty ABOUT THE GAS."
+
+[[hints]]
+id = "cellar"
+when = "clue:habits|clue:kitchen_gas"
+done = "clue:meter"
+texts = [
+  "\"Every jet in a house is fed from one place, Watson, and somebody in this house is said to know it well.\"",
+  "\"Go NORTH from the kitchen into the cellar and EXAMINE THE METER.\"",
+]
+
+[[hints]]
+id = "rooms"
+done = ["clue:pardew_slippers", "clue:umpire_letter", "clue:gil_story", "clue:gil_letter", "clue:gil_match"]
+texts = [ "\"There is more of No. 14 than the room he died in, and one more lodger in it.\"" ]
+
+[[hints.parts]]
+done = "clue:pardew_slippers"
+text = "From the landing, go SOUTH into Pardew's bedroom and EXAMINE THE CARPET SLIPPERS."
+
+[[hints.parts]]
+done = "clue:umpire_letter"
+text = "In Pardew's bedroom, EXAMINE THE WARDROBE."
+
+[[hints.parts]]
+done = "clue:gil_story"
+text = "From the landing, go UP to Mr Gilchrist's room, TALK TO GILCHRIST and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:gil_match"
+text = "Ask Gilchrist ABOUT THE MATCH."
+
+[[hints.parts]]
+done = "clue:gil_letter"
+text = "In Gilchrist's room, EXAMINE THE MAGAZINES."
+
+[[hints]]
+id = "murder"
+when = ["clue:kitchen_gas", "clue:meter", "clue:gas_tap"]
+done = "open:lockers"
+texts = [
+  "\"You can show Gregson how a man dies of gas in a shut room without anyone touching his tap, Watson. He asked you for grounds.\"",
+  "\"In the hall, ASK GREGSON ABOUT THE LOCKER.\"",
+]
+
+[[hints]]
+id = "divan"
+done = ["clue:divan_row", "clue:card_a", "clue:stakeholder"]
+texts = [ "\"Pardew lived at Simpson's Divan as much as here. Its attendant knows everything that passes there.\"" ]
+
+[[hints.parts]]
+done = "clue:divan_row"
+text = "From Coram Street go SOUTH by cab to the Strand, SOUTH into the Divan, TALK TO THE ATTENDANT and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:card_a"
+text = "Ask the attendant ABOUT THE CARD."
+
+[[hints.parts]]
+done = "clue:stakeholder"
+text = "Ask the attendant ABOUT THE MATCH."
+
+[[hints]]
+id = "read_a"
+when = ["clue:card_a", "clue:scrapbook"]
+done = ["clue:a1_read", "clue:a2_read"]
+texts = [
+  "\"Carbury's card tells you how it is to be used, Watson, on its back. Try it on the problems you have, and see which of them answer.\"",
+  "\"Lay the card over a diagram with its top row along the top of the diagram. Take the black men only, the king among them, row by row from the top and left to right, as you read a page, and write down the letter that lies under each. The two 'Fortuna' problems answer to it. Where the wine has hidden a letter, sense must find it.\"",
+]
+
+[[hints.parts]]
+done = "clue:a1_read"
+text = "DECODE No. 401 (its letter is in PROBLEMS) AS NAME YOUR PRICE."
+
+[[hints.parts]]
+done = "clue:a2_read"
+text = "DECODE No. 403 AS I PLAY TO WIN."
+
+[[hints]]
+id = "key_b"
+when = ["clue:card_a", "clue:scrapbook"]
+done = "clue:key_b"
+texts = [
+  "\"'Amaranth' is a strange motto for a chess problem, Watson. Have you seen the word anywhere else in this case?\"",
+  "\"In Pardew's sitting-room, EXAMINE THE SHELF OF BOOKS, and EXAMINE AMARANTH.\"",
+]
+
+[[hints]]
+id = "read_b"
+when = "clue:key_b"
+done = ["clue:b1_read", "clue:b2_read"]
+texts = [
+  "\"A poem is as good a key as a card, to two people who both own the book. Lay the first sixty-four letters over the 'Amaranth' problems as Carbury's card is laid over his.\"",
+]
+
+[[hints.parts]]
+done = "clue:b1_read"
+text = "DECODE No. 402 AS MEET ME FRIDAY."
+
+[[hints.parts]]
+done = "clue:b2_read"
+text = "DECODE No. 405 AS I CANNOT COME."
+
+[[hints]]
+id = "chessroom"
+done = ["clue:reisz_story", "clue:carbury_story", "clue:vesey_story"]
+texts = [ "\"The players upstairs at the Divan, Watson: every one of them knew Pardew.\"" ]
+
+[[hints.parts]]
+done = "clue:reisz_story"
+text = "Go UP from the Divan to the chess room, TALK TO REISZ and ASK HIM ABOUT SATURDAY NIGHT."
+
+[[hints.parts]]
+done = "clue:carbury_story"
+text = "In the chess room, TALK TO CARBURY and ASK HIM ABOUT SATURDAY."
+
+[[hints.parts]]
+done = "clue:vesey_story"
+text = "In the chess room, TALK TO THE PALE YOUNG MAN (Mr Vesey) and ASK HIM ABOUT SATURDAY NIGHT."
+
+[[hints]]
+id = "isobel"
+when = "clue:visitors|clue:prothero_night"
+done = "clue:isobel_story"
+texts = [
+  "\"The veiled lady, Watson. Gregson knows where she lives.\"",
+  "\"From Coram Street go WEST by cab to Kensington, NORTH into the house, TALK TO MRS MALLENDER and ASK HER ABOUT SATURDAY NIGHT.\"",
+]
+
+[[hints]]
+id = "fortuna_men"
+when = ["clue:a1_read", "clue:a2_read", "clue:reisz_story", "clue:carbury_story"]
+done = ["clue:reisz_admits", "clue:carbury_admits"]
+texts = [ "\"Two men have lied to you about Saturday night, Watson, and you now know what they were hiding. Show them.\"" ]
+
+[[hints.parts]]
+done = "clue:reisz_admits"
+text = "Carry the scrapbook to the chess room and SHOW SCRAPBOOK TO REISZ."
+
+[[hints.parts]]
+done = "clue:carbury_admits"
+text = "In the chess room, SHOW SCRAPBOOK TO CARBURY."
+
+[[hints]]
+id = "amaranth_pair"
+when = ["clue:b2_read", "clue:vesey_story", "clue:isobel_story"]
+done = ["clue:vesey_watch", "clue:isobel_admits"]
+texts = [ "\"The 'Amaranth' problems were written by two people, Watson, and both have told you a story. Show them what you read.\"" ]
+
+[[hints.parts]]
+done = "clue:vesey_watch"
+text = "In the chess room at the Divan, SHOW SCRAPBOOK TO VESEY."
+
+[[hints.parts]]
+done = "clue:isobel_admits"
+text = "In Kensington, SHOW SCRAPBOOK TO MRS MALLENDER."
+
+[[hints]]
+id = "armlet"
+when = "clue:hetty_night"
+done = "clue:armlet"
+texts = [
+  "\"Hetty's account of her evening is very tidy, Watson, and she bolts her door very early for a girl who sat up till half past twelve. Look about that door.\"",
+  "\"Go SOUTH from the kitchen into the area, EXAMINE THE DUSTBIN and TAKE THE ARMLET.\"",
+]
+
+[[hints]]
+id = "constable"
+when = "clue:armlet"
+done = ["clue:hetty_admits", "clue:pc_tread"]
+texts = [ "\"A constable's armlet in a maid's area, Watson. Ask the maid; then ask the constable.\"" ]
+
+[[hints.parts]]
+done = "clue:hetty_admits"
+text = "In the kitchen, SHOW ARMLET TO HETTY."
+
+[[hints.parts]]
+done = "clue:pc_tread"
+text = "In Coram Street, SHOW ARMLET TO THE CONSTABLE."
+
+[[hints]]
+id = "locker"
+when = "open:lockers"
+done = "clue:key_c"
+texts = [
+  "\"Pardew's locker is open to you, Watson. A man who hides his keys hides them in what he handles every day.\"",
+  "\"At the Divan, EXAMINE THE LOCKERS, EXAMINE THE CHESS SET and EXAMINE THE BLACK KING.\"",
+]
+
+[[hints]]
+id = "file"
+when = "clue:scrapbook"
+done = "clue:file_404"
+texts = [
+  "\"Somebody cut No. 404 out of Pardew's scrapbook, Watson. But it was printed in a newspaper, and newspapers are kept.\"",
+  "\"At the Divan, EXAMINE THE FILES of the newspapers.\"",
+]
+
+[[hints]]
+id = "proof"
+done = ["clue:breary_column", "clue:proof_406"]
+texts = [ "\"Pardew sent his problem to the printer every Thursday, Watson. He died on Saturday.\"" ]
+
+[[hints.parts]]
+done = "clue:breary_column"
+text = "From the Strand go EAST to Fleet Street, UP to the editor's room, TALK TO THE EDITOR and ASK HIM ABOUT THE COLUMN."
+
+[[hints.parts]]
+done = "clue:proof_406"
+text = "Go EAST into the composing room, TAKE THE PROOF and EXAMINE it."
+
+[[hints]]
+id = "read_c1"
+when = ["clue:key_c", "clue:file_404"]
+done = "clue:c1_read"
+texts = [
+  "\"The card from the king does not read No. 404 as Carbury's reads his, Watson; or not as you are laying it. Read Carbury's instructions again: 'as you sit to play'. And look at how Pardew's own board was standing.\"",
+  "\"In a Study Black is to play, so the reader sits on Black's side. Turn the diagram round: read from White's back rank, the first rank, starting at the h-file and going towards the a-file, then the second rank, and so up, with the card's top row along the first rank. Take the black men only, as before.\"",
+  "\"DECODE No. 404 AS STAKES ARE GONE.\"",
+]
+
+[[hints]]
+id = "read_c2"
+when = ["clue:key_c", "clue:proof_406"]
+done = "clue:c2_read"
+texts = [
+  "\"The proof is read as No. 404 is read, from Black's side. As for the man under Grout's thumb: read it both ways, Watson, and only one way makes sense.\"",
+  "\"DECODE No. 406 AS FIFTY OR I SPEAK.\"",
+]
+
+[[hints]]
+id = "search"
+when = ["clue:murder", "clue:c1_read", "clue:stakeholder", "clue:pc_tread"]
+done = "flag:search_ok"
+texts = [
+  "\"You have a motive you can say out loud, Watson, and a step on the back stairs. Gregson asked for both.\"",
+  "\"In the hall, ASK GREGSON ABOUT ANYBODY'S ROOMS.\"",
+]
+
+[[hints]]
+id = "bedroom"
+when = "flag:search_ok"
+done = ["clue:red_ash", "clue:gil_slippers", "clue:passbook"]
+texts = [ "\"Gilchrist's bedroom is open. Everything in it, Watson.\"" ]
+
+[[hints.parts]]
+done = "clue:red_ash"
+text = "Go WEST from Gilchrist's sitting-room into his bedroom and EXAMINE THE GRATE."
+
+[[hints.parts]]
+done = "clue:gil_slippers"
+text = "In Gilchrist's bedroom, EXAMINE THE FELT SLIPPERS."
+
+[[hints.parts]]
+done = "clue:passbook"
+text = "In Gilchrist's bedroom, EXAMINE THE CHEST OF DRAWERS, then TAKE THE PASSBOOK and EXAMINE it."
+
+[[hints]]
+id = "reckoning"
+texts = [
+  "\"Begin with the gas, Watson. The flame went out at twenty to twelve and the gas came back at five to; that is a hand on the meter cock, and the step the constable heard went down from the back stairs and back up them, while the landlady snored, and no door opened. Then ask who in that house wore slippers, and had a reason.\"",
+  "\"The reason is in the Studies. Pardew was telling the stakeholder that he knew the stakes were gone, and naming his price. Reisz and Carbury were walking to Holborn; Mrs Mallender was home; Vesey was in the street watching the window go dark.\"",
+  "\"Gilchrist spent the match stakes, Pardew found it out and blackmailed him through his studies, and on Saturday night Gilchrist stole the red book, went down in his slippers at twenty to twelve, shut the gas off at the meter, and turned it on again at five to. He burned the book in his grate. The Fortuna problems were Carbury's offer to buy Reisz, refused; the Amaranth problems an elopement, given up. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "cipher"
+intro = "I found Holmes in Pardew's sitting-room, standing at the window with the fog lifting outside it. \"Well, Watson?\" said he. \"Begin with the problems. What did they say?\""
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Lucius Pardew?"
+options = [
+  { id = "nobody", label = "Nobody: the gas failed while he slept, and the chloral kept him asleep" },
+  { id = "gilchrist", label = "Mr Gilchrist", when = "met:gilchrist" },
+  { id = "reisz", label = "Mr Reisz", when = "met:reisz" },
+  { id = "carbury", label = "Mr Carbury", when = "met:carbury" },
+  { id = "vesey", label = "Mr Vesey", when = "met:vesey" },
+  { id = "isobel", label = "Mrs Mallender", when = "met:isobel" },
+  { id = "prothero", label = "Mrs Prothero", when = "met:prothero" },
+  { id = "hetty", label = "Hetty", when = "met:hetty" },
+]
+
+[[final.questions]]
+id = "how"
+prompt = "How did he come to die of gas?"
+options = [
+  { id = "accident", label = "The flame blew out, or the company's pressure failed" },
+  { id = "tap", label = "Someone came into his room and turned his tap on, unlit, while he slept", when = "clue:gas_tap|clue:g_case" },
+  { id = "meter", label = "Someone shut the gas off at the meter, so his burning jet went out, and turned it on again", when = "clue:meter" },
+  { id = "chloral", label = "He was given too much chloral, and the gas was only a blind", when = "clue:chloral|clue:surgeon" },
+]
+
+[[final.questions]]
+id = "when"
+prompt = "When was it done?"
+options = [
+  { id = "late", label = "In the small hours, after midnight" },
+  { id = "lady", label = "At 9:50, as the veiled lady left", when = "clue:visitors|clue:prothero_night" },
+  { id = "reisz", label = "At 11:05, as Mr Reisz left", when = "clue:visitors|clue:prothero_night" },
+  { id = "gap", label = "Between 11:40 and 11:55", when = "clue:kitchen_gas|clue:vesey_watch" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why?"
+options = [
+  { id = "money", label = "For whatever money he had about him" },
+  { id = "feud", label = "Over the quarrel in print about his problems", when = "met:gilchrist" },
+  { id = "bribe", label = "Because he knew of the offer to buy the match", when = "clue:a1_read|clue:divan_row" },
+  { id = "letters", label = "Because he held Mrs Mallender's letters", when = "clue:b1_read|clue:b2_read|clue:isobel_story" },
+  { id = "stakes", label = "Because he knew the match stakes had been spent, and wanted money for his silence", when = "clue:c1_read|clue:c2_read" },
+]
+
+[[final.questions]]
+id = "fortuna"
+prompt = "What did the 'Fortuna' problems carry?"
+options = [
+  { id = "chess", label = "Nothing: they were only bad problems" },
+  { id = "tips", label = "Betting tips for the sporting men at the Divan", when = "clue:scrapbook" },
+  { id = "offer", label = "Carbury's offer to buy Reisz to lose the match, and Reisz's refusal", when = "clue:a1_read|clue:a2_read" },
+  { id = "sale", label = "Reisz offering to sell the match, and Carbury agreeing", when = "clue:a1_read|clue:a2_read" },
+]
+
+[[final.questions]]
+id = "amaranth"
+prompt = "What did the 'Amaranth' problems carry?"
+options = [
+  { id = "chess", label = "Nothing: they were only bad problems" },
+  { id = "elope", label = "An elopement, planned between Mr Vesey and Mrs Mallender, and given up", when = "clue:b1_read|clue:b2_read" },
+  { id = "demands", label = "Pardew's demands for money from Mrs Mallender", when = "clue:b1_read|clue:b2_read|clue:isobel_story" },
+  { id = "verse", label = "Lines of Mr Vesey's verse, for those who had the book", when = "clue:key_b" },
+]
+
+[[final.questions]]
+id = "redbook"
+prompt = "What became of Pardew's little red book?"
+options = [
+  { id = "never", label = "There was no such book" },
+  { id = "lady", label = "The veiled lady took it", when = "met:isobel" },
+  { id = "reisz", label = "Mr Reisz took it on Saturday night", when = "met:reisz" },
+  { id = "burned", label = "Mr Gilchrist picked the drawer, took it, and burned it in his grate", when = "clue:red_ash" },
+]
+
+
+[final.cipher]
+intro = "\"Every problem you have found, Watson, and what each of them says.\""
+incomplete_ending = "incomplete"
+
+[final.cipher.problems.a1]
+deal = "scrapbook"
+label = "No. 401, by 'Fortuna' (16 Oct.)"
+stipulation = "White to play and mate in two moves"
+board = ["....B.n.", "qp.p....", "..rp...p", ".Pp.....", "Q.Pppk..", "...r..N.", "p.....K.", "BR......"]
+text = "NAME YOUR PRICE"
+key = "A"
+turned = false
+clue = "a1_read"
+
+[final.cipher.problems.b1]
+deal = "scrapbook"
+label = "No. 402, by 'Amaranth' (23 Oct.)"
+stipulation = "White to play and mate in three moves"
+board = ["k...r.n.", "N....p..", ".K...pp.", ".np.Q...", "..B...RN", "R......p", "..P..ppp", "........"]
+text = "MEET ME FRIDAY"
+key = "B"
+turned = false
+clue = "b1_read"
+
+[final.cipher.problems.a2]
+deal = "scrapbook"
+label = "No. 403, by 'Fortuna' (30 Oct.)"
+stipulation = "White to play and mate in two moves"
+board = ["..kN...b", "K...p...", "......P.", "....pp..", ".......Q", "p......R", ".B.p.pp.", ".....n.B"]
+text = "I PLAY TO WIN"
+key = "A"
+turned = false
+clue = "a2_read"
+
+[final.cipher.problems.c1]
+deal = "file_404"
+label = "No. 404, Study (6 Nov.)"
+stipulation = "Black to play and draw"
+board = ["....B...", ".R..RQ..", ".....ppp", "...pp...", "bKp..pp.", "......rP", ".....k..", ".nb.N..."]
+text = "STAKES ARE GONE"
+key = "C"
+turned = true
+clue = "c1_read"
+
+[final.cipher.problems.b2]
+deal = "scrapbook"
+label = "No. 405, by 'Amaranth' (13 Nov.)"
+stipulation = "White to play and mate in three moves"
+board = ["........", "..RQ....", "bK.p....", "....N.np", ".ppppkpp", "........", "........", ".N..B..B"]
+text = "I CANNOT COME"
+key = "B"
+turned = false
+clue = "b2_read"
+
+[final.cipher.problems.c2]
+deal = "proof_406"
+label = "No. 406, Study (proof, for 20 Nov.)"
+stipulation = "Black to play and win"
+board = ["n.kNb...", "p.......", "....p...", ".P..K?.p", "p.......", "..Bp.p..", "......P.", "Rq.nR.rr"]
+text = "FIFTY OR I SPEAK"
+key = "C"
+turned = true
+clue = "c2_read"
+
+[final.cipher.keys.A]
+deal = "card_a"
+label = "Carbury's card, with two wine-rings"
+letters = "CEIELANPAMMELHBSIOYOTDMUEHRRAYICSOYPRINTTITCSNEKEEUOHWIFIIDIHNHW"
+grid = "CEIELANPAMMELHBSIOYOTDMUEHRRAYICSOYPR??TTITCSNEKEEUO??IFIIDIHNHW"
+
+[final.cipher.keys.B]
+deal = "key_b"
+label = "The first sixty-four letters of 'Amaranth'"
+letters = "MUSTEVERYSWEETTHINGCOMETOFROSTANDNOTCOMEBACKBYNIGHTORDAYNOTSOTHE"
+
+[final.cipher.keys.C]
+deal = "key_c"
+label = "The card from the black king"
+letters = "FIONFSTGDEAABBTSAKYNOHLAMESIEAIRIRUEGTACONESWSTDRASRACMPNLNENAAK"
+
+[final.solution]
+who = "gilchrist"
+how = "meter"
+when = "gap"
+why = "stakes"
+fortuna = "offer"
+amaranth = "elope"
+redbook = "burned"
+
+[[final.wrong]]
+answers = { who = "nobody" }
+ending = "accident"
+
+[[final.wrong]]
+answers = { who = "reisz" }
+ending = "reisz_taken"
+
+[[final.wrong]]
+answers = { who = "carbury" }
+ending = "carbury_taken"
+
+[[final.wrong]]
+answers = { who = "vesey" }
+ending = "vesey_taken"
+
+[[final.wrong]]
+answers = { who = "isobel" }
+ending = "isobel_taken"
+
+[[final.wrong]]
+answers = { who = "prothero" }
+ending = "house_taken"
+
+[[final.wrong]]
+answers = { who = "hetty" }
+ending = "house_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "Black to Play"
+text = """
+"The problems first," said I. "Pardew had gone into a private trade: he hid messages in his weekly problem for people who could not write to each other, a key to each pair. The black men, king and all, read as a page, with a card of sixty-four letters laid over the board. The 'Fortuna' problems were Carbury offering to buy Reisz to lose the match, NAME YOUR PRICE, and Reisz answering I PLAY TO WIN. The 'Amaranth' problems, read through the first lines of Vesey's poem, were an elopement: MEET ME FRIDAY, and then I CANNOT COME.
+
+"But the Studies were Pardew's own, with Black to play, and so they must be read sitting on Black's side, as the card says and as his own board was standing when he died. Through the card in his black king, No. 404 says STAKES ARE GONE, and the proof of No. 406, with Grout's thumb on a white queen, says FIFTY OR I SPEAK. There was one man who held the stakes, and they were to be put down before Pardew this very afternoon: Mr Gilchrist, whose passbook shows them drawn out in September, to the last two hundred pounds.
+
+"On Saturday afternoon Gilchrist picked Pardew's drawer and took the red book with his clients and his keys, and cut No. 404 out of the scrapbook. He knew Pardew's Saturday nights: the chloral at eleven, the sleep in the chair, the gas left burning. At twenty to twelve he went down the back stairs in his slippers and shut the main cock, and every jet in the house went out; at five to twelve he turned it on again and went back to bed, and the gas came out of Pardew's open tap all night. He did not know that Constable Strudwick was in the kitchen, and heard him go by, nor that young Vesey was in the street, watching the window go dark under lamps that never flickered. Reisz and Carbury were walking to Holborn; Mrs Mallender was at home; Mrs Prothero was snoring. Gilchrist's slippers are full of coal-dust, and the clasp of the red book is in his grate."
+
+Holmes nodded slowly.
+
+"And then he proposed that the match be put off a week, out of respect," said he. "A careful man, Watson. A composer. Every piece with its work to do; and he forgot that the board can be read from both sides."
+
+Gilchrist was arrested that afternoon in his dressing-gown, and said only, when Gregson read him the charge, "Economy, Inspector. Economy." He was hanged at Newgate in the new year. Reisz beat Dewhurst in February, for stakes found by the club out of its own pocket; and Mrs Mallender went to Scotland to join her husband, and Cyril Vesey published a second book of poems, which nobody bought either.
+"""
+
+[endings.wrong_tale]
+title = "A Cooked Problem"
+text = """
+I gave Holmes my answer, and he heard me out with his eyes shut.
+
+"You have a solution, Watson," said he, "but it is what the problemists call cooked: there is another way through the position that your answer does not stop. A jury will find it." He was right. The charge was brought and failed, and the death of Lucius Pardew went down in the books as misadventure.
+"""
+
+[endings.incomplete]
+title = "Unsolved Problems"
+text = """
+"You have not read them all, Watson," said Holmes, turning the pages of the scrapbook. "And a man who stakes his case on half a correspondence must not complain when the other half hangs him." He shook his head. "Go and finish reading. The board is still set up."
+"""
+
+[endings.accident]
+title = "Misadventure"
+text = """
+"An accident," said I at last. "The gas failed, and he slept through it."
+
+"And came back a quarter of an hour later, at five to twelve," said Holmes, "exactly as a hand would bring it back." But the coroner's jury agreed with Gregson. Misadventure. Mr Gilchrist read the meter for Mrs Prothero at the quarter, as he always did, and the Divan match was played for stakes that somehow, when the time came, could not be found.
+"""
+
+[endings.reisz_taken]
+title = "The Champion"
+text = """
+"Reisz," I said. "He was the last to see Pardew alive, and he lied about walking home alone."
+
+"He lied," said Holmes, "because he was walking to Holborn with a man who wanted to buy him, and he was ashamed of having been asked. He was throwing coffee at Carbury when the gas came back on." Reisz was charged, and acquitted on Carbury's evidence, which cost Carbury a good deal; and he never played at the Divan again.
+"""
+
+[endings.carbury_taken]
+title = "Six to Four"
+text = """
+"Carbury," I said. "He paid Pardew, quarrelled with him, and lied about where he was."
+
+"He was outside the house," said Holmes, "and then he was walking away from it with Reisz, being refused. The gas went out at twenty to twelve, Watson, and Carbury was in Holborn." Carbury was charged, and Reisz, to his own surprise, gave him his alibi. The case was never closed.
+"""
+
+[endings.vesey_taken]
+title = "The Amaranth"
+text = """
+"Vesey," I said. "She jilted him, he thought Pardew had a hand in it, and he was in Coram Street that night."
+
+"In Coram Street," said Holmes, "on the wrong side of a bolted door, watching the window go dark. Did he climb the gas-pipe to the cellar, Watson?" Vesey was charged, and would say nothing at all that might bring Mrs Mallender's name into court, and was acquitted for want of any way into the house. The case was never closed.
+"""
+
+[endings.isobel_taken]
+title = "The Veiled Lady"
+text = """
+"Mrs Mallender," I said. "Pardew held her letters, and she came to him in a veil that night."
+
+"And left at ten to ten," said Holmes, "nearly two hours before the gas went out, and was let in at home by her maid. Somebody else was on the stair that night, Watson; she told you so." Nothing could be proved against her, and her husband came home from Scotland to a scandal that ruined both of them. The case was never closed.
+"""
+
+[endings.house_taken]
+title = "Below Stairs"
+text = """
+I named one of the household.
+
+"Asleep and snoring," said Holmes, "or sitting in the kitchen with a policeman, as the case may be. You have accused somebody the constable can swear to, Watson, which is the worst thing a man can do in an English court." The charge was dropped within the week, and Constable Strudwick lost his place for telling the truth. The case was never closed.
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "talk to constable", "ask constable about saturday night", "examine railings",
+  "n", "talk to gregson", "ask gregson about the case", "ask gregson about the doctor",
+  "ask gregson about the house", "ask gregson about the visitors",
+  "talk to mrs prothero", "ask mrs prothero about saturday night", "ask mrs prothero about his ways",
+  "ask mrs prothero about mr gilchrist", "examine hat-stand", "take double florin",
+  "up", "n", "talk to holmes", "ask holmes about the case", "ask holmes about the column",
+  "examine gas bracket", "examine chessboard", "examine writing-desk", "examine medicine bottle",
+  "examine scrapbook", "take scrapbook", "examine shelf of books", "examine armchair", "s",
+  "s", "examine carpet slippers", "examine wardrobe", "n",
+  "up", "talk to gilchrist", "ask gilchrist about saturday", "ask gilchrist about the column",
+  "ask gilchrist about the match", "examine magazines", "down", "down",
+  "down", "talk to hetty", "ask hetty about saturday night", "ask hetty about the gas",
+  "examine dresser", "take double florin", "examine parlour",
+  "n", "examine meter", "examine coal", "take double florin", "s",
+  "s", "examine dustbin", "take armlet", "examine armlet", "examine kitchen door", "n",
+  "show armlet to hetty", "up", "ask gregson about the locker",
+  "s", "show armlet to constable",
+  "s", "s", "talk to attendant", "ask attendant about saturday", "ask attendant about the card",
+  "ask attendant about the match", "ask attendant about his locker", "examine files",
+  "examine lockers", "examine chess set", "examine black king", "examine settees", "take double florin",
+  "keys", "problems", "problem a",
+  "decode a as name your price", "decode c as i play to win", "decode e as stakes are gone",
+  "up", "talk to reisz", "ask reisz about saturday night", "talk to carbury", "ask carbury about saturday",
+  "talk to young man", "ask vesey about saturday night", "ask vesey about my book",
+  "examine green tables", "take double florin",
+  "show scrapbook to reisz", "show scrapbook to carbury",
+  "down", "n", "n", "n", "up", "n", "examine shelf of books", "examine amaranth",
+  "decode b as meet me friday", "decode d as i cannot come",
+  "s", "down", "s", "s", "s", "up", "show scrapbook to vesey",
+  "down", "n", "e", "up", "talk to editor", "ask editor about the column",
+  "examine waste-paper basket", "take double florin",
+  "e", "talk to grout", "ask grout about the smudge", "take proof", "examine proof",
+  "examine hell-box", "take double florin", "decode f as fifty or i speak",
+  "w", "down", "nw",
+  "w", "examine bench", "take double florin", "n", "talk to mrs mallender",
+  "ask mrs mallender about saturday night", "show scrapbook to mrs mallender", "examine porcelain",
+  "s", "e", "n", "ask gregson about anybody's rooms",
+  "up", "up", "w", "examine grate", "examine felt slippers", "examine chest of drawers",
+  "take passbook", "examine passbook",
+  "hint", "y", "hint", "y",
+  "accuse", "gilchrist", "meter", "11:40", "stakes", "carbury's offer", "elopement", "burned", "y",
+]
+wrong_path = [
+  "accuse", "nobody", "blew out", "after midnight", "money", "only bad", "only bad", "no such", "y", "",
+]
