@@ -162,6 +162,26 @@ must never learn it outside the game.
 | E4 | The Ice Wells of Battlebridge Basin | 1883 | Ice wells, canal basin, barges, carters' yard |
 | E5 | The *Margaret Ainsley* in Dry Dock | 1897 | Merchant ship in a Rotherhithe dry dock, deck by deck |
 
+- Added 2026-11-28 (chosen by the user from a list of hooks):
+
+| # | Story | Year | Kind and puzzle style |
+|---|---|---|---|
+| 6 | The Sun Prints | 1888 | Deduction: dating photographs by shadow length and direction |
+| 7 | The Chess Column | 1889 | Deduction: cipher (chess problems carrying messages) |
+| E6 | The Rock Light | 1882 | Exploration: rock lighthouse off the Welsh coast, relief boat held off |
+| E7 | The Panorama | 1890 | Exploration: Leicester Square panorama rotunda, canvas and machinery |
+| E8 | The Cab Yard | 1886 | Exploration: hansom cab yard; waybills and fares rebuild routes on a map |
+
+  Hooks: **The Sun Prints**: an amateur photographer's garden-party plates show a man
+  alive when he was supposedly already dead. **The Chess Column**: the setter of a
+  weekly newspaper chess problem is found dead; his problems have been carrying
+  messages. **The Rock Light**: a keeper dead in a rock lighthouse, the relief boat held
+  off by weather; lamp-watch rotas, oil, the tide on the rock. **The Panorama**: a
+  death on the dark viewing platform; the painted canvas, the false foreground, the
+  machinery beneath. **The Cab Yard**: the night's fares; waybills, mileage and fares
+  rebuild routes across a street map. Not chosen: hop tallies, the caisson, below the
+  stage.
+
 Numbering and running order are not final. The unlock condition is undecided (was "solve all
 five"; needs revisiting now there are more cases).
 
@@ -313,8 +333,11 @@ Exploration premises:
     And `icewells` (E4, The Ice Wells of Battlebridge Basin, 1883, 19 rooms, 13 people,
     45 clues, 8 half-crowns; `accuse` with six questions; built to the 2026-11-28 rules:
     five plausible suspects narrowed in stages, nothing near-conclusive found alone,
-    no telling reactions; the yard's books are ruled tables to cross-check; not yet
-    played). Item names are now matched as the parser reads a typed line, so
+    no telling reactions; the yard's books are ruled tables to cross-check; played and
+    finished 2026-11-28: "very good". The user liked that almost everybody seemed
+    suspicious about something, liked the second, separate crime (a red-herring crime
+    with its own question), and could not narrow it to the culprit until the end.
+    **This is the model to follow.**). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -345,6 +368,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here: the user plays The Ice Wells of Battlebridge Basin and gives
-  feedback. Remaining after it: Census Night (finale, needs record tables) and
-  Letters from Sussex (needs the telegram queue).
+- Next step from here (2026-11-28): new premises are being added to the lineup.
+  Census Night stays the finale (built last of the main cases); Letters from Sussex
+  (the Wiggins unlockable) is put off further, at the user's wish.
