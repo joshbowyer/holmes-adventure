@@ -62,6 +62,11 @@ class Game:
         if state is not None and not state.met:
             # saves from before `met` existed: count everyone in a room already visited
             state.met = {c for c in story.characters if state.loc(c) in state.visited}
+        if state is not None:
+            # things added to the case since this save was made start where the case puts them
+            for tid, t in list(story.items.items()) + list(story.characters.items()):
+                if tid not in state.locations:
+                    state.locations[tid] = t.get("location", "nowhere")
         self.autosave = autosave
         self.verb_map = build_verb_map(story.verbs)
         self.last: Command | None = None

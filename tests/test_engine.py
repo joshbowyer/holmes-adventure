@@ -504,6 +504,14 @@ class GameTests(unittest.TestCase):
         g.handle("accuse")
         self.assertTrue(g.state.solved)
 
+    def test_old_save_learns_of_new_things(self):
+        g, _ = new_game([])
+        saved = g.state.to_dict()
+        some = next(iter(saved["locations"]))
+        where = saved["locations"].pop(some)               # as if added after the save
+        g2 = Game(g.story, ScriptedConsole([]), GameState.from_dict(saved), autosave=False)
+        self.assertEqual(g2.state.loc(some), where)
+
     def test_cipher_reading_and_final(self):
         import copy
         from holmes.puzzles.cipher import read
