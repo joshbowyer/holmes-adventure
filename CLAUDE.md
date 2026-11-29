@@ -442,7 +442,12 @@ Exploration premises:
     (written as fractions, 1¼, so the clock-time test is not tripped); the player
     finds each cab's unaccounted miles. A blotted figure is the gap to infer. Not yet
     played; in play the user asked that each register reading be noted, not only
-    shown: **any figure the player must calculate with goes in the notebook**). Item names are now matched as the parser reads a typed line, so
+    shown: **any figure the player must calculate with goes in the notebook**;
+    finished 2026-11-29: "that was good". The user's snags were mostly their own, but
+    two were real: the potman's SHOW trigger had nothing pointing to it (now he says
+    what would make him talk, and the whip works as well as the cuff-link): **a
+    reluctant witness should say, in some form, what it would take**; and the
+    proprietor was "the governor" without ever being named so). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -473,7 +478,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-29): the user plays The Cab Yard and gives feedback.
-  The five premises added 2026-11-28 are then all built; next would be new premises
-  (offer the user a fresh list of hooks) or Census Night, the finale. Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-29): the five premises added 2026-11-28 are all built
+  and played. Next: offer the user a fresh list of hooks, or Census Night, the finale. Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

@@ -62,7 +62,7 @@ in = { to = "volunteer", aliases = ["volunteer", "pub"] }
 name = "The Volunteer"
 aliases = ["volunteer", "bar", "pub", "public house"]
 description = """
-A warm, beery, brass-railed bar, all mirrors and sawdust, with a clock over the bar and a big, comfortable landlady behind it polishing glasses. A door at the back, by the end of the bar, led out to the yard behind, to the west. The street door was to the east.
+A warm, beery, brass-railed bar, all mirrors and sawdust, with a clock over the bar and a big, comfortable landlady behind it polishing glasses. In the corner by the end of the bar was a settle, and beside it a door at the back that led out to the yard behind, to the west. The street door was to the east.
 """
 [rooms.volunteer.exits]
 east = { to = "baker_street", aliases = ["street", "baker street", "out", "street door"] }

@@ -504,3 +504,10 @@ aliases = ["bench", "capes", "wet capes", "coats"]
 location = "drivers_room"
 scenery = true
 description = "Hard benches round the walls, with the drivers' wet capes steaming over the ends of them."
+
+[items.settle]
+name = "settle"
+aliases = ["corner", "tapsell's corner", "high-backed settle"]
+location = "volunteer"
+scenery = true
+description = "A high-backed settle in the corner at the end of the bar, its back to the room, beside the door to the yard. A man sitting in it could be out of that door in two steps, and nobody at the bar the wiser."

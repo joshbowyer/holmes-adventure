@@ -351,9 +351,13 @@ text = '''"Lofty. Potman." He leaned on his barrel. "If it's last night, I never
 
 [[characters.lofty.topics.night]]
 aliases = ["last night", "night", "back door", "tapsell", "walt"]
-text = '''"Walt Tapsell? In his corner, I s'pose. I'm out here with the barrels. I never see nothing." He did not look at me.'''
+text = '''"Walt Tapsell? In his corner, I s'pose. His corner's by the back door, there; but I'm out here with the barrels, and I never see nothing." He did not look at me. "Walt's a regular. I don't carry tales on regulars, not to the police. Not unless you could show me he done that poor gentleman a harm; Mr Brayne was always civil to me."'''
 effects = ["clue:lofty_story"]
 
 [[characters.lofty.shows.cufflink]]
 text = '''I showed him the little gold cuff-link, O.B., and told him where it came from: out of the floor of Tapsell's cab. He looked at it a long while, and his long face set. "Brayne's," he said. "The clock gentleman. He give me a shilling once for holding his horse." He put down the barrel. "Walt come out this back door at a quarter past eleven last night, and went off out the gate to the mews, quick. He come back the same way at near enough two minutes to twelve, sweating like a horse, and went in to his corner like he'd never been gone. He give me a shilling to say I never see him. I'll give it you back, if you like."'''
+effects = ["clue:lofty_admits"]
+
+[[characters.lofty.shows.whip]]
+text = '''I showed him the whip from Tapsell's cab, and the split in its loaded butt, and what was in the split. He looked at it a long while, and his long face set. "Walt's whip," he said. "And that's the clock gentleman's blood, I s'pose. He give me a shilling once for holding his horse." He put down the barrel. "Walt come out this back door at a quarter past eleven last night, and went off out the gate to the mews, quick. He come back the same way at near enough two minutes to twelve, sweating like a horse, and went in to his corner like he'd never been gone. He give me a shilling to say I never see him. I'll give it you back, if you like."'''
 effects = ["clue:lofty_admits"]

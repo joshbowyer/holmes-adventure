@@ -150,7 +150,7 @@ text = "Hale: honest fares, all on his card; at ten he took the governor, Mr Hem
 text = "Mrs Gurney: Tapsell came into the Volunteer at eleven by her clock and sat in his corner by the back door till 12:30. 'Mind, it was a busy night.'"
 
 [clues.lofty_story]
-text = "Lofty, the potman: says he never saw anything; he was out in the yard with the barrels."
+text = "Lofty, the potman: says he never saw anything. Tapsell's corner is by the back door. He will not tell tales on a regular unless shown that the man did Brayne a harm."
 
 [clues.lofty_admits]
 text = "Lofty, shown Brayne's cuff-link: Tapsell went out of the back door at 11:15 and off through the gate to the mews, and came back the same way at about 11:58, sweating, and gave Lofty a shilling to say he never saw him."
@@ -409,7 +409,7 @@ id = "lofty"
 when = "clue:cufflink"
 done = "clue:lofty_admits"
 texts = [
-  "\"The potman says he saw nothing, and looks away when he says it. Show him what you found in No. 9.\"",
+  "\"The potman will not tell tales on a regular, he says, unless you can show him the man did Brayne a harm. You have something from No. 9 that would do it.\"",
   "\"In the yard behind the Volunteer, SHOW THE CUFF-LINK TO LOFTY.\"",
 ]
 
