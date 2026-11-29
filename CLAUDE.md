@@ -462,7 +462,15 @@ Exploration premises:
     two were real: the potman's SHOW trigger had nothing pointing to it (now he says
     what would make him talk, and the whip works as well as the cuff-link): **a
     reluctant witness should say, in some form, what it would take**; and the
-    proprietor was "the governor" without ever being named so). Item names are now matched as the parser reads a typed line, so
+    proprietor was "the governor" without ever being named so).
+    And `bullion` (deduction 8, The Bullion Van, 1887, 16 rooms, 15 people, 35 clues,
+    8 shillings; a theft, not a murder; first `compartments` case: `final.compartments`
+    has `leg`, optional `diagram` lines, `places` [{id, label}] front to rear, `people`
+    {key: {name, aliases, when, fixed}}, `answer` {person: place}, `wrong_ending`,
+    `incomplete_ending`; TRAIN shows the carriage, PLACE <name> IN <n> (several may share
+    a compartment), UNPLACE <name>; kept in `state.attribution`. Exits may now be plain
+    names as well as directions ("compartment 4", "off-side", "bullion van"), so a held
+    train's doors are walkable: GO COMPARTMENT 4. Not yet played). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -493,6 +501,7 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-29): build the five premises chosen on 2026-11-29 (The
-  Bullion Van needs a new final-puzzle type). Census Night stays the finale. Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-29): the user plays The Bullion Van. Then the other
+  premises chosen on 2026-11-29 (The Poison Book, The Hammam, The Royal Mint, The
+  Saleroom). Census Night stays the finale. Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

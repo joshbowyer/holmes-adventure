@@ -1,0 +1,296 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "platform_rear"
+confidant = true
+description = "Holmes, rumpled from his sleep, his hat on the back of his head and his eyes going over the last carriage door by door."
+presence = "Holmes stood on the platform, looking at the carriage."
+unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
+unknown_show = '''Holmes glanced at it. "Yes. Where was it?"'''
+
+[[characters.holmes.greeting]]
+text = '''"Watson, I slept through the whole affair, which I shall never live down. You were awake; you must be my eyes. Ask me about the case, if you like; or about the train, for the trick of this one is in the build of the carriages; or about shillings, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "gold", "theft"]
+text = '''"A thousand pounds of the Bank of England's gold went out of a sealed, locked van between Paddington and Bath, and nobody saw it go. The van is coupled between our carriage and the guard's; the bank's messenger rode with the guard; the boxes were padlocked; the seals were whole at Chippenham, the guard says. At Bath one box was empty. Mowbray has kept the passengers of our carriage, and the guard and the messenger. Somebody on this train knows where a thousand sovereigns went, Watson, and it is not I."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.train]]
+aliases = ["the train", "train", "carriages", "build of the carriages", "carriage", "compartments"]
+text = '''"Our carriage has no corridor, Watson, like nearly every carriage in England. Each compartment is a box with a door on either side; between stations a passenger cannot pass from one to the next except by climbing out on to the footboard along the outside, which is a thing that is done, by guards collecting tickets and by young men with no sense. And the lamps: one lamp in the top of each partition lights two compartments at once. Remember the lamps."'''
+effects = ["clue:holmes_train"]
+
+[[characters.holmes.topics.coins]]
+aliases = ["shillings", "shilling", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"A shilling a time, Watson. First-class passengers drop their change everywhere. HINT, when you want me."'''
+
+# ================================================================ Mowbray
+
+[characters.mowbray]
+name = "Inspector Mowbray"
+aliases = ["mowbray", "inspector", "inspector mowbray", "police", "lean man", "quiet man"]
+location = "platform_rear"
+confidant = true
+description = "Inspector Mowbray of the Bath police: lean, quiet, grey, with a mild voice and an eye like a gimlet."
+presence = "Inspector Mowbray stood by Holmes."
+unknown_topic = '''"Can't say, Doctor," said Mowbray.'''
+unknown_show = '''Mowbray looked at it. "I'll note it."'''
+
+[[characters.mowbray.greeting]]
+text = '''"Dr Watson. I've held your carriage, the guard and the messenger, and wired up the line. Ask me about the case if you like. And I'll say this: I'll not have any gentleman's luggage turned out on this platform without I've good reason to think it holds the gold, or what took it."'''
+
+[[characters.mowbray.topics.case]]
+aliases = ["the case", "case", "passengers", "held"]
+text = '''"Mr Crowe, the bank's messenger, opened his boxes at Bath by his orders and found the third one empty, and locked, and not a mark on it. The van's off-side seal is broken. The passengers of the last carriage are in the waiting room and the refreshment room: Colonel and Mrs Sefton, Mrs Kemble and her niece Miss Thursby, the Reverend Mr Dibden, Major Harland, a Mr Ferrier and a Mr Lowe. I'd like to know which of them can walk along a train."'''
+effects = ["clue:mowbray_case"]
+
+[[characters.mowbray.topics.luggage]]
+aliases = ["luggage", "gentleman's luggage", "search", "sample case", "lowe's case", "case of samples", "lowe", "mr lowe", "good reason"]
+when = ["clue:door6", "clue:footboard_marks", "clue:dibden_story", "clue:harland_story", "clue:celia_admits", "!open:sample_case"]
+text = '''I gave it him: the soot on No. 6's off-side door and the scuffed footboard from 6 to the van, and nowhere else; the Major's lamp going dim from 6's side in the tunnel, and the door he heard at Chippenham; the curate left alone in 4 when Lowe went for a newspaper; Ferrier in No. 3 with the ladies, not in 6 at all. "Then who was in the smoking compartment?" said Mowbray softly, and went into the refreshment room. "Mr Lowe. I'll trouble you for the key of that case."'''
+effects = ["open:sample_case", "clue:search_ok"]
+
+[[characters.mowbray.topics.luggage]]
+when = "open:sample_case"
+text = '''"Mr Lowe's case is open, Doctor. Look at it."'''
+
+[[characters.mowbray.topics.luggage]]
+text = '''"Turn out a gentleman's luggage? Whose, Doctor? Show me who was where in that carriage going through the tunnel, and who could get along the footboard to the van, and I'll open whatever you like."'''
+
+[[characters.mowbray.shows.cigar_band]]
+when = ["clue:door6", "clue:footboard_marks", "clue:dibden_story", "clue:harland_story", "clue:celia_admits", "!open:sample_case"]
+text = '''I showed him the cigar band from the van floor, black with the same soot as No. 6's off-side door, and told him the rest: the scuffed footboard from 6 to the van, and nowhere else; the Major's lamp going dim from 6's side; the curate alone in 4; Ferrier in No. 3 with the ladies. "Then who was in the smoking compartment, with a Havana?" said Mowbray softly, and went into the refreshment room. "Mr Lowe. I'll trouble you for the key of that case."'''
+effects = ["open:sample_case", "clue:search_ok"]
+
+[[characters.mowbray.shows.cigar_band]]
+text = '''Mowbray turned the band over. "A cigar band. Half the gentlemen on this train smoke. Whose, Doctor?"'''
+
+# ================================================================ the station
+
+[characters.prideaux]
+name = "Mr Prideaux"
+aliases = ["prideaux", "mr prideaux", "stationmaster", "station master"]
+location = "station_office"
+description = "Mr Prideaux, stationmaster at Bath: stout, silk-hatted, frock-coated, the Great Western in person."
+presence = "Mr Prideaux, the stationmaster, stood at his desk."
+unknown_topic = '''"The Company has no information on that, sir," said Mr Prideaux.'''
+unknown_show = '''Mr Prideaux looked at it. "Not Company property, sir."'''
+
+[[characters.prideaux.greeting]]
+text = '''"Sir. An outrage on the Great Western. You'll want to know about the line, I don't doubt, and Box Tunnel; I've wired the signalman at Box."'''
+
+[[characters.prideaux.topics.line]]
+aliases = ["the line", "line", "box tunnel", "tunnel", "box", "signalman"]
+text = '''"The longest tunnel on the line, sir, a mile and three quarters, falling all the way west; Mr Brunel's. Two minutes, at speed. The signalman at Box says she went in at 3:01 and came out at the west end at 3:08, and there was no signal against her and no men of ours in the tunnel. And at the west end, sir, the hill's all stone quarries; their tramways come right down to the line by the mouth. Quarrymen are always about there."'''
+effects = ["clue:prideaux_story"]
+
+[characters.bunce]
+name = "Bunce"
+aliases = ["bunce", "driver", "big driver", "grey-bearded driver"]
+location = "footplate"
+description = "Bunce, the driver: big, grey-bearded, slow-spoken, thirty years on the footplate."
+presence = "Bunce, the driver, leaned on the rail of the footplate."
+unknown_topic = '''"Couldn't say, sir," said Bunce.'''
+unknown_show = '''Bunce looked at it. "No, sir."'''
+
+[[characters.bunce.greeting]]
+text = '''"Bunce, sir, driver. You'll want the stop in the tunnel. I never stopped in Box in my life before."'''
+
+[[characters.bunce.topics.stop]]
+aliases = ["the stop", "stop", "stop in the tunnel", "tunnel", "red light"]
+text = '''"About half way through, sir, a red light ahead, swung across the line: a hand-lamp, red, as a platelayer shows to stop you. I shut off and stopped her, and Tidy and I looked out, and the light went out. Nothing. By rule I stood five minutes, whistling. Then, no light and no man, I took her on careful, and out at the west end. I'd like to meet the man that swung that lamp."'''
+effects = ["clue:driver_story"]
+
+[characters.tidy]
+name = "Tidy"
+aliases = ["tidy", "fireman", "lanky fireman", "young fireman"]
+location = "footplate"
+description = "Tidy, the fireman: lanky, young, smutty-faced, sharp."
+presence = "Tidy, the fireman, wiped his hands on a rag."
+unknown_topic = '''"Dunno, sir," said Tidy.'''
+unknown_show = '''Tidy looked at it. "Dunno, sir."'''
+
+[[characters.tidy.greeting]]
+text = '''"Tidy, fireman. I went forward in the tunnel with a lamp, sir, when the light went out. You want what I found? Not much."'''
+
+[[characters.tidy.topics.found]]
+aliases = ["what i found", "found", "forward", "lamp", "tunnel"]
+text = '''"Fifty yards forward, sir, and nobody. But there was white in the ballast, stone-dust, the kind the quarrymen tramp about on their boots, fresh, and a man's boot-marks in it going west, towards the mouth. Somebody'd been standing there. Then the driver whistled me back."'''
+effects = ["clue:fireman_story"]
+
+# ================================================================ the passengers: waiting room
+
+[characters.sefton]
+name = "Colonel Sefton"
+aliases = ["sefton", "colonel sefton", "colonel", "old soldier", "upright old soldier"]
+location = "waiting_room"
+description = "Colonel Sefton, retired: upright, white-moustached, choleric, seventy, with a wife who answered for him."
+presence = "Colonel Sefton sat by the fire with his wife."
+unknown_topic = '''"Don't know, sir," snapped the Colonel.'''
+unknown_show = '''The Colonel glared at it. "No."'''
+
+[[characters.sefton.greeting]]
+text = '''"Colonel Sefton, sir. My wife. We were in No. 1 from Paddington, and we're held here like felons. You'll want our journey, I suppose."'''
+
+[[characters.sefton.topics.journey]]
+aliases = ["our journey", "journey", "no. 1", "chippenham", "swindon"]
+text = '''"No. 1, my wife and I, from Paddington to Bath, the whole way, nobody else. At Chippenham I got down to stretch my legs. I'll tell you a thing I noticed: that commercial fellow in the check coat got down from No. 4 saying he wanted a newspaper, and walked off towards the rear of the train, and the bookstall's at the other end. Didn't come back past me. I smoke Havanas myself, sir, but never in a carriage with my wife."'''
+effects = ["clue:sefton_story"]
+
+[characters.kemble]
+name = "Mrs Kemble"
+aliases = ["mrs kemble", "kemble", "aunt", "formidable lady", "lady in black"]
+location = "waiting_room"
+description = "Mrs Kemble: a handsome, formidable widow in black, guarding her niece as a dragon guards a hoard."
+presence = "Mrs Kemble sat with her niece."
+unknown_topic = '''"I have no idea," said Mrs Kemble.'''
+unknown_show = '''Mrs Kemble did not look at it. "I know nothing of it."'''
+
+[[characters.kemble.greeting]]
+text = '''"Mrs Kemble. My niece, Miss Thursby. We have nothing to do with this, and I will thank you to remember that my niece is to be married in June. Our journey, if you must."'''
+
+[[characters.kemble.topics.journey]]
+aliases = ["our journey", "journey", "no. 3", "chippenham"]
+text = '''"No. 3, my niece and I, from Paddington, quite alone, the whole way to Bath. Nobody came in. Nobody." She said it like a door shutting.'''
+effects = ["clue:kemble_story"]
+
+[characters.celia]
+name = "Miss Thursby"
+aliases = ["miss thursby", "thursby", "celia", "niece", "girl", "pretty girl", "pale girl"]
+location = "waiting_room"
+description = "Miss Celia Thursby: nineteen, pale, pretty, frightened, with her eyes on her aunt."
+presence = "Miss Thursby sat beside her aunt."
+unknown_topic = '''"I don't know," whispered Miss Thursby.'''
+unknown_show = '''Miss Thursby looked at it. "No."'''
+
+[[characters.celia.greeting]]
+text = '''"Celia Thursby." She looked at her aunt. "Aunt has told you about our journey."'''
+
+[[characters.celia.topics.journey]]
+aliases = ["our journey", "journey", "no. 3"]
+text = '''"We were in No. 3. It was as Aunt says." She did not look up.'''
+
+[[characters.celia.shows.carnation]]
+text = '''I showed her the white carnation from under the seat of No. 3. She went scarlet, and then she looked at her aunt, and her aunt looked at the fire. "It's Gerald's," she said. "Mr Ferrier's. He got in with us at Chippenham, from the smoking compartment; he's an old friend, Aunt allowed it. He sat with us all the way to Bath, and talked, and never moved, not even in the tunnel, when it was dark: Aunt held my hand the whole five minutes to be sure he didn't." She lifted her chin. "I'm to be married in June, Dr Watson, to someone else. That's why we said nothing."'''
+effects = ["clue:celia_admits"]
+
+[characters.dibden]
+name = "Mr Dibden"
+aliases = ["dibden", "mr dibden", "curate", "reverend", "stout young curate"]
+location = "waiting_room"
+description = "The Reverend Mr Dibden: a stout, earnest young curate with a round face and spectacles."
+presence = "Mr Dibden sat apart with his breviary."
+unknown_topic = '''"I'm afraid I can't say," said Mr Dibden.'''
+unknown_show = '''Mr Dibden peered at it. "No, I'm afraid not."'''
+
+[[characters.dibden.greeting]]
+text = '''"Dibden, curate of St Mary Redcliffe. A dreadful thing. I'll tell you about my journey gladly; I have nothing to hide but my opinions on vestments."'''
+
+[[characters.dibden.topics.journey]]
+aliases = ["my journey", "journey", "no. 4", "lowe", "mr lowe", "commercial"]
+text = '''"No. 4, from Paddington. A Mr Lowe shared it with me, a commercial gentleman, most affable; we took tea together at Swindon and came back to No. 4. At Chippenham he got down to buy a newspaper, he said, and didn't come back. I supposed he'd found other company. I had No. 4 to myself the rest of the way, and dozed in the tunnel, I'm afraid."'''
+effects = ["clue:dibden_story"]
+
+# ================================================================ the passengers: refreshment room
+
+[characters.harland]
+name = "Major Harland"
+aliases = ["harland", "major harland", "major", "military man", "brown man"]
+location = "refreshment_room"
+description = "Major Harland, on half pay: lean, brown, quiet, with a pipe and the steady eye of a man who has kept watch at night."
+presence = "Major Harland sat with his pipe."
+unknown_topic = '''"Couldn't tell you," said the Major.'''
+unknown_show = '''The Major looked at it. "No."'''
+
+[[characters.harland.greeting]]
+text = '''"Harland. I was in No. 5, next to the smoking compartment, alone. You'll want my journey; I'll give it you exactly."'''
+
+[[characters.harland.topics.journey]]
+aliases = ["my journey", "journey", "no. 5", "exactly", "alone", "smoking compartment", "no. 6", "lamp"]
+text = '''"No. 5 alone, from Paddington; I don't care for company. At Chippenham someone got into No. 6, next door: I heard the door slam, and a minute after there was cigar smoke coming through round the lamp. Then the tunnel. When we stopped in it, my lamp went down to almost nothing, as if somebody'd pulled the hood over it from the other side, No. 6's; and it stayed so, five minutes or so, and came up again as we started. I thought the fellow wanted to sleep. I sat in the dark and smoked my pipe."'''
+effects = ["clue:harland_story"]
+
+[characters.ferrier]
+name = "Mr Ferrier"
+aliases = ["ferrier", "mr ferrier", "gerald ferrier", "gerald", "fair young man", "young man", "man with a carnation"]
+location = "refreshment_room"
+description = "Mr Gerald Ferrier: fair, handsome, twenty-four, in a very good coat with an empty buttonhole wire in it, and the restless hands of a young man who owes money."
+presence = "Mr Ferrier sat drumming his fingers."
+unknown_topic = '''"No idea," said Ferrier.'''
+unknown_show = '''Ferrier glanced at it. "Never seen it."'''
+
+[[characters.ferrier.greeting]]
+text = '''"Ferrier. Look here, I've told the Inspector. My journey, I suppose? It's soon told."'''
+
+[[characters.ferrier.topics.journey]]
+aliases = ["my journey", "journey", "no. 6", "smoking", "smoking compartment"]
+text = '''"In the smoking compartment, No. 6, from Swindon to Bath. Alone. Smoked my cigarettes and looked out of the window. Never stirred." He looked at the window as he said it, and his hands did not stop.'''
+effects = ["clue:ferrier_story"]
+
+[[characters.ferrier.shows.carnation]]
+text = '''He looked at the crushed carnation, and at his empty buttonhole, and laughed shortly. "Where did you get that? In No. 3, I suppose." He sighed. "Yes. I got out of No. 6 at Chippenham and into No. 3, with Miss Thursby and her aunt, and sat there to Bath. I said I was in 6 because she's engaged, and an aunt is an aunt. I never left them, Doctor. I'm stony broke, and I'd give a good deal for a thousand sovereigns, but I was holding a lady's glove in the dark, not a bag of gold."'''
+effects = ["clue:ferrier_admits"]
+
+[characters.lowe]
+name = "Mr Lowe"
+aliases = ["lowe", "mr lowe", "sidney lowe", "commercial gentleman", "talkative man", "stout man", "man in a check coat"]
+location = "refreshment_room"
+description = "Mr Sidney Lowe: stout, pleasant, talkative, forty-five, in a check travelling-coat, with a cigar case in his breast pocket and very steady hands."
+presence = "Mr Lowe sat with his sample case beside him."
+unknown_topic = '''"Couldn't tell you, sir, I'm sure," said Lowe pleasantly.'''
+unknown_show = '''Lowe looked at it with polite interest. "Can't say I know it."'''
+
+[[characters.lowe.greeting]]
+text = '''"Lowe, sir, Sidney Lowe, cabinet brassfoundry, Birmingham; my card. Shocking business. Ask me about my journey, sir, by all means, or my samples; I've nothing to hide but a few hinges."'''
+
+[[characters.lowe.topics.journey]]
+aliases = ["my journey", "journey", "no. 4"]
+text = '''"No. 4, sir, from Paddington to Bath, with the reverend gentleman, the whole way. Very pleasant company. I believe I nodded off in the tunnel." He smiled. He took a cigar from his case and did not light it.'''
+effects = ["clue:lowe_story"]
+
+[[characters.lowe.topics.samples]]
+aliases = ["my samples", "samples", "hinges", "brassfoundry", "case"]
+text = '''"Hinges, handles, escutcheons, locks and keys, sir, for the cabinet trade. I travel the West." He put his hand flat on the case.'''
+
+# ================================================================ the brake van
+
+[characters.hiscock]
+name = "Hiscock"
+aliases = ["hiscock", "guard", "weather-beaten guard"]
+location = "brake_van"
+description = "Hiscock, the guard: weather-beaten, slow, upright, twenty years a guard on the Great Western, with a watch-chain like a ship's cable."
+presence = "Hiscock, the guard, stood by his brake wheel."
+unknown_topic = '''"Couldn't say, sir," said Hiscock.'''
+unknown_show = '''Hiscock looked at it. "Not mine, sir."'''
+
+[[characters.hiscock.greeting]]
+text = '''"Hiscock, sir, guard. You'll want the stop in the tunnel, and the seals. It's all in my journal there."'''
+
+[[characters.hiscock.topics.stop]]
+aliases = ["the stop", "stop", "stop in the tunnel", "tunnel", "seals", "the seals"]
+text = '''"When she stopped in Box, sir, I screwed my brake down hard and stood to it, rule 159: on that bank, a train left without a brake would run. I never left the wheel; I'd my lamp at the rear lookout too, by rule, the whole five minutes. Mr Crowe was on the bench behind me, asleep, snoring, I'm sorry to say. The van seals I examine at every stop, on the platform side, sir: the rule says platform side. Chippenham, they were right."'''
+effects = ["clue:guard_story"]
+
+[characters.crowe]
+name = "Mr Crowe"
+aliases = ["crowe", "mr crowe", "lemuel crowe", "messenger", "bank messenger", "clerk", "pale clerk"]
+location = "brake_van"
+description = "Mr Lemuel Crowe, the Bank's messenger: pale, middle-aged, red-eyed, smelling faintly of brandy, and wretched."
+presence = "Mr Crowe sat on the bench with his head in his hands."
+unknown_topic = '''"I don't know," said Crowe miserably.'''
+unknown_show = '''Crowe looked at it dully. "No."'''
+
+[[characters.crowe.greeting]]
+text = '''"Crowe. The Bank's messenger. Twenty-two years and never a sovereign short. You'll want the boxes, sir, and the journey."'''
+
+[[characters.crowe.topics.boxes]]
+aliases = ["the boxes", "boxes", "keys", "the journey", "journey"]
+text = '''"Three boxes, a thousand each, padlocked; the keys never leave my chain." He showed me: a steel chain to his waistcoat, three little brass keys. "I took a brandy at Swindon, sir, for my chest, and I'm afraid I slept from Chippenham. At Bath I opened them by the Bank's rule, and the third was empty, and locked."'''
+effects = ["clue:crowe_story"]
+
+[[characters.crowe.shows.box_key]]
+text = '''I laid the little new brass key from Lowe's case beside the keys on his chain. It was the twin of his third key to the last ward. He stared at it, and the colour drained out of him. "Lowe," he whispered. "Mr Lowe. I've drunk with him at the Bull in Lombard Street a month and more; he stood treat every night. Once, three weeks since, I woke at the Bull with my keys in my other pocket and a smell of candle about them, and thought nothing of it." He covered his face. "God help me. The Bank will have my place."'''
+effects = ["clue:crowe_admits"]

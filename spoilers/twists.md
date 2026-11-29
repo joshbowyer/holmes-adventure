@@ -23,6 +23,7 @@ turns it. Never tell the user which cases these are. Space them irregularly.
 | rocklight | no | Kit Spargo framed (knife, rum, forged 2:00 entry); Lathom in the field from the start (Thursday quarrel, bandaged hand, out of the hut) and guilty; doubt source = frame-up plus two honest men with small secrets (Bevan's oil, Hockin's silence) |
 | panorama | **YES** | five platform guests each with a motive against the Captain; Fosse the gasman, "at his post" below with no connection to him, did it, and killed the wrong man; lynchpin = the Captain at Fairbrass's mark in Fairbrass's cloak (swap at 9:05) |
 | cabyard | no | Tapsell (reported by Brayne, licence hearing Friday) in the field from the start and guilty; doubt from three cabs whose figures are wrong for small sins (Mudd's sweetheart, Pinnock asleep, Hemsworth gambling); proof by the register arithmetic, tyre ruts, cuff-link, potman |
+| bullion | no | Lowe (a stranger who moved compartments at Chippenham) in the field from the start and guilty; doubt from the guard, the messenger, the Major next door, and Ferrier, who claims the compartment next to the van; two people lie to protect an engaged girl |
 
 For later cases, decide when writing the bible and record it here and in the bible.
 Sketch for a twist case: the suspect the evidence points at has motive, means, a broken

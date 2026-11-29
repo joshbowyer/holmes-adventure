@@ -73,8 +73,9 @@ def validate(data: dict) -> list[str]:
                 errs.append(f"room {rid}: missing {k}")
         for d, ex in r.get("exits", {}).items():
             ex = {"to": ex} if isinstance(ex, str) else ex
-            if d not in DIRECTIONS.values():
-                errs.append(f"room {rid}: exit {d!r} is not a direction")
+            if d not in DIRECTIONS.values() and (not d.replace(" ", "").replace("-", "").isalnum()
+                                                 or d.split()[0] in ("go", "walk", "to")):
+                errs.append(f"room {rid}: exit {d!r} is neither a direction nor a plain name")
             if "to" not in ex and "blocked" not in ex:
                 errs.append(f"room {rid}: exit {d} needs 'to' (or 'blocked' for a barred way)")
             elif "to" in ex and ex["to"] not in rooms:
@@ -165,7 +166,29 @@ def validate(data: dict) -> list[str]:
     if not final:
         errs.append("final: missing")
     elif final.get("type", "accuse") in ("accuse", "timeline", "seating", "morse", "cylinder",
-                                         "shadows", "cipher"):
+                                         "shadows", "cipher", "compartments"):
+        if final.get("type") == "compartments":
+            cs = final.get("compartments", {})
+            ids = [p.get("id") for p in cs.get("places", [])]
+            if not ids or len(set(ids)) != len(ids):
+                errs.append("final compartments: places need unique ids")
+            people, answer = cs.get("people", {}), cs.get("answer", {})
+            for k, p in people.items():
+                if not p.get("name"):
+                    errs.append(f"final compartments: passenger {k!r} has no name")
+                if p.get("fixed") and p["fixed"] not in ids:
+                    errs.append(f"final compartments: passenger {k!r} fixed in unknown place")
+                if p.get("fixed") and answer.get(k) != p["fixed"]:
+                    errs.append(f"final compartments: passenger {k!r} is fixed elsewhere than the answer")
+                if k not in answer:
+                    errs.append(f"final compartments: passenger {k!r} has no answer")
+                conds.append((f"final compartments.people.{k}.when", p.get("when")))
+            for k, v in answer.items():
+                if k not in people or v not in ids:
+                    errs.append(f"final compartments: bad answer {k!r} -> {v!r}")
+            for key in ("wrong_ending", "incomplete_ending"):
+                if cs.get(key) not in endings:
+                    errs.append(f"final compartments: {key} {cs.get(key)!r} does not exist")
         if final.get("type") == "cipher":
             from holmes.puzzles.cipher import read as cipher_read
             cs = final.get("cipher", {})

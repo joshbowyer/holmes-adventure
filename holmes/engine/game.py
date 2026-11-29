@@ -16,7 +16,7 @@ from holmes.engine.parser import DIRECTIONS, Command, build_verb_map, parse
 PRONOUNS = {"him", "her", "them", "he", "she"}
 from holmes.engine.state import GameState
 from holmes.engine.story import Story, as_list
-from holmes.puzzles import cipher, cylinder, morse, shadows
+from holmes.puzzles import cipher, compartments, cylinder, morse, shadows
 from holmes.puzzles.seating import has_seating, seat, show_plan, unseat
 from holmes.puzzles.timeline import arrange, has_timeline, show_board
 
@@ -41,7 +41,7 @@ UNTIMED = {"notebook", "hint", "help", "save", "quit", "inventory", "exits", "ac
            "seating", "seat", "unseat",
            "tapes", "tape", "decode", "attribute", "codebook",
            "cylinders", "play", "source", "plates", "date",
-           "problems", "problem", "keys"}
+           "problems", "problem", "keys", "train", "place", "unplace"}
 
 # Typed alone (spaces and case ignored), grants one hint coin. Not listed in HELP.
 CHEAT_WORD = "persianslipper"
@@ -799,6 +799,10 @@ class Game:
             text += ("\n| Plates:         PLATES lists the photographic plates you have found;"
                      "\n|                 DATE <letter> AT <time> says when one was really taken,"
                      "\n|                 DATE <letter> ANOTHER DAY that it was not taken that day")
+        if compartments.has_compartments(self):
+            text += ("\n| Carriage:       TRAIN shows who sat in which compartment;"
+                     "\n|                 PLACE <name> IN <number> puts a passenger there,"
+                     "\n|                 UNPLACE <name> takes one out")
         if cipher.has_cipher(self):
             text += ("\n| Problems:       PROBLEMS lists the chess problems you have found;"
                      "\n|                 PROBLEM <letter> draws one; KEYS lays out your keys"
@@ -824,6 +828,24 @@ class Game:
             cipher.decode(self, self._rest(cmd))
         elif not self._no_tapes():
             morse.decode(self, self._rest(cmd))
+
+    def _no_carriage(self) -> bool:
+        if compartments.has_compartments(self):
+            return False
+        self.fail("There is no carriage plan to be made in this case.")
+        return True
+
+    def do_train(self, cmd: Command) -> None:
+        if not self._no_carriage():
+            compartments.show_plan(self)
+
+    def do_place(self, cmd: Command) -> None:
+        if not self._no_carriage():
+            compartments.place(self, self._rest(cmd))
+
+    def do_unplace(self, cmd: Command) -> None:
+        if not self._no_carriage():
+            compartments.unplace(self, self._rest(cmd))
 
     def _no_problems(self) -> bool:
         if cipher.has_cipher(self):

@@ -1,0 +1,356 @@
+# ================================================================ the front of the platform
+
+[items.express]
+name = "express"
+aliases = ["train", "roof", "timber roof", "porters", "police"]
+location = "platform_front"
+scenery = true
+description = "The whole long express, chocolate and cream, standing at the platform with its doors shut and a constable at every third one, and a crowd of indignant passengers from the front carriages kept back behind the barrier."
+
+[items.gauges]
+name = "gauges"
+aliases = ["firebox", "regulator", "reversing lever", "weatherboard", "brass gauges"]
+location = "footplate"
+scenery = true
+description = "The firebox door, glowing round its edges; the steam and water gauges; the regulator handle across the boiler-back; and the reversing lever. All very clean and very hot."
+
+[items.telegraph]
+name = "telegraph instrument"
+aliases = ["instrument", "telegraph", "shelf"]
+location = "station_office"
+scenery = true
+description = "A single-needle telegraph instrument, ticking now and then. The stationmaster's clerk had been reading the line's messages off it all afternoon."
+
+[items.flimsies]
+name = "flimsies"
+aliases = ["desk", "flimsy", "messages", "telegram", "box message"]
+location = "station_office"
+scenery = true
+container = true
+clue = "box_telegram"
+description = """
+The telegraph messages on the desk. One, from the signal box at Box station, timed 3:40, answered the stationmaster's question:
+
+| DOWN EXPRESS PASSED BOX 3:00. ENTERED TUNNEL 3:01. CLEARED TUNNEL
+| WEST END 3:08. NO SIGNAL AGAINST HER. NO MEN AUTHORISED IN TUNNEL.
+"""
+details = [ { when = "loc:coin_office:flimsies", text = "Under the pile lay a shilling." } ]
+
+[items.coin_office]
+name = "shilling"
+aliases = ["coin", "shilling", "silver shilling"]
+location = "flimsies"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling."
+
+[items.gradient]
+name = "gradient profile"
+aliases = ["profile", "framed profile", "framed gradient profile"]
+location = "station_office"
+scenery = true
+clue = "gradient"
+description = "A framed profile of the line from Swindon to Bristol, its rises and falls drawn out in black. Box Tunnel, a mile and three quarters long, falls the whole way westward at 1 in 100. Printed beneath, from the Company's rules: 'A train brought to a stand upon this incline must be held by the guard's brake, which he shall not leave until the train be again in motion.'"
+
+[items.guides]
+name = "table of railway guides"
+aliases = ["table", "railway guides", "guides", "bradshaw"]
+location = "waiting_room"
+scenery = true
+container = true
+description = "A table of railway guides and old copies of the Bath Chronicle."
+details = [ { when = "loc:coin_waiting:guides", text = "Inside a Bradshaw, marking the page, someone had left a shilling." } ]
+
+[items.coin_waiting]
+name = "shilling"
+aliases = ["coin", "shilling", "silver shilling"]
+location = "guides"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling."
+
+[items.benches]
+name = "leather benches"
+aliases = ["benches", "fire", "bench"]
+location = "waiting_room"
+scenery = true
+description = "Long leather benches round a fire that warmed only the people nearest it."
+
+[items.counter]
+name = "marble counter"
+aliases = ["counter", "urn", "glass domes", "sandwiches", "buns", "little tables", "tables"]
+location = "refreshment_room"
+scenery = true
+container = true
+description = "A marble counter with a tea urn and glass domes of sandwiches and buns of great age."
+details = [ { when = "loc:coin_refresh:counter", text = "On the counter, forgotten in the confusion, lay somebody's change: a shilling." } ]
+
+[items.coin_refresh]
+name = "shilling"
+aliases = ["coin", "shilling", "silver shilling"]
+location = "counter"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling."
+
+[items.sample_case]
+name = "sample case"
+aliases = ["big leather sample case", "leather sample case", "case", "lowe's case"]
+location = "refreshment_room"
+scenery = true
+container = true
+openable = true
+open_text = "Inspector Mowbray had the case opened on the table."
+description = "A big leather sample case with brass corners and a brass plate: S. LOWE. CABINET BRASSFOUNDRY. BIRMINGHAM."
+details = [
+  { when = "!open:sample_case", text = "It was strapped and locked, and Mr Lowe kept his hand on it. Nobody's luggage was to be opened without Inspector Mowbray's say." },
+  { when = "open:sample_case", text = "It lay open: trays of brass hinges, handles and escutcheons on green baize." },
+]
+
+[items.square_key]
+name = "square key"
+aliases = ["carriage key", "railway key", "key"]
+location = "sample_case"
+clue = "square_key"
+withhold = true
+description = "A railway carriage key, a square socket on a handle, such as every guard and porter carries for locking carriage doors: tucked under a tray of hinges."
+
+[items.box_key]
+name = "little brass key"
+aliases = ["brass key", "little key", "new key", "padlock key"]
+location = "sample_case"
+clue = "box_key"
+withhold = true
+description = "A little brass padlock key, new, the file-marks still bright on its wards: cut, I should say, from a pattern, not from a lock. It was in a tray among the escutcheons, as if it were one of the samples."
+
+# ================================================================ the rear of the platform
+
+[items.carriage]
+name = "last carriage"
+aliases = ["carriage", "first-class carriage", "doors", "smoking"]
+location = "platform_rear"
+scenery = true
+description = "A first-class carriage of six compartments, each its own little room with a door on either side and no way between them: there was no corridor in it, as there is in none but the newest stock. Painted on the door of 6: SMOKING."
+
+[items.seats1]
+name = "seats"
+aliases = ["buttoned seats", "seat", "looking-glass", "photographs", "weston-super-mare"]
+location = "comp1"
+scenery = true
+container = true
+description = "Deep buttoned seats and a looking-glass, with photographs of Weston-super-Mare above."
+details = [ { when = "loc:coin_comp1:seats1", text = "Down the side of a cushion, a shilling." } ]
+
+[items.coin_comp1]
+name = "shilling"
+aliases = ["coin", "shilling", "silver shilling"]
+location = "seats1"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling."
+
+[items.rug]
+name = "rug"
+aliases = ["holmes's rug", "newspapers", "papers"]
+location = "comp2"
+scenery = true
+clue = "watson_own"
+description = "Holmes's travelling rug and a heap of newspapers. I remembered our leg from Chippenham very clearly: Holmes asleep in his corner for once in his life, and I reading; the long rumble into Box Tunnel; the sudden check and stop, in the dark, and the long minutes after, five at least, with the lamp over us burning quite steady; then on again. At Bath we were six minutes late."
+
+[items.seats3]
+name = "seats"
+aliases = ["buttoned seats", "seat", "under the seat", "violets"]
+location = "comp3"
+scenery = true
+container = true
+description = "Buttoned seats, and under them the dark space where passengers push their bags."
+details = [ { when = "loc:carnation:seats3", text = "Under the seat facing forward, crushed, lay a white carnation." } ]
+
+[items.carnation]
+name = "white carnation"
+aliases = ["carnation", "flower", "buttonhole"]
+location = "seats3"
+clue = "carnation"
+description = "A white carnation, crushed and wilting, with a scrap of silver wire about its stalk: a gentleman's buttonhole, not a lady's."
+
+[items.church_times]
+name = "Church Times"
+aliases = ["paper", "newspaper"]
+location = "comp4"
+scenery = true
+description = "A copy of the Church Times, much folded, with a letter about vestments heavily underlined."
+
+[items.lamp5]
+name = "lamp"
+aliases = ["roof lamp", "hood", "leather hood", "partition", "glass dome"]
+location = "comp5"
+scenery = true
+clue = "lamp5"
+description = "The roof lamp in the top of the partition between 5 and 6: a single flame behind glass, lighting both compartments, with a leather hood on each side that a passenger may draw over it to sleep. The hood on this side, No. 5's, was folded back and dusty in its folds; it had not been drawn for weeks."
+
+[items.door5]
+name = "off-side door"
+aliases = ["off side door", "far door", "handle", "window"]
+location = "comp5"
+scenery = true
+clue = "door5"
+description = "The off-side door of No. 5, its window up, its brass handle and its sill as clean as the porters at Paddington had left them."
+
+[items.lamp6]
+name = "lamp"
+aliases = ["roof lamp", "hood", "leather hood", "partition"]
+location = "comp6"
+scenery = true
+clue = "lamp6"
+description = "The other side of the lamp No. 6 shares with No. 5, and its leather hood. This hood was not dusty. It had been pulled across the lamp and pushed back again, lately, by a hand with grease on it: there were black finger-marks on the leather."
+
+[items.door6]
+name = "off-side door"
+aliases = ["off side door", "far door", "handle", "window", "sill"]
+location = "comp6"
+scenery = true
+clue = "door6"
+description = "The off-side door of No. 6. Its window was up, but the sill and the inside of the frame were black with fresh soot, the soot of a tunnel, as if the window had been down in one; and the brass handle had a smear of the same black on it."
+
+[items.ashtray]
+name = "ashtray"
+aliases = ["ashtray", "armrest", "armrests", "cigar ash", "ash"]
+location = "comp6"
+scenery = true
+clue = "cigar6"
+description = "An ashtray in each armrest. In one, a good deal of cigar ash and the end of a Havana, smoked to the band and the band taken off."
+
+[items.footboard_marks]
+name = "footboard"
+aliases = ["board", "handrail", "marks", "six-foot", "six-foot way"]
+location = "footboard"
+scenery = true
+clue = "footboard_marks"
+description = "The footboard's boards were gritty with ballast-dust and tunnel soot. Between the off-side door of No. 6 and the off-side door of the van, and only there, the grit had been scuffed and smeared by a man's boots going and coming; along No. 5 and forward it lay undisturbed."
+
+# ================================================================ the vans
+
+[items.van_door]
+name = "off-side door"
+aliases = ["off side door", "van door", "seal", "lead seal", "seals"]
+location = "bullion_van"
+scenery = true
+clue = "seal_broken"
+description = "The van's off-side door, opposite the platform door. The bank's lead seal on its handle had been snapped through and hung by its wire; the door itself had been locked again, with a railway square key, from outside. The platform-side seal was whole."
+
+[items.boxes]
+name = "iron-bound boxes"
+aliases = ["boxes", "box", "chains", "rings", "padlocks", "padlock"]
+location = "bullion_van"
+scenery = true
+clue = "boxes"
+description = "Three small iron-bound boxes chained to the rings, each padlocked. Two were full, the messenger had counted them; the third, when the messenger opened it at Bath, was empty, and its padlock had been opened with a key and snapped shut again. There was not a scratch on it."
+
+[items.van_floor]
+name = "floor"
+aliases = ["bare floor", "van floor"]
+location = "bullion_van"
+scenery = true
+container = true
+description = "The bare floor of the van, swept clean at Paddington."
+details = [ { when = "loc:cigar_band:van_floor", text = "By the off-side door, on the boards, lay a cigar band." } ]
+
+[items.cigar_band]
+name = "cigar band"
+aliases = ["band", "gilt band", "paper band"]
+location = "van_floor"
+clue = "cigar_band"
+description = "A gilt paper cigar band of a good Havana, broken where it had been slipped off; and on the gilt, a black thumb-mark of grease and soot."
+
+[items.journal]
+name = "guard's journal"
+aliases = ["journal", "desk", "guard's desk"]
+location = "brake_van"
+scenery = true
+clue = "guard_journal"
+description = """
+The guard's journal for the trip, in a round, slow hand:
+
+| Paddington dep 1:00.  Swindon arr 2:20, dep 2:30.  Van seals examined, correct.
+| Chippenham arr 2:50, dep 2:52.  Van seals examined, correct.
+| Box 3:00.  Brought to a stand in Box Tunnel 3:01 by red light shown ahead.
+|   Brake held, rule 159.  Proceeded 3:06.
+| Bath arr 3:16, 6 mins late.  Messenger reports one box short.  Train held.
+"""
+
+[items.brake_wheel]
+name = "brake wheel"
+aliases = ["wheel", "hand-brake", "brake", "column", "lookout", "lamp"]
+location = "brake_van"
+scenery = true
+description = "The hand-brake wheel on its iron column, by the rear lookout. Screwed hard down, it would hold the whole train on a falling gradient; let go, and the train would begin to run."
+
+# ================================================================ more places to look
+
+[items.seats4]
+name = "seats"
+aliases = ["buttoned seats", "seat", "cushions"]
+location = "comp4"
+scenery = true
+container = true
+description = "The buttoned seats of No. 4, a curate's umbrella still hooked over the rack."
+details = [ { when = "loc:coin_comp4:seats4", text = "Down between the cushions, a shilling." } ]
+
+[items.coin_comp4]
+name = "shilling"
+aliases = ["coin", "shilling", "silver shilling"]
+location = "seats4"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling."
+
+[items.tender]
+name = "tender"
+aliases = ["coal", "coal bunker", "shovel"]
+location = "footplate"
+scenery = true
+container = true
+description = "The tender behind the footplate, its coal piled high, a shovel stuck in it."
+details = [ { when = "loc:coin_engine:tender", text = "On the shovel-plate, black with coal-dust, a shilling." } ]
+
+[items.coin_engine]
+name = "shilling"
+aliases = ["coin", "shilling", "silver shilling"]
+location = "tender"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling."
+
+[items.locker]
+name = "locker"
+aliases = ["guard's locker", "bench"]
+location = "brake_van"
+scenery = true
+container = true
+description = "The guard's locker, with his flags, detonators and a can of tea."
+details = [ { when = "loc:coin_brake:locker", text = "Among the detonators, a shilling." } ]
+
+[items.coin_brake]
+name = "shilling"
+aliases = ["coin", "shilling", "silver shilling"]
+location = "locker"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling."
+
+[items.barrow]
+name = "porter's barrow"
+aliases = ["barrow", "luggage barrow", "trunks"]
+location = "platform_rear"
+scenery = true
+container = true
+description = "A porter's barrow of trunks from the last carriage, left where the police had stopped it."
+details = [ { when = "loc:coin_barrow:barrow", text = "On the barrow's bed, a shilling, somebody's tip that never reached the porter." } ]
+
+[items.coin_barrow]
+name = "shilling"
+aliases = ["coin", "shilling", "silver shilling"]
+location = "barrow"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling."

@@ -504,6 +504,40 @@ class GameTests(unittest.TestCase):
         g.handle("accuse")
         self.assertTrue(g.state.solved)
 
+    def test_compartments_plan_and_final(self):
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        del data["final"]["when"]
+        data["final"].update({"type": "compartments", "compartments": {
+            "leg": "A to B",
+            "places": [{"id": "1", "label": "first"}, {"id": "2", "label": "second"}],
+            "people": {"me": {"name": "Myself", "fixed": "1"},
+                       "ann": {"name": "Ann Smith", "aliases": ["ann"]},
+                       "bob": {"name": "Bob Jones", "aliases": ["bob"], "when": "clue:found_key"}},
+            "answer": {"me": "1", "ann": "1", "bob": "2"},
+            "wrong_ending": "lose", "incomplete_ending": "gaps"}})
+        data["endings"]["gaps"] = {"text": "Gaps."}
+        self.assertEqual(validate(data), [])
+        g = Game(Story(data), ScriptedConsole([]), autosave=False)
+        g.handle("place bob in 2")
+        self.assertTrue(g.failed)                             # not known yet
+        g.handle("place ann in 1")
+        self.assertEqual(g.state.attribution, {"ann": "1"})
+        g.handle("place myself in 2")
+        self.assertTrue(g.failed)                             # fixed
+        g.io.inputs += ["", "bob", "y", ""]                   # bob never found
+        g.handle("accuse")
+        self.assertIn("Gaps.", "".join(g.io.output))
+        g.state.clues.append("found_key")
+        g.handle("place bob in 1")                            # two may share a compartment
+        g.io.inputs += ["", "bob", "y", ""]
+        mark = len(g.io.output)
+        g.handle("accuse")
+        self.assertIn("Lost.", "".join(g.io.output[mark:]))
+        g.io.inputs += ["place bob in 2", "", "bob", "y"]
+        g.handle("accuse")
+        self.assertTrue(g.state.solved)
+
     def test_old_save_learns_of_new_things(self):
         g, _ = new_game([])
         saved = g.state.to_dict()

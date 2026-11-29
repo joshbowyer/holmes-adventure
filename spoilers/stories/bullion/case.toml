@@ -1,0 +1,628 @@
+[case]
+id = "bullion"
+title = "The Bullion Van"
+year = 1887
+order = 150
+start = "platform_front"
+coin_name = "shilling"
+coin_plural = "shillings"
+hint_intro = "I gave Holmes a shilling. He looked at it, and at the carriage, and put it in his waistcoat pocket."
+hint_none = "\"You have the whole carriage, Watson, compartment by compartment,\" said Holmes. \"ACCUSE, when you are ready.\""
+hint_broke = "I had no shilling about me. \"First-class passengers drop their change everywhere, Watson,\" said Holmes. \"Look.\""
+intro = """
+In March of 1887 Holmes was called to Bristol upon a small matter of a shipowner's will, and I went with him for the change of air. We took the one o'clock express from Paddington, a first-class compartment in the last carriage; and Holmes, who had been up all the previous night over his chemicals, fell asleep at Swindon and did not wake until Bath.
+
+He woke to a great deal of shouting. The express had been six minutes late into Bath, and when the Bank of England's messenger, travelling in the guard's van at the rear of the train, unlocked the boxes of gold coin he was taking to the Bank's Bristol branch, as his orders required him to do at Bath, he found one of the three empty.
+
+"Gold," said Holmes, stretching, "out of a locked van, on a moving train, with a guard and a bank clerk sitting next door to it. Watson, I am delighted that I came."
+"""
+intro_note = "[The train is held at Bath, down platform. The last carriage, the bullion van and the guard's van are at the rear (SOUTH along the platform). In this case you must work out who sat in which compartment of the last carriage between Chippenham and Bath: TRAIN shows the carriage, PLACE <name> IN <number> puts a passenger there. Shillings found while exploring buy hints from Holmes with HINT.]"
+
+# ================================================================ clues
+
+[clues.found]
+text = "Our express from Paddington, held at Bath: the Bank of England's messenger, travelling in the guard's van, found one of his three boxes of gold coin for the Bristol branch empty."
+
+[clues.holmes_case]
+text = "Holmes: £1,000 of gold went from a sealed, locked van, coupled between our carriage and the guard's van, somewhere between Paddington and Bath. The seals were whole at Chippenham, the guard says. Mowbray has held our carriage's passengers, the guard and the messenger."
+
+[clues.holmes_train]
+text = "Holmes: our carriage has no corridor; each compartment is a box with a door each side, and between stations the only way along the train is the outside footboard. One lamp in the top of each partition lights two compartments at once."
+
+[clues.mowbray_case]
+text = "Inspector Mowbray: the third box was found empty and locked, without a mark. The van's off-side seal is broken. The passengers of the last carriage: Colonel and Mrs Sefton, Mrs Kemble and Miss Thursby, the Reverend Mr Dibden, Major Harland, Mr Ferrier and Mr Lowe."
+
+[clues.search_ok]
+text = "Inspector Mowbray has had Mr Lowe's sample case opened."
+
+[clues.prideaux_story]
+text = "Mr Prideaux, stationmaster: Box Tunnel is a mile and three quarters, falling west, two minutes at speed. The Box signalman says the express went in at 3:01 and came out at 3:08, with no signal against her and no Company men in the tunnel. At the west end the hill is all stone quarries, their tramways down to the line."
+
+[clues.box_telegram]
+text = "Telegram from Box signal box, 3:40: DOWN EXPRESS PASSED BOX 3:00. ENTERED TUNNEL 3:01. CLEARED TUNNEL WEST END 3:08. NO SIGNAL AGAINST HER. NO MEN AUTHORISED IN TUNNEL."
+
+[clues.gradient]
+text = "The gradient profile: Box Tunnel falls 1 in 100 westward. By the Company's rule a train stopped on that incline must be held by the guard's brake, and the guard shall not leave it until the train moves again."
+
+[clues.driver_story]
+text = "Bunce, the driver: about half way through Box Tunnel a red hand-lamp was swung across the line ahead, as a platelayer stops a train. He stopped; the light went out; he stood five minutes by rule, whistling, and went on with no light and no man to be seen."
+
+[clues.fireman_story]
+text = "Tidy, the fireman: going forward fifty yards in the tunnel with a lamp, he found no one, but fresh white stone-dust in the ballast, the kind quarrymen carry on their boots, and a man's boot-marks in it going west towards the mouth."
+
+[clues.guard_journal]
+text = "The guard's journal: Swindon arr 2:20, dep 2:30, van seals correct. Chippenham arr 2:50, dep 2:52, van seals correct. Box 3:00. Stopped in Box Tunnel 3:01 by a red light ahead; brake held; proceeded 3:06. Bath arr 3:16, six minutes late; one box short."
+
+[clues.guard_story]
+text = "Hiscock, the guard: in the tunnel stop he held his brake by rule the whole five minutes, his lamp at the rear lookout; Mr Crowe asleep and snoring on the bench behind him. He examines the van seals on the platform side only, by rule; at Chippenham they were right."
+
+[clues.crowe_story]
+text = "Mr Crowe, the Bank's messenger: three padlocked boxes of £1,000; the keys never leave his chain. He took brandy at Swindon and slept from Chippenham. At Bath the third box was empty, and locked."
+
+[clues.crowe_admits]
+text = "Mr Crowe, shown the new key from Lowe's case: it is the twin of his third key. He has drunk with Lowe at the Bull in Lombard Street for a month; three weeks ago he woke there with his keys in the wrong pocket and a smell of candle about them."
+
+[clues.watson_own]
+text = "My own recollection: Holmes asleep in No. 2 from Swindon. In Box Tunnel the train checked and stood in the dark five minutes at least, our lamp burning steady; then on again. Six minutes late at Bath."
+
+[clues.sefton_story]
+text = "Colonel Sefton: he and Mrs Sefton in No. 1 from Paddington to Bath, alone. At Chippenham the commercial man in the check coat got down from No. 4 'for a newspaper' and walked towards the rear of the train, though the bookstall is at the other end, and did not come back past him."
+
+[clues.kemble_story]
+text = "Mrs Kemble: she and her niece, Miss Thursby, in No. 3 from Paddington, 'quite alone, the whole way to Bath. Nobody came in.' Her niece is to be married in June."
+
+[clues.celia_admits]
+text = "Miss Thursby, shown the carnation: Mr Ferrier got out of the smoking compartment at Chippenham and into No. 3 with her and her aunt, and sat with them to Bath without moving, even in the dark of the tunnel; her aunt held her hand throughout to be sure. They said nothing because she is engaged."
+
+[clues.dibden_story]
+text = "Mr Dibden, curate: in No. 4 from Paddington with Mr Lowe; tea together at Swindon and back to No. 4. At Chippenham Lowe got down for a newspaper and did not come back. Dibden was alone in No. 4 to Bath, dozing in the tunnel."
+
+[clues.harland_story]
+text = "Major Harland: alone in No. 5 from Paddington. At Chippenham someone got into No. 6 next door (the door slammed), and soon cigar smoke came round the shared lamp. In the tunnel stop his lamp went down to almost nothing, as if the hood had been drawn over it from No. 6's side, for about five minutes, and came up again as they started."
+
+[clues.ferrier_story]
+text = "Mr Ferrier: says he was alone in the smoking compartment, No. 6, from Swindon to Bath, and never stirred."
+
+[clues.ferrier_admits]
+text = "Mr Ferrier, shown his carnation: he left No. 6 at Chippenham for No. 3, with Miss Thursby and her aunt, and sat there to Bath. He lied for the engaged girl's sake. He is 'stony broke'."
+
+[clues.lowe_story]
+text = "Mr Lowe, of a Birmingham cabinet brassfoundry: says he was in No. 4 with the curate from Paddington to Bath, the whole way, and nodded off in the tunnel."
+
+[clues.carnation]
+text = "Under the seat of No. 3: a crushed white carnation, a gentleman's buttonhole."
+
+[clues.lamp5]
+text = "The lamp shared by Nos. 5 and 6: the leather hood on No. 5's side is dusty in its folds and has not been drawn for weeks."
+
+[clues.door5]
+text = "No. 5's off-side door: handle and sill clean."
+
+[clues.lamp6]
+text = "The lamp shared by Nos. 5 and 6: the hood on No. 6's side has lately been drawn over the lamp and pushed back by a greasy hand; black finger-marks on the leather."
+
+[clues.door6]
+text = "No. 6's off-side door: sill and frame black with fresh tunnel soot, as if the window had been down in a tunnel, and a black smear on the brass handle."
+
+[clues.cigar6]
+text = "In No. 6's ashtray: cigar ash and the end of a Havana smoked to the band, the band taken off."
+
+[clues.footboard_marks]
+text = "The off-side footboard: scuffed by a man's boots going and coming between No. 6's off-side door and the van's, and only there; undisturbed along No. 5 and forward."
+
+[clues.seal_broken]
+text = "The bullion van's off-side door: the bank's seal snapped through; the door locked again from outside with a railway square key. The platform-side seal whole."
+
+[clues.boxes]
+text = "In the bullion van: two boxes full; the third empty, its padlock opened with a key and snapped shut again, without a scratch."
+
+[clues.cigar_band]
+text = "On the van floor by the off-side door: the gilt band of a good Havana, slipped off, with a black thumb-mark of grease and soot."
+
+[clues.square_key]
+text = "In Mr Lowe's sample case, under a tray of hinges: a railway carriage key, a square socket on a handle."
+
+[clues.box_key]
+text = "In Mr Lowe's sample case, among the escutcheons: a little new brass padlock key, cut from a pattern, not from a lock."
+
+# ================================================================ actions
+
+[[actions]]
+id = "case_shut"
+verb = ["open", "use", "force"]
+target = "sample_case"
+when = "!open:sample_case"
+text = "Mr Lowe smiled and kept his hand on it. \"My samples, sir, and my employer's property. If the Inspector wishes it opened, the Inspector has only to say so.\""
+
+[verbs]
+force = ["force", "prise"]
+
+# ================================================================ hints
+
+[[hints]]
+id = "holmes"
+done = ["clue:holmes_case", "clue:holmes_train"]
+texts = [ "\"I slept, Watson; but I can tell you how the land lies.\"" ]
+
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "Go SOUTH along the platform to the rear of the train, TALK TO HOLMES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:holmes_train"
+text = "Ask Holmes ABOUT THE TRAIN."
+
+[[hints]]
+id = "mowbray"
+done = "clue:mowbray_case"
+texts = [
+  "\"Mowbray has had an hour's start of you.\"",
+  "\"At the rear of the train, TALK TO MOWBRAY and ASK HIM ABOUT THE CASE.\"",
+]
+
+[[hints]]
+id = "when"
+done = ["clue:guard_journal", "clue:guard_story", "clue:driver_story", "clue:fireman_story", "clue:prideaux_story", "clue:box_telegram", "clue:gradient"]
+texts = [ "\"When was the gold taken, Watson? The railway writes everything down. Ask the guard, the engine, and the stationmaster.\"" ]
+
+[[hints.parts]]
+done = "clue:guard_journal"
+text = "Go into the BRAKE VAN at the rear and EXAMINE THE GUARD'S JOURNAL."
+
+[[hints.parts]]
+done = "clue:guard_story"
+text = "In the brake van, TALK TO THE GUARD and ASK HISCOCK ABOUT THE STOP."
+
+[[hints.parts]]
+done = "clue:driver_story"
+text = "At the front of the platform, go UP on to the footplate, TALK TO THE DRIVER and ASK BUNCE ABOUT THE STOP."
+
+[[hints.parts]]
+done = "clue:fireman_story"
+text = "On the footplate, TALK TO THE FIREMAN and ASK TIDY ABOUT WHAT I FOUND."
+
+[[hints.parts]]
+done = "clue:prideaux_story"
+text = "In the stationmaster's office (EAST of the front of the platform), TALK TO THE STATIONMASTER and ASK ABOUT THE LINE."
+
+[[hints.parts]]
+done = "clue:box_telegram"
+text = "In the stationmaster's office, EXAMINE THE FLIMSIES."
+
+[[hints.parts]]
+done = "clue:gradient"
+text = "In the stationmaster's office, EXAMINE THE GRADIENT PROFILE."
+
+[[hints]]
+id = "passengers"
+done = ["clue:sefton_story", "clue:kemble_story", "clue:dibden_story", "clue:harland_story", "clue:ferrier_story", "clue:lowe_story", "clue:crowe_story"]
+texts = [ "\"Every soul in that carriage, Watson, and where they say they sat.\"" ]
+
+[[hints.parts]]
+done = "clue:sefton_story"
+text = "In the waiting room (WEST of the front of the platform), TALK TO THE OLD SOLDIER and ASK THE COLONEL ABOUT OUR JOURNEY."
+
+[[hints.parts]]
+done = "clue:kemble_story"
+text = "In the waiting room, TALK TO THE FORMIDABLE LADY and ASK MRS KEMBLE ABOUT OUR JOURNEY."
+
+[[hints.parts]]
+done = "clue:dibden_story"
+text = "In the waiting room, TALK TO THE CURATE and ASK DIBDEN ABOUT MY JOURNEY."
+
+[[hints.parts]]
+done = "clue:harland_story"
+text = "In the refreshment room (SOUTHWEST of the front of the platform), TALK TO THE MILITARY MAN and ASK THE MAJOR ABOUT MY JOURNEY."
+
+[[hints.parts]]
+done = "clue:ferrier_story"
+text = "In the refreshment room, TALK TO THE FAIR YOUNG MAN and ASK FERRIER ABOUT MY JOURNEY."
+
+[[hints.parts]]
+done = "clue:lowe_story"
+text = "In the refreshment room, TALK TO THE TALKATIVE MAN and ASK LOWE ABOUT MY JOURNEY."
+
+[[hints.parts]]
+done = "clue:crowe_story"
+text = "In the brake van, TALK TO THE PALE CLERK and ASK CROWE ABOUT THE BOXES."
+
+[[hints]]
+id = "van"
+done = ["clue:seal_broken", "clue:boxes", "clue:cigar_band"]
+texts = [ "\"The van itself, Watson. Both its doors.\"" ]
+
+[[hints.parts]]
+done = "clue:seal_broken"
+text = "Go into the BULLION VAN and EXAMINE THE OFF-SIDE DOOR."
+
+[[hints.parts]]
+done = "clue:boxes"
+text = "In the bullion van, EXAMINE THE IRON-BOUND BOXES."
+
+[[hints.parts]]
+done = "clue:cigar_band"
+text = "In the bullion van, EXAMINE THE FLOOR, TAKE THE CIGAR BAND and EXAMINE it."
+
+[[hints]]
+id = "carriage"
+done = ["clue:watson_own", "clue:lamp5", "clue:door5", "clue:lamp6", "clue:door6", "clue:cigar6", "clue:footboard_marks", "clue:carnation"]
+texts = [ "\"Go through the carriage compartment by compartment, Watson, and look at both sides of everything.\"" ]
+
+[[hints.parts]]
+done = "clue:watson_own"
+text = "Go into COMPARTMENT 2 and EXAMINE THE RUG."
+
+[[hints.parts]]
+done = "clue:carnation"
+text = "Go into COMPARTMENT 3, EXAMINE THE SEATS, TAKE THE CARNATION and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:lamp5"
+text = "Go into COMPARTMENT 5 and EXAMINE THE LAMP."
+
+[[hints.parts]]
+done = "clue:door5"
+text = "In compartment 5, EXAMINE THE OFF-SIDE DOOR."
+
+[[hints.parts]]
+done = "clue:lamp6"
+text = "Go into COMPARTMENT 6 and EXAMINE THE LAMP."
+
+[[hints.parts]]
+done = "clue:door6"
+text = "In compartment 6, EXAMINE THE OFF-SIDE DOOR."
+
+[[hints.parts]]
+done = "clue:cigar6"
+text = "In compartment 6, EXAMINE THE ASHTRAY."
+
+[[hints.parts]]
+done = "clue:footboard_marks"
+text = "From compartment 6 go OFF-SIDE on to the footboard and EXAMINE THE FOOTBOARD."
+
+[[hints]]
+id = "carnation"
+when = "clue:carnation"
+done = ["clue:celia_admits", "clue:ferrier_admits"]
+texts = [ "\"A gentleman's buttonhole under a seat where, we are told, no gentleman sat. Show it to the people it concerns.\"" ]
+
+[[hints.parts]]
+done = "clue:celia_admits"
+text = "In the waiting room, SHOW THE CARNATION TO MISS THURSBY."
+
+[[hints.parts]]
+done = "clue:ferrier_admits"
+text = "In the refreshment room, SHOW THE CARNATION TO FERRIER."
+
+[[hints]]
+id = "search"
+when = ["clue:door6", "clue:footboard_marks", "clue:dibden_story", "clue:harland_story", "clue:celia_admits"]
+done = "open:sample_case"
+texts = [
+  "\"You know now who was in every compartment but one through that tunnel, Watson, and which compartment the walk to the van began from. Mowbray asked you for exactly that.\"",
+  "\"At the rear of the train, SHOW THE CIGAR BAND TO MOWBRAY (or ASK HIM ABOUT THE LUGGAGE).\"",
+]
+
+[[hints]]
+id = "case"
+when = "open:sample_case"
+done = ["clue:square_key", "clue:box_key"]
+texts = [ "\"Mr Lowe's samples are on the table. Look under the hinges.\"" ]
+
+[[hints.parts]]
+done = "clue:square_key"
+text = "In the refreshment room, EXAMINE THE SAMPLE CASE, TAKE THE SQUARE KEY and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:box_key"
+text = "TAKE THE LITTLE BRASS KEY from the case and EXAMINE it."
+
+[[hints]]
+id = "crowe"
+when = "clue:box_key"
+done = "clue:crowe_admits"
+texts = [
+  "\"A new key, cut from a pattern. Whose lock was the pattern taken from?\"",
+  "\"In the brake van, SHOW THE LITTLE BRASS KEY TO CROWE.\"",
+]
+
+[[hints]]
+id = "plan"
+texts = [
+  "\"Set out the carriage for the leg from Chippenham to Bath, Watson: TRAIN, and PLACE each passenger. Everyone has told you where they sat; two of them lied, and one compartment's occupant nobody names. Who is left over?\"",
+  "\"Nos. 1 and 2 you know. Mrs Kemble and Miss Thursby were in 3, and Ferrier with them, by the carnation. Dibden was alone in 4 after Lowe left him at Chippenham. The Major alone in 5. Someone got into 6 at Chippenham and smoked a cigar there.\"",
+  "\"Lowe sat alone in No. 6 through Box Tunnel. When his confederate stopped the train with a red lamp, he hooded the lamp, went along the off-side footboard to the van with a square key and a key cut from a wax impression of Crowe's, and handed the gold down to the man in the tunnel, who walked off west to the quarries. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "compartments"
+intro = "I found Holmes and Mowbray by the last carriage. \"Well, Watson?\" said Holmes. \"Set it out for us. Who was where, between Chippenham and Bath?\""
+good = "solved"
+default_wrong = "wrong_tale"
+
+[final.compartments]
+intro = "\"The carriage first, Watson, compartment by compartment, as it went through Box Tunnel.\""
+leg = "Chippenham to Bath"
+diagram = [
+  "ENGINE .. CARRIAGES .. [ 1 | 2 | 3 | 4 | 5 | 6 SMOKING ] [ BULLION VAN ] [ GUARD ]",
+  "                        (lamps shared:  1-2    3-4    5-6)",
+]
+wrong_ending = "wrong_plan"
+incomplete_ending = "unfinished_plan"
+
+[[final.compartments.places]]
+id = "1"
+label = "first class"
+
+[[final.compartments.places]]
+id = "2"
+label = "first class"
+
+[[final.compartments.places]]
+id = "3"
+label = "first class"
+
+[[final.compartments.places]]
+id = "4"
+label = "first class"
+
+[[final.compartments.places]]
+id = "5"
+label = "first class"
+
+[[final.compartments.places]]
+id = "6"
+label = "first class, smoking"
+
+[final.compartments.people]
+holmes = { name = "Holmes", fixed = "2" }
+watson = { name = "Watson (myself)", aliases = ["watson", "me", "myself"], fixed = "2" }
+colonel = { name = "Colonel Sefton", aliases = ["colonel", "sefton", "colonel sefton"], when = "met:sefton" }
+mrs_sefton = { name = "Mrs Sefton", aliases = ["mrs sefton", "wife", "colonel's wife"], when = "met:sefton" }
+kemble = { name = "Mrs Kemble", aliases = ["kemble", "mrs kemble", "aunt"], when = "met:kemble" }
+celia = { name = "Miss Thursby", aliases = ["thursby", "miss thursby", "celia", "niece"], when = "met:celia" }
+ferrier = { name = "Mr Ferrier", aliases = ["ferrier", "mr ferrier", "gerald"], when = "met:ferrier" }
+dibden = { name = "Mr Dibden", aliases = ["dibden", "mr dibden", "curate"], when = "met:dibden" }
+harland = { name = "Major Harland", aliases = ["harland", "major", "major harland"], when = "met:harland" }
+lowe = { name = "Mr Lowe", aliases = ["lowe", "mr lowe"], when = "met:lowe" }
+
+[final.compartments.answer]
+holmes = "2"
+watson = "2"
+colonel = "1"
+mrs_sefton = "1"
+kemble = "3"
+celia = "3"
+ferrier = "3"
+dibden = "4"
+harland = "5"
+lowe = "6"
+
+[[final.questions]]
+id = "who"
+prompt = "Who took the gold?"
+options = [
+  { id = "gang", label = "A gang who boarded the train and left it again" },
+  { id = "lowe", label = "Mr Lowe", when = "met:lowe" },
+  { id = "ferrier", label = "Mr Ferrier", when = "met:ferrier" },
+  { id = "harland", label = "Major Harland", when = "met:harland" },
+  { id = "crowe", label = "Mr Crowe, the messenger", when = "met:crowe" },
+  { id = "hiscock", label = "Hiscock, the guard", when = "met:hiscock" },
+  { id = "dibden", label = "Mr Dibden", when = "met:dibden" },
+]
+
+[[final.questions]]
+id = "route"
+prompt = "How did the thief reach the van?"
+options = [
+  { id = "brake", label = "From the guard's van, past the guard" },
+  { id = "five", label = "Along the off-side footboard from No. 5", when = "clue:lamp5|clue:door5|clue:harland_story" },
+  { id = "six", label = "Along the off-side footboard from No. 6, the smoking compartment", when = "clue:door6|clue:footboard_marks" },
+]
+
+[[final.questions]]
+id = "when"
+prompt = "When?"
+options = [
+  { id = "swindon", label = "During the refreshment stop at Swindon" },
+  { id = "chippenham", label = "While the train stood at Chippenham", when = "clue:guard_journal|clue:guard_story" },
+  { id = "tunnel", label = "During the five minutes' stop in Box Tunnel", when = "clue:guard_journal|clue:driver_story|clue:box_telegram" },
+]
+
+[[final.questions]]
+id = "stop"
+prompt = "What stopped the train in the tunnel?"
+options = [
+  { id = "signal", label = "A signal at danger" },
+  { id = "lamp", label = "A confederate in the tunnel, swinging a red hand-lamp", when = "clue:driver_story|clue:box_telegram" },
+  { id = "cord", label = "Somebody pulled the communication cord", when = "clue:holmes_train" },
+]
+
+[[final.questions]]
+id = "gold"
+prompt = "Where did the gold go?"
+options = [
+  { id = "train", label = "It is still hidden somewhere on the train" },
+  { id = "case", label = "Into Mr Lowe's sample case", when = "met:lowe" },
+  { id = "confederate", label = "Handed down from the van to the confederate in the tunnel, who carried it off west towards the quarries", when = "clue:fireman_story|clue:prideaux_story" },
+]
+
+[[final.questions]]
+id = "keys"
+prompt = "How were the van and the box opened?"
+options = [
+  { id = "forced", label = "The locks were forced" },
+  { id = "guard", label = "With the guard's key and the messenger's own keys", when = "met:hiscock|met:crowe" },
+  { id = "wax", label = "With a railway square key, and a padlock key cut from a wax impression of the messenger's", when = "clue:box_key|clue:crowe_admits" },
+]
+
+[[final.questions]]
+id = "ferrier"
+prompt = "Where was Mr Ferrier going through the tunnel?"
+options = [
+  { id = "six", label = "Alone in the smoking compartment, as he says" },
+  { id = "three", label = "In No. 3, with Miss Thursby and her aunt", when = "clue:carnation|clue:celia_admits|clue:ferrier_admits" },
+]
+
+[final.solution]
+who = "lowe"
+route = "six"
+when = "tunnel"
+stop = "lamp"
+gold = "confederate"
+keys = "wax"
+ferrier = "three"
+
+[[final.wrong]]
+answers = { who = "gang" }
+ending = "gang"
+
+[[final.wrong]]
+answers = { who = "ferrier" }
+ending = "ferrier_taken"
+
+[[final.wrong]]
+answers = { who = "harland" }
+ending = "harland_taken"
+
+[[final.wrong]]
+answers = { who = "crowe" }
+ending = "crowe_taken"
+
+[[final.wrong]]
+answers = { who = "hiscock" }
+ending = "hiscock_taken"
+
+[[final.wrong]]
+answers = { who = "dibden" }
+ending = "dibden_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "Five Minutes in Box"
+text = """
+"The gold went in the dark of Box Tunnel," said I, "in the five minutes that the train stood there; the seals were whole at Chippenham and the signalman at Box gives us the minutes, and nobody in the tunnel but a man with a red lamp who was no servant of the Company. The guard could not leave his brake on that incline, and the messenger was asleep behind him. The van's off-side seal is broken, and the scuffing on the off-side footboard runs from the door of No. 6, the smoking compartment, to the door of the van, and nowhere else. So the question is only: who sat in No. 6?
+
+"Colonel and Mrs Sefton in 1; ourselves in 2; Mrs Kemble and her niece in 3, and Mr Ferrier with them from Chippenham, which they denied for the girl's sake until his carnation turned up under their seat. Mr Dibden alone in 4, since his companion got down at Chippenham for a newspaper and walked the wrong way. Major Harland alone in 5, who heard someone get into 6 at Chippenham and smelt his cigar, and in the tunnel saw his lamp go dark, because the man in 6 had drawn the hood over it on his side. Every passenger is placed but one. Mr Lowe says he was in 4 with the curate. He was alone in 6.
+
+"His friend in the tunnel showed the red lamp; Lowe hooded his lamp, let down his window, went three yards along the footboard, opened the van with a railway key, and the box with a key cut from a wax impression of Mr Crowe's, taken at the Bull in Lombard Street, and handed a thousand sovereigns down to the man in the six-foot, who walked off west with them to the quarry tramways. Then he came back, with soot on his hands, and on his hood, and on the band of his cigar, which he dropped in the van."
+
+Holmes laughed, and clapped his hands once.
+
+"And I slept through it," said he. "Watson, I shall never take a nap on a railway again."
+
+The quarryman was taken a week later at Corsham, with eight hundred sovereigns under his bed and a red hand-lamp in his shed; Lowe, whose name was not Lowe, had been wanted in Birmingham for a jewellery robbery for two years. Mr Crowe kept his place, at Holmes's earnest request to the Bank, and has not taken brandy since, or so he tells me.
+"""
+
+[endings.wrong_tale]
+title = "Off the Rails"
+text = """
+I gave my answer, and Holmes heard me out, looking along the platform.
+
+"Your man, Watson, and the wrong train of events," said he. "A good counsel will put the passengers in the box one after another, and your story will not survive the third." So it proved. The prosecution failed, and the Bank's thousand pounds was written off.
+"""
+
+[endings.wrong_plan]
+title = "Wrong Compartment"
+text = """
+"Your carriage, Watson," said Holmes, looking over my plan, "has somebody in the wrong place, and a case built on a wrong seat falls the moment the right passenger stands up in court and says where he sat." He handed it back. "Go and look again."
+"""
+
+[endings.unfinished_plan]
+title = "Empty Seats"
+text = """
+"So far as you have gone, you have it right," said Holmes. "But there are passengers in that carriage you have not yet placed, Watson, or not yet met. A carriage is all or nothing."
+"""
+
+[endings.gang]
+title = "Persons Unknown"
+text = """
+"A gang," I said, "that boarded the train and left it."
+
+"Boarded a moving train in a tunnel, and opened a locked box without a mark, and left again, and nobody in the carriage saw a thing," said Holmes. Mowbray let everyone go. The quarryman spent his share at Bristol, and Mr Lowe took his sample case on to Exeter.
+"""
+
+[endings.ferrier_taken]
+title = "The Young Man"
+text = """
+"Ferrier," I said. "He says himself he was alone in No. 6, next the van, and he is stony broke."
+
+"He says so to protect a lady," said Holmes, "who was holding his hand in No. 3 the whole time." Ferrier was charged; Miss Thursby came forward to save him, and lost her baronet. The gold was never found.
+"""
+
+[endings.harland_taken]
+title = "Next Door"
+text = """
+"The Major," I said. "Alone, next to No. 6, and on half pay."
+
+"With a clean door, a dusty hood, and a pipe, not a cigar," said Holmes. The Major was released the same evening, and challenged Mowbray to a duel, which was refused. The gold was never found.
+"""
+
+[endings.crowe_taken]
+title = "The Messenger"
+text = """
+"Crowe," I said. "He has the keys, and he drank."
+
+"And slept, while another man used a copy of them," said Holmes. Crowe was charged, and acquitted, and dismissed by the Bank. The gold was never found.
+"""
+
+[endings.hiscock_taken]
+title = "The Guard"
+text = """
+"Hiscock," I said. "A railwayman, with a square key, next to the van."
+
+"Holding his brake on a falling incline, as the rule obliged him, with his lamp at the rear," said Holmes. Hiscock was suspended, and reinstated with an apology a month later. The gold was never found.
+"""
+
+[endings.dibden_taken]
+title = "The Curate"
+text = """
+"Dibden," I said.
+
+"Who was dozing alone in No. 4, two compartments from the van, with his door unmarked and his hands clean," said Holmes. The curate forgave everybody. The gold was never found.
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "examine express",
+  "e", "talk to stationmaster", "ask stationmaster about the line", "examine flimsies", "take shilling",
+  "examine gradient profile", "examine telegraph instrument", "w",
+  "up", "talk to driver", "ask bunce about the stop", "talk to fireman", "ask tidy about what i found",
+  "examine gauges", "examine tender", "take shilling", "down",
+  "w", "talk to old soldier", "ask colonel about our journey", "talk to formidable lady",
+  "ask mrs kemble about our journey", "talk to pretty girl", "ask miss thursby about our journey",
+  "talk to curate", "ask dibden about my journey", "examine table of railway guides", "take shilling",
+  "examine leather benches", "e",
+  "sw", "talk to military man", "ask major about my journey", "talk to fair young man",
+  "ask ferrier about my journey", "talk to talkative man", "ask lowe about my journey", "ask lowe about my samples",
+  "examine marble counter", "take shilling", "examine sample case", "ne",
+  "s", "talk to holmes", "ask holmes about the case", "ask holmes about the train",
+  "talk to mowbray", "ask mowbray about the case", "examine last carriage", "examine porter's barrow", "take shilling",
+  "go compartment 1", "examine seats", "take shilling", "out",
+  "go compartment 2", "examine rug", "out",
+  "go compartment 3", "examine seats", "take carnation", "examine carnation", "out",
+  "go compartment 4", "examine seats", "take shilling", "examine church times", "out",
+  "go compartment 5", "examine lamp", "examine off-side door", "out",
+  "go compartment 6", "examine lamp", "examine off-side door", "examine ashtray",
+  "go off-side", "examine footboard", "go bullion van", "examine off-side door", "examine iron-bound boxes",
+  "examine floor", "take cigar band", "examine cigar band", "out",
+  "go brake van", "talk to guard", "ask hiscock about the stop", "talk to pale clerk", "ask crowe about the boxes",
+  "examine guard's journal", "examine brake wheel", "examine locker", "take shilling", "out",
+  "n", "w", "show carnation to pretty girl", "e",
+  "sw", "show carnation to fair young man", "ne",
+  "s", "show cigar band to mowbray",
+  "n", "sw", "examine sample case", "take square key", "examine square key", "take little brass key",
+  "examine little brass key", "ne", "s", "go brake van", "show little brass key to pale clerk", "out",
+  "train", "place colonel in 1", "place mrs sefton in 1", "place miss thursby in 3", "place mrs kemble in 3",
+  "place ferrier in 3", "place dibden in 4", "place major in 5", "place lowe in 6",
+  "hint", "y", "hint", "y",
+  "accuse", "", "lowe", "smoking compartment", "tunnel", "red hand-lamp", "confederate", "wax", "miss thursby", "y",
+]
+wrong_path = [
+  "accuse", "", "gang", "past the guard", "swindon", "signal", "still hidden", "forced", "as he says", "y", "",
+]

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from holmes.puzzles.accuse import AccusePuzzle
 from holmes.puzzles.cipher import CipherPuzzle
+from holmes.puzzles.compartments import CompartmentsPuzzle
 from holmes.puzzles.cylinder import CylinderPuzzle
 from holmes.puzzles.morse import MorsePuzzle
 from holmes.puzzles.seating import SeatingPuzzle
@@ -23,6 +24,7 @@ PUZZLES = {
     "cylinder": CylinderPuzzle,
     "shadows": ShadowsPuzzle,
     "cipher": CipherPuzzle,
+    "compartments": CompartmentsPuzzle,
 }
 
 

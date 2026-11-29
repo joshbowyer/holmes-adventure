@@ -1,0 +1,162 @@
+# ================================================================ Bath station
+
+[rooms.platform_front]
+name = "Bath: the Down Platform"
+aliases = ["platform", "down platform", "front of the platform"]
+description = """
+The long down platform at Bath, under its great timber roof, with the yellow stone of the city showing beyond it and a stir of porters and police. The express stood at the platform, held: at the head of it the great green broad-gauge engine breathing quietly, with her driver and fireman on the footplate; a doorway on the east into the stationmaster's office; the first-class waiting room to the west, and the refreshment room beside it to the southwest. The platform ran on south along the train to the last carriage and the vans.
+"""
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what had happened, so far as I knew it.]", effects = ["clue:found"] },
+]
+[rooms.platform_front.exits]
+up = { to = "footplate", aliases = ["engine", "footplate", "the engine"] }
+east = { to = "station_office", aliases = ["stationmaster's office", "office", "stationmaster"] }
+west = { to = "waiting_room", aliases = ["waiting room", "first-class waiting room"] }
+southwest = { to = "refreshment_room", aliases = ["refreshment room", "refreshments"] }
+south = { to = "platform_rear", aliases = ["rear", "last carriage", "vans", "along the train"] }
+
+[rooms.footplate]
+name = "The Footplate"
+aliases = ["footplate", "engine", "cab"]
+description = """
+The footplate of a broad-gauge express engine: a wide iron floor, the firebox door glowing, brass gauges, the regulator, the reversing lever, and no roof but a little weatherboard; behind it the tender, piled with coal. A big, grey-bearded driver in a cap and a lanky young fireman with a smutted face stood there with their hands on the rail. The platform was down.
+"""
+[rooms.footplate.exits]
+down = { to = "platform_front", aliases = ["platform", "out"] }
+
+[rooms.station_office]
+name = "The Stationmaster's Office"
+aliases = ["stationmaster's office", "office"]
+description = """
+A panelled office with a telegraph instrument on a shelf, a desk covered with flimsies, a framed gradient profile of the line on the wall, and a stationmaster in a silk hat and a frock coat, looking as though the honour of the Great Western rested on him personally. The platform was to the west.
+"""
+[rooms.station_office.exits]
+west = { to = "platform_front", aliases = ["platform", "out"] }
+
+[rooms.waiting_room]
+name = "The First-Class Waiting Room"
+aliases = ["waiting room", "first-class waiting room"]
+description = """
+A large, chilly, mahogany waiting room with a fire, a table of railway guides, and leather benches, where the passengers of the last carriage had been asked to wait. An upright old soldier and his wife sat by the fire; a handsome, formidable lady in black sat with a pale, pretty girl, very much as if guarding her; and a stout young curate sat apart, reading his breviary. The platform was to the east.
+"""
+[rooms.waiting_room.exits]
+east = { to = "platform_front", aliases = ["platform", "out"] }
+
+[rooms.refreshment_room]
+name = "The Refreshment Room"
+aliases = ["refreshment room", "refreshments", "bar"]
+description = """
+A refreshment room with a marble counter, an urn, glass domes of sandwiches and buns, and little tables. A lean, brown, military man with a pipe sat at one table; a fair young man with a carnation in his coat sat at another, drumming his fingers; and a stout, pleasant, talkative man in a check travelling-coat had his big leather sample case on a chair beside him. The platform was to the northeast.
+"""
+details = [
+  { when = "open:sample_case", text = "Mr Lowe's sample case lay open on the table where Inspector Mowbray had had it opened, a constable beside it, and Mr Lowe sat with his hands folded and did not look at it." },
+]
+[rooms.refreshment_room.exits]
+northeast = { to = "platform_front", aliases = ["platform", "out"] }
+
+[rooms.platform_rear]
+name = "Bath: the Rear of the Train"
+aliases = ["rear of the train", "rear", "platform"]
+description = """
+The far end of the platform, by the last carriage of the express: a first-class carriage of six compartments, each with its own door on the platform, numbered 1 at the front to 6 at the rear, with SMOKING painted on the door of 6. A porter's barrow of trunks stood by it. Behind it stood the bullion van, a stout windowless box with doors on either side; and behind that the guard's brake van, with its door open. Holmes stood on the platform with a lean, quiet man in a grey overcoat: Inspector Mowbray of the Bath police. The front of the platform was to the north.
+"""
+[rooms.platform_rear.exits]
+north = { to = "platform_front", aliases = ["front", "engine", "front of the platform"] }
+"compartment 1" = { to = "comp1", aliases = ["1", "no. 1", "first compartment"] }
+"compartment 2" = { to = "comp2", aliases = ["2", "no. 2", "our compartment"] }
+"compartment 3" = { to = "comp3", aliases = ["3", "no. 3"] }
+"compartment 4" = { to = "comp4", aliases = ["4", "no. 4"] }
+"compartment 5" = { to = "comp5", aliases = ["5", "no. 5"] }
+"compartment 6" = { to = "comp6", aliases = ["6", "no. 6", "smoking", "smoking compartment"] }
+"bullion van" = { to = "bullion_van", aliases = ["van", "bullion"] }
+"brake van" = { to = "brake_van", aliases = ["guard's van", "brake", "guard"] }
+
+# ================================================================ the last carriage
+
+[rooms.comp1]
+name = "Compartment 1"
+aliases = ["compartment 1", "no. 1"]
+description = """
+A first-class compartment: two deep buttoned seats facing each other, armrests, a looking-glass, photographs of Weston-super-Mare, and a door on each side, the platform door and the off-side door on the far side of the train. Overhead, the lamp it shared with No. 2 burned through a glass dome in the partition. The platform was out.
+"""
+[rooms.comp1.exits]
+out = { to = "platform_rear", aliases = ["platform", "door"] }
+
+[rooms.comp2]
+name = "Compartment 2"
+aliases = ["compartment 2", "no. 2"]
+description = """
+Our own compartment, Holmes's and mine, from Paddington: Holmes's rug still on the seat, his newspapers on the floor. Overhead the lamp shared with No. 1. The platform was out.
+"""
+[rooms.comp2.exits]
+out = { to = "platform_rear", aliases = ["platform", "door"] }
+
+[rooms.comp3]
+name = "Compartment 3"
+aliases = ["compartment 3", "no. 3"]
+description = """
+A first-class compartment like the others, smelling faintly of violets: buttoned seats, a looking-glass, and the lamp it shared with No. 4 in the partition. The platform was out.
+"""
+[rooms.comp3.exits]
+out = { to = "platform_rear", aliases = ["platform", "door"] }
+
+[rooms.comp4]
+name = "Compartment 4"
+aliases = ["compartment 4", "no. 4"]
+description = """
+A first-class compartment, its buttoned seats empty and a copy of the Church Times left on one of them. The lamp it shared with No. 3 burned in the partition. The platform was out.
+"""
+[rooms.comp4.exits]
+out = { to = "platform_rear", aliases = ["platform", "door"] }
+
+[rooms.comp5]
+name = "Compartment 5"
+aliases = ["compartment 5", "no. 5"]
+description = """
+A first-class compartment, the seat dented where one man had sat a long while, and a smell of pipe tobacco. In the partition towards No. 6, the lamp the two compartments shared, each side with its own leather hood. The platform was out, and the off-side door opened on the footboard on the far side of the train.
+"""
+[rooms.comp5.exits]
+out = { to = "platform_rear", aliases = ["platform", "platform door"] }
+"off-side" = { to = "footboard", aliases = ["off-side door", "footboard", "far side"] }
+
+[rooms.comp6]
+name = "Compartment 6"
+aliases = ["compartment 6", "no. 6", "smoking compartment"]
+description = """
+The smoking compartment at the rear of the carriage, its cushions grey with old smoke, an ashtray in each armrest. In the partition towards No. 5, the lamp the two compartments shared, with its own leather hood on this side. Behind the end wall was the bullion van. The platform was out, and the off-side door opened on the footboard on the far side.
+"""
+[rooms.comp6.exits]
+out = { to = "platform_rear", aliases = ["platform", "platform door"] }
+"off-side" = { to = "footboard", aliases = ["off-side door", "footboard", "far side"] }
+
+[rooms.footboard]
+name = "The Off-Side Footboard"
+aliases = ["footboard", "off-side footboard", "off-side"]
+description = """
+I stood on the narrow board along the far side of the carriage, above the six-foot way, holding the brass handrail. Along it, the off-side doors of Nos. 5 and 6, and three yards behind 6 the off-side door of the bullion van. In a tunnel, in the dark, with the wall a few feet off, it would be a nervous walk; standing at Bath it was merely an undignified one.
+"""
+[rooms.footboard.exits]
+"compartment 5" = { to = "comp5", aliases = ["5", "no. 5"] }
+"compartment 6" = { to = "comp6", aliases = ["6", "no. 6", "smoking"] }
+"bullion van" = { to = "bullion_van", aliases = ["van", "van door", "off-side door of the van"] }
+
+# ================================================================ the vans
+
+[rooms.bullion_van]
+name = "The Bullion Van"
+aliases = ["bullion van", "van"]
+description = """
+A stout, windowless van lined with iron, lit now by a constable's lantern: a bare floor, rings in the walls, and three small iron-bound boxes chained to the rings. Doors on both sides: the platform door, and the off-side door across from it. The platform was out.
+"""
+[rooms.bullion_van.exits]
+out = { to = "platform_rear", aliases = ["platform", "platform door"] }
+
+[rooms.brake_van]
+name = "The Guard's Van"
+aliases = ["brake van", "guard's van"]
+description = """
+The guard's brake van: a hand-brake wheel on its column, a lookout at the rear with a lamp, a desk with the guard's journal, a locker, and a bench. A weather-beaten guard in a frock coat with brass buttons stood by the wheel, and a pale clerk in a bowler hat sat on the bench with his head in his hands. The platform was out.
+"""
+[rooms.brake_van.exits]
+out = { to = "platform_rear", aliases = ["platform", "door"] }
