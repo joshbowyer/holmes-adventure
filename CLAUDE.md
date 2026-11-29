@@ -224,6 +224,21 @@ must never learn it outside the game.
   rebuild routes across a street map. Not chosen: hop tallies, the caisson, below the
   stage.
 
+- Added 2026-11-29 (chosen by the user; crimes need not be murder, which opens more
+  room for difficulty):
+
+| # | Story | Year | Kind and puzzle style |
+|---|---|---|---|
+| 8 | The Bullion Van (working title) | 1887 | Deduction: a theft of gold from a locked van on a non-corridor express. Final puzzle combines a compartment grid (who sat where on each leg between stops, from testimony with gaps) with the tunnels (timetable and gradient give the dark minutes in which anyone could move along the outside footboard unseen). Not the Christie everyone-did-it shape |
+| 9 | The Poison Book | 1884 | Deduction: a chemist's poison register, his prescription file, and dose arithmetic |
+| E9 | The Hammam | 1889 | Exploration: a Turkish bath in Jermyn Street at night; hot rooms, plunge, furnace, attendants' passages |
+| E10 | The Royal Mint | 1888 | Exploration: a coining die missing from the Mint on Tower Hill (counterfeiting, not a death); presses, melting house, assay, vaults |
+| E11 | The Saleroom | 1895 | Exploration: an old master swapped for a forgery the night before a great auction; saleroom, strongroom, restorers' studio, porters' yard. (Moved from 1891 by the user: the Great Hiatus) |
+
+  Not chosen: The Signal Box as a train graph (folded into The Bullion Van as a clue
+  mechanic), Snow Tracks, The Watermark, Winter Quarters, The Waxworks, The Department
+  Store, The Time Ball, The Tea Warehouse.
+
 Numbering and running order are not final. The unlock condition is undecided (was "solve all
 five"; needs revisiting now there are more cases).
 
@@ -478,6 +493,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-29): the five premises added 2026-11-28 are all built
-  and played. Next: offer the user a fresh list of hooks, or Census Night, the finale. Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-29): build the five premises chosen on 2026-11-29 (The
+  Bullion Van needs a new final-puzzle type). Census Night stays the finale. Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.
