@@ -334,7 +334,7 @@ text = '''"Morning, dear. You'll be the doctor with Mr Holmes. Asking after Walt
 
 [[characters.gurney.topics.tapsell]]
 aliases = ["walt tapsell", "tapsell", "walt", "last night", "night"]
-text = '''"Came in at eleven by my clock, dear, and sat in his corner by the back door with his pint till half past twelve, when a fare put his head in for him. All evening. I'd swear to it." She polished a glass. "Mind, it was a busy night."'''
+text = '''"Came in at eleven by my clock, dear, and sat in his corner by the back door with his pint till half past twelve, when a gentleman looked in at the street door wanting a cab and Walt went out to him. All evening. I'd swear to it." She polished a glass. "Mind, it was a busy night."'''
 effects = ["clue:gurney"]
 
 [characters.lofty]
