@@ -205,7 +205,7 @@ aliases = ["cupboard", "lock", "hasp"]
 location = "entrance"
 scenery = true
 clue = "cupboard_forced"
-description = "A stout cupboard for the station's small stores: candles, soap, matches, the medicine spirits. Its hasp had been wrenched out of the wood, screws and all, and hung loose. The shelf where Spargo's bottle had stood was empty."
+description = "A stout cupboard for the station's small stores: candles, soap, matches, the medicine spirits. Its hasp had been wrenched out of the wood, screws and all, and hung loose; the torn edge of the iron was as sharp as a knife, and there was a brown smear dried on it, and a drop or two on the floor below, where whoever wrenched it had paid for his haste. The shelf where Spargo's bottle had stood was empty."
 
 [items.tanks]
 name = "water tanks"

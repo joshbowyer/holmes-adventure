@@ -390,7 +390,13 @@ Exploration premises:
     are stacked one above another, with a tide on the rock (counters as in E2: the
     gully and the old stump only at low water, the landing shut at high water);
     the source of doubt this time is a frame-up; permission gates open by SHOW to the
-    Coastguard officer as well as by ASK; not yet played). Item names are now matched as the parser reads a typed line, so
+    Coastguard officer as well as by ASK; played and finished 2026-11-29. Fixed in
+    play: "cask" named the row, not the broached cask; the journal could be tested only
+    by re-examining it (now TAKE the wash-leather from the bucket and USE it ON the
+    journal: **a test the player can think of should be an action they can do, with
+    the obvious tool**); and the culprit's cut hand was never explained (now blood on the
+    forced cupboard hasp): **every suspicious detail planted on the culprit needs its
+    cause findable in play**). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -421,6 +427,5 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-28): the user plays The Rock Light and gives feedback.
-  Then the other new premises (The Panorama, The Cab Yard). Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-29): build The Panorama, then The Cab Yard. Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.
