@@ -2,14 +2,15 @@
 
 [items.casks]
 name = "oil casks"
-aliases = ["casks", "cask", "row of casks", "empties", "returns"]
+aliases = ["casks", "oil casks", "row of casks", "empties", "returns"]
 location = "landing"
 scenery = true
 description = "A dozen oil casks, the station's empties, lashed in a row against the rock to go back to the Trinity House depot at Milford. Each had its bung sealed and RETURNS chalked on the head. One, at the end of the row, had new hoops on it, bright among the rusty ones, as if it had lately been taken apart and headed up again; and when I set my shoulder to it, it did not rock as the empties did."
+details = [ { when = "open:heavy_cask", text = "The end cask had been broached now, its head off; I should look into it." } ]
 
 [items.heavy_cask]
 name = "end cask"
-aliases = ["heavy cask", "new cask", "cask with new hoops", "headed cask", "new hoops"]
+aliases = ["cask", "heavy cask", "new cask", "cask with new hoops", "headed cask", "new hoops", "broached cask", "the cask"]
 location = "landing"
 scenery = true
 container = true
