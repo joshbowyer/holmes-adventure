@@ -1,0 +1,311 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "vestibule"
+confidant = true
+description = "Holmes, perched on the pay box stool in his ulster, looking at the black archway as a cat looks at a mousehole."
+presence = "Holmes sat on the pay box stool."
+unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
+unknown_show = '''Holmes glanced at it. "Yes. And where did it come from?"'''
+
+[[characters.holmes.greeting]]
+text = '''"Watson. Patterson has a dead man and five people who wished him dead, which is four more than a policeman enjoys. Ask me about the case, if you like; or about the panorama, for you have never been inside one and you will need to know how the trick is done; or about sovereigns, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "what happened", "dead man"]
+text = '''"Captain Aldous Pennefather, late of the Navy, was the guest of honour at last night's private view of this panorama of the bombardment of Alexandria, at which he served. At ten past nine the lights went down for the 'night effect'; at fourteen minutes past they came up, and he was dead at the rail with a wound under his jaw. Before the lights went down he had quarrelled with half the platform. Patterson favours the lecturer. I favour nobody yet, Watson. I have not been up the stair."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.panorama]]
+aliases = ["the panorama", "panorama", "how the trick is done", "trick"]
+text = '''"The visitor walks up a dark passage so that his eyes open wide, and comes up a stair into the middle of a round painting lit by daylight from a roof he cannot see. Between him and the painting lies the false foreground: real sand, real wreckage, real objects, running out until they become paint, so that he can never find the place where the world stops. He may not go down among them; they are eight feet below him and the rail keeps him off. Everything in a panorama, Watson, is arranged so that you shall look where the showman wishes, and nowhere else. Remember it."'''
+effects = ["clue:holmes_panorama"]
+
+[[characters.holmes.topics.coins]]
+aliases = ["sovereigns", "sovereign", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"A sovereign a time, Watson. Showmen drop money everywhere; it is what they are for. HINT, when you want me."'''
+
+# ================================================================ Patterson
+
+[characters.patterson]
+name = "Inspector Patterson"
+aliases = ["patterson", "inspector", "inspector patterson", "lean man", "police"]
+location = "platform"
+confidant = true
+description = "Inspector Patterson of the Yard: lean, sharp, quiet, and very thorough, with a notebook he consulted before every answer."
+presence = "Inspector Patterson stood by the rail."
+unknown_topic = '''"I have nothing on that, Doctor," said Patterson.'''
+unknown_show = '''Patterson looked at it, and wrote something down. "Noted."'''
+
+[[characters.patterson.greeting]]
+text = '''"Dr Watson. I have the case, and the body as the surgeon gave it me, and the guests and where they stood. I'll tell you all of it. I've a fancy for the lecturer; you'll see why. I'll not go breaking open anybody's lockers or boxes, though, till I've something better than a fancy."'''
+
+[[characters.patterson.topics.case]]
+aliases = ["the case", "case", "the night", "last night", "saturday"]
+text = '''"The night effect was at ten past nine: lights down, gun-flashes on the forts, three minutes. When the lights came up he was hanging over the rail there, at the brass plate, dead, with a wound under the jaw. Nobody saw a thing; it's black as your hat on this platform with the battens down. Every soul on it had words with him before the lights went down. And Mr Peck stood at his left hand, and Mr Peck had been called a liar by him not ten minutes before."'''
+effects = ["clue:pat_case"]
+
+[[characters.patterson.topics.body]]
+aliases = ["the body", "body", "surgeon", "wound", "the surgeon"]
+text = '''He read from his book. "'A single deep wound beneath the left angle of the jaw, made by a round, tapering, pointed instrument, driven upward and a little inward, entering the mouth.' Upward, the surgeon says, and he says it twice. He was wrapped in a dark naval boat-cloak over his evening clothes, with a brass clasp, 'M.F.' on it."'''
+effects = ["clue:surgeon"]
+
+[[characters.patterson.topics.guests]]
+aliases = ["the guests", "guests", "where they stood", "who was there"]
+text = '''"At the rail with him at the brass plate: Mr Peck, at his left. The nephew, Mr Rollo Pennefather, and Mr Garbutt the critic were at the far side, the after rail, they say, together; Monsieur Vervoort the painter at the east rail, admiring himself. Mr Fairbrass, the proprietor, had been called down to the vestibule at five past nine, and came up again just after it was over. A dozen other guests at the stairhead, who saw nothing and are gone home. And down below, the gasman and his boy at their machines, and the limelight man up in the roof."'''
+effects = ["clue:guests"]
+
+[[characters.patterson.topics.locker]]
+aliases = ["lockers", "locker", "boxes", "fosse's locker", "the gasman's locker", "breaking open", "something better"]
+when = ["clue:surgeon", "clue:blood_bulwark", "clue:sand_marks", "!open:fosse_locker"]
+text = '''I took him down the ladder from the machinery room into the sand, and showed him the hollow behind the boat, and the blood on the outer face of the bulwark, and the track in the sand from the trap and back, and the smooth sand everywhere else under the rail. He stood a long time looking up at the brass plate eight feet over our heads. "Upward," he said. "From here. Not one of those people on the platform could have done it, and nobody came down from the rail." He went down the ladder before me and spoke to his constable, and the constable put a cold chisel to the padlock of the gasman's locker. "We'll see what the people down here keep," said Patterson.'''
+effects = ["open:fosse_locker", "clue:murder"]
+
+[[characters.patterson.topics.locker]]
+when = "open:fosse_locker"
+text = '''"The gasman's locker is open, Doctor."'''
+
+[[characters.patterson.topics.locker]]
+text = '''"Break open the staff's lockers? On what? The man died on the platform, among people who wanted him dead. Show me he was killed by somebody who wasn't on it, and I'll open every locker in the building."'''
+
+[[characters.patterson.shows.spike]]
+when = ["clue:surgeon", "clue:blood_bulwark", "clue:sand_marks", "!open:fosse_locker"]
+text = '''Patterson turned the marlinspike over: round, tapering, pointed, and gritty with sand. I took him down into the false foreground and showed him the hollow behind the boat, the blood on the outer face of the bulwark, and the track from the trap. "Upward," he said, looking up at the brass plate eight feet above. "From here. Not one of them on the platform could have done it." He went down the ladder and spoke to his constable, and the constable put a cold chisel to the padlock of the gasman's locker. "We'll see what the people down here keep," said Patterson.'''
+effects = ["open:fosse_locker", "clue:murder"]
+
+[[characters.patterson.shows.spike]]
+text = '''Patterson turned the marlinspike over. "Round and tapering and pointed. That's our instrument, I'll be bound. Where was it?"'''
+
+# ================================================================ Peck
+
+[characters.peck]
+name = "Mr Peck"
+aliases = ["peck", "mr peck", "dunstan peck", "lecturer", "dapper man", "small man", "man in a reefer jacket"]
+location = "platform"
+description = "Mr Dunstan Peck, the lecturer: a small, dapper, pink man of fifty in a reefer jacket with brass buttons, with a fine carrying voice and a way of saying 'ship' that came from a music-hall rather than a man-of-war."
+presence = "Mr Peck stood apart by the rail."
+unknown_topic = '''"I really couldn't say," said Peck.'''
+unknown_show = '''Peck looked at it. "No idea, sir."'''
+
+[[characters.peck.greeting]]
+text = '''"Dunstan Peck, sir, the lecturer. The Inspector thinks I did it. You'll be wanting the lecture, I suppose, and how the poor Captain behaved to me; and where I was standing. Ask, by all means."'''
+
+[[characters.peck.topics.lecture]]
+aliases = ["the lecture", "lecture", "how the poor captain behaved", "the captain", "captain"]
+text = '''"I give the lecture from the quarterdeck, sir: the fleet, the forts, the Inflexible's great guns, all as I saw it myself on the day. The Captain interrupted me before everybody. Said things that were not true, sir; an old man's temper. I let it pass."'''
+effects = ["clue:peck_story"]
+
+[[characters.peck.topics.standing]]
+aliases = ["where i was standing", "standing", "where you stood", "night effect", "the dark"]
+text = '''"At his left hand, at the rail, at the brass plate. In the dark, sir, I saw nothing at all but the flashes on the forts. I heard a sort of cough, and a scuffle, and then nothing; and when the lights came up there he was." He swallowed. "I was a foot from him. I know how it looks."'''
+
+[[characters.peck.shows.programme]]
+when = "clue:garbutt_story"
+text = '''I showed him the programme, "Mr Dunstan Peck, late of H.M.S. Inflexible", and told him what Mr Garbutt had heard the Captain say. He went from pink to white. "All right," he said at last, very low. "I was never in the Navy at all. I was in the halls. I read it all up and I tell it well, and the public likes an eyewitness. The Captain knew it at once, and said so." He took a breath. "But I'll tell you something, since you know the worst of me. It wasn't the Captain's place at the mark. It's Mr Fairbrass's; he gives the word every night. At five past nine they came up for Mr Fairbrass, a man in the vestibule; and going, Mr Fairbrass threw his own boat-cloak round the Captain's shoulders and said, 'You of all men should give the word tonight, Captain. Take my place at the mark.' I saw it, a foot away. The Captain was pleased as a boy."'''
+effects = ["clue:peck_admits"]
+
+[[characters.peck.shows.programme]]
+text = '''Peck glanced at the programme. "My name, sir, and very proud of it." He did not look at it again.'''
+
+# ================================================================ Rollo
+
+[characters.rollo]
+name = "Rollo Pennefather"
+aliases = ["rollo", "rollo pennefather", "pennefather", "nephew", "pale young man", "young man"]
+location = "vestibule"
+description = "Mr Rollo Pennefather, the dead man's nephew: twenty-six, handsome, weak-chinned, in last night's evening clothes, with a sleepless, frightened face."
+presence = "Rollo Pennefather sat on the plush bench."
+unknown_topic = '''"I don't know," said young Pennefather.'''
+unknown_show = '''He looked at it blankly. "No."'''
+
+[[characters.rollo.greeting]]
+text = '''"Rollo Pennefather. He was my uncle." He laughed unpleasantly. "You'll hear he cut me off last night in front of everybody. It's true. Ask me about last night, if you like; ask me about my uncle."'''
+
+[[characters.rollo.topics.night]]
+aliases = ["last night", "night", "the night effect", "where you stood"]
+text = '''"Garbutt and I were at the after rail, the far side from him, when the lights went down. I'd have gone home, but you can't get off that platform in the dark. We were together the whole time. I heard nothing over the guns; they have a fellow with a drum somewhere."'''
+effects = ["clue:rollo_story"]
+
+[[characters.rollo.topics.uncle]]
+aliases = ["my uncle", "uncle", "captain", "the captain", "cut me off", "will"]
+text = '''"He's paid my debts three times. Last night he told me, so that the whole platform could hear, that he'd pay no more, and he'd see his lawyer on Monday about his will. I owe four thousand pounds. You may draw your own conclusions, Doctor; the Inspector has."'''
+
+# ================================================================ Garbutt
+
+[characters.garbutt]
+name = "Mr Garbutt"
+aliases = ["garbutt", "mr garbutt", "quentin garbutt", "thin man", "untidy man", "critic", "man with a notebook"]
+location = "street"
+description = "Mr Quentin Garbutt, art critic of the Evening Courier: thin, untidy, ink-stained, with clever eyes and a sneer that had become part of his face."
+presence = "Mr Garbutt leaned against the lamp-post."
+unknown_topic = '''"No comment," said Garbutt.'''
+unknown_show = '''Garbutt glanced at it. "Not news."'''
+
+[[characters.garbutt.greeting]]
+text = '''"Quentin Garbutt, the Courier. Doctor Watson, I presume; this will make a paragraph. You'll want the private view, I suppose, from a professional observer; and you'll want to know about me and the Captain, since everybody else will tell you."'''
+
+[[characters.garbutt.topics.view]]
+aliases = ["the private view", "private view", "view", "night effect", "observer", "last night"]
+text = '''"I take notes for my notices, with my watch in my hand. The lights went down at 9:10 exactly; they came up at 9:14. Four minutes, not three as the programme promised; the gun-flashes stopped at 9:13 and we stood in the black for a long minute after, and somebody laughed. Before it, the Captain went round the platform like a man-of-war clearing for action. He told Peck, in the middle of the lecture, that he'd never been aboard the Inflexible in his life; he told the painter his sky came out of the Illustrated London News; he told his nephew he'd pay no more debts. Rollo and I were at the after rail together in the dark, for what it's worth."'''
+effects = ["clue:garbutt_story"]
+
+[[characters.garbutt.topics.captain]]
+aliases = ["me and the captain", "the captain", "captain", "horsewhip", "horsewhipped"]
+text = '''"He horsewhipped me on the steps of the Rag in '88, for a paragraph about his dear old ship. I said so in print, and he did it again. I'll not pretend I'm sorry he's dead. But I didn't kill him, Doctor; I haven't the arm for it."'''
+effects = ["clue:garbutt_whip"]
+
+# ================================================================ Fairbrass
+
+[characters.fairbrass]
+name = "Mr Fairbrass"
+aliases = ["fairbrass", "mr fairbrass", "marcus fairbrass", "proprietor", "florid man", "big man", "showman"]
+location = "office"
+description = "Mr Marcus Fairbrass, proprietor of the Grand Panorama: big, florid, handsome, fifty-five, a showman to his boots, and badly frightened under it."
+presence = "Mr Fairbrass sat at his desk among the papers."
+unknown_topic = '''"I can't help you there," said Fairbrass.'''
+unknown_show = '''Fairbrass looked at it. "Never saw it before."'''
+
+[[characters.fairbrass.greeting]]
+text = '''He rose with both hands out. "Doctor! A tragedy, sir, a tragedy, and on the night of all nights. You'll want my account of Saturday night, of course; and of the poor Captain; and of the night effect, which is my own invention, sir."'''
+
+[[characters.fairbrass.topics.night]]
+aliases = ["saturday night", "saturday", "last night", "my account", "account"]
+text = '''"At five past nine Mrs Ackroyd came up to say a gentleman must see me in the vestibule. He was a sheriff's officer, sir, with a writ for the canvas-makers' bill, on the night of my private view; I could have wept. I was ten minutes with him. When I came up the stair the lights had just come up and they were all crowding round the Captain at the rail." He mopped his face.'''
+effects = ["clue:fairbrass_story"]
+
+[[characters.fairbrass.topics.captain]]
+aliases = ["the poor captain", "captain", "the captain", "pennefather", "investment", "money"]
+text = '''"I'd hoped he would come in with three thousand pounds, sir; a naval man, the very panorama of his own battle. He told me last night he would not put in a penny; he said Vervoort's sky was stolen and Peck was a fraud. A hard old man. But I liked him."'''
+effects = ["clue:fairbrass_invest"]
+
+[[characters.fairbrass.topics.effect]]
+aliases = ["the night effect", "night effect", "effect", "my own invention", "invention", "the word", "mark"]
+text = '''"At ten past nine the lights go down, and Sowter throws the gun-flashes on the forts, and I stand at the brass plate on the rail, at the Inflexible's bearing, in my old boat-cloak for the look of the thing, and I call out, 'Inflexible fires!' and the whole house jumps. Every night, sir, and at every private view. Fosse brings the lights up at the end on the tick of three minutes; he's never been a second out in four months."'''
+effects = ["clue:fairbrass_mark"]
+
+[[characters.fairbrass.topics.cloak]]
+aliases = ["cloak", "boat-cloak", "my old boat-cloak", "boat cloak", "your cloak", "my cloak", "clasp"]
+text = '''"My cloak?" He stared. "Why, he had it on. When Mrs Ackroyd came for me I said to him, 'Captain, you of all men should give the word tonight; stand at the mark and call it,' and I put my cloak round him, for the platform's cold." He stopped, with his mouth open; and I watched the colour go out of his big face as he understood it. "My place," he said. "My cloak. In the dark. Good God, Doctor. It was meant for me."'''
+effects = ["clue:fairbrass_swap"]
+
+# ================================================================ Mrs Ackroyd
+
+[characters.ackroyd]
+name = "Mrs Ackroyd"
+aliases = ["mrs ackroyd", "ackroyd", "stout woman", "motherly woman", "woman", "attendant"]
+location = "cloakroom"
+description = "Mrs Ackroyd, the cloakroom attendant: stout, kind, sixty, in black bombazine, who had looked after the coats of half the panoramas in London."
+presence = "Mrs Ackroyd stood behind the counter."
+unknown_topic = '''"I'm sure I couldn't say, sir," said Mrs Ackroyd.'''
+unknown_show = '''Mrs Ackroyd looked at it. "No, sir."'''
+
+[[characters.ackroyd.greeting]]
+text = '''"Oh, the poor gentleman. Twenty years I've had the coats, sir, and never a thing like it. You'll want to know about last night, I dare say, or the coats."'''
+
+[[characters.ackroyd.topics.night]]
+aliases = ["last night", "night", "the private view", "private view", "gentleman in the vestibule"]
+text = '''"At five past nine there was a gentleman in the vestibule must see Mr Fairbrass at once, and wouldn't be put off: a sheriff's man, I knew the look of him. So I went up the stair in the dark and fetched Mr Fairbrass down. Then I came back to my coats."'''
+effects = ["clue:ackroyd_story"]
+
+[[characters.ackroyd.topics.coats]]
+aliases = ["the coats", "coats", "coat", "greatcoat", "no. 14", "peg"]
+text = '''"All fetched, sir, but the one: No. 14, the poor Captain's greatcoat. He came in it at half past eight and gave it me himself, and never came back for it, poor soul. The police said leave it."'''
+effects = ["clue:coat_note"]
+
+# ================================================================ Vervoort
+
+[characters.vervoort]
+name = "Monsieur Vervoort"
+aliases = ["vervoort", "monsieur vervoort", "achille vervoort", "painter", "bearded man", "stout man"]
+location = "loft"
+description = "Monsieur Achille Vervoort of Antwerp, painter of panoramas: stout, bearded, in a velvet cap, with small furious eyes."
+presence = "Monsieur Vervoort stood at the paint table."
+unknown_topic = '''"I know nothing of that," said Vervoort.'''
+unknown_show = '''Vervoort shrugged. "Bah."'''
+
+[[characters.vervoort.greeting]]
+text = '''"You are the friend of the detective. Good. Ask me what you wish: about my painting, which is the finest in London; or about that old sea-dog, who insulted it; or about Saturday night."'''
+
+[[characters.vervoort.topics.painting]]
+aliases = ["my painting", "painting", "panorama", "sky", "the finest in london"]
+text = '''"Two years, monsieur, and eleven assistants. Fifteen thousand square feet. Every ship, every gun, every fort, from the plans of the Admiralty. And the sky," he glared, "the sky is mine."'''
+
+[[characters.vervoort.topics.captain]]
+aliases = ["that old sea-dog", "old sea-dog", "sea-dog", "captain", "the captain", "insulted"]
+text = '''"He said before everyone that my sky is copied from a photograph in a newspaper. Before the critics! I could have killed him." He heard himself and went red. "It is an expression, monsieur."'''
+effects = ["clue:vervoort_story"]
+
+[[characters.vervoort.topics.night]]
+aliases = ["saturday night", "saturday", "night", "night effect"]
+text = '''"I was at the east rail, looking at my forts in the flashes. They are very fine in the flashes. I saw nothing else."'''
+
+# ================================================================ Sowter
+
+[characters.sowter]
+name = "Sowter"
+aliases = ["sowter", "japhet sowter", "limelight man", "wiry man", "little man", "man in a leather apron"]
+location = "velarium"
+description = "Japhet Sowter, the limelight man: small, wiry, bald, with burnt fingers and the eyes of a man who has stared at lime for thirty years."
+presence = "Sowter was cleaning the lime-jets."
+unknown_topic = '''"Couldn't say," said Sowter.'''
+unknown_show = '''Sowter squinted at it. "No."'''
+
+[[characters.sowter.greeting]]
+text = '''"Sowter, sir. Limes. You'll want the night effect, I s'pose, and my limes, and what a man sees from up here. Ask away; I've nothing to hide but a bald head."'''
+
+[[characters.sowter.topics.effect]]
+aliases = ["the night effect", "night effect", "what a man sees", "sees", "saturday", "last night"]
+text = '''"I give 'em the gun-flashes, sir, on the forts, three minutes, nine-ten to nine-thirteen. Mr Fairbrass at the brass plate always, in his cloak, gives the word. I saw the cloak there at the plate in the first flash, same as always. Then I'm watching my forts. Only once, about the middle, in a flash, I see something move on the sand down by the boat, a dark something, low down. I took it for a shadow of the smoke; you get queer shadows. Then at nine-thirteen I stopped, and the lights never come up, and we all stood in the black, and then up they come at last. First time Fosse was ever late."'''
+effects = ["clue:sowter_story"]
+
+[[characters.sowter.topics.limes]]
+aliases = ["my limes", "limes", "limelight", "lime"]
+text = '''"Oxygen and coal-gas on a stick of lime, sir; white as the sun and twice as hot. I've had my eyebrows off twice."'''
+
+# ================================================================ Fosse
+
+[characters.fosse]
+name = "Fosse"
+aliases = ["fosse", "elijah fosse", "gasman", "old man", "grey man", "quiet old man"]
+location = "machinery"
+description = "Elijah Fosse, the gasman: grey, quiet, slow-spoken, nearly sixty, with big careful hands, a chapel face, and a way of looking past one that I took for shyness."
+presence = "Fosse sat on his stool by the governor."
+unknown_topic = '''"I couldn't tell you, sir," said Fosse.'''
+unknown_show = '''Fosse looked at it a long moment. "No, sir."'''
+
+[[characters.fosse.greeting]]
+text = '''He rose slowly. "Fosse, sir. The gas. You'll want to know about Saturday night, I suppose, and the governor. It's a bad business. I never saw the gentleman; we don't see anybody, down here."'''
+
+[[characters.fosse.topics.night]]
+aliases = ["saturday night", "saturday", "night", "night effect"]
+text = '''"Bell rings at nine-ten, I bring 'em down; Sowter gives his flashes; at three minutes I bring 'em up. I was at the lever the whole time, sir; she has to be held. Wally there was on his bellows. I never left her." He looked at his big hands.'''
+effects = ["clue:fosse_story"]
+
+[[characters.fosse.topics.governor]]
+aliases = ["the governor", "governor", "lever", "gas"]
+text = '''"She works every batten round the platform, sir. Spring on her, so if a man drops dead at the lever the lights come up of themselves, and nobody's left in the dark with a crowd. That's the safety of her. You can't leave her for a moment."'''
+
+# ================================================================ Wally Lumb
+
+[characters.lumb]
+name = "Wally"
+aliases = ["wally", "wally lumb", "lumb", "boy", "small boy"]
+location = "machinery"
+description = "Wally Lumb, the bellows boy: fourteen, small, sharp, and devoted to old Fosse, who gave him his peppermints."
+presence = "Wally sat on the treadle of the bellows."
+unknown_topic = '''"Dunno, sir," said Wally.'''
+unknown_show = '''Wally looked at it. "Dunno, sir."'''
+
+[[characters.lumb.greeting]]
+text = '''"Wally Lumb, sir. I do the bellows, for the smoke. You want Saturday night? I was on my treadle all through, sir, honest."'''
+
+[[characters.lumb.topics.night]]
+aliases = ["saturday night", "saturday", "night", "treadle", "bellows", "the bellows"]
+text = '''"Bell goes at nine-ten and I hear Mr Fosse's lever go down, clunk, and it's black as anything, only the bit of light from the jet, and I'm treading for the smoke, can't see across the room. Then after ever so long I hear his lever come up, clunk, and the lights go up. That's all, sir."'''
+effects = ["clue:lumb_story"]
+
+[[characters.lumb.shows.wedge]]
+text = '''Wally looked at the wedge, and his face crumpled. "That's Mr Fosse's," he said. "He cut it, Thursday, with his knife; I saw him. He said it was for the cupboard door." He swallowed. "Saturday, in the dark, sir, after the lever went down: I heard the ladder. It creaks something awful. Up, and then, ever so long after, down again. I thought it was rats, sir. And after, Mr Fosse hadn't got his smock on, that he'd had on before; he said he'd got oil on it." He began to cry. "He's ever so kind, Mr Fosse."'''
+effects = ["clue:lumb_ladder"]

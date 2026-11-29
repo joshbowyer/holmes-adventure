@@ -396,7 +396,12 @@ Exploration premises:
     journal: **a test the player can think of should be an action they can do, with
     the obvious tool**); and the culprit's cut hand was never explained (now blood on the
     forced cupboard hasp): **every suspicious detail planted on the culprit needs its
-    cause findable in play**). Item names are now matched as the parser reads a typed line, so
+    cause findable in play**).
+    And `panorama` (E7, The Panorama, 1890, 11 rooms, 11 people, 37 clues,
+    8 sovereigns; `accuse` with six questions; a panorama rotunda off Leicester Square:
+    dark passage, viewing platform, limelight gallery above, machinery room below, the
+    false foreground between rail and canvas, the ring passage behind the canvas; no
+    timer; not yet played). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -427,5 +432,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-29): build The Panorama, then The Cab Yard. Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-29): the user plays The Panorama and gives feedback.
+  Then The Cab Yard. Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

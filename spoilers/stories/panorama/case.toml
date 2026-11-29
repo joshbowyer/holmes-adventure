@@ -1,0 +1,596 @@
+[case]
+id = "panorama"
+title = "The Panorama"
+year = 1890
+order = 130
+start = "street"
+coin_name = "sovereign"
+coin_plural = "sovereigns"
+hint_intro = "I gave Holmes a sovereign. He spun it on the pay box and caught it."
+hint_none = "\"You have seen the whole show, Watson, and behind it,\" said Holmes. \"ACCUSE, when you are ready.\""
+hint_broke = "I had no sovereign about me. \"Showmen drop money everywhere, Watson,\" said Holmes. \"Look under things.\""
+intro = """
+It was a Sunday morning in March of 1890, and Holmes was deep in a monograph on the dating of old canvas by its weave, when Inspector Patterson's note came round by a constable.
+
+"Captain Aldous Pennefather, R.N., retired, killed at the private view of the new Panorama in Cranbourn Street last night, in the dark, among half a dozen people every one of whom had quarrelled with him within the hour. I have my man, I think. But I should be glad of your eye on the place; it is a building made to fool the eye. Patterson."
+
+"A building made to fool the eye," said Holmes, reaching for his hat. "Then it was built for me, Watson. Come along."
+"""
+intro_note = "[The Panorama's doors are north of Cranbourn Street. Sovereigns found while exploring buy hints from Holmes with HINT.]"
+
+# ================================================================ clues
+
+[clues.found]
+text = "Patterson's note: Captain Aldous Pennefather, R.N., retired, killed in the dark at the private view of the Panorama in Cranbourn Street, among half a dozen people who had all quarrelled with him within the hour."
+
+[clues.holmes_case]
+text = "Holmes: at 9:10 the lights went down for the night effect; when they came up the Captain was dead at the rail with a wound under his jaw. He had quarrelled with half the platform. Patterson favours the lecturer."
+
+[clues.holmes_panorama]
+text = "Holmes: visitors come up a dark passage into the middle of the round painting. Between the platform and the canvas lies the false foreground, real sand and wreckage running into paint, eight feet below the rail."
+
+[clues.pat_case]
+text = "Patterson: the night effect began at 9:10, lights down, gun-flashes, three minutes. When the lights came up the Captain was hanging over the rail at the brass plate, dead. Mr Peck stood at his left, and had been called a liar by him ten minutes before."
+
+[clues.surgeon]
+text = "The surgeon: a single deep wound beneath the left angle of the jaw, from a round, tapering, pointed instrument, driven UPWARD and a little inward. The dead man wore a dark naval boat-cloak, brass clasp 'M.F.', over his evening clothes."
+
+[clues.guests]
+text = "Patterson: at the brass plate, the Captain, with Peck at his left; Rollo Pennefather and Garbutt at the after rail; Vervoort at the east rail; Fairbrass called down to the vestibule at 9:05, back just after; a dozen guests at the stairhead. Below, the gasman and his boy; above, the limelight man."
+
+[clues.murder]
+text = "Patterson agrees: the Captain was struck upward from the hollow behind the boat in the false foreground, by somebody who came up through the trap, not by anyone on the platform."
+
+[clues.peck_story]
+text = "Mr Peck: gives the lecture 'as he saw it himself' aboard the Inflexible. The Captain interrupted him. Stood at the Captain's left at the brass plate; saw nothing in the dark; heard a cough and a scuffle."
+
+[clues.peck_admits]
+text = "Mr Peck, his fraud out: never in the Navy. At 9:05, going down to the vestibule, Mr Fairbrass threw his own boat-cloak round the Captain's shoulders and told him to take his place at the mark and give the word. Peck saw it a foot away."
+
+[clues.rollo_story]
+text = "Rollo Pennefather: at the after rail with Garbutt, the whole time, in the dark. His uncle had told him publicly he would pay no more of his debts (£4,000) and would change his will on Monday."
+
+[clues.garbutt_story]
+text = "Garbutt, who timed it for his notice: lights down at 9:10, up at 9:14: four minutes, not three; the flashes stopped at 9:13 and they stood a minute in the black. Before it the Captain told Peck he had never been aboard the Inflexible, told Vervoort his sky came from the Illustrated London News, and told Rollo he would pay no more debts."
+
+[clues.garbutt_whip]
+text = "Garbutt: the Captain horsewhipped him twice, in 1888, over a paragraph about his old ship."
+
+[clues.fairbrass_story]
+text = "Mr Fairbrass: at 9:05 Mrs Ackroyd fetched him to the vestibule to a sheriff's officer with a writ; ten minutes; came back up as the lights came up to find the Captain dead."
+
+[clues.fairbrass_invest]
+text = "Mr Fairbrass: the Captain refused last night to put £3,000 into the Panorama."
+
+[clues.fairbrass_mark]
+text = "Mr Fairbrass: every night at the night effect he stands at the brass plate, at the Inflexible's bearing, in his old boat-cloak, and calls 'Inflexible fires!' Fosse brings the lights up on the tick of three minutes, never a second out in four months."
+
+[clues.fairbrass_swap]
+text = "Mr Fairbrass: going down at 9:05 he put his boat-cloak round the Captain and gave him his place at the mark. 'My place. My cloak. In the dark. It was meant for me.'"
+
+[clues.ackroyd_story]
+text = "Mrs Ackroyd: at 9:05 a sheriff's man in the vestibule insisted on seeing Mr Fairbrass; she went up the dark stair and fetched him down."
+
+[clues.coat_note]
+text = "Mrs Ackroyd: every coat was fetched but No. 14, the Captain's own greatcoat; he came in it at 8:30 and left it with her."
+
+[clues.captain_coat]
+text = "On peg No. 14 in the cloakroom: the Captain's own heavy blue naval greatcoat, uncollected."
+
+[clues.vervoort_story]
+text = "Monsieur Vervoort: the Captain said before everyone that his sky was copied from a newspaper photograph. 'I could have killed him.' Stood at the east rail in the dark."
+
+[clues.vervoort_photo]
+text = "In the painter's loft: a photograph from the Illustrated London News of July 1882; its smoke and sky are the panorama's, cloud for cloud. The Captain was right."
+
+[clues.sowter_story]
+text = "Sowter, the limelight man: gun-flashes from 9:10 to 9:13. In the first flash he saw Mr Fairbrass's cloak at the brass plate, as always. Midway, in one flash, something dark moved low on the sand by the boat. At 9:13 he stopped, and the lights came up late: the first time Fosse was ever late."
+
+[clues.fosse_story]
+text = "Fosse, the gasman: lights down at the bell at 9:10, up at three minutes; at the lever the whole time, 'she has to be held'; never left it."
+
+[clues.lumb_story]
+text = "Wally Lumb, the bellows boy: heard Fosse's lever go down at 9:10, and after a long while come up; could not see across the dark room from his treadle."
+
+[clues.lumb_ladder]
+text = "Wally Lumb, shown the wedge: Fosse cut it on Thursday, 'for the cupboard door'. In the dark on Saturday he heard the iron ladder creak, up, and a long while after, down. Afterwards Fosse had taken off the smock he had on before: 'oil on it'."
+
+[clues.programme]
+text = "The programme: lecture by Mr Dunstan Peck, 'late of H.M.S. Inflexible'. At 9:10 precisely the night effect: lights lowered three minutes; the Proprietor, Mr Marcus Fairbrass, gives the word from the quarterdeck at the Inflexible's bearing, 'as is his nightly custom'."
+
+[clues.writ]
+text = "On Mr Fairbrass's desk: a High Court writ served on Saturday night for £1,400 owed to canvas-makers."
+
+[clues.mark]
+text = "The brass plate on the platform rail: INFLEXIBLE BEARS N.W., rubbed bright by a hand every night; a dark stain chalked below. From there the beached boat lies close under the bulwark, eight feet down; nothing can be seen behind it."
+
+[clues.governor]
+text = "The gas governor's lever is sprung: pulled down to LOW, it flies back to FULL the moment it is let go. 'She has to be held, all the time.'"
+
+[clues.wedge]
+text = "Under the gas governor: a small oily wedge of hard wood, cut with care, that holds the governor's lever at LOW as firmly as a hand."
+
+[clues.blood_bulwark]
+text = "In the false foreground: the ship's boat lies against the bulwark directly under the brass plate, with a hollow behind it where a man could crouch unseen. Blood on the OUTER face of the bulwark from the rail down, and on the boat's gunwale."
+
+[clues.sand_marks]
+text = "The sand of the false foreground: a scuffed track of knees, hands and boot-toes from the trap in the sand to the hollow behind the boat, and back. Smooth everywhere else under the rail: nobody dropped from the platform."
+
+[clues.spike]
+text = "Half buried in the sand behind the boat: a sailor's marlinspike, a foot long, round and tapering, its tip dark."
+
+[clues.coil]
+text = "The prop coil of rope in the false foreground: the painted coil beyond it has its marlinspike thrust in it; the real one has only the hole."
+
+[clues.memorial]
+text = "In Fosse's locker: a memorial card, worn soft: 'RUTH FOSSE, aged 16, who lost her life in the fire at the Holborn Diorama, 21st December 1884.'"
+
+[clues.cutting]
+text = "In Fosse's locker: a cutting of the Holborn Diorama inquest. The manager, Mr Marcus Fairbrass, swore the side doors were never locked; firemen found one barred. Across his evidence, in pencil pressed through the paper: LIAR."
+
+[clues.smock]
+text = "In Fosse's locker: his blue smock, rolled tight, the right sleeve spotted with blood from cuff to elbow, sand in the folds."
+
+# ================================================================ actions
+
+[[actions]]
+id = "locker_shut"
+verb = ["open", "force", "use"]
+target = "fosse_locker"
+when = "!open:fosse_locker"
+text = "It was padlocked, and the old man had the key and was watching me. If anybody's locker was to be broken open in this building it was for Patterson to order it."
+
+[verbs]
+force = ["force", "prise", "break"]
+
+# ================================================================ hints
+
+[[hints]]
+id = "holmes"
+done = ["clue:holmes_case", "clue:holmes_panorama"]
+texts = [ "\"Hear me first, Watson. I have been sitting here thinking.\"" ]
+
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "Go NORTH into the vestibule, TALK TO HOLMES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:holmes_panorama"
+text = "Ask Holmes ABOUT THE PANORAMA."
+
+[[hints]]
+id = "patterson"
+done = ["clue:pat_case", "clue:surgeon", "clue:guests"]
+texts = [ "\"Patterson has been up all night. Take what he has.\"" ]
+
+[[hints.parts]]
+done = "clue:pat_case"
+text = "From the vestibule go NORTH through the dark passage and UP the stair to the platform; TALK TO PATTERSON and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:surgeon"
+text = "Ask Patterson ABOUT THE BODY."
+
+[[hints.parts]]
+done = "clue:guests"
+text = "Ask Patterson ABOUT THE GUESTS."
+
+[[hints]]
+id = "platform"
+done = ["clue:mark", "clue:programme"]
+texts = [ "\"Look at where he died, Watson, and at what the showman promised his audience.\"" ]
+
+[[hints.parts]]
+done = "clue:mark"
+text = "On the platform, EXAMINE THE RAIL."
+
+[[hints.parts]]
+done = "clue:programme"
+text = "In the vestibule, EXAMINE THE PLAYBILLS."
+
+[[hints]]
+id = "guests"
+done = ["clue:peck_story", "clue:rollo_story", "clue:garbutt_story", "clue:vervoort_story", "clue:fairbrass_story"]
+texts = [ "\"Every one of them had a quarrel with him, Watson. Hear every one.\"" ]
+
+[[hints.parts]]
+done = "clue:peck_story"
+text = "On the platform, TALK TO THE DAPPER MAN and ASK PECK ABOUT THE LECTURE."
+
+[[hints.parts]]
+done = "clue:rollo_story"
+text = "In the vestibule, TALK TO THE YOUNG MAN and ASK ROLLO ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:garbutt_story"
+text = "In Cranbourn Street, TALK TO THE UNTIDY MAN and ASK GARBUTT ABOUT THE PRIVATE VIEW."
+
+[[hints.parts]]
+done = "clue:vervoort_story"
+text = "Through the STUDIO door (northeast of the vestibule) and UP the ladder to the loft, TALK TO THE BEARDED MAN and ASK VERVOORT ABOUT THAT OLD SEA-DOG."
+
+[[hints.parts]]
+done = "clue:fairbrass_story"
+text = "In the office (EAST of the vestibule), TALK TO THE FLORID MAN and ASK FAIRBRASS ABOUT SATURDAY NIGHT."
+
+[[hints]]
+id = "below"
+done = ["clue:fosse_story", "clue:lumb_story", "clue:sowter_story"]
+texts = [ "\"Three men worked the show while it ran, Watson: one above the platform and two beneath it. Every one of them saw something, or heard it.\"" ]
+
+[[hints.parts]]
+done = "clue:sowter_story"
+text = "From the platform go UP the ladder to the limelight gallery, TALK TO THE LITTLE MAN and ASK SOWTER ABOUT THE NIGHT EFFECT."
+
+[[hints.parts]]
+done = "clue:fosse_story"
+text = "From the dark passage go WEST through the staff door to the machinery room, TALK TO THE QUIET OLD MAN and ASK FOSSE ABOUT SATURDAY NIGHT."
+
+[[hints.parts]]
+done = "clue:lumb_story"
+text = "In the machinery room, TALK TO THE BOY and ASK WALLY ABOUT SATURDAY NIGHT."
+
+[[hints]]
+id = "governor"
+when = "clue:fosse_story|clue:lumb_story"
+done = ["clue:governor", "clue:wedge"]
+texts = [ "\"'She has to be held,' says the gasman. Look at her, Watson, and at what lies about her.\"" ]
+
+[[hints.parts]]
+done = "clue:governor"
+text = "In the machinery room, EXAMINE THE GAS GOVERNOR."
+
+[[hints.parts]]
+done = "clue:wedge"
+text = "TAKE THE WEDGE from under the governor and EXAMINE it."
+
+[[hints]]
+id = "foreground"
+when = "clue:surgeon"
+done = ["clue:blood_bulwark", "clue:sand_marks", "clue:spike", "clue:coil"]
+texts = [ "\"Upward, the surgeon says, Watson, twice. From below the rail, then. What lies below the rail?\"" ]
+
+[[hints.parts]]
+done = "clue:blood_bulwark"
+text = "From the machinery room go UP the iron ladder through the trap into the false foreground and EXAMINE THE BOAT."
+
+[[hints.parts]]
+done = "clue:sand_marks"
+text = "In the false foreground, EXAMINE THE SAND."
+
+[[hints.parts]]
+done = "clue:spike"
+text = "In the false foreground, TAKE THE MARLINSPIKE and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:coil"
+text = "In the false foreground, EXAMINE THE COIL OF ROPE."
+
+[[hints]]
+id = "locker"
+when = ["clue:surgeon", "clue:blood_bulwark", "clue:sand_marks"]
+done = "open:fosse_locker"
+texts = [
+  "\"You can show Patterson that nobody on the platform did this, Watson. He said he would open every locker in the building if you could.\"",
+  "\"Carry the marlinspike to the platform and SHOW THE MARLINSPIKE TO PATTERSON (or ASK HIM ABOUT THE LOCKERS).\"",
+]
+
+[[hints]]
+id = "contents"
+when = "open:fosse_locker"
+done = ["clue:memorial", "clue:cutting", "clue:smock"]
+texts = [ "\"The gasman's locker is open. Everything in it, Watson.\"" ]
+
+[[hints.parts]]
+done = "clue:memorial"
+text = "In the machinery room, EXAMINE THE GASMAN'S LOCKER, TAKE THE MEMORIAL CARD and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:cutting"
+text = "TAKE THE NEWSPAPER CUTTING from the locker and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:smock"
+text = "TAKE THE BLUE SMOCK from the locker and EXAMINE it."
+
+[[hints]]
+id = "ladder"
+when = "clue:wedge"
+done = "clue:lumb_ladder"
+texts = [
+  "\"The boy was in that room all through the dark, Watson, and he is fond of the old man. Show him what you found under the governor.\"",
+  "\"In the machinery room, SHOW THE WEDGE TO WALLY.\"",
+]
+
+[[hints]]
+id = "cloak"
+when = ["clue:surgeon", "clue:fairbrass_mark"]
+done = "clue:fairbrass_swap"
+texts = [
+  "\"The dead man was wearing a cloak with a clasp marked M.F., Watson, and standing at a place that is somebody's every night. Whose?\"",
+  "\"In the office, ASK FAIRBRASS ABOUT THE CLOAK.\"",
+]
+
+[[hints]]
+id = "coats"
+done = ["clue:ackroyd_story", "clue:coat_note", "clue:captain_coat"]
+texts = [ "\"The cloakroom, Watson. A man's coat is a document.\"" ]
+
+[[hints.parts]]
+done = "clue:ackroyd_story"
+text = "In the cloakroom (WEST of the vestibule), TALK TO THE MOTHERLY WOMAN and ASK MRS ACKROYD ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:coat_note"
+text = "Ask Mrs Ackroyd ABOUT THE COATS."
+
+[[hints.parts]]
+done = "clue:captain_coat"
+text = "In the cloakroom, EXAMINE THE PEGS."
+
+[[hints]]
+id = "peck"
+when = ["clue:garbutt_story", "clue:peck_story"]
+done = "clue:peck_admits"
+texts = [
+  "\"Garbutt heard the Captain call the lecturer a fraud, Watson, and the programme says what the lecturer claims to be. Put them together in front of him.\"",
+  "\"TAKE A PROGRAMME from the vestibule and on the platform SHOW THE PROGRAMME TO PECK.\"",
+]
+
+[[hints]]
+id = "motives"
+done = ["clue:garbutt_whip", "clue:fairbrass_invest", "clue:vervoort_photo", "clue:writ"]
+texts = [ "\"Every quarrel he picked last night has a history, Watson. Look into each.\"" ]
+
+[[hints.parts]]
+done = "clue:garbutt_whip"
+text = "In Cranbourn Street, ASK GARBUTT ABOUT THE CAPTAIN."
+
+[[hints.parts]]
+done = "clue:fairbrass_invest"
+text = "In the office, ASK FAIRBRASS ABOUT THE POOR CAPTAIN."
+
+[[hints.parts]]
+done = "clue:vervoort_photo"
+text = "In the painter's loft, EXAMINE THE SKETCHES."
+
+[[hints.parts]]
+done = "clue:writ"
+text = "In the office, EXAMINE THE DESK."
+
+[[hints]]
+id = "reckoning"
+texts = [
+  "\"The blow came from below, Watson, from behind the boat, by the trap; nobody on the platform could reach there. The man who keeps the lights must hold his lever, unless he has a wedge. And he brought the lights up a minute late.\"",
+  "\"Now ask whom the man behind the boat saw at the brass plate in the gun-flashes: a figure in Fairbrass's cloak, at Fairbrass's mark, where Fairbrass stands every night. He killed the wrong man.\"",
+  "\"Elijah Fosse's daughter died in the Holborn Diorama fire, behind a door Fairbrass swore was never locked. He wedged his lever down, went up the ladder into the sand, and drove the marlinspike up through the bulwark at the cloak. It was the Captain inside it. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "accuse"
+intro = "I came back to the vestibule and found Holmes still on the pay box stool, with Patterson beside him. \"Well, Watson?\" said Holmes. \"The show is over. Who killed Captain Pennefather?\""
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Captain Pennefather?"
+options = [
+  { id = "stranger", label = "A stranger who slipped in among the guests and out again" },
+  { id = "peck", label = "Mr Peck", when = "met:peck" },
+  { id = "rollo", label = "Rollo Pennefather", when = "met:rollo" },
+  { id = "garbutt", label = "Mr Garbutt", when = "met:garbutt" },
+  { id = "vervoort", label = "Monsieur Vervoort", when = "met:vervoort" },
+  { id = "fairbrass", label = "Mr Fairbrass", when = "met:fairbrass" },
+  { id = "fosse", label = "Elijah Fosse, the gasman", when = "met:fosse" },
+  { id = "sowter", label = "Sowter, the limelight man", when = "met:sowter" },
+]
+
+[[final.questions]]
+id = "meant"
+prompt = "Whom did the murderer mean to kill?"
+options = [
+  { id = "captain", label = "Captain Pennefather" },
+  { id = "peck", label = "Mr Peck, who stood beside him", when = "met:peck" },
+  { id = "fairbrass", label = "Mr Fairbrass, whose cloak and place the Captain had taken", when = "clue:fairbrass_swap|clue:peck_admits" },
+]
+
+[[final.questions]]
+id = "how"
+prompt = "How did the murderer reach him?"
+options = [
+  { id = "beside", label = "Stood beside him at the rail in the dark" },
+  { id = "over", label = "Climbed down over the rail into the false foreground and back", when = "clue:holmes_panorama|clue:mark" },
+  { id = "trap", label = "Came up through the trap from the machinery room and struck upward from behind the boat", when = "clue:sand_marks|clue:blood_bulwark" },
+]
+
+[[final.questions]]
+id = "lights"
+prompt = "How did the lights stay down while the murderer was away?"
+options = [
+  { id = "held", label = "The gasman held the lever the whole time, as he says" },
+  { id = "sowter", label = "The limelight man kept the gun-flashes going to cover it", when = "met:sowter" },
+  { id = "wedge", label = "The sprung lever was wedged at LOW, and the gasman went up the ladder", when = "clue:wedge" },
+]
+
+[[final.questions]]
+id = "weapon"
+prompt = "With what?"
+options = [
+  { id = "knife", label = "A knife" },
+  { id = "palette", label = "A palette knife from the loft", when = "met:vervoort" },
+  { id = "spike", label = "The marlinspike from the prop coil of rope in the false foreground", when = "clue:spike" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why?"
+options = [
+  { id = "robbery", label = "Robbery" },
+  { id = "fraud", label = "Because the Captain exposed the lecturer's fraud", when = "clue:garbutt_story|clue:peck_story" },
+  { id = "will", label = "For the Captain's money, before he changed his will", when = "clue:rollo_story|clue:garbutt_story" },
+  { id = "whip", label = "For the horsewhipping", when = "clue:garbutt_whip" },
+  { id = "sky", label = "Because he said the painter's sky was copied", when = "clue:vervoort_story|clue:garbutt_story" },
+  { id = "money", label = "Because he refused to invest in the Panorama", when = "clue:fairbrass_invest" },
+  { id = "holborn", label = "Revenge on Fairbrass for the Holborn Diorama fire, in which the gasman's daughter died", when = "clue:memorial|clue:cutting" },
+]
+
+[final.solution]
+who = "fosse"
+meant = "fairbrass"
+how = "trap"
+lights = "wedge"
+weapon = "spike"
+why = "holborn"
+
+[[final.wrong]]
+answers = { who = "stranger" }
+ending = "stranger"
+
+[[final.wrong]]
+answers = { who = "peck" }
+ending = "peck_taken"
+
+[[final.wrong]]
+answers = { who = "rollo" }
+ending = "rollo_taken"
+
+[[final.wrong]]
+answers = { who = "garbutt" }
+ending = "garbutt_taken"
+
+[[final.wrong]]
+answers = { who = "vervoort" }
+ending = "vervoort_taken"
+
+[[final.wrong]]
+answers = { who = "fairbrass" }
+ending = "fairbrass_taken"
+
+[[final.wrong]]
+answers = { who = "sowter" }
+ending = "sowter_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "The Night Effect"
+text = """
+"Nobody on the platform killed him," said I. "The surgeon says the blow went upward, under the jaw. The blood is on the outer face of the bulwark, below the rail, and on the gunwale of the boat that lies against it; the marlinspike from the prop coil of rope is in the sand behind the boat; and a track runs through the sand from the trap to that hollow and back, and nowhere else. Whoever did it came up the iron ladder from the machinery room.
+
+"There were two men down there. The boy could not leave his bellows without the smoke stopping. The gasman says he never left his lever, because it must be held; but there is a wedge cut to hold it, the boy saw him cut it on Thursday, and in the dark on Saturday the boy heard the ladder creak, up, and long after, down. And the lights came up a minute late: four minutes, by Garbutt's watch, from a man who had never been a second out in four months.
+
+"But Fosse had no quarrel with the Captain. He had never so much as seen him. He had a quarrel with the man who stands at the brass plate every night of the run, in a naval boat-cloak, and calls 'Inflexible fires!'; and on Saturday night, at five past nine, Mr Fairbrass was called down to a sheriff's officer, and threw his cloak round the Captain's shoulders, and gave him his place. Crouched behind the boat, Fosse saw the cloak at the mark against the gun-flashes, as Sowter did, and struck. His daughter Ruth died in the Holborn Diorama fire in 1884, behind a door that Mr Fairbrass swore at the inquest was never locked. Her card is in his locker, with the inquest and the word LIAR, and his smock with the Captain's blood on the sleeve."
+
+Holmes slid down off the pay box stool.
+
+"Everything in a panorama, Watson, is arranged so that you look where the showman wishes," said he. "We were all looking at the platform. The murderer was in the painting."
+
+Fosse made no resistance. He said only, when Patterson took him, "I'm sorry for the old gentleman. I never meant him." He was convicted at the Old Bailey, and the jury's recommendation to mercy saved his neck; he died in Portland six years later. Mr Fairbrass closed the Panorama within the month, and the Holborn Diorama inquest was reopened at the instance of a Member of Parliament, which did Ruth Fosse no good, and Mr Fairbrass a great deal of harm.
+"""
+
+[endings.wrong_tale]
+title = "A Trick of the Light"
+text = """
+I gave my answer, and Holmes heard me out, turning a sovereign over in his fingers.
+
+"Your man, Watson, but not your story," said he. "A counsel will make the jury look at the painting while he takes your case to pieces behind it." So it proved. The prosecution failed on its own details, and the coroner's open verdict stood.
+"""
+
+[endings.stranger]
+title = "Persons Unknown"
+text = """
+"Some stranger," I said, "who came in among the guests in the dark and went out again."
+
+"Up the only stair, Watson, past a dozen people at the stairhead, and down it again without a soul noticing," said Holmes. The coroner's jury, nevertheless, found wilful murder by persons unknown, and Patterson's lecturer went back to the halls under another name. The man who did it brought the lights up the next night on the tick of three minutes, and the night after.
+"""
+
+[endings.peck_taken]
+title = "The Eyewitness"
+text = """
+"Peck," I said. "He stood at the Captain's side in the dark, and the Captain had just called him a fraud."
+
+"He is a fraud," said Holmes. "And he was standing on the platform, eight feet above where the blow came from." Peck was tried and acquitted, and could never lecture again. The case was never closed.
+"""
+
+[endings.rollo_taken]
+title = "The Heir"
+text = """
+"The nephew," I said. "He had four thousand pounds of reasons."
+
+"And an alibi at the after rail, and no way down into the sand," said Holmes. Rollo Pennefather was tried and acquitted, and inherited, and was ruined inside three years. The case was never closed.
+"""
+
+[endings.garbutt_taken]
+title = "The Notice"
+text = """
+"Garbutt," I said. "Horsewhipped twice."
+
+"And timing the night effect by his watch, at the after rail, with young Pennefather beside him," said Holmes. Garbutt was charged, and made a great deal of copy out of his acquittal. The case was never closed.
+"""
+
+[endings.vervoort_taken]
+title = "The Painter"
+text = """
+"Vervoort," I said. "The Captain called him a copier before the critics."
+
+"Which he is," said Holmes, "and he was at the east rail admiring his forts." Vervoort was charged and acquitted, and went back to Antwerp. The case was never closed.
+"""
+
+[endings.fairbrass_taken]
+title = "The Showman"
+text = """
+"Fairbrass," I said. "The Captain refused him his money, and Fairbrass contrived to be away from the platform when it was done."
+
+"He contrived to be the man it was meant for," said Holmes, "and does not know it." Fairbrass was charged and acquitted, and the man who had tried to kill him stood at his lever every night of the run until it closed. The case was never closed.
+"""
+
+[endings.sowter_taken]
+title = "The Limelight Man"
+text = """
+"Sowter," I said. "He was above them all with his limes."
+
+"And has no way down but the ladder into the middle of the platform," said Holmes, "through a crowd." Sowter was charged and released. The case was never closed.
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "talk to untidy man", "ask garbutt about the private view", "ask garbutt about the captain",
+  "examine area grating", "take sovereign",
+  "n", "talk to holmes", "ask holmes about the case", "ask holmes about the panorama",
+  "talk to young man", "ask rollo about last night", "ask rollo about my uncle",
+  "examine playbills", "take programme", "examine pay box",
+  "w", "talk to motherly woman", "ask mrs ackroyd about last night", "ask mrs ackroyd about the coats",
+  "examine pegs", "take sovereign", "e",
+  "e", "talk to florid man", "ask fairbrass about saturday night", "ask fairbrass about the poor captain",
+  "ask fairbrass about the night effect", "examine desk", "take sovereign", "examine playbills", "w",
+  "ne", "examine canvas", "take sovereign", "up",
+  "talk to bearded man", "ask vervoort about my painting", "ask vervoort about that old sea-dog",
+  "ask vervoort about saturday night", "examine sketches", "examine paint table", "take sovereign",
+  "down", "sw",
+  "n", "up", "talk to patterson", "ask patterson about the case", "ask patterson about the body",
+  "ask patterson about the guests", "examine rail", "examine canopy", "examine painting",
+  "talk to dapper man", "ask peck about the lecture", "ask peck about where i was standing",
+  "show programme to peck",
+  "up", "talk to little man", "ask sowter about the night effect", "ask sowter about my limes",
+  "examine limelights", "take sovereign", "down",
+  "down", "w", "talk to quiet old man", "ask fosse about saturday night", "ask fosse about the governor",
+  "talk to boy", "ask wally about saturday night", "examine gas governor", "take wedge", "examine wedge",
+  "show wedge to boy", "examine smoke-bellows", "take sovereign", "examine iron ladder", "examine lockers",
+  "examine gasman's locker",
+  "up", "examine boat", "take sovereign", "examine sand", "take marlinspike", "examine marlinspike",
+  "examine coil of rope", "down",
+  "e", "up", "show marlinspike to patterson", "down", "w",
+  "examine gasman's locker", "take memorial card", "examine memorial card", "take newspaper cutting",
+  "examine newspaper cutting", "take blue smock", "examine blue smock",
+  "e", "s", "e", "ask fairbrass about cloak",
+  "hint", "y", "hint", "y",
+  "accuse", "fosse", "whose cloak", "trap", "wedged", "marlinspike", "holborn", "y",
+]
+wrong_path = [
+  "accuse", "stranger", "captain pennefather", "beside him", "as he says", "a knife", "robbery", "y", "",
+]

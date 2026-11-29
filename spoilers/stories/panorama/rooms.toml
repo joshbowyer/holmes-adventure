@@ -1,0 +1,115 @@
+[rooms.street]
+name = "Cranbourn Street"
+aliases = ["cranbourn street", "street", "pavement"]
+description = """
+A narrow, busy street running out of Leicester Square, with a cold March wind in it and a smell of roasting chestnuts. Over the way rose a great round building of yellow brick, windowless, with a glass roof like a lid, and over its doors in letters three feet high: THE GRAND PANORAMA. THE BOMBARDMENT OF ALEXANDRIA. A policeman kept the doors, which were to the north. A thin, untidy man with a notebook leaned against a lamp-post by the kerb, and there was an area grating at its foot.
+"""
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what Inspector Patterson's note had told us.]", effects = ["clue:found"] },
+]
+[rooms.street.exits]
+north = { to = "vestibule", aliases = ["panorama", "doors", "in", "rotunda", "building"] }
+in = { to = "vestibule", aliases = ["panorama"] }
+
+[rooms.vestibule]
+name = "The Vestibule"
+aliases = ["vestibule", "entrance hall"]
+description = """
+A domed entrance hall, all plush and gilt and playbills, with a pay box in the middle like a little pulpit. Holmes was sitting on the pay box stool with his chin in his hands. A pale young man in evening clothes, very much the worse for a sleepless night, sat on a plush bench by the wall. The cloakroom was to the west and the proprietor's office to the east; to the north a black archway marked TO THE PLATFORM led into darkness; and a small door behind the pay box, marked STUDIO, led off to the northeast. The street doors were to the south.
+"""
+[rooms.vestibule.exits]
+south = { to = "street", aliases = ["street", "out", "doors"] }
+out = { to = "street", aliases = ["street"] }
+west = { to = "cloakroom", aliases = ["cloakroom"] }
+east = { to = "office", aliases = ["office", "proprietor's office"] }
+north = { to = "passage", aliases = ["archway", "black archway", "platform", "to the platform", "passage"] }
+northeast = { to = "ring_passage", aliases = ["studio", "small door", "studio door"] }
+
+[rooms.cloakroom]
+name = "The Cloakroom"
+aliases = ["cloakroom"]
+description = """
+A narrow room lined with rows of numbered pegs, with a counter across it and a gas jet over the counter. Most of the pegs were empty now. A stout, motherly woman in black with a bunch of brass tickets at her waist stood behind the counter. The vestibule was to the east.
+"""
+[rooms.cloakroom.exits]
+east = { to = "vestibule", aliases = ["vestibule", "out"] }
+
+[rooms.office]
+name = "The Proprietor's Office"
+aliases = ["office", "proprietor's office"]
+description = """
+A small, rich, untidy office, papered with playbills of panoramas past: Niagara, the Charge of the Light Brigade, the Holborn Diorama. A big, handsome, florid man with a showman's moustache and a showman's waistcoat sat behind a desk heaped with papers, and did not look as if he had been to bed. The vestibule was to the west.
+"""
+[rooms.office.exits]
+west = { to = "vestibule", aliases = ["vestibule", "out"] }
+
+[rooms.passage]
+name = "The Dark Passage"
+aliases = ["passage", "dark passage", "tunnel"]
+description = """
+A long, black, winding passage, made dark on purpose so that a visitor's eyes are wide open by the time he comes up into the light of the painting. A single blue gas-flame showed me the way. Halfway along, a plain door in the wall said STAFF ONLY, to the west; at the end, a stair went up. The archway to the vestibule was to the south.
+"""
+[rooms.passage.exits]
+south = { to = "vestibule", aliases = ["vestibule", "archway", "out"] }
+up = { to = "platform", aliases = ["stair", "stairs", "platform"] }
+west = { to = "machinery", aliases = ["staff door", "door", "staff only", "machinery room"] }
+
+[rooms.platform]
+name = "The Viewing Platform"
+aliases = ["platform", "viewing platform", "quarterdeck"]
+description = """
+I came up the stair into the middle of a summer morning in the harbour of Alexandria. The platform was made up as the quarterdeck of a man-of-war, holystoned planks, a bulwark and a brass-capped rail all round; and on every side, as far as the eye could reach, lay the blue harbour, the British ironclads firing, the white forts crumbling in smoke, the city burning under a hard Egyptian sky. Only after a moment did I see that the nearest wreckage, the sand and the beached boat below the rail, were real, and that somewhere among them the real things became paint; where, I could not tell. Overhead a vast canvas canopy hid the roof. A lean, sharp man in a frock coat stood by the rail with a notebook: Inspector Patterson. A small, dapper man in a tight blue reefer jacket stood apart, looking at nothing. In the middle of the platform the stair went down, and an iron ladder climbed the central pillar to the canopy.
+"""
+[rooms.platform.exits]
+down = { to = "passage", aliases = ["stair", "stairs", "passage", "out"] }
+up = { to = "velarium", aliases = ["ladder", "iron ladder", "canopy", "pillar", "gallery"] }
+
+[rooms.velarium]
+name = "The Limelight Gallery"
+aliases = ["limelight gallery", "gallery", "velarium", "canopy"]
+description = """
+A narrow iron gallery hung under the roof glass, above the canvas canopy, with a row of limelights on swivels pointing down through slits in the canvas at the painted forts. From the slits I could look down on the whole platform, and over the rail, the sand and the wreckage of the false foreground. A wiry little man in a leather apron was cleaning the lime-jets. The ladder went down the pillar.
+"""
+[rooms.velarium.exits]
+down = { to = "platform", aliases = ["ladder", "platform", "pillar"] }
+
+[rooms.machinery]
+name = "The Machinery Room"
+aliases = ["machinery room", "machinery", "under the platform"]
+description = """
+A low, hot, iron-smelling room under the platform, lit by a single jet. Against one wall stood the gas governor, a great iron drum with gauges and a long lever, that works the battens of lights all round the platform; across the room were the big leather smoke-bellows, worked by a treadle, and a row of staff lockers, the gasman's locker at the end. In the corner an iron ladder went up to a trap in the ceiling. A grey, quiet old man in a blue smock sat on a stool by the governor, and a small boy sat on the treadle of the bellows. A door led east to the passage.
+"""
+details = [
+  { when = "open:fosse_locker", text = "The gasman's locker stood open, its padlock broken on Patterson's order, and a constable stood by it." },
+]
+[rooms.machinery.exits]
+east = { to = "passage", aliases = ["passage", "door", "out"] }
+up = { to = "faux_terrain", aliases = ["ladder", "iron ladder", "trap", "trapdoor"] }
+
+[rooms.faux_terrain]
+name = "The False Foreground"
+aliases = ["false foreground", "faux terrain", "foreground", "sand"]
+description = """
+I came up through the trap into the painting itself: a waste of real sand, real shattered timbers, a real ship's boat drawn up on its side against the bulwark of the platform, a coil of rope, a dead palm, and twenty yards off the place where the sand became paint so cunningly that even here I could not see the join. The bulwark rose eight feet above me, with the rail on top of it; nobody on the platform could see down into this hollow behind the boat. The trap was in the sand at my feet.
+"""
+[rooms.faux_terrain.exits]
+down = { to = "machinery", aliases = ["trap", "ladder", "machinery room"] }
+
+[rooms.ring_passage]
+name = "Behind the Canvas"
+aliases = ["ring passage", "behind the canvas", "back of the canvas"]
+description = """
+A narrow, endless, curving passage between the back of the great canvas and the outer wall of the rotunda, lit by skylights. The canvas was a wall of grey linen, stiff with size, its seams sewn with twine, rising out of sight; on this side the Bombardment of Alexandria was only a smell of paint. A ladder went up to the painter's loft, and the studio door led back to the vestibule, to the southwest.
+"""
+[rooms.ring_passage.exits]
+southwest = { to = "vestibule", aliases = ["vestibule", "studio door", "door", "out"] }
+up = { to = "loft", aliases = ["ladder", "loft", "painter's loft"] }
+
+[rooms.loft]
+name = "The Painter's Loft"
+aliases = ["loft", "painter's loft", "studio"]
+description = """
+A long loft under the eaves, smelling of turpentine, with sketches pinned on every beam and a long table of paint pots, brushes and palette knives. A stout, bearded man in a velvet cap and a painter's blouse stood at the table, glaring at a sketch. The ladder went down.
+"""
+[rooms.loft.exits]
+down = { to = "ring_passage", aliases = ["ladder", "passage"] }
