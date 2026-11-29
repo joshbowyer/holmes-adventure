@@ -97,7 +97,7 @@ name = "cheque book"
 aliases = ["cheques", "stubs", "cheque stubs"]
 location = "roll_top"
 clue = "cheques"
-description = "Brayne's cheque book. The stubs in his own hand were for small sums: wages, brass, a foundry. Three, in a different and careful hand, were for twenty and thirty pounds, 'P.L., for materials'; and against one of them Brayne had pencilled a fierce question mark."
+description = "Brayne's cheque book. The stubs in his own hand were for small sums: wages, brass, a foundry. Three, in a different and careful hand, were for twenty and thirty pounds, 'P. Lisle, for materials'; and against one of them Brayne had pencilled a fierce question mark."
 
 # ================================================================ Baker Street and the Volunteer
 

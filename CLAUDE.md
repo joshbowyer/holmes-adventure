@@ -95,6 +95,10 @@ must never learn it outside the game.
     to a thing without a comma ("a table with a vase of roses and a doily") belongs to
     it and shares its description. This is an authoring rule, not something the code
     parses, since period prose uses commas for much besides lists.
+  - **Check initials and nicknames for accidental matches** (user, 2026-11-29: the Cab
+    Yard's cheque stubs "P.L." were read as "Potman Lofty"). Before using initials as a
+    clue, make sure no other person in the case fits them, counting nicknames and
+    trades; otherwise spell the name out.
   - **Don't lump different things under one item** (user, 2026-11-29: the Cab Yard's
     photograph answered with the bureau's text, and the office's desk, ledgers and
     books all gave one description). A thing named in a room that matters, or that a
