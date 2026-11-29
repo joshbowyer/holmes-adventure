@@ -30,11 +30,11 @@ text = '''"A copper a time, Watson. Cabmen shed them like horses shed shoes. HIN
 # ================================================================ the park-keeper
 
 [characters.pargeter]
-name = "the park-keeper"
+name = "Pargeter"
 aliases = ["park-keeper", "park keeper", "keeper", "pargeter", "man in a tall hat", "tall hat"]
 location = "hanover_gate"
 description = "Pargeter, the park-keeper: elderly, upright, in the brown coat and tall hat of the Royal Parks, with an old soldier's moustache."
-presence = "The park-keeper stood by in his tall hat."
+presence = "Pargeter, the park-keeper, stood by in his tall hat."
 unknown_topic = '''"Couldn't say, sir," said the keeper.'''
 unknown_show = '''The keeper looked at it. "Not park property, sir."'''
 
