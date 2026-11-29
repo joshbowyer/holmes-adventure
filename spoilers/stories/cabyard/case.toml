@@ -1,0 +1,619 @@
+[case]
+id = "cabyard"
+title = "The Cab Yard"
+year = 1886
+order = 140
+start = "hanover_gate"
+coin_name = "copper"
+coin_plural = "coppers"
+hint_intro = "I gave Holmes a copper. He flipped it, caught it, and looked at it as if it were a cab fare he disputed."
+hint_none = "\"You have every cab's night in your hands, Watson, and the book to measure it by,\" said Holmes. \"ACCUSE, when you are ready.\""
+hint_broke = "I had no copper about me. \"Cabmen shed them like horses shed shoes,\" said Holmes. \"Look.\""
+intro = """
+It was a wet November morning in 1886, and we had hardly finished breakfast when Lestrade's wire came.
+
+"Gentleman found beaten to death inside Regent's Park at Hanover Gate, robbed. Street roughs, I've no doubt. But he was an inventor of some contrivance for cabs, and there's talk. Come if you care to. Lestrade."
+
+"Talk," said Holmes, already on his feet. "There is always talk about cabs, Watson. It is the one subject on which every man in London is an expert and a liar. Come."
+"""
+intro_note = "[You begin at Hanover Gate. Dorset Square lies south; from it, Baker Street is south and the cab yard in Lisson Grove west. The cabs' figures must be added up by you: a register counts only the miles a cab runs with its flag down. Coppers found while exploring buy hints from Holmes with HINT.]"
+
+# ================================================================ clues
+
+[clues.found]
+text = "Lestrade's wire: a gentleman, an inventor of a contrivance for cabs, beaten to death and robbed inside Regent's Park at Hanover Gate. Lestrade says street roughs."
+
+[clues.holmes_case]
+text = "Holmes: Octavius Brayne, of Dorset Square, found at six by the park-keeper inside the railings at Hanover Gate, head beaten in, watch and purse gone. A hansom stood by the railings some while; he was dragged through the gap from the gravel. He rode a hansom every night. The cab yard is in Lisson Grove, west of Dorset Square."
+
+[clues.holmes_machine]
+text = "Holmes: Brayne's Patent Register counts the miles a cab runs while it is hired, and no others. The cabmen hate it. Four cabs at Hemsworth's yard have it fitted for a trial."
+
+[clues.les_case]
+text = "Lestrade: Brayne went out at 11:10 last night, as every night, for a cab ride with his machine. Found at six inside the railings at Hanover Gate. Lestrade has the four trial cabs roped off in the coach-house and their drivers in the drivers' room."
+
+[clues.surgeon]
+text = "The surgeon: three blows to the back and side of the head with something heavy, rounded and not large, a life-preserver or a loaded stick. Dead not long after eleven, before midnight. A cuff-link missing from the left cuff."
+
+[clues.les_cab9]
+text = "Lestrade has opened No. 9 to me."
+
+[clues.ruts]
+text = "At Hanover Gate: a hansom left the road and stood close by the railings; the near-side rut is nicked across at every turn of the wheel, as a cracked iron tyre leaves it."
+
+[clues.body_place]
+text = "At Hanover Gate: through a gap in the railings, where the body lay, a broad mark where something heavy was dragged from the gravel."
+
+[clues.venables]
+text = "Mrs Venables: every night this month Brayne went out at 11:10 to the Baker Street rank and took whichever of his trial cabs was first on the rank, riding an hour with the flag down; back by 12:30. Last night he went at 11:10 and never came back."
+
+[clues.report]
+text = "In Brayne's desk: his complaint to the Public Carriage Office that, by its register, the driver of No. 9, W. Tapsell, had three times charged for distances half as long again as he drove, and had threatened him. Tapsell's licence to be heard on Friday."
+
+[clues.patent_offer]
+text = "In Brayne's desk: the London General Company offers £5,000 for the patent outright, completion on the 15th. Brayne's pencil: 'Tell H. nothing till it's signed.'"
+
+[clues.cheques]
+text = "In Brayne's cheque book: three stubs in another hand, 'P.L., for materials', twenty and thirty pounds; Brayne has marked one with a question mark."
+
+[clues.lisle_story]
+text = "Mr Lisle, the clerk: Brayne had the London General's offer and told nobody; he meant to tell Hemsworth after. Lisle says he was at his lodgings in Kentish Town last night, alone."
+
+[clues.lisle_admits]
+text = "Mr Lisle, shown the cheque book: he took eighty pounds for his mother's doctor; Brayne found one stub on Saturday. Says he was in Kentish Town."
+
+[clues.fitt_registers]
+text = "Fitt: the register, sealed by Brayne, counts miles only while the flag is down (the cab hired). Fitt reads each one going out and coming in; each driver keeps a waybill of fares, time, from and to. Brayne compared them with the Distance Book; that is how he caught Tapsell."
+
+[clues.fitt_blot]
+text = "Fitt: No. 9's last reading was blotted by Tapsell's dripping cape: a 4, a half, and between them a 1 or a 7."
+
+[clues.fitt_night]
+text = "Fitt: the cabs went out between 6:00 and 6:20 and came in between 1:30 and 2:10, Hale first, Tapsell last. The governor went out at ten in Hale's cab."
+
+[clues.register_book]
+text = "The Register Book, Tuesday: No. 3 (Mudd) out 6:10 at 102, in 2:05 at 120¼. No. 7 (Pinnock) out 6:00 at 58½, in 1:55 at 65¼. No. 9 (Tapsell) out 6:15 at 26¾, in 2:10 at 4?½ (the middle figure 1 or 7). No. 12 (Hale) out 6:20 at 77, in 1:30 at 86½."
+
+[clues.distance_book]
+text = "The Cabman's Distance Book gives the miles between Lisson Grove, the Baker Street rank, Dorset Square, Hanover Gate, Paddington, Marble Arch, Oxford Circus, Euston, King's Cross, St John's Wood, Hammersmith, Piccadilly Circus (and Soho) and Charing Cross. (EXAMINE THE DISTANCE BOOK in the office to read the table.)"
+
+[clues.waybill3]
+text = "No. 3's waybill (Mudd): 7:00 Paddington to Charing Cross; 8:10 Charing Cross to Piccadilly Circus; 9:00 Piccadilly Circus to Euston; 10:15 Euston to Oxford Circus; 11:30 Marble Arch to Oxford Circus; then home."
+
+[clues.waybill7]
+text = "No. 7's waybill (Pinnock): 6:20 Baker St to Oxford Circus; 7:10 Oxford Circus to Piccadilly Circus; 8:00 Piccadilly Circus to Marble Arch; 9:30 Marble Arch to Baker St; 10:45 Baker St to Euston; 11:40 Euston to Baker St; 1:15 Baker St to Dorset Square; 1:40 Dorset Square to Lisson Grove."
+
+[clues.waybill9]
+text = "No. 9's waybill (Tapsell): 6:40 Paddington to Marble Arch; 7:30 Marble Arch to Oxford Circus; 8:15 Oxford Circus to Euston; 9:20 Euston to King's Cross; 10:05 King's Cross to Baker St; 10:40 to 12:30 on the rank, no fare; 12:40 Baker St to St John's Wood; 1:30 St John's Wood to Lisson Grove."
+
+[clues.waybill12]
+text = "No. 12's waybill (Hale): 7:00 Baker St to Marble Arch; 8:00 Marble Arch to Piccadilly Circus; 10:00 Lisson Grove to Greek St, Soho (the Governor); 11:30 Piccadilly Circus to Oxford Circus; 12:20 Oxford Circus to Baker St; 1:00 Baker St to Dorset Square."
+
+[clues.hemsworth_story]
+text = "Mr Hemsworth: at home last night, in bed by ten. 'Ask the missus.'"
+
+[clues.hemsworth_papers]
+text = "In Hemsworth's bureau: his agreement with Brayne, August: Hemsworth bears the cost of the trial for one fifth of whatever Brayne gets for the patent."
+
+[clues.hemsworth_admits]
+text = "Mr Hemsworth, shown Hale's card: he was at Cragg's gaming rooms in Greek Street, Soho, from ten till three, and lost forty pounds; twenty men will swear to him."
+
+[clues.tibb_wash]
+text = "Tibb: Tapsell came in last, at 2:10; his grey mare was blowing as if worked hard. Tapsell gave him sixpence to sluice No. 9 out inside with carbolic, 'a drunk was sick in her'."
+
+[clues.tyre]
+text = "Tibb: No. 9's near-side tyre cracked last month and is held with a clip; on soft ground it leaves a nick at every turn of the wheel."
+
+[clues.duchess]
+text = "In the stables: Duchess, No. 9's mare, is the only grey in Hemsworth's yard."
+
+[clues.tapsell_story]
+text = "Tapsell: set down a fare at the Volunteer at 10:40 and put his cab on the rank; in the Volunteer from eleven till 12:30; then a fare to St John's Wood, and home."
+
+[clues.tapsell_brayne]
+text = "Tapsell: Brayne set his clock on No. 9 and took it to the Carriage Office; Tapsell's licence is to be heard on Friday. 'I'm not sorry he's dead.'"
+
+[clues.mudd_story]
+text = "Mudd: last fare Marble Arch to Oxford Circus at 11:30, then home, in at 2:05. 'Slow horse.'"
+
+[clues.mudd_admits]
+text = "Mudd, shown his card against the Register Book: after his last fare he drove Polly Briggs, of the Rose at Oxford Circus, home to Hammersmith for nothing, flag down from habit: Oxford Circus at twelve, Hammersmith by one, home by two."
+
+[clues.pinnock_story]
+text = "Pinnock: a fare to Euston at 10:45 and back from Euston at 11:40, then the rank, then home."
+
+[clues.pinnock_admits]
+text = "Pinnock, shown his card against the Register Book: he was asleep in his cab on the rank from 10:30 till one and wrote in the Euston fares. Waking once, about 11:20 by the Volunteer clock, he saw a hansom with a grey pull off the head of the rank with a fare, a man in a white hat on the box."
+
+[clues.hale_story]
+text = "Hale: honest fares, all on his card; at ten he took the governor to Greek Street, Soho, as most Tuesdays. On the rank about 12:30, a cab short at the head of it."
+
+[clues.gurney]
+text = "Mrs Gurney: Tapsell came into the Volunteer at eleven by her clock and sat in his corner by the back door till 12:30. 'Mind, it was a busy night.'"
+
+[clues.lofty_story]
+text = "Lofty, the potman: says he never saw anything; he was out in the yard with the barrels."
+
+[clues.lofty_admits]
+text = "Lofty, shown Brayne's cuff-link: Tapsell went out of the back door at 11:15 and off through the gate to the mews, and came back the same way at about 11:58, sweating, and gave Lofty a shilling to say he never saw him."
+
+[clues.cufflink]
+text = "In the crack at the foot of the seat in No. 9, missed by the sluicing: a gold cuff-link engraved O.B., the fellow of the one on the dead man's right cuff."
+
+[clues.whip]
+text = "In the socket of No. 9: Tapsell's whip, its butt loaded with lead, the leather split, and dark matter and short grey hairs in the split and binding."
+
+# ================================================================ actions
+
+[[actions]]
+id = "cab9_shut"
+verb = ["open", "use", "force"]
+target = "cab9"
+when = "!open:cab9"
+text = "The constable put his hand on the strap. \"Inspector's orders, sir. Nobody touches No. 9 till he says.\""
+
+[verbs]
+force = ["force", "prise", "unstrap"]
+
+# ================================================================ hints
+
+[[hints]]
+id = "holmes"
+done = ["clue:holmes_case", "clue:holmes_machine"]
+texts = [ "\"Hear me first, Watson; I have been on my knees here an hour.\"" ]
+
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "At Hanover Gate, TALK TO HOLMES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:holmes_machine"
+text = "Ask Holmes ABOUT THE MACHINE."
+
+[[hints]]
+id = "gate"
+done = ["clue:ruts", "clue:body_place"]
+texts = [ "\"The gravel at your feet, Watson, and the railings.\"" ]
+
+[[hints.parts]]
+done = "clue:ruts"
+text = "At Hanover Gate, EXAMINE THE GRAVEL."
+
+[[hints.parts]]
+done = "clue:body_place"
+text = "At Hanover Gate, EXAMINE THE RAILINGS."
+
+[[hints]]
+id = "lodging"
+done = ["clue:venables", "clue:report", "clue:patent_offer", "clue:cheques", "clue:lisle_story"]
+texts = [ "\"Where he lived, Watson: his habits, and his papers.\"" ]
+
+[[hints.parts]]
+done = "clue:venables"
+text = "SOUTH to Dorset Square, EAST into No. 11, TALK TO THE WIDOW and ASK MRS VENABLES ABOUT HIS HABITS."
+
+[[hints.parts]]
+done = "clue:lisle_story"
+text = "UP to Brayne's rooms, TALK TO THE ANXIOUS YOUNG MAN and ASK LISLE ABOUT MR BRAYNE."
+
+[[hints.parts]]
+done = "clue:report"
+text = "In Brayne's rooms, EXAMINE THE ROLL-TOP DESK, TAKE THE DRAFT LETTER and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:patent_offer"
+text = "From the desk, TAKE THE COMPANY'S LETTER and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:cheques"
+text = "From the desk, TAKE THE CHEQUE BOOK and EXAMINE it."
+
+[[hints]]
+id = "lestrade"
+done = ["clue:les_case", "clue:surgeon"]
+texts = [ "\"Lestrade has the cabs and the surgeon. Hear him.\"" ]
+
+[[hints.parts]]
+done = "clue:les_case"
+text = "From Dorset Square go WEST to Lisson Grove and NORTH into the yard; TALK TO LESTRADE and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:surgeon"
+text = "Ask Lestrade ABOUT THE SURGEON."
+
+[[hints]]
+id = "office"
+done = ["clue:fitt_registers", "clue:fitt_blot", "clue:fitt_night", "clue:register_book", "clue:distance_book"]
+texts = [ "\"The machine kept its own books, Watson, and somebody wrote them down. Go to the office.\"" ]
+
+[[hints.parts]]
+done = "clue:fitt_registers"
+text = "In the office (WEST of the yard), TALK TO THE OLD MAN and ASK FITT ABOUT THE REGISTERS."
+
+[[hints.parts]]
+done = "clue:fitt_blot"
+text = "Ask Fitt ABOUT MY BOOK."
+
+[[hints.parts]]
+done = "clue:fitt_night"
+text = "Ask Fitt ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:register_book"
+text = "In the office, EXAMINE THE REGISTER BOOK."
+
+[[hints.parts]]
+done = "clue:distance_book"
+text = "In the office, EXAMINE THE DISTANCE BOOK."
+
+[[hints]]
+id = "waybills"
+done = ["clue:waybill3", "clue:waybill7", "clue:waybill9", "clue:waybill12"]
+texts = [ "\"Every driver kept a card of his fares. All four, Watson.\"" ]
+
+[[hints.parts]]
+done = ["clue:waybill3", "clue:waybill7", "clue:waybill9", "clue:waybill12"]
+text = "In the office, EXAMINE THE SPIKE OF CARDS, then TAKE and EXAMINE each waybill: the WAYBILL OF NO. 3, NO. 7, NO. 9 and NO. 12."
+
+[[hints]]
+id = "drivers"
+done = ["clue:tapsell_story", "clue:tapsell_brayne", "clue:mudd_story", "clue:pinnock_story", "clue:hale_story"]
+texts = [ "\"Four drivers are sitting in that room waiting to lie to you, Watson. Let them.\"" ]
+
+[[hints.parts]]
+done = "clue:tapsell_story"
+text = "In the drivers' room (NORTHEAST of the yard), TALK TO THE SULLEN MAN and ASK TAPSELL ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:tapsell_brayne"
+text = "Ask Tapsell ABOUT BRAYNE."
+
+[[hints.parts]]
+done = "clue:mudd_story"
+text = "TALK TO THE COCKY ONE and ASK MUDD ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:pinnock_story"
+text = "TALK TO THE SLEEPY ONE and ASK PINNOCK ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:hale_story"
+text = "TALK TO THE WHITE-WHISKERED ONE and ASK HALE ABOUT LAST NIGHT."
+
+[[hints]]
+id = "stables"
+done = ["clue:tibb_wash", "clue:tyre", "clue:duchess"]
+texts = [ "\"The man who looks after the horses sees more than the men who drive them.\"" ]
+
+[[hints.parts]]
+done = "clue:tibb_wash"
+text = "In the stables (NORTH of the yard), TALK TO THE BOW-LEGGED MAN and ASK TIBB ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:tyre"
+text = "Ask Tibb ABOUT THE CABS."
+
+[[hints.parts]]
+done = "clue:duchess"
+text = "In the stables, EXAMINE THE STALLS."
+
+[[hints]]
+id = "proprietor"
+done = ["clue:hemsworth_story", "clue:hemsworth_papers"]
+texts = [ "\"The proprietor, Watson. He had money in this machine.\"" ]
+
+[[hints.parts]]
+done = "clue:hemsworth_story"
+text = "In the proprietor's house (NORTHWEST of the yard), TALK TO THE RED-FACED MAN and ASK HEMSWORTH ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:hemsworth_papers"
+text = "In the parlour, EXAMINE THE BUREAU."
+
+[[hints]]
+id = "volunteer"
+when = "clue:tapsell_story"
+done = ["clue:gurney", "clue:lofty_story"]
+texts = [ "\"Tapsell says he was in the Volunteer. Go and ask the Volunteer.\"" ]
+
+[[hints.parts]]
+done = "clue:gurney"
+text = "In Baker Street (SOUTH of Dorset Square), go WEST into the Volunteer, TALK TO THE LANDLADY and ASK MRS GURNEY ABOUT WALT TAPSELL."
+
+[[hints.parts]]
+done = "clue:lofty_story"
+text = "Go WEST through the back door into the yard behind, TALK TO THE POTMAN and ASK LOFTY ABOUT LAST NIGHT."
+
+[[hints]]
+id = "sums"
+when = ["clue:register_book", "clue:distance_book", "clue:waybill3", "clue:waybill7", "clue:waybill9", "clue:waybill12"]
+done = ["clue:mudd_admits", "clue:pinnock_admits", "clue:hemsworth_admits"]
+texts = [
+  "\"Add them up, Watson. For each cab, the register's miles in, less its miles out, are the miles it ran hired. The book tells you the miles of every fare on its driver's card. Where the two do not agree, somebody has driven a fare he has not owned to, or owned to one he never drove.\"",
+  "\"Show each man whose figures do not agree his own card. And the governor's night is on one of them.\"",
+]
+
+[[hints.parts]]
+done = "clue:mudd_admits"
+text = "In the drivers' room, SHOW THE WAYBILL OF NO. 3 TO MUDD."
+
+[[hints.parts]]
+done = "clue:pinnock_admits"
+text = "In the drivers' room, SHOW THE WAYBILL OF NO. 7 TO PINNOCK."
+
+[[hints.parts]]
+done = "clue:hemsworth_admits"
+text = "In the parlour, SHOW THE WAYBILL OF NO. 12 TO HEMSWORTH."
+
+[[hints]]
+id = "cab9"
+when = ["clue:ruts", "clue:tyre", "clue:register_book", "clue:waybill9"]
+done = "open:cab9"
+texts = [
+  "\"A cab with a cracked tyre stood by those railings, Watson, and one cab's register ran miles its driver says he sat still for. Lestrade asked you which cab, and how you know.\"",
+  "\"In the yard, SHOW THE WAYBILL OF NO. 9 TO LESTRADE.\"",
+]
+
+[[hints]]
+id = "inside9"
+when = "open:cab9"
+done = ["clue:cufflink", "clue:whip"]
+texts = [ "\"No. 9 is open to you. Look inside, Watson, everywhere the sluicing did not reach.\"" ]
+
+[[hints.parts]]
+done = "clue:cufflink"
+text = "In the coach-house, EXAMINE NO. 9, TAKE THE CUFF-LINK and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:whip"
+text = "In the coach-house, TAKE THE WHIP from No. 9 and EXAMINE it."
+
+[[hints]]
+id = "lofty"
+when = "clue:cufflink"
+done = "clue:lofty_admits"
+texts = [
+  "\"The potman says he saw nothing, and looks away when he says it. Show him what you found in No. 9.\"",
+  "\"In the yard behind the Volunteer, SHOW THE CUFF-LINK TO LOFTY.\"",
+]
+
+[[hints]]
+id = "lisle"
+when = "clue:cheques"
+done = "clue:lisle_admits"
+texts = [
+  "\"Somebody else's hand is in Brayne's cheque book, Watson. Whose hand is always in his papers?\"",
+  "\"In Brayne's rooms, SHOW THE CHEQUE BOOK TO LISLE.\"",
+]
+
+[[hints]]
+id = "reckoning"
+texts = [
+  "\"No. 3 ran seven miles and three quarters it does not own to: Oxford Circus to Hammersmith, as Mudd says. No. 7 ran four miles less than its card: the Euston fares, never driven. No. 12 agrees to the quarter. No. 9 ran either two and a half or eight and a half miles it does not own to, while it sat 'on the rank'. Which of those is a ride from the rank to Hanover Gate and back?\"",
+  "\"Brayne took the first trial cab on the Baker Street rank at twenty past eleven: a hansom with a grey, the only grey in the yard, a man in a white hat on the box. The rank to Hanover Gate is a mile and a quarter. Tapsell went out of the Volunteer's back door at a quarter past eleven and came back at two minutes to twelve.\"",
+  "\"Tapsell drove Brayne from the rank into the park, beat him with the loaded butt of his whip, dragged him through the railings, and drove back with the flag still down, forgetting the clock that had already cost him his licence. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "accuse"
+intro = "I found Holmes in the foreman's office, with Lestrade, turning over the drivers' cards. \"Well, Watson?\" said he. \"You have been doing sums. What do they come to?\""
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Octavius Brayne?"
+options = [
+  { id = "roughs", label = "Street roughs, as Lestrade says" },
+  { id = "tapsell", label = "Walt Tapsell", when = "met:tapsell" },
+  { id = "mudd", label = "Bert Mudd", when = "met:mudd" },
+  { id = "pinnock", label = "Charlie Pinnock", when = "met:pinnock" },
+  { id = "hale", label = "Ruben Hale", when = "met:hale" },
+  { id = "hemsworth", label = "Mr Hemsworth", when = "met:hemsworth" },
+  { id = "lisle", label = "Mr Lisle", when = "met:lisle" },
+]
+
+[[final.questions]]
+id = "cab"
+prompt = "Which cab took him to Hanover Gate?"
+options = [
+  { id = "street", label = "A cab off the street, none of Hemsworth's" },
+  { id = "no3", label = "Mudd's cab, No. 3", when = "clue:register_book" },
+  { id = "no7", label = "Pinnock's cab, No. 7", when = "clue:register_book" },
+  { id = "no9", label = "Tapsell's cab, No. 9", when = "clue:register_book" },
+  { id = "no12", label = "Hale's cab, No. 12", when = "clue:register_book" },
+]
+
+[[final.questions]]
+id = "taken"
+prompt = "Where did he take the cab?"
+options = [
+  { id = "door", label = "At his own door in Dorset Square" },
+  { id = "rank", label = "At the head of the Baker Street rank", when = "clue:venables" },
+  { id = "oxford", label = "At Oxford Circus", when = "clue:waybill3" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why was he killed?"
+options = [
+  { id = "robbery", label = "For his watch and purse" },
+  { id = "patent", label = "To stop the sale of the patent over Hemsworth's head", when = "clue:patent_offer" },
+  { id = "cheques", label = "Because he had found out the clerk's cheques", when = "clue:cheques" },
+  { id = "licence", label = "Because he had reported Tapsell to the Carriage Office, and his licence was to be heard on Friday", when = "clue:report|clue:tapsell_brayne" },
+]
+
+[[final.questions]]
+id = "mudd"
+prompt = "What were the miles on No. 3's register that Mudd's card does not own to?"
+options = [
+  { id = "error", label = "An error in the register" },
+  { id = "brayne", label = "Brayne's last ride", when = "clue:register_book" },
+  { id = "polly", label = "A young lady driven home to Hammersmith for nothing", when = "clue:mudd_admits" },
+]
+
+[[final.questions]]
+id = "pinnock"
+prompt = "Why does No. 7's card come to more miles than its register?"
+options = [
+  { id = "faulty", label = "The register is faulty" },
+  { id = "flag", label = "Pinnock drove Brayne with the flag up", when = "clue:register_book" },
+  { id = "asleep", label = "Pinnock was asleep on the rank and wrote in fares he never drove", when = "clue:pinnock_admits" },
+]
+
+[[final.questions]]
+id = "hemsworth"
+prompt = "Where was Mr Hemsworth that night?"
+options = [
+  { id = "home", label = "At home in bed, as he says" },
+  { id = "park", label = "In the park, at Hanover Gate", when = "met:hemsworth" },
+  { id = "soho", label = "At the gaming tables in Greek Street, Soho", when = "clue:waybill12|clue:hale_story|clue:hemsworth_admits" },
+]
+
+[final.solution]
+who = "tapsell"
+cab = "no9"
+taken = "rank"
+why = "licence"
+mudd = "polly"
+pinnock = "asleep"
+hemsworth = "soho"
+
+[[final.wrong]]
+answers = { who = "roughs" }
+ending = "roughs"
+
+[[final.wrong]]
+answers = { who = "mudd" }
+ending = "mudd_taken"
+
+[[final.wrong]]
+answers = { who = "pinnock" }
+ending = "pinnock_taken"
+
+[[final.wrong]]
+answers = { who = "hale" }
+ending = "hale_taken"
+
+[[final.wrong]]
+answers = { who = "hemsworth" }
+ending = "hemsworth_taken"
+
+[[final.wrong]]
+answers = { who = "lisle" }
+ending = "lisle_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "Flag Down"
+text = """
+"The registers first," said I. "Each counts only the miles its cab runs hired, and Fitt read every one going out and coming in; each driver wrote his fares on his card; and the Distance Book gives every fare its miles. No. 12 agrees to the quarter-mile. No. 7 ran four miles less than its card: the two Euston fares were never driven, because Pinnock was asleep on the rank. No. 3 ran seven and three quarters more than its card, and that is Oxford Circus to Hammersmith to the quarter, which is where Mudd drove a young lady after midnight.
+
+"And No. 9, which Tapsell says sat on the rank from twenty to eleven till half past twelve, ran either two and a half miles or eight and a half that his card does not own to, according as Fitt's blot is a 1 or a 7. Eight and a half is no journey out from the rank and back. Two and a half is the rank to Hanover Gate, and back again, exactly. Brayne took the first trial cab on the Baker Street rank at twenty past eleven, as he did every night, with the flag down, as he did every night. Pinnock saw it go: a hansom with a grey, the only grey in Hemsworth's yard, and a man in a white hat on the box. Its cracked tyre printed itself on the gravel at Hanover Gate. Brayne's cuff-link lay in its floor where Tibb's carbolic did not reach, and the loaded butt of Tapsell's whip is split and stained.
+
+"Tapsell went out of the Volunteer's back door at a quarter past eleven and came back at two minutes to twelve, and paid the potman a shilling to forget it. He killed Brayne for reporting him to the Carriage Office; and he drove back to the rank with the flag still down, and so the clock that cost him his licence told us where he had been."
+
+Holmes nodded slowly.
+
+"The one witness in London that cannot be bribed with a shilling, Watson," said he, "and he forgot it was there."
+
+Tapsell was hanged at Newgate in January. The London General bought the patent from Brayne's executors, and Hemsworth got his fifth, and lost it at Cragg's within the year. Polly Briggs, I am glad to say, was never called.
+"""
+
+[endings.wrong_tale]
+title = "Short Measure"
+text = """
+I gave my answer, and Holmes heard me out, turning a waybill over in his fingers.
+
+"Your man, Watson, and the wrong sums," said he. "A good counsel will add them up for the jury, and the jury will find that your cab was somewhere else." So it proved. The prosecution failed, and Lestrade's street roughs were never found, because they did not exist.
+"""
+
+[endings.roughs]
+title = "Persons Unknown"
+text = """
+"Roughs," I said. "Lestrade is right."
+
+"Roughs who came in a hansom, and waited by the railings for it to bring them a victim," said Holmes. But the coroner's jury agreed with Lestrade. Tapsell lost his licence on the Friday after all, on Brayne's evidence read out by the Registrar, and was driving a coal-cart in Bermondsey the next week, a free man.
+"""
+
+[endings.mudd_taken]
+title = "Hammersmith"
+text = """
+"Mudd," I said. "Seven miles and three quarters he cannot account for."
+
+"He can account for them, Watson, to the quarter-mile, if you ask him nicely," said Holmes. "Oxford Circus to Hammersmith." Mudd was charged, and Polly Briggs came forward to save him, and his wife left him. The case was never closed.
+"""
+
+[endings.pinnock_taken]
+title = "Asleep on the Rank"
+text = """
+"Pinnock," I said. "He wrote fares he never drove, at the very hour."
+
+"Because he was asleep in his cab, with his mouth open, a hundred yards from the Volunteer," said Holmes. Pinnock was charged, and discharged, and lost his cab. The case was never closed.
+"""
+
+[endings.hale_taken]
+title = "The Old Hand"
+text = """
+"Hale," I said.
+
+"Whose figures agree to the quarter-mile," said Holmes, "and who was driving his master to the card-tables." Hale was released the same day. The case was never closed.
+"""
+
+[endings.hemsworth_taken]
+title = "The Governor"
+text = """
+"Hemsworth," I said. "Brayne was selling the patent over his head, and Hemsworth lied about where he was."
+
+"He lied because he was at Cragg's in Greek Street losing forty pounds," said Holmes, "in front of twenty witnesses." Hemsworth was charged and released, and his wife has never forgiven him. The case was never closed.
+"""
+
+[endings.lisle_taken]
+title = "The Clerk"
+text = """
+"Lisle," I said. "He was robbing his master, and his master had found him out."
+
+"Of eighty pounds, by cheque, which is not a thing a man murders over in a hansom," said Holmes. Lisle was charged with the cheques, and served six months, and the murder was never brought home to anyone.
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "talk to holmes", "ask holmes about the case", "ask holmes about the machine",
+  "examine gravel", "examine railings", "take copper",
+  "s", "examine garden", "take copper",
+  "e", "talk to widow", "ask mrs venables about his habits", "ask mrs venables about last night", "examine hat-stand", "take copper",
+  "up", "talk to anxious young man", "ask lisle about mr brayne", "ask lisle about last night",
+  "examine roll-top desk", "take draft letter", "examine draft letter", "take company's letter",
+  "examine company's letter", "take cheque book", "examine cheque book", "show cheque book to lisle", "down", "w",
+  "s", "examine cabmen's shelter", "take copper",
+  "w", "talk to landlady", "ask mrs gurney about walt tapsell", "examine clock",
+  "w", "talk to potman", "ask lofty about last night", "examine barrels", "take copper", "e", "e",
+  "n", "w", "n", "talk to lestrade", "ask lestrade about the case", "ask lestrade about the surgeon",
+  "examine trough", "take copper",
+  "w", "talk to old man", "ask fitt about the registers", "ask fitt about my book", "ask fitt about last night",
+  "examine register book", "examine distance book", "examine spike of cards",
+  "take waybill of no. 3", "examine waybill of no. 3", "take waybill of no. 7", "examine waybill of no. 7",
+  "take waybill of no. 9", "examine waybill of no. 9", "take waybill of no. 12", "examine waybill of no. 12", "e",
+  "n", "talk to bow-legged man", "ask tibb about last night", "ask tibb about the cabs", "examine stalls",
+  "examine manger", "take copper", "s",
+  "ne", "talk to sullen man", "ask tapsell about last night", "ask tapsell about brayne",
+  "talk to cocky one", "ask mudd about last night", "show waybill of no. 3 to mudd",
+  "talk to sleepy one", "ask pinnock about last night", "show waybill of no. 7 to pinnock",
+  "talk to white-whiskered one", "ask hale about last night", "examine mantel", "take copper", "sw",
+  "nw", "talk to red-faced man", "ask hemsworth about last night", "ask hemsworth about the trial",
+  "examine bureau", "show waybill of no. 12 to hemsworth", "se",
+  "e", "examine no. 3", "examine no. 7", "examine no. 12", "examine no. 9", "w",
+  "show waybill of no. 9 to lestrade",
+  "e", "examine no. 9", "take cuff-link", "examine cuff-link", "take whip", "examine whip", "w",
+  "s", "e", "s", "w", "w", "show cuff-link to lofty",
+  "hint", "y", "hint", "y",
+  "accuse", "tapsell", "tapsell's cab", "rank", "carriage office", "hammersmith", "asleep", "soho", "y",
+]
+wrong_path = [
+  "accuse", "roughs", "off the street", "own door", "watch and purse", "error", "faulty", "in bed", "y", "",
+]

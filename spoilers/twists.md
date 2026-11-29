@@ -22,6 +22,7 @@ turns it. Never tell the user which cases these are. Space them irregularly.
 | chess | no | Gilchrist suspicious from the start (feud, same house) and guilty, for a motive hidden in the Black-to-play studies (spent match stakes); doubt from two plots never carried out (bought match, elopement) whose plotters lie about Saturday |
 | rocklight | no | Kit Spargo framed (knife, rum, forged 2:00 entry); Lathom in the field from the start (Thursday quarrel, bandaged hand, out of the hut) and guilty; doubt source = frame-up plus two honest men with small secrets (Bevan's oil, Hockin's silence) |
 | panorama | **YES** | five platform guests each with a motive against the Captain; Fosse the gasman, "at his post" below with no connection to him, did it, and killed the wrong man; lynchpin = the Captain at Fairbrass's mark in Fairbrass's cloak (swap at 9:05) |
+| cabyard | no | Tapsell (reported by Brayne, licence hearing Friday) in the field from the start and guilty; doubt from three cabs whose figures are wrong for small sins (Mudd's sweetheart, Pinnock asleep, Hemsworth gambling); proof by the register arithmetic, tyre ruts, cuff-link, potman |
 
 For later cases, decide when writing the bible and record it here and in the bible.
 Sketch for a twist case: the suspect the evidence points at has motive, means, a broken

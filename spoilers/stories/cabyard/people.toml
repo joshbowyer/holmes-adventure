@@ -1,0 +1,335 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "hanover_gate"
+confidant = true
+description = "Holmes, on his knees in the wet gravel, his lens to his eye and his coat-tails in a puddle."
+presence = "Holmes was on his knees in the gravel."
+unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
+unknown_show = '''Holmes glanced at it. "Yes. And what does it tell you?"'''
+
+[[characters.holmes.greeting]]
+text = '''"Watson! Mind the ruts. Ask me about the case, if you want it short; or about the machine, for this is a murder about a machine; or about coppers, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "what happened", "brayne"]
+text = '''"Mr Octavius Brayne, inventor, of Dorset Square, was found at six this morning by the park-keeper, inside these railings, with his head beaten in and his watch and purse gone. Lestrade says roughs. But a hansom stood here, close to the railings, and stood some while, and he was dragged through the gap from the gravel. And Mr Brayne, Watson, rode a hansom every night of his life lately, for a reason that Lestrade has not yet thought interesting. The cabs are at a yard in Lisson Grove, west of Dorset Square."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.machine]]
+aliases = ["the machine", "machine", "register", "registers", "patent"]
+text = '''"Brayne's Patent Register: a dial under a cab's floor that counts the miles the cab runs while it is hired, and no others. Every cabman in London charges by the mile and nobody can prove what a mile is; this would prove it. The cabmen hate it as a pickpocket hates gaslight. Four of them have been driving with it fitted, for a trial, at Hemsworth's yard. A machine that tells the truth about distance, Watson, in a trade of the most accomplished liars in London. I should very much like to see what it says about last night."'''
+effects = ["clue:holmes_machine"]
+
+[[characters.holmes.topics.coins]]
+aliases = ["coppers", "copper", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"A copper a time, Watson. Cabmen shed them like horses shed shoes. HINT, when you want me."'''
+
+# ================================================================ Lestrade
+
+[characters.lestrade]
+name = "Inspector Lestrade"
+aliases = ["lestrade", "inspector", "inspector lestrade", "ferret", "police"]
+location = "yard"
+confidant = true
+description = "Inspector Lestrade: small, sallow, rat-faced and dark-eyed, as sharp as a terrier and about as imaginative."
+presence = "Lestrade stood in the middle of the yard."
+unknown_topic = '''"Can't help you there, Doctor," said Lestrade.'''
+unknown_show = '''Lestrade looked at it. "Well? What of it?"'''
+
+[[characters.lestrade.greeting]]
+text = '''"Dr Watson. Come to see Mr Holmes make a mystery out of a street robbery? Ask me about the case, then, and the surgeon. And you'll see I've the four trial cabs roped off in the coach-house, for form's sake; nobody touches them till I say so, and I'll not say so on a fancy."'''
+
+[[characters.lestrade.topics.case]]
+aliases = ["the case", "case", "robbery", "street robbery"]
+text = '''"Brayne went out from his lodging at ten past eleven last night, as he did every night, to take a cab ride and look at his machine working. He was found at six in the park, inside the railings at Hanover Gate, head beaten in, watch and purse gone. Roughs, Doctor. The park's full of 'em at night. But since he spent his nights in Hemsworth's cabs, I've had the four cabs with his machine on them run into the coach-house, and their drivers sat in the drivers' room, until I've had a word with all of 'em."'''
+effects = ["clue:les_case"]
+
+[[characters.lestrade.topics.surgeon]]
+aliases = ["the surgeon", "surgeon", "wounds", "body"]
+text = '''"Three blows to the back and side of the head, any one enough, from something heavy and rounded, not big: the surgeon says a life-preserver, or a loaded stick. Dead before midnight, he thinks; not long after eleven. A cuff-link missing from his left cuff; the right one's there."'''
+effects = ["clue:surgeon"]
+
+[[characters.lestrade.topics.cabs]]
+aliases = ["the cabs", "cabs", "cab", "no. 9", "cab no. 9", "the four trial cabs", "trial cabs", "coach-house", "coach house", "tapsell", "nobody touches them", "touch them"]
+when = ["clue:ruts", "clue:tyre", "clue:register_book", "clue:waybill9", "!open:cab9"]
+text = '''I told him: the ruts at Hanover Gate, nicked at every turn of the wheel, and No. 9's cracked tyre; and No. 9's register, whose figures and its driver's waybill did not agree for the hour he says he sat on the rank. Lestrade chewed his lip a long while over the book and the card. "Tapsell," he said. He went across to the coach-house himself. "Let the Doctor look at No. 9," he told the constable. "Everything in it."'''
+effects = ["open:cab9", "clue:les_cab9"]
+
+[[characters.lestrade.topics.cabs]]
+when = "open:cab9"
+text = '''"No. 9 is open to you, Doctor. Go and look."'''
+
+[[characters.lestrade.topics.cabs]]
+text = '''"Turn out the cabs? Which one, and why? Show me one of them was at Hanover Gate last night, and how you know, and I'll have it opened up for you."'''
+
+[[characters.lestrade.shows.waybill9]]
+when = ["clue:ruts", "clue:tyre", "clue:register_book", "!open:cab9"]
+text = '''I showed him Tapsell's waybill, "on the rank, no fare" from 10:40 to 12:30, and the Register Book, and told him of the ruts at Hanover Gate, nicked at every turn of the wheel, and No. 9's cracked tyre. Lestrade read the card twice, and the book, and chewed his lip. "Tapsell," he said. He went across to the coach-house himself. "Let the Doctor look at No. 9," he told the constable. "Everything in it."'''
+effects = ["open:cab9", "clue:les_cab9"]
+
+[[characters.lestrade.shows.waybill9]]
+text = '''Lestrade glanced at the card. "A cabman's waybill. He sat on the rank. So?"'''
+
+# ================================================================ Fitt
+
+[characters.fitt]
+name = "Fitt"
+aliases = ["fitt", "jonah fitt", "foreman", "old man", "grey man", "deliberate old man"]
+location = "office"
+description = "Jonah Fitt, the yard foreman: grey, slow, deliberate, in steel spectacles, who had kept Hemsworth's books for twenty years and trusted figures more than men."
+presence = "Fitt sat at the high desk."
+unknown_topic = '''"I couldn't say, sir," said Fitt.'''
+unknown_show = '''Fitt peered at it. "Not in my books, sir."'''
+
+[[characters.fitt.greeting]]
+text = '''"Jonah Fitt, sir, foreman. You'll want the registers, I expect, and how they work; or my book, where I put down what they read; or last night. My figures are at your service."'''
+
+[[characters.fitt.topics.registers]]
+aliases = ["the registers", "registers", "register", "how they work", "machine", "flag"]
+text = '''"A dial under the floor, sealed with Mr Brayne's lead seal, that only he could open. It counts the miles only while the cab's flag is down: that's while she's hired. Flag up, cruising for a fare or going home, she counts nothing. I read every one going out and coming in, and the men keep a waybill of their fares for the trial: time, from, to. Mr Brayne compared 'em of a morning with the Distance Book there; it's how he caught Tapsell."'''
+effects = ["clue:fitt_registers"]
+
+[[characters.fitt.topics.book]]
+aliases = ["my book", "book", "register book", "blot", "smudge", "the blot"]
+text = '''"My book, sir, there on the desk. That blot on No. 9's figure: Tapsell come in last, at ten past two, in the rain, and his cape dripped on the page while I was writing, and I rubbed it with my thumb. A 4 and a half I'm sure of. Whether the middle figure's a 1 or a 7 I'd not swear, at my age."'''
+effects = ["clue:fitt_blot"]
+
+[[characters.fitt.topics.night]]
+aliases = ["last night", "night", "tuesday"]
+text = '''"Out they went, sir, between six and twenty past; back they came between half past one and ten past two, Hale first and Tapsell last. Nothing out of the common. The governor went out at ten in Hale's cab; he often does."'''
+effects = ["clue:fitt_night"]
+
+# ================================================================ Hemsworth
+
+[characters.hemsworth]
+name = "Mr Hemsworth"
+aliases = ["hemsworth", "mr hemsworth", "barnaby hemsworth", "governor", "burly man", "red-faced man", "proprietor"]
+location = "parlour"
+description = "Mr Barnaby Hemsworth, cab proprietor: burly, red-faced, loud, an old cabman himself who had bought his first hansom with his own savings and now owned forty."
+presence = "Mr Hemsworth stood with his back to the fire."
+unknown_topic = '''"No idea," said Hemsworth.'''
+unknown_show = '''Hemsworth glanced at it. "What's that to me?"'''
+
+[[characters.hemsworth.greeting]]
+text = '''"Doctor. Bad business. Bad for the trade. You'll want to know where I was last night, I suppose, the way Lestrade did; and about the trial, and what poor Brayne and I had between us. Ask away."'''
+
+[[characters.hemsworth.topics.night]]
+aliases = ["last night", "night", "where i was", "where you were"]
+text = '''"Here, at home. In bed by ten. Ask the missus." He looked at the fire.'''
+effects = ["clue:hemsworth_story"]
+
+[[characters.hemsworth.topics.trial]]
+aliases = ["the trial", "trial", "brayne", "poor brayne", "what we had between us", "patent", "share"]
+text = '''"I fitted four of my cabs at my own cost, on his word I'd have a fifth of whatever he got for the patent. A fair bargain. I never heard he'd an offer, if that's what you're after." His eyes slid away.'''
+
+[[characters.hemsworth.shows.waybill12]]
+text = '''I showed him the ten o'clock fare on Hale's card: "Lisson Grove to Greek St, Soho (the Governor)." He went redder still, and then laughed, not happily. "All right. Not in bed. At Cragg's rooms in Greek Street, at the tables, till three in the morning, and lost forty pounds, and the missus thinks I'm a reformed man. Hale took me and I walked home. There's twenty men will swear to me in Greek Street, Doctor, if you don't tell 'em why you're asking."'''
+effects = ["clue:hemsworth_admits"]
+
+# ================================================================ Tibb
+
+[characters.tibb]
+name = "Tibb"
+aliases = ["tibb", "horse-keeper", "horsekeeper", "bandy man", "bow-legged man", "short man"]
+location = "stables"
+description = "Tibb, the horse-keeper: short, bandy, bow-legged, in a striped waistcoat, who knew every horse in the yard and liked them better than their drivers."
+presence = "Tibb was going down the stalls with a bucket."
+unknown_topic = '''"Couldn't tell you, sir," said Tibb.'''
+unknown_show = '''Tibb looked at it. "Not a horse, sir; I don't know it."'''
+
+[[characters.tibb.greeting]]
+text = '''"Tibb, sir. Horses. You'll want last night, when they come in, I s'pose; or the cabs. Ask me about anything with four legs or two wheels."'''
+
+[[characters.tibb.topics.night]]
+aliases = ["last night", "night", "when they come in", "come in"]
+text = '''"They come in between half past one and ten past two, sir, and I take the horses out and sluice the cabs. Tapsell come in last with the grey, and the old mare was blowing like she'd been worked hard, which she'd no call to be, standing on a rank. And he says to me, 'Give her a proper sluice out inside, Tibb, a drunk's been sick in her,' and gives me sixpence. So I did, with carbolic."'''
+effects = ["clue:tibb_wash"]
+
+[[characters.tibb.topics.cabs]]
+aliases = ["the cabs", "cabs", "cab", "wheels", "two wheels", "tyre", "no. 9"]
+text = '''"No. 9's the oldest cab in the yard, sir. Her near wheel's tyre cracked last month and I put a clip on it; she leaves a mark at every turn on soft ground, a little nick, you can track her across a wet road. The governor won't pay for a new tyre till Christmas."'''
+effects = ["clue:tyre"]
+
+# ================================================================ the drivers
+
+[characters.tapsell]
+name = "Tapsell"
+aliases = ["tapsell", "walt tapsell", "walt", "sullen man", "man in a white hat", "thick-necked man", "white hat"]
+location = "drivers_room"
+description = "Walt Tapsell, driver of No. 9: thick-necked, heavy-shouldered, sullen, in a battered white hat, with small eyes that watched one's hands."
+presence = "Tapsell sat by the fire in his white hat."
+unknown_topic = '''"Ask the inspector," said Tapsell.'''
+unknown_show = '''Tapsell glanced at it. "Never seen it."'''
+
+[[characters.tapsell.greeting]]
+text = '''"Tapsell. No. 9. You'll want last night. I was on the rank and in the Volunteer, and there's a pub full of men'll say so. And you'll hear I'd no love for Brayne and his clock. That's true too."'''
+
+[[characters.tapsell.topics.night]]
+aliases = ["last night", "night", "the rank", "volunteer"]
+text = '''"Set down a fare at the Volunteer at twenty to eleven and put her on the rank. Went in the Volunteer at eleven and sat in the corner till half past twelve, ask Mrs Gurney. Then a fare to St John's Wood, and home. My card says so."'''
+effects = ["clue:tapsell_story"]
+
+[[characters.tapsell.topics.brayne]]
+aliases = ["brayne", "his clock", "clock", "no love for brayne", "licence"]
+text = '''"A spy on wheels. He set his clock on my cab and then went to the Carriage Office with it, and I'm to lose my licence Friday after eleven years for a few quarter-miles. I'm not sorry he's dead. Plenty of us aren't. That don't make me the one."'''
+effects = ["clue:tapsell_brayne"]
+
+[characters.mudd]
+name = "Mudd"
+aliases = ["mudd", "bert mudd", "bert", "young driver", "cocky one", "quick one", "young one"]
+location = "drivers_room"
+description = "Bert Mudd, driver of No. 3: young, quick, cocky, with a flower in his coat and a wedding ring he kept turning."
+presence = "Mudd sat on the bench, turning his wedding ring."
+unknown_topic = '''"Dunno," said Mudd.'''
+unknown_show = '''Mudd looked at it. "Not mine, guv."'''
+
+[[characters.mudd.greeting]]
+text = '''"Bert Mudd, No. 3. You want last night? Easy. It's all on my card."'''
+
+[[characters.mudd.topics.night]]
+aliases = ["last night", "night", "card", "my card"]
+text = '''"Last fare Marble Arch to Oxford Circus, half past eleven, and then I went home. Got in at five past two. Slow horse." He grinned, and turned his ring.'''
+effects = ["clue:mudd_story"]
+
+[[characters.mudd.shows.waybill3]]
+when = "clue:register_book"
+text = '''I put his card beside the Register Book and told him what the sum came to: seven miles and three quarters run with his flag down that his card did not own to. He stopped grinning. "All right," he said, low. "Keep your voice down, there's men here know my missus. I took a young lady home after. Polly Briggs, from the Rose at Oxford Circus. To Hammersmith. For nothing. I put the flag down from habit and never thought of the clock. That's all it is, sir, I swear: Oxford Circus at twelve, Hammersmith by one, home by two. Polly'll tell you, if you're careful how you ask."'''
+effects = ["clue:mudd_admits"]
+
+[[characters.mudd.shows.waybill3]]
+text = '''Mudd glanced at his card. "That's my night, guv. Every fare." He turned his ring.'''
+
+[characters.pinnock]
+name = "Pinnock"
+aliases = ["pinnock", "charlie pinnock", "charlie", "sleepy one", "long one", "long driver"]
+location = "drivers_room"
+description = "Charlie Pinnock, driver of No. 7: long, slow, sleepy, with a drooping moustache and a yawn he could not keep down."
+presence = "Pinnock sat yawning at the table."
+unknown_topic = '''"Eh?" said Pinnock. "Dunno."'''
+unknown_show = '''Pinnock looked at it sleepily. "No."'''
+
+[[characters.pinnock.greeting]]
+text = '''"Charlie Pinnock, No. 7." He yawned. "Last night? Busy, sir. Busy all night. It's on my card."'''
+
+[[characters.pinnock.topics.night]]
+aliases = ["last night", "night", "busy", "card", "my card"]
+text = '''"Fare to Euston at a quarter to eleven, sir, and another back from Euston at twenty to twelve. Then the rank. Then home." He did not look at me.'''
+effects = ["clue:pinnock_story"]
+
+[[characters.pinnock.shows.waybill7]]
+when = "clue:register_book"
+text = '''I showed him his card and the Register Book, and how the Euston fares came to four miles that his register had never run. He looked at the floor a long time. "I was asleep," he said at last. "On the rank, in the cab, from half past ten till one. I'd been up two nights with the baby. If the governor knows I'll lose the cab, so I wrote in a couple of fares to make it look right." He rubbed his eyes. "Here: I'll tell you one thing, since it's out. I woke a bit, once, about twenty past eleven by the Volunteer clock through the window, and a cab was pulling off the head of the rank with a fare in her, a hansom with a grey, and a man in a white hat up on the box. Then I went off again."'''
+effects = ["clue:pinnock_admits"]
+
+[[characters.pinnock.shows.waybill7]]
+text = '''Pinnock looked at his card. "That's right, sir. Euston and back." He yawned.'''
+
+[characters.hale]
+name = "Hale"
+aliases = ["hale", "ruben hale", "ruben", "old one", "white-whiskered one", "old driver"]
+location = "drivers_room"
+description = "Ruben Hale, driver of No. 12: old, white-whiskered, slow and kindly, smoking a clay, the oldest cabman in the yard."
+presence = "Old Hale smoked his clay by the fire."
+unknown_topic = '''"Couldn't say, sir," said Hale.'''
+unknown_show = '''Hale looked at it. "No, sir."'''
+
+[[characters.hale.greeting]]
+text = '''"Ruben Hale, sir, No. 12, forty years on the box. You'll want last night. Ask, and I'll tell you true; I've nothing to hide but my age."'''
+
+[[characters.hale.topics.night]]
+aliases = ["last night", "night"]
+text = '''"Honest fares, sir, all of 'em on my card. At ten I come back to the yard and took the governor down to Greek Street, Soho, which I do most Tuesdays; he likes his game. Then Piccadilly, Oxford Circus, the rank about half past twelve, and a gentleman to Dorset Square at one, and home. I saw nothing at the rank; there was a cab short at the head of it when I come on, that's all."'''
+effects = ["clue:hale_story"]
+
+# ================================================================ Dorset Square
+
+[characters.venables]
+name = "Mrs Venables"
+aliases = ["mrs venables", "venables", "widow", "landlady", "bony widow"]
+location = "lodging_hall"
+description = "Mrs Venables, Brayne's landlady: tall, bony, sharp, a widow of good family come down in the world and determined that the world should know it."
+presence = "Mrs Venables stood at the foot of the stairs."
+unknown_topic = '''"I'm sure I don't know," said Mrs Venables.'''
+unknown_show = '''Mrs Venables looked at it. "Certainly not."'''
+
+[[characters.venables.greeting]]
+text = '''"Dr Watson. A gentleman in my house, murdered in the park like a sweep. You'll want his habits, I suppose, and last night. His clerk is upstairs, going through his papers; I don't care for the young man."'''
+
+[[characters.venables.topics.habits]]
+aliases = ["his habits", "habits", "brayne", "mr brayne", "ride", "cab"]
+text = '''"Every night this month, at ten past eleven, out he went to the cab rank in Baker Street, round the corner, and took one of his cabs, whichever of them was first on the rank, and rode about for an hour with his flag down to see his clock work. Like a child with a toy. Back by half past twelve, always."'''
+effects = ["clue:venables"]
+
+[[characters.venables.topics.night]]
+aliases = ["last night", "night", "tuesday"]
+text = '''"He went out at ten past eleven, as usual, with his umbrella. He never came back. I sat up till one."'''
+
+# ================================================================ Lisle
+
+[characters.lisle]
+name = "Mr Lisle"
+aliases = ["lisle", "mr lisle", "percival lisle", "clerk", "young man", "anxious young man"]
+location = "brayne_room"
+description = "Mr Percival Lisle, Brayne's clerk and draughtsman: thin, young, anxious, with ink on his fingers and a pen behind his ear."
+presence = "Mr Lisle was sorting papers at the desk."
+unknown_topic = '''"I don't know, sir," said Lisle.'''
+unknown_show = '''Lisle looked at it nervously. "No."'''
+
+[[characters.lisle.greeting]]
+text = '''"Percival Lisle, sir, Mr Brayne's clerk. I'm putting his papers in order for the lawyers. You'll want to know about Mr Brayne, and about last night, I expect."'''
+
+[[characters.lisle.topics.brayne]]
+aliases = ["mr brayne", "brayne", "papers", "patent"]
+text = '''"A clever man, sir, and hard. He'd an offer for the patent from the London General, five thousand pounds; he was to sign on the fifteenth. He told nobody. He was going to tell Mr Hemsworth after." He swallowed. "He was very exact about money."'''
+effects = ["clue:lisle_story"]
+
+[[characters.lisle.topics.night]]
+aliases = ["last night", "night", "where you were"]
+text = '''"At my lodgings in Kentish Town, sir, alone, drawing. Nobody saw me. I know how that sounds."'''
+
+[[characters.lisle.shows.cheque_book]]
+text = '''He looked at the three stubs in his hand, and went the colour of the paper. "I meant to pay it back," he whispered. "Eighty pounds. My mother's doctor. He found one of them on Saturday and said we'd talk of it when the patent was sold. Now everybody will think I." He stopped. "I was in Kentish Town, sir. I was."'''
+effects = ["clue:lisle_admits"]
+
+# ================================================================ the Volunteer
+
+[characters.gurney]
+name = "Mrs Gurney"
+aliases = ["mrs gurney", "gurney", "landlady", "big landlady", "comfortable landlady"]
+location = "volunteer"
+description = "Mrs Gurney of the Volunteer: big, comfortable, sharp-eyed, the cabmen's friend for thirty years."
+presence = "Mrs Gurney was polishing glasses behind the bar."
+unknown_topic = '''"Couldn't say, dear," said Mrs Gurney.'''
+unknown_show = '''Mrs Gurney looked at it. "Not one of mine, dear."'''
+
+[[characters.gurney.greeting]]
+text = '''"Morning, dear. You'll be the doctor with Mr Holmes. Asking after Walt Tapsell, I'll be bound, like the inspector was, and last night."'''
+
+[[characters.gurney.topics.tapsell]]
+aliases = ["walt tapsell", "tapsell", "walt", "last night", "night"]
+text = '''"Came in at eleven by my clock, dear, and sat in his corner by the back door with his pint till half past twelve, when a fare put his head in for him. All evening. I'd swear to it." She polished a glass. "Mind, it was a busy night."'''
+effects = ["clue:gurney"]
+
+[characters.lofty]
+name = "Lofty"
+aliases = ["lofty", "potman", "thin potman", "long potman"]
+location = "pub_yard"
+description = "Lofty, the potman of the Volunteer: six foot four and as thin as a rake, slow of speech, who saw everything that came and went by the back door and said nothing about any of it."
+presence = "Lofty was rolling a barrel."
+unknown_topic = '''"Dunno," said Lofty.'''
+unknown_show = '''Lofty looked at it. "Dunno."'''
+
+[[characters.lofty.greeting]]
+text = '''"Lofty. Potman." He leaned on his barrel. "If it's last night, I never see nothing. I'm out here."'''
+
+[[characters.lofty.topics.night]]
+aliases = ["last night", "night", "back door", "tapsell", "walt"]
+text = '''"Walt Tapsell? In his corner, I s'pose. I'm out here with the barrels. I never see nothing." He did not look at me.'''
+effects = ["clue:lofty_story"]
+
+[[characters.lofty.shows.cufflink]]
+text = '''I showed him the little gold cuff-link, O.B., and told him where it came from: out of the floor of Tapsell's cab. He looked at it a long while, and his long face set. "Brayne's," he said. "The clock gentleman. He give me a shilling once for holding his horse." He put down the barrel. "Walt come out this back door at a quarter past eleven last night, and went off out the gate to the mews, quick. He come back the same way at near enough two minutes to twelve, sweating like a horse, and went in to his corner like he'd never been gone. He give me a shilling to say I never see him. I'll give it you back, if you like."'''
+effects = ["clue:lofty_admits"]

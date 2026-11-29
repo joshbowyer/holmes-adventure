@@ -1,0 +1,153 @@
+# ================================================================ the park and Dorset Square
+
+[rooms.hanover_gate]
+name = "Hanover Gate"
+aliases = ["hanover gate", "gate", "park", "regent's park"]
+description = """
+The Hanover Gate of Regent's Park, on a raw grey November morning, with the fog lifting off the grass and the trees dripping. Inside the gate the road of the Outer Circle curved away between iron railings; by the railings a patch of gravel had been roped off, and Holmes was down on his knees on it with his lens. A park-keeper stood by in his tall hat. Dorset Square lay south, beyond the houses.
+"""
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what Lestrade's wire had told us.]", effects = ["clue:found"] },
+]
+[rooms.hanover_gate.exits]
+south = { to = "dorset_square", aliases = ["dorset square", "square", "houses", "out"] }
+
+[rooms.dorset_square]
+name = "Dorset Square"
+aliases = ["dorset square", "square"]
+description = """
+A quiet, shabby-genteel square of tall houses round a railed garden of sooty plane-trees. No. 11, where Mr Brayne had lodged, had its door open to the east. Hanover Gate and the park lay north; Baker Street was a step to the south; and Lisson Grove, where the cab yard was, lay off to the west.
+"""
+[rooms.dorset_square.exits]
+north = { to = "hanover_gate", aliases = ["hanover gate", "park", "gate"] }
+east = { to = "lodging_hall", aliases = ["no. 11", "house", "door", "lodging", "lodgings", "in"] }
+in = { to = "lodging_hall", aliases = ["house"] }
+south = { to = "baker_street", aliases = ["baker street", "rank"] }
+west = { to = "lisson", aliases = ["lisson grove", "cab yard", "yard"] }
+
+[rooms.lodging_hall]
+name = "The Hall at No. 11"
+aliases = ["hall", "lodging", "no. 11"]
+description = """
+A narrow, clean, cold hall with a hat-stand and a strip of drugget. A tall, bony widow in black stood at the foot of the stairs with her keys. The stairs went up to Mr Brayne's rooms; the door was to the west, on the square.
+"""
+[rooms.lodging_hall.exits]
+west = { to = "dorset_square", aliases = ["square", "out", "door"] }
+out = { to = "dorset_square", aliases = ["square"] }
+up = { to = "brayne_room", aliases = ["stairs", "brayne's rooms", "rooms"] }
+
+[rooms.brayne_room]
+name = "Mr Brayne's Rooms"
+aliases = ["brayne's rooms", "rooms", "brayne's room"]
+description = """
+A sitting-room turned workshop: a bench of little brass wheels and springs and dials, drawings of registers pinned to the walls, and a big roll-top desk by the window. A thin, anxious young man with a pen behind his ear was turning over papers at the desk. The stairs went down.
+"""
+[rooms.brayne_room.exits]
+down = { to = "lodging_hall", aliases = ["stairs", "hall"] }
+
+# ================================================================ Baker Street
+
+[rooms.baker_street]
+name = "The Baker Street Rank"
+aliases = ["baker street", "rank", "cab rank"]
+description = """
+Baker Street, with the cab rank down the middle of the road and a little green cabmen's shelter at the head of it, where the drivers get their tea. On the corner stood a public house, the Volunteer, its door to the west. Dorset Square was to the north.
+"""
+[rooms.baker_street.exits]
+north = { to = "dorset_square", aliases = ["dorset square", "square"] }
+west = { to = "volunteer", aliases = ["volunteer", "public house", "pub", "door", "in"] }
+in = { to = "volunteer", aliases = ["volunteer", "pub"] }
+
+[rooms.volunteer]
+name = "The Volunteer"
+aliases = ["volunteer", "bar", "pub", "public house"]
+description = """
+A warm, beery, brass-railed bar, all mirrors and sawdust, with a clock over the bar and a big, comfortable landlady behind it polishing glasses. A door at the back, by the end of the bar, led out to the yard behind, to the west. The street door was to the east.
+"""
+[rooms.volunteer.exits]
+east = { to = "baker_street", aliases = ["street", "baker street", "out", "street door"] }
+west = { to = "pub_yard", aliases = ["back door", "yard", "door at the back", "back"] }
+
+[rooms.pub_yard]
+name = "The Yard Behind the Volunteer"
+aliases = ["pub yard", "yard behind", "back yard", "mews"]
+description = """
+A cramped yard of barrels and crates behind the public house, with a gate at the far end on to a mews that ran round, I saw, to Baker Street and the head of the rank. A long, thin potman in a baize apron was rolling a barrel. The back door of the bar was to the east.
+"""
+[rooms.pub_yard.exits]
+east = { to = "volunteer", aliases = ["back door", "bar", "in", "pub"] }
+
+# ================================================================ the cab yard
+
+[rooms.lisson]
+name = "Lisson Grove"
+aliases = ["lisson grove", "street"]
+description = """
+A poor, busy street of costers' barrows and lodging-houses. Under an arch on the north side a painted board said HEMSWORTH, CAB PROPRIETOR. JOBS & HANSOMS, and through the arch I could see cobbles and the backs of cabs. Dorset Square lay to the east.
+"""
+[rooms.lisson.exits]
+north = { to = "yard", aliases = ["arch", "yard", "cab yard", "hemsworth's", "in"] }
+in = { to = "yard", aliases = ["arch", "yard"] }
+east = { to = "dorset_square", aliases = ["dorset square", "square"] }
+
+[rooms.yard]
+name = "Hemsworth's Yard"
+aliases = ["yard", "cab yard", "hemsworth's yard"]
+description = """
+A big cobbled yard, wet and steaming, smelling of horse and wet leather, with a pump and a stone trough in the middle where the cabs are sluiced down. Round it stood the coach-house to the east, the stables to the north, the foreman's office to the west by the arch, and the proprietor's house, a brick box with lace curtains, to the northwest. A door by the stables led into the drivers' room. Inspector Lestrade stood in the middle of it all with his hands behind his back, looking like a ferret who has been told to mind a rabbit-warren. The arch on to Lisson Grove was to the south.
+"""
+[rooms.yard.exits]
+south = { to = "lisson", aliases = ["arch", "street", "lisson grove", "out"] }
+east = { to = "coach_house", aliases = ["coach-house", "coach house"] }
+north = { to = "stables", aliases = ["stables", "stable"] }
+west = { to = "office", aliases = ["office", "foreman's office"] }
+northwest = { to = "parlour", aliases = ["house", "proprietor's house", "lace curtains"] }
+northeast = { to = "drivers_room", aliases = ["drivers' room", "drivers room", "door by the stables"] }
+
+[rooms.coach_house]
+name = "The Coach-House"
+aliases = ["coach-house", "coach house"]
+description = """
+A long dim shed with a dozen hansoms standing shafts-up in a row, and at the near end, roped off from the rest with a constable to mind them, the four cabs of the trial: No. 3, No. 7, No. 9 and No. 12, each with a little brass plate on its dashboard: BRAYNE'S PATENT REGISTER. The yard was to the west.
+"""
+details = [
+  { when = "open:cab9", text = "The rope was down from No. 9 now, on Lestrade's word, and her apron thrown back." },
+]
+[rooms.coach_house.exits]
+west = { to = "yard", aliases = ["yard", "out"] }
+
+[rooms.stables]
+name = "The Stables"
+aliases = ["stables", "stable"]
+description = """
+A long warm stable of thirty stalls, every one with a name over it on a board, and a manger at the end. A short, bandy, bow-legged man in a striped waistcoat was going down the line with a bucket. The yard was to the south.
+"""
+[rooms.stables.exits]
+south = { to = "yard", aliases = ["yard", "out"] }
+
+[rooms.office]
+name = "The Foreman's Office"
+aliases = ["office", "foreman's office"]
+description = """
+A little wooden office by the arch, with a window on the yard, a high desk with the register book open on it, a shelf of ledgers, the distance book, a spike of cards, and a map of London on the wall. A grey, deliberate old man in spectacles sat at the high desk. The yard was to the east.
+"""
+[rooms.office.exits]
+east = { to = "yard", aliases = ["yard", "out"] }
+
+[rooms.parlour]
+name = "The Proprietor's Parlour"
+aliases = ["parlour", "proprietor's house", "house"]
+description = """
+A stuffy little parlour of horsehair and antimacassars, with a photograph of a prize-winning cob over the mantel and a bureau of papers. A burly, red-faced man in a loud waistcoat stood with his back to the fire. The yard was to the southeast.
+"""
+[rooms.parlour.exits]
+southeast = { to = "yard", aliases = ["yard", "out"] }
+
+[rooms.drivers_room]
+name = "The Drivers' Room"
+aliases = ["drivers' room", "drivers room"]
+description = """
+A low room with a fire under a narrow mantel, a deal table, benches, and a smell of shag and wet capes, where the cabmen wait for their cabs. Four drivers sat there under the eye of a constable, in their many-caped coats: a thick-necked, sullen man in a white hat; a young, quick, cocky one; a long, sleepy one with a drooping moustache; and an old, white-whiskered one smoking a clay. The door was to the southwest.
+"""
+[rooms.drivers_room.exits]
+southwest = { to = "yard", aliases = ["yard", "out", "door"] }

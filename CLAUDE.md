@@ -411,7 +411,18 @@ Exploration premises:
     8 sovereigns; `accuse` with six questions; a panorama rotunda off Leicester Square:
     dark passage, viewing platform, limelight gallery above, machinery room below, the
     false foreground between rail and canvas, the ring passage behind the canvas; no
-    timer; not yet played). Item names are now matched as the parser reads a typed line, so
+    timer; played and finished 2026-11-29: "the bait and switch was a good a-ha
+    moment (it all collapsed then but that's how it was meant to be)". Fixed in play:
+    the answer for the intended victim waited on a confession the player had not asked
+    for, and the cloak topic did not answer to "coat").
+    And `cabyard` (E8, The Cab Yard, 1886, 14 rooms, 13 people, 41 clues, 8 coppers;
+    `accuse` with seven questions; Hemsworth's cab yard in Lisson Grove, Dorset
+    Square, the Baker Street rank and the Volunteer, Hanover Gate. The route puzzle is
+    done in the head, like the Sun Prints: a Register Book (sealed registers count only
+    hired miles), four waybills, and a Cabman's Distance Book table in quarter miles
+    (written as fractions, 1¼, so the clock-time test is not tripped); the player
+    finds each cab's unaccounted miles. A blotted figure is the gap to infer. Not yet
+    played). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -442,6 +453,7 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-29): the user plays The Panorama and gives feedback.
-  Then The Cab Yard. Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-29): the user plays The Cab Yard and gives feedback.
+  The five premises added 2026-11-28 are then all built; next would be new premises
+  (offer the user a fresh list of hooks) or Census Night, the finale. Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

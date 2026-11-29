@@ -1,0 +1,388 @@
+# ================================================================ Hanover Gate
+
+[items.gravel]
+name = "gravel"
+aliases = ["roped-off gravel", "patch of gravel", "ruts", "wheel ruts", "road", "outer circle"]
+location = "hanover_gate"
+scenery = true
+clue = "ruts"
+description = "The gravel of the road by the railings, roped off. The wheels of a hansom had come off the road here and stood a while, close to the railings: two deep ruts and the half-moons of a horse's shoes. Holmes showed me, with his lens, that the near-side rut was nicked across, a little ridge in the gravel, at every turn of the wheel, as a cracked iron tyre leaves it."
+
+[items.railings]
+name = "railings"
+aliases = ["iron railings", "gap", "grass", "trees", "park-keeper", "keeper"]
+location = "hanover_gate"
+scenery = true
+container = true
+clue = "body_place"
+description = "Iron railings, with a gap where a bar had long since rusted out. Through the gap, on the wet grass, the police had pegged out the place where the body lay: a dark patch, and a broad mark in the grass where something heavy had been dragged from the gravel through the gap."
+details = [ { when = "loc:coin_gate:railings", text = "At the foot of the railings, trodden into the gravel, lay a copper." } ]
+
+[items.coin_gate]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
+location = "railings"
+coin = true
+description = "A copper."
+take_text = "I took the copper."
+
+# ================================================================ Dorset Square and No. 11
+
+[items.square_garden]
+name = "garden"
+aliases = ["railed garden", "plane-trees", "plane trees", "houses", "tall houses"]
+location = "dorset_square"
+scenery = true
+container = true
+description = "A railed garden of sooty plane-trees in the middle of the square."
+details = [ { when = "loc:coin_square:square_garden", text = "Through the railings, just inside, a copper lay in the dead leaves." } ]
+
+[items.coin_square]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
+location = "square_garden"
+coin = true
+description = "A copper."
+take_text = "I reached through the railings and took the copper."
+
+[items.hat_stand]
+name = "hat-stand"
+aliases = ["hat stand", "drugget", "stairs"]
+location = "lodging_hall"
+scenery = true
+container = true
+description = "A hat-stand with one hat on it, a gentleman's soft felt, and a strip of drugget up the stairs."
+details = [ { when = "loc:coin_hall:hat_stand", text = "In the drip-tray at its foot lay a copper." } ]
+
+[items.coin_hall]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
+location = "hat_stand"
+coin = true
+description = "A copper."
+take_text = "I took the copper."
+
+[items.workbench]
+name = "bench"
+aliases = ["brass wheels", "springs", "dials", "drawings", "walls", "register", "inside of a register"]
+location = "brayne_room"
+scenery = true
+description = "Little brass wheels, springs, dials, and the inside of a register laid open: a train of gears turned by a cable from the cab's axle, and a catch, worked by the flag, that lets the gears count only while the flag is down."
+
+[items.roll_top]
+name = "roll-top desk"
+aliases = ["desk", "roll top desk", "papers", "letters"]
+location = "brayne_room"
+scenery = true
+container = true
+description = "A big roll-top desk, its pigeon-holes stuffed with papers. The young clerk had been sorting them into heaps."
+details = [ { when = "loc:report:roll_top", text = "On top lay a draft letter in Brayne's hand, and a letter on a company's paper, and a cheque book." } ]
+
+[items.report]
+name = "draft letter"
+aliases = ["draft", "letter in brayne's hand", "draft to the commissioner", "complaint"]
+location = "roll_top"
+clue = "report"
+description = "A fair copy of a complaint to the Commissioner of Police, Public Carriage Office, signed O. Brayne and dated the 2nd: that on three occasions he had found, by the register fitted to hackney carriage No. 9, that its driver, W. Tapsell, had charged fares for distances half as long again as he had driven, and that on the last of them, being taxed with it, Tapsell had threatened him. Pinned to it, a printed notice: Tapsell's licence to be heard before the Registrar on Friday, the 12th."
+
+[items.offer]
+name = "company's letter"
+aliases = ["letter on a company's paper", "london general", "offer"]
+location = "roll_top"
+clue = "patent_offer"
+description = "A letter from the London General Hackney Carriage Company: they would purchase outright the Brayne Patent Register, with all rights, for five thousand pounds, completion on the 15th inst. Across the foot, in Brayne's pencil: 'Tell H. nothing till it's signed.'"
+
+[items.cheque_book]
+name = "cheque book"
+aliases = ["cheques", "stubs", "cheque stubs"]
+location = "roll_top"
+clue = "cheques"
+description = "Brayne's cheque book. The stubs in his own hand were for small sums: wages, brass, a foundry. Three, in a different and careful hand, were for twenty and thirty pounds, 'P.L., for materials'; and against one of them Brayne had pencilled a fierce question mark."
+
+# ================================================================ Baker Street and the Volunteer
+
+[items.shelter]
+name = "cabmen's shelter"
+aliases = ["shelter", "green shelter", "rank", "cab rank", "cabs"]
+location = "baker_street"
+scenery = true
+container = true
+description = "A little green wooden shelter at the head of the rank, with a stove-pipe and a window, where the cabmen take their tea and a hot plate. Six cabs stood on the rank behind it, nose to tail."
+details = [ { when = "loc:coin_rank:shelter", text = "On the step of the shelter lay a copper." } ]
+
+[items.coin_rank]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
+location = "shelter"
+coin = true
+description = "A copper."
+take_text = "I took the copper."
+
+[items.bar_clock]
+name = "clock"
+aliases = ["clock over the bar", "mirrors", "bar", "brass rail", "sawdust"]
+location = "volunteer"
+scenery = true
+description = "A round clock over the bar, keeping, the landlady told me proudly, Greenwich time to the minute, for the cabmen's benefit."
+
+[items.barrels]
+name = "barrels"
+aliases = ["crates", "barrel", "mews", "gate"]
+location = "pub_yard"
+scenery = true
+container = true
+description = "Barrels and crates against the wall, and a gate at the end on to the mews. From the gate it was not a minute's walk round to the head of the Baker Street rank."
+details = [ { when = "loc:coin_pubyard:barrels", text = "Between two barrels, a copper." } ]
+
+[items.coin_pubyard]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
+location = "barrels"
+coin = true
+description = "A copper."
+take_text = "I took the copper."
+
+# ================================================================ the yard
+
+[items.trough]
+name = "trough"
+aliases = ["stone trough", "pump", "sluice"]
+location = "yard"
+scenery = true
+container = true
+description = "A pump and a long stone trough, where the horse-keepers sluice the cabs down when they come in."
+details = [ { when = "loc:coin_yard:trough", text = "At the bottom of the trough, under the green water, a copper." } ]
+
+[items.coin_yard]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
+location = "trough"
+coin = true
+description = "A copper, wet."
+take_text = "I rolled up my cuff and took the copper."
+
+[items.cab3]
+name = "No. 3"
+aliases = ["cab no. 3", "cab 3", "no 3"]
+location = "coach_house"
+scenery = true
+description = "A smart hansom, No. 3, with a bay's harness hung on its shafts. The register's little window in the floor read 120¼."
+
+[items.cab7]
+name = "No. 7"
+aliases = ["cab no. 7", "cab 7", "no 7"]
+location = "coach_house"
+scenery = true
+description = "Hansom No. 7, rather shabby. The register's window in the floor read 65¼."
+
+[items.cab12]
+name = "No. 12"
+aliases = ["cab no. 12", "cab 12", "no 12"]
+location = "coach_house"
+scenery = true
+description = "Hansom No. 12, old but well kept. The register's window in the floor read 86½."
+
+[items.cab9]
+name = "No. 9"
+aliases = ["cab no. 9", "cab 9", "no 9", "tapsell's cab"]
+location = "coach_house"
+scenery = true
+container = true
+openable = true
+open_text = "The constable lifted the rope and threw back the apron of No. 9 for me."
+description = "Hansom No. 9, a heavy, rather old cab, its near-side wheel bound with an iron tyre that had a crack across it, mended with a clip. It smelt strongly of carbolic, as if it had been sluiced out."
+details = [
+  { when = "!open:cab9", text = "Lestrade had it roped and a constable on it, and the apron was strapped down. Nobody was to touch it without his word." },
+  { when = "open:cab9", text = "Its apron was thrown back now. The register's little window in the floor read 41½." },
+  { when = ["open:cab9", "loc:cufflink:cab9"], text = "Down in the crack between the floor and the foot of the seat, where the sluicing had not reached, something small and gold." },
+  { when = ["open:cab9", "loc:whip:cab9"], text = "Tapsell's whip stood in its socket by the box." },
+]
+
+[items.cufflink]
+name = "cuff-link"
+aliases = ["cufflink", "cuff link", "something small", "gold cuff-link", "link"]
+location = "cab9"
+clue = "cufflink"
+withhold = true
+description = "A gold cuff-link, oval, engraved O.B. in a monogram. Its fellow, Lestrade had told me, was on the dead man's right cuff; the left had none."
+
+[items.whip]
+name = "whip"
+aliases = ["tapsell's whip", "whip-stock", "butt", "loaded whip"]
+location = "cab9"
+clue = "whip"
+withhold = true
+description = "A cabman's whip with a heavy butt. The butt was loaded with lead, as many are, for a cabman's protection; the leather of it was split, and in the split, and in the binding above, was something dark and dry that the carbolic had not got out, and two or three short grey hairs."
+
+[items.duchess]
+name = "grey mare"
+aliases = ["duchess", "mare", "grey", "stalls", "stall", "horses", "boards"]
+location = "stables"
+scenery = true
+clue = "duchess"
+description = "Thirty horses, bays and browns and blacks, and one grey: a big old mare in the stall over which was painted DUCHESS. NO. 9. She was the only grey in the yard."
+
+[items.manger]
+name = "manger"
+aliases = ["hay", "rack"]
+location = "stables"
+scenery = true
+container = true
+description = "A long manger of hay at the end of the stalls."
+details = [ { when = "loc:coin_stable:manger", text = "Pushed down in the hay was a copper." } ]
+
+[items.coin_stable]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
+location = "manger"
+coin = true
+description = "A copper."
+take_text = "I took the copper, and an old horse looked at me reproachfully."
+
+[items.register_book]
+name = "register book"
+aliases = ["ledger", "ledgers", "book", "register"]
+location = "office"
+scenery = true
+clue = "register_book"
+description = """
+The Register Book, in Fitt's careful hand. For Tuesday night:
+
+| CAB  DRIVER        OUT    REGISTER     IN     REGISTER
+|  3   B. Mudd       6:10     102        2:05     120¼
+|  7   C. Pinnock    6:00      58½       1:55      65¼
+|  9   W. Tapsell    6:15      26¾       2:10      4 ½
+| 12   R. Hale       6:20      77        1:30      86½
+
+The last reading for No. 9 had been blotted with a wet thumb: there was a 4, and a ½, and between them a figure that might be a 1 or a 7.
+"""
+
+[items.distance_book]
+name = "distance book"
+aliases = ["cabman's distance book", "distance-book", "map", "map of london", "shelf"]
+location = "office"
+scenery = true
+clue = "distance_book"
+description = """
+The Cabman's Distance Book for Marylebone and the West End, open at the page Fitt uses most, with the map on the wall marked to match: the miles between the places of the district, by the shortest cab road, in quarter miles.
+
+|   Y Lisson Grove (the yard)   B Baker Street rank   D Dorset Square   H Hanover Gate
+|   P Paddington   M Marble Arch   O Oxford Circus   E Euston   K King's Cross
+|   J St John's Wood   W Hammersmith   C Piccadilly Circus (and Soho)   X Charing Cross
+|
+|           Y    B    D    H    P    M    O    E    K    J    W    C    X
+|   Y       -   1¼    ¾    1   1¾    2   2¾   2¾   3¾   1¼   6½   3½   4¼
+|   B      1¼    -    ½   1¼   1¾   1¼   1½    2    3   2¼   6¾   2¼    3
+|   D       ¾    ½    -    1   1¾   1½    2    2    3    2   6¾   2¾   3½
+|   H       1   1¼    1    -   2½   2½   2½   1¾   2¾   1½   7½   3¼    4
+|   P      1¾   1¾   1¾   2½    -   1½   2¾   3¾   4¾   2½    5   3½   4¼
+|   M       2   1¼   1½   2½   1½    -   1½   2¾   3¾   3¼   6¼    2   2¾
+|   O      2¾   1½    2   2½   2¾   1½    -   1¾   2½   3¾   7¾    ¾   1½
+|   E      2¾    2    2   1¾   3¾   2¾   1¾    -    1   3¼   8¾   2¼   2¾
+|   K      3¾    3    3   2¾   4¾   3¾   2½    1    -   4¼   9¾   2¾    3
+|   J      1¼   2¼    2   1½   2½   3¼   3¾   3¼   4¼    -   6¾   4½   5¼
+|   W      6½   6¾   6¾   7½    5   6¼   7¾   8¾   9¾   6¾    -    8   8¾
+|   C      3½   2¼   2¾   3¼   3½    2    ¾   2¼   2¾   4½    8    -    ¾
+|   X      4¼    3   3½    4   4¼   2¾   1½   2¾    3   5¼   8¾    ¾    -
+"""
+
+[items.spike]
+name = "spike of cards"
+aliases = ["spike", "cards", "waybills"]
+location = "office"
+scenery = true
+container = true
+description = "A spike of the drivers' waybill cards for the trial, one for each test cab, for Tuesday night."
+
+[items.waybill3]
+name = "waybill of No. 3"
+aliases = ["waybill 3", "no. 3's waybill", "mudd's waybill", "card 3"]
+location = "spike"
+clue = "waybill3"
+description = """
+No. 3, B. Mudd, Tuesday:
+
+|   7:00   Paddington to Charing Cross
+|   8:10   Charing Cross to Piccadilly Circus
+|   9:00   Piccadilly Circus to Euston
+|  10:15   Euston to Oxford Circus
+|  11:30   Marble Arch to Oxford Circus
+|          home
+"""
+
+[items.waybill7]
+name = "waybill of No. 7"
+aliases = ["waybill 7", "no. 7's waybill", "pinnock's waybill", "card 7"]
+location = "spike"
+clue = "waybill7"
+description = """
+No. 7, C. Pinnock, Tuesday:
+
+|   6:20   Baker St to Oxford Circus
+|   7:10   Oxford Circus to Piccadilly Circus
+|   8:00   Piccadilly Circus to Marble Arch
+|   9:30   Marble Arch to Baker St
+|  10:45   Baker St to Euston
+|  11:40   Euston to Baker St
+|   1:15   Baker St to Dorset Square
+|   1:40   Dorset Square to Lisson Grove
+"""
+
+[items.waybill9]
+name = "waybill of No. 9"
+aliases = ["waybill 9", "no. 9's waybill", "tapsell's waybill", "card 9"]
+location = "spike"
+clue = "waybill9"
+description = """
+No. 9, W. Tapsell, Tuesday:
+
+|   6:40   Paddington to Marble Arch
+|   7:30   Marble Arch to Oxford Circus
+|   8:15   Oxford Circus to Euston
+|   9:20   Euston to King's Cross
+|  10:05   King's Cross to Baker St
+|          10:40 to 12:30 on the rank, Baker St, no fare
+|  12:40   Baker St to St John's Wood
+|   1:30   St John's Wood to Lisson Grove
+"""
+
+[items.waybill12]
+name = "waybill of No. 12"
+aliases = ["waybill 12", "no. 12's waybill", "hale's waybill", "card 12"]
+location = "spike"
+clue = "waybill12"
+description = """
+No. 12, R. Hale, Tuesday:
+
+|   7:00   Baker St to Marble Arch
+|   8:00   Marble Arch to Piccadilly Circus
+|  10:00   Lisson Grove to Greek St, Soho (the Governor)
+|  11:30   Piccadilly Circus to Oxford Circus
+|  12:20   Oxford Circus to Baker St
+|   1:00   Baker St to Dorset Square
+"""
+
+[items.mantel]
+name = "mantel"
+aliases = ["fire", "deal table", "benches", "capes"]
+location = "drivers_room"
+scenery = true
+container = true
+description = "A narrow mantel over the drivers' fire, with a row of clay pipes on it."
+details = [ { when = "loc:coin_drivers:mantel", text = "Behind the pipes lay a copper." } ]
+
+[items.coin_drivers]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
+location = "mantel"
+coin = true
+description = "A copper."
+take_text = "I took the copper."
+
+[items.bureau]
+name = "bureau"
+aliases = ["papers", "photograph", "cob", "antimacassars"]
+location = "parlour"
+scenery = true
+clue = "hemsworth_papers"
+description = "A bureau of yard papers. On top lay an agreement, signed by Brayne and Hemsworth in August: Hemsworth to fit four cabs and bear the cost of the trial, in return for 'one fifth part of any sum the Patentee shall receive for the said Patent'."
