@@ -1,0 +1,667 @@
+[case]
+id = "rocklight"
+title = "The Rock Light"
+year = 1882
+order = 120
+start = "landing"
+coin_name = "half-sovereign"
+coin_plural = "half-sovereigns"
+hint_intro = "I gave Holmes a half-sovereign. He bit it, absently, as a sailor does, and put it away."
+hint_none = "\"You have heard every man on the rock, Watson, and looked at every stone of it,\" said Holmes. \"ACCUSE, before Daubeny puts the wrong man in irons.\""
+hint_broke = "I had no half-sovereign about me. \"Keepers are careful men, Watson,\" said Holmes, \"but even careful men drop things. Look.\""
+wait_turns = 5
+wait_text = "I waited, watching the sea work at the rock."
+intro = """
+It was in the December of 1882, when I had been sharing rooms with Sherlock Holmes for not quite a year, that we found ourselves at St David's in Pembrokeshire, on the tail of a matter that has no place in these pages, and were called upon by Chief Officer Daubeny of the Coastguard.
+
+"The Monk Rock light, nine miles out," said he. "On Sunday night, in the worst of the gale, my station saw her show fixed for twenty-five minutes, which she never does. The relief boat couldn't get near her till today. And there was a man waving a flag from the gallery on Monday morning: DEATH ON STATION. I'm going out with the boat at the afternoon low water. I've heard of you, Mr Holmes."
+
+Holmes was abominably sea-sick all the way out, and I do not think he regretted a moment of it.
+"""
+intro_note = "[You land on the Monk Rock at low water. The tide rules the rock: the West Gully and the Old Stump can be reached only at low water, and at high water the landing is under the sea. STATUS shows the tide; WAIT lets time pass. Half-sovereigns found while exploring buy hints from Holmes with HINT.]"
+counters = { tide = 0, tide_left = 20 }
+
+every_turn = [
+  { effects = ["add:tide_left:-1"] },
+  { when = ["eq:tide_left:0", "eq:tide:3"], text = "[The tide is out. It is low water.]", effects = ["setn:tide:0", "setn:tide_left:18"] },
+  { when = ["eq:tide_left:0", "eq:tide:0"], text = "[The tide has turned. It is making again.]", effects = ["setn:tide:1", "setn:tide_left:10"] },
+  { when = ["eq:tide_left:0", "eq:tide:1"], text = "[It is high water. The landing is under the sea.]", effects = ["setn:tide:2", "setn:tide_left:14"] },
+  { when = ["eq:tide_left:0", "eq:tide:2"], text = "[The tide has turned. It is ebbing.]", effects = ["setn:tide:3", "setn:tide_left:10"] },
+  { when = ["eq:tide:0", "eq:tide_left:3", "at:gully|at:stump"], text = "The sea was beginning to come back. Very soon now the tide would be making." },
+  { when = ["eq:tide:1", "at:gully|at:stump"], text = "The first of the flood came sluicing in over the weed faster than I would have believed, and I scrambled back up on to the rock top before it.", effects = ["goto:rock_top"] },
+  { when = ["eq:tide:2", "at:landing"], text = "The swell came green over the landing, and I went up the steps on to the rock top in a hurry.", effects = ["goto:rock_top"] },
+]
+
+status = [
+  { when = "eq:tide:0", text = "[Tide: low water, for {tide_left} more turns.]" },
+  { when = "eq:tide:1", text = "[Tide: flooding; high water in {tide_left} turns.]" },
+  { when = "eq:tide:2", text = "[Tide: high water, for {tide_left} more turns.]" },
+  { when = "eq:tide:3", text = "[Tide: ebbing; low water in {tide_left} turns.]" },
+]
+
+[verbs]
+broach = ["broach", "force", "prise"]
+
+# ================================================================ clues
+
+[clues.found]
+text = "Daubeny: on Sunday night, in the gale, the Monk Rock light showed fixed for twenty-five minutes. No boat could reach her until Monday. On Monday morning a flag from the gallery: DEATH ON STATION."
+
+[clues.holmes_case]
+text = "Holmes: Hywel Griffiths, principal keeper, took the middle watch on Sunday night and was found at dawn in the West Gully at the tower's foot. Daubeny means to take young Spargo ashore in irons. Six men were on the rock on Sunday night."
+
+[clues.holmes_light]
+text = "Holmes: the Monk light flashes every fifteen seconds; the lens is turned by clockwork the watch must wind, and if it is not wound the light shows fixed. The watch writes everything in the station journal with the pencil on its string."
+
+[clues.daubeny_case]
+text = "Daubeny: Spargo took the morning watch at four, found the lantern empty and the clock run down, the light standing fixed; he wound it and called Bevan; at first light, low water, they found Griffiths in the West Gully. On the gallery: a smashed rum bottle and Spargo's knife. Griffiths had taken the bottle off Spargo on Saturday and was writing him up."
+
+[clues.fixed_light]
+text = "The coastguard log, Sunday night: '1:10 a.m., Monk Rock light showing fixed, not flashing. 1:35, flashing again. 2:20 to 4:30, light obscured by rain.'"
+
+[clues.murder]
+text = "Daubeny now agrees it was murder: Griffiths was struck down in his lantern before he fell."
+
+[clues.cask_order]
+text = "On Daubeny's order, Pugh broached the heavy cask on the landing."
+
+[clues.pugh_casks]
+text = "Pugh: the returns casks go back to the Milford depot each relief; Treloar packs them and Mr Lathom signs the returns. The end cask Mr Lathom headed up himself on Saturday, 'a stave sprung'. Heavy for an empty."
+
+[clues.pugh_oil]
+text = "Pugh, shown the cans: Bevan sells him a can or two of the station's colza every relief, made up in the book out of wick-trimmings and cold nights."
+
+[clues.kit_night]
+text = "Spargo: in bed at eight (his watch is four to eight). Woke at two by the kitchen clock, went down for his bottle: the store cupboard broken open and the bottle gone. Back to bed; Bevan asleep. At four the lantern was empty, the clock run down and the light standing still; no P.K."
+
+[clues.kit_bottle]
+text = "Spargo: Griffiths found his rum on Saturday, locked it in the store cupboard, and said he would write him up; they quarrelled before everybody."
+
+[clues.kit_knife]
+text = "Spargo: he cut bread with his clasp-knife at supper on Sunday, at six, and left it on the kitchen table when he turned in; Bevan, Griffiths and the works men all saw it there."
+
+[clues.ifor_night]
+text = "Bevan: first watch, eight to twelve, wound every hour. Handed over to Griffiths at twelve, who was well. Says he went straight to bed and slept till four. (He did not meet my eye.)"
+
+[clues.ifor_pk]
+text = "Bevan: Griffiths had been at Mr Lathom since Thursday about the fog-signal stores, and meant to have it out at the relief. 'He never fell. Not off his own gallery.'"
+
+[clues.ifor_admits]
+text = "Bevan, his oil found out: at twelve he went to the oil room, not to bed. At 12:40 the entrance door opened and someone came up past him, in sea-boots and a long wet oilskin, and went on up: not Griffiths (aloft) nor Spargo (snoring in his bunk when Bevan crept up to bed at one). About 1:40 the same feet came quickly down through the bedroom and on down; Spargo still snoring."
+
+[clues.lathom_night]
+text = "Mr Lathom: in his bunk in the barrack from ten, asleep, as were his men; first knew of it when Spargo hammered on the door at half past four."
+
+[clues.lathom_signal]
+text = "Mr Lathom: the gun-cotton charges live in the rock magazine under two locks, his key and the principal keeper's. Griffiths thought the count wrong; Lathom says the depot sent short."
+
+[clues.lathom_hand]
+text = "Mr Lathom's right hand is bound up in a handkerchief: 'tore it on the derrick on Saturday, hoisting a cask'. He would not let me look at it."
+
+[clues.treloar_night]
+text = "Treloar: slept like a log all Sunday night. 'The lad says I snore.'"
+
+[clues.treloar_quarrel]
+text = "Treloar: Griffiths wrote him up for striking Hockin. On Thursday he heard Griffiths at Mr Lathom by the magazine: 'Fifty by the book, Mr Lathom, and I make it thirty-eight.' Lathom said the depot had sent short."
+
+[clues.treloar_casks]
+text = "Treloar: he packed the returns casks, empty, on Friday; Mr Lathom headed up the end one himself on Saturday."
+
+[clues.hockin_night]
+text = "Hockin: says he slept all Sunday night and heard nothing. (He looked at the engineer's screen as he said it.)"
+
+[clues.hockin_tooth]
+text = "Hockin has a gumboil three days old; no man sleeps through the second night of it. He admits he was 'up with it a bit' on Sunday night, but says he saw nothing."
+
+[clues.hockin_admits]
+text = "Hockin, shown the gun-cotton: up with his tooth from 1:45; Treloar snoring throughout. At 1:50 Mr Lathom came in from the gale in his long oilskin, wet through, his hand bloody in a handkerchief, saying he had been to see to the jib. In the morning Lathom told him to say he had slept, and promised to see him right."
+
+[clues.copying_pencils]
+text = "In the barrack: copying pencils, which write grey and run purple when wet; Trinity House issues them to the works party for the returns. Mr Lathom, Treloar and Hockin each have them."
+
+[clues.magazine_count]
+text = "In the magazine: thirty-eight gun-cotton charges in the racks, and twelve empty nests."
+
+[clues.store_book]
+text = "The magazine store book: fifty charges received 14 September (signed E. Lathom); none fired, the signal not yet commissioned. In Griffiths's hand: 'Nov 30. Counted, with Mr Lathom: 38. Mr L. says error in depot count. To be reported at next relief.'"
+
+[clues.rammer]
+text = "In a pool in the West Gully, at low water: the brass-headed rammer from the fog-signal tool chest, its head dented on one side and dark stain in the crack."
+
+[clues.cask]
+text = "The heavy cask on the landing, broached: not empty, but packed in oakum with a dozen gun-cotton fog-signal charges, Trinity House marks on them."
+
+[clues.cupboard_forced]
+text = "The store cupboard in the entrance room: its hasp wrenched out, screws and all; Spargo's bottle gone from its shelf."
+
+[clues.oil_cans]
+text = "Behind the third oil cistern: two small cans of the station's colza, full, with a Milford ironmonger's label: not Trinity House cans."
+
+[clues.body]
+text = "Griffiths's body: besides the injuries of the fall, which scarcely bled, a separate deep, curved wound at the back of the head, from one heavy blow of something rounded, which bled freely. He was struck down before he fell."
+
+[clues.journal]
+text = "The station journal, Sunday night: Bevan's entries 8:00 to 11:00; Griffiths's '12:00 Took watch. Wound.'; then '1:00 Wound and trimmed. Gale unabated.' and '2:00 Wound. Rain squalls.', initialled H.G.; then Spargo at 4:00, P.K. not in lantern, clock run down, wound."
+
+[clues.copying_ink]
+text = "The 1:00 and 2:00 journal entries run purple when wet: copying pencil, in a careful copy of Griffiths's hand. The 12:00 and earlier entries are black lead, like the lantern pencil."
+
+[clues.clockwork]
+text = "The clockwork's plate: 'Weight runs 70 minutes from full. To be wound hourly.' If it stops, the light shows fixed."
+
+[clues.lantern_pencil]
+text = "The lantern pencil on its string, by which the journal is always written, is ordinary black lead."
+
+[clues.lantern_blood]
+text = "In the lantern: the floor scrubbed clean in a yard-wide patch by the gallery door; the wash-leather in the bucket not quite dry, and wrung out pink."
+
+[clues.bottle_shards]
+text = "On the gallery by the rail: the broken pieces of a black rum bottle, and the deck smelling of rum. The rail looks straight down into the West Gully."
+
+[clues.knife]
+text = "Jammed by the gallery rail: a horn-handled clasp-knife cut with the initials C.S. (Kit Spargo's)."
+
+[clues.tool_chest]
+text = "The fog-signal tool chest on the gallery: its card lists a pricker, a worm, a sponge and a brass-headed rammer. The rammer is missing."
+
+# ================================================================ actions
+
+[[actions]]
+id = "cask_shut"
+verb = ["open", "broach", "use"]
+target = "heavy_cask"
+when = "!open:heavy_cask"
+text = "Pugh put his broad hand flat on the head of the cask. \"Sealed for the depot, sir. If the Chief Officer says broach it, I'll broach it.\""
+
+[[actions]]
+id = "magazine_shut"
+verb = ["open", "broach", "use"]
+target = "magazine_door"
+when = "!open:magazine_door"
+text = "Two locks, and neither key mine. It would take Daubeny's word, and Lathom's key, and the dead man's."
+
+# ================================================================ hints
+
+[[hints]]
+id = "holmes"
+done = ["clue:holmes_case", "clue:holmes_light"]
+texts = [ "\"Hear me first, Watson; I have been sitting here thinking while you were being blown about.\"" ]
+
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "Climb the tower (from the rock top, UP the ladder, then UP twice) to the kitchen, TALK TO HOLMES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:holmes_light"
+text = "Ask Holmes ABOUT THE LIGHT."
+
+[[hints]]
+id = "daubeny"
+done = ["clue:daubeny_case", "clue:fixed_light"]
+texts = [ "\"Daubeny watched this light all Sunday night from the shore. Hear him.\"" ]
+
+[[hints.parts]]
+done = "clue:daubeny_case"
+text = "On the rock top, TALK TO DAUBENY and ASK HIM ABOUT HOW THEY FOUND HIM."
+
+[[hints.parts]]
+done = "clue:fixed_light"
+text = "Ask Daubeny ABOUT THE LIGHT."
+
+[[hints]]
+id = "body"
+done = "clue:body"
+texts = [
+  "\"You are a medical man, Watson. Look at him as one.\"",
+  "\"In the bedroom, EXAMINE THE ENSIGN on the lowest bunk.\"",
+]
+
+[[hints]]
+id = "lantern"
+done = ["clue:clockwork", "clue:lantern_pencil", "clue:lantern_blood", "clue:journal"]
+texts = [ "\"He was on watch in the lantern. Every part of it, Watson, and the book under it.\"" ]
+
+[[hints.parts]]
+done = "clue:journal"
+text = "In the service room (above the bedroom), EXAMINE THE STATION JOURNAL."
+
+[[hints.parts]]
+done = "clue:clockwork"
+text = "In the lantern (UP from the service room), EXAMINE THE CLOCKWORK."
+
+[[hints.parts]]
+done = "clue:lantern_pencil"
+text = "In the lantern, EXAMINE THE PENCIL ON A STRING."
+
+[[hints.parts]]
+done = "clue:lantern_blood"
+text = "In the lantern, EXAMINE THE FLOOR."
+
+[[hints]]
+id = "gallery"
+done = ["clue:bottle_shards", "clue:knife", "clue:tool_chest"]
+texts = [ "\"The gallery he went over, Watson. Look at it as Daubeny did, and then look again.\"" ]
+
+[[hints.parts]]
+done = "clue:bottle_shards"
+text = "Go WEST from the lantern on to the gallery and EXAMINE THE RAIL."
+
+[[hints.parts]]
+done = "clue:knife"
+text = "On the gallery, TAKE THE CLASP-KNIFE and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:tool_chest"
+text = "On the gallery, EXAMINE THE TOOL CHEST."
+
+[[hints]]
+id = "gully"
+when = "clue:tool_chest|clue:body"
+done = "clue:rammer"
+texts = [
+  "\"Whatever struck him went somewhere, Watson, and the gallery has only one way down. Mind the tide.\"",
+  "\"At low water, go WEST from the rock top into the West Gully, EXAMINE THE POOLS, TAKE THE RAMMER and EXAMINE it.\"",
+]
+
+[[hints]]
+id = "keepers"
+done = ["clue:kit_night", "clue:kit_bottle", "clue:kit_knife", "clue:ifor_night", "clue:ifor_pk"]
+texts = [ "\"Hear the two keepers, Watson: the one Daubeny wants to hang and the one who says nothing.\"" ]
+
+[[hints.parts]]
+done = "clue:kit_night"
+text = "In the kitchen, TALK TO THE YOUNG KEEPER and ASK SPARGO ABOUT SUNDAY NIGHT."
+
+[[hints.parts]]
+done = "clue:kit_bottle"
+text = "Ask Spargo ABOUT THE BOTTLE."
+
+[[hints.parts]]
+done = "clue:kit_knife"
+text = "Ask Spargo ABOUT MY KNIFE."
+
+[[hints.parts]]
+done = "clue:ifor_night"
+text = "In the bedroom, TALK TO BEVAN and ASK HIM ABOUT MY WATCH."
+
+[[hints.parts]]
+done = "clue:ifor_pk"
+text = "Ask Bevan ABOUT MR GRIFFITHS."
+
+[[hints]]
+id = "cupboard"
+when = "clue:kit_bottle|clue:kit_night"
+done = "clue:cupboard_forced"
+texts = [
+  "\"The bottle was locked up, Watson. Then somebody unlocked it, or did not trouble to.\"",
+  "\"In the entrance room at the foot of the tower, EXAMINE THE STORE CUPBOARD.\"",
+]
+
+[[hints]]
+id = "works"
+done = ["clue:lathom_night", "clue:lathom_signal", "clue:lathom_hand", "clue:treloar_night", "clue:treloar_quarrel", "clue:hockin_night", "clue:hockin_tooth", "clue:copying_pencils"]
+texts = [ "\"Three men lived on this rock who were not keepers, Watson. Go into their hut.\"" ]
+
+[[hints.parts]]
+done = "clue:lathom_night"
+text = "Go IN to the barrack hut from the rock top, TALK TO THE GENTLEMAN and ASK LATHOM ABOUT SUNDAY NIGHT."
+
+[[hints.parts]]
+done = "clue:lathom_signal"
+text = "Ask Lathom ABOUT THE SIGNAL."
+
+[[hints.parts]]
+done = "clue:lathom_hand"
+text = "Ask Lathom ABOUT MY HAND."
+
+[[hints.parts]]
+done = "clue:treloar_night"
+text = "In the barrack, TALK TO THE BLACK-BEARDED MAN and ASK TRELOAR ABOUT SUNDAY NIGHT."
+
+[[hints.parts]]
+done = "clue:treloar_quarrel"
+text = "Ask Treloar ABOUT GRIFFITHS."
+
+[[hints.parts]]
+done = "clue:hockin_night"
+text = "In the barrack, TALK TO THE YOUTH and ASK HOCKIN ABOUT SUNDAY NIGHT."
+
+[[hints.parts]]
+done = "clue:hockin_tooth"
+text = "Ask Hockin ABOUT MY TOOTH."
+
+[[hints.parts]]
+done = "clue:copying_pencils"
+text = "In the barrack, EXAMINE THE DRAWING-TABLE."
+
+[[hints]]
+id = "casks"
+done = ["clue:pugh_casks", "clue:treloar_casks"]
+texts = [ "\"There is a row of casks on the landing going back ashore, Watson. Ask who packs them.\"" ]
+
+[[hints.parts]]
+done = "clue:pugh_casks"
+text = "On the landing (not at high water), TALK TO THE COXSWAIN and ASK PUGH ABOUT THE CASKS."
+
+[[hints.parts]]
+done = "clue:treloar_casks"
+text = "In the barrack, ASK TRELOAR ABOUT THE CASKS."
+
+[[hints]]
+id = "time"
+when = ["clue:fixed_light", "clue:clockwork", "clue:journal"]
+done = "clue:copying_ink"
+texts = [
+  "\"Daubeny's log, the brass plate on the clock, and the journal cannot all be telling the truth, Watson. Which one has a man's hand in it?\"",
+  "\"In the service room, EXAMINE THE STATION JOURNAL again, now that you know when the light stood still.\"",
+]
+
+[[hints]]
+id = "magazine"
+when = ["clue:body", "clue:lantern_blood"]
+done = "open:magazine_door"
+texts = [
+  "\"You can show Daubeny that this was no drunken fall, Watson, and he asked for a reason to open his magazine.\"",
+  "\"On the rock top, ASK DAUBENY ABOUT THE MAGAZINE (or SHOW him the rammer).\"",
+]
+
+[[hints]]
+id = "count"
+when = "open:magazine_door"
+done = ["clue:magazine_count", "clue:store_book"]
+texts = [ "\"The magazine is open. Count, Watson, and read.\"" ]
+
+[[hints.parts]]
+done = "clue:magazine_count"
+text = "Go NORTH from the rock top into the magazine and EXAMINE THE RACKS."
+
+[[hints.parts]]
+done = "clue:store_book"
+text = "In the magazine, TAKE THE STORE BOOK and EXAMINE it."
+
+[[hints]]
+id = "broach"
+when = ["clue:magazine_count", "clue:store_book"]
+done = "open:heavy_cask"
+texts = [
+  "\"Twelve charges have left that magazine without being fired, Watson, and something on this rock is going ashore that is heavier than it should be.\"",
+  "\"On the rock top, SHOW THE STORE BOOK TO DAUBENY.\"",
+]
+
+[[hints]]
+id = "slab"
+when = "open:heavy_cask"
+done = "clue:cask"
+texts = [
+  "\"The cask is broached. Look inside it.\"",
+  "\"On the landing (not at high water), EXAMINE THE END CASK, TAKE THE SLAB and EXAMINE it.\"",
+]
+
+[[hints]]
+id = "oil"
+when = "clue:ifor_night"
+done = "clue:oil_cans"
+texts = [
+  "\"Bevan says he went straight to bed at twelve, Watson, and cannot look at you while he says it. A man on a lighthouse has very few secrets he can keep anywhere but in the oil room.\"",
+  "\"In the oil room, EXAMINE THE OIL CISTERNS, TAKE THE TWO CANS OF OIL and EXAMINE them.\"",
+]
+
+[[hints]]
+id = "pugh_oil"
+when = "clue:oil_cans"
+done = "clue:pugh_oil"
+texts = [
+  "\"Those are not Trinity House cans. Someone takes them ashore, Watson, and only one man goes ashore from this rock every relief.\"",
+  "\"On the landing, SHOW THE CANS TO PUGH.\"",
+]
+
+[[hints]]
+id = "ifor"
+when = "clue:pugh_oil"
+done = "clue:ifor_admits"
+texts = [
+  "\"Now Bevan has nothing left to hide, Watson, and he was awake. Ask him what he saw.\"",
+  "\"In the bedroom, SHOW THE CANS TO BEVAN.\"",
+]
+
+[[hints]]
+id = "hockin"
+when = ["clue:cask", "clue:hockin_tooth"]
+done = "clue:hockin_admits"
+texts = [
+  "\"The lad was awake with his tooth, Watson, and is frightened. Show him what is really going ashore in those casks, and he will be more frightened of that.\"",
+  "\"In the barrack, SHOW THE SLAB TO HOCKIN.\"",
+]
+
+[[hints]]
+id = "reckoning"
+texts = [
+  "\"Begin with the clock, Watson. Wound at twelve, it ran down at ten past one, so nobody wound it at one, whatever the journal says; Griffiths was dead before ten past one, and the entries after midnight were written by another hand, in copying pencil, to push the death on to two o'clock. Who carries copying pencils on this rock?\"",
+  "\"Spargo was snoring when Bevan crept up to bed at one, and when the stranger in sea-boots came down at twenty to two. The stranger came in from outside: the barrack. Treloar snored all night, by Hockin's tooth; and Hockin saw who came in at ten to two.\"",
+  "\"Lathom has been selling the fog-signal charges and sending them ashore in the empties. Griffiths counted them on Thursday and meant to report it at the relief. On Sunday night Lathom went up past Bevan at twenty to one, broke the cupboard for Spargo's rum, took Spargo's knife from the table, struck Griffiths down with the rammer, put him over the rail, wrote the journal on to two o'clock, wound the stopped clock at twenty-five to two and came down at twenty to. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "accuse"
+intro = "I climbed to the kitchen and found Holmes at the table, and Daubeny with him, and young Spargo between them with his hands on the oilcloth. \"Well, Watson?\" said Holmes. \"The tide will serve at dusk. Who goes ashore in irons?\""
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Hywel Griffiths?"
+options = [
+  { id = "nobody", label = "Nobody: he went over the rail in the gale" },
+  { id = "kit", label = "Kit Spargo", when = "met:kit" },
+  { id = "ifor", label = "Ifor Bevan", when = "met:ifor" },
+  { id = "lathom", label = "Mr Lathom", when = "met:lathom" },
+  { id = "treloar", label = "Ellis Treloar", when = "met:treloar" },
+  { id = "hockin", label = "Nat Hockin", when = "met:hockin" },
+  { id = "pugh", label = "Emrys Pugh", when = "met:pugh" },
+]
+
+[[final.questions]]
+id = "how"
+prompt = "How did he die?"
+options = [
+  { id = "fell", label = "He fell from the gallery in the gale" },
+  { id = "drunk", label = "He was drunk on the rum and fell", when = "clue:bottle_shards" },
+  { id = "knife", label = "He was attacked with a knife and went over in the struggle", when = "clue:knife" },
+  { id = "struck", label = "He was struck down in the lantern from behind and put over the rail", when = "clue:body|clue:lantern_blood" },
+]
+
+[[final.questions]]
+id = "when"
+prompt = "When?"
+options = [
+  { id = "four", label = "Just before four, at the change of watch" },
+  { id = "after2", label = "After two, the last time the journal shows him alive", when = "clue:journal" },
+  { id = "fixed", label = "Before ten past one, when the clock ran down and the light showed fixed", when = "clue:fixed_light" },
+  { id = "midnight", label = "At midnight, at the handing over", when = "clue:ifor_night" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why?"
+options = [
+  { id = "grudge", label = "A grudge" },
+  { id = "rum", label = "He had taken Spargo's rum and meant to write him up", when = "clue:kit_bottle|clue:daubeny_case" },
+  { id = "oil", label = "He had found out the oil going ashore", when = "clue:oil_cans" },
+  { id = "struck", label = "He had written Treloar up for striking Hockin", when = "clue:treloar_quarrel" },
+  { id = "charges", label = "He had found the gun-cotton charges short and meant to report it at the relief", when = "clue:store_book|clue:treloar_quarrel|clue:ifor_pk" },
+]
+
+[[final.questions]]
+id = "knife"
+prompt = "How did Spargo's knife and the rum bottle come to be on the gallery?"
+options = [
+  { id = "his", label = "Spargo dropped them there in the struggle" },
+  { id = "planted", label = "The murderer took them from the table and the forced cupboard and left them there to hang Spargo", when = "clue:kit_knife|clue:cupboard_forced" },
+  { id = "griffiths", label = "Griffiths took them up himself, as evidence against Spargo", when = "clue:kit_bottle" },
+]
+
+[[final.questions]]
+id = "journal"
+prompt = "Who wrote the journal entries for 1:00 and 2:00?"
+options = [
+  { id = "griffiths", label = "Griffiths, on his watch, as they say" },
+  { id = "kit", label = "Spargo, to cover himself", when = "met:kit" },
+  { id = "murderer", label = "The murderer, in copying pencil, to make the death seem later", when = "clue:copying_ink" },
+]
+
+[[final.questions]]
+id = "charges"
+prompt = "Where were the missing charges going?"
+options = [
+  { id = "sea", label = "Nowhere: the depot sent short, as Lathom says" },
+  { id = "fired", label = "They were fired off in trials and not booked", when = "clue:lathom_signal" },
+  { id = "casks", label = "Ashore to Milford in the 'empty' oil casks", when = "clue:cask" },
+]
+
+[final.solution]
+who = "lathom"
+how = "struck"
+when = "fixed"
+why = "charges"
+knife = "planted"
+journal = "murderer"
+charges = "casks"
+
+[[final.wrong]]
+answers = { who = "nobody" }
+ending = "accident"
+
+[[final.wrong]]
+answers = { who = "kit" }
+ending = "kit_taken"
+
+[[final.wrong]]
+answers = { who = "ifor" }
+ending = "ifor_taken"
+
+[[final.wrong]]
+answers = { who = "treloar" }
+ending = "treloar_taken"
+
+[[final.wrong]]
+answers = { who = "hockin" }
+ending = "hockin_taken"
+
+[[final.wrong]]
+answers = { who = "pugh" }
+ending = "pugh_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "Fixed, Not Flashing"
+text = """
+"Spargo goes nowhere," said I. "The clock in the lantern runs seventy minutes from full. Griffiths wound it at twelve; it ran down at ten past one, and the coastguard saw the light show fixed. So nobody wound it at one o'clock, whatever the journal says, and Griffiths was dead before ten past one. The entries for one and two are not his: they run purple under a wet finger, which the lantern pencil never does. They were written in copying pencil, to carry his life on to two o'clock, when everyone on this rock knew Spargo would be awake and wanting his drink.
+
+"At twenty to one a man in sea-boots and a long oilskin came in at the entrance door and went up past Bevan, who was in the oil room filling cans he had no business filling; and at twenty to two the same feet came down again, while Spargo snored in his bunk. He came from outside. On the way up he wrenched open the store cupboard for Spargo's rum and took Spargo's knife off the kitchen table. In the lantern he struck Griffiths down from behind with the brass rammer from the gun-crew's chest, and put him over the rail into the gully; he broke the bottle and left the knife, scrubbed the floor, wrote the journal on, and wound the stopped clock at twenty-five to two. At ten to two Hockin, sitting up with his tooth while Treloar snored, saw him come into the barrack wet through, with his hand cut open on something that was not a derrick.
+
+"Mr Lathom has been selling the fog-signal charges, twelve of them, and sending them ashore to Milford in an 'empty' oil cask. Griffiths counted the magazine on Thursday and wrote in the book that he would report it at the relief. The relief was held off by the gale, and Mr Lathom had three days to think."
+
+Lathom heard it all from the kitchen stair, where Daubeny had brought him, and said nothing whatever, then or afterwards; but the man at Milford who waited for the casks was taken by the police in January with a portmanteau of gun-cotton, and he said a great deal. Lathom was hanged at Haverfordwest in the spring.
+
+"A light that shows fixed, Watson," said Holmes, as Pugh's boat lifted to the swell under the rock and the beam went over our heads into the dusk, "is a light that tells you somebody was not at his post. It only remained to find out where he was instead."
+
+Ifor Bevan resigned from the Service and went home to his wife at Solva. Kit Spargo stayed; I am told he became principal keeper of the Monk himself, and was never known to touch a drop.
+"""
+
+[endings.wrong_tale]
+title = "A Light Mistaken"
+text = """
+I gave my answer, and Holmes heard me out, looking at the steady sweep of the beam on the window.
+
+"You have the right man, Watson," said he, "and the wrong night. A defending counsel will take your story to pieces before the jury has sat down." He was right. The Crown's case broke on its own details, and Hywel Griffiths's death was entered as misadventure in the Trinity House books.
+"""
+
+[endings.accident]
+title = "Over the Rail"
+text = """
+"He went over in the gale," I said. "A keeper on a gallery in a whole gale: it is a wonder it does not happen oftener."
+
+"And struck himself on the back of the head on the way," said Holmes, "and scrubbed the lantern floor after." But the coroner at Haverfordwest heard Daubeny on the bottle and the knife, and the jury returned an open verdict, and young Spargo was dismissed the Service for drink and never found another place. The fog signal on the Monk went into commission in the spring, and in the summer the dynamite men blew up a railway bridge in Lancashire with charges that had never been fired at all.
+"""
+
+[endings.kit_taken]
+title = "In Irons"
+text = """
+"Spargo," I said. "The bottle, the knife, the grudge, and the hour."
+
+"The bottle that was locked away, the knife that lay on the kitchen table, and the hour that was written in by somebody else," said Holmes heavily. Daubeny took Spargo ashore in irons on the evening tide. He was tried at Haverfordwest and acquitted, chiefly because Bevan broke down in the box; but he was dismissed the Service, and the man who put Griffiths over the rail went back to London on the next relief boat with his hand healed.
+"""
+
+[endings.ifor_taken]
+title = "The Oil Room"
+text = """
+"Bevan," I said. "He lied about where he was at midnight, and he was robbing the station."
+
+"Of two cans of colza," said Holmes, "and he was hiding behind a cistern from the man who did it." Bevan was charged, and would only weep in the dock; the jury could make nothing of it and acquitted him, and he went home to Solva a broken man. The case was never closed.
+"""
+
+[endings.treloar_taken]
+title = "The Foreman"
+text = """
+"Treloar," I said. "He hated Griffiths, he struck the boy, and he packed the casks."
+
+"He packed them empty," said Holmes, "and slept the night through so loudly that the boy with the toothache could hear nothing else." Treloar was arrested, and fought four constables on the quay at Milford, which did not help him; but there was no evidence, and he was released at the assizes. The case was never closed.
+"""
+
+[endings.hockin_taken]
+title = "The Lad"
+text = """
+"Hockin," I said. "He lied about sleeping."
+
+"He lied because a gentleman told him to," said Holmes, "and he was sitting by the stove with a gumboil while it was done." The boy was charged, and his master gave him a character in court that would have made an angel blush. He was acquitted. The case was never closed.
+"""
+
+[endings.pugh_taken]
+title = "The Coxswain"
+text = """
+"Pugh," I said. "He trades in the station's oil."
+
+"From his boat, nine miles off, in a whole gale," said Holmes. "A remarkable man." Pugh was charged with receiving the oil, which he had, and acquitted of the rest, which he had not. The case was never closed.
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "n", "w", "examine pools", "take rammer", "examine rammer", "take half-sovereign", "e",
+  "e", "examine piles", "take half-sovereign", "w",
+  "talk to daubeny", "ask daubeny about how they found him", "ask daubeny about the light",
+  "examine rain-water tank", "take half-sovereign", "examine bronze ladder",
+  "s", "talk to coxswain", "ask pugh about the weather", "ask pugh about the casks",
+  "examine casks", "examine end cask", "examine derrick", "take half-sovereign", "n",
+  "up", "examine store cupboard", "examine water tanks",
+  "up", "examine oil cisterns", "take two cans of oil", "examine cans", "examine measures", "take half-sovereign",
+  "up", "talk to holmes", "ask holmes about the case", "ask holmes about the light",
+  "talk to young keeper", "ask spargo about sunday night", "ask spargo about the bottle",
+  "ask spargo about my knife", "examine round table", "examine dresser", "take half-sovereign",
+  "up", "examine ensign", "talk to bevan", "ask bevan about my watch",
+  "ask bevan about mr griffiths", "examine lockers",
+  "up", "examine station journal", "examine medicine chest", "take half-sovereign", "examine signal flags",
+  "up", "examine clockwork", "examine pencil on a string", "examine floor", "examine lens",
+  "w", "examine rail", "take clasp-knife", "examine clasp-knife", "examine tool chest", "e",
+  "down", "examine station journal",
+  "down", "down", "down", "down", "down",
+  "in", "talk to gentleman", "ask lathom about sunday night", "ask lathom about the signal",
+  "ask lathom about my hand", "talk to black-bearded man", "ask treloar about sunday night",
+  "ask treloar about griffiths", "ask treloar about the casks", "talk to youth",
+  "ask hockin about sunday night", "ask hockin about my tooth", "examine drawing-table",
+  "examine bunks", "take half-sovereign", "examine oilskins", "out",
+  "show rammer to daubeny", "n", "examine racks", "take store book", "examine store book", "s",
+  "show store book to daubeny",
+  "s", "examine end cask", "take slab", "examine slab", "show cans to pugh", "n",
+  "in", "show slab to hockin", "out",
+  "up", "up", "up", "up", "show cans to bevan",
+  "hint", "y", "hint", "y",
+  "accuse", "lathom", "struck", "ten past one", "short", "hang spargo", "copying pencil", "empty",  "y",
+]
+wrong_path = [
+  "accuse", "nobody", "fell", "change of watch", "grudge", "dropped them", "as they say", "depot", "y", "",
+]

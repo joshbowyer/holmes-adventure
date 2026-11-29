@@ -1,0 +1,403 @@
+# ================================================================ the landing
+
+[items.casks]
+name = "oil casks"
+aliases = ["casks", "cask", "row of casks", "empties", "returns"]
+location = "landing"
+scenery = true
+description = "A dozen oil casks, the station's empties, lashed in a row against the rock to go back to the Trinity House depot at Milford. Each had its bung sealed and RETURNS chalked on the head. One, at the end of the row, had new hoops on it, bright among the rusty ones, as if it had lately been taken apart and headed up again; and when I set my shoulder to it, it did not rock as the empties did."
+
+[items.heavy_cask]
+name = "end cask"
+aliases = ["heavy cask", "new cask", "cask with new hoops", "headed cask", "new hoops"]
+location = "landing"
+scenery = true
+container = true
+openable = true
+open_text = "Pugh knocked the hoops up with his mallet and lifted out the head."
+description = "The cask at the end of the row, with new hoops, heavy as a cask of oil."
+details = [
+  { when = "!open:heavy_cask", text = "It was sealed for the depot like the rest. Pugh would not see a Trinity House cask broached on his landing without somebody in authority telling him to." },
+  { when = ["open:heavy_cask", "loc:slab:heavy_cask"], text = "It was not empty. Packed tight in tarry oakum lay row upon row of small grey slabs, like cakes of soap." },
+]
+
+[items.slab]
+name = "slab of gun-cotton"
+aliases = ["slab", "gun-cotton", "guncotton", "grey slab", "slabs", "charge", "oakum"]
+location = "heavy_cask"
+clue = "cask"
+withhold = true
+description = "A slab of compressed gun-cotton, grey and hard, stamped with the broad arrow and the Trinity House mark: a fog-signal charge. By the rows in the cask there were a dozen of them."
+
+[items.derrick]
+name = "derrick"
+aliases = ["crane", "rings", "iron rings", "iron steps", "boat", "relief boat", "rope"]
+location = "landing"
+scenery = true
+container = true
+description = "A stout iron derrick for hoisting stores from the boat, its fall rove and its pawl down. By the rust in its sheave it had not been worked for some days."
+details = [ { when = "loc:coin_landing:derrick", text = "Wedged in the crack at its foot, where some boatman had dropped it, was a half-sovereign." } ]
+
+[items.coin_landing]
+name = "half-sovereign"
+aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+location = "derrick"
+coin = true
+description = "A little gold half-sovereign, ten shillings."
+take_text = "I took the half-sovereign."
+
+# ================================================================ the rock top
+
+[items.tower_ladder]
+name = "bronze ladder"
+aliases = ["ladder", "tower", "entrance door", "candle"]
+location = "rock_top"
+scenery = true
+description = "Bronze rungs let into the granite, climbing to the entrance door twenty feet up, out of the reach of the sea."
+
+[items.magazine_door]
+name = "magazine door"
+aliases = ["iron door", "door", "locks", "magazine"]
+location = "rock_top"
+scenery = true
+openable = true
+open_text = "The door stood open."
+description = "A heavy iron door let into the rock under the tower, with two great locks, one above the other."
+details = [
+  { when = "!open:magazine_door", text = "Daubeny told me that one key was Mr Lathom's, the engineer's, and the other had been the principal keeper's, and was now in his own pocket with the dead man's other effects. Nobody was opening a Trinity House magazine without both keys and a reason." },
+  { when = "open:magazine_door", text = "It stood open now, Lathom's key and the dead keeper's both in its locks." },
+]
+
+[items.rain_tank]
+name = "rain-water tank"
+aliases = ["tank", "rain tank", "water tank", "smoke", "chimney"]
+location = "rock_top"
+scenery = true
+container = true
+description = "A rain-water tank bolted to the rock, with a lid."
+details = [ { when = "loc:coin_top:rain_tank", text = "On the ledge under its lid, where somebody had put it down to keep it from blowing away, lay a half-sovereign." } ]
+
+[items.coin_top]
+name = "half-sovereign"
+aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+location = "rain_tank"
+coin = true
+description = "A half-sovereign."
+take_text = "I took the half-sovereign."
+
+# ================================================================ the barrack
+
+[items.stove]
+name = "stove"
+aliases = ["iron stove", "pegs", "smoke", "tobacco"]
+location = "barrack"
+scenery = true
+description = "A round iron stove, red-hot, with wet stockings steaming on a line above it."
+
+[items.bunks]
+name = "bunks"
+aliases = ["bunk", "curtains", "mattress", "mattresses"]
+location = "barrack"
+scenery = true
+container = true
+description = "Six bunks in two tiers, three of them slept in. Treloar's was nearest the door, Hockin's above it, and the engineer's camp bed behind the screen."
+details = [ { when = "loc:coin_barrack:bunks", text = "Under the edge of an empty mattress lay a half-sovereign." } ]
+
+[items.coin_barrack]
+name = "half-sovereign"
+aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+location = "bunks"
+coin = true
+description = "A half-sovereign."
+take_text = "I took the half-sovereign."
+
+[items.oilskins]
+name = "oilskins"
+aliases = ["oilskin", "sea-boots", "sea boots", "boots", "long oilskin"]
+location = "barrack"
+scenery = true
+description = "Three suits of oilskins on their pegs, all of them long sea-coats that came to the knee, and three pairs of sea-boots under them. The keepers in the tower, I knew, wore the same: Trinity House issues them by the hundred."
+
+[items.drawing_table]
+name = "drawing-table"
+aliases = ["drawing table", "table", "screen", "canvas screen", "camp bed", "engineer's corner", "pencils", "copying pencil", "copying pencils", "pencil case"]
+location = "barrack"
+scenery = true
+clue = "copying_pencils"
+description = "A deal drawing-table behind the screen, with plans of the fog-signal pinned to it and a tin of pencils. They were copying pencils, the indelible kind that write grey and turn purple when wet; there was a box of them, and Treloar's bunk and Hockin's had one each on the shelf by their pillows. \"Trinity House issues 'em for the returns,\" said Treloar. \"So nobody can rub 'em out.\""
+
+# ================================================================ the magazine
+
+[items.racks]
+name = "racks"
+aliases = ["boxes", "wooden boxes", "charges", "shallow boxes", "count"]
+location = "magazine"
+scenery = true
+clue = "magazine_count"
+description = "Racks of shallow boxes, each made to hold ten charges of gun-cotton in its own nest of felt. I counted them all, twice. There were thirty-eight charges, and twelve empty nests."
+
+[items.store_book]
+name = "store book"
+aliases = ["book", "magazine book", "fog-signal book"]
+location = "magazine"
+clue = "store_book"
+description = """
+The magazine's store book, in two hands:
+
+| Sept 14.  Recd. from depot, gun-cotton charges, 4 oz.     50     E. Lathom
+| Fired, to date: none. (Signal not yet commissioned.)
+| Nov 30.   Counted, with Mr Lathom: 38.  Mr L. says error in depot
+|           count. To be reported at next relief.           H. Griffiths
+"""
+
+# ================================================================ the gully and the stump
+
+[items.pools]
+name = "pools"
+aliases = ["pool", "rock pools", "boulders", "wrack", "weed"]
+location = "gully"
+scenery = true
+container = true
+description = "Rock pools among the boulders, green and clear, full of anemones and little darting fish."
+details = [
+  { when = "loc:rammer:pools", text = "In the deepest of them, under a fringe of weed, a long brass-headed rammer lay on the bottom." },
+  { when = "loc:coin_gully:pools", text = "In a shallow one a half-sovereign shone gold on the sand." },
+]
+
+[items.rammer]
+name = "brass rammer"
+aliases = ["rammer", "brass-headed thing", "brass head"]
+location = "pools"
+clue = "rammer"
+description = "A rammer, such as a gun-crew uses: a stout ash staff three feet long with a heavy brass head, for seating charges. The brass was dented on one side, and in the crack where the head met the staff was a dark stain the sea had not got out."
+
+[items.coin_gully]
+name = "half-sovereign"
+aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+location = "pools"
+coin = true
+description = "A half-sovereign, washed bright."
+take_text = "I fished out the half-sovereign."
+
+[items.piles]
+name = "iron piles"
+aliases = ["piles", "braces", "lobster pot", "lobster pots", "pots", "old light", "ironwork"]
+location = "stump"
+scenery = true
+container = true
+description = "Rusted iron piles and braces, shaggy with weed, and two lobster pots lashed among them."
+details = [ { when = "loc:coin_stump:piles", text = "Caught in the withies of one pot was a half-sovereign; some keeper's bait money, perhaps, that had gone through a hole in his pocket." } ]
+
+[items.coin_stump]
+name = "half-sovereign"
+aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+location = "piles"
+coin = true
+description = "A half-sovereign."
+take_text = "I took the half-sovereign."
+
+# ================================================================ the entrance room
+
+[items.store_cupboard]
+name = "store cupboard"
+aliases = ["cupboard", "lock", "hasp"]
+location = "entrance"
+scenery = true
+clue = "cupboard_forced"
+description = "A stout cupboard for the station's small stores: candles, soap, matches, the medicine spirits. Its hasp had been wrenched out of the wood, screws and all, and hung loose. The shelf where Spargo's bottle had stood was empty."
+
+[items.tanks]
+name = "water tanks"
+aliases = ["tanks", "coal bunkers", "bunkers", "coal", "slit window", "window"]
+location = "entrance"
+scenery = true
+description = "Water tanks and coal bunkers round the walls, enough for three men for three months."
+
+# ================================================================ the oil room
+
+[items.cisterns]
+name = "oil cisterns"
+aliases = ["cisterns", "cistern", "copper cisterns", "gauge", "gauges", "taps"]
+location = "oil_room"
+scenery = true
+container = true
+description = "Three great copper cisterns of colza oil, each with its brass tap and a glass gauge."
+details = [ { when = "loc:oil_cans:cisterns", text = "In the narrow space behind the third cistern, where nobody would look who had not put them there, stood two small cans, full." } ]
+
+[items.oil_cans]
+name = "two cans of oil"
+aliases = ["cans", "can", "oil cans", "two cans", "oil can"]
+location = "cisterns"
+clue = "oil_cans"
+description = "Two small cans, filled to the brim with the station's colza, and corked. Not Trinity House cans: they had a Milford ironmonger's label."
+
+[items.measures]
+name = "measures"
+aliases = ["shelf", "measure", "shelf of measures"]
+location = "oil_room"
+scenery = true
+container = true
+description = "Copper measures and the lamp cans on a shelf."
+details = [ { when = "loc:coin_oil:measures", text = "In the smallest measure, of all places, lay a half-sovereign." } ]
+
+[items.coin_oil]
+name = "half-sovereign"
+aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+location = "measures"
+coin = true
+description = "A half-sovereign, slightly oily."
+take_text = "I took the half-sovereign and wiped it."
+
+# ================================================================ the kitchen
+
+[items.round_table]
+name = "round table"
+aliases = ["table", "oilcloth", "range", "clock", "barometer"]
+location = "kitchen"
+scenery = true
+description = "A round table with a red oilcloth, worn white where the keepers' elbows went. The barometer on the wall had been tapped so often in the gale that its glass was cracked; the clock agreed with my watch to a minute."
+
+[items.dresser]
+name = "dresser"
+aliases = ["curved dresser", "plates", "mugs"]
+location = "kitchen"
+scenery = true
+container = true
+description = "A dresser curved to fit the wall, with mugs on hooks and plates in racks."
+details = [ { when = "loc:coin_kitchen:dresser", text = "Behind the tea-caddy was a half-sovereign." } ]
+
+[items.coin_kitchen]
+name = "half-sovereign"
+aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+location = "dresser"
+coin = true
+description = "A half-sovereign."
+take_text = "I took the half-sovereign."
+
+# ================================================================ the bedroom
+
+[items.body]
+name = "body"
+aliases = ["ensign", "griffiths", "principal keeper", "dead man", "something long", "lowest bunk", "pk"]
+location = "bedroom"
+scenery = true
+clue = "body"
+description = """
+I turned back the ensign. Hywel Griffiths had been a big, grey, hard-handed man of fifty-five. A fall of a hundred feet had done to him what such a fall does, and I need not set it down; but I have seen many men who fell, and I had not been looking long before I found what was not the fall. At the back of his head, under the hair, was a separate wound: a short, deep, curved depression, as from one heavy blow of something rounded. It had bled freely, into his collar and down his back. The injuries of the fall, gross as they were, had scarcely bled at all.
+
+A man bleeds while his heart beats. He had been struck down before he fell, and he was dead, or dying, when he went over.
+"""
+
+[items.lockers]
+name = "lockers"
+aliases = ["locker", "bunks", "bunk", "curtains", "curtain"]
+location = "bedroom"
+scenery = true
+description = "Lockers under the bunks, one for each man. The top bunk was the principal keeper's, the middle Bevan's, the bottom, where he lay now, Spargo's: they had put him in the one that was easiest to reach."
+
+# ================================================================ the service room
+
+[items.journal]
+name = "station journal"
+aliases = ["journal", "log", "desk", "entries", "book"]
+location = "service_room"
+scenery = true
+clue = "journal"
+description = """
+The station journal, kept by the man on watch, in pencil. Sunday night's page:
+
+| 8:00   Took watch. Lit up 4:20. Wind WSW, strong gale.   I.B.
+| 9:00   Wound.  10:00  Wound. Trimmed.  11:00  Wound.      I.B.
+| 12:00  Took watch. Wound. Wind WSW, whole gale.          H.G.
+| 1:00   Wound and trimmed. Gale unabated.                 H.G.
+| 2:00   Wound. Rain squalls.                              H.G.
+| 4:00   Took watch. P.K. not in lantern. Clock run down. Wound.
+|        Searched tower. Called I.B.                       C.S.
+
+The two entries after midnight were in the same square, careful hand as the one at twelve.
+"""
+on_examine = [
+  { when = ["clue:fixed_light", "clue:clockwork"], once = true, text = "But if the clock had been wound at one, it could not have run down at ten past. I looked very closely at the one o'clock entry and the two o'clock; then I licked my finger and touched the tail of a letter in each. It ran purple. I did the same to the twelve o'clock entry, and to Bevan's at eleven, and they only smudged grey, like any black-lead pencil. The two entries after midnight were written with a copying pencil, in a careful copy of Griffiths's hand.", effects = ["clue:copying_ink"] },
+]
+
+[items.flags]
+name = "signal flags"
+aliases = ["flags", "pigeon-holes", "weight tube", "tube", "iron tube"]
+location = "service_room"
+scenery = true
+description = "Signal flags rolled in their pigeon-holes, and the iron tube in which the clock weight slides down the middle of the tower."
+
+[items.medicine_chest]
+name = "medicine chest"
+aliases = ["chest", "medicines"]
+location = "service_room"
+scenery = true
+container = true
+description = "The station's medicine chest, with its bottles and its printed instructions for the drowned."
+details = [ { when = "loc:coin_service:medicine_chest", text = "In the tray of lint lay a half-sovereign." } ]
+
+[items.coin_service]
+name = "half-sovereign"
+aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+location = "medicine_chest"
+coin = true
+description = "A half-sovereign."
+take_text = "I took the half-sovereign."
+
+# ================================================================ the lantern and gallery
+
+[items.lens]
+name = "lens"
+aliases = ["great lens", "lamp", "beehive", "rollers", "glass"]
+location = "lantern"
+scenery = true
+description = "The great dioptric lens, taller than a man, a beehive of glass prisms that gathers the lamp's light into four beams and throws them twenty miles. It turned slowly on its rollers, and every fifteen seconds a beam swept past the ships at sea: that was the Monk light's flash, by which every master in the Irish Sea knew it from every other light."
+
+[items.clockwork]
+name = "clockwork"
+aliases = ["clock", "machine", "pedestal", "weight", "brass plate", "plate"]
+location = "lantern"
+scenery = true
+clue = "clockwork"
+description = "The clockwork that turns the lens, in the pedestal under it, ticking heavily. A brass plate on it said: WEIGHT RUNS 70 MINUTES FROM FULL. TO BE WOUND HOURLY. Below, someone had scratched: IF SHE STOPS, SHE SHOWS FIXED."
+
+[items.lantern_pencil]
+name = "pencil on a string"
+aliases = ["pencil", "string", "lantern pencil"]
+location = "lantern"
+scenery = true
+clue = "lantern_pencil"
+description = "A stub of ordinary black-lead pencil, tied to a string by the hatch so that the watch can never lose it, and sharpened with a knife. The journal is always written with it."
+
+[items.lantern_floor]
+name = "floor"
+aliases = ["lantern floor", "iron floor", "deck", "plates", "wash-leather", "bucket", "leather"]
+location = "lantern"
+scenery = true
+clue = "lantern_blood"
+description = "The lantern's iron floor plates were bright and clean, as a keeper keeps them. By the gallery door they were cleaner still, scrubbed in a patch a yard across; and in the bucket under the lens the wash-leather was not quite dry, and wrung out pink."
+
+[items.rail]
+name = "rail"
+aliases = ["gallery rail", "deck", "glass", "shards", "broken glass", "bottle", "wales", "sea"]
+location = "gallery"
+scenery = true
+container = true
+clue = "bottle_shards"
+description = "A waist-high iron rail round the gallery. On the deck by it, swept into a corner by the wind, lay the broken pieces of a bottle, a black rum bottle, and the deck there still smelt of rum. Leaning over, I could see straight down into the West Gully."
+details = [ { when = "loc:knife:rail", text = "Jammed between a stanchion of the rail and the deck was a clasp-knife." } ]
+
+[items.knife]
+name = "clasp-knife"
+aliases = ["knife", "clasp knife", "spargo's knife"]
+location = "rail"
+clue = "knife"
+description = "A seaman's clasp-knife with a horn handle, the initials C.S. cut deep in it."
+
+[items.tool_chest]
+name = "tool chest"
+aliases = ["chest", "jib", "fog-signal jib", "fog signal", "tools", "card"]
+location = "gallery"
+scenery = true
+clue = "tool_chest"
+description = "An iron tool chest bolted beside the fog-signal jib, for the gun-crew's tools. On the inside of its lid was a printed card: PRICKER 1. WORM 1. RAMMER, BRASS-HEADED 1. SPONGE 1. The pricker, the worm and the sponge were there. The rammer was not."

@@ -1,0 +1,149 @@
+# ================================================================ the rock
+
+[rooms.landing]
+name = "The Landing Stage"
+aliases = ["landing", "landing stage", "stage"]
+description = """
+A granite landing cut in the south face of the reef, with iron rings, a set of iron steps, and a derrick for hoisting stores. The relief boat lay off on a long rope, rising and falling on the swell, and her coxswain stood on the landing in his cork jacket, watching the sky. A row of oil casks stood lashed against the rock wall, waiting to go back ashore; the end cask had new hoops on it. Steps went up north to the rock top.
+"""
+details = [
+  { when = "eq:tide:0", text = "The tide was out, and the landing stood high and dripping, weed hanging from its lower steps." },
+  { when = "eq:tide:1", text = "The tide was making; the swell was already sucking at the lowest step." },
+  { when = "eq:tide:3", text = "The tide was ebbing off the landing, leaving it streaming." },
+]
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what Daubeny had told us on the way out.]", effects = ["clue:found"] },
+]
+[rooms.landing.exits]
+north = { to = "rock_top", aliases = ["steps", "rock top", "rock", "up"] }
+up = { to = "rock_top", aliases = ["steps"] }
+
+[rooms.rock_top]
+name = "The Rock Top"
+aliases = ["rock top", "rock", "top"]
+description = """
+The crown of the reef, a few yards of black, weed-slimed rock above high water, swept by the wind. The tower went up out of it like a great grey candle, a bronze ladder climbing its flank to an entrance door twenty feet up. Bolted to the rock beside it was a long iron hut, the works party's barrack, with smoke torn from its chimney, and a rain-water tank against its end wall. In the rock face below the tower was an iron door: the magazine. Chief Officer Daubeny of the Coastguard stood in the lee of the tower with his telescope under his arm. Steps went down south to the landing; to the west the rock fell away into a gully, and to the east, at low water, a causeway of weed ran out to the stump of the old light.
+"""
+details = [
+  { when = "eq:tide:0", text = "The tide was out: the West Gully lay open below me, and the weed causeway to the old stump was bare." },
+  { when = "!eq:tide:0", text = "The sea filled the West Gully and broke white over the causeway to the old stump." },
+]
+[rooms.rock_top.exits]
+south = { to = "landing", aliases = ["landing", "steps", "down"], when = "!eq:tide:2", blocked = "It was high water, and the swell was breaking clean over the landing. Pugh had taken his boat off to wait for the ebb." }
+up = { to = "entrance", aliases = ["ladder", "tower", "bronze ladder", "entrance", "door"] }
+in = { to = "barrack", aliases = ["hut", "barrack", "barrack hut", "iron hut"] }
+east = { to = "stump", aliases = ["causeway", "stump", "old stump", "old light"], when = "eq:tide:0", blocked = "The sea was over the causeway. The old stump would have to wait for low water." }
+west = { to = "gully", aliases = ["gully", "west gully"], when = "eq:tide:0", blocked = "The West Gully was full of white water. Nobody goes down there but at low water." }
+north = { to = "magazine", aliases = ["magazine", "iron door"], when = "open:magazine_door", blocked = "The magazine door was shut, with two great locks on it." }
+
+[rooms.barrack]
+name = "The Barrack Hut"
+aliases = ["barrack", "hut", "barrack hut"]
+description = """
+A long iron hut, roaring with the wind and fuggy with tobacco and wet wool. A stove glowed in the middle; along the walls were bunks with their curtains, oilskins on pegs, and sea-boots in a row. At the far end a canvas screen marked off the engineer's corner, with a drawing-table and a camp bed. A big, black-bearded man was mending a sock by the stove, and a thin youth with a swollen face sat hunched on a bunk. A gentleman in a Norfolk jacket, with one hand bound up in a handkerchief, was writing at the drawing-table. The door led out to the rock top.
+"""
+[rooms.barrack.exits]
+out = { to = "rock_top", aliases = ["rock top", "door", "rock"] }
+
+[rooms.magazine]
+name = "The Magazine"
+aliases = ["magazine"]
+description = """
+A cave cut square into the rock and lined with brick, dry as a cupboard, smelling of nothing at all. Along the back wall stood racks of shallow wooden boxes, and on a shelf by the door lay a book. The door gave on the rock top to the south.
+"""
+[rooms.magazine.exits]
+south = { to = "rock_top", aliases = ["rock top", "out", "door"] }
+out = { to = "rock_top", aliases = ["rock top"] }
+
+[rooms.gully]
+name = "The West Gully"
+aliases = ["gully", "west gully"]
+description = """
+A cleft in the reef running down to the sea, floored with boulders and pools and slippery with wrack. The tower stood straight above it, and craning my neck I could see the rail of the gallery, a hundred feet over my head. It was here, at the foot of the tower, that they had found him. The rock top was up to the east.
+"""
+[rooms.gully.exits]
+east = { to = "rock_top", aliases = ["rock top", "up", "rock"] }
+up = { to = "rock_top", aliases = ["rock top"] }
+
+[rooms.stump]
+name = "The Old Stump"
+aliases = ["stump", "old stump", "old light"]
+description = """
+At the end of the weed causeway stood all that was left of the old light: a ring of rusted iron piles and broken braces, sunk in the rock, that had carried a timber lighthouse until a winter sea took it away forty years since. The keepers had a lobster pot or two lashed among the piles. The causeway led back west to the rock top.
+"""
+[rooms.stump.exits]
+west = { to = "rock_top", aliases = ["causeway", "rock top", "rock"] }
+
+# ================================================================ the tower
+
+[rooms.entrance]
+name = "The Entrance Room"
+aliases = ["entrance", "entrance room", "store room"]
+description = """
+A round granite room the width of the tower, lit by one slit window, with water tanks and coal bunkers around the walls and a stout store cupboard. A stair of iron rungs and granite treads went up round the wall through a hole in the ceiling. The door, with its brass sill, gave on the ladder down to the rock.
+"""
+[rooms.entrance.exits]
+down = { to = "rock_top", aliases = ["ladder", "rock", "door", "out", "rock top"] }
+out = { to = "rock_top", aliases = ["ladder"] }
+up = { to = "oil_room", aliases = ["stair", "stairs", "oil room"] }
+
+[rooms.oil_room]
+name = "The Oil Room"
+aliases = ["oil room"]
+description = """
+A round room smelling heavily of colza, with three great copper oil cisterns standing round the walls, each with its tap and gauge, and a shelf of measures and cans. The stair came up through the floor and went on up through the ceiling.
+"""
+[rooms.oil_room.exits]
+down = { to = "entrance", aliases = ["stair", "entrance"] }
+up = { to = "kitchen", aliases = ["stair", "kitchen"] }
+
+[rooms.kitchen]
+name = "The Kitchen"
+aliases = ["kitchen", "living room"]
+description = """
+The keepers' kitchen and living room: a curved dresser fitted to the wall, a little range, a round table with an oilcloth on it, a clock, and a barometer. Holmes sat at the table with his pipe. A fair, frightened young keeper sat on the far side of it with his hands between his knees. The stair went up and down through the floor and ceiling.
+"""
+[rooms.kitchen.exits]
+down = { to = "oil_room", aliases = ["stair", "oil room"] }
+up = { to = "bedroom", aliases = ["stair", "bedroom"] }
+
+[rooms.bedroom]
+name = "The Bedroom"
+aliases = ["bedroom"]
+description = """
+The bedroom: three bunks curved to the wall, one above another, each with its curtain, and lockers beneath. On the lowest bunk lay something long under a Trinity House ensign. A grey, square, chapel-going sort of man in a blue jersey sat on a locker beside it, his cap in his hands. The stair went on up and down.
+"""
+[rooms.bedroom.exits]
+down = { to = "kitchen", aliases = ["stair", "kitchen"] }
+up = { to = "service_room", aliases = ["stair", "service room"] }
+
+[rooms.service_room]
+name = "The Service Room"
+aliases = ["service room"]
+description = """
+The service room, under the lantern: a desk with the station journal open on it, signal flags in pigeon-holes, a medicine chest, and up the middle of the room the iron tube down which the clockwork's weight descends. The stair went down, and up through a hatch into the lantern.
+"""
+[rooms.service_room.exits]
+down = { to = "bedroom", aliases = ["stair", "bedroom"] }
+up = { to = "lantern", aliases = ["hatch", "lantern", "stair"] }
+
+[rooms.lantern]
+name = "The Lantern"
+aliases = ["lantern", "lamp room"]
+description = """
+The lantern: a cage of bronze and glass at the top of the world, with the sky all round and the great lens in the middle like a beehive of crystal, turning slowly on its rollers about the lamp. Under the lens, in its pedestal, the clockwork ticked, and the iron floor round it shone. A pencil hung on a string by the hatch, as in every lighthouse. A low door gave on the gallery outside, to the west, and the hatch went down.
+"""
+[rooms.lantern.exits]
+down = { to = "service_room", aliases = ["hatch", "service room", "stair"] }
+west = { to = "gallery", aliases = ["gallery", "door", "low door", "out"] }
+out = { to = "gallery", aliases = ["gallery"] }
+
+[rooms.gallery]
+name = "The Gallery"
+aliases = ["gallery"]
+description = """
+The iron gallery round the outside of the lantern, a hundred feet above the rock, with a waist-high rail and the wind pulling at my coat like a live thing. On the seaward side stood the new fog-signal jib, with a tool chest bolted to the deck beside it. Below, the West Gully; all round, the grey sea and the far grey line of Wales. The lantern door was to the east.
+"""
+[rooms.gallery.exits]
+east = { to = "lantern", aliases = ["lantern", "door", "in"] }
+in = { to = "lantern", aliases = ["lantern"] }

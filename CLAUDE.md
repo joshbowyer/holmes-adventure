@@ -372,7 +372,16 @@ Exploration premises:
     problem read, then seven questions; built a step harder than the Sun Prints,
     with several independent insights in the reading. In play 2026-11-28: reading a
     turned board in the head is "hard, but a good hard"; Gilchrist's search was gated
-    on an unguessable ASK topic, now opened by SHOW PROOF TO GREGSON). Item names are now matched as the parser reads a typed line, so
+    on an unguessable ASK topic, now opened by SHOW PROOF TO GREGSON; finished
+    2026-11-28: "that was a good one". Also missed in play: a whole location
+    (Kensington) named only once in a street description; worth naming far-off places
+    in more than one person's talk).
+    And `rocklight` (E6, The Rock Light, 1882, 13 rooms, 8 people, 40 clues,
+    8 half-sovereigns; `accuse` with seven questions; a rock lighthouse whose rooms
+    are stacked one above another, with a tide on the rock (counters as in E2: the
+    gully and the old stump only at low water, the landing shut at high water);
+    the source of doubt this time is a frame-up; permission gates open by SHOW to the
+    Coastguard officer as well as by ASK; not yet played). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -403,6 +412,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-28): the user plays The Chess Column and gives feedback.
-  Then the other new premises (The Rock Light, The Panorama, The Cab Yard). Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-28): the user plays The Rock Light and gives feedback.
+  Then the other new premises (The Panorama, The Cab Yard). Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

@@ -1,0 +1,269 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "kitchen"
+confidant = true
+description = "Holmes, grey with sea-sickness still and very bright about the eyes, his long legs stretched under the keepers' table and his pipe going."
+presence = "Holmes sat at the table with his pipe."
+unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
+unknown_show = '''Holmes looked at it. "Yes. Where did you find it, and what does it tell you?"'''
+
+[[characters.holmes.greeting]]
+text = '''"Ah, Watson. I am recovering my legs, and young Spargo here is recovering his nerve, I hope. Ask me about the case, if you want it set out; or about the light, and how a light like this one is kept, for every part of it is a witness; or about half-sovereigns, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "what happened", "spargo"]
+text = '''"Hywel Griffiths, principal keeper, took the middle watch on Sunday night and was found at dawn at the foot of his own tower, in the West Gully. The gale held every boat off until this afternoon. Daubeny, who saw something odd in the light from his station ashore, has brought us out with the relief; and Daubeny has already made up his mind. There is a bottle, and a knife, and a young man who drinks, and he means to take Spargo ashore in irons on the evening tide. I should like to be quite sure first. There were six men on this rock on Sunday night, Watson, and one of them is dead. That leaves five, and I should like to hear all of them."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.light]]
+aliases = ["the light", "light", "how a light is kept", "lighthouse", "the lighthouse", "a light like this"]
+text = '''"Every light on the coast has its character, Watson, so that a master who sees it knows which light it is: this one flashes white every fifteen seconds. The lens is turned by clockwork, which the man on watch must wind; if he fails, the lens stops and the light shows fixed, and a ship may take it for another light and go ashore. So the coastguard ashore keep a glass on every light in sight all night. And the watch writes down everything he does, hour by hour, in the station journal, with the pencil on its string. A lighthouse, Watson, is the most thoroughly recorded building in England."'''
+effects = ["clue:holmes_light"]
+
+[[characters.holmes.topics.coins]]
+aliases = ["half-sovereigns", "half sovereigns", "half-sovereign", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"Ten shillings a time, Watson, in gold. Keepers are careful men, but even careful men drop things. HINT, when you want me."'''
+
+# ================================================================ Daubeny
+
+[characters.daubeny]
+name = "Chief Officer Daubeny"
+aliases = ["daubeny", "chief officer", "chief officer daubeny", "coastguard", "officer"]
+location = "rock_top"
+confidant = true
+description = "Chief Officer Daubeny of the Coastguard: an old navy man, square and weathered, with a white beard trimmed like an admiral's and a telescope under his arm."
+presence = "Chief Officer Daubeny stood in the lee of the tower."
+unknown_topic = '''"Can't say, Doctor," said Daubeny.'''
+unknown_show = '''Daubeny looked at it. "Noted."'''
+
+[[characters.daubeny.greeting]]
+text = '''"Doctor. A bad business, and a plain one, to my mind. Ask me how they found him, if you like, or what we saw of the light from the station on Sunday night. And I'll tell you now: that magazine stays locked, and those casks go back to the depot sealed, unless somebody gives me a reason. I'm the Crown on this rock till the police come."'''
+
+[[characters.daubeny.topics.found]]
+aliases = ["how they found him", "found him", "found", "the body", "the case", "case", "griffiths"]
+text = '''"Spargo took the morning watch at four and found the lantern empty and the clock run down, the light standing still. He wound it and called Bevan, and they searched the tower, and at first light, low water, they found Griffiths in the West Gully. They carried him up to the bedroom. There's a smashed rum bottle on the gallery and Spargo's knife jammed by the rail; Griffiths took that bottle off him on Saturday and was writing him up for it. They had words over it, Spargo and Griffiths, in front of everybody. Drink and a grudge and a high rail, Doctor. I've seen it before."'''
+effects = ["clue:daubeny_case"]
+
+[[characters.daubeny.topics.light]]
+aliases = ["what we saw of the light", "the light", "light", "the station", "station", "sunday night", "glass", "log", "telescope"]
+text = '''He took a notebook from his breast. "My station watches every light in sight all night; it's in the log. Sunday night, Monk Rock: '1:10 a.m., light showing fixed, not flashing. 1:35, flashing again. 2:20 to 4:30, light obscured by rain.' That's what brought me out. A light that shows fixed for twenty-five minutes in a whole gale wants explaining, and now we know why: the man on watch was dead and the other was drunk."'''
+effects = ["clue:fixed_light"]
+
+[[characters.daubeny.topics.magazine]]
+aliases = ["magazine", "that magazine", "the magazine", "keys", "key", "reason"]
+when = ["clue:body", "clue:lantern_blood", "!open:magazine_door"]
+text = '''I told him what I had found on the body, and the scrubbed floor by the gallery door, and the wrung-out leather. He heard me without a word, and his face changed. "Struck down in his own lantern," he said. "Then this is murder, and not drink and a rail." He walked to the barrack door and called the engineer out, and stood over him while Lathom unlocked the upper lock, and put the dead man's key into the lower with his own hand. "There, Doctor. It's open. Count what you like."'''
+effects = ["open:magazine_door", "clue:murder"]
+
+[[characters.daubeny.topics.magazine]]
+when = "open:magazine_door"
+text = '''"It's open, Doctor. I've the keys."'''
+
+[[characters.daubeny.topics.magazine]]
+text = '''"The fog-signal magazine? Gun-cotton, Doctor; Trinity House property. It's opened on two keys and a reason. Show me that this was more than a drunken keeper and a high rail, and I'll open it."'''
+
+[[characters.daubeny.topics.casks]]
+aliases = ["those casks", "casks", "cask", "the casks", "returns", "empties", "heavy cask"]
+when = ["clue:magazine_count", "clue:store_book", "!open:heavy_cask"]
+text = '''I told him: fifty charges received and none fired, and thirty-eight in the racks, and Griffiths's own note in the book that he meant to report it at the relief. Daubeny swore, very softly, like a man who has been at sea forty years. "And a cask on the landing that doesn't rock," he said. "Pugh! Broach that end cask. On my order." Pugh had the hoops up with his mallet before I was down the steps.'''
+effects = ["open:heavy_cask", "clue:cask_order"]
+
+[[characters.daubeny.topics.casks]]
+when = "open:heavy_cask"
+text = '''"Pugh's broached it on my order, Doctor."'''
+
+[[characters.daubeny.topics.casks]]
+text = '''"Returns for the depot, sealed. I'll not have Trinity House casks broached on a whim, Doctor. Give me a reason."'''
+
+[[characters.daubeny.shows.rammer]]
+when = ["clue:body", "!open:magazine_door"]
+text = '''He turned the rammer over, and looked at the stained crack, and at me. "Off the fog-signal chest," he said. "And you'll tell me that's what made the wound on his head." I did. "Then this is murder, and not drink and a rail." He walked to the barrack door and called the engineer out, and stood over him while Lathom unlocked the upper lock of the magazine, and put the dead man's key into the lower with his own hand. "There, Doctor. It's open. Count what you like."'''
+effects = ["open:magazine_door", "clue:murder"]
+
+[[characters.daubeny.shows.rammer]]
+text = '''Daubeny turned the rammer over. "From the fog-signal chest. A keeper could knock it overboard in a gale. What of it?"'''
+
+[[characters.daubeny.shows.store_book]]
+when = ["clue:magazine_count", "!open:heavy_cask"]
+text = '''He read Griffiths's note twice. "Thirty-eight, and to be reported at the relief," he said. "And a cask on the landing that doesn't rock." He swore, very softly. "Pugh! Broach that end cask. On my order." Pugh had the hoops up with his mallet before I was down the steps.'''
+effects = ["open:heavy_cask", "clue:cask_order"]
+
+[[characters.daubeny.shows.store_book]]
+text = '''Daubeny glanced at it. "The magazine book. Count the racks, Doctor, if you want it to mean anything."'''
+
+# ================================================================ Pugh
+
+[characters.pugh]
+name = "Pugh"
+aliases = ["pugh", "emrys pugh", "coxswain", "boatman"]
+location = "landing"
+description = "Emrys Pugh, coxswain of the relief boat: short, broad, Welsh, in a cork jacket, with a face like a walnut and eyes that missed nothing at sea and saw a great deal ashore."
+presence = "Pugh, the coxswain, stood on the landing."
+unknown_topic = '''"Couldn't tell you, sir," said Pugh.'''
+unknown_show = '''Pugh looked at it. "No, sir."'''
+
+[[characters.pugh.greeting]]
+text = '''"Doctor bach. I'll be lying off till the ebb tomorrow, sir, and I'll take what's going back: the returns casks, and whatever the Chief Officer says. Ask me about the weather, if you like, or the casks."'''
+
+[[characters.pugh.topics.weather]]
+aliases = ["the weather", "weather", "gale", "the gale", "tide", "ebb"]
+text = '''"Blew from Friday to this morning, sir; couldn't come near her. She's eased now. You'll have the gully and the old stump at low water, mind, and not else; and at high water I take the boat off and the landing's under, so watch your tide."'''
+
+[[characters.pugh.topics.casks]]
+aliases = ["the casks", "casks", "cask", "returns", "empties", "heavy cask", "new hoops"]
+text = '''"Empties for the Milford depot, sir. Treloar packs 'em up and Mr Lathom signs the returns and they go back in the boat every relief. That end one Mr Lathom headed up himself, Saturday, Treloar says: a stave sprung, he said. Heavy for an empty. Not my business to broach a sealed cask, sir; that's for the Chief Officer."'''
+effects = ["clue:pugh_casks"]
+
+[[characters.pugh.shows.oil_cans]]
+text = '''Pugh looked at the cans, and at me, and then out to sea for a long time. "Well, there it is," he said at last. "Bevan's. He sells me a can or two of the station's colza every relief, and I sell it in Milford. The book's made up out of the wick-trimmings and the cold nights: who's to know? Small money, sir. Bevan's got a sick wife ashore." He spat over the edge. "That'll be his place gone, and mine."'''
+effects = ["clue:pugh_oil"]
+
+# ================================================================ Kit Spargo
+
+[characters.kit]
+name = "Spargo"
+aliases = ["spargo", "kit", "kit spargo", "young keeper", "assistant keeper", "keeper"]
+location = "kitchen"
+description = "Kit Spargo, assistant keeper: twenty-two, Cornish, fair, with a boy's face gone grey and a man's hands shaking."
+presence = "Spargo sat at the table."
+unknown_topic = '''"I dunno, sir," said Spargo.'''
+unknown_show = '''Spargo looked at it. "No, sir."'''
+
+[[characters.kit.greeting]]
+text = '''"Kit Spargo, sir. They think I done it." He swallowed. "I never. You want Sunday night, I'll tell you true, sir, all of it; and about the bottle; and about my knife, I'll tell you about my knife."'''
+
+[[characters.kit.topics.night]]
+aliases = ["sunday night", "night", "all of it", "watch", "the watch"]
+text = '''"I turned in at eight, sir; my watch is four to eight. Woke at two by the kitchen clock, and I wanted a drink, I won't lie. I went down to the store room in my stockings to see if I could get at my bottle, and the cupboard was broke open, sir, and the bottle gone. I thought the P.K. had took it away aloft to spite me. I went back up to bed. Bevan was asleep. At four I went up for my watch and the lantern was empty, and the clock run down and her standing still, and no P.K. I wound her and called Bevan."'''
+effects = ["clue:kit_night"]
+
+[[characters.kit.topics.bottle]]
+aliases = ["the bottle", "bottle", "rum", "drink"]
+text = '''"I brought it out from Milford in my bag, last relief. The P.K. found it Saturday and took it off me and locked it in the store cupboard, and said he'd write me up for it, and I said things I shouldn't. Everybody heard. But I never got it back, sir. Somebody broke that cupboard before I come down."'''
+effects = ["clue:kit_bottle"]
+
+[[characters.kit.topics.knife]]
+aliases = ["my knife", "knife", "clasp-knife", "clasp knife"]
+text = '''"I cut the bread with it at supper Sunday, sir, at six, and I left it on the table, here, when I went to turn in. Bevan saw; the P.K. saw; the works men was in for their tea and saw. Next thing it's on the gallery. I never went on that gallery Sunday."'''
+effects = ["clue:kit_knife"]
+
+# ================================================================ Ifor Bevan
+
+[characters.ifor]
+name = "Bevan"
+aliases = ["bevan", "ifor", "ifor bevan", "chapel-going man", "grey man", "man in a blue jersey", "assistant keeper"]
+location = "bedroom"
+description = "Ifor Bevan, assistant keeper: fifty, grey, square and slow, a chapel deacon at home in Solva, with a face that was not made for keeping secrets and was trying hard."
+presence = "Bevan sat on a locker by the bunk."
+unknown_topic = '''"I couldn't say, Doctor," said Bevan.'''
+unknown_show = '''Bevan looked at it slowly. "No."'''
+
+[[characters.ifor.greeting]]
+text = '''He stood up. "Ifor Bevan, sir. Twenty years I knew him. You'll be asking about my watch, I suppose, and the handing over; or about Mr Griffiths himself."'''
+
+[[characters.ifor.topics.watch]]
+aliases = ["my watch", "watch", "the handing over", "handing over", "sunday night", "night"]
+text = '''"I had the first watch, eight to twelve. Wound every hour; you'll see it in the journal. At twelve he came up and took over, and I wrote my last and went down. He was well; cross about the boy, and quiet. I went straight to bed and slept, sir, till the boy shook me at four." He looked at the floor while he said it.'''
+effects = ["clue:ifor_night"]
+
+[[characters.ifor.topics.griffiths]]
+aliases = ["mr griffiths", "griffiths", "himself", "pk", "p.k."]
+text = '''"A hard man, sir, and a just one. Kept the station like a ship of war. He'd had a bee in his bonnet since Thursday about the fog-signal stores, he and Mr Lathom; he said he'd have it out at the relief. And he'd the boy to write up for the rum." He shook his head. "He never fell, sir. Not off his own gallery. Not Hywel."'''
+effects = ["clue:ifor_pk"]
+
+[[characters.ifor.shows.oil_cans]]
+when = "clue:pugh_oil"
+text = '''He looked at the cans a long while, and his face worked. "Pugh's told you," he said. "Well. I'll not lie to you any more, Doctor; I've lied enough." He sat down. "I didn't go to bed at twelve. I went down to the oil room to fill those, for Pugh, while the P.K. was aloft. At about twenty to one the entrance door opened below me, with the gale coming in, and somebody came up. I thought it was come to catch me. I got behind the cistern. I saw sea-boots go past the hatch, and the skirt of a long oilskin, wet, going up; and up he went, past the kitchen, past the bedroom, up. It wasn't the P.K., he was in the lantern; and it wasn't the boy, the boy was in his bunk, for I heard him snoring when I crept up to bed at one. And about twenty to two I heard the same feet come down again, through the bedroom, quick, and on down, and the boy still snoring. I lay there. God forgive me, I lay there and said nothing, for the sake of two cans of oil."'''
+effects = ["clue:ifor_admits"]
+
+[[characters.ifor.shows.oil_cans]]
+text = '''Bevan's face went a dull red. "Cans," he said. "There's always cans in an oil room." He did not look at them again.'''
+
+# ================================================================ Lathom
+
+[characters.lathom]
+name = "Mr Lathom"
+aliases = ["lathom", "mr lathom", "everard lathom", "engineer", "gentleman", "gentleman in a norfolk jacket"]
+location = "barrack"
+description = "Mr Everard Lathom, of the Trinity House Engineer's department: forty, lean, clever, clean-shaven, courteous, with his right hand bound up in a handkerchief."
+presence = "Mr Lathom sat at the drawing-table."
+unknown_topic = '''"I'm afraid I can't help you there," said Lathom.'''
+unknown_show = '''Lathom looked at it politely. "I'm afraid it means nothing to me."'''
+
+[[characters.lathom.greeting]]
+text = '''He rose. "Everard Lathom, Doctor; I'm putting in the new fog signal. You'll want to know where we all were on Sunday night, I imagine; and something of the signal, perhaps. And you'll be looking at my hand: I tore it on the derrick on Saturday. Ask what you like."'''
+
+[[characters.lathom.topics.night]]
+aliases = ["where we all were", "sunday night", "night", "where you were"]
+text = '''"In my bunk from ten, Doctor, asleep, as were my men. It was blowing too hard for anything else. The first we knew of it was Spargo hammering on the door at half past four. A sad business. The boy had been drinking, I'm told."'''
+effects = ["clue:lathom_night"]
+
+[[characters.lathom.topics.signal]]
+aliases = ["the signal", "signal", "fog signal", "the fog signal", "gun-cotton", "charges", "magazine", "thursday"]
+text = '''"Gun-cotton charges, four ounces each, fired from the jib on the gallery every five minutes in fog. They live in the magazine in the rock: two locks, my key and the principal keeper's. Poor Griffiths had got it into his head that the count was wrong. It was the depot's mistake, I told him; they're always sending short. I meant to sort it out with the Superintendent."'''
+effects = ["clue:lathom_signal"]
+
+[[characters.lathom.topics.hand]]
+aliases = ["my hand", "hand", "derrick", "handkerchief", "cut"]
+text = '''"Tore it on the derrick, Saturday, hoisting a cask. Clumsy of me. It's nothing, Doctor, thank you; I'll not trouble you to look at it."'''
+effects = ["clue:lathom_hand"]
+
+# ================================================================ Treloar
+
+[characters.treloar]
+name = "Treloar"
+aliases = ["treloar", "ellis treloar", "foreman", "big man", "black-bearded man", "mason"]
+location = "barrack"
+description = "Ellis Treloar, foreman mason: a huge, black-bearded Cornishman with forearms like hams and a temper, they said, to match."
+presence = "Treloar sat by the stove with a sock and a needle."
+unknown_topic = '''"Don't know," said Treloar.'''
+unknown_show = '''Treloar looked at it. "Not mine."'''
+
+[[characters.treloar.greeting]]
+text = '''"Treloar. Foreman. You'll want Sunday night, and you'll want to know I couldn't abide Griffiths, which everybody'll tell you, so I'll tell you myself. Ask."'''
+
+[[characters.treloar.topics.night]]
+aliases = ["sunday night", "night", "where you were"]
+text = '''"Slept. Like a log. I always do. The lad says I snore." He jerked his head at Hockin.'''
+effects = ["clue:treloar_night"]
+
+[[characters.treloar.topics.griffiths]]
+aliases = ["griffiths", "couldn't abide griffiths", "the pk", "pk", "abide"]
+text = '''"He wrote me up to Trinity House for clouting the lad there, when he dropped a stone on my foot. I'd have done it again. A hard, prying, chapel-going old devil. Thursday he was at Mr Lathom over the magazine, there by the door: 'Fifty by the book, Mr Lathom, and I make it thirty-eight.' I heard him through the wall. Mr Lathom said the depot had sent short. That's all I know about it."'''
+effects = ["clue:treloar_quarrel"]
+
+[[characters.treloar.topics.casks]]
+aliases = ["casks", "cask", "returns", "empties"]
+text = '''"I pack the returns. Empties. Friday I packed 'em. Mr Lathom headed up the end one himself on Saturday; said a stave was sprung. What of it?"'''
+effects = ["clue:treloar_casks"]
+
+# ================================================================ Hockin
+
+[characters.hockin]
+name = "Hockin"
+aliases = ["hockin", "nat", "nat hockin", "youth", "thin youth", "fitter", "lad"]
+location = "barrack"
+description = "Nat Hockin, the fitter: a thin lad of nineteen, one side of his face swollen up like a pudding, his eyes red with want of sleep."
+presence = "Hockin sat hunched on a bunk, holding his jaw."
+unknown_topic = '''"Dunno, sir," said Hockin, through his teeth.'''
+unknown_show = '''Hockin looked at it. "Dunno, sir."'''
+
+[[characters.hockin.greeting]]
+text = '''"Nat Hockin, sir. Fitter." He held his jaw. "You'll want Sunday night. I slept, sir. And my tooth's bad, that's all; don't mind my face."'''
+
+[[characters.hockin.topics.night]]
+aliases = ["sunday night", "night", "slept"]
+text = '''"Slept, sir. All night. Never heard nothing." He looked at the canvas screen and away.'''
+effects = ["clue:hockin_night"]
+
+[[characters.hockin.topics.tooth]]
+aliases = ["my tooth", "tooth", "face", "my face", "jaw", "toothache"]
+text = '''I looked at it, as a doctor: a gumboil the size of a pigeon's egg, ripe for the lancing, and three days old by the look of it. No man sleeps through the second night of such a thing. I said so. Hockin's eyes slid to the screen again. "It come on Sunday night," he said. "I was up with it a bit. But I never saw nothing, sir."'''
+effects = ["clue:hockin_tooth"]
+
+[[characters.hockin.shows.slab]]
+text = '''He stared at it, and the colour went out of his poor swollen face. "Gun-cotton," he whispered. "In the empties? That's for the Fenians, that is, that's dynamite men, that is." He looked at the screen, and then he looked at me, and something in him gave way. "I'll tell you, sir. I was up with my tooth from a quarter to two, sitting by the stove. Treloar was snoring the whole time. And at ten to two the door come open and Mr Lathom come in out of the gale in his long oilskin, wet through, with his hand all bloody in his handkerchief. He said he'd been out to see to the jib in the wind. In the morning, after they found Mr Griffiths, he told me to say I slept: they'd suspect us all, being strangers, he said, and he'd see me right. I'm sorry, sir. I'm sorry."'''
+effects = ["clue:hockin_admits"]
