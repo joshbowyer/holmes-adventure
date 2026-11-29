@@ -66,8 +66,11 @@ out = { to = "yard", aliases = ["yard"] }
 name = "The Lookout"
 aliases = ["lookout", "point", "lookout hut"]
 description = """
-At the very end of the point, where the turf ended in a fall of black rock and white water, stood a little hut of tarred boards with a great window facing the sea, and beside it the signal mast with its yards and halliards. Inside the hut were a stool, a big telescope on a swivel, a flag locker, and a watch log on a shelf by the window. On a little table in the corner a practice set had been rigged up: a second key, an old inker on a battery of its own, and a strip of practice tape curling out of it. The yard was to the south.
+At the very end of the point, where the turf ended in a fall of black rock and white water, stood a little hut of tarred boards with a great window facing the sea, and beside it the signal mast with its yards and halliards. Inside the hut were a stool, a big telescope on a swivel, a flag locker, and a watch log on a shelf by the window. On a little table in the corner a practice set had been rigged up: a second key, and an old inker on a battery of its own. The yard was to the south.
 """
+details = [
+  { when = "loc:practice_tape:lookout", text = "A strip of practice tape curled out of the inker." },
+]
 [rooms.lookout.exits]
 south = { to = "yard", aliases = ["yard", "path", "station"] }
 out = { to = "yard", aliases = ["yard"] }

@@ -44,8 +44,11 @@ down = { to = "hall", aliases = ["hall", "stairs"] }
 name = "Mr Pardew's Sitting-Room"
 aliases = ["sitting-room", "sitting room", "pardew's room", "front room"]
 description = """
-A shabby, comfortable bachelor's room, still faintly sweet with gas though the window had been open all Sunday. A worn armchair stood by the fire under a gas bracket, and before it a little table with a chessboard on it, the men set out. Against the wall were a writing-desk, a shelf of books, and on a side table a fat scrapbook. A medicine bottle stood on the mantelpiece. Holmes was kneeling by the armchair with his lens. The landing was to the south.
+A shabby, comfortable bachelor's room, still faintly sweet with gas though the window had been open all Sunday. A worn armchair stood by the fire under a gas bracket, and before it a little table with a chessboard on it, the men set out. Against the wall were a writing-desk, a shelf of books, and a side table. A medicine bottle stood on the mantelpiece. Holmes was kneeling by the armchair with his lens. The landing was to the south.
 """
+details = [
+  { when = "loc:scrapbook:sitting_room", text = "On the side table lay a fat scrapbook." },
+]
 [rooms.sitting_room.exits]
 south = { to = "landing", aliases = ["landing", "out", "door"] }
 

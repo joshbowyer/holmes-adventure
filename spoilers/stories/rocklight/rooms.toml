@@ -51,8 +51,11 @@ out = { to = "rock_top", aliases = ["rock top", "door", "rock"] }
 name = "The Magazine"
 aliases = ["magazine"]
 description = """
-A cave cut square into the rock and lined with brick, dry as a cupboard, smelling of nothing at all. Along the back wall stood racks of shallow wooden boxes, and on a shelf by the door lay a book. The door gave on the rock top to the south.
+A cave cut square into the rock and lined with brick, dry as a cupboard, smelling of nothing at all. Along the back wall stood racks of shallow wooden boxes, and by the door was a shelf. The door gave on the rock top to the south.
 """
+details = [
+  { when = "loc:store_book:magazine", text = "On the shelf by the door lay a book." },
+]
 [rooms.magazine.exits]
 south = { to = "rock_top", aliases = ["rock top", "out", "door"] }
 out = { to = "rock_top", aliases = ["rock top"] }

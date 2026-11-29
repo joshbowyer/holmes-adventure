@@ -116,6 +116,26 @@ def unshown_changes(data):
     return sorted(set(problems))
 
 
+def takeables_in_fixed_text(data):
+    """A thing that can be taken must not be named in its room's fixed description,
+    or the room goes on showing it after it is gone: name it in a `details` entry
+    gated on `loc:ITEM:ROOM`. (A plural, such as "a row of lamps", is fine.)"""
+    rooms, items, out = data.get("rooms", {}), data.get("items", {}), []
+    for iid, it in items.items():
+        room = it.get("location")
+        if it.get("scenery") or it.get("coin") or room not in rooms:
+            continue
+        desc = rooms[room].get("description", "").lower()
+        names = [it["name"].lower()] + [a.lower() for a in it.get("aliases", [])]
+        for n in names:
+            if n.endswith("s") and n[:-1] in names:
+                continue                     # "a row of lamps": one taken leaves the rest
+            if re.search(r"(?<![\w-])" + re.escape(n) + r"(?![\w-])", desc):
+                out.append(f"{room}: {iid} ({n!r})")
+                break
+    return out
+
+
 def signpost_problems(data, commands):
     """Play the walkthrough and report every command that relies on a word the player
     has not been shown: things to examine or take must be named in the text of the
@@ -297,6 +317,12 @@ class StoryTests(unittest.TestCase):
             data = build.load_source(d)
             with self.subTest(case=data["case"]["id"]):
                 self.assertEqual(unshown_changes(data), [])
+
+    def test_takeable_things_are_not_in_fixed_room_text(self):
+        for d in build.source_dirs():
+            data = build.load_source(d)
+            with self.subTest(case=data["case"]["id"]):
+                self.assertEqual(takeables_in_fixed_text(data), [])
 
     def test_sources_exist(self):
         self.assertTrue(build.source_dirs(), "no story sources found")

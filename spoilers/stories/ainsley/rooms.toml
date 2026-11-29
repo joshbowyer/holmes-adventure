@@ -124,8 +124,11 @@ down = { to = "double_bottom", aliases = ["manhole", "double bottom", "tank"] }
 name = "The Main Deck"
 aliases = ["main deck", "deck", "gangway"]
 description = """
-The head of the gangway brought me on to her main deck amidships, by the engine-room casing, among a litter of riveters' gear and coils of hose. A wooden sentry-box had been lashed to the rail at the gangway head, for the dock company's watchman, with a lantern hanging in it, a spare lantern on a hook outside, and a book on a shelf. Forward lay the foredeck and No. 1 hatch; a door in the midship house led in to the saloon; a ladder went up to the bridge; and aft, at the break of the poop, was the carpenter's shop. The gangway went down to the quay.
+The head of the gangway brought me on to her main deck amidships, by the engine-room casing, among a litter of riveters' gear and coils of hose. A wooden sentry-box had been lashed to the rail at the gangway head, for the dock company's watchman, with a lamp hanging in it and a book on a shelf. Forward lay the foredeck and No. 1 hatch; a door in the midship house led in to the saloon; a ladder went up to the bridge; and aft, at the break of the poop, was the carpenter's shop. The gangway went down to the quay.
 """
+details = [
+  { when = "loc:lantern:main_deck", text = "A spare lantern hung on a hook outside the sentry-box." },
+]
 [rooms.main_deck.exits]
 down = { to = "quay", aliases = ["gangway", "quay", "ashore"] }
 north = { to = "foredeck", aliases = ["foredeck"] }

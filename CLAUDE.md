@@ -67,7 +67,11 @@ must never learn it outside the game.
   - A description must not keep hinting at something once it has been taken (user,
     2026-11-27: a grate still promised "something that had not burnt so well" after the
     find was taken). Any hint of a takeable thing goes in a `details` entry gated on
-    `loc:ITEM:CONTAINER`, never in the base description.
+    `loc:ITEM:CONTAINER`, never in the base description. The same goes for a thing lying loose in a
+    room (user, 2026-11-29: the Rock Light's store book stayed "on the shelf" after it
+    was taken): name it in a room `details` entry gated on `loc:ITEM:ROOM`.
+    `test_takeable_things_are_not_in_fixed_room_text` enforces it; a plural ("a row of
+    lamps") is fine.
   - **No grasping at straws** (user feedback on Below Bazalgette, 2026-11-26): every word
     the player needs must appear in text they have seen. Scenery is named in its room's
     text (or in something else there); parts worth examining are named in the parent's

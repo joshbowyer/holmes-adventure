@@ -30,7 +30,7 @@ down = { to = "centre_transept", aliases = ["stair", "transept", "centre transep
 name = "The Watch-House"
 aliases = ["watch-house", "watch house", "watchmen's room"]
 description = """
-A low, snug room under the orchestra, warm and close and smelling of paraffin and strong tea. A fire burned in a little range, with a kettle on it. Along one wall stood a row of painted lockers, each with a name on a card; along another, a shelf of bull's-eye lanterns, burnished and ready. Over the range hung a framed key register, and beside the door two printed cards: the order of the rounds, and the watchmen's rules. The transept was to the east.
+A low, snug room under the orchestra, warm and close and smelling of paraffin and strong tea. A fire burned in a little range, with a kettle on it. Along one wall stood a row of painted lockers, each with a name on a card; along another, a shelf of lanterns, bull's-eyes all, burnished and ready. Over the range hung a framed key register, and beside the door two printed cards: the order of the rounds, and the watchmen's rules. The transept was to the east.
 """
 [rooms.watch_house.exits]
 east = { to = "centre_transept", aliases = ["transept", "centre transept", "door"] }
@@ -173,8 +173,12 @@ southeast = { to = "south_transept", aliases = ["transept"] }
 name = "The Ambulance Room"
 aliases = ["ambulance room"]
 description = """
-A whitewashed room with a stretcher on the wall, a cupboard of splints and bandages, and two trestle tables. On one, under a sheet, lay the body of Daniel Pike. On the other the police had set out his effects: his lantern, his bunch of keys, his snuff-box and his whistle. The transept was to the west.
+A whitewashed room with a stretcher on the wall, a cupboard of splints and bandages, and two trestle tables. On one, under a sheet, lay the body of Daniel Pike. On the other the police had set out his effects: his snuff-box and his whistle, and what else he had carried. The transept was to the west.
 """
+details = [
+  { when = "loc:pike_lantern:ambulance_room", text = "Among his effects lay his lantern." },
+  { when = "loc:pike_keys:ambulance_room", text = "Among his effects lay his bunch of keys." },
+]
 [rooms.ambulance_room.exits]
 west = { to = "south_transept", aliases = ["transept", "south transept", "out"] }
 out = { to = "south_transept", aliases = ["transept"] }
