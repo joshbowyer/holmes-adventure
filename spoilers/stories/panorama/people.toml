@@ -48,7 +48,7 @@ text = '''"The night effect was at ten past nine: lights down, gun-flashes on th
 effects = ["clue:pat_case"]
 
 [[characters.patterson.topics.body]]
-aliases = ["the body", "body", "surgeon", "wound", "the surgeon"]
+aliases = ["the body", "body", "surgeon", "wound", "the surgeon", "cloak", "boat-cloak", "coat", "clasp", "brass clasp"]
 text = '''He read from his book. "'A single deep wound beneath the left angle of the jaw, made by a round, tapering, pointed instrument, driven upward and a little inward, entering the mouth.' Upward, the surgeon says, and he says it twice. He was wrapped in a dark naval boat-cloak over his evening clothes, with a brass clasp, 'M.F.' on it."'''
 effects = ["clue:surgeon"]
 
@@ -186,7 +186,7 @@ text = '''"At ten past nine the lights go down, and Sowter throws the gun-flashe
 effects = ["clue:fairbrass_mark"]
 
 [[characters.fairbrass.topics.cloak]]
-aliases = ["cloak", "boat-cloak", "my old boat-cloak", "boat cloak", "your cloak", "my cloak", "clasp"]
+aliases = ["cloak", "boat-cloak", "my old boat-cloak", "boat cloak", "your cloak", "my cloak", "clasp", "brass clasp", "coat", "your coat", "the coat", "m f", "m.f.", "naval cloak", "naval boat-cloak"]
 text = '''"My cloak?" He stared. "Why, he had it on. When Mrs Ackroyd came for me I said to him, 'Captain, you of all men should give the word tonight; stand at the mark and call it,' and I put my cloak round him, for the platform's cold." He stopped, with his mouth open; and I watched the colour go out of his big face as he understood it. "My place," he said. "My cloak. In the dark. Good God, Doctor. It was meant for me."'''
 effects = ["clue:fairbrass_swap"]
 

@@ -154,6 +154,10 @@ must never learn it outside the game.
   means, a motive) has `when` and is offered only once it is found: `met:PERSON` (spoken
   to) or `clue:` alternatives. Gate wrong choices as well as right ones, so a new choice
   appearing is no tell. Every question keeps at least one choice offered from the start.
+  **Gate an answer on the evidence that lets the player deduce it, not on a confession**
+  (user, 2026-11-29, on the Panorama: they had worked out whom the killer meant to kill
+  from the cloak, the mark and the programme, but the answer waited on one man's admission
+  they had not asked for). Use `when` = a list of OR-strings so any sufficient set opens it.
   A timeline case accused with cards missing plays `incomplete_ending` if the cards found
   are in the right order. Tests: `test_unexplored_case_cannot_be_solved`; the validator
   needs an ungated choice per question.

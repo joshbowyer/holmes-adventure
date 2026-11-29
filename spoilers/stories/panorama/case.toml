@@ -394,7 +394,7 @@ prompt = "Whom did the murderer mean to kill?"
 options = [
   { id = "captain", label = "Captain Pennefather" },
   { id = "peck", label = "Mr Peck, who stood beside him", when = "met:peck" },
-  { id = "fairbrass", label = "Mr Fairbrass, whose cloak and place the Captain had taken", when = "clue:fairbrass_swap|clue:peck_admits" },
+  { id = "fairbrass", label = "Mr Fairbrass, whose cloak and place the Captain had taken", when = ["clue:surgeon|clue:fairbrass_swap|clue:peck_admits", "clue:fairbrass_mark|clue:programme|clue:sowter_story|clue:fairbrass_swap|clue:peck_admits"] },
 ]
 
 [[final.questions]]
