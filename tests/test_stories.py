@@ -327,18 +327,18 @@ class StoryTests(unittest.TestCase):
     def test_scenery_does_not_describe_something_else(self):
         from holmes.engine.story import Story
         from holmes.engine.text import ScriptedConsole
-        d = [d for d in build.source_dirs() if d.name == "cabyard"][0]
+        d = [d for d in build.source_dirs() if d.name == "chess"][0]
         data = build.load_source(d)
         g = Game(Story({k: v for k, v in data.items() if k != "test"}), ScriptedConsole([]),
                  autosave=False)
-        g.state.room = "volunteer"
+        g.state.room = "street"
         mark = len(g.io.output)
-        g.handle("examine sawdust")                # an extra name of the clock over the bar
+        g.handle("examine fog")                    # an extra name of the railings
         said = " ".join(g.io.output[mark:])
-        self.assertNotIn(data["items"]["bar_clock"]["description"][:30], said)
+        self.assertNotIn(data["items"]["railings"]["description"][:30], said)
         mark = len(g.io.output)
-        g.handle("examine clock")
-        self.assertIn(data["items"]["bar_clock"]["description"][:30], " ".join(g.io.output[mark:]))
+        g.handle("examine railings")
+        self.assertIn(data["items"]["railings"]["description"][:30], " ".join(g.io.output[mark:]))
 
     def test_sources_exist(self):
         self.assertTrue(build.source_dirs(), "no story sources found")

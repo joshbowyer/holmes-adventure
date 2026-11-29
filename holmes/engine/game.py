@@ -428,11 +428,11 @@ class Game:
             self.describe_room()
             return
         tid = self.resolve(cmd.obj)
+        if tid is not None and self.passing_mention(tid, cmd.obj):
+            return
         if tid is not None and self.story.items.get(tid, {}).get("container"):
             self.state.searched.add(tid)     # even when a story action does the describing
         if tid is None or self.try_actions("examine", tid):
-            return
-        if self.passing_mention(tid, cmd.obj):
             return
         self.examine(tid)
 
@@ -440,11 +440,15 @@ class Game:
         """A piece of scenery may answer to the names of other things in its room (the
         sofa, the trees) so that the player is never told they are not there. If what
         was typed is not what the scenery describes, say so briefly rather than read out
-        a description of something else. Things with clues, finds or contents are left
-        alone: their extra names are routes to them."""
+        a description of something else. Things with clues or finds are left alone:
+        their extra names are routes to them. A container answering to another thing's
+        name is not searched by it."""
         t = self.story.items.get(tid)
         if not t or not t.get("scenery") or t.get("clue") or t.get("on_examine") \
-                or t.get("container") or t.get("openable"):
+                or t.get("openable"):
+            return False
+        if any(tid in as_list(a.get("target")) for a in self.story.actions
+               if "examine" in as_list(a.get("verb"))):
             return False
         words = [w for w in re.sub(r"[^\w\s'-]", " ", typed.lower()).split()
                  if w not in ("the", "a", "an", "some", "his", "her", "its", "their")]

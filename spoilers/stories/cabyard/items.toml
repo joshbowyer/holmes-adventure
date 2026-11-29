@@ -6,7 +6,7 @@ aliases = ["roped-off gravel", "patch of gravel", "ruts", "wheel ruts", "road", 
 location = "hanover_gate"
 scenery = true
 clue = "ruts"
-description = "The gravel of the road by the railings, roped off. The wheels of a hansom had come off the road here and stood a while, close to the railings: two deep ruts and the half-moons of a horse's shoes. Holmes showed me, with his lens, that the near-side rut was nicked across, a little ridge in the gravel, at every turn of the wheel, as a cracked iron tyre leaves it."
+description = "The gravel of the Outer Circle, the carriage road round the park, roped off by the railings. The wheels of a hansom had come off the road here and stood a while, close to the railings: two deep ruts and the half-moons of a horse's shoes. Holmes showed me, with his lens, that the near-side rut was nicked across, a little ridge in the gravel, at every turn of the wheel, as a cracked iron tyre leaves it."
 
 [items.railings]
 name = "railings"
@@ -30,7 +30,7 @@ take_text = "I took the copper."
 
 [items.square_garden]
 name = "garden"
-aliases = ["railed garden", "plane-trees", "plane trees", "houses", "tall houses"]
+aliases = ["railed garden", "plane-trees", "plane trees"]
 location = "dorset_square"
 scenery = true
 container = true
@@ -64,7 +64,7 @@ take_text = "I took the copper."
 
 [items.workbench]
 name = "bench"
-aliases = ["brass wheels", "springs", "dials", "drawings", "walls", "register", "inside of a register"]
+aliases = ["brass wheels", "springs", "dials", "register", "inside of a register"]
 location = "brayne_room"
 scenery = true
 description = "Little brass wheels, springs, dials, and the inside of a register laid open: a train of gears turned by a cable from the cab's axle, and a catch, worked by the flag, that lets the gears count only while the flag is down."
@@ -120,7 +120,7 @@ take_text = "I took the copper."
 
 [items.bar_clock]
 name = "clock"
-aliases = ["clock over the bar", "mirrors", "bar", "brass rail", "sawdust"]
+aliases = ["clock over the bar", "round clock"]
 location = "volunteer"
 scenery = true
 description = "A round clock over the bar, keeping, the landlady told me proudly, Greenwich time to the minute, for the cabmen's benefit."
@@ -292,7 +292,7 @@ The Cabman's Distance Book for Marylebone and the West End, open at the page Fit
 
 [items.high_desk]
 name = "high desk"
-aliases = ["desk", "window"]
+aliases = ["desk"]
 location = "office"
 scenery = true
 description = "Fitt's high desk, at which he stands to write, with the register book lying open on it and his pens in a jar."
@@ -389,11 +389,11 @@ No. 12, R. Hale, Tuesday:
 
 [items.mantel]
 name = "mantel"
-aliases = ["fire", "deal table", "benches", "capes"]
+aliases = ["fire", "narrow mantel", "clay pipes", "pipes"]
 location = "drivers_room"
 scenery = true
 container = true
-description = "A narrow mantel over the drivers' fire, with a row of clay pipes on it."
+description = "A narrow mantel over the drivers' fire, which was a good one, with a row of clay pipes on it."
 details = [ { when = "loc:coin_drivers:mantel", text = "Behind the pipes lay a copper." } ]
 
 [items.coin_drivers]
@@ -409,7 +409,7 @@ name = "trees"
 aliases = ["tree", "fog", "dripping trees"]
 location = "hanover_gate"
 scenery = true
-description = "Bare black plane-trees along the Outer Circle, dripping on everything."
+description = "Bare black plane-trees along the Outer Circle, dripping on everything, with the last of the fog tangled in their tops."
 
 [items.photograph]
 name = "photograph"
@@ -432,3 +432,75 @@ location = "parlour"
 scenery = true
 clue = "hemsworth_papers"
 description = "A bureau of yard papers. On top lay an agreement, signed by Brayne and Hemsworth in August: Hemsworth to fit four cabs and bear the cost of the trial, in return for 'one fifth part of any sum the Patentee shall receive for the said Patent'."
+
+# ================================================================ things named in passing
+
+[items.houses]
+name = "houses"
+aliases = ["tall houses", "house"]
+location = "dorset_square"
+scenery = true
+description = "Tall flat-fronted houses of the 'twenties, gone down in the world: lodgings, mostly, with cards in the fanlights."
+
+[items.drawings]
+name = "drawings"
+aliases = ["walls", "drawings of registers"]
+location = "brayne_room"
+scenery = true
+description = "Careful drawings of the register, in elevation and section, pinned over every wall; some in Brayne's hand, the neatest in Lisle's."
+
+[items.study_window]
+name = "window"
+aliases = ["window by the desk"]
+location = "brayne_room"
+scenery = true
+description = "A window on Dorset Square and its dripping plane-trees."
+
+[items.bar]
+name = "bar"
+aliases = ["brass-railed bar", "brass rail", "mirrors", "sawdust"]
+location = "volunteer"
+scenery = true
+description = "A long mahogany bar with a brass foot-rail, mirrors behind it advertising Bass and Allsopp, and clean sawdust on the floor before it."
+
+[items.board]
+name = "board"
+aliases = ["painted board", "arch", "sign"]
+location = "lisson"
+scenery = true
+description = "A board over the arch, painted in red and gold: HEMSWORTH, CAB PROPRIETOR. JOBS & HANSOMS. FORTY CABS."
+
+[items.barrows]
+name = "barrows"
+aliases = ["costers' barrows", "barrow", "lodging-houses", "lodging houses", "costers"]
+location = "lisson"
+scenery = true
+description = "Costers' barrows of cabbages and herrings along the kerb, and over them the grimy fronts of lodging-houses, with washing at the windows."
+
+[items.hansoms]
+name = "hansoms"
+aliases = ["dozen hansoms", "row of hansoms", "cabs", "row", "rope", "constable"]
+location = "coach_house"
+scenery = true
+description = "A dozen hansoms standing shafts-up in a row in the gloom, washed and waiting; and at the near end, behind a rope and a bored constable, the four with the brass plates of the trial."
+
+[items.office_window]
+name = "window"
+aliases = ["window on the yard"]
+location = "office"
+scenery = true
+description = "A small window on the yard, from which Fitt could see every cab go out and come in under the arch."
+
+[items.deal_table]
+name = "deal table"
+aliases = ["table"]
+location = "drivers_room"
+scenery = true
+description = "A scrubbed deal table ringed with the marks of a thousand mugs of tea."
+
+[items.benches]
+name = "benches"
+aliases = ["bench", "capes", "wet capes", "coats"]
+location = "drivers_room"
+scenery = true
+description = "Hard benches round the walls, with the drivers' wet capes steaming over the ends of them."
