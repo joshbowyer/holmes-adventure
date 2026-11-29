@@ -65,7 +65,7 @@ effects = ["clue:visitors"]
 [[characters.gregson.topics.locker]]
 aliases = ["the locker", "locker", "pardew's locker", "locker at simpson's", "simpson's", "divan", "grounds"]
 when = ["clue:kitchen_gas", "clue:meter", "clue:gas_tap", "!open:lockers"]
-text = '''I told him: the tap open because the gas had been burning; the kitchen gas gone out at twenty to twelve and coming back a quarter of an hour later; the meter in the cellar, with its cock that puts out every light in the house at a turn and fills every open tap at the next. Gregson's self-satisfaction went out of his face by degrees, like the gas. "Somebody in this house turned it off and on again," he said slowly. "And left him to it. That's murder, Doctor." He wrote on a card. "Give that to Mouncey at the Divan, or I will. He'll open the locker."'''
+text = '''I told him: the tap open because the gas had been burning; the kitchen gas gone out at twenty to twelve and coming back a quarter of an hour later; the meter in the cellar, with its cock that puts out every light in the house at a turn and fills every open tap at the next. Gregson's self-satisfaction went out of his face by degrees, like the gas. "Somebody in this house turned it off and on again," he said slowly. "And left him to it. That's murder, Doctor." He wrote on a card and gave it to a constable. "That goes to Mouncey at the Divan, the attendant there, by cab, now. By the time you get there, Doctor, the locker will be open."'''
 effects = ["set:locker_ok", "open:lockers", "clue:murder"]
 
 [[characters.gregson.topics.locker]]
@@ -208,6 +208,10 @@ description = "Mouncey, the attendant at Simpson's for thirty-five years: small,
 presence = "Mouncey was trimming cigars at the counter."
 unknown_topic = '''"Couldn't say, sir," said Mouncey.'''
 unknown_show = '''Mouncey looked at it. "Not one of ours, sir."'''
+
+[[characters.mouncey.greeting]]
+when = "open:lockers"
+text = '''"Mr Pardew's friend, sir? Mouncey, sir, at your service. The Inspector's sent his card round; Mr Pardew's locker's open for you, there. You'll want Saturday too, I dare say, when he was last in; or the match, which is put off."'''
 
 [[characters.mouncey.greeting]]
 text = '''"Mr Pardew's friend, sir? Mouncey, sir, at your service. Ah. Thirty years he come here. You'll want Saturday, I dare say, when he was last in; or the match, which is put off; or his locker, which I'll not open without the police, sir, begging your pardon."'''
