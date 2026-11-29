@@ -88,6 +88,13 @@ must never learn it outside the game.
     sergeant appeared only inside Gilchrist's bedroom). When a topic, show or action
     opens, unlocks or sets something in another room, give that room a `details` entry
     gated on the new state. `test_changes_made_elsewhere_show_in_the_room` enforces it.
+  - **The Oxford comma decides what is a separate thing** (user, 2026-11-29). Always
+    use the Oxford comma in lists. In a room's description, every item of a
+    comma-separated list is its own examinable thing with its own description ("a
+    photograph over the mantel, and a bureau of papers" is two things); what is joined
+    to a thing without a comma ("a table with a vase of roses and a doily") belongs to
+    it and shares its description. This is an authoring rule, not something the code
+    parses, since period prose uses commas for much besides lists.
   - **Don't lump different things under one item** (user, 2026-11-29: the Cab Yard's
     photograph answered with the bureau's text, and the office's desk, ledgers and
     books all gave one description). A thing named in a room that matters, or that a
