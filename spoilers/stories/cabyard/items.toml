@@ -245,7 +245,7 @@ take_text = "I took the copper, and an old horse looked at me reproachfully."
 
 [items.register_book]
 name = "register book"
-aliases = ["ledger", "ledgers", "book", "register"]
+aliases = ["register", "the register", "fitt's book"]
 location = "office"
 scenery = true
 clue = "register_book"
@@ -263,12 +263,12 @@ The last reading for No. 9 had been blotted with a wet thumb: there was a 4, and
 
 [items.distance_book]
 name = "distance book"
-aliases = ["cabman's distance book", "distance-book", "map", "map of london", "shelf"]
+aliases = ["cabman's distance book", "distance-book", "distances"]
 location = "office"
 scenery = true
 clue = "distance_book"
 description = """
-The Cabman's Distance Book for Marylebone and the West End, open at the page Fitt uses most, with the map on the wall marked to match: the miles between the places of the district, by the shortest cab road, in quarter miles.
+The Cabman's Distance Book for Marylebone and the West End, open at the page Fitt uses most: the miles between the places of the district, by the shortest cab road, in quarter miles.
 
 |   Y Lisson Grove (the yard)   B Baker Street rank   D Dorset Square   H Hanover Gate
 |   P Paddington   M Marble Arch   O Oxford Circus   E Euston   K King's Cross
@@ -289,6 +289,27 @@ The Cabman's Distance Book for Marylebone and the West End, open at the page Fit
 |   C      3½   2¼   2¾   3¼   3½    2    ¾   2¼   2¾   4½    8    -    ¾
 |   X      4¼    3   3½    4   4¼   2¾   1½   2¾    3   5¼   8¾    ¾    -
 """
+
+[items.high_desk]
+name = "high desk"
+aliases = ["desk", "window"]
+location = "office"
+scenery = true
+description = "Fitt's high desk, at which he stands to write, with the register book lying open on it and his pens in a jar."
+
+[items.ledgers]
+name = "shelf of ledgers"
+aliases = ["ledgers", "ledger", "shelf"]
+location = "office"
+scenery = true
+description = "Twenty years of the yard's ledgers: horses bought and sold, fodder, shoeing, and what each driver paid the governor for his cab each day. Nothing in them for the trial: Fitt kept that in the register book alone."
+
+[items.wall_map]
+name = "map of London"
+aliases = ["map", "wall map"]
+location = "office"
+scenery = true
+description = "A big map of London, much fingered, with the places in the distance book marked on it in red ink and lettered to match the book's table."
 
 [items.spike]
 name = "spike of cards"
