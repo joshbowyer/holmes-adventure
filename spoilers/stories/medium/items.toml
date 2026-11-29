@@ -24,12 +24,12 @@ description = "An iron grating in the gutter, choked with plane leaves."
 details = [ { when = "loc:coin_street:grating", text = "Among the leaves on the bars something small and silver had lodged." } ]
 
 [items.coin_street]
-name = "threepenny bit"
-aliases = ["coin", "threepence", "joey", "bit", "silver"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "joey", "bit", "silver"]
 location = "grating"
 coin = true
-description = "A little silver threepenny bit, worn thin."
-take_text = "I worked the threepenny bit out from among the leaves and pocketed it."
+description = "A little silver sixpence, worn thin."
+take_text = "I worked the sixpence out from among the leaves and pocketed it."
 
 [items.bird_bath]
 name = "bird-bath"
@@ -41,12 +41,12 @@ description = "A stone bird-bath, its basin full of rain and dead leaves."
 details = [ { when = "loc:coin_garden:bird_bath", text = "At the bottom of the water a small coin lay shining among the leaves." } ]
 
 [items.coin_garden]
-name = "threepenny bit"
-aliases = ["coin", "threepence", "joey", "bit", "silver"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "joey", "bit", "silver"]
 location = "bird_bath"
 coin = true
-description = "A threepenny bit, wet from the bird-bath; somebody's wish, no doubt."
-take_text = "I fished the threepenny bit out of the bird-bath and dried it on my handkerchief."
+description = "A sixpence, wet from the bird-bath; somebody's wish, no doubt."
+take_text = "I fished the sixpence out of the bird-bath and dried it on my handkerchief."
 
 [items.flower_bed]
 name = "flower-bed"
@@ -82,12 +82,12 @@ description = "A tall jar of blue-and-white Chinese porcelain full of umbrellas 
 details = [ { when = "loc:coin_hall:umbrella_stand", text = "At the bottom of it, under the ferrules, something clinked when I moved the sticks." } ]
 
 [items.coin_hall]
-name = "threepenny bit"
-aliases = ["coin", "threepence", "joey", "bit", "silver"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "joey", "bit", "silver"]
 location = "umbrella_stand"
 coin = true
-description = "A threepenny bit, fallen, I suppose, from some sitter's pocket with his umbrella."
-take_text = "I fished out the threepenny bit from among the sticks."
+description = "A sixpence, fallen, I suppose, from some sitter's pocket with his umbrella."
+take_text = "I fished out the sixpence from among the sticks."
 
 [items.hall_chair]
 name = "hall chair"
@@ -122,12 +122,12 @@ description = "A long sofa upholstered in crimson plush, with deep buttoned cush
 details = [ { when = "loc:coin_drawing:drawing_sofa", text = "Down at the back of the cushions my fingers met a small coin." } ]
 
 [items.coin_drawing]
-name = "threepenny bit"
-aliases = ["coin", "threepence", "joey", "bit", "silver"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "joey", "bit", "silver"]
 location = "drawing_sofa"
 coin = true
-description = "A threepenny bit, warm from the cushions."
-take_text = "I drew the threepenny bit out from the back of the cushions."
+description = "A sixpence, warm from the cushions."
+take_text = "I drew the sixpence out from the back of the cushions."
 
 [items.drawing_fire]
 name = "fire"
@@ -148,12 +148,12 @@ description = "A massive mahogany sideboard bearing the wreck of a breakfast: co
 details = [ { when = "loc:coin_dining:sideboard", text = "Beside the toast-rack lay a small coin, left, perhaps, for the maid." } ]
 
 [items.coin_dining]
-name = "threepenny bit"
-aliases = ["coin", "threepence", "joey", "bit", "silver"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "joey", "bit", "silver"]
 location = "sideboard"
 coin = true
-description = "A bright threepenny bit."
-take_text = "I took up the threepenny bit. The maid, I resolved, should have a shilling of mine instead."
+description = "A bright sixpence."
+take_text = "I took up the sixpence. The maid, I resolved, should have a shilling of mine instead."
 
 [items.foolscap]
 name = "foolscap"
@@ -188,12 +188,12 @@ description = "A pair of deep leather armchairs drawn up to the library fire."
 details = [ { when = "loc:coin_library:armchairs", text = "Something small had slipped down between the seat and the arm of the further one." } ]
 
 [items.coin_library]
-name = "threepenny bit"
-aliases = ["coin", "threepence", "joey", "bit", "silver"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "joey", "bit", "silver"]
 location = "armchairs"
 coin = true
-description = "A threepenny bit, a little tarnished."
-take_text = "I worked the threepenny bit out from the side of the armchair."
+description = "A sixpence, a little tarnished."
+take_text = "I worked the sixpence out from the side of the armchair."
 
 # ================================================================ the office
 
@@ -398,12 +398,12 @@ description = "A tall dresser of blue-and-white china."
 details = [ { when = "loc:coin_kitchen:dresser", text = "In a cracked cup on the bottom shelf, with the buttons and the string, lay a small silver coin." } ]
 
 [items.coin_kitchen]
-name = "threepenny bit"
-aliases = ["coin", "threepence", "joey", "bit", "silver"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "joey", "bit", "silver"]
 location = "dresser"
 coin = true
-description = "A threepenny bit from the cook's button-cup."
-take_text = "I took the threepenny bit from the cup, and left a sixpence of my own in its place."
+description = "A sixpence from the cook's button-cup."
+take_text = "I took the sixpence from the cup, and left a sixpence of my own in its place."
 
 # ================================================================ upstairs
 
@@ -424,12 +424,12 @@ description = "A tall jardinière of glazed earthenware holding a fern."
 details = [ { when = "loc:coin_landing:jardiniere", text = "On the earth at the foot of the fern something small and silver caught the light." } ]
 
 [items.coin_landing]
-name = "threepenny bit"
-aliases = ["coin", "threepence", "joey", "bit", "silver"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "joey", "bit", "silver"]
 location = "jardiniere"
 coin = true
-description = "A threepenny bit, a little earthy."
-take_text = "I picked the threepenny bit off the earth in the pot."
+description = "A sixpence, a little earthy."
+take_text = "I picked the sixpence off the earth in the pot."
 
 [items.bedroom_desk]
 name = "writing-desk"

@@ -6,11 +6,11 @@ aliases = ["sherlock holmes", "sherlock", "mr holmes"]
 location = "entrance_hall"
 presence = "Holmes stood by the newel post of the stair in his long grey travelling-cloak, his keen eyes going everywhere and his hands deep in his pockets."
 description = "He had come straight from Baker Street at my wire, and the cold of the night was still upon him. He wore that look of eager, contained attention I knew so well."
-unknown_topic = "\"It is your case tonight, Watson,\" said Holmes. \"I am merely the gentleman who takes sixpences.\""
+unknown_topic = "\"It is your case tonight, Watson,\" said Holmes. \"I am merely the gentleman who takes shillings.\""
 unknown_show = "Holmes glanced at it. \"Yes, I see it. The question is whether you do.\""
 
 [[characters.holmes.greeting]]
-text = "\"You sat at that table, Watson, and you know these people. They will say things to you that they would never say to me. Go where you like, ask what you like, and when you have the truth of it, come and lay it before me. If you come to a stand, a sixpence will buy you my thoughts; I am collecting for the Irregulars' Christmas.\""
+text = "\"You sat at that table, Watson, and you know these people. They will say things to you that they would never say to me. Go where you like, ask what you like, and when you have the truth of it, come and lay it before me. If you come to a stand, a shilling will buy you my thoughts; I am collecting for the Irregulars' Christmas.\""
 
 [[characters.holmes.topics.case]]
 aliases = ["murder", "brand", "crime", "body", "where to begin", "begin", "start"]
@@ -21,7 +21,7 @@ aliases = ["inspector", "police", "orme", "captain orme"]
 text = "\"Lestrade has a debt, a quarrel at dinner and a man who left the room. He has hanged better men on less. It is for you to see whether he is right.\""
 
 [[characters.holmes.topics.sixpence]]
-aliases = ["sixpences", "hint", "hints", "help", "coin", "coins", "money"]
+aliases = ["shillings", "shilling", "hint", "hints", "help", "coin", "coins", "money"]
 text = "\"Find them as you go. There are a good many about this house; the rich are careless with small silver. Then lay one before me and say HINT.\""
 
 [[characters.holmes.topics.house]]

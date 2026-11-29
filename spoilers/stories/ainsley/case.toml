@@ -4,11 +4,11 @@ title = "The Margaret Ainsley in Dry Dock"
 year = 1897
 order = 80
 start = "dock_gate"
-coin_name = "florin"
-coin_plural = "florins"
-hint_intro = "I gave Holmes a florin. He looked at the Queen's head on it as if she might have something to add, and put it in his pocket."
+coin_name = "copper"
+coin_plural = "coppers"
+hint_intro = "I gave Holmes a copper. He looked at the Queen's head on it as if she might have something to add, and put it in his pocket."
 hint_none = "\"You have the whole of her, Watson,\" said Holmes, \"keel to truck. ACCUSE, when you are ready.\""
-hint_broke = "I had no florin about me. \"Riggers drop their money in the oddest places,\" said Holmes. \"Look.\""
+hint_broke = "I had no copper about me. \"Riggers drop their money in the oddest places,\" said Holmes. \"Look.\""
 intro = """
 The summer of 1897 was the summer of the Queen's Diamond Jubilee, and all London was hanging out flags for it; and I remember that we drove down to Rotherhithe, on the Friday before the great day, under more bunting than I had ever seen in my life, to look at a dead man in a dry dock.
 
@@ -16,7 +16,7 @@ Lestrade's wire had been short and, for Lestrade, almost apologetic. The chief o
 
 "Lestrade is never so anxious to have me see a place," said Holmes, "as when he is quite sure there is nothing to see in it. Come, Watson. A ship in dry dock is a ship with her secrets out of the water. Let us see what this one has to show."
 """
-intro_note = "[The ship stands in a dry dock: the gangway goes UP to her deck, the dock steps DOWN to the floor beneath her. Aboard and on the dock floor, the bow is north and the stern south (FORE and AFT work too). The holds are dark. Florins found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[The ship stands in a dry dock: the gangway goes UP to her deck, the dock steps DOWN to the floor beneath her. Aboard and on the dock floor, the bow is north and the stern south (FORE and AFT work too). The holds are dark. Coppers found while exploring buy hints from Holmes with HINT.]"
 
 [verbs]
 untie = ["untie", "unfasten", "cast off"]
@@ -568,33 +568,33 @@ text = """
 walkthrough = [
   "examine bunting", "examine wicket", "examine gatehouse", "talk to jessop", "ask jessop about the gate",
   "ask jessop about the keys", "ask jessop about thursday night", "n", "talk to holmes",
-  "ask holmes about the case", "ask holmes about the ship", "ask holmes about florins",
+  "ask holmes about the case", "ask holmes about the ship", "ask holmes about coppers",
   "examine dry dock", "examine steamer", "examine gangway", "examine steps", "n", "talk to lestrade",
   "ask lestrade about my case", "ask lestrade about the surgeon", "ask lestrade about the watch",
   "examine body", "talk to laverty", "ask laverty about thursday night", "ask laverty about the watch",
   "ask laverty about him", "ask laverty about the grounding", "examine desk", "s", "w",
   "talk to sowerby", "ask sowerby about found him", "ask sowerby about the red lead",
   "ask sowerby about where i was", "examine paint book", "examine red lead", "examine paint-kegs",
-  "take florin", "e", "e", "talk to haldane", "ask haldane about thursday", "ask haldane about that man laverty",
+  "take copper", "e", "e", "talk to haldane", "ask haldane about thursday", "ask haldane about that man laverty",
   "ask haldane about the grounding", "ask haldane about the inquiry", "examine plans",
   "examine pegs", "examine stove", "examine coal box", "w", "up", "talk to kerr", "ask kerr about my book",
   "ask kerr about thursday night", "ask kerr about the mate", "examine book", "examine sentry-box",
   "take lantern", "in", "talk to pennock", "ask pennock about his cocoa", "ask pennock about the captain",
-  "ask pennock about poor mr fairlie", "examine sideboard", "take florin", "w", "examine desk",
+  "ask pennock about poor mr fairlie", "examine sideboard", "take copper", "w", "examine desk",
   "examine hook", "examine drawers", "examine photograph", "out", "s", "talk to wedderburn",
   "ask wedderburn about thursday", "ask wedderburn about fairlie", "ask wedderburn about the grounding",
   "examine whisky", "out", "out", "up", "talk to quayle", "ask quayle about the grounding",
   "ask quayle about mr fairlie's book", "ask quayle about the log", "examine chart",
   "examine log book", "down", "s", "talk to lindqvist", "ask lindqvist about the rails",
   "ask lindqvist about the bottom", "ask lindqvist about mr fairlie", "examine model",
-  "examine shavings", "take florin", "n", "n", "examine hatch", "take florin", "up",
-  "examine gap", "examine windlass", "down", "in", "examine bunks", "take florin", "out",
+  "examine shavings", "take copper", "n", "n", "examine hatch", "take copper", "up",
+  "examine gap", "examine windlass", "down", "in", "examine bunks", "take copper", "out",
   "down", "examine tank top", "take hand-lantern", "examine hand-lantern", "take can",
-  "examine can", "examine riveters' gear", "take florin", "examine ladder", "down", "examine frames",
+  "examine can", "examine riveters' gear", "take copper", "examine ladder", "down", "examine frames",
   "examine manhole", "down", "talk to dalziel", "ask dalziel about the damage", "ask dalziel about the insurance",
   "ask dalziel about thursday night", "examine staging", "examine hole", "examine burr",
-  "examine shores", "s", "examine rudder", "examine propeller", "take florin", "examine caisson",
-  "n", "n", "examine outline", "examine anchors", "take florin", "examine bow", "up",
+  "examine shores", "s", "examine rudder", "examine propeller", "take copper", "examine caisson",
+  "n", "n", "examine outline", "examine anchors", "take copper", "examine bow", "up",
   "n", "ask lestrade about the coal box", "s", "e", "examine coal box", "take coat", "examine coat", "w",
   "hint", "y", "hint", "y", "hint", "y", "accuse", "haldane", "hold", "bottom", "cocoa",
   "black book", "nothing more", "y",

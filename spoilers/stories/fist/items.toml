@@ -38,12 +38,12 @@ description = "An old granite milestone, half sunk in the bank: HELSTON 9."
 details = [ { when = "loc:coin_lane:milestone", text = "In the hollow worn at its foot, among the grass, lay a small copper coin." } ]
 
 [items.coin_lane]
-name = "farthing"
+name = "copper"
 aliases = ["coin", "copper", "copper coin", "small copper coin"]
 location = "milestone"
 coin = true
-description = "A farthing, Britannia on the back, green with the weather."
-take_text = "I picked the farthing out of the grass at the foot of the milestone."
+description = "A copper, Britannia on the back, green with the weather."
+take_text = "I picked the copper out of the grass at the foot of the milestone."
 
 # ================================================================ the yard
 
@@ -62,15 +62,15 @@ location = "yard"
 scenery = true
 container = true
 description = "A tarred water-butt under the cottage eaves, brimming with rain."
-details = [ { when = "loc:coin_yard:water_butt", text = "On the rim, where somebody had set it down to have both hands for the lid, sat a farthing." } ]
+details = [ { when = "loc:coin_yard:water_butt", text = "On the rim, where somebody had set it down to have both hands for the lid, sat a copper." } ]
 
 [items.coin_yard]
-name = "farthing"
+name = "copper"
 aliases = ["coin", "copper", "copper coin"]
 location = "water_butt"
 coin = true
-description = "A farthing, wet with rain."
-take_text = "I took the farthing from the rim of the water-butt."
+description = "A copper, wet with rain."
+take_text = "I took the copper from the rim of the water-butt."
 
 # ================================================================ the instrument room
 
@@ -235,15 +235,15 @@ location = "office"
 scenery = true
 container = true
 description = "A great brass shell-case from some old man-of-war, used as a doorstop."
-details = [ { when = "loc:coin_office:shell_case", text = "In the bottom of it lay a farthing." } ]
+details = [ { when = "loc:coin_office:shell_case", text = "In the bottom of it lay a copper." } ]
 
 [items.coin_office]
-name = "farthing"
+name = "copper"
 aliases = ["coin", "copper"]
 location = "shell_case"
 coin = true
-description = "A farthing, bright from the brass."
-take_text = "I tipped the farthing out of the shell-case."
+description = "A copper, bright from the brass."
+take_text = "I tipped the copper out of the shell-case."
 
 # ================================================================ the lookout
 
@@ -306,12 +306,12 @@ open_text = "I opened the flag locker."
 details = [ { when = ["open:flag_locker", "loc:coin_lookout:flag_locker"], text = "In the pigeon-hole for the answering pennant something small and round had been tucked among the bunting." } ]
 
 [items.coin_lookout]
-name = "farthing"
+name = "copper"
 aliases = ["coin", "copper"]
 location = "flag_locker"
 coin = true
-description = "A farthing."
-take_text = "I took the farthing from among the flags."
+description = "A copper."
+take_text = "I took the copper from among the flags."
 
 # ================================================================ the cottage
 
@@ -322,14 +322,14 @@ location = "cottage"
 scenery = true
 container = true
 description = "A dresser of willow-pattern plates, with a copper-lustre jug on the top shelf."
-details = [ { when = "loc:coin_cottage:dresser", text = "In the lustre jug, when I tipped it to the light, a farthing rattled." } ]
+details = [ { when = "loc:coin_cottage:dresser", text = "In the lustre jug, when I tipped it to the light, a copper rattled." } ]
 
 [items.coin_cottage]
-name = "farthing"
+name = "copper"
 aliases = ["coin", "copper"]
 location = "dresser"
 coin = true
-description = "A farthing."
+description = "A copper."
 take_text = "Mrs Pascoe nodded to me to keep it. \"For luck, sir. He'd have wanted it put to some use.\""
 
 [items.armchair]
@@ -410,15 +410,15 @@ location = "village"
 scenery = true
 container = true
 description = "An iron capstan on the quay, rusted to a standstill."
-details = [ { when = "loc:coin_village:capstan", text = "In a crack of its drum, out of the rain, someone had tucked a farthing." } ]
+details = [ { when = "loc:coin_village:capstan", text = "In a crack of its drum, out of the rain, someone had tucked a copper." } ]
 
 [items.coin_village]
-name = "farthing"
+name = "copper"
 aliases = ["coin", "copper"]
 location = "capstan"
 coin = true
-description = "A farthing."
-take_text = "I worked the farthing out of the crack with my thumbnail."
+description = "A copper."
+take_text = "I worked the copper out of the crack with my thumbnail."
 
 [items.crabbers]
 name = "crabbers"
@@ -473,12 +473,12 @@ description = "A high-backed oak settle by the fire, with a flattened cushion."
 details = [ { when = "loc:coin_inn:settle", text = "Down behind the cushion I felt a small coin." } ]
 
 [items.coin_inn]
-name = "farthing"
+name = "copper"
 aliases = ["coin", "copper"]
 location = "settle"
 coin = true
-description = "A farthing."
-take_text = "I fished the farthing from behind the cushion."
+description = "A copper."
+take_text = "I fished the copper from behind the cushion."
 
 [items.driftwood_fire]
 name = "fire"
@@ -576,9 +576,9 @@ description = "The stone slip running down into the shingle, wet with spray."
 details = [ { when = "loc:coin_lifeboat:shingle", text = "Among the pebbles at the foot of the slip, a coin winked." } ]
 
 [items.coin_lifeboat]
-name = "farthing"
+name = "copper"
 aliases = ["coin", "copper"]
 location = "shingle"
 coin = true
-description = "A farthing, rubbed smooth by the shingle."
-take_text = "I picked the farthing out of the shingle."
+description = "A copper, rubbed smooth by the shingle."
+take_text = "I picked the copper out of the shingle."

@@ -11,7 +11,7 @@ unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes. "Br
 unknown_show = '''Holmes glanced at it. "Yes. And what does it tell you?"'''
 
 [[characters.holmes.greeting]]
-text = '''"Gregson calls it an accident, Watson, and would like me to agree with him by luncheon. Ask me about the case, if you want it in brief; or about the column, for the man made his living from chess problems, and you had better know what a chess problem is; or about double florins, when you want my opinion and can pay for it."'''
+text = '''"Gregson calls it an accident, Watson, and would like me to agree with him by luncheon. Ask me about the case, if you want it in brief; or about the column, for the man made his living from chess problems, and you had better know what a chess problem is; or about sixpences, when you want my opinion and can pay for it."'''
 
 [[characters.holmes.topics.case]]
 aliases = ["the case", "case", "accident", "what happened"]
@@ -24,8 +24,8 @@ text = '''"A chess problem, Watson, is a position on a board, printed in a diagr
 effects = ["clue:holmes_column"]
 
 [[characters.holmes.topics.florins]]
-aliases = ["double florins", "double florin", "florins", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
-text = '''"Four shillings a time, Watson, in the new double florins; there are a few about, if you look under things. HINT, when you want me."'''
+aliases = ["sixpences", "sixpence", "sixpences", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"Sixpence a time, Watson; there are a few about, if you look under things. HINT, when you want me."'''
 
 # ================================================================ Gregson
 

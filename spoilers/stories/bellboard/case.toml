@@ -4,11 +4,11 @@ title = "The Bell-Board at Pelham Square"
 year = 1888
 order = 10
 start = "entrance_hall"
-coin_name = "sixpence"
-coin_plural = "sixpences"
-hint_intro = "I laid a sixpence on the newel post beside Holmes's hand. It vanished into his waistcoat pocket, and he spoke without looking at me."
+coin_name = "shilling"
+coin_plural = "shillings"
+hint_intro = "I laid a shilling on the newel post beside Holmes's hand. It vanished into his waistcoat pocket, and he spoke without looking at me."
 hint_none = "\"You have everything, Watson,\" said Holmes. \"I can add nothing but the courage to say it. ACCUSE, when you are ready.\""
-hint_broke = "My pockets held no more silver. \"No sixpence, no sermon,\" said Holmes cheerfully. \"The house is full of them, Watson. Look about you.\""
+hint_broke = "My pockets held no more silver. \"No shilling, no sermon,\" said Holmes cheerfully. \"The house is full of them, Watson. Look about you.\""
 intro = """
 I have set down elsewhere how often my friend Sherlock Holmes was called into a case by some chance of my own profession, but I recall only one occasion on which I was myself at table when the murder was done, and a guest at the very house.
 
@@ -20,7 +20,7 @@ Lionel Brand lay dead in the library, struck down from behind. I did what little
 
 Inspector Lestrade arrived at a quarter past eleven, and Holmes at a quarter to twelve. By midnight Lestrade had made up his mind that the man he wanted was my old comrade Orme.
 """
-intro_note = "[This case is larger than the practice case, and the house has two sides: the family's rooms and the servants' passages and back stair. NOTEBOOK shows what you know. Sixpences buy hints from Holmes with HINT.]"
+intro_note = "[This case is larger than the practice case, and the house has two sides: the family's rooms and the servants' passages and back stair. NOTEBOOK shows what you know. Shillings buy hints from Holmes with HINT.]"
 
 [verbs]
 sit = ["sit"]
@@ -478,25 +478,25 @@ The case was never brought to trial. Lestrade let it lie, and in time it was for
 
 [test]
 walkthrough = [
-  "talk to holmes", "examine chair", "sit in chair", "examine umbrella stand", "take sixpence",
+  "talk to holmes", "examine chair", "sit in chair", "examine umbrella stand", "take shilling",
   "talk to james", "ask james about the library door", "ask james about the mistress", "ask james about the back stair",
   "e", "examine body", "examine speaking tube", "examine poker", "examine grate", "examine fragments",
   "examine waistcoat", "take pocketbook", "take newspaper", "examine pocketbook", "examine cutting",
   "open desk", "take deed", "examine deed", "ask lestrade about orme",
   "examine panelling", "nw", "examine walls", "examine narrow door", "d",
   "examine cigar-end", "take cigar-end", "e", "s", "talk to gaunt", "ask gaunt about the whistle",
-  "ask gaunt about the back stair", "n", "e", "ask ellen about gaunt", "examine dresser", "take sixpence",
+  "ask gaunt about the back stair", "n", "e", "ask ellen about gaunt", "examine dresser", "take shilling",
   "w", "n", "ask cook about the bells", "ask cook about supper", "ask cook about parkes",
-  "examine table", "take sixpence", "talk to parkes", "ask parkes about the dressing room", "show cigar-end to parkes",
-  "s", "w", "up", "sw", "examine dumb-waiter", "take sixpence", "s", "examine table", "take sixpence",
+  "examine table", "take shilling", "talk to parkes", "ask parkes about the dressing room", "show cigar-end to parkes",
+  "s", "w", "up", "sw", "examine dumb-waiter", "take shilling", "s", "examine table", "take shilling",
   "ask vane about the evening", "ask vane about his wife", "show cutting to vane", "e",
-  "nw", "examine window", "examine washstand", "take sixpence", "out",
+  "nw", "examine window", "examine washstand", "take shilling", "out",
   "n", "ask orme about the evening", "show pocketbook to orme", "talk to letitia", "ask miss orme about mrs vane",
   "ask miss orme about the piano", "s",
-  "up", "n", "examine piano", "examine stool", "take sixpence", "examine mrs vane",
+  "up", "n", "examine piano", "examine stool", "take shilling", "examine mrs vane",
   "ask mrs vane about the evening", "show cutting to mrs vane", "s",
-  "e", "examine dressing table", "take sixpence", "examine cabinet", "w",
-  "up", "n", "ask annie about the bell", "s", "w", "take sixpence", "d", "d",
+  "e", "examine dressing table", "take shilling", "examine cabinet", "w",
+  "up", "n", "ask annie about the bell", "s", "w", "take shilling", "d", "d",
   "notebook", "hint", "y",
   "accuse", "clara", "jib", "ten o'clock", "secret", "y",
 ]

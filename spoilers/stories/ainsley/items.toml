@@ -130,15 +130,15 @@ location = "paint_shed"
 scenery = true
 container = true
 description = "Kegs of paint stacked to the roof, and brushes standing in jars of spirit."
-details = [ { when = "loc:coin_paint:paint_stores", text = "On top of a keg, in a ring of dried paint, lay a florin." } ]
+details = [ { when = "loc:coin_paint:paint_stores", text = "On top of a keg, in a ring of dried paint, lay a copper." } ]
 
 [items.coin_paint]
-name = "florin"
-aliases = ["coin", "silver", "two shillings", "florin"]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
 location = "paint_stores"
 coin = true
-description = "A florin, two shillings, with the Queen's veiled head."
-take_text = "I took the florin from the top of the keg."
+description = "A copper, with the Queen's veiled head."
+take_text = "I took the copper from the top of the keg."
 
 [items.red_lead_pots]
 name = "pots of red lead"
@@ -183,15 +183,15 @@ location = "under_bow"
 scenery = true
 container = true
 description = "Her two bower anchors, laid on the dock floor for the surveyor, with their cables ranged out beside them in great rusty coils, link as big as my two fists."
-details = [ { when = "loc:coin_bow:anchors", text = "Wedged in a link of the starboard cable was a florin, some rigger's loss." } ]
+details = [ { when = "loc:coin_bow:anchors", text = "Wedged in a link of the starboard cable was a copper, some rigger's loss." } ]
 
 [items.coin_bow]
-name = "florin"
-aliases = ["coin", "silver", "two shillings", "florin"]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
 location = "anchors"
 coin = true
-description = "A florin, rusty-wet."
-take_text = "I worked the florin out of the link."
+description = "A copper, rusty-wet."
+take_text = "I worked the copper out of the link."
 
 # ================================================================ the dock floor: under the hold
 
@@ -241,15 +241,15 @@ location = "under_stern"
 scenery = true
 container = true
 description = "Four blades of dull bronze, one of them bent back at its tip where she struck. It leaned against the dock wall, taller than a man."
-details = [ { when = "loc:coin_stern:propeller", text = "In the angle of the boss, where the blades met, lay a florin." } ]
+details = [ { when = "loc:coin_stern:propeller", text = "In the angle of the boss, where the blades met, lay a copper." } ]
 
 [items.coin_stern]
-name = "florin"
-aliases = ["coin", "silver", "two shillings", "florin"]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
 location = "propeller"
 coin = true
-description = "A florin."
-take_text = "I took the florin from the boss of the propeller."
+description = "A copper."
+take_text = "I took the copper from the boss of the propeller."
 
 [items.caisson]
 name = "caisson"
@@ -310,15 +310,15 @@ scenery = true
 container = true
 clue = "hammer"
 description = "A portable forge, cold, a bag of rivets, tongs, and a row of hammers laid on a sack. One of them, a heavy snap-head hammer, lay apart from the rest, face down. I turned it over. The round face was as big as a florin; and in the angle of the head and the haft were two short fair hairs stuck in something dark."
-details = [ { when = "loc:coin_hold:rivet_gear", text = "Under the sack lay a florin." } ]
+details = [ { when = "loc:coin_hold:rivet_gear", text = "Under the sack lay a copper." } ]
 
 [items.coin_hold]
-name = "florin"
-aliases = ["coin", "silver", "two shillings", "florin"]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
 location = "rivet_gear"
 coin = true
-description = "A florin."
-take_text = "I took the florin from under the sack."
+description = "A copper."
+take_text = "I took the copper from under the sack."
 
 [items.hold_ladder]
 name = "ladder"
@@ -366,15 +366,15 @@ location = "foredeck"
 scenery = true
 container = true
 description = "The hatch boards had been stacked to one side to let the light into the hold. The hatch was a great square well, thirty feet deep, with an iron ladder down its forward side."
-details = [ { when = "loc:coin_foredeck:hatch", text = "Between two of the stacked boards a florin had lodged." } ]
+details = [ { when = "loc:coin_foredeck:hatch", text = "Between two of the stacked boards a copper had lodged." } ]
 
 [items.coin_foredeck]
-name = "florin"
-aliases = ["coin", "silver", "two shillings", "florin"]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
 location = "hatch"
 coin = true
-description = "A florin."
-take_text = "I worked the florin out from between the boards."
+description = "A copper."
+take_text = "I worked the copper out from between the boards."
 
 # ================================================================ the forecastle head
 
@@ -402,15 +402,15 @@ location = "fo_c_sle"
 scenery = true
 container = true
 description = "Bare bunks, two high. Under one, a clean square in the dust where a sea-chest or a ditty box had stood until lately."
-details = [ { when = "loc:coin_focsle:bunks", text = "On the edge of an upper bunk, where some seaman had forgotten it, lay a florin." } ]
+details = [ { when = "loc:coin_focsle:bunks", text = "On the edge of an upper bunk, where some seaman had forgotten it, lay a copper." } ]
 
 [items.coin_focsle]
-name = "florin"
-aliases = ["coin", "silver", "two shillings", "florin"]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
 location = "bunks"
 coin = true
-description = "A florin."
-take_text = "I took the florin from the edge of the bunk."
+description = "A copper."
+take_text = "I took the copper from the edge of the bunk."
 
 # ================================================================ the saloon
 
@@ -428,15 +428,15 @@ location = "saloon"
 scenery = true
 container = true
 description = "A mahogany sideboard, and over it the hatch into the pantry, through which I could see the steward's stool, set where he could see the master's door across the saloon."
-details = [ { when = "loc:coin_saloon:sideboard", text = "In the fiddle-rail of the sideboard lay a florin." } ]
+details = [ { when = "loc:coin_saloon:sideboard", text = "In the fiddle-rail of the sideboard lay a copper." } ]
 
 [items.coin_saloon]
-name = "florin"
-aliases = ["coin", "silver", "two shillings", "florin"]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
 location = "sideboard"
 coin = true
-description = "A florin."
-take_text = "I took the florin from the sideboard."
+description = "A copper."
+take_text = "I took the copper from the sideboard."
 
 # ================================================================ the mate's cabin
 
@@ -523,15 +523,15 @@ location = "carpenter_shop"
 scenery = true
 container = true
 description = "Pine shavings ankle-deep, smelling of resin."
-details = [ { when = "loc:coin_shop:shavings", text = "Among them, at the foot of the bench, glinted a florin." } ]
+details = [ { when = "loc:coin_shop:shavings", text = "Among them, at the foot of the bench, glinted a copper." } ]
 
 [items.coin_shop]
-name = "florin"
-aliases = ["coin", "silver", "two shillings", "florin"]
+name = "copper"
+aliases = ["coin", "copper", "penny"]
 location = "shavings"
 coin = true
-description = "A florin."
-take_text = "I picked the florin out of the shavings."
+description = "A copper."
+take_text = "I picked the copper out of the shavings."
 
 [items.section_model]
 name = "model"

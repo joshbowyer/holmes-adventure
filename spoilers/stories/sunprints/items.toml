@@ -21,15 +21,15 @@ location = "drive"
 scenery = true
 container = true
 description = "Dusty laurels lining the drive."
-details = [ { when = "loc:coin_laurels:laurels", text = "In the gravel under the laurels by the door, where some caller had dropped it getting down, lay a silver crown." } ]
+details = [ { when = "loc:coin_laurels:laurels", text = "In the gravel under the laurels by the door, where some caller had dropped it getting down, lay a silver shilling." } ]
 
 [items.coin_laurels]
-name = "crown"
-aliases = ["coin", "silver crown", "crown piece"]
+name = "shilling"
+aliases = ["coin", "silver shilling", "shilling"]
 location = "laurels"
 coin = true
-description = "A silver crown, the new Jubilee coinage."
-take_text = "I took the crown."
+description = "A silver shilling, the new Jubilee coinage."
+take_text = "I took the shilling."
 
 # ================================================================ the hall
 
@@ -40,15 +40,15 @@ location = "hall"
 scenery = true
 container = true
 description = "A marble-topped hall table with a brass bowl for cards."
-details = [ { when = "loc:coin_hall:hall_table", text = "Among the cards in the bowl lay a silver crown." } ]
+details = [ { when = "loc:coin_hall:hall_table", text = "Among the cards in the bowl lay a silver shilling." } ]
 
 [items.coin_hall]
-name = "crown"
-aliases = ["coin", "silver crown", "crown piece"]
+name = "shilling"
+aliases = ["coin", "silver shilling", "shilling"]
 location = "hall_table"
 coin = true
-description = "A silver crown."
-take_text = "I took the crown."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 # ================================================================ the drawing-room
 
@@ -226,15 +226,15 @@ location = "darkroom"
 scenery = true
 container = true
 description = "Developing dishes, bottles of pyro and hypo, a measuring glass, a lead-lined sink, and a rack of printing frames."
-details = [ { when = "loc:coin_dark:bench", text = "In the rack, behind the frames, someone had put down a silver crown and forgotten it." } ]
+details = [ { when = "loc:coin_dark:bench", text = "In the rack, behind the frames, someone had put down a silver shilling and forgotten it." } ]
 
 [items.coin_dark]
-name = "crown"
-aliases = ["coin", "silver crown", "crown piece"]
+name = "shilling"
+aliases = ["coin", "silver shilling", "shilling"]
 location = "bench"
 coin = true
-description = "A silver crown."
-take_text = "I took the crown."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 # ================================================================ the kitchen
 
@@ -329,15 +329,15 @@ location = "summer_house"
 scenery = true
 container = true
 description = "A rustic bench round the inside of the summer-house, with faded cushions."
-details = [ { when = "loc:coin_sh:sh_bench", text = "Down behind a cushion was a silver crown." } ]
+details = [ { when = "loc:coin_sh:sh_bench", text = "Down behind a cushion was a silver shilling." } ]
 
 [items.coin_sh]
-name = "crown"
-aliases = ["coin", "silver crown", "crown piece"]
+name = "shilling"
+aliases = ["coin", "silver shilling", "shilling"]
 location = "sh_bench"
 coin = true
-description = "A silver crown."
-take_text = "I took the crown."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 [items.sh_step]
 name = "step"
@@ -369,15 +369,15 @@ location = "boathouse"
 scenery = true
 container = true
 description = "A varnished skiff hung up in its slings."
-details = [ { when = "loc:coin_boat:skiff", text = "In the bottom boards of the skiff lay a silver crown." } ]
+details = [ { when = "loc:coin_boat:skiff", text = "In the bottom boards of the skiff lay a silver shilling." } ]
 
 [items.coin_boat]
-name = "crown"
-aliases = ["coin", "silver crown", "crown piece"]
+name = "shilling"
+aliases = ["coin", "silver shilling", "shilling"]
 location = "skiff"
 coin = true
-description = "A silver crown."
-take_text = "I reached up and took the crown."
+description = "A silver shilling."
+take_text = "I reached up and took the shilling."
 
 [items.rack]
 name = "rack"
@@ -416,15 +416,15 @@ location = "kitchen_garden"
 scenery = true
 container = true
 description = "A potting shed full of pots, twine and seed-trays."
-details = [ { when = "loc:coin_shed:potting_shed", text = "On a shelf among the seed-packets lay a silver crown." } ]
+details = [ { when = "loc:coin_shed:potting_shed", text = "On a shelf among the seed-packets lay a silver shilling." } ]
 
 [items.coin_shed]
-name = "crown"
-aliases = ["coin", "silver crown", "crown piece"]
+name = "shilling"
+aliases = ["coin", "silver shilling", "shilling"]
 location = "potting_shed"
 coin = true
-description = "A silver crown."
-take_text = "I took the crown."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 [items.tp_willows]
 name = "pollard willows"
@@ -433,15 +433,15 @@ location = "towpath"
 scenery = true
 container = true
 description = "Pollard willows along the towpath, their heads like mops."
-details = [ { when = "loc:coin_tow:tp_willows", text = "In the hollow head of one, at the height of my hand, lay a silver crown, put there by some boy and forgotten." } ]
+details = [ { when = "loc:coin_tow:tp_willows", text = "In the hollow head of one, at the height of my hand, lay a silver shilling, put there by some boy and forgotten." } ]
 
 [items.coin_tow]
-name = "crown"
-aliases = ["coin", "silver crown", "crown piece"]
+name = "shilling"
+aliases = ["coin", "silver shilling", "shilling"]
 location = "tp_willows"
 coin = true
-description = "A silver crown."
-take_text = "I took the crown."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 [items.lock_things]
 name = "lock-keeper's cottage"
@@ -450,15 +450,15 @@ location = "lock"
 scenery = true
 container = true
 description = "The lock-keeper's cottage, with geraniums in boxes, and the great white balance-beams of the lock gates."
-details = [ { when = "loc:coin_lock:lock_things", text = "In one of the geranium boxes, half buried, was a silver crown." } ]
+details = [ { when = "loc:coin_lock:lock_things", text = "In one of the geranium boxes, half buried, was a silver shilling." } ]
 
 [items.coin_lock]
-name = "crown"
-aliases = ["coin", "silver crown", "crown piece"]
+name = "shilling"
+aliases = ["coin", "silver shilling", "shilling"]
 location = "lock_things"
 coin = true
-description = "A silver crown."
-take_text = "I took the crown."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 [items.weir]
 name = "weir"

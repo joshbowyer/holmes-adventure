@@ -37,15 +37,15 @@ location = "landing"
 scenery = true
 container = true
 description = "A stout iron derrick for hoisting stores from the boat, its fall rove and its pawl down. By the rust in its sheave it had not been worked for some days."
-details = [ { when = "loc:coin_landing:derrick", text = "Wedged in the crack at its foot, where some boatman had dropped it, was a half-sovereign." } ]
+details = [ { when = "loc:coin_landing:derrick", text = "Wedged in the crack at its foot, where some boatman had dropped it, was a copper." } ]
 
 [items.coin_landing]
-name = "half-sovereign"
-aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+name = "copper"
+aliases = ["coin", "copper", "gold coin", "copper"]
 location = "derrick"
 coin = true
-description = "A little gold half-sovereign, ten shillings."
-take_text = "I took the half-sovereign."
+description = "A copper."
+take_text = "I took the copper."
 
 # ================================================================ the rock top
 
@@ -76,15 +76,15 @@ location = "rock_top"
 scenery = true
 container = true
 description = "A rain-water tank bolted to the rock, with a lid."
-details = [ { when = "loc:coin_top:rain_tank", text = "On the ledge under its lid, where somebody had put it down to keep it from blowing away, lay a half-sovereign." } ]
+details = [ { when = "loc:coin_top:rain_tank", text = "On the ledge under its lid, where somebody had put it down to keep it from blowing away, lay a copper." } ]
 
 [items.coin_top]
-name = "half-sovereign"
-aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+name = "copper"
+aliases = ["coin", "copper", "gold coin", "copper"]
 location = "rain_tank"
 coin = true
-description = "A half-sovereign."
-take_text = "I took the half-sovereign."
+description = "A copper."
+take_text = "I took the copper."
 
 # ================================================================ the barrack
 
@@ -102,15 +102,15 @@ location = "barrack"
 scenery = true
 container = true
 description = "Six bunks in two tiers, three of them slept in. Treloar's was nearest the door, Hockin's above it, and the engineer's camp bed behind the screen."
-details = [ { when = "loc:coin_barrack:bunks", text = "Under the edge of an empty mattress lay a half-sovereign." } ]
+details = [ { when = "loc:coin_barrack:bunks", text = "Under the edge of an empty mattress lay a copper." } ]
 
 [items.coin_barrack]
-name = "half-sovereign"
-aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+name = "copper"
+aliases = ["coin", "copper", "gold coin", "copper"]
 location = "bunks"
 coin = true
-description = "A half-sovereign."
-take_text = "I took the half-sovereign."
+description = "A copper."
+take_text = "I took the copper."
 
 [items.oilskins]
 name = "oilskins"
@@ -162,7 +162,7 @@ container = true
 description = "Rock pools among the boulders, green and clear, full of anemones and little darting fish."
 details = [
   { when = "loc:rammer:pools", text = "In the deepest of them, under a fringe of weed, a long brass-headed rammer lay on the bottom." },
-  { when = "loc:coin_gully:pools", text = "In a shallow one a half-sovereign shone gold on the sand." },
+  { when = "loc:coin_gully:pools", text = "In a shallow one a copper showed on the sand." },
 ]
 
 [items.rammer]
@@ -173,12 +173,12 @@ clue = "rammer"
 description = "A rammer, such as a gun-crew uses: a stout ash staff three feet long with a heavy brass head, for seating charges. The brass was dented on one side, and in the crack where the head met the staff was a dark stain the sea had not got out."
 
 [items.coin_gully]
-name = "half-sovereign"
-aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+name = "copper"
+aliases = ["coin", "copper", "gold coin", "copper"]
 location = "pools"
 coin = true
-description = "A half-sovereign, washed bright."
-take_text = "I fished out the half-sovereign."
+description = "A copper, washed bright."
+take_text = "I fished out the copper."
 
 [items.piles]
 name = "iron piles"
@@ -187,15 +187,15 @@ location = "stump"
 scenery = true
 container = true
 description = "Rusted iron piles and braces, shaggy with weed, and two lobster pots lashed among them."
-details = [ { when = "loc:coin_stump:piles", text = "Caught in the withies of one pot was a half-sovereign; some keeper's bait money, perhaps, that had gone through a hole in his pocket." } ]
+details = [ { when = "loc:coin_stump:piles", text = "Caught in the withies of one pot was a copper; some keeper's bait money, perhaps, that had gone through a hole in his pocket." } ]
 
 [items.coin_stump]
-name = "half-sovereign"
-aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+name = "copper"
+aliases = ["coin", "copper", "gold coin", "copper"]
 location = "piles"
 coin = true
-description = "A half-sovereign."
-take_text = "I took the half-sovereign."
+description = "A copper."
+take_text = "I took the copper."
 
 # ================================================================ the entrance room
 
@@ -239,15 +239,15 @@ location = "oil_room"
 scenery = true
 container = true
 description = "Copper measures and the lamp cans on a shelf."
-details = [ { when = "loc:coin_oil:measures", text = "In the smallest measure, of all places, lay a half-sovereign." } ]
+details = [ { when = "loc:coin_oil:measures", text = "In the smallest measure, of all places, lay a copper." } ]
 
 [items.coin_oil]
-name = "half-sovereign"
-aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+name = "copper"
+aliases = ["coin", "copper", "gold coin", "copper"]
 location = "measures"
 coin = true
-description = "A half-sovereign, slightly oily."
-take_text = "I took the half-sovereign and wiped it."
+description = "A copper, slightly oily."
+take_text = "I took the copper and wiped it."
 
 # ================================================================ the kitchen
 
@@ -265,15 +265,15 @@ location = "kitchen"
 scenery = true
 container = true
 description = "A dresser curved to fit the wall, with mugs on hooks and plates in racks."
-details = [ { when = "loc:coin_kitchen:dresser", text = "Behind the tea-caddy was a half-sovereign." } ]
+details = [ { when = "loc:coin_kitchen:dresser", text = "Behind the tea-caddy was a copper." } ]
 
 [items.coin_kitchen]
-name = "half-sovereign"
-aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+name = "copper"
+aliases = ["coin", "copper", "gold coin", "copper"]
 location = "dresser"
 coin = true
-description = "A half-sovereign."
-take_text = "I took the half-sovereign."
+description = "A copper."
+take_text = "I took the copper."
 
 # ================================================================ the bedroom
 
@@ -335,15 +335,15 @@ location = "service_room"
 scenery = true
 container = true
 description = "The station's medicine chest, with its bottles and its printed instructions for the drowned."
-details = [ { when = "loc:coin_service:medicine_chest", text = "In the tray of lint lay a half-sovereign." } ]
+details = [ { when = "loc:coin_service:medicine_chest", text = "In the tray of lint lay a copper." } ]
 
 [items.coin_service]
-name = "half-sovereign"
-aliases = ["coin", "half sovereign", "gold coin", "half-sovereign"]
+name = "copper"
+aliases = ["coin", "copper", "gold coin", "copper"]
 location = "medicine_chest"
 coin = true
-description = "A half-sovereign."
-take_text = "I took the half-sovereign."
+description = "A copper."
+take_text = "I took the copper."
 
 # ================================================================ the lantern and gallery
 

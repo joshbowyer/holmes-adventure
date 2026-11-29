@@ -11,7 +11,7 @@ unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
 unknown_show = '''Holmes looked at it. "Yes. Where did you find it, and what does it tell you?"'''
 
 [[characters.holmes.greeting]]
-text = '''"Ah, Watson. I am recovering my legs, and young Spargo here is recovering his nerve, I hope. Ask me about the case, if you want it set out; or about the light, and how a light like this one is kept, for every part of it is a witness; or about half-sovereigns, when you want my opinion and can pay for it."'''
+text = '''"Ah, Watson. I am recovering my legs, and young Spargo here is recovering his nerve, I hope. Ask me about the case, if you want it set out; or about the light, and how a light like this one is kept, for every part of it is a witness; or about coppers, when you want my opinion and can pay for it."'''
 
 [[characters.holmes.topics.case]]
 aliases = ["the case", "case", "what happened", "spargo"]
@@ -24,8 +24,8 @@ text = '''"Every light on the coast has its character, Watson, so that a master 
 effects = ["clue:holmes_light"]
 
 [[characters.holmes.topics.coins]]
-aliases = ["half-sovereigns", "half sovereigns", "half-sovereign", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
-text = '''"Ten shillings a time, Watson, in gold. Keepers are careful men, but even careful men drop things. HINT, when you want me."'''
+aliases = ["coppers", "coppers", "copper", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"A copper a time, Watson. Keepers are careful men, but even careful men drop things. HINT, when you want me."'''
 
 # ================================================================ Daubeny
 

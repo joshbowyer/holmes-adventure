@@ -11,7 +11,7 @@ unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
 unknown_show = '''Holmes glanced at it. "Yes. And where did it come from?"'''
 
 [[characters.holmes.greeting]]
-text = '''"Watson. Patterson has a dead man and five people who wished him dead, which is four more than a policeman enjoys. Ask me about the case, if you like; or about the panorama, for you have never been inside one and you will need to know how the trick is done; or about sovereigns, when you want my opinion and can pay for it."'''
+text = '''"Watson. Patterson has a dead man and five people who wished him dead, which is four more than a policeman enjoys. Ask me about the case, if you like; or about the panorama, for you have never been inside one and you will need to know how the trick is done; or about shillings, when you want my opinion and can pay for it."'''
 
 [[characters.holmes.topics.case]]
 aliases = ["the case", "case", "what happened", "dead man"]
@@ -24,8 +24,8 @@ text = '''"The visitor walks up a dark passage so that his eyes open wide, and c
 effects = ["clue:holmes_panorama"]
 
 [[characters.holmes.topics.coins]]
-aliases = ["sovereigns", "sovereign", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
-text = '''"A sovereign a time, Watson. Showmen drop money everywhere; it is what they are for. HINT, when you want me."'''
+aliases = ["shillings", "shilling", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"A shilling a time, Watson. Showmen drop money everywhere; it is what they are for. HINT, when you want me."'''
 
 # ================================================================ Patterson
 

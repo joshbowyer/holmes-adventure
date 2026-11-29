@@ -10,7 +10,7 @@ unknown_topic = '''"That is for you to discover, Watson," said Holmes. "I am onl
 unknown_show = '''Holmes glanced at it. "Yes. And whose hand held it?"'''
 
 [[characters.holmes.greeting]]
-text = '''"Ah, Watson! Good of you to come; I trust Mrs Watson will forgive me." Holmes waved me to the other armchair. "Eight people sat round a table in the dark last night with their hands joined, and when the lamp came, one of them was dead with a hole in her heart, and the other seven swear the circle never broke. Bradstreet is in the séance room and much perplexed. You may ask me about the case, or about the circle and its tricks, or about the seating, which you will want to set out. And I have brought no change, so you must find your own threepenny bits for my opinions."'''
+text = '''"Ah, Watson! Good of you to come; I trust Mrs Watson will forgive me." Holmes waved me to the other armchair. "Eight people sat round a table in the dark last night with their hands joined, and when the lamp came, one of them was dead with a hole in her heart, and the other seven swear the circle never broke. Bradstreet is in the séance room and much perplexed. You may ask me about the case, or about the circle and its tricks, or about the seating, which you will want to set out. And I have brought no change, so you must find your own sixpences for my opinions."'''
 
 [[characters.holmes.topics.case]]
 aliases = ["murder", "madame peake", "mrs peake", "madame", "death", "bradstreet"]
@@ -25,8 +25,8 @@ aliases = ["seats", "places", "plan", "table", "who sat where", "where"]
 text = '''"Type SEATING to see the table, Watson, with its places numbered round to each sitter's left; the first is Madame's own chair. When someone tells you where he sat, SEAT him there: SEAT ROOK AT 2, and so on. You may move them as often as you please. I shall want the plan right before I listen to a word of your conclusions."'''
 
 [[characters.holmes.topics.coins]]
-aliases = ["threepenny bits", "threepenny bit", "coins", "coin", "hint", "hints", "help", "change"]
-text = '''"A threepenny bit a time," said Holmes. "The sitters in this house are careless with their small change: it is the only thing about them that is not calculated."'''
+aliases = ["sixpences", "sixpence", "coins", "coin", "hint", "hints", "help", "change"]
+text = '''"A sixpence a time," said Holmes. "The sitters in this house are careless with their small change: it is the only thing about them that is not calculated."'''
 
 # ================================================================ the street
 

@@ -4,11 +4,11 @@ title = "The Panorama"
 year = 1890
 order = 130
 start = "street"
-coin_name = "sovereign"
-coin_plural = "sovereigns"
-hint_intro = "I gave Holmes a sovereign. He spun it on the pay box and caught it."
+coin_name = "shilling"
+coin_plural = "shillings"
+hint_intro = "I gave Holmes a shilling. He spun it on the pay box and caught it."
 hint_none = "\"You have seen the whole show, Watson, and behind it,\" said Holmes. \"ACCUSE, when you are ready.\""
-hint_broke = "I had no sovereign about me. \"Showmen drop money everywhere, Watson,\" said Holmes. \"Look under things.\""
+hint_broke = "I had no shilling about me. \"Showmen drop money everywhere, Watson,\" said Holmes. \"Look under things.\""
 intro = """
 It was a Sunday morning in March of 1890, and Holmes was deep in a monograph on the dating of old canvas by its weave, when Inspector Patterson's note came round by a constable.
 
@@ -16,7 +16,7 @@ It was a Sunday morning in March of 1890, and Holmes was deep in a monograph on 
 
 "A building made to fool the eye," said Holmes, reaching for his hat. "Then it was built for me, Watson. Come along."
 """
-intro_note = "[The Panorama's doors are north of Cranbourn Street. Sovereigns found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[The Panorama's doors are north of Cranbourn Street. Shillings found while exploring buy hints from Holmes with HINT.]"
 
 # ================================================================ clues
 
@@ -494,7 +494,7 @@ Fosse made no resistance. He said only, when Patterson took him, "I'm sorry for 
 [endings.wrong_tale]
 title = "A Trick of the Light"
 text = """
-I gave my answer, and Holmes heard me out, turning a sovereign over in his fingers.
+I gave my answer, and Holmes heard me out, turning a shilling over in his fingers.
 
 "Your man, Watson, but not your story," said he. "A counsel will make the jury look at the painting while he takes your case to pieces behind it." So it proved. The prosecution failed on its own details, and the coroner's open verdict stood.
 """
@@ -560,29 +560,29 @@ text = """
 [test]
 walkthrough = [
   "talk to untidy man", "ask garbutt about the private view", "ask garbutt about the captain",
-  "examine area grating", "take sovereign",
+  "examine area grating", "take shilling",
   "n", "talk to holmes", "ask holmes about the case", "ask holmes about the panorama",
   "talk to young man", "ask rollo about last night", "ask rollo about my uncle",
   "examine playbills", "take programme", "examine pay box",
   "w", "talk to motherly woman", "ask mrs ackroyd about last night", "ask mrs ackroyd about the coats",
-  "examine pegs", "take sovereign", "e",
+  "examine pegs", "take shilling", "e",
   "e", "talk to florid man", "ask fairbrass about saturday night", "ask fairbrass about the poor captain",
-  "ask fairbrass about the night effect", "examine desk", "take sovereign", "examine playbills", "w",
-  "ne", "examine canvas", "take sovereign", "up",
+  "ask fairbrass about the night effect", "examine desk", "take shilling", "examine playbills", "w",
+  "ne", "examine canvas", "take shilling", "up",
   "talk to bearded man", "ask vervoort about my painting", "ask vervoort about that old sea-dog",
-  "ask vervoort about saturday night", "examine sketches", "examine paint table", "take sovereign",
+  "ask vervoort about saturday night", "examine sketches", "examine paint table", "take shilling",
   "down", "sw",
   "n", "up", "talk to patterson", "ask patterson about the case", "ask patterson about the body",
   "ask patterson about the guests", "examine rail", "examine canopy", "examine painting",
   "talk to dapper man", "ask peck about the lecture", "ask peck about where i was standing",
   "show programme to peck",
   "up", "talk to little man", "ask sowter about the night effect", "ask sowter about my limes",
-  "examine limelights", "take sovereign", "down",
+  "examine limelights", "take shilling", "down",
   "down", "w", "talk to quiet old man", "ask fosse about saturday night", "ask fosse about the governor",
   "talk to boy", "ask wally about saturday night", "examine gas governor", "take wedge", "examine wedge",
-  "show wedge to boy", "examine smoke-bellows", "take sovereign", "examine iron ladder", "examine lockers",
+  "show wedge to boy", "examine smoke-bellows", "take shilling", "examine iron ladder", "examine lockers",
   "examine gasman's locker",
-  "up", "examine boat", "take sovereign", "examine sand", "take marlinspike", "examine marlinspike",
+  "up", "examine boat", "take shilling", "examine sand", "take marlinspike", "examine marlinspike",
   "examine coil of rope", "down",
   "e", "up", "show marlinspike to patterson", "down", "w",
   "examine gasman's locker", "take memorial card", "examine memorial card", "take newspaper cutting",

@@ -16,15 +16,15 @@ location = "entrance_hall"
 scenery = true
 description = "A brass umbrella stand in the shape of an elephant's foot, full of sticks and umbrellas."
 on_examine = [
-  { once = true, text = "In the drip-tray at the bottom, among the sticks, a sixpence glinted.", effects = ["move:sixpence_hall:entrance_hall"] },
+  { once = true, text = "In the drip-tray at the bottom, among the sticks, a shilling glinted.", effects = ["move:sixpence_hall:entrance_hall"] },
 ]
 
 [items.sixpence_hall]
-name = "sixpence"
-aliases = ["coin", "sixpenny bit"]
+name = "shilling"
+aliases = ["coin", "shilling"]
 location = "nowhere"
 coin = true
-description = "A silver sixpence."
+description = "A silver shilling."
 
 [items.main_stair_walls]
 name = "stair paper"
@@ -180,15 +180,15 @@ location = "dining_room"
 scenery = true
 description = "The long table, the port decanter low, our six places still marked by crumpled napkins."
 on_examine = [
-  { once = true, text = "Beneath the place where Captain Orme had sat, a sixpence lay upon the carpet.", effects = ["move:sixpence_dining:dining_room"] },
+  { once = true, text = "Beneath the place where Captain Orme had sat, a shilling lay upon the carpet.", effects = ["move:sixpence_dining:dining_room"] },
 ]
 
 [items.sixpence_dining]
-name = "sixpence"
-aliases = ["coin", "sixpenny bit"]
+name = "shilling"
+aliases = ["coin", "shilling"]
 location = "nowhere"
 coin = true
-description = "A silver sixpence."
+description = "A silver shilling."
 
 [items.dumb_waiter]
 name = "dumb-waiter"
@@ -197,15 +197,15 @@ location = "servery"
 scenery = true
 description = "A wooden box the size of a tea-chest, which ran up and down its shaft between the kitchen and the servery upon ropes and a pulley. It was a good deal too small for anyone larger than a cat."
 on_examine = [
-  { once = true, text = "On the floor of the box, where it must have rolled from some servant's pocket, lay a sixpence.", effects = ["move:sixpence_servery:servery"] },
+  { once = true, text = "On the floor of the box, where it must have rolled from some servant's pocket, lay a shilling.", effects = ["move:sixpence_servery:servery"] },
 ]
 
 [items.sixpence_servery]
-name = "sixpence"
-aliases = ["coin", "sixpenny bit"]
+name = "shilling"
+aliases = ["coin", "shilling"]
 location = "nowhere"
 coin = true
-description = "A silver sixpence."
+description = "A silver shilling."
 
 [items.kitchen_dumb_waiter]
 name = "dumb-waiter"
@@ -231,15 +231,15 @@ location = "cloakroom"
 scenery = true
 description = "A marble washstand with a basin and a cake of Windsor soap."
 on_examine = [
-  { once = true, text = "In the soap-dish, half under the soap, someone had left a sixpence.", effects = ["move:sixpence_cloak:cloakroom"] },
+  { once = true, text = "In the soap-dish, half under the soap, someone had left a shilling.", effects = ["move:sixpence_cloak:cloakroom"] },
 ]
 
 [items.sixpence_cloak]
-name = "sixpence"
-aliases = ["coin", "sixpenny bit"]
+name = "shilling"
+aliases = ["coin", "shilling"]
 location = "nowhere"
 coin = true
-description = "A silver sixpence, a little soapy."
+description = "A silver shilling, a little soapy."
 
 [items.coats]
 name = "coats"
@@ -264,15 +264,15 @@ location = "drawing_room"
 scenery = true
 description = "A tapestry-covered stool whose seat lifted to hold music."
 on_examine = [
-  { once = true, text = "Lifting the seat, I found the stool full of loose music, and on top of it a sixpence.", effects = ["move:sixpence_piano:drawing_room"] },
+  { once = true, text = "Lifting the seat, I found the stool full of loose music, and on top of it a shilling.", effects = ["move:sixpence_piano:drawing_room"] },
 ]
 
 [items.sixpence_piano]
-name = "sixpence"
-aliases = ["coin", "sixpenny bit"]
+name = "shilling"
+aliases = ["coin", "shilling"]
 location = "nowhere"
 coin = true
-description = "A silver sixpence."
+description = "A silver shilling."
 
 [items.tea_things]
 name = "tea-things"
@@ -296,15 +296,15 @@ location = "dressing_room"
 scenery = true
 description = "Silver-backed brushes, a tray of studs and links, a bottle of bay rum."
 on_examine = [
-  { once = true, text = "Among the studs in the tray lay a sixpence.", effects = ["move:sixpence_dressing:dressing_room"] },
+  { once = true, text = "Among the studs in the tray lay a shilling.", effects = ["move:sixpence_dressing:dressing_room"] },
 ]
 
 [items.sixpence_dressing]
-name = "sixpence"
-aliases = ["coin", "sixpenny bit"]
+name = "shilling"
+aliases = ["coin", "shilling"]
 location = "nowhere"
 coin = true
-description = "A silver sixpence."
+description = "A silver shilling."
 
 [items.dressing_bell]
 name = "bell-pull"
@@ -393,11 +393,11 @@ scenery = true
 description = "A plain door, propped open with a wedge, through which the dishes go."
 
 [items.sixpence_stair]
-name = "sixpence"
-aliases = ["coin", "sixpenny bit"]
+name = "shilling"
+aliases = ["coin", "shilling"]
 location = "back_stair_second"
 coin = true
-description = "A silver sixpence, dropped on the stair."
+description = "A silver shilling, dropped on the stair."
 
 [items.cigar_end]
 name = "cigar-end"
@@ -430,15 +430,15 @@ location = "servants_hall"
 scenery = true
 description = "The remains of the servants' supper: cold mutton, bread and cheese, a jug of beer. There were places for eight."
 on_examine = [
-  { once = true, text = "Under the bench, among the crumbs, lay a sixpence.", effects = ["move:sixpence_hall_below:servants_hall"] },
+  { once = true, text = "Under the bench, among the crumbs, lay a shilling.", effects = ["move:sixpence_hall_below:servants_hall"] },
 ]
 
 [items.sixpence_hall_below]
-name = "sixpence"
-aliases = ["coin", "sixpenny bit"]
+name = "shilling"
+aliases = ["coin", "shilling"]
 location = "nowhere"
 coin = true
-description = "A silver sixpence."
+description = "A silver shilling."
 
 [items.servants_clock]
 name = "clock"
@@ -485,12 +485,12 @@ location = "kitchen"
 scenery = true
 description = "Copper pans in ranks, scoured till they shone."
 on_examine = [
-  { once = true, text = "Behind a saucepan on the lowest shelf lay a sixpence, the forgotten tip of some tradesman.", effects = ["move:sixpence_kitchen:kitchen"] },
+  { once = true, text = "Behind a saucepan on the lowest shelf lay a shilling, the forgotten tip of some tradesman.", effects = ["move:sixpence_kitchen:kitchen"] },
 ]
 
 [items.sixpence_kitchen]
-name = "sixpence"
-aliases = ["coin", "sixpenny bit"]
+name = "shilling"
+aliases = ["coin", "shilling"]
 location = "nowhere"
 coin = true
-description = "A silver sixpence."
+description = "A silver shilling."

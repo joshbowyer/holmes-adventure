@@ -7,15 +7,15 @@ location = "street"
 scenery = true
 container = true
 description = "An iron grating at the foot of the lamp-post, over a dark area below."
-details = [ { when = "loc:coin_street:grating", text = "Caught on the bars, just out of the reach of the passing boots, a sovereign glinted." } ]
+details = [ { when = "loc:coin_street:grating", text = "Caught on the bars, just out of the reach of the passing boots, a shilling glinted." } ]
 
 [items.coin_street]
-name = "sovereign"
-aliases = ["coin", "gold coin", "sovereign"]
+name = "shilling"
+aliases = ["coin", "gold coin", "shilling"]
 location = "grating"
 coin = true
-description = "A gold sovereign."
-take_text = "I fished the sovereign off the grating with two fingers."
+description = "A silver shilling."
+take_text = "I fished the shilling off the grating with two fingers."
 
 # ================================================================ the vestibule
 
@@ -58,15 +58,15 @@ scenery = true
 container = true
 clue = "captain_coat"
 description = "Rows of numbered pegs, nearly all empty now. On No. 14 hung a heavy blue greatcoat with brass buttons, an old naval officer's coat, uncollected."
-details = [ { when = "loc:coin_cloak:pegs", text = "On the floor under the pegs, where it had rolled from somebody's pocket, lay a sovereign." } ]
+details = [ { when = "loc:coin_cloak:pegs", text = "On the floor under the pegs, where it had rolled from somebody's pocket, lay a shilling." } ]
 
 [items.coin_cloak]
-name = "sovereign"
-aliases = ["coin", "gold coin", "sovereign"]
+name = "shilling"
+aliases = ["coin", "gold coin", "shilling"]
 location = "pegs"
 coin = true
-description = "A gold sovereign."
-take_text = "I took the sovereign."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 # ================================================================ the office
 
@@ -78,15 +78,15 @@ scenery = true
 container = true
 clue = "writ"
 description = "A desk buried in papers: bills, contracts with painters and carpenters, letters from shareholders. On top lay a writ of the High Court, served on Saturday night, for £1,400 owed to a firm of canvas-makers."
-details = [ { when = "loc:coin_office:desk", text = "Among the papers was a sovereign, which Mr Fairbrass would not miss." } ]
+details = [ { when = "loc:coin_office:desk", text = "Among the papers was a shilling, which Mr Fairbrass would not miss." } ]
 
 [items.coin_office]
-name = "sovereign"
-aliases = ["coin", "gold coin", "sovereign"]
+name = "shilling"
+aliases = ["coin", "gold coin", "shilling"]
 location = "desk"
 coin = true
-description = "A gold sovereign."
-take_text = "I took the sovereign."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 [items.old_bills]
 name = "playbills"
@@ -128,15 +128,15 @@ location = "velarium"
 scenery = true
 container = true
 description = "Six limelights on swivels, each pointing through a slit in the canopy at the painted forts, with their bags of gas behind them."
-details = [ { when = "loc:coin_lime:limes", text = "On the ledge behind the third lime lay a sovereign." } ]
+details = [ { when = "loc:coin_lime:limes", text = "On the ledge behind the third lime lay a shilling." } ]
 
 [items.coin_lime]
-name = "sovereign"
-aliases = ["coin", "gold coin", "sovereign"]
+name = "shilling"
+aliases = ["coin", "gold coin", "shilling"]
 location = "limes"
 coin = true
-description = "A gold sovereign."
-take_text = "I took the sovereign."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 # ================================================================ the machinery room
 
@@ -164,15 +164,15 @@ location = "machinery"
 scenery = true
 container = true
 description = "Great leather bellows worked by a treadle, to blow puffs of coloured smoke up through pipes into the false foreground at the night effect."
-details = [ { when = "loc:coin_bellows:bellows", text = "Under the treadle lay a sovereign." } ]
+details = [ { when = "loc:coin_bellows:bellows", text = "Under the treadle lay a shilling." } ]
 
 [items.coin_bellows]
-name = "sovereign"
-aliases = ["coin", "gold coin", "sovereign"]
+name = "shilling"
+aliases = ["coin", "gold coin", "shilling"]
 location = "bellows"
 coin = true
-description = "A gold sovereign."
-take_text = "I took the sovereign."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 [items.ladder]
 name = "iron ladder"
@@ -241,15 +241,15 @@ scenery = true
 container = true
 clue = "blood_bulwark"
 description = "A real ship's boat, stove in, drawn up on its side against the bulwark of the platform, directly under the brass mark on the rail above. Behind it, between its gunwale and the bulwark, was a hollow where a man could crouch unseen. The planks of the bulwark there were splashed with blood on the outer face, from the rail down; and the gunwale of the boat was spotted with it."
-details = [ { when = "loc:coin_boat:boat", text = "In the bilge of the boat lay a sovereign." } ]
+details = [ { when = "loc:coin_boat:boat", text = "In the bilge of the boat lay a shilling." } ]
 
 [items.coin_boat]
-name = "sovereign"
-aliases = ["coin", "gold coin", "sovereign"]
+name = "shilling"
+aliases = ["coin", "gold coin", "shilling"]
 location = "boat"
 coin = true
-description = "A gold sovereign, sandy."
-take_text = "I took the sovereign."
+description = "A silver shilling, sandy."
+take_text = "I took the shilling."
 
 [items.sand]
 name = "sand"
@@ -285,15 +285,15 @@ location = "ring_passage"
 scenery = true
 container = true
 description = "The back of the great canvas, grey linen stiff with size, its seams sewn with twine, and not a hole in it anywhere that I could find."
-details = [ { when = "loc:coin_ring:canvas_back", text = "On the floor at the foot of a seam lay a sovereign." } ]
+details = [ { when = "loc:coin_ring:canvas_back", text = "On the floor at the foot of a seam lay a shilling." } ]
 
 [items.coin_ring]
-name = "sovereign"
-aliases = ["coin", "gold coin", "sovereign"]
+name = "shilling"
+aliases = ["coin", "gold coin", "shilling"]
 location = "canvas_back"
 coin = true
-description = "A gold sovereign."
-take_text = "I took the sovereign."
+description = "A silver shilling."
+take_text = "I took the shilling."
 
 [items.paint_table]
 name = "paint table"
@@ -302,15 +302,15 @@ location = "loft"
 scenery = true
 container = true
 description = "Paint pots, brushes in jars, and a rack of palette knives, every slot of it filled. The knives were thin and flat and blunt, for laying on paint."
-details = [ { when = "loc:coin_loft:paint_table", text = "In a jar of brushes, of all places, lay a sovereign." } ]
+details = [ { when = "loc:coin_loft:paint_table", text = "In a jar of brushes, of all places, lay a shilling." } ]
 
 [items.coin_loft]
-name = "sovereign"
-aliases = ["coin", "gold coin", "sovereign"]
+name = "shilling"
+aliases = ["coin", "gold coin", "shilling"]
 location = "paint_table"
 coin = true
-description = "A gold sovereign, a little blue with paint."
-take_text = "I took the sovereign."
+description = "A silver shilling, a little blue with paint."
+take_text = "I took the shilling."
 
 [items.sketches]
 name = "sketches"

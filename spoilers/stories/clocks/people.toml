@@ -25,8 +25,8 @@ aliases = ["board", "arrange", "events", "order", "last night"]
 text = '''"TIMELINE will show you the events you have fixed, and ARRANGE will set them in an order, earliest first: ARRANGE BAC, and so on. You may change it as often as you please. But one thing, Watson." He held up a long finger. "One clock. Turn every time into the same time before you arrange anything, or you will be arranging the clocks and not the evening."'''
 
 [[characters.holmes.topics.coins]]
-aliases = ["halfpence", "halfpenny", "coin", "coins", "hint", "hints", "help"]
-text = '''"A halfpenny a time," said Holmes, "and cheap at the price. The town is full of them; Devonshire drovers are careless men."'''
+aliases = ["coppers", "copper", "coin", "coins", "hint", "hints", "help"]
+text = '''"A copper a time," said Holmes, "and cheap at the price. The town is full of them; Devonshire drovers are careless men."'''
 
 # ================================================================ the station
 

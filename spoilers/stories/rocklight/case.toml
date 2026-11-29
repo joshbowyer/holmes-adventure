@@ -4,11 +4,11 @@ title = "The Rock Light"
 year = 1882
 order = 120
 start = "landing"
-coin_name = "half-sovereign"
-coin_plural = "half-sovereigns"
-hint_intro = "I gave Holmes a half-sovereign. He bit it, absently, as a sailor does, and put it away."
+coin_name = "copper"
+coin_plural = "coppers"
+hint_intro = "I gave Holmes a copper. He bit it, absently, as a sailor does, and put it away."
 hint_none = "\"You have heard every man on the rock, Watson, and looked at every stone of it,\" said Holmes. \"ACCUSE, before Daubeny puts the wrong man in irons.\""
-hint_broke = "I had no half-sovereign about me. \"Keepers are careful men, Watson,\" said Holmes, \"but even careful men drop things. Look.\""
+hint_broke = "I had no copper about me. \"Keepers are careful men, Watson,\" said Holmes, \"but even careful men drop things. Look.\""
 wait_turns = 5
 wait_text = "I waited, watching the sea work at the rock."
 intro = """
@@ -18,7 +18,7 @@ It was in the December of 1882, when I had been sharing rooms with Sherlock Holm
 
 Holmes was abominably sea-sick all the way out, and I do not think he regretted a moment of it.
 """
-intro_note = "[You land on the Monk Rock at low water. The tide rules the rock: the West Gully and the Old Stump can be reached only at low water, and at high water the landing is under the sea. STATUS shows the tide; WAIT lets time pass. Half-sovereigns found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[You land on the Monk Rock at low water. The tide rules the rock: the West Gully and the Old Stump can be reached only at low water, and at high water the landing is under the sea. STATUS shows the tide; WAIT lets time pass. Coppers found while exploring buy hints from Holmes with HINT.]"
 counters = { tide = 0, tide_left = 20 }
 
 every_turn = [
@@ -690,20 +690,20 @@ text = """
 
 [test]
 walkthrough = [
-  "n", "w", "examine pools", "take rammer", "examine rammer", "take half-sovereign", "e",
-  "e", "examine piles", "take half-sovereign", "w",
+  "n", "w", "examine pools", "take rammer", "examine rammer", "take copper", "e",
+  "e", "examine piles", "take copper", "w",
   "talk to daubeny", "ask daubeny about how they found him", "ask daubeny about the light",
-  "examine rain-water tank", "take half-sovereign", "examine bronze ladder",
+  "examine rain-water tank", "take copper", "examine bronze ladder",
   "s", "talk to coxswain", "ask pugh about the weather", "ask pugh about the casks",
-  "examine casks", "examine end cask", "examine derrick", "take half-sovereign", "n",
+  "examine casks", "examine end cask", "examine derrick", "take copper", "n",
   "up", "examine store cupboard", "examine water tanks",
-  "up", "examine oil cisterns", "take two cans of oil", "examine cans", "examine measures", "take half-sovereign",
+  "up", "examine oil cisterns", "take two cans of oil", "examine cans", "examine measures", "take copper",
   "up", "talk to holmes", "ask holmes about the case", "ask holmes about the light",
   "talk to young keeper", "ask spargo about sunday night", "ask spargo about the bottle",
-  "ask spargo about my knife", "examine round table", "examine dresser", "take half-sovereign",
+  "ask spargo about my knife", "examine round table", "examine dresser", "take copper",
   "up", "examine ensign", "talk to bevan", "ask bevan about my watch",
   "ask bevan about mr griffiths", "examine lockers",
-  "up", "examine station journal", "examine medicine chest", "take half-sovereign", "examine signal flags",
+  "up", "examine station journal", "examine medicine chest", "take copper", "examine signal flags",
   "up", "examine clockwork", "examine pencil on a string", "examine floor", "examine bucket", "take wash-leather", "examine lens",
   "w", "examine rail", "take clasp-knife", "examine clasp-knife", "examine tool chest", "e",
   "down", "use wash-leather on station journal",
@@ -712,7 +712,7 @@ walkthrough = [
   "ask lathom about my hand", "talk to black-bearded man", "ask treloar about sunday night",
   "ask treloar about griffiths", "ask treloar about the casks", "talk to youth",
   "ask hockin about sunday night", "ask hockin about my tooth", "examine drawing-table",
-  "examine bunks", "take half-sovereign", "examine oilskins", "out",
+  "examine bunks", "take copper", "examine oilskins", "out",
   "show rammer to daubeny", "n", "examine racks", "take store book", "examine store book", "s",
   "show store book to daubeny",
   "s", "examine end cask", "take slab", "examine slab", "show cans to pugh", "n",

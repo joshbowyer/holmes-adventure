@@ -14,15 +14,15 @@ location = "hall"
 scenery = true
 container = true
 description = "A bentwood hat-stand with an umbrella stand at its foot."
-details = [ { when = "loc:coin_hall:hat_stand", text = "In the drip-tray of the umbrella stand, among the rust, lay a double florin." } ]
+details = [ { when = "loc:coin_hall:hat_stand", text = "In the drip-tray of the umbrella stand, among the rust, lay a sixpence." } ]
 
 [items.coin_hall]
-name = "double florin"
-aliases = ["coin", "florin", "double florin", "four shillings"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence", "tanner"]
 location = "hat_stand"
 coin = true
-description = "A double florin, four shillings in silver: one of the new Jubilee coins nobody can tell from a crown."
-take_text = "I took the double florin."
+description = "A silver sixpence."
+take_text = "I took the sixpence."
 
 # ================================================================ Mr Pardew's sitting-room
 
@@ -204,15 +204,15 @@ location = "kitchen"
 scenery = true
 container = true
 description = "A deal dresser of willow-pattern plates."
-details = [ { when = "loc:coin_kitchen:dresser", text = "Behind the gravy-boat on the second shelf lay a double florin." } ]
+details = [ { when = "loc:coin_kitchen:dresser", text = "Behind the gravy-boat on the second shelf lay a sixpence." } ]
 
 [items.coin_kitchen]
-name = "double florin"
-aliases = ["coin", "florin", "double florin", "four shillings"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence", "tanner"]
 location = "dresser"
 coin = true
-description = "A double florin."
-take_text = "I took the double florin."
+description = "A sixpence."
+take_text = "I took the sixpence."
 
 [items.parlour]
 name = "parlour"
@@ -236,15 +236,15 @@ location = "cellar"
 scenery = true
 container = true
 description = "A heap of coal under the round iron plate of the coal-hole, and coal-dust thick over the whole floor."
-details = [ { when = "loc:coin_cellar:coal_heap", text = "At the edge of the heap, where a coalman's pocket had emptied itself, a double florin showed black and silver." } ]
+details = [ { when = "loc:coin_cellar:coal_heap", text = "At the edge of the heap, where a coalman's pocket had emptied itself, a sixpence showed black and silver." } ]
 
 [items.coin_cellar]
-name = "double florin"
-aliases = ["coin", "florin", "double florin", "four shillings"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence", "tanner"]
 location = "coal_heap"
 coin = true
-description = "A double florin, grimy with coal-dust."
-take_text = "I took the double florin and wiped it."
+description = "A sixpence, grimy with coal-dust."
+take_text = "I took the sixpence and wiped it."
 
 [items.area_door]
 name = "kitchen door"
@@ -321,15 +321,15 @@ location = "divan"
 scenery = true
 container = true
 description = "Red plush settees along the walls, worn shiny by forty years of chess players."
-details = [ { when = "loc:coin_divan:settees", text = "Down the back of one, among the cigar ash, was a double florin." } ]
+details = [ { when = "loc:coin_divan:settees", text = "Down the back of one, among the cigar ash, was a sixpence." } ]
 
 [items.coin_divan]
-name = "double florin"
-aliases = ["coin", "florin", "double florin", "four shillings"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence", "tanner"]
 location = "settees"
 coin = true
-description = "A double florin."
-take_text = "I took the double florin."
+description = "A sixpence."
+take_text = "I took the sixpence."
 
 [items.card_a]
 name = "card of letters"
@@ -349,15 +349,15 @@ location = "chess_room"
 scenery = true
 container = true
 description = "A dozen boards on green baize tables, each with a drawer for the men."
-details = [ { when = "loc:coin_chess:green_tables", text = "In one drawer, among the spare pawns, was a double florin: some loser's stake, never paid." } ]
+details = [ { when = "loc:coin_chess:green_tables", text = "In one drawer, among the spare pawns, was a sixpence: some loser's stake, never paid." } ]
 
 [items.coin_chess]
-name = "double florin"
-aliases = ["coin", "florin", "double florin", "four shillings"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence", "tanner"]
 location = "green_tables"
 coin = true
-description = "A double florin."
-take_text = "I took the double florin."
+description = "A sixpence."
+take_text = "I took the sixpence."
 
 # ================================================================ Fleet Street
 
@@ -375,15 +375,15 @@ location = "editor"
 scenery = true
 container = true
 description = "A waste-paper basket overflowing with rejected verse."
-details = [ { when = "loc:coin_office:wpb", text = "At the bottom of it, under the verse, lay a double florin." } ]
+details = [ { when = "loc:coin_office:wpb", text = "At the bottom of it, under the verse, lay a sixpence." } ]
 
 [items.coin_office]
-name = "double florin"
-aliases = ["coin", "florin", "double florin", "four shillings"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence", "tanner"]
 location = "wpb"
 coin = true
-description = "A double florin."
-take_text = "I took the double florin."
+description = "A sixpence."
+take_text = "I took the sixpence."
 
 [items.type_case]
 name = "chess type"
@@ -399,15 +399,15 @@ location = "composing"
 scenery = true
 container = true
 description = "The hell-box, where broken and worn type is thrown to be melted down."
-details = [ { when = "loc:coin_press:hellbox", text = "Among the broken letters was a double florin, gone to hell with the rest." } ]
+details = [ { when = "loc:coin_press:hellbox", text = "Among the broken letters was a sixpence, gone to hell with the rest." } ]
 
 [items.coin_press]
-name = "double florin"
-aliases = ["coin", "florin", "double florin", "four shillings"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence", "tanner"]
 location = "hellbox"
 coin = true
-description = "A double florin, slightly inky."
-take_text = "I fished out the double florin."
+description = "A sixpence, slightly inky."
+take_text = "I fished out the sixpence."
 
 [items.proof]
 name = "proof"
@@ -425,15 +425,15 @@ location = "kensington"
 scenery = true
 container = true
 description = "A wet iron bench under the plane-trees."
-details = [ { when = "loc:coin_square:square_bench", text = "Under it, in the dead leaves, lay a double florin." } ]
+details = [ { when = "loc:coin_square:square_bench", text = "Under it, in the dead leaves, lay a sixpence." } ]
 
 [items.coin_square]
-name = "double florin"
-aliases = ["coin", "florin", "double florin", "four shillings"]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence", "tanner"]
 location = "square_bench"
 coin = true
-description = "A double florin."
-take_text = "I took the double florin."
+description = "A sixpence."
+take_text = "I took the sixpence."
 
 [items.porcelain]
 name = "porcelain"

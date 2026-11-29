@@ -10,7 +10,7 @@ unknown_topic = '''"That is your part of the business, Watson," said Holmes, wit
 unknown_show = '''Holmes glanced at it. "Yes. Now read your tapes again with that in mind."'''
 
 [[characters.holmes.greeting]]
-text = '''"Ah, Watson." Holmes straightened his back. "Trevail has his man, you know: a London speculator with a motive like a church steeple and mud on his boots. He may be right. But a man was killed here on Wednesday evening, and the wire from this room went on talking for two hours after the surgeon says he died, and that interests me a great deal more than the Inspector's steeple. This machine writes down everything that passes on the line. You and I must learn to read it. Ask me about the case, or about the tape and how to read it, or about fists; and I have no small change, so you must find your own farthings for my opinions."'''
+text = '''"Ah, Watson." Holmes straightened his back. "Trevail has his man, you know: a London speculator with a motive like a church steeple and mud on his boots. He may be right. But a man was killed here on Wednesday evening, and the wire from this room went on talking for two hours after the surgeon says he died, and that interests me a great deal more than the Inspector's steeple. This machine writes down everything that passes on the line. You and I must learn to read it. Ask me about the case, or about the tape and how to read it, or about fists; and I have no small change, so you must find your own coppers for my opinions."'''
 
 [[characters.holmes.topics.case]]
 aliases = ["murder", "pascoe", "man", "inspector", "trevail", "speculator", "steeple", "talking", "surgeon"]
@@ -25,8 +25,8 @@ aliases = ["fist", "hand", "hands", "sender", "senders", "attribute", "who sent"
 text = '''"A telegraphist's fist, Watson, is his hand on the key, and it is as much his own as his handwriting. One man makes his dashes long, another clips them; one leaves a wide gap between his letters and another runs them together; and most have some little fault of their own that they would swear they never commit. Lay a passage beside a sample of a known man's sending, and compare them mark by mark. When you are sure who sent a passage, ATTRIBUTE it TO him. I shall want every passage on that roll accounted for before I hear your conclusions."'''
 
 [[characters.holmes.topics.farthings]]
-aliases = ["farthing", "coins", "coin", "hint", "hints", "help", "change", "small change"]
-text = '''"A farthing a time," said Holmes. "It is the smallest coin of the realm, and I shall give you the smallest opinion that will serve."'''
+aliases = ["coppers", "copper", "coins", "coin", "hint", "hints", "help", "change", "small change"]
+text = '''"A copper a time," said Holmes. "It is the humblest coin in my pocket, and I shall give you the humblest opinion that will serve."'''
 
 # ================================================================ the station
 

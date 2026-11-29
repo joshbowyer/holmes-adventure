@@ -4,11 +4,11 @@ title = "The Ice Wells of Battlebridge Basin"
 year = 1883
 order = 90
 start = "road"
-coin_name = "half-crown"
-coin_plural = "half-crowns"
-hint_intro = "I gave Holmes a half-crown. He spun it on his thumb-nail, caught it, and put it away."
+coin_name = "copper"
+coin_plural = "coppers"
+hint_intro = "I gave Holmes a copper. He spun it on his thumb-nail, caught it, and put it away."
 hint_none = "\"You have weighed it all, Watson,\" said Holmes. \"Now strike the balance. ACCUSE, when you are ready.\""
-hint_broke = "I had no half-crown about me. \"Carters drop their money in the oddest places,\" said Holmes. \"Look.\""
+hint_broke = "I had no copper about me. \"Carters drop their money in the oddest places,\" said Holmes. \"Look.\""
 intro = """
 The August of 1883 was the hottest that London had known for years. The pitch boiled in the roadways, the horses dropped in the shafts, and every fishmonger, confectioner and hotel-keeper in the town was crying out for ice; and it was on the hottest afternoon of all, a Thursday, that a note came round to Baker Street from Inspector Athelney Jones.
 
@@ -16,7 +16,7 @@ The August of 1883 was the hottest that London had known for years. The pitch bo
 
 "Jones always has his own ideas," said Holmes, reaching for his hat, "and they always want company. Come, Watson. There is one place in London today, at least, where it will be cool."
 """
-intro_note = "[Rusca's yard lies north of New Wharf Road; the dead man's lodgings are along the Caledonian Road, to the east. The Old Well is dark: take a lamp from the well-house. Half-crowns found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[Rusca's yard lies north of New Wharf Road; the dead man's lodgings are along the Caledonian Road, to the east. The Old Well is dark: take a lamp from the well-house. Coppers found while exploring buy hints from Holmes with HINT.]"
 
 [verbs]
 lift = ["lift", "raise", "unbar"]
@@ -658,12 +658,12 @@ text = """
 [test]
 walkthrough = [
   "n", "talk to holmes", "ask holmes about the yard", "ask holmes about the case",
-  "examine weighbridge", "examine horse-trough", "take half-crown",
+  "examine weighbridge", "examine horse-trough", "take copper",
   "w", "talk to sutch", "ask sutch about saturday", "ask sutch about the book", "ask sutch about the chalk",
   "examine weigh book", "examine chalk marks", "e",
   "e", "talk to rennie", "ask rennie about saturday night", "ask rennie about monday morning",
-  "examine manger", "take half-crown", "w",
-  "se", "examine carts", "take half-crown", "examine no. 7", "nw",
+  "examine manger", "take copper", "w",
+  "se", "examine carts", "take copper", "examine no. 7", "nw",
   "nw", "talk to lamb", "ask lamb about saturday", "ask lamb about monday", "ask lamb about the keys",
   "examine safe", "examine board of keys", "examine shelf", "examine round book", "examine pay sheet",
   "up", "talk to gilsland", "ask gilsland about saturday", "ask gilsland about monday", "ask gilsland about the business",
@@ -672,19 +672,19 @@ walkthrough = [
   "examine sheet", "take scrap", "examine scrap", "examine crane", "examine kerb", "examine loading door",
   "examine foreman's desk", "examine well book", "examine wastage book", "take well-lamp",
   "down", "talk to gammage", "ask gammage about this morning", "ask gammage about monday",
-  "examine pit", "examine sawdust", "take half-crown", "examine ice", "up",
-  "up", "examine straw", "take half-crown", "down",
+  "examine pit", "examine sawdust", "take copper", "examine ice", "up",
+  "up", "examine straw", "take copper", "down",
   "w", "talk to wragg", "ask wragg about saturday", "ask wragg about the wells", "ask wragg about the melt",
   "ask wragg about mr tilley", "examine bins", "examine stores cupboard", "examine stores book",
-  "down", "examine grating", "take ice-hook", "examine ice-hook", "take half-crown", "up", "e", "s",
+  "down", "examine grating", "take ice-hook", "examine ice-hook", "take copper", "up", "e", "s",
   "ne", "talk to toller", "ask toller about saturday", "ask toller about the ice", "ask toller about mr tilley",
   "examine hand-crane", "examine loading door", "examine basin",
-  "down", "examine hold", "take half-crown", "in", "talk to mrs toller", "ask mrs toller about saturday",
+  "down", "examine hold", "take copper", "in", "talk to mrs toller", "ask mrs toller about saturday",
   "examine roses", "out", "up", "sw",
   "s", "e", "examine card", "e", "talk to mrs gorringe", "ask mrs gorringe about mr tilley",
   "ask mrs gorringe about saturday", "up", "examine table", "take copybook", "examine copybook", "down", "w",
   "n", "talk to ruddle", "ask ruddle about saturday", "ask ruddle about toller", "examine slate",
-  "examine settle", "take half-crown", "talk to bassett", "ask bassett about saturday", "ask bassett about my cart",
+  "examine settle", "take copper", "talk to bassett", "ask bassett about saturday", "ask bassett about my cart",
   "ask bassett about mr tilley", "show ice-hook to bassett", "show copybook to bassett", "s", "w",
   "n", "ne", "show copybook to toller", "sw",
   "hint", "y", "hint", "y", "hint", "y",

@@ -4,11 +4,11 @@ title = "The Two Clocks of Hatherleigh"
 year = 1881
 order = 30
 start = "platform"
-coin_name = "halfpenny"
-coin_plural = "halfpence"
-hint_intro = "I laid a halfpenny on the arm of Holmes's chair. He took it up without looking at it, spun it once, and put it in his waistcoat pocket."
+coin_name = "copper"
+coin_plural = "coppers"
+hint_intro = "I laid a copper on the arm of Holmes's chair. He took it up without looking at it, spun it once, and put it in his waistcoat pocket."
 hint_none = "\"You have everything, Watson,\" said Holmes. \"Set it in order on the TIMELINE, and then ACCUSE.\""
-hint_broke = "I had not a halfpenny about me. \"Then go and find one,\" said Holmes. \"This is a market town; they lie about like leaves.\""
+hint_broke = "I had not a copper about me. \"Then go and find one,\" said Holmes. \"This is a market town; they lie about like leaves.\""
 counters = { walk = 0, round = 0 }
 intro = """
 It was in the October of 1881, when I had shared rooms with Sherlock Holmes for less than a year and was still very far from understanding him, that a telegram reached Baker Street from a little market town on the edge of Dartmoor:
@@ -23,7 +23,7 @@ We went down by the night mail and the early branch train, and came into Hatherl
 
 He went off up the hill behind the omnibus, and left me on the platform.
 """
-intro_note = "[Every witness in this case tells time by some clock or other. TIMELINE shows the events you have fixed to a time; ARRANGE puts them in order. Halfpence found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[Every witness in this case tells time by some clock or other. TIMELINE shows the events you have fixed to a time; ARRANGE puts them in order. Coppers found while exploring buy hints from Holmes with HINT.]"
 
 # ================================================================ clues
 
@@ -518,15 +518,15 @@ untimed = [
 ]
 walkthrough = [
   "talk to pook", "ask pook about the shot", "ask pook about the train", "examine station clock",
-  "examine fire buckets", "take halfpenny", "examine watch",
+  "examine fire buckets", "take copper", "examine watch",
   "in", "talk to kingdon", "ask kingdon about the clocks", "ask kingdon about the trains",
   "examine bradshaw", "examine printed card", "examine telegraph", "out",
-  "n", "examine church clock", "n", "examine hurdles", "take halfpenny", "examine brass plate",
+  "n", "examine church clock", "n", "examine hurdles", "take copper", "examine brass plate",
   "e", "talk to vosper", "ask vosper about luxton", "ask vosper about the clock",
-  "ask vosper about the market", "examine inn clock", "examine settle", "take halfpenny",
+  "ask vosper about the market", "examine inn clock", "examine settle", "take copper",
   "talk to luxton", "ask luxton about the mare", "ask luxton about the key",
   "e", "talk to huxtable", "ask huxtable about the mare", "examine grey mare", "examine horse-trough",
-  "take halfpenny", "w",
+  "take copper", "w",
   "up", "talk to holmes", "ask holmes about the clocks", "ask holmes about the timeline", "down",
   "w", "n", "talk to mrs bickle", "ask mrs bickle about last night", "ask mrs bickle about mr edward",
   "ask mrs bickle about the master", "examine long-case clock",
@@ -534,47 +534,47 @@ walkthrough = [
   "examine body", "examine hole", "open desk", "examine pistol", "take diary", "examine diary",
   "take draft notice", "examine draft notice", "show diary to sergeant", "e",
   "e", "talk to edward", "ask edward about last night", "ask edward about money", "w",
-  "n", "examine garden door", "examine boot-scraper", "take halfpenny", "examine oak gate",
+  "n", "examine garden door", "examine boot-scraper", "take copper", "examine oak gate",
   "n", "examine path", "talk to medland", "ask medland about the tower", "ask medland about the gates",
-  "ask medland about the keys", "examine table tombs", "take halfpenny",
+  "ask medland about the keys", "examine table tombs", "take copper",
   "e", "e", "talk to lethbridge", "ask lethbridge about last night",
   "ask lethbridge about the appointment", "ask lethbridge about the school clock", "examine chess-board",
   "out", "in", "examine school clock", "open desk", "take minute book", "examine minute book",
   "out", "w", "in", "examine notice-board", "w", "talk to squance", "ask squance about last night",
   "ask squance about the church clock", "ask squance about the school clock", "ask squance about the vestry",
-  "up", "examine clock", "examine iron frame", "take halfpenny", "examine louvres", "d", "e", "out",
+  "up", "examine clock", "examine iron frame", "take copper", "examine louvres", "d", "e", "out",
   "se", "w", "talk to pring", "ask pring about last night", "ask pring about the bank clock",
   "examine bank clock", "open drawer", "examine revolver", "ask pring about the revolver",
   "ask pring about the market trust",
   "in", "talk to vodden", "ask vodden about last night", "ask vodden about the trust",
   "show draft notice to vodden", "out", "out",
-  "ne", "examine gutter", "take halfpenny", "n",
+  "ne", "examine gutter", "take copper", "n",
   "timeline", "arrange FJHGBCADIE", "notebook",
   "accuse", "", "5", "3", "2", "4", "y",
 ]
 wrong_path = [
-  "talk to pook", "ask pook about the shot", "ask pook about the train", "examine station clock", "examine fire buckets", "take halfpenny",
+  "talk to pook", "ask pook about the shot", "ask pook about the train", "examine station clock", "examine fire buckets", "take copper",
   "examine watch", "in", "talk to kingdon", "ask kingdon about the clocks", "ask kingdon about the trains", "examine bradshaw",
   "examine printed card", "examine telegraph", "out", "n", "examine church clock", "n",
-  "examine hurdles", "take halfpenny", "examine brass plate", "e", "talk to vosper", "ask vosper about luxton",
-  "ask vosper about the clock", "ask vosper about the market", "examine inn clock", "examine settle", "take halfpenny", "talk to luxton",
+  "examine hurdles", "take copper", "examine brass plate", "e", "talk to vosper", "ask vosper about luxton",
+  "ask vosper about the clock", "ask vosper about the market", "examine inn clock", "examine settle", "take copper", "talk to luxton",
   "ask luxton about the mare", "ask luxton about the key", "e", "talk to huxtable", "ask huxtable about the mare", "examine grey mare",
-  "examine horse-trough", "take halfpenny", "w", "up", "talk to holmes", "ask holmes about the clocks",
+  "examine horse-trough", "take copper", "w", "up", "talk to holmes", "ask holmes about the clocks",
   "ask holmes about the timeline", "down", "w", "n", "talk to mrs bickle", "ask mrs bickle about last night",
   "ask mrs bickle about mr edward", "ask mrs bickle about the master", "examine long-case clock", "w", "talk to sergeant", "ask sergeant about the ball",
   "ask sergeant about the alibi", "examine body", "examine hole", "open desk", "examine pistol", "take diary",
   "examine diary", "take draft notice", "examine draft notice", "show diary to sergeant", "e", "e",
   "talk to edward", "ask edward about last night", "ask edward about money", "w", "n", "examine garden door",
-  "examine boot-scraper", "take halfpenny", "examine oak gate", "n", "examine path", "talk to medland",
-  "ask medland about the tower", "ask medland about the gates", "ask medland about the keys", "examine table tombs", "take halfpenny", "e",
+  "examine boot-scraper", "take copper", "examine oak gate", "n", "examine path", "talk to medland",
+  "ask medland about the tower", "ask medland about the gates", "ask medland about the keys", "examine table tombs", "take copper", "e",
   "e", "talk to lethbridge", "ask lethbridge about last night", "ask lethbridge about the appointment", "ask lethbridge about the school clock", "examine chess-board",
   "out", "in", "examine school clock", "open desk", "take minute book", "examine minute book",
   "out", "w", "in", "examine notice-board", "w", "talk to squance",
   "ask squance about last night", "ask squance about the church clock", "ask squance about the school clock", "ask squance about the vestry", "up", "examine clock",
-  "examine iron frame", "take halfpenny", "examine louvres", "d", "e", "out",
+  "examine iron frame", "take copper", "examine louvres", "d", "e", "out",
   "se", "w", "talk to pring", "ask pring about last night", "ask pring about the bank clock", "examine bank clock",
   "open drawer", "examine revolver", "ask pring about the revolver", "ask pring about the market trust", "in", "talk to vodden",
   "ask vodden about last night", "ask vodden about the trust", "show draft notice to vodden", "out", "out", "ne",
-  "examine gutter", "take halfpenny", "n", "accuse", "ABCDEFGHIJ", "",
+  "examine gutter", "take copper", "n", "accuse", "ABCDEFGHIJ", "",
   "5", "3", "2", "4", "y", "",
 ]

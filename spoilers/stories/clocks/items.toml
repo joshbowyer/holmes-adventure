@@ -28,12 +28,12 @@ description = "A row of red fire buckets on hooks under the eaves, half full of 
 details = [ { when = "loc:coin_station:fire_buckets", text = "Something small and brown lay on the sand in the end bucket." } ]
 
 [items.coin_station]
-name = "halfpenny"
-aliases = ["coin", "ha'penny", "halfpence"]
+name = "copper"
+aliases = ["coin", "copper", "coppers"]
 location = "fire_buckets"
 coin = true
-description = "A halfpenny of the old Queen's head."
-take_text = "I picked the halfpenny off the sand and put it in my pocket."
+description = "A copper of the old Queen's head."
+take_text = "I picked the copper off the sand and put it in my pocket."
 
 [items.bradshaw]
 name = "Bradshaw"
@@ -76,12 +76,12 @@ description = "The hurdles of the market pens, stacked against the pump, and a g
 details = [ { when = "loc:coin_square:pens", text = "Something glinted in the straw at the foot of the stack." } ]
 
 [items.coin_square]
-name = "halfpenny"
-aliases = ["coin", "ha'penny", "halfpence"]
+name = "copper"
+aliases = ["coin", "copper", "coppers"]
 location = "pens"
 coin = true
-description = "A halfpenny, dropped by some drover on market day."
-take_text = "I picked the halfpenny out of the straw and put it in my pocket."
+description = "A copper, dropped by some drover on market day."
+take_text = "I picked the copper out of the straw and put it in my pocket."
 
 [items.brass_plate]
 name = "brass plate"
@@ -100,12 +100,12 @@ description = "A stone gutter choked with sodden leaves."
 details = [ { when = "loc:coin_street:gutter", text = "The edge of a coin showed among the leaves." } ]
 
 [items.coin_street]
-name = "halfpenny"
-aliases = ["coin", "ha'penny", "halfpence"]
+name = "copper"
+aliases = ["coin", "copper", "coppers"]
 location = "gutter"
 coin = true
-description = "A halfpenny, very muddy."
-take_text = "I fished the halfpenny out of the leaves and put it in my pocket."
+description = "A copper, very muddy."
+take_text = "I fished the copper out of the leaves and put it in my pocket."
 
 [items.cottages]
 name = "cottages"
@@ -266,12 +266,12 @@ description = "An iron boot-scraper set in a stone by the step, clogged with gar
 details = [ { when = "loc:coin_garden:scraper", text = "Something round was caught in the clogged earth under the blade." } ]
 
 [items.coin_garden]
-name = "halfpenny"
-aliases = ["coin", "ha'penny", "halfpence"]
+name = "copper"
+aliases = ["coin", "copper", "coppers"]
 location = "scraper"
 coin = true
-description = "A halfpenny, scraped bright along one edge."
-take_text = "I worked the halfpenny out from under the blade and put it in my pocket."
+description = "A copper, scraped bright along one edge."
+take_text = "I worked the copper out from under the blade and put it in my pocket."
 
 [items.oak_gate]
 name = "oak gate"
@@ -307,12 +307,12 @@ description = "Old slate headstones and table tombs, the inscriptions furred ove
 details = [ { when = "loc:coin_churchyard:tombs", text = "On the ledge of the nearest table tomb, as if set there by a child, lay a coin." } ]
 
 [items.coin_churchyard]
-name = "halfpenny"
-aliases = ["coin", "ha'penny", "halfpence"]
+name = "copper"
+aliases = ["coin", "copper", "coppers"]
 location = "tombs"
 coin = true
-description = "A halfpenny, green with the wet."
-take_text = "I took the halfpenny from the tomb, with an apology to its tenant, and put it in my pocket."
+description = "A copper, green with the wet."
+take_text = "I took the copper from the tomb, with an apology to its tenant, and put it in my pocket."
 
 [items.lych_gate]
 name = "lych gate"
@@ -377,12 +377,12 @@ description = "The great iron frame of the clock, bolted to oak beams."
 details = [ { when = "loc:coin_tower:frame", text = "On the flat top of the frame, in the dust, lay a coin." } ]
 
 [items.coin_tower]
-name = "halfpenny"
-aliases = ["coin", "ha'penny", "halfpence"]
+name = "copper"
+aliases = ["coin", "copper", "coppers"]
 location = "frame"
 coin = true
-description = "An old halfpenny, very dusty."
-take_text = "I took the halfpenny from the top of the frame and blew the dust off it."
+description = "An old copper, very dusty."
+take_text = "I took the copper from the top of the frame and blew the dust off it."
 
 [items.louvres]
 name = "louvres"
@@ -411,12 +411,12 @@ description = "A high-backed oak settle by the fire, with a flat cushion on its 
 details = [ { when = "loc:coin_tap:settle", text = "Wedged down the back of the cushion was a coin." } ]
 
 [items.coin_tap]
-name = "halfpenny"
-aliases = ["coin", "ha'penny", "halfpence"]
+name = "copper"
+aliases = ["coin", "copper", "coppers"]
 location = "settle"
 coin = true
-description = "A halfpenny, warm from the fire."
-take_text = "I pulled the halfpenny out from behind the cushion and pocketed it."
+description = "A copper, warm from the fire."
+take_text = "I pulled the copper out from behind the cushion and pocketed it."
 
 [items.bar]
 name = "bar"
@@ -435,12 +435,12 @@ description = "A stone horse-trough under the yard pump, brim-full of clear wate
 details = [ { when = "loc:coin_yard:trough", text = "A coin lay on the bottom, plain to see through the water." } ]
 
 [items.coin_yard]
-name = "halfpenny"
-aliases = ["coin", "ha'penny", "halfpence"]
+name = "copper"
+aliases = ["coin", "copper", "coppers"]
 location = "trough"
 coin = true
-description = "A halfpenny, cold from the trough."
-take_text = "I rolled up my sleeve and took the halfpenny from the bottom of the trough."
+description = "A copper, cold from the trough."
+take_text = "I rolled up my sleeve and took the copper from the bottom of the trough."
 
 [items.mare]
 name = "grey mare"

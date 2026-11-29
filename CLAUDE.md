@@ -113,7 +113,13 @@ must never learn it outside the game.
   2026-11-28: a two-find hint sent them after the find they had); give such finds a step
   each. If something the player will want to find is gone for good, the game says so. Hint commands
   must really work as typed; ASK HIM / ASK HER reach the one person present or the
-  last one spoken to. Secret cheat word `persianslipper` (typed alone, spaces/case ignored) grants one
+  last one spoken to. **Hint coins are only coppers, sixpences or shillings** (user,
+  2026-11-29), by the setting's wealth: coppers where the case is poor (sewers, docks,
+  yards, a lighthouse, a village, a remote station), sixpences for middling places, and
+  shillings among the rich. All cases were converted: coppers for the tutorial (pennies),
+  Bazalgette, Two Clocks, the Fist, the Ainsley, the Ice Wells and the Rock Light;
+  sixpences for the Medium, the Crystal Palace and the Chess Column; shillings for the
+  Bell-Board, the Wax Cylinder, the Sun Prints and the Panorama. Secret cheat word `persianslipper` (typed alone, spaces/case ignored) grants one
   coin of the current case's coinage, free of time; not listed in HELP (user, 2026-11-26).
 - **Gate near-conclusive evidence** (user, 2026-11-28: the Margaret Ainsley's coat,
   findable early, settled the case at once and the rest was "going through the required

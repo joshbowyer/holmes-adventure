@@ -11,7 +11,7 @@ unknown_topic = '''"Go and look, Watson. She will tell you more than I can."'''
 unknown_show = '''Holmes looked at it narrowly. "Yes. And where did you find it?"'''
 
 [[characters.holmes.greeting]]
-text = '''"Here she is, Watson: a ship with her feet out of the water, which is the only time a ship ever tells the truth about herself. Ask me about the case, if you want it shortly, or about the ship, and how to find your way about her; or about florins, when you want my advice and can pay for it."'''
+text = '''"Here she is, Watson: a ship with her feet out of the water, which is the only time a ship ever tells the truth about herself. Ask me about the case, if you want it shortly, or about the ship, and how to find your way about her; or about coppers, when you want my advice and can pay for it."'''
 
 [[characters.holmes.topics.case]]
 aliases = ["the case", "what happened", "fairlie", "murder"]
@@ -23,8 +23,8 @@ text = '''"Up the gangway to her deck, and down the steps to the floor of the do
 effects = ["clue:ship_ways"]
 
 [[characters.holmes.topics.florins]]
-aliases = ["florin", "coins", "coin", "hint", "hints", "help", "advice"]
-text = '''"A florin a time, Watson. Riggers and painters drop their money everywhere; I never saw a ship in dock yet without a few shillings lying about her. HINT, when you want me."'''
+aliases = ["coppers", "copper", "coins", "coin", "hint", "hints", "help", "advice"]
+text = '''"A copper a time, Watson. Riggers and painters drop their money everywhere; I never saw a ship in dock yet without a few coppers lying about her. HINT, when you want me."'''
 
 # ================================================================ Lestrade
 

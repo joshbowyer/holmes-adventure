@@ -4,11 +4,11 @@ title = "The Chess Column"
 year = 1889
 order = 110
 start = "street"
-coin_name = "double florin"
-coin_plural = "double florins"
-hint_intro = "I gave Holmes a double florin. He weighed it in his palm. \"Four shillings,\" said he, \"and the Mint cannot tell it from a crown, which is more than can be said for most of Pardew's solvers.\""
+coin_name = "sixpence"
+coin_plural = "sixpences"
+hint_intro = "I gave Holmes a sixpence. He held it up to the light. \"Sixpence,\" said he, \"which is about what Pardew's problems have been worth this autumn.\""
 hint_none = "\"You have read every problem and heard every witness, Watson,\" said Holmes. \"ACCUSE, when you are ready.\""
-hint_broke = "I had no double florin about me. \"Look under things, Watson,\" said Holmes. \"London is full of dropped silver.\""
+hint_broke = "I had no sixpence about me. \"Look under things, Watson,\" said Holmes. \"London is full of dropped silver.\""
 intro = """
 It was a raw, foggy Monday in November of 1889 when Inspector Gregson's note found us at breakfast.
 
@@ -16,7 +16,7 @@ It was a raw, foggy Monday in November of 1889 when Inspector Gregson's note fou
 
 "Talked about!" said Holmes, reaching for his coat. "I have read it, Watson. For two months that column has printed the worst chess problems in England, week after week, from a man who for twelve years printed some of the best. A good composer does not go bad all at once. Come; I think the fog will lift by the time we reach Bloomsbury."
 """
-intro_note = "[No. 14 is north of Coram Street. A cab from the street will take you to the Strand, Fleet Street or Kensington. Chess problems you find are listed by PROBLEMS and drawn by PROBLEM <letter>; KEYS lays out any cipher keys you find; DECODE <letter> AS <words> tries a reading. Double florins found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[No. 14 is north of Coram Street. A cab from the street will take you to the Strand, Fleet Street or Kensington. Chess problems you find are listed by PROBLEMS and drawn by PROBLEM <letter>; KEYS lays out any cipher keys you find; DECODE <letter> AS <words> tries a reading. Sixpences found while exploring buy hints from Holmes with HINT.]"
 
 # ================================================================ clues
 
@@ -820,7 +820,7 @@ walkthrough = [
   "n", "talk to gregson", "ask gregson about the case", "ask gregson about the doctor",
   "ask gregson about the house", "ask gregson about the visitors",
   "talk to mrs prothero", "ask mrs prothero about saturday night", "ask mrs prothero about his ways",
-  "ask mrs prothero about mr gilchrist", "examine hat-stand", "take double florin",
+  "ask mrs prothero about mr gilchrist", "examine hat-stand", "take sixpence",
   "up", "n", "talk to holmes", "ask holmes about the case", "ask holmes about the column",
   "examine gas bracket", "examine chessboard", "examine writing-desk", "examine medicine bottle",
   "examine scrapbook", "take scrapbook", "examine shelf of books", "examine armchair", "s",
@@ -828,29 +828,29 @@ walkthrough = [
   "up", "talk to gilchrist", "ask gilchrist about saturday", "ask gilchrist about the column",
   "ask gilchrist about the match", "examine magazines", "down", "down",
   "down", "talk to hetty", "ask hetty about saturday night", "ask hetty about the gas",
-  "examine dresser", "take double florin", "examine parlour",
-  "n", "examine meter", "examine coal", "take double florin", "s",
+  "examine dresser", "take sixpence", "examine parlour",
+  "n", "examine meter", "examine coal", "take sixpence", "s",
   "s", "examine dustbin", "take armlet", "examine armlet", "examine kitchen door", "n",
   "show armlet to hetty", "up", "ask gregson about the locker",
   "s", "show armlet to constable",
   "s", "s", "talk to attendant", "ask attendant about saturday", "ask attendant about the card",
   "ask attendant about the match", "ask attendant about his locker", "examine files",
-  "examine lockers", "examine chess set", "examine black king", "examine settees", "take double florin",
+  "examine lockers", "examine chess set", "examine black king", "examine settees", "take sixpence",
   "keys", "problems", "problem a",
   "decode a as name your price", "decode c as i play to win", "decode e as stakes are gone",
   "up", "talk to reisz", "ask reisz about saturday night", "talk to carbury", "ask carbury about saturday",
   "talk to young man", "ask vesey about saturday night", "ask vesey about my book",
-  "examine green tables", "take double florin",
+  "examine green tables", "take sixpence",
   "show scrapbook to reisz", "show scrapbook to carbury",
   "down", "n", "n", "n", "up", "n", "examine shelf of books", "examine amaranth",
   "decode b as meet me friday", "decode d as i cannot come",
   "s", "down", "s", "s", "s", "up", "show scrapbook to vesey",
   "down", "n", "e", "up", "talk to editor", "ask editor about the column",
-  "examine waste-paper basket", "take double florin",
+  "examine waste-paper basket", "take sixpence",
   "e", "talk to grout", "ask grout about the smudge", "take proof", "examine proof",
-  "examine hell-box", "take double florin", "decode f as fifty or i speak",
+  "examine hell-box", "take sixpence", "decode f as fifty or i speak",
   "w", "down", "nw",
-  "w", "examine bench", "take double florin", "n", "talk to mrs mallender",
+  "w", "examine bench", "take sixpence", "n", "talk to mrs mallender",
   "ask mrs mallender about saturday night", "show scrapbook to mrs mallender", "examine porcelain",
   "s", "e", "n", "show proof to gregson",
   "up", "up", "w", "examine grate", "examine felt slippers", "examine chest of drawers",

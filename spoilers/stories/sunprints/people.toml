@@ -11,7 +11,7 @@ unknown_topic = '''"Look at the pictures, Watson," said Holmes. "I have nothing 
 unknown_show = '''Holmes glanced at it. "Yes. And at what hour?"'''
 
 [[characters.holmes.greeting]]
-text = '''"Here we are, Watson: a garden party, a drowned man, and eight photographs, every one of them as sharp as a needle. Ask me about the case, if you want it shortly; or about the garden, and how the place lies; or about crowns, when you want my opinion and can pay for it."'''
+text = '''"Here we are, Watson: a garden party, a drowned man, and eight photographs, every one of them as sharp as a needle. Ask me about the case, if you want it shortly; or about the garden, and how the place lies; or about shillings, when you want my opinion and can pay for it."'''
 
 [[characters.holmes.topics.case]]
 aliases = ["the case", "what happened", "varley", "drowned man"]
@@ -23,8 +23,8 @@ text = '''"The house faces north on the lane; behind it the terrace looks south 
 effects = ["clue:ways"]
 
 [[characters.holmes.topics.crowns]]
-aliases = ["crowns", "crown", "coins", "coin", "hint", "hints", "help", "advice"]
-text = '''"A crown a time, Watson; Jubilee coinage, five shillings, and worth it. There will be a few lying about; garden parties shed money as cedars shed needles. HINT, when you want me."'''
+aliases = ["shillings", "shilling", "coins", "coin", "hint", "hints", "help", "advice"]
+text = '''"A shilling a time, Watson, in the new Jubilee coinage, and worth it. There will be a few lying about; garden parties shed money as cedars shed needles. HINT, when you want me."'''
 
 # ================================================================ MacDonald
 

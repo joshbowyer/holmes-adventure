@@ -11,7 +11,7 @@ unknown_topic = '''"Look, Watson, and weigh," said Holmes. "I can add nothing ye
 unknown_show = '''Holmes turned it over. "Yes. And what does it weigh against?"'''
 
 [[characters.holmes.greeting]]
-text = '''"There you are, Watson. A cashier who ran away with the takings, as everyone said, and has been found at the bottom of his employers' ice. Ask me about the case, if you want it shortly; or about the yard, and how it lies; or about half-crowns, when you want my opinion and can pay for it."'''
+text = '''"There you are, Watson. A cashier who ran away with the takings, as everyone said, and has been found at the bottom of his employers' ice. Ask me about the case, if you want it shortly; or about the yard, and how it lies; or about coppers, when you want my opinion and can pay for it."'''
 
 [[characters.holmes.topics.case]]
 aliases = ["the case", "what happened", "tilley", "murder", "cashier"]
@@ -23,8 +23,8 @@ text = '''"North of us, the well-house, with the two wells under its floor: the 
 effects = ["clue:ice_ways"]
 
 [[characters.holmes.topics.half_crowns]]
-aliases = ["half-crowns", "half-crown", "half crowns", "half crown", "coins", "coin", "hint", "hints", "help", "advice"]
-text = '''"Half a crown a time, Watson. Carters drop their money everywhere, and so do bargees; I never saw a yard yet without some lying about it. HINT, when you want me."'''
+aliases = ["coppers", "copper", "coppers", "copper", "coins", "coin", "hint", "hints", "help", "advice"]
+text = '''"A copper a time, Watson. Carters drop their money everywhere, and so do bargees; I never saw a yard yet without some lying about it. HINT, when you want me."'''
 
 # ================================================================ Athelney Jones
 

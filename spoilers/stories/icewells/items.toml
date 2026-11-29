@@ -37,15 +37,15 @@ location = "raglan"
 scenery = true
 container = true
 description = "A high-backed wooden settle by the grate, with a flattened cushion on it."
-details = [ { when = "loc:coin_raglan:settle", text = "Down between the cushion and the back of the settle, where some customer had lost it, was a half-crown." } ]
+details = [ { when = "loc:coin_raglan:settle", text = "Down between the cushion and the back of the settle, where some customer had lost it, was a copper." } ]
 
 [items.coin_raglan]
-name = "half-crown"
-aliases = ["coin", "half crown", "halfcrown"]
+name = "copper"
+aliases = ["coin", "copper", "halfcrown"]
 location = "settle"
 coin = true
-description = "A half-crown."
-take_text = "I took the half-crown."
+description = "A copper."
+take_text = "I took the copper."
 
 [items.grate]
 name = "grate"
@@ -114,15 +114,15 @@ location = "yard"
 scenery = true
 container = true
 description = "A long stone trough, green inside, kept brimming by a tap."
-details = [ { when = "loc:coin_trough:trough", text = "At the bottom, under the green, something round gleamed: a half-crown, dropped by some carter watering his horse." } ]
+details = [ { when = "loc:coin_trough:trough", text = "At the bottom, under the green, something round gleamed: a copper, dropped by some carter watering his horse." } ]
 
 [items.coin_trough]
-name = "half-crown"
-aliases = ["coin", "half crown", "halfcrown"]
+name = "copper"
+aliases = ["coin", "copper", "halfcrown"]
 location = "trough"
 coin = true
-description = "A half-crown."
-take_text = "I rolled up my cuff and fished out the half-crown."
+description = "A copper."
+take_text = "I rolled up my cuff and fished out the copper."
 
 [items.yard_buildings]
 name = "buildings"
@@ -193,15 +193,15 @@ location = "stables"
 scenery = true
 container = true
 description = "A long wooden manger with hay in it."
-details = [ { when = "loc:coin_manger:manger", text = "Pushed down in the hay at one end, where a horse had nosed it, was a half-crown." } ]
+details = [ { when = "loc:coin_manger:manger", text = "Pushed down in the hay at one end, where a horse had nosed it, was a copper." } ]
 
 [items.coin_manger]
-name = "half-crown"
-aliases = ["coin", "half crown", "halfcrown"]
+name = "copper"
+aliases = ["coin", "copper", "halfcrown"]
 location = "manger"
 coin = true
-description = "A half-crown."
-take_text = "I took the half-crown, and the horse looked at me reproachfully."
+description = "A copper."
+take_text = "I took the copper, and the horse looked at me reproachfully."
 
 [items.horse_loft]
 name = "loft"
@@ -219,15 +219,15 @@ location = "cart_shed"
 scenery = true
 container = true
 description = "Deep green carts lined with zinc, each with its number and its tare painted on the tailboard, and its tackle hung on pegs at the side: a coil of rope, a tarpaulin to keep the sun off the ice, a pair of ice-tongs, and an ice-hook, which is a sharp iron spike and hook on a short ash handle, for pulling blocks about. The handles were black with use and the points worn bright. No. 7 stood among them."
-details = [ { when = "loc:coin_shed:carts", text = "On the footboard of No. 3, in a crack between the boards, a half-crown had lodged." } ]
+details = [ { when = "loc:coin_shed:carts", text = "On the footboard of No. 3, in a crack between the boards, a copper had lodged." } ]
 
 [items.coin_shed]
-name = "half-crown"
-aliases = ["coin", "half crown", "halfcrown"]
+name = "copper"
+aliases = ["coin", "copper", "halfcrown"]
 location = "carts"
 coin = true
-description = "A half-crown."
-take_text = "I worked the half-crown out of the crack with my penknife."
+description = "A copper."
+take_text = "I worked the copper out of the crack with my penknife."
 
 [items.cart7]
 name = "No. 7 cart"
@@ -448,15 +448,15 @@ location = "straw_loft"
 scenery = true
 container = true
 description = "Trusses of wheat straw, tied and stacked."
-details = [ { when = "loc:coin_loft:straw", text = "Where a truss had burst, a half-crown lay in the loose straw." } ]
+details = [ { when = "loc:coin_loft:straw", text = "Where a truss had burst, a copper lay in the loose straw." } ]
 
 [items.coin_loft]
-name = "half-crown"
-aliases = ["coin", "half crown", "halfcrown"]
+name = "copper"
+aliases = ["coin", "copper", "halfcrown"]
 location = "straw"
 coin = true
-description = "A half-crown."
-take_text = "I took the half-crown."
+description = "A copper."
+take_text = "I took the copper."
 
 # ================================================================ the New Well
 
@@ -475,15 +475,15 @@ location = "new_well"
 scenery = true
 container = true
 description = "Sawdust packed into the gaps round the wall, and a heap of it shovelled out of the pit."
-details = [ { when = "loc:coin_newwell:sawdust_heap", text = "In the heap from the pit, frozen into a lump, was a half-crown." } ]
+details = [ { when = "loc:coin_newwell:sawdust_heap", text = "In the heap from the pit, frozen into a lump, was a copper." } ]
 
 [items.coin_newwell]
-name = "half-crown"
-aliases = ["coin", "half crown", "halfcrown"]
+name = "copper"
+aliases = ["coin", "copper", "halfcrown"]
 location = "sawdust_heap"
 coin = true
-description = "A half-crown."
-take_text = "I broke the half-crown out of its lump."
+description = "A copper."
+take_text = "I broke the copper out of its lump."
 
 [items.well_ice]
 name = "ice"
@@ -511,7 +511,7 @@ container = true
 description = "An iron grating over the sump, where the melt water ran away to the drain. The straw and sawdust from the gaps round the wall had come down with the last of the ice when the well was drawn out on Wednesday, and choked it; the melt water had washed them into a sodden heap against the bars."
 details = [
   { when = "loc:old_hook:grating", text = "Half buried in the heap against the bars was an ice-hook." },
-  { when = "loc:coin_oldwell:grating", text = "In the straw caught against the bars was a half-crown." },
+  { when = "loc:coin_oldwell:grating", text = "In the straw caught against the bars was a copper." },
 ]
 
 [items.old_hook]
@@ -523,12 +523,12 @@ withhold = true
 description = "A carter's ice-hook: a spike and a curved hook of iron on a short ash handle black with years of use. The point was worn bright; but for an inch up from it the iron was dark, with a dark crust in the angle of the hook, which the water had not washed out. On the iron shank, just above the ferrule, three nicks had been filed: an owner's mark."
 
 [items.coin_oldwell]
-name = "half-crown"
-aliases = ["coin", "half crown", "halfcrown"]
+name = "copper"
+aliases = ["coin", "copper", "halfcrown"]
 location = "grating"
 coin = true
-description = "A half-crown."
-take_text = "I took the half-crown out of the straw."
+description = "A copper."
+take_text = "I took the copper out of the straw."
 
 # ================================================================ the wharf and the Lark
 
@@ -567,15 +567,15 @@ location = "lark"
 scenery = true
 container = true
 description = "Blocks of Norway ice under a thatch of straw, dripping."
-details = [ { when = "loc:coin_lark:hold", text = "In the straw by the cabin bulkhead lay a half-crown." } ]
+details = [ { when = "loc:coin_lark:hold", text = "In the straw by the cabin bulkhead lay a copper." } ]
 
 [items.coin_lark]
-name = "half-crown"
-aliases = ["coin", "half crown", "halfcrown"]
+name = "copper"
+aliases = ["coin", "copper", "halfcrown"]
 location = "hold"
 coin = true
-description = "A half-crown."
-take_text = "I took the half-crown."
+description = "A copper."
+take_text = "I took the copper."
 
 [items.cabin_things]
 name = "roses"

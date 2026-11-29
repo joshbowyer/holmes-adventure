@@ -4,11 +4,11 @@ title = "The Medium's Last Sitting"
 year = 1890
 order = 40
 start = "street"
-coin_name = "threepenny bit"
-coin_plural = "threepenny bits"
-hint_intro = "I laid a threepenny bit on the arm of Holmes's chair. He turned it over with one long finger, as if it might have a spirit message on the back, and spoke."
+coin_name = "sixpence"
+coin_plural = "sixpences"
+hint_intro = "I laid a sixpence on the arm of Holmes's chair. He turned it over with one long finger, as if it might have a spirit message on the back, and spoke."
 hint_none = "\"You have it all, Watson,\" said Holmes. \"Set out the SEATING, and then ACCUSE.\""
-hint_broke = "I had not a threepenny bit about me. \"Then go and find one,\" said Holmes. \"The sitters in this house drop them like autumn leaves.\""
+hint_broke = "I had not a sixpence about me. \"Then go and find one,\" said Holmes. \"The sitters in this house drop them like autumn leaves.\""
 intro = """
 It was on a raw morning in the December of 1890, not long after my marriage, when I saw less of my friend Sherlock Holmes than I could have wished, that a telegram was brought to me at breakfast:
 
@@ -21,7 +21,7 @@ My wife, who had read it over my shoulder, laughed and sent me off; and within t
 
 I knew the name of Madame Peake, as all London did that winter: the medium of the season, at whose dark circles a spirit child called Little Wren played musical boxes and floated trumpets and laid her little cold hands upon the faces of baronets. Last night, it seemed, in the middle of such a sitting, with the door sealed and every sitter's hands joined, somebody had driven a blade into her heart.
 """
-intro_note = "[In this case you must work out who sat where. SEATING shows the table; SEAT <name> AT <number> places a sitter. Threepenny bits found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[In this case you must work out who sat where. SEATING shows the table; SEAT <name> AT <number> places a sitter. Sixpences found while exploring buy hints from Holmes with HINT.]"
 
 # ================================================================ clues
 
@@ -482,19 +482,19 @@ He was right. Our man listened to Bradstreet with a polite smile, and sent for a
 
 [test]
 walkthrough = [
-  "talk to constable", "ask constable about the gate", "examine brass plate", "examine grating", "take threepenny bit",
-  "w", "examine flower-bed", "examine shuttered window", "examine bird-bath", "take threepenny bit",
+  "talk to constable", "ask constable about the gate", "examine brass plate", "examine grating", "take sixpence",
+  "w", "examine flower-bed", "examine shuttered window", "examine bird-bath", "take sixpence",
   "talk to young man", "ask danby about last night", "ask danby about his brother",
   "in", "talk to rook", "ask rook about last night", "ask rook about the seals",
   "ask rook about the tricks", "ask rook about the libel", "examine foolscap",
-  "s", "examine sideboard", "take threepenny bit", "talk to colonel", "ask colonel about last night",
+  "s", "examine sideboard", "take sixpence", "talk to colonel", "ask colonel about last night",
   "talk to mrs quill", "ask mrs quill about last night", "ask mrs quill about the little one",
   "e", "talk to maid", "ask effie about the door", "ask effie about the chairs", "ask effie about the hats",
-  "ask effie about the quarrel", "ask effie about the lamp", "examine umbrella stand", "take threepenny bit",
+  "ask effie about the quarrel", "ask effie about the lamp", "examine umbrella stand", "take sixpence",
   "examine hall-stand", "examine hall chair",
   "e", "talk to sir walter", "ask sir walter about last night", "ask sir walter about january",
   "talk to miss brayfield", "ask miss brayfield about last night", "ask miss brayfield about the hatpins",
-  "examine sofa", "take threepenny bit", "examine spirit photograph",
+  "examine sofa", "take sixpence", "examine spirit photograph",
   "w", "n", "talk to bradstreet", "ask bradstreet about the police surgeon", "ask bradstreet about the weapon",
   "ask bradstreet about rook", "examine table", "examine trumpet", "examine seals", "examine shutters",
   "examine armchair", "examine musical box", "examine fringe", "take hatpin", "examine hatpin",
@@ -502,10 +502,10 @@ walkthrough = [
   "s", "s", "ne", "talk to gale", "ask gale about last night", "ask gale about the quarrel",
   "ask gale about the stage", "examine ledger", "show tube to gale", "show hatpin to gale",
   "sw", "nw", "talk to holmes", "ask holmes about the circle", "ask holmes about the seating",
-  "examine armchairs", "take threepenny bit",
+  "examine armchairs", "take sixpence",
   "se", "w", "n", "show tube to rook", "s", "e", "e", "show hatpin to miss brayfield",
-  "w", "down", "talk to mrs pruett", "ask mrs pruett about the coals", "examine dresser", "take threepenny bit",
-  "up", "up", "examine fern", "take threepenny bit",
+  "w", "down", "talk to mrs pruett", "ask mrs pruett about the coals", "examine dresser", "take sixpence",
+  "up", "up", "examine fern", "take sixpence",
   "w", "examine grate", "take cuff", "examine cuff", "examine playbill", "examine washstand",
   "e", "n", "open desk", "take letter", "examine letter", "take pass-book", "examine pass-book",
   "s", "down",

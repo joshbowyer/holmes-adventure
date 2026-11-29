@@ -4,11 +4,11 @@ title = "The Operator's Fist"
 year = 1887
 order = 50
 start = "lane"
-coin_name = "farthing"
-coin_plural = "farthings"
-hint_intro = "I laid a farthing on the table by the inker. Holmes regarded it as gravely as if it had been a sovereign, and spoke without lifting his eyes from the tape."
+coin_name = "copper"
+coin_plural = "coppers"
+hint_intro = "I laid a copper on the table by the inker. Holmes regarded it as gravely as if it had been a sovereign, and spoke without lifting his eyes from the tape."
 hint_none = "\"You have it all now, Watson,\" said Holmes. \"Account for every passage on the TAPES with ATTRIBUTE, and then ACCUSE.\""
-hint_broke = "I had not a farthing about me. \"Then find one,\" said Holmes. \"The Cornish leave them about for the piskies.\""
+hint_broke = "I had not a copper about me. \"Then find one,\" said Holmes. \"The Cornish leave them about for the piskies.\""
 intro = """
 It was on a Thursday morning in the November of 1887 that a thin, anxious gentleman in a silk hat was shown up to our rooms in Baker Street, and introduced himself as Mr Rendle, of the Intelligence Department at Lloyd's.
 
@@ -20,7 +20,7 @@ Holmes, who had been lying back in his chair with his eyes closed, opened them.
 
 So it was that at about nine on the Friday morning, stiff and unshaven after a night in the train and two hours in a fly from Helston, I climbed down in the lane on Polventon Head. Holmes had gone in through the station gate before the wheels had stopped.
 """
-intro_note = "[In this case you must read telegraph tape. TAPES lists what you hold, TAPE <letter> shows the marks, DECODE <letter> AS <words> checks a reading, and ATTRIBUTE <letter> TO <name> says who sent it. Farthings found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[In this case you must read telegraph tape. TAPES lists what you hold, TAPE <letter> shows the marks, DECODE <letter> AS <words> checks a reading, and ATTRIBUTE <letter> TO <name> says who sent it. Coppers found while exploring buy hints from Holmes with HINT.]"
 
 # ================================================================ clues
 
@@ -644,8 +644,8 @@ He was right. The case was put to the magistrates as I had put it to Holmes, and
 [test]
 walkthrough = [
   "talk to bolitho", "ask bolitho about how it works", "ask bolitho about fists",
-  "ask bolitho about the porthkellis office", "examine telegraph pole", "examine milestone", "take farthing",
-  "n", "examine step", "examine water-butt", "take farthing",
+  "ask bolitho about the porthkellis office", "examine telegraph pole", "examine milestone", "take copper",
+  "n", "examine step", "examine water-butt", "take copper",
   "e", "talk to holmes", "ask holmes about the case", "ask holmes about the tape", "ask holmes about fists",
   "examine inker", "take roll", "examine roll", "examine card", "examine day book", "examine desk lamp",
   "examine stove", "codebook", "tapes", "tape a",
@@ -655,25 +655,25 @@ walkthrough = [
   "take note", "examine note",
   "se", "n", "talk to kitto", "ask kitto about how i found him", "ask kitto about the lamps",
   "ask kitto about the ship", "ask kitto about mr tagg", "ask kitto about the practice set",
-  "examine watch log", "take practice tape", "examine practice tape", "open flag locker", "take farthing",
+  "examine watch log", "take practice tape", "examine practice tape", "open flag locker", "take copper",
   "s", "ne", "talk to hext", "ask hext about the overdue market", "ask hext about the corisande",
   "ask hext about wednesday evening", "ask hext about pascoe", "examine board of overdue ships",
-  "examine ledger", "examine telegram", "examine shell-case", "take farthing",
+  "examine ledger", "examine telegram", "examine shell-case", "take copper",
   "sw", "w", "talk to mrs pascoe", "ask mrs pascoe about amos", "ask mrs pascoe about money",
-  "ask mrs pascoe about the pocket-book", "ask mrs pascoe about her sister", "examine dresser", "take farthing",
+  "ask mrs pascoe about the pocket-book", "ask mrs pascoe about her sister", "examine dresser", "take copper",
   "e", "sw", "examine stile", "examine gorse",
-  "down", "examine capstan", "take farthing",
+  "down", "examine capstan", "take copper",
   "e", "talk to miss nance", "ask miss nance about wednesday evening", "ask miss nance about the london gentleman",
   "ask miss nance about will", "ask miss nance about the gleaner",
   "talk to mrs nance", "ask mrs nance about the class meeting", "ask mrs nance about the office hours",
   "examine board of office hours", "examine sounder",
   "w", "w", "talk to hosken", "ask hosken about his dinner", "ask hosken about when he went out",
-  "examine settle", "take farthing",
+  "examine settle", "take copper",
   "n", "talk to tagg", "ask tagg about the corisande", "ask tagg about this pascoe", "show note to tagg",
   "s", "up", "examine town boots", "open writing-case", "take letter", "examine letter",
   "take telegram receipt", "examine telegram receipt",
   "down", "e", "s", "talk to rowse", "ask rowse about the drill", "ask rowse about the gleaner",
-  "ask rowse about loveday", "examine board", "examine slip", "take farthing",
+  "ask rowse about loveday", "examine board", "examine slip", "take copper",
   "n", "up", "ne", "e", "e", "examine cells", "examine cell", "open cell",
   "take little black book", "examine little black book", "take old tape", "examine old tape",
   "tapes", "tape l", "decode l as pv pk sorry called away calling coxswain now",

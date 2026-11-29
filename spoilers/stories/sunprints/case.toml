@@ -4,11 +4,11 @@ title = "The Sun Prints"
 year = 1888
 order = 100
 start = "lane"
-coin_name = "crown"
-coin_plural = "crowns"
-hint_intro = "I gave Holmes a crown. He held the new coin up to the light, admired the Queen's Jubilee profile, and pocketed it."
+coin_name = "shilling"
+coin_plural = "shillings"
+hint_intro = "I gave Holmes a shilling. He held the new coin up to the light, admired the Queen's Jubilee profile, and pocketed it."
 hint_none = "\"You have every plate and every witness, Watson,\" said Holmes. \"Develop them. ACCUSE, when you are ready.\""
-hint_broke = "I had no crown about me. \"Garden parties shed money,\" said Holmes. \"Look under things.\""
+hint_broke = "I had no shilling about me. \"Garden parties shed money,\" said Holmes. \"Look under things.\""
 intro = """
 It was on the Monday after the hottest Saturday of June, in the year 1888, that a wire came to Baker Street from Inspector MacDonald, of the Yard.
 
@@ -16,7 +16,7 @@ It was on the Monday after the hottest Saturday of June, in the year 1888, that 
 
 "Photographs!" said Holmes, flinging down the wire with every appearance of delight. "A camera, Watson, is the one witness in England that cannot be bribed, frightened or confused. It can only be misunderstood. Get your hat; there is a train at eleven from Waterloo."
 """
-intro_note = "[Riversmead lies south of Ferry Lane; the garden runs down to the river behind the house. Every plate can be dated: PLATES lists those you have found, and DATE <letter> AT <time> (or ANOTHER DAY) says when one was really taken. Crowns found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[Riversmead lies south of Ferry Lane; the garden runs down to the river behind the house. Every plate can be dated: PLATES lists those you have found, and DATE <letter> AT <time> (or ANOTHER DAY) says when one was really taken. Shillings found while exploring buy hints from Holmes with HINT.]"
 
 # ================================================================ clues
 
@@ -597,8 +597,8 @@ text = """
 [test]
 walkthrough = [
   "s", "talk to dacre", "ask dacre about saturday", "ask dacre about varley", "ask dacre about the camera",
-  "examine dog-cart", "examine laurels", "take crown",
-  "s", "talk to polly", "ask polly about the tea", "ask polly about the paths", "examine hall table", "take crown",
+  "examine dog-cart", "examine laurels", "take shilling",
+  "s", "talk to polly", "ask polly about the tea", "ask polly about the paths", "examine hall table", "take shilling",
   "s", "talk to holmes", "ask holmes about the garden", "ask holmes about the case", "examine balustrade",
   "n", "e", "talk to macdonald", "ask macdonald about the case", "ask macdonald about the doctor's report",
   "ask macdonald about the dead man's coat", "ask macdonald about the others",
@@ -608,22 +608,22 @@ walkthrough = [
   "examine album", "examine no. 1", "examine no. 2", "examine no. 3", "examine no. 4",
   "examine no. 5", "examine no. 6", "examine no. 7", "examine no. 8", "take no. 7", "e",
   "down", "examine table of figures", "examine exposure book", "examine plate boxes", "examine dark slides",
-  "examine bench", "take crown", "up",
+  "examine bench", "take shilling", "up",
   "nw", "talk to mrs budge", "ask mrs budge about saturday", "ask mrs budge about my range",
   "examine range", "take scrap", "examine scrap", "examine deal table",
   "s", "talk to tench", "ask tench about the flagstaff", "ask tench about the garden",
-  "examine potting shed", "take crown",
+  "examine potting shed", "take shilling",
   "e", "examine flagstaff", "examine sundial", "examine cedar",
   "e", "talk to lady sybil", "ask lady sybil about my afternoon", "ask lady sybil about mr varley",
-  "examine bench", "take crown", "w",
+  "examine bench", "take shilling", "w",
   "sw", "talk to pether", "ask pether about saturday", "ask pether about the punt", "examine rack",
-  "examine skiff", "take crown", "examine pegs",
+  "examine skiff", "take shilling", "examine pegs",
   "s", "examine slip", "examine willows", "n", "ne",
   "s", "talk to hartigan", "ask hartigan about saturday", "examine punt", "examine river",
   "show no. 7 to hartigan",
-  "e", "examine pollard willows", "take crown",
+  "e", "examine pollard willows", "take shilling",
   "e", "talk to hebditch", "ask hebditch about him", "ask hebditch about saturday",
-  "examine lock-keeper's cottage", "take crown", "examine weir", "w", "w",
+  "examine lock-keeper's cottage", "take shilling", "examine weir", "w", "w",
   "n", "n", "n", "w", "show scrap to mrs fenwick",
   "date a at 2:20", "date b at 2:35", "date c at 2:50", "date d at 3:05",
   "date e at 4:05", "date f at 4:20", "date g another day", "date h at 4:50",
