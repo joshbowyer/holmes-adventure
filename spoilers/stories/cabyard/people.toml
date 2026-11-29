@@ -123,7 +123,7 @@ effects = ["clue:fitt_blot"]
 
 [[characters.fitt.topics.night]]
 aliases = ["last night", "night", "tuesday"]
-text = '''"Out they went, sir, between six and twenty past; back they came between half past one and ten past two, Hale first and Tapsell last. Nothing out of the common. The governor went out at ten in Hale's cab; he often does."'''
+text = '''"Out they went, sir, between six and twenty past; back they came between half past one and ten past two, Hale first and Tapsell last. Nothing out of the common. The governor, Mr Hemsworth, went out at ten in Hale's cab; he often does."'''
 effects = ["clue:fitt_night"]
 
 # ================================================================ Hemsworth
@@ -265,7 +265,7 @@ text = '''"Ruben Hale, sir, No. 12, forty years on the box. You'll want last nig
 
 [[characters.hale.topics.night]]
 aliases = ["last night", "night"]
-text = '''"Honest fares, sir, all of 'em on my card. At ten I come back to the yard and took the governor down to Greek Street, Soho, which I do most Tuesdays; he likes his game. Then Piccadilly, Oxford Circus, the rank about half past twelve, and a gentleman to Dorset Square at one, and home. I saw nothing at the rank; there was a cab short at the head of it when I come on, that's all."'''
+text = '''"Honest fares, sir, all of 'em on my card. At ten I come back to the yard and took the governor, Mr Hemsworth, down to Greek Street, Soho, which I do most Tuesdays; he likes his game. Then Piccadilly, Oxford Circus, the rank about half past twelve, and a gentleman to Dorset Square at one, and home. I saw nothing at the rank; there was a cab short at the head of it when I come on, that's all."'''
 effects = ["clue:hale_story"]
 
 # ================================================================ Dorset Square

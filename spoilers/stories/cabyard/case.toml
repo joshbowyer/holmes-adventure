@@ -87,7 +87,7 @@ text = "Fitt: the register, sealed by Brayne, counts miles only while the flag i
 text = "Fitt: No. 9's last reading was blotted by Tapsell's dripping cape: a 4, a half, and between them a 1 or a 7."
 
 [clues.fitt_night]
-text = "Fitt: the cabs went out between 6:00 and 6:20 and came in between 1:30 and 2:10, Hale first, Tapsell last. The governor went out at ten in Hale's cab."
+text = "Fitt: the cabs went out between 6:00 and 6:20 and came in between 1:30 and 2:10, Hale first, Tapsell last. The governor (the drivers' name for Mr Hemsworth, the proprietor) went out at ten in Hale's cab."
 
 [clues.register_book]
 text = "The Register Book (running totals; a night's hired miles are the reading in less the reading out), Tuesday: No. 3 (Mudd) out 6:10 at 102, in 2:05 at 120¼. No. 7 (Pinnock) out 6:00 at 58½, in 1:55 at 65¼. No. 9 (Tapsell) out 6:15 at 26¾, in 2:10 at 4?½ (the middle figure 1 or 7). No. 12 (Hale) out 6:20 at 77, in 1:30 at 86½."
@@ -144,7 +144,7 @@ text = "Pinnock: a fare to Euston at 10:45 and back from Euston at 11:40, then t
 text = "Pinnock, shown his card against the Register Book: he was asleep in his cab on the rank from 10:30 till one and wrote in the Euston fares. Waking once, about 11:20 by the Volunteer clock, he saw a hansom with a grey pull off the head of the rank with a fare, a man in a white hat on the box."
 
 [clues.hale_story]
-text = "Hale: honest fares, all on his card; at ten he took the governor to Greek Street, Soho, as most Tuesdays. On the rank about 12:30, a cab short at the head of it."
+text = "Hale: honest fares, all on his card; at ten he took the governor, Mr Hemsworth, to Greek Street, Soho, as most Tuesdays. On the rank about 12:30, a cab short at the head of it."
 
 [clues.gurney]
 text = "Mrs Gurney: Tapsell came into the Volunteer at eleven by her clock and sat in his corner by the back door till 12:30. 'Mind, it was a busy night.'"
@@ -356,7 +356,7 @@ when = ["clue:register_book", "clue:distance_book", "clue:waybill3", "clue:waybi
 done = ["clue:mudd_admits", "clue:pinnock_admits", "clue:hemsworth_admits"]
 texts = [
   "\"Add them up, Watson. For each cab, the register's miles in, less its miles out, are the miles it ran hired. The book tells you the miles of every fare on its driver's card. Where the two do not agree, somebody has driven a fare he has not owned to, or owned to one he never drove.\"",
-  "\"Show each man whose figures do not agree his own card. And the governor's night is on one of them.\"",
+  "\"Show each man whose figures do not agree his own card, Watson. And the governor, Mr Hemsworth, says he was at home in bed; yet one of the cards, and not a wrong one, has his evening written on it.\"",
 ]
 
 [[hints.parts]]
