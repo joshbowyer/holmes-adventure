@@ -422,7 +422,8 @@ Exploration premises:
     hired miles), four waybills, and a Cabman's Distance Book table in quarter miles
     (written as fractions, 1¼, so the clock-time test is not tripped); the player
     finds each cab's unaccounted miles. A blotted figure is the gap to infer. Not yet
-    played). Item names are now matched as the parser reads a typed line, so
+    played; in play the user asked that each register reading be noted, not only
+    shown: **any figure the player must calculate with goes in the notebook**). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about

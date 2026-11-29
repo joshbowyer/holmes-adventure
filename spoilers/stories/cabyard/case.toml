@@ -35,6 +35,18 @@ text = "Pargeter, the park-keeper: found Brayne at six on his first round, face 
 [clues.keeper_gate]
 text = "Pargeter: Hanover Gate is never shut; the Outer Circle is a carriage road and cabs use it all night. His lodge is half a mile off; he heard nothing."
 
+[clues.dial3]
+text = "In the coach-house: No. 3's register reads 120¼."
+
+[clues.dial7]
+text = "In the coach-house: No. 7's register reads 65¼."
+
+[clues.dial12]
+text = "In the coach-house: No. 12's register reads 86½."
+
+[clues.dial9]
+text = "In the coach-house, with No. 9 opened: its register reads 41½."
+
 [clues.les_case]
 text = "Lestrade: Brayne went out at 11:10 last night, as every night, for a cab ride with his machine. Found at six inside the railings at Hanover Gate. Lestrade has the four trial cabs roped off in the coach-house and their drivers in the drivers' room."
 
@@ -358,6 +370,16 @@ text = "In the drivers' room, SHOW THE WAYBILL OF NO. 7 TO PINNOCK."
 [[hints.parts]]
 done = "clue:hemsworth_admits"
 text = "In the parlour, SHOW THE WAYBILL OF NO. 12 TO HEMSWORTH."
+
+[[hints]]
+id = "coach"
+when = "clue:register_book"
+done = ["clue:dial3", "clue:dial7", "clue:dial12"]
+texts = [ "\"The registers themselves are in the coach-house, Watson. Read them.\"" ]
+
+[[hints.parts]]
+done = ["clue:dial3", "clue:dial7", "clue:dial12"]
+text = "In the coach-house (EAST of the yard), EXAMINE NO. 3, NO. 7 and NO. 12."
 
 [[hints]]
 id = "cab9"
