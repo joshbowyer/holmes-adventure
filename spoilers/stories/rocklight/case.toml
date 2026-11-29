@@ -41,6 +41,7 @@ status = [
 
 [verbs]
 broach = ["broach", "force", "prise"]
+wet = ["wet", "moisten", "dampen", "damp", "lick", "rub", "touch"]
 
 # ================================================================ clues
 
@@ -179,6 +180,32 @@ verb = ["open", "broach", "use"]
 target = "magazine_door"
 when = "!open:magazine_door"
 text = "Two locks, and neither key mine. It would take Daubeny's word, and Lathom's key, and the dead man's."
+
+[[actions]]
+id = "wet_journal"
+verb = "wet"
+target = "journal"
+when = "!clue:copying_ink"
+text = "I licked my finger and touched the tail of a letter in each entry on the page, one after another. Bevan's entries ran nothing but a grey smudge, like any black-lead pencil; so did Griffiths's at twelve. The entries for one o'clock and two o'clock ran purple at a touch. They were written in copying pencil, in a careful copy of Griffiths's hand."
+effects = ["clue:copying_ink"]
+
+[[actions]]
+id = "wet_journal_again"
+verb = "wet"
+target = "journal"
+text = "I had tried that already. The one o'clock and two o'clock entries had run purple; the rest only smudged grey."
+
+[[actions]]
+id = "wet_pencil"
+verb = "wet"
+target = "lantern_pencil"
+text = "I wetted the point of the lantern pencil and drew a line on my thumb-nail. It made a grey line, and stayed grey: honest black lead."
+
+[[actions]]
+id = "wet_copying"
+verb = "wet"
+target = "drawing_table"
+text = "I took one of the copying pencils from the tin, wetted its point and drew a line on my thumb-nail. It went on grey and turned a fine bright purple as I watched."
 
 # ================================================================ hints
 
@@ -353,7 +380,7 @@ when = ["clue:fixed_light", "clue:clockwork", "clue:journal"]
 done = "clue:copying_ink"
 texts = [
   "\"Daubeny's log, the brass plate on the clock, and the journal cannot all be telling the truth, Watson. Which one has a man's hand in it?\"",
-  "\"In the service room, EXAMINE THE STATION JOURNAL again, now that you know when the light stood still.\"",
+  "\"In the service room, WET THE JOURNAL, Watson: a wet finger on each entry. Or EXAMINE THE STATION JOURNAL again, now that you know when the light stood still.\"",
 ]
 
 [[hints]]
