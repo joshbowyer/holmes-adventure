@@ -123,7 +123,7 @@ description = "Pardew's carpet slippers, which Hetty had taken off him on Sunday
 
 [items.wardrobe]
 name = "wardrobe"
-aliases = ["coat", "pocket", "letter", "wash-stand", "bedstead", "bed"]
+aliases = ["coat", "pocket", "letter"]
 location = "bedroom"
 scenery = true
 clue = "umpire_letter"
@@ -133,11 +133,25 @@ In the pocket of a coat hanging in the wardrobe I found a letter from the Divan 
 "Dear Mr Pardew, the Committee are obliged by your consenting to act as umpire in the match between Mr Reisz and Mr Dewhurst, for two hundred and fifty pounds a side, to begin at the Divan on Monday the 18th inst. As agreed, the stakes will be produced by the stakeholder before the umpire and both players on that afternoon, and lodged with you for the duration."
 """
 
+[items.bedstead]
+name = "bedstead"
+aliases = ["iron bedstead", "bed", "wash-stand", "washstand", "jug"]
+location = "bedroom"
+scenery = true
+description = "A narrow iron bedstead, its counterpane smooth: nobody had slept in it on Saturday night. Beside it a wash-stand with a cracked jug."
+
 # ================================================================ Mr Gilchrist's rooms
+
+[items.gil_diagrams]
+name = "diagrams"
+aliases = ["walls", "board", "problem", "problem half composed", "diagram"]
+location = "gilchrist_room"
+scenery = true
+description = "Chess diagrams cut from every paper in Europe, pinned edge to edge over the walls; and on the table a board with a problem half composed, White to play and mate in three, very spare and very neat. Every man on it had his work to do."
 
 [items.magazines]
 name = "magazines"
-aliases = ["piles", "magazine", "chess monthly", "diagrams", "walls", "board", "problem"]
+aliases = ["piles", "magazine", "chess monthly"]
 location = "gilchrist_room"
 scenery = true
 clue = "gil_letter"

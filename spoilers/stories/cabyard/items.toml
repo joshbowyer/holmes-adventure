@@ -10,7 +10,7 @@ description = "The gravel of the road by the railings, roped off. The wheels of 
 
 [items.railings]
 name = "railings"
-aliases = ["iron railings", "gap", "grass", "trees"]
+aliases = ["iron railings", "gap", "grass"]
 location = "hanover_gate"
 scenery = true
 container = true
@@ -404,9 +404,30 @@ coin = true
 description = "A copper."
 take_text = "I took the copper."
 
+[items.trees]
+name = "trees"
+aliases = ["tree", "fog", "dripping trees"]
+location = "hanover_gate"
+scenery = true
+description = "Bare black plane-trees along the Outer Circle, dripping on everything."
+
+[items.photograph]
+name = "photograph"
+aliases = ["prize-winning cob", "cob", "mantel", "mantelpiece"]
+location = "parlour"
+scenery = true
+description = "A framed photograph over the mantel of a sturdy cob in a rosette, and under it in gilt: HEMSWORTH'S TOMMY. FIRST PRIZE, ISLINGTON, 1879. The cob, I gathered, had been the beginning of everything."
+
+[items.horsehair]
+name = "horsehair chairs"
+aliases = ["horsehair", "chairs", "antimacassars", "chair", "fire"]
+location = "parlour"
+scenery = true
+description = "Two horsehair chairs, very slippery, each with a crocheted antimacassar, and a fire that Mrs Hemsworth evidently kept too hot."
+
 [items.bureau]
 name = "bureau"
-aliases = ["papers", "photograph", "cob", "antimacassars"]
+aliases = ["papers", "agreement"]
 location = "parlour"
 scenery = true
 clue = "hemsworth_papers"

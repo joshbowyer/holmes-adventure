@@ -432,7 +432,33 @@ class Game:
             self.state.searched.add(tid)     # even when a story action does the describing
         if tid is None or self.try_actions("examine", tid):
             return
+        if self.passing_mention(tid, cmd.obj):
+            return
         self.examine(tid)
+
+    def passing_mention(self, tid: str, typed: str) -> bool:
+        """A piece of scenery may answer to the names of other things in its room (the
+        sofa, the trees) so that the player is never told they are not there. If what
+        was typed is not what the scenery describes, say so briefly rather than read out
+        a description of something else. Things with clues, finds or contents are left
+        alone: their extra names are routes to them."""
+        t = self.story.items.get(tid)
+        if not t or not t.get("scenery") or t.get("clue") or t.get("on_examine") \
+                or t.get("container") or t.get("openable"):
+            return False
+        words = [w for w in re.sub(r"[^\w\s'-]", " ", typed.lower()).split()
+                 if w not in ("the", "a", "an", "some", "his", "her", "its", "their")]
+        if not words:
+            return False
+        own = " ".join([t["name"], t.get("description", "")]
+                       + [d.get("text", "") for d in t.get("details", [])]).lower()
+        head = words[-1]
+        stem = head[:-2] if head.endswith("es") else head[:-1] if head.endswith("s") else head
+        if re.search(r"(?<![\w-])" + re.escape(stem) + r"(e?s)?(?![\w-])", own):
+            return False
+        self.say(f"I looked at the {' '.join(words)}. There was nothing about it worth "
+                 "setting down.")
+        return True
 
     def examine(self, tid: str) -> None:
         story, st = self.story, self.state

@@ -88,6 +88,14 @@ must never learn it outside the game.
     sergeant appeared only inside Gilchrist's bedroom). When a topic, show or action
     opens, unlocks or sets something in another room, give that room a `details` entry
     gated on the new state. `test_changes_made_elsewhere_show_in_the_room` enforces it.
+  - **Don't lump different things under one item** (user, 2026-11-29: the Cab Yard's
+    photograph answered with the bureau's text, and the office's desk, ledgers and
+    books all gave one description). A thing named in a room that matters, or that a
+    player is likely to look at, gets its own scenery item. Extra names on an item are
+    for the same thing in other words, or for a thing it lies on or in. The engine now
+    answers a passing mention briefly ("nothing about it worth setting down") when a
+    plain scenery item is examined by a name its text never mentions; items with clues,
+    finds or contents are left alone, so check their extra names by hand.
   - Never narrate an action the player hasn't performed. If the text says Watson pockets
     something, an effect must really do it; otherwise just describe where it lies and let
     the player TAKE it.
