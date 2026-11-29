@@ -10,7 +10,7 @@ description = "The gravel of the road by the railings, roped off. The wheels of 
 
 [items.railings]
 name = "railings"
-aliases = ["iron railings", "gap", "grass", "trees", "park-keeper", "keeper"]
+aliases = ["iron railings", "gap", "grass", "trees"]
 location = "hanover_gate"
 scenery = true
 container = true

@@ -27,6 +27,30 @@ effects = ["clue:holmes_machine"]
 aliases = ["coppers", "copper", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
 text = '''"A copper a time, Watson. Cabmen shed them like horses shed shoes. HINT, when you want me."'''
 
+# ================================================================ the park-keeper
+
+[characters.pargeter]
+name = "the park-keeper"
+aliases = ["park-keeper", "park keeper", "keeper", "pargeter", "man in a tall hat", "tall hat"]
+location = "hanover_gate"
+description = "Pargeter, the park-keeper: elderly, upright, in the brown coat and tall hat of the Royal Parks, with an old soldier's moustache."
+presence = "The park-keeper stood by in his tall hat."
+unknown_topic = '''"Couldn't say, sir," said the keeper.'''
+unknown_show = '''The keeper looked at it. "Not park property, sir."'''
+
+[[characters.pargeter.greeting]]
+text = '''He touched his hat. "Pargeter, sir, keeper. It was me found him. You'll want to know how I found him, I dare say, and about the gate at night."'''
+
+[[characters.pargeter.topics.found]]
+aliases = ["how i found him", "found him", "found", "body", "the body", "this morning"]
+text = '''"Six o'clock, sir, first round, just light enough to see. He was lying on the grass inside the railings there, on his face, his hat by him. Cold. His waistcoat pocket turned out and no watch. I sent a boy for the constable and stood by him."'''
+effects = ["clue:keeper_found"]
+
+[[characters.pargeter.topics.gate]]
+aliases = ["the gate at night", "gate", "the gate", "night", "gates", "outer circle"]
+text = '''"This gate's never shut, sir; the Outer Circle's a carriage road, and cabs go round it all night, short cuts to St John's Wood and that. My lodge is up at Clarence Gate, half a mile off. I heard nothing, and I'd not have heard a cab if I had; there's always cabs."'''
+effects = ["clue:keeper_gate"]
+
 # ================================================================ Lestrade
 
 [characters.lestrade]

@@ -29,6 +29,12 @@ text = "Holmes: Octavius Brayne, of Dorset Square, found at six by the park-keep
 [clues.holmes_machine]
 text = "Holmes: Brayne's Patent Register counts the miles a cab runs while it is hired, and no others. The cabmen hate it. Four cabs at Hemsworth's yard have it fitted for a trial."
 
+[clues.keeper_found]
+text = "Pargeter, the park-keeper: found Brayne at six on his first round, face down on the grass inside the railings, cold, his waistcoat pocket turned out and his watch gone."
+
+[clues.keeper_gate]
+text = "Pargeter: Hanover Gate is never shut; the Outer Circle is a carriage road and cabs use it all night. His lodge is half a mile off; he heard nothing."
+
 [clues.les_case]
 text = "Lestrade: Brayne went out at 11:10 last night, as every night, for a cab ride with his machine. Found at six inside the railings at Hanover Gate. Lestrade has the four trial cabs roped off in the coach-house and their drivers in the drivers' room."
 
@@ -172,7 +178,7 @@ text = "Ask Holmes ABOUT THE MACHINE."
 
 [[hints]]
 id = "gate"
-done = ["clue:ruts", "clue:body_place"]
+done = ["clue:ruts", "clue:body_place", "clue:keeper_found", "clue:keeper_gate"]
 texts = [ "\"The gravel at your feet, Watson, and the railings.\"" ]
 
 [[hints.parts]]
@@ -182,6 +188,14 @@ text = "At Hanover Gate, EXAMINE THE GRAVEL."
 [[hints.parts]]
 done = "clue:body_place"
 text = "At Hanover Gate, EXAMINE THE RAILINGS."
+
+[[hints.parts]]
+done = "clue:keeper_found"
+text = "At Hanover Gate, TALK TO THE PARK-KEEPER and ASK HIM HOW I FOUND HIM."
+
+[[hints.parts]]
+done = "clue:keeper_gate"
+text = "Ask the park-keeper ABOUT THE GATE AT NIGHT."
 
 [[hints]]
 id = "lodging"
@@ -584,7 +598,7 @@ text = """
 [test]
 walkthrough = [
   "talk to holmes", "ask holmes about the case", "ask holmes about the machine",
-  "examine gravel", "examine railings", "take copper",
+  "examine gravel", "examine railings", "take copper", "talk to park-keeper", "ask park-keeper about how i found him", "ask park-keeper about the gate at night",
   "s", "examine garden", "take copper",
   "e", "talk to widow", "ask mrs venables about his habits", "ask mrs venables about last night", "examine hat-stand", "take copper",
   "up", "talk to anxious young man", "ask lisle about mr brayne", "ask lisle about last night",
