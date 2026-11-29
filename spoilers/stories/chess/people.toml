@@ -76,8 +76,8 @@ text = '''"Mouncey has my card. The locker's yours, Doctor."'''
 text = '''"His locker at the Divan? It's his own property and his own business, and he died of an accident. Show me it wasn't, and I'll have it open."'''
 
 [[characters.gregson.topics.search]]
-aliases = ["search", "rooms", "anybody's rooms", "gilchrist's rooms", "gilchrist's bedroom", "turned over", "warrant", "a fancy"]
-when = ["clue:murder", "clue:stakeholder", "clue:c1_read", "clue:pc_tread", "!flag:search_ok"]
+aliases = ["search", "rooms", "anybody's rooms", "gilchrist's rooms", "gilchrist's bedroom", "turned over", "warrant", "a fancy", "gilchrist", "mr gilchrist", "his rooms", "his bedroom", "bedroom", "stakes", "the stakes", "studies", "the studies", "the study"]
+when = ["clue:murder", "clue:stakeholder", "clue:c1_read|clue:c2_read", "clue:pc_tread", "!flag:search_ok"]
 text = '''I gave him the study read through the card in the black king, and the stakes it spoke of, and who held them; and what Strudwick had heard on the back stairs, and Mrs Prothero snoring through it all. Gregson heard me out without a word. Then he went up the stairs two at a time, and I heard him knock at Mr Gilchrist's door and ask, quite civilly, for the key of his bedroom. "Go on up, Doctor," he called down. "My sergeant will stand by while you look."'''
 effects = ["set:search_ok"]
 
@@ -87,6 +87,30 @@ text = '''"His bedroom's open. My sergeant's there."'''
 
 [[characters.gregson.topics.search]]
 text = '''"Search a gentleman's rooms? Whose, and why? I want a motive I can say out loud, and a reason to think it was somebody inside this house. Not a feeling, Doctor."'''
+
+[[characters.gregson.shows.proof]]
+when = ["clue:murder", "clue:stakeholder", "clue:c1_read|clue:c2_read", "clue:pc_tread", "!flag:search_ok"]
+text = '''I gave him the study read through the card in the black king, and the stakes it spoke of, and who held them; and what Strudwick had heard on the back stairs, and Mrs Prothero snoring through it all. Gregson heard me out without a word. Then he went up the stairs two at a time, and I heard him knock at Mr Gilchrist's door and ask, quite civilly, for the key of his bedroom. "Go on up, Doctor," he called down. "My sergeant will stand by while you look."'''
+effects = ["set:search_ok"]
+
+[[characters.gregson.shows.proof]]
+when = "flag:search_ok"
+text = '''"I've seen it, Doctor, and his bedroom's open. Go on up."'''
+
+[[characters.gregson.shows.proof]]
+text = '''"It says what you say it says, Doctor, I'll grant you that. But before I turn over a gentleman's rooms I want three things: that it was murder; a motive I can say out loud, and whose it is; and a reason to think it was somebody already inside this house. Not a feeling."'''
+
+[[characters.gregson.shows.card_c]]
+when = ["clue:murder", "clue:stakeholder", "clue:c1_read|clue:c2_read", "clue:pc_tread", "!flag:search_ok"]
+text = '''I gave him the study read through the card in the black king, and the stakes it spoke of, and who held them; and what Strudwick had heard on the back stairs, and Mrs Prothero snoring through it all. Gregson heard me out without a word. Then he went up the stairs two at a time, and I heard him knock at Mr Gilchrist's door and ask, quite civilly, for the key of his bedroom. "Go on up, Doctor," he called down. "My sergeant will stand by while you look."'''
+effects = ["set:search_ok"]
+
+[[characters.gregson.shows.card_c]]
+when = "flag:search_ok"
+text = '''"I've seen it, Doctor, and his bedroom's open. Go on up."'''
+
+[[characters.gregson.shows.card_c]]
+text = '''"It says what you say it says, Doctor, I'll grant you that. But before I turn over a gentleman's rooms I want three things: that it was murder; a motive I can say out loud, and whose it is; and a reason to think it was somebody already inside this house. Not a feeling."'''
 
 # ================================================================ Mrs Prothero
 

@@ -498,11 +498,11 @@ texts = [
 
 [[hints]]
 id = "search"
-when = ["clue:murder", "clue:c1_read", "clue:stakeholder", "clue:pc_tread"]
+when = ["clue:murder", "clue:c1_read|clue:c2_read", "clue:stakeholder", "clue:pc_tread"]
 done = "flag:search_ok"
 texts = [
-  "\"You have a motive you can say out loud, Watson, and a step on the back stairs. Gregson asked for both.\"",
-  "\"In the hall, ASK GREGSON ABOUT ANYBODY'S ROOMS.\"",
+  "\"You have a motive you can say out loud, Watson, and a step on the back stairs. Gregson asked for both. Show him what you read.\"",
+  "\"Take the proof of No. 406 (or the card from the black king) to the hall and SHOW PROOF TO GREGSON.\"",
 ]
 
 [[hints]]
@@ -852,7 +852,7 @@ walkthrough = [
   "w", "down", "nw",
   "w", "examine bench", "take double florin", "n", "talk to mrs mallender",
   "ask mrs mallender about saturday night", "show scrapbook to mrs mallender", "examine porcelain",
-  "s", "e", "n", "ask gregson about anybody's rooms",
+  "s", "e", "n", "show proof to gregson",
   "up", "up", "w", "examine grate", "examine felt slippers", "examine chest of drawers",
   "take passbook", "examine passbook",
   "hint", "y", "hint", "y",

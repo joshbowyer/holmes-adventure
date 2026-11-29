@@ -111,7 +111,11 @@ must never learn it outside the game.
   motions"). Anything that all but names the culprit must be reachable only late (behind
   a lock, a permission or a place that needs earlier finds) or mean nothing until other
   chains supply its context. Ainsley now padlocks the coal box until Lestrade can be
-  given grounds. The user's friend may play these too.
+  given grounds. The user's friend may play these too. **A permission gate opens by showing the
+  evidence to the police** (user, 2026-11-28, on the Chess Column: "ask about anybody's
+  rooms" was unguessable). Let SHOW <the key find> TO <inspector> grant it, keep an ASK
+  topic too with generous aliases (the suspect's name, the thing searched), and have the
+  not-yet reply say plainly what grounds are still wanting.
 - **Never only two real suspects** (user, 2026-11-28, on the Margaret Ainsley): with two
   plausible culprits one piece of evidence settles it, which is too binary. Every case
   needs at least four or five people with a believable motive, opportunity and a hole in
@@ -366,7 +370,9 @@ Exploration premises:
     whether the letter count fits the black men). `key`/`turned` are for the
     validator, which checks each board reads as its text. The final needs every
     problem read, then seven questions; built a step harder than the Sun Prints,
-    with several independent insights in the reading; not yet played). Item names are now matched as the parser reads a typed line, so
+    with several independent insights in the reading. In play 2026-11-28: reading a
+    turned board in the head is "hard, but a good hard"; Gilchrist's search was gated
+    on an unguessable ASK topic, now opened by SHOW PROOF TO GREGSON). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
