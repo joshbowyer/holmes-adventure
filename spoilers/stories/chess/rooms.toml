@@ -64,6 +64,9 @@ aliases = ["gilchrist's room", "gilchrist's sitting-room", "second floor", "seco
 description = """
 A neat, cold, bookish room at the top of the house, all chess: diagrams pinned on the walls, a board with a problem half composed, and magazines in piles. A thin, grey, precise man in a quilted dressing-gown sat at the table with a pen. A door on the west, shut, led into his bedroom. The stair went down to the landing.
 """
+details = [
+  { when = "flag:search_ok", text = "Gregson's sergeant stood by the bedroom door, which was unlocked now, and Mr Gilchrist sat very upright at his table and did not look at it." },
+]
 [rooms.gilchrist_room.exits]
 down = { to = "landing", aliases = ["landing", "stairs", "out"] }
 west = { to = "gilchrist_bedroom", aliases = ["bedroom", "door", "gilchrist's bedroom"], when = "flag:search_ok", blocked = "The bedroom door was locked, and Mr Gilchrist had the key in his pocket. Nobody would be turning over his rooms on my word: that was for Gregson, and Gregson would want grounds." }
@@ -130,6 +133,9 @@ aliases = ["divan", "simpson's", "simpsons", "cigar divan"]
 description = """
 A long, low, handsome room, blue with cigar smoke, with red plush settees along the walls and little tables. On a rack by the door hung the files of the newspapers, and at the back stood a tall cupboard of members' lockers. An elderly attendant in a white apron, with a face like a walnut, was trimming cigars at a counter. A stair went up to the chess room; the Strand was north.
 """
+details = [
+  { when = "open:lockers", text = "Pardew's locker stood open, Mouncey's keys hanging from its lock and Gregson's card propped on the counter beside them." },
+]
 [rooms.divan.exits]
 north = { to = "strand", aliases = ["strand", "out", "street"] }
 up = { to = "chess_room", aliases = ["chess room", "stair", "stairs", "upstairs"] }

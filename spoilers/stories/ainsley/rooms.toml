@@ -43,6 +43,9 @@ aliases = ["owners' hut", "hut", "tolland & marr"]
 description = """
 A timber hut put up on the quay for the owners' people while their ship was in dock: a table spread with plans of the ship, two chairs, a shelf of ledgers, a little iron stove with a coal box beside it, and a row of pegs by the door with a dust-coat and a bowler hat on them. The quay was to the west.
 """
+details = [
+  { when = "open:coal_box", text = "Lestrade's constable had been here before me: the padlock of the coal box hung forced, and its lid stood up." },
+]
 [rooms.owners_hut.exits]
 west = { to = "quay", aliases = ["quay", "out"] }
 out = { to = "quay", aliases = ["quay"] }

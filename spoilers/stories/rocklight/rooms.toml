@@ -10,6 +10,7 @@ details = [
   { when = "eq:tide:0", text = "The tide was out, and the landing stood high and dripping, weed hanging from its lower steps." },
   { when = "eq:tide:1", text = "The tide was making; the swell was already sucking at the lowest step." },
   { when = "eq:tide:3", text = "The tide was ebbing off the landing, leaving it streaming." },
+  { when = "open:heavy_cask", text = "The end cask stood apart from the rest now, its hoops knocked up and its head off, where Pugh had broached it on Daubeny's order." },
 ]
 on_enter = [
   { once = true, text = "[I opened my notebook and set down what Daubeny had told us on the way out.]", effects = ["clue:found"] },
@@ -27,6 +28,7 @@ The crown of the reef, a few yards of black, weed-slimed rock above high water, 
 details = [
   { when = "eq:tide:0", text = "The tide was out: the West Gully lay open below me, and the weed causeway to the old stump was bare." },
   { when = "!eq:tide:0", text = "The sea filled the West Gully and broke white over the causeway to the old stump." },
+  { when = "open:magazine_door", text = "The magazine door stood open, the two keys still in its locks." },
 ]
 [rooms.rock_top.exits]
 south = { to = "landing", aliases = ["landing", "steps", "down"], when = "!eq:tide:2", blocked = "It was high water, and the swell was breaking clean over the landing. Pugh had taken his boat off to wait for the ebb." }

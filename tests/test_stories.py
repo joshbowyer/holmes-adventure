@@ -67,6 +67,55 @@ def _mentioned(phrase, text):
     return re.search(r"(?<![\w'])" + re.escape(phrase) + r"(s|es)?(?![\w])", _norm(text)) is not None
 
 
+def unshown_changes(data):
+    """Things done out of the player's sight that change another room (a door opened,
+    a locker unlocked by someone else's order) must change that room's text too: each
+    such room needs a `details` entry whose `when` names the new state."""
+    rooms, items, chars = data.get("rooms", {}), data.get("items", {}), data.get("characters", {})
+
+    def conds(w):
+        w = w if isinstance(w, list) else ([w] if w else [])
+        return [c.lstrip("!") for part in w for c in part.split("|")]
+
+    def room_of(t):
+        if isinstance(t, list):
+            t = t[0] if t else None
+        for _ in range(10):
+            if t in items:
+                t = items[t].get("location")
+            elif t in chars:
+                t = chars[t].get("location")
+            else:
+                break
+        return t if t in rooms else None
+
+    sources = []
+    for cid, ch in chars.items():
+        for kind in ("topics", "shows"):
+            for key, vs in ch.get(kind, {}).items():
+                for v in (vs if isinstance(vs, list) else [vs]):
+                    if isinstance(v, dict):
+                        sources.append((f"{cid} {kind} {key}", ch.get("location"), v.get("effects", [])))
+    for a in data.get("actions", []):
+        sources.append((f"action {a.get('id')}", room_of(a.get("with") or a.get("target")), a.get("effects", [])))
+    problems = []
+    for where, here, effects in sources:
+        for e in effects:
+            kind, _, thing = e.partition(":")
+            if kind not in ("open", "close", "set", "unset"):
+                continue
+            cond = f"open:{thing}" if kind in ("open", "close") else f"flag:{thing}"
+            targets = {room_of(thing)} if kind in ("open", "close") else set()
+            for rid, r in rooms.items():
+                for ex in r.get("exits", {}).values():
+                    if isinstance(ex, dict) and cond in conds(ex.get("when")):
+                        targets.add(rid)
+            for room in targets - {None, here}:
+                if not any(cond in conds(d.get("when")) for d in rooms[room].get("details", [])):
+                    problems.append(f"{where}: {e} changes {room}, whose text never says so")
+    return sorted(set(problems))
+
+
 def signpost_problems(data, commands):
     """Play the walkthrough and report every command that relies on a word the player
     has not been shown: things to examine or take must be named in the text of the
@@ -242,6 +291,12 @@ class StoryTests(unittest.TestCase):
             with self.subTest(case=data["case"]["id"]):
                 walk = data.get("test", {}).get("walkthrough", [])
                 self.assertEqual(signpost_problems(data, walk), [])
+
+    def test_changes_made_elsewhere_show_in_the_room(self):
+        for d in build.source_dirs():
+            data = build.load_source(d)
+            with self.subTest(case=data["case"]["id"]):
+                self.assertEqual(unshown_changes(data), [])
 
     def test_sources_exist(self):
         self.assertTrue(build.source_dirs(), "no story sources found")

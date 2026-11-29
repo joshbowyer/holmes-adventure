@@ -79,6 +79,11 @@ must never learn it outside the game.
   - **Write clock times as 9:05** (user, 2026-11-26), never the period-style "9.5" or
     "9.05", which read as decimals. Words ("five past nine") are fine. A test enforces it.
     Aliases for typed times use spaces ("9 05"), since the parser turns ":" into a space.
+  - **A change made out of sight shows in the room it changed** (user, 2026-11-29: Pugh
+    broached the cask on Daubeny's order, but the landing never said so; Gregson's
+    sergeant appeared only inside Gilchrist's bedroom). When a topic, show or action
+    opens, unlocks or sets something in another room, give that room a `details` entry
+    gated on the new state. `test_changes_made_elsewhere_show_in_the_room` enforces it.
   - Never narrate an action the player hasn't performed. If the text says Watson pockets
     something, an effect must really do it; otherwise just describe where it lies and let
     the player TAKE it.

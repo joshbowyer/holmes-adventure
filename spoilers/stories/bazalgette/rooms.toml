@@ -65,6 +65,7 @@ Behind the hoarding lay a yard of trodden mud and stacked bricks, with a crane, 
 """
 details = [
   { when = "flag:hut_open", text = "The hut door now stood open, its padlock hanging broken where Gregson's constable had put a crowbar to it." },
+  { when = "flag:pond_drained", text = "Down the working shaft, where the black water had stood below the ladder, there was only wet brickwork now and the sound of a little stream running away in the dark." },
 ]
 on_enter = [ { effects = ["unset:below"] } ]
 [rooms.works_yard.exits]
