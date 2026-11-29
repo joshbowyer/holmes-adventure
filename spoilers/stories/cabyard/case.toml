@@ -16,7 +16,7 @@ It was a wet November morning in 1886, and we had hardly finished breakfast when
 
 "Talk," said Holmes, already on his feet. "There is always talk about cabs, Watson. It is the one subject on which every man in London is an expert and a liar. Come."
 """
-intro_note = "[You begin at Hanover Gate. Dorset Square lies south; from it, Baker Street is south and the cab yard in Lisson Grove west. The cabs' figures must be added up by you: a register counts only the miles a cab runs with its flag down. Coppers found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[You begin at Hanover Gate. Dorset Square lies south; from it, Baker Street is south and the cab yard in Lisson Grove west. The cabs' figures must be worked out by you: a register is a running total of the miles a cab has run with its flag down, so a night's hired miles are its reading in less its reading out. Coppers found while exploring buy hints from Holmes with HINT.]"
 
 # ================================================================ clues
 
@@ -81,7 +81,7 @@ text = "Mr Lisle, the clerk: Brayne had the London General's offer and told nobo
 text = "Mr Lisle, shown the cheque book: he took eighty pounds for his mother's doctor; Brayne found one stub on Saturday. Says he was in Kentish Town."
 
 [clues.fitt_registers]
-text = "Fitt: the register, sealed by Brayne, counts miles only while the flag is down (the cab hired). Fitt reads each one going out and coming in; each driver keeps a waybill of fares, time, from and to. Brayne compared them with the Distance Book; that is how he caught Tapsell."
+text = "Fitt: the register, sealed by Brayne, counts miles only while the flag is down (the cab hired), and keeps a running total like a gas meter. Fitt reads each one going out and coming in; the night's hired miles are the reading in less the reading out; each driver keeps a waybill of fares, time, from and to. Brayne compared them with the Distance Book; that is how he caught Tapsell."
 
 [clues.fitt_blot]
 text = "Fitt: No. 9's last reading was blotted by Tapsell's dripping cape: a 4, a half, and between them a 1 or a 7."
@@ -90,7 +90,7 @@ text = "Fitt: No. 9's last reading was blotted by Tapsell's dripping cape: a 4, 
 text = "Fitt: the cabs went out between 6:00 and 6:20 and came in between 1:30 and 2:10, Hale first, Tapsell last. The governor went out at ten in Hale's cab."
 
 [clues.register_book]
-text = "The Register Book, Tuesday: No. 3 (Mudd) out 6:10 at 102, in 2:05 at 120¼. No. 7 (Pinnock) out 6:00 at 58½, in 1:55 at 65¼. No. 9 (Tapsell) out 6:15 at 26¾, in 2:10 at 4?½ (the middle figure 1 or 7). No. 12 (Hale) out 6:20 at 77, in 1:30 at 86½."
+text = "The Register Book (running totals; a night's hired miles are the reading in less the reading out), Tuesday: No. 3 (Mudd) out 6:10 at 102, in 2:05 at 120¼. No. 7 (Pinnock) out 6:00 at 58½, in 1:55 at 65¼. No. 9 (Tapsell) out 6:15 at 26¾, in 2:10 at 4?½ (the middle figure 1 or 7). No. 12 (Hale) out 6:20 at 77, in 1:30 at 86½."
 
 [clues.distance_book]
 text = "The Cabman's Distance Book gives the miles between Lisson Grove, the Baker Street rank, Dorset Square, Hanover Gate, Paddington, Marble Arch, Oxford Circus, Euston, King's Cross, St John's Wood, Hammersmith, Piccadilly Circus (and Soho) and Charing Cross. (EXAMINE THE DISTANCE BOOK in the office to read the table.)"

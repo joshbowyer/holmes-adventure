@@ -113,7 +113,7 @@ text = '''"Jonah Fitt, sir, foreman. You'll want the registers, I expect, and ho
 
 [[characters.fitt.topics.registers]]
 aliases = ["the registers", "registers", "register", "how they work", "machine", "flag"]
-text = '''"A dial under the floor, sealed with Mr Brayne's lead seal, that only he could open. It counts the miles only while the cab's flag is down: that's while she's hired. Flag up, cruising for a fare or going home, she counts nothing. I read every one going out and coming in, and the men keep a waybill of their fares for the trial: time, from, to. Mr Brayne compared 'em of a morning with the Distance Book there; it's how he caught Tapsell."'''
+text = '''"A dial under the floor, sealed with Mr Brayne's lead seal, that only he could open. It counts the miles only while the cab's flag is down: that's while she's hired. Flag up, cruising for a fare or going home, she counts nothing. And it never goes back to nought, sir; it keeps a running total from the day it was fitted, like a gas meter. So I read every one going out and coming in, and what she ran hired that night is the one taken from the other, and the men keep a waybill of their fares for the trial: time, from, to. Mr Brayne compared 'em of a morning with the Distance Book there; it's how he caught Tapsell."'''
 effects = ["clue:fitt_registers"]
 
 [[characters.fitt.topics.book]]
