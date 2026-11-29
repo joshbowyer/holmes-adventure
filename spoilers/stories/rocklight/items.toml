@@ -372,11 +372,28 @@ description = "A stub of ordinary black-lead pencil, tied to a string by the hat
 
 [items.lantern_floor]
 name = "floor"
-aliases = ["lantern floor", "iron floor", "deck", "plates", "wash-leather", "bucket", "leather"]
+aliases = ["lantern floor", "iron floor", "deck", "plates"]
 location = "lantern"
 scenery = true
 clue = "lantern_blood"
-description = "The lantern's iron floor plates were bright and clean, as a keeper keeps them. By the gallery door they were cleaner still, scrubbed in a patch a yard across; and in the bucket under the lens the wash-leather was not quite dry, and wrung out pink."
+description = "The lantern's iron floor plates were bright and clean, as a keeper keeps them. By the gallery door they were cleaner still, scrubbed in a patch a yard across, and lately, for the iron there was still a shade darker with damp than the rest. Somebody had washed something off the floor by the gallery door since the last time this lantern was swept."
+
+[items.bucket]
+name = "bucket"
+aliases = ["keeper's bucket", "pail", "water"]
+location = "lantern"
+scenery = true
+container = true
+clue = "leather_pink"
+description = "A keeper's bucket of clean water under the lens, for washing the lantern glass."
+details = [ { when = "loc:wash_leather:bucket", text = "Over its rim hung a chamois wash-leather, not quite dry, and wrung out pink. The water under it had a faint rosy cloud in it." } ]
+
+[items.wash_leather]
+name = "wash-leather"
+aliases = ["leather", "chamois", "wash leather", "chamois leather", "damp leather"]
+location = "bucket"
+take_text = "I wrung the wash-leather out in the clean water till it ran clear, and wrung it again, and took it: damp, and as white as chamois ever is."
+description = "A chamois wash-leather, clean now, and damp: the kind every keeper uses on his lantern glass."
 
 [items.rail]
 name = "rail"

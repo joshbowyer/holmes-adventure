@@ -136,7 +136,7 @@ up = { to = "lantern", aliases = ["hatch", "lantern", "stair"] }
 name = "The Lantern"
 aliases = ["lantern", "lamp room"]
 description = """
-The lantern: a cage of bronze and glass at the top of the world, with the sky all round and the great lens in the middle like a beehive of crystal, turning slowly on its rollers about the lamp. Under the lens, in its pedestal, the clockwork ticked, and the iron floor round it shone. A pencil hung on a string by the hatch, as in every lighthouse. A low door gave on the gallery outside, to the west, and the hatch went down.
+The lantern: a cage of bronze and glass at the top of the world, with the sky all round and the great lens in the middle like a beehive of crystal, turning slowly on its rollers about the lamp. Under the lens, in its pedestal, the clockwork ticked, and the iron floor round it shone; a keeper's bucket stood under the lens. A pencil hung on a string by the hatch, as in every lighthouse. A low door gave on the gallery outside, to the west, and the hatch went down.
 """
 [rooms.lantern.exits]
 down = { to = "service_room", aliases = ["hatch", "service room", "stair"] }

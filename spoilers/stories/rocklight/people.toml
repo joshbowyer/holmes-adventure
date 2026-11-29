@@ -54,7 +54,7 @@ effects = ["clue:fixed_light"]
 
 [[characters.daubeny.topics.magazine]]
 aliases = ["magazine", "that magazine", "the magazine", "keys", "key", "reason"]
-when = ["clue:body", "clue:lantern_blood", "!open:magazine_door"]
+when = ["clue:body", "clue:lantern_blood", "clue:leather_pink", "!open:magazine_door"]
 text = '''I told him what I had found on the body, and the scrubbed floor by the gallery door, and the wrung-out leather. He heard me without a word, and his face changed. "Struck down in his own lantern," he said. "Then this is murder, and not drink and a rail." He walked to the barrack door and called the engineer out, and stood over him while Lathom unlocked the upper lock, and put the dead man's key into the lower with his own hand. "There, Doctor. It's open. Count what you like."'''
 effects = ["open:magazine_door", "clue:murder"]
 

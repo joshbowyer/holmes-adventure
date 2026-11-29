@@ -154,7 +154,10 @@ text = "The clockwork's plate: 'Weight runs 70 minutes from full. To be wound ho
 text = "The lantern pencil on its string, by which the journal is always written, is ordinary black lead."
 
 [clues.lantern_blood]
-text = "In the lantern: the floor scrubbed clean in a yard-wide patch by the gallery door; the wash-leather in the bucket not quite dry, and wrung out pink."
+text = "In the lantern: the floor by the gallery door scrubbed clean in a yard-wide patch, and lately; still damp."
+
+[clues.leather_pink]
+text = "In the lantern bucket: the wash-leather, not quite dry, wrung out pink, and a faint rosy cloud in the water."
 
 [clues.bottle_shards]
 text = "On the gallery by the rail: the broken pieces of a black rum bottle, and the deck smelling of rum. The rail looks straight down into the West Gully."
@@ -180,6 +183,31 @@ verb = ["open", "broach", "use"]
 target = "magazine_door"
 when = "!open:magazine_door"
 text = "Two locks, and neither key mine. It would take Daubeny's word, and Lathom's key, and the dead man's."
+
+[[actions]]
+id = "leather_journal"
+verb = ["use", "wet"]
+target = "wash_leather"
+with = "journal"
+when = "!clue:copying_ink"
+text = "I laid a corner of the damp wash-leather on the tail of a letter in each entry on the page, one after another, and lifted it. Bevan's entries left nothing on it but a grey smudge, like any black-lead pencil; so did Griffiths's at twelve. The entries for one o'clock and two o'clock bled purple into the chamois at a touch. They were written in copying pencil, in a careful copy of Griffiths's hand."
+effects = ["clue:copying_ink"]
+
+[[actions]]
+id = "journal_leather"
+verb = ["wet", "use"]
+target = "journal"
+with = "wash_leather"
+when = "!clue:copying_ink"
+text = "I laid a corner of the damp wash-leather on the tail of a letter in each entry on the page, one after another, and lifted it. Bevan's entries left nothing on it but a grey smudge, like any black-lead pencil; so did Griffiths's at twelve. The entries for one o'clock and two o'clock bled purple into the chamois at a touch. They were written in copying pencil, in a careful copy of Griffiths's hand."
+effects = ["clue:copying_ink"]
+
+[[actions]]
+id = "leather_journal_again"
+verb = ["use", "wet"]
+target = "wash_leather"
+with = "journal"
+text = "I had tried that already. The one o'clock and two o'clock entries bled purple; the rest only smudged grey."
 
 [[actions]]
 id = "wet_journal"
@@ -245,7 +273,7 @@ texts = [
 
 [[hints]]
 id = "lantern"
-done = ["clue:clockwork", "clue:lantern_pencil", "clue:lantern_blood", "clue:journal"]
+done = ["clue:clockwork", "clue:lantern_pencil", "clue:lantern_blood", "clue:leather_pink", "clue:journal"]
 texts = [ "\"He was on watch in the lantern. Every part of it, Watson, and the book under it.\"" ]
 
 [[hints.parts]]
@@ -263,6 +291,10 @@ text = "In the lantern, EXAMINE THE PENCIL ON A STRING."
 [[hints.parts]]
 done = "clue:lantern_blood"
 text = "In the lantern, EXAMINE THE FLOOR."
+
+[[hints.parts]]
+done = "clue:leather_pink"
+text = "In the lantern, EXAMINE THE BUCKET."
 
 [[hints]]
 id = "gallery"
@@ -380,12 +412,12 @@ when = ["clue:fixed_light", "clue:clockwork", "clue:journal"]
 done = "clue:copying_ink"
 texts = [
   "\"Daubeny's log, the brass plate on the clock, and the journal cannot all be telling the truth, Watson. Which one has a man's hand in it?\"",
-  "\"In the service room, WET THE JOURNAL, Watson: a wet finger on each entry. Or EXAMINE THE STATION JOURNAL again, now that you know when the light stood still.\"",
+  "\"Take the damp wash-leather from the bucket in the lantern, Watson, and in the service room USE THE WASH-LEATHER ON THE JOURNAL, entry by entry.\"",
 ]
 
 [[hints]]
 id = "magazine"
-when = ["clue:body", "clue:lantern_blood"]
+when = ["clue:body", "clue:lantern_blood", "clue:leather_pink"]
 done = "open:magazine_door"
 texts = [
   "\"You can show Daubeny that this was no drunken fall, Watson, and he asked for a reason to open his magazine.\"",
@@ -672,9 +704,9 @@ walkthrough = [
   "up", "examine ensign", "talk to bevan", "ask bevan about my watch",
   "ask bevan about mr griffiths", "examine lockers",
   "up", "examine station journal", "examine medicine chest", "take half-sovereign", "examine signal flags",
-  "up", "examine clockwork", "examine pencil on a string", "examine floor", "examine lens",
+  "up", "examine clockwork", "examine pencil on a string", "examine floor", "examine bucket", "take wash-leather", "examine lens",
   "w", "examine rail", "take clasp-knife", "examine clasp-knife", "examine tool chest", "e",
-  "down", "examine station journal",
+  "down", "use wash-leather on station journal",
   "down", "down", "down", "down", "down",
   "in", "talk to gentleman", "ask lathom about sunday night", "ask lathom about the signal",
   "ask lathom about my hand", "talk to black-bearded man", "ask treloar about sunday night",
