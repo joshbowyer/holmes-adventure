@@ -555,9 +555,7 @@ Exploration premises:
     which leaves the Mint and cannot be reached in play). Exploration of the coining
     process: die room and die book, hardening shop, press room, engine house, melting
     house, rolling room, weighing room, assay office, gate lodge with the police's
-    gate and key books. Built a step harder by depth: the key fact sits three
-    witnesses deep, each freed by the one before, and the physical evidence offers a
-    second route to it. Not yet played).
+    gate and key books. Built a step harder by depth. Not yet played).
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
     difficulty each time; just step it up.
