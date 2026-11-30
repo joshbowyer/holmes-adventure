@@ -18,8 +18,30 @@ from holmes.engine.story import as_list
 YES = {"y", "yes", "aye", "yea", "ok", "very well"}
 
 
+def ready(game) -> bool:
+    """Has the player found everything that the right answers to the final questions
+    are gated on? Then the hints should stop sending them back over old ground."""
+    if not any(h.get("ready") for h in game.story.hints):
+        return False                     # only for a case that has a reckoning step for it
+    final = game.story.final
+    sol = final.get("solution")
+    if not sol or not final.get("questions"):
+        return False
+    for q in final["questions"]:
+        right = next((o for o in q["options"] if o["id"] == sol.get(q["id"])), None)
+        if right is None or not check(game.state, right.get("when")):
+            return False
+    return True
+
+
 def current_hint(game) -> dict | None:
     st = game.state
+    if ready(game):
+        # once every right answer can be given, a hint goes to the reckoning, not to
+        # some small find left behind early on (user, 2026-11-30, on the Mint)
+        for h in game.story.hints:
+            if h.get("ready") and check(st, h.get("when")):
+                return h
     for h in game.story.hints:
         if check(st, h.get("when")) and not (h.get("done") and check(st, h["done"])):
             return h
@@ -30,7 +52,12 @@ def tiers(game, h: dict) -> list[str]:
     texts = list(as_list(h.get("texts", [])))
     parts = h.get("parts")
     if parts:
-        todo = [p["text"] for p in parts if not check(game.state, p.get("done"))]
+        done = [p for p in parts if check(game.state, p.get("done"))]
+        if done:
+            # part of the step is done already, so the vaguer tiers (which speak of the
+            # whole step) would only tell the player what they know: go to what is left
+            texts = []
+        todo = [p["text"] for p in parts if p not in done]
         texts.append('"' + " ".join(todo or [p["text"] for p in parts]) + '"')
     return texts
 
@@ -38,6 +65,10 @@ def tiers(game, h: dict) -> list[str]:
 def give_hint(game) -> None:
     story, st = game.story, game.state
     case = story.case
+    if ready(game):
+        game.note(case.get("hint_ready", "[You have found everything the answers need. "
+                                         "You may ACCUSE whenever you are ready; a hint "
+                                         "now will only help you put it together.]"))
     h = current_hint(game)
     if h is None:
         game.say(case.get("hint_none",

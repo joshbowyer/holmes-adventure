@@ -539,6 +539,7 @@ texts = [
 
 [[hints]]
 id = "reckoning"
+ready = true
 texts = [
   "\"The die never reached the tray, Watson. The boy could not shift No. 4's reverse and left it in, and Gedge, back from his beer, never looked. At six it was in the press; by morning it was gone. Who had the press room after six, alone, with a lantern and the spare die-key?\"",
   "\"The lantern stopped at No. 4 for five minutes. The spare die-key is scored where it slipped on a seized screw, the screw is burred, and there is blood on the holder; and the sergeant's knuckles are skinned. He reported every holder empty.\"",

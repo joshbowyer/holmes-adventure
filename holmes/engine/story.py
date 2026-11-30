@@ -21,7 +21,9 @@ Story data shape (authored as TOML, shipped encoded as JSON):
   clues.ID    text (the notebook entry)
   verbs       extra verb words: {verb: [synonyms]}
   actions[]   verb, target, with, when, text, effects, once, id
-  hints[]     id, when, done, texts[]
+  hints[]     id, when, done, texts[], parts[] {done, text}, ready (the step given once
+              every right final answer can be chosen, ahead of steps left undone)
+  case.hint_ready  the free notice HINT gives once every right answer can be chosen
   final       the final puzzle: {type, ...}
   endings.ID  title, text
 

@@ -602,6 +602,39 @@ class GameTests(unittest.TestCase):
         self.assertTrue(g.finished)
 
 
+class HintProgressTests(unittest.TestCase):
+    """Hints never sell what the player already has (user, 2026-11-30, on the Mint)."""
+
+    def game(self, gated=True):
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        data["hints"] = [
+            {"id": "two", "done": ["clue:found_key", "clue:rope_pulled"], "texts": ["vague"],
+             "parts": [{"done": "clue:found_key", "text": "get key"},
+                       {"done": "clue:rope_pulled", "text": "pull rope"}]},
+            {"id": "end", "ready": True, "texts": ["reckon"]},
+        ]
+        if gated:
+            data["final"]["questions"][0]["options"][0]["when"] = "flag:asked"
+        return Game(Story(data), ScriptedConsole([]), autosave=False)
+
+    def test_partly_done_step_goes_straight_to_what_is_left(self):
+        from holmes.engine.hints import tiers
+        g = self.game()
+        h = g.story.hints[0]
+        self.assertEqual(tiers(g, h)[0], "vague")
+        g.state.clues.append("found_key")
+        self.assertEqual(tiers(g, h), ['"pull rope"'])
+
+    def test_ready_goes_to_the_reckoning(self):
+        g = self.game()
+        self.assertEqual(current_hint(g)["id"], "two")
+        g.state.flags.add("asked")                   # every right answer now offered
+        self.assertEqual(current_hint(g)["id"], "end")
+        g.handle("hint")
+        self.assertIn("ACCUSE", "".join(g.io.output))
+
+
 class LongCaseTests(unittest.TestCase):
     """Cab travel, a notebook in parts, and a bad ending met in play."""
 

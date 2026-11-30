@@ -37,10 +37,17 @@ confidant = true
 description = "Mr Athelney Jones of Scotland Yard: stout, red-faced, and confident, who had once told Holmes that he was a theorist, and had since had cause to think better of him, though not often for long."
 presence = "Inspector Jones stood at the long table."
 unknown_topic = '''"Nothing on that, Doctor," said Jones.'''
-unknown_show = '''Jones looked at it and pursed his lips. "Noted, Doctor."'''
+unknown_show = '''Jones looked at it and pursed his lips. "Noted, Doctor. If it points at somebody, don't give it me in pieces: put your whole case to me in here, who and how and why, and I'll act on it." (When you are ready, ACCUSE.)'''
 
 [[characters.jones.greeting]]
-text = '''"Dr Watson! And Mr Holmes is on his knees in the die room, I suppose, measuring the dust. Well, he's welcome. I'll give you the case as I have it, and the search at the gate, and the setter, Gedge, who's my man. And there's what I found on the table, which you may look at and welcome."'''
+text = '''"Dr Watson! And Mr Holmes is on his knees in the die room, I suppose, measuring the dust. Well, he's welcome. I'll give you the case as I have it, and the search at the gate, and the setter, Gedge, who's my man. And there's what I found on the table, which you may look at and welcome. If you come to think it's somebody else, Doctor, you come and tell me."'''
+
+# Any name, any suspicion, any request to search: one answer for all of them, so it tells
+# nothing, and points the player to ACCUSE (user, 2026-11-30: "I can't ask or show him or
+# Jones anything to let me get after anything more").
+[[characters.jones.topics.somebody_else]]
+aliases = ["somebody else", "someone else", "suspect", "suspects", "my suspect", "who did it", "the thief", "thief", "arrest", "an arrest", "warrant", "a warrant", "permission", "search his quarters", "his quarters", "quarters", "accusation", "my case", "threlfall", "sergeant threlfall", "the sergeant", "sergeant", "pym", "constable pym", "hollowell", "bertie", "the boy", "mapplebeck", "the keeper", "brindle", "the melter", "furze", "the engine-man", "pentreath", "the superintendent", "wenlock", "dr wenlock", "van vleck", "mr van vleck", "smith", "the caller", "quelch", "mordecai quelch"]
+text = '''Jones put down his pencil. "If you've come to think it's somebody else, Doctor, I'll hear you, and gladly. But not in bits and pieces in a corridor. Come and put it to me in here, in front of the Superintendent: who took it, and where it was, and when, and how, and how it got out, and why. Make it hang together, and I'll act on it, whoever it is." (When you are ready, ACCUSE.)'''
 
 [[characters.jones.topics.case]]
 aliases = ["the case", "case", "what happened", "the die", "my theory", "theory", "your theory", "the ditch", "ditch"]
