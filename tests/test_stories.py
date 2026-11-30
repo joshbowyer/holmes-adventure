@@ -177,6 +177,11 @@ def signpost_problems(data, commands):
                 problems.append(f"step {step}: {line!r} (topic never raised)")
         elif cmd and (cmd.verb in SIGNPOSTED_VERBS or cmd.verb in story.verbs):
             for phrase in (cmd.obj, cmd.obj2):
+                found = game.match(phrase or "", people)
+                if len(found) == 1 and story.characters[found[0]].get("follows_when") \
+                        and check(game.state, story.characters[found[0]]["follows_when"]) \
+                        and found[0] in game.state.met:
+                    continue                 # someone at the player's side all along
                 if phrase and not _mentioned(phrase, here):
                     problems.append(f"step {step}: {line!r} ({phrase!r} not named in the room)")
         mark = len(console.output)

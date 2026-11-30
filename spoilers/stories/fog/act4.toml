@@ -1,0 +1,946 @@
+# ====================================================================================
+# PART FOUR: THE NIGHT (Gray's Inn, the Temple, Holborn, Bloomsbury, Bermondsey)
+# ====================================================================================
+
+[verbs]
+hold = ["hold"]
+compare = ["compare"]
+
+[case.travel.places.gray_square]
+name = "Gray's Inn"
+aliases = ["gray's inn", "grays inn", "marrable's", "marrable's chambers", "south square", "marrable"]
+when = "clue:holmes_next3"
+text = "We drove up Whitehall, along the Strand, and up Chancery Lane in a fog that had thickened with the dark into something one could almost lean upon, and so in at the gate of Gray's Inn."
+
+[case.travel.places.kbw]
+name = "the Temple"
+aliases = ["temple", "the temple", "king's bench walk", "kings bench walk", "saltmarsh", "mr saltmarsh", "the examiner", "examiner"]
+when = ["clue:holmes_next3", "clue:marrable_law"]
+text = "We drove down to Fleet Street and in under the old gateway of the Inner Temple, where the lamps in the courts burned yellow in the fog and one could hear the river."
+
+[case.travel.places.hall_street]
+name = "St Andrew's Hall"
+aliases = ["st andrew's hall", "st andrews hall", "the hall", "hall", "holborn", "the meeting", "the claimant's meeting", "claimant's meeting", "meeting"]
+when = "clue:holmes_next3"
+text = "We drove to Holborn, where the crowd for the Claimant's meeting filled the pavement and spilled into the road, and the cab could go no nearer than a hundred yards."
+
+[case.travel.places.bedford_place]
+name = "Bloomsbury"
+aliases = ["bloomsbury", "bedford place", "9 bedford place", "the committee", "committee", "committee rooms", "the committee rooms", "the committee's rooms", "haverell committee"]
+when = ["clue:holmes_next3", "clue:kitteridge_committee|clue:handbill|clue:marrable_list"]
+text = "We drove to Bloomsbury, through squares of tall dark houses where the fog lay in the railings like wool caught on a fence."
+
+[case.travel.places.ropemaker_court]
+name = "Bermondsey"
+aliases = ["bermondsey", "neckinger", "ropemaker's court", "mrs tremlett's", "tremlett's", "the nurse's", "the nurse"]
+when = ["clue:holmes_next3", "clue:cutting"]
+text = "Across London Bridge we went, and down into Bermondsey, where the fog smelled of tanneries and the river, and the cab-lamps showed nothing but wet brick."
+
+# ---------------------------------------------------------------- rooms: Gray's Inn
+
+[rooms.gray_square]
+name = "South Square, Gray's Inn"
+aliases = ["south square", "gray's inn", "square"]
+description = """
+South Square, Gray's Inn: a quiet square of old brick chambers round a patch of grass, the lamps over the staircase doors making each its own small island in the fog. On the doorpost of No. 1 the names of the tenants were painted, floor by floor. Through an archway to the north lay Field Court, where Coyle had his office.
+"""
+on_enter = [
+  { once = true, text = "There was a light in the second-floor windows of No. 1." },
+]
+[rooms.gray_square.exits]
+in = { to = "marrable_outer", aliases = ["no 1", "staircase", "chambers", "marrable's chambers", "door"] }
+up = { to = "marrable_outer", aliases = ["staircase", "stairs"] }
+north = { blocked = "Field Court was dark, and Coyle's office door bore a police seal. Lestrade had been there before us.", aliases = ["field court", "archway", "coyle's office"] }
+
+[rooms.marrable_outer]
+name = "Mr Marrable's Outer Office"
+aliases = ["outer office", "clerk's room"]
+description = """
+The outer office of Marrable & Webb, solicitors, on the second floor: deed boxes painted with the names of families, a copying press on a stand, and a high desk where an elderly clerk in an alpaca coat was writing in a round, beautiful hand. A door led west to Mr Marrable's room; the stairs went down to the square.
+"""
+[rooms.marrable_outer.exits]
+down = { to = "gray_square", aliases = ["stairs", "square", "out"] }
+out = { to = "gray_square", aliases = ["square"] }
+west = { to = "marrable_room", aliases = ["mr marrable's room", "marrable's room", "door"] }
+
+[rooms.marrable_room]
+name = "Mr Marrable's Room"
+aliases = ["mr marrable's room", "marrable's room"]
+description = """
+A comfortable, shabby room with a Turkey carpet, a big table under green-shaded lamps covered in briefs and bundles tied with tape, and a sideboard with a decanter on it. A tall, heavy, florid gentleman stood with his back to the fire; at the table sat a small, neat, grey-whiskered man in spectacles. The outer office was to the east.
+"""
+[rooms.marrable_room.exits]
+east = { to = "marrable_outer", aliases = ["outer office", "out"] }
+out = { to = "marrable_outer", aliases = ["outer office"] }
+
+# ---------------------------------------------------------------- rooms: the Temple
+
+[rooms.kbw]
+name = "King's Bench Walk"
+aliases = ["king's bench walk", "temple", "the temple"]
+description = """
+King's Bench Walk in the Inner Temple: a long row of tall old brick houses, all chambers, on one side of a broad walk, with the gardens and the river somewhere beyond in the fog. On the doorpost of one staircase, among the barristers, was painted MR SALTMARSH, SECOND FLOOR.
+"""
+[rooms.kbw.exits]
+in = { to = "saltmarsh_room", aliases = ["staircase", "saltmarsh's", "mr saltmarsh's", "chambers", "door"] }
+up = { to = "saltmarsh_room", aliases = ["staircase", "stairs"] }
+
+[rooms.saltmarsh_room]
+name = "Mr Saltmarsh's Chambers"
+aliases = ["saltmarsh's chambers", "chambers"]
+description = """
+A low panelled room lined with law reports in calf, warm with a fire and smelling of old paper, where a white-haired gentleman in a velvet smoking cap sat over a brief with his feet on the fender. The stairs went down to the Walk.
+"""
+[rooms.saltmarsh_room.exits]
+down = { to = "kbw", aliases = ["stairs", "walk", "out"] }
+out = { to = "kbw", aliases = ["walk"] }
+
+# ---------------------------------------------------------------- rooms: St Andrew's Hall
+
+[rooms.hall_street]
+name = "Outside St Andrew's Hall"
+aliases = ["outside st andrew's hall", "holborn", "street", "pavement"]
+description = """
+Holborn, outside St Andrew's Hall: a jostling crowd of clerks, shop-girls, artisans, and old ladies in their best bonnets, all for the Claimant, with a brass band trying to play "See the Conquering Hero" in the fog. By the doors a table had been set up, with a flaring lamp, where Haverell Bonds were being sold; and the pavement was white with trodden handbills. The doors of the hall were to the north.
+"""
+[rooms.hall_street.exits]
+north = { to = "hall_inside", aliases = ["doors", "hall", "in", "the hall", "st andrew's hall"] }
+in = { to = "hall_inside", aliases = ["doors", "hall"] }
+
+[rooms.hall_inside]
+name = "St Andrew's Hall"
+aliases = ["st andrew's hall", "hall", "the meeting"]
+description = """
+The great hall, packed to the doors and hot as an oven, with gas jets roaring along the walls and a banner across the end of it: RIGHT IS MIGHT: HAVERELL FOR HAVERELL COURT. On the platform, among a row of gentlemen in frock coats, stood the Claimant himself. We had seats in the front row of the gallery, which hung over the end of the platform. The doors to the street were to the south.
+"""
+on_enter = [
+  { once = true, text = """
+He was a big, broad, sunburned man of thirty-two or thereabouts, with a fair beard and a great voice, and he spoke as men speak who have spoken in the open air: of the long years among the Zulus, of the father who had died without forgiving him, of the brother who had shut the door of his own house in his face. And then, at the height of it, he tore off his coat and rolled up his left sleeve to the elbow and held up his great brown arm to the gaslight, and the hall rose and roared.
+
+On the forearm was an anchor, done in blue, and under it the letters R.H., pricked in red.
+
+Along the row of frock coats behind him I saw Mr Dawe, cheering with his hat, and at the very end, on a little chair, the grey figure of Mr Kitteridge, very still. When next I looked, at the end of the speech, his chair was empty. Somebody near us said that the poor gentleman had felt faint in the heat and gone home.
+""", effects = ["clue:claimant_speech", "move:kitteridge:nowhere", "move:dawe:nowhere"] },
+]
+[rooms.hall_inside.exits]
+south = { to = "hall_street", aliases = ["doors", "street", "out"] }
+out = { to = "hall_street", aliases = ["doors", "street"] }
+
+# ---------------------------------------------------------------- rooms: Bloomsbury
+
+[rooms.bedford_place]
+name = "Bedford Place"
+aliases = ["bedford place", "bloomsbury", "street"]
+description = """
+Bedford Place, Bloomsbury: a short, quiet street of tall flat-fronted houses running up to Russell Square, every one alike, with fanlights over the doors. On the railings of No. 9 hung a painted board. The door of No. 9 was to the west.
+"""
+[rooms.bedford_place.exits]
+west = { to = "committee_office", aliases = ["no 9", "door", "committee rooms", "the committee", "in"] }
+in = { to = "committee_office", aliases = ["no 9", "door"] }
+
+[rooms.committee_office]
+name = "The Committee's Office"
+aliases = ["committee's office", "office", "committee rooms"]
+description = """
+The front room of No. 9, made into an office: a counter with a ledger of bonds on it, a row of pigeon-holes, a framed paper on the wall, and over the mantelpiece a looking-glass. A sharp-faced office boy of fifteen sat on a high stool behind the counter, kicking his heels. A door at the back led west to the Secretary's room, and the street was to the east.
+"""
+[rooms.committee_office.exits]
+east = { to = "bedford_place", aliases = ["street", "out"] }
+out = { to = "bedford_place", aliases = ["street"] }
+west = { to = "secretary_room", aliases = ["secretary's room", "back", "door", "kitteridge's room"] }
+
+[rooms.secretary_room]
+name = "The Secretary's Room"
+aliases = ["secretary's room", "kitteridge's room"]
+description = """
+A small back room, very neat: a desk with a letter-copying press on it, a hard chair, a coat-stand, and on the wall a framed card. Everything in it was square and in its place, from the pens to the pins. The office was to the east.
+"""
+[rooms.secretary_room.exits]
+east = { to = "committee_office", aliases = ["office", "out"] }
+out = { to = "committee_office", aliases = ["office"] }
+
+# ---------------------------------------------------------------- rooms: Bermondsey
+
+[rooms.ropemaker_court]
+name = "Ropemaker's Court, Bermondsey"
+aliases = ["ropemaker's court", "court", "bermondsey", "neckinger"]
+description = """
+Ropemaker's Court: a cramped little court of old weather-boarded cottages off the Neckinger, with a gutter down the middle and one lamp. The cottage at the end, Mrs Tremlett's, was dark, with a bill in the window: TO LET. Next to it a door stood open on a lit kitchen. The lit door was to the north.
+"""
+[rooms.ropemaker_court.exits]
+north = { to = "brine_kitchen", aliases = ["lit door", "kitchen", "next door", "door", "in"] }
+in = { to = "brine_kitchen", aliases = ["lit door", "kitchen"] }
+
+[rooms.brine_kitchen]
+name = "Mrs Brine's Kitchen"
+aliases = ["mrs brine's kitchen", "kitchen"]
+description = """
+A poor, clean kitchen with a fire, a mangle, and a line of washing overhead. A big, slow, kindly woman with her sleeves rolled up stood at the mangle, and a girl of twelve sat by the fire with a slate. The court was to the south.
+"""
+[rooms.brine_kitchen.exits]
+south = { to = "ropemaker_court", aliases = ["court", "out"] }
+out = { to = "ropemaker_court", aliases = ["court"] }
+
+# ---------------------------------------------------------------- items: Gray's Inn
+
+[items.gi_names]
+name = "doorpost"
+aliases = ["names", "painted names", "no 1", "tenants"]
+location = "gray_square"
+scenery = true
+description = "The tenants of No. 1, South Square, painted on the doorpost in white: on the second floor, MARRABLE & WEBB, SOLICITORS."
+
+[items.gi_grass]
+name = "grass"
+aliases = ["patch of grass", "lamps", "islands"]
+location = "gray_square"
+scenery = true
+description = "A square of sooty grass, and lamps over the staircase doors."
+
+[items.deed_boxes]
+name = "deed boxes"
+aliases = ["boxes", "deed box", "families"]
+location = "marrable_outer"
+scenery = true
+description = "Black tin deed boxes, each painted with the name of a family. One, newer than the rest, said HAVERELL in white letters."
+
+[items.mo_press]
+name = "copying press"
+aliases = ["press", "letter book", "letter-book", "copy book", "out-letter book"]
+location = "marrable_outer"
+scenery = true
+description = "A letter-copying press on its stand, and beside it the firm's letter book, in which every letter that leaves the office is copied on tissue before it goes. The clerk saw me looking, and turned it towards me with a little bow."
+clue = "marrable_letterbook"
+
+[items.high_desk]
+name = "high desk"
+aliases = ["desk", "round hand"]
+location = "marrable_outer"
+scenery = true
+description = "A clerk's high desk, sloped, with an inkstand and a sheet of engrossing in a round, beautiful hand that would not have disgraced a writing master."
+
+[items.mr_table]
+name = "big table"
+aliases = ["table", "briefs", "bundles", "papers", "lamps"]
+location = "marrable_room"
+scenery = true
+container = true
+surface = true
+description = "A great table under green-shaded lamps, covered in the briefs and papers of Haverell v. Haverell."
+details = [ { when = "loc:coyle_reports:mr_table", text = "Among them, under Mr Marrable's hand, lay a bundle of reports in Coyle's sprawling writing." } ]
+
+[items.coyle_reports]
+name = "reports"
+article = "some"
+aliases = ["coyle's reports", "bundle of reports", "bundle", "report"]
+location = "mr_table"
+description = """
+Coyle's reports to Marrable, in his big, sprawling hand, a page or two for each witness. On Mrs Tremlett, 4 November: "Much shaken. Says the Claimant's nursery tales are her own words, told to a gentleman who came about a book. Will think." On Abney, 13 November: "Compared the letters with the boy's exercises. Very low. Will come Wednesday, I think." On Gotobed, 16 November: "Saw the red in the photograph and swore. Will come." On Lomax, 13 November: "Measuring ears. Will come if the figures hold." On Mrs Hallam: "Will come; asked to write first to the other side, to be fair to him. Told her she might." On Orchard: "Never believed him. Will come and say so."
+"""
+clue = "coyle_reports"
+take_text = "Marrable nodded, and I took up the reports."
+
+[items.sideboard]
+name = "sideboard"
+aliases = ["decanter", "sherry"]
+location = "marrable_room"
+scenery = true
+description = "A sideboard with a decanter of sherry and some glasses. Sir Aubrey had helped himself; Mr Marrable's glass, by his elbow, was full of water."
+
+# ---------------------------------------------------------------- items: the Temple
+
+[items.kbw_houses]
+name = "houses"
+aliases = ["brick houses", "staircase", "doorpost", "walk", "gardens", "river"]
+location = "kbw"
+scenery = true
+description = "Tall old brick houses, all chambers, with the names of barristers painted on the doorposts; and among them, MR SALTMARSH, SECOND FLOOR."
+
+[items.law_reports]
+name = "law reports"
+aliases = ["reports", "books", "calf"]
+location = "saltmarsh_room"
+scenery = true
+container = true
+description = "Law reports bound in calf, a hundred years of them, floor to ceiling."
+details = [ { when = "loc:coin_reports:law_reports", text = "On a ledge of the bookcase, before the volumes, somebody had left a sixpence." } ]
+
+[items.coin_reports]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "law_reports"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+# ---------------------------------------------------------------- items: St Andrew's Hall
+
+[items.crowd]
+name = "crowd"
+aliases = ["band", "brass band", "people", "old ladies"]
+location = "hall_street"
+scenery = true
+description = "The Claimant's people: the respectable poor of London, who had put their savings into Haverell Bonds and come to cheer their money."
+
+[items.bond_table]
+name = "table"
+aliases = ["bond table", "flaring lamp", "lamp"]
+location = "hall_street"
+scenery = true
+container = true
+surface = true
+description = "A table with a flaring naphtha lamp, where a clerk sold Haverell Bonds out of a japanned box."
+details = [ { when = "loc:bond:bond_table", text = "A specimen bond lay pinned open under the lamp, for the public to admire." } ]
+
+[items.bond]
+name = "specimen bond"
+aliases = ["bond", "haverell bond", "haverell bonds", "specimen"]
+location = "bond_table"
+description = """
+A Haverell Bond for one hundred pounds, engraved with a picture of Haverell Court, promising to repay one thousand pounds to the bearer within three months of the Plaintiff's coming into his estates. It was signed at the foot, in ink, by the Claimant himself: "Rupert Haverell". The hand was a big one, but it sloped forward, and the i's were dotted with plain dots, and the R was a plain R.
+"""
+clue = "bond"
+take_text = "The clerk let me unpin the specimen for a moment, keeping a sharp eye on me."
+
+[items.handbills]
+name = "handbills"
+aliases = ["handbill", "bills"]
+location = "hall_street"
+scenery = true
+description = "Handbills, trodden into the wet: TONIGHT AT EIGHT. MR RUPERT HAVERELL WILL ADDRESS HIS FRIENDS. Bonds may be had at the doors, or of the Hon. Secretary, the Haverell Committee, 9 Bedford Place, Bloomsbury."
+clue = "handbill"
+
+[items.banner]
+name = "banner"
+aliases = ["platform", "frock coats", "gas jets"]
+location = "hall_inside"
+scenery = true
+description = "RIGHT IS MIGHT: HAVERELL FOR HAVERELL COURT, in gold on red, over a platform crowded with the Claimant's gentlemen."
+
+[items.gallery_rail]
+name = "gallery"
+aliases = ["front row", "seats", "rail"]
+location = "hall_inside"
+scenery = true
+container = true
+description = "The front row of the gallery, hanging over the end of the platform, so close that I could have dropped my hat on the Claimant's head."
+details = [ { when = "loc:coin_gallery:gallery_rail", text = "On the ledge under the rail, among the orange peel, lay a sixpence." } ]
+
+[items.coin_gallery]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "gallery_rail"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+# ---------------------------------------------------------------- items: Bloomsbury
+
+[items.committee_board]
+name = "painted board"
+aliases = ["board", "railings", "no 9"]
+location = "bedford_place"
+scenery = true
+description = "A board on the railings: THE HAVERELL COMMITTEE. OFFICES. BONDS ISSUED. Hon. Secretary, Mr J. Kitteridge. Hours ten till seven."
+clue = "committee_board"
+
+[items.bond_ledger]
+name = "ledger"
+aliases = ["ledger of bonds", "counter", "bonds"]
+location = "committee_office"
+scenery = true
+description = "A ledger of bonds sold: names and sums in a round clerkly hand, page after page, the savings of half the respectable poor of London."
+
+[items.pigeonholes]
+name = "pigeon-holes"
+aliases = ["pigeonholes", "pigeon holes", "letters"]
+location = "committee_office"
+scenery = true
+description = "A row of pigeon-holes for the post, all empty. The office boy said that Mr Kitteridge took every letter out himself, the moment it came."
+
+[items.circular]
+name = "framed paper"
+aliases = ["paper", "circular", "frame", "notice"]
+location = "committee_office"
+scenery = true
+description = """
+A printed circular, framed, the copy of one sent out by the Committee, by the look of it, to every witness:
+
+"THE HAVERELL CLAIM. TO OUR FRIENDS WHO HAVE GIVEN EVIDENCE. You may be visited by agents of the Defendant, who will seek by threats or tricks to shake your testimony. Say nothing to them. If you are in ANY DIFFICULTY OR DOUBT whatever, write at once, privately, to the Hon. Secretary, 9 Bedford Place, W.C., who will call upon you without delay. J. Kitteridge, Hon. Sec."
+"""
+clue = "circular"
+
+[items.looking_glass]
+name = "looking-glass"
+aliases = ["looking glass", "mirror", "glass", "mantelpiece"]
+location = "committee_office"
+scenery = true
+description = "An oval looking-glass over the mantelpiece, in a gilt frame."
+
+[items.sec_desk]
+name = "desk"
+aliases = ["pens", "pins"]
+location = "secretary_room"
+scenery = true
+container = true
+surface = true
+description = "A small desk, very neat, with pens and pins in their trays and nothing out of its place."
+details = [ { when = "loc:bradshaw:sec_desk", text = "On it lay a Bradshaw, open, face down." } ]
+
+[items.bradshaw]
+name = "Bradshaw"
+aliases = ["bradshaw", "railway guide", "guide", "timetable"]
+location = "sec_desk"
+description = "Bradshaw's Railway Guide for November, open at the South Eastern Railway's Greenwich line. One train had been ticked lightly in pencil: London Bridge, 8:40 p.m.; Greenwich, 8:56. The trains after it on the page were the 8:55, arriving 9:11, and the 9:10, arriving 9:26; and from Greenwich station to Croom's Hill, the guide said, was a walk of eight minutes."
+clue = "bradshaw"
+take_text = "I took the Bradshaw."
+
+[items.copying_press]
+name = "letter-copying press"
+aliases = ["copying press", "press", "screw press"]
+location = "secretary_room"
+scenery = true
+container = true
+description = "A letter-copying press: an iron screw press, in which a letter freshly written is pressed against a damp tissue leaf of the copying book, so that a copy of it comes off on the tissue."
+details = [ { when = "loc:copy_book:copying_press", text = "The copying book was in the press." } ]
+
+[items.copy_book]
+name = "copying book"
+aliases = ["copy book", "letter book", "copying-book", "book", "tissue", "leaves"]
+location = "copying_press"
+description = "The Committee's copying book, of thin damp tissue leaves bound in a stiff cover, in which a copy of every letter sent out is taken in the press. A dozen leaves near the end had been cut out, close to the binding, with a very sharp knife. But a copy on damp tissue goes through, faintly, on to the leaf beneath; and on each leaf facing a cut one there was a ghost of brown writing, backwards, as writing looks in a looking-glass."
+clue = "copy_book"
+take_text = "I took the copying book out of the press."
+
+[items.pledge_card]
+name = "framed card"
+aliases = ["card", "pledge", "pledge card", "temperance"]
+location = "secretary_room"
+scenery = true
+description = "A framed card, illuminated: \"I PROMISE, BY DIVINE ASSISTANCE, TO ABSTAIN FROM ALL INTOXICATING LIQUORS.\" Signed J. Kitteridge, and dated twenty years back."
+clue = "pledge_card"
+
+[items.coat_stand]
+name = "coat-stand"
+aliases = ["coat stand", "hard chair", "chair"]
+location = "secretary_room"
+scenery = true
+container = true
+description = "A bentwood coat-stand, empty, and a hard chair."
+details = [ { when = "loc:coin_stand2:coat_stand", text = "At the foot of the coat-stand lay a sixpence." } ]
+
+[items.coin_stand2]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "coat_stand"
+coin = true
+description = "A sixpence."
+take_text = "I picked up the sixpence."
+
+# ---------------------------------------------------------------- items: Bermondsey
+
+[items.tremlett_cottage]
+name = "Mrs Tremlett's cottage"
+aliases = ["cottage", "tremlett's cottage", "bill", "to let", "cottages", "gutter", "lamp"]
+location = "ropemaker_court"
+scenery = true
+description = "The end cottage, dark, with a bill in the window. Through the glass, by the court lamp, I could see the foot of a steep stair like a ladder, and a rope hanging down beside it from a staple at the top."
+
+[items.mangle]
+name = "mangle"
+aliases = ["washing", "line"]
+location = "brine_kitchen"
+scenery = true
+container = true
+description = "A great iron mangle, and a line of washing overhead."
+details = [ { when = "loc:coin_mangle:mangle", text = "On the bed of the mangle lay a sixpence, come out of somebody's pocket in the wash." } ]
+
+[items.coin_mangle]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "mangle"
+coin = true
+description = "A clean sixpence."
+take_text = "I took the sixpence."
+
+# ---------------------------------------------------------------- actions
+
+[[actions]]
+id = "guard_book_look"
+verb = ["examine", "take", "open"]
+target = ["copy_book", "copying_press"]
+when = "loc:kitteridge:secretary_room"
+text = '''Mr Kitteridge laid a grey-gloved hand on the press, gently. "The Committee's letters, sir," he said. "Private, I'm afraid. I'm sure you understand."'''
+
+[[actions]]
+id = "compare_ear"
+verb = ["use", "compare"]
+target = "ear_print"
+with = "claimant"
+text = '''I held the print on my knee and looked from it to the Claimant's head, ten feet below me in the gaslight, as he turned to the hall. In the print, the boy's ear had its lobe joined close to the cheek, so that there was no lobe at all to speak of, and a deep notch above it. The Claimant's left ear had a full, round, hanging lobe, as plain as a bell, and no notch. An ear, Lomax had said, never changes, from the cradle to the grave.'''
+effects = ["clue:ear_differs"]
+
+[[actions]]
+id = "compare_ear_rev"
+verb = ["compare"]
+target = "claimant"
+with = "ear_print"
+text = '''I held the print on my knee and looked from it to the Claimant's head, ten feet below me in the gaslight. In the print, the boy's ear had its lobe joined close to the cheek, with a deep notch above it. The Claimant's left ear had a full, round, hanging lobe, and no notch.'''
+effects = ["clue:ear_differs"]
+
+[[actions]]
+id = "compare_hand"
+verb = ["use", "compare"]
+target = "latin_book"
+with = "bond"
+text = '''I laid the boy's Latin exercises beside the Claimant's signature. The boy's hand sloped backwards, every capital R had its curl, and every i its little circle, page after page. "Rupert Haverell" on the bond sloped forward, with a plain R and plain dots. A hand changes with the years; but I have never known one turn round on itself and run the other way.'''
+effects = ["clue:hand_differs"]
+
+[[actions]]
+id = "compare_hand_rev"
+verb = ["compare"]
+target = "bond"
+with = "latin_book"
+text = '''I laid the bond beside the boy's Latin exercises. The boy's hand sloped backwards, with a curl to every capital R and a circle over every i; the Claimant's signature sloped forward, with a plain R and plain dots.'''
+effects = ["clue:hand_differs"]
+
+[[actions]]
+id = "read_setoffs"
+verb = ["use", "examine", "hold"]
+target = "copy_book"
+with = "looking_glass"
+text = '''I held the copying book up to the glass over the mantelpiece, leaf by leaf, while Holmes held the lamp; and the ghosts of the cut-out letters came the right way round, faint and brown, but in the same round clerkly hand that had written the ledger. There were five of them, and each said the same thing to a different person.
+
+"...Mrs Tremlett ... the Secretary will call upon you on Friday, the 6th, at nine o'clock in the evening, to hear your difficulty ..."
+"...Mr Abney ... will call upon you on Monday, the 16th, at nine o'clock in the evening ..."
+"...Mr Gotobed ... on Tuesday, the 17th, at eleven o'clock in the morning ..."
+"...Mr Lomax ... on Tuesday, the 17th, at a quarter past three ..."
+
+And the last, the freshest, dated yesterday: "...Mrs Hallam ... the Secretary will call upon you at your house in Croom's Hill this Tuesday evening, the 17th, at half past nine o'clock, to hear your difficulty, which you will mention to nobody before ... J. Kitteridge, Hon. Sec."
+
+Holmes snatched out his watch. "Half past eight, Watson," he said, very quietly. "He left the hall at eight, and he has a train to catch at London Bridge, and he will be in Greenwich before us whatever we do. But he will not knock until half past nine. We have an hour, and the fog. Think how we are to spend it, and quickly."'''
+effects = ["clue:setoffs", "checkpoint"]
+
+# ---------------------------------------------------------------- people
+
+[characters.holmes]
+follows_when = ["clue:holmes_next3", "!clue:setoffs"]
+
+[[characters.holmes.presence]]
+silent = true
+
+[[characters.holmes.greeting]]
+when = ["clue:holmes_next3", "visited:gray_square", "!clue:setoffs"]
+text = '''"Two names left, Watson, and the night coming on," said Holmes. "Marrable has the list. The Claimant speaks tonight at St Andrew's Hall, and every friend he has will be there. And there is the old nurse in Bermondsey, whom nobody has asked anything. But think as you go, Watson: Lestrade says Sir Aubrey's man killed these people to be rid of their evidence. Find out what each of these deaths has really done to the evidence. Ask me about the evidence when you have."'''
+
+[[characters.holmes.topics.evidence]]
+aliases = ["the evidence", "evidence", "what each death has done", "the deaths", "deaths", "who gains", "who benefits"]
+when = "clue:saltmarsh_law"
+text = '''"You have it, Watson. Every one of those old people had sworn for the Claimant before the Examiner. Living, any one of them might go into the box in January and take it back, and be cross-examined until the Claimant's case was in rags. Dead, they can take back nothing: their depositions are read to the jury as they stand. Lestrade thinks these murders were done against the Claimant. They were done for him."'''
+effects = ["clue:holmes_motive"]
+
+[[characters.holmes.topics.evidence]]
+text = '''"Not yet, Watson. Somebody in the law can tell you what becomes of a sworn deposition when the witness is dead. Marrable will know who."'''
+
+[characters.marrable]
+name = "Mr Marrable"
+aliases = ["marrable", "mr marrable", "henry marrable", "solicitor", "small man", "neat man", "grey-whiskered man"]
+location = "marrable_room"
+confidant = true
+description = "Mr Henry Marrable, solicitor: a small, neat, grey-whiskered man of sixty in gold-rimmed spectacles, very precise, with the look of a Methodist class leader, which I afterwards learned he was. There was a glass of water at his elbow, and he wore the blue ribbon of the temperance men in his buttonhole."
+presence = "Mr Marrable sat at the table among his papers."
+unknown_topic = '''"I can't help you there, I'm afraid," said Marrable.'''
+unknown_show = '''Marrable looked at it carefully through his spectacles. "No. I don't know it."'''
+clue = "marrable_looks"
+
+[[characters.marrable.greeting]]
+text = '''"Mr Holmes's friend? Come in, come in, Doctor; I have heard. Poor Coyle. Ask me what you like. I'll give you the list, which is what you've come for, I suppose; and I'll tell you what they were coming to say, my witnesses, which Inspector Lestrade will not hear. You had better hear the law, which is the heart of it. And if you suspect me, as I don't doubt Lestrade does, ask me where I was, and about my letters, and welcome."'''
+
+[[characters.marrable.topics.list]]
+aliases = ["the list", "list", "the two names", "names", "addresses", "mrs h", "mrs hallam", "orchard", "j o", "who is left", "witnesses"]
+text = '''"Two are left. Mrs Prudence Hallam, a widow, of Croom's Hill, Greenwich: she was Miss Ince, the vicar's daughter at Haverell, and young Rupert's sweetheart when they were children, and she swore to him before the Examiner in October. And Jethro Orchard, the old groom from Haverell, who lives with his son in Hammersmith; he never swore for the Claimant, and he can neither read nor write. Both are to be here at eleven tomorrow. The Committee's rooms are in Bedford Place; I don't doubt the Committee has the same list."'''
+effects = ["clue:marrable_list"]
+
+[[characters.marrable.topics.coming]]
+aliases = ["what my witnesses were coming to say", "what they were coming to say", "coming to say", "coming over", "coming round", "tomorrow", "wednesday", "affidavits"]
+text = '''"To withdraw, Doctor. Every one of them. They were coming here tomorrow to swear affidavits that they had been deceived: that the Claimant knew nothing of their Rupert but what they had first told somebody else. Coyle's reports are there on the table. Lestrade thinks I am lying to save my agent's neck. Read them."'''
+effects = ["clue:marrable_coming"]
+
+[[characters.marrable.topics.law]]
+aliases = ["the law", "law", "the heart of it", "depositions", "deposition", "the examiner", "examiner", "order xxxvii", "order 37"]
+text = '''"Those old people were examined in October before an Examiner of the Court, on the Claimant's application, because of their age, so that their evidence should not be lost if they died before the trial. If they died, Doctor, their depositions would be read to the jury as they stand. That is the law. My client gains nothing by their deaths; he loses the chance to break them. Don't take it from me, if you think me interested. Ask the Examiner himself: Mr Saltmarsh, King's Bench Walk, in the Temple."'''
+effects = ["clue:marrable_law"]
+
+[[characters.marrable.topics.where]]
+aliases = ["where i was", "where you were", "where he was", "alibi", "last night", "monday", "this morning", "this afternoon"]
+text = '''"Monday evening I was at my class meeting at Wesley's Chapel, in the City Road, until half past nine, as I am every Monday, with fourteen of my class. This morning and this afternoon I was here, with Sir Aubrey, and my clerk, and half a dozen clients. If you would like their names, Doctor, you shall have them."'''
+effects = ["clue:marrable_where"]
+
+[[characters.marrable.topics.letters]]
+aliases = ["letters", "the letters", "my letters", "your letters", "writing", "did you write", "wrote", "correspondence"]
+text = '''"Write to the other side's witnesses? Certainly not, Doctor; it would be most improper. All that was done by Coyle, by word of mouth. Look at my letter book, if you doubt me; my clerk will show it you."'''
+effects = ["clue:marrable_letters"]
+
+[characters.aubrey]
+name = "Sir Aubrey"
+aliases = ["sir aubrey", "aubrey", "sir aubrey haverell", "haverell", "tall gentleman", "florid gentleman", "heavy gentleman"]
+location = "marrable_room"
+description = "Sir Aubrey Haverell, Bart.: a tall, heavy, florid man of forty with a hunting man's complexion and a hunting man's temper, and his brother's estate, which he did not mean to give up to anybody."
+presence = "Sir Aubrey stood with his back to the fire."
+unknown_topic = '''"I've nothing to say to you about that," said Sir Aubrey.'''
+unknown_show = '''Sir Aubrey glanced at it and grunted.'''
+
+[[characters.aubrey.greeting]]
+text = '''"Holmes's man? Then tell your master this: I'm accused of murdering old women in every newspaper in London tonight, and by that pickpocket's attorney Dawe at the Yard. I'll tell you about my brother, if you like, and where I was, and be damned to them."'''
+
+[[characters.aubrey.topics.brother]]
+aliases = ["my brother", "brother", "rupert", "your brother", "the claimant", "claimant"]
+text = '''"Rupert was a wild, sulky, clever young devil, and I loved him, and he's dead at Isandlwana with the rest. That fellow is a Natal trooper with a good memory and a bad character, and I'll prove it in January, if my witnesses aren't all murdered first. He doesn't know my brother's ear from his elbow."'''
+effects = ["clue:aubrey_brother"]
+
+[[characters.aubrey.topics.where]]
+aliases = ["where i was", "where you were", "where he was", "alibi", "last night", "monday", "today"]
+text = '''"Last night I dined at the Carlton and played whist until one; ask the porter, ask the three men who took eighty pounds off me. Today I've been here, God help me, since ten, listening to lawyers."'''
+effects = ["clue:aubrey_where"]
+
+[characters.ebbs]
+name = "Mr Ebbs"
+aliases = ["ebbs", "mr ebbs", "clerk", "elderly clerk", "managing clerk"]
+location = "marrable_outer"
+description = "Mr Ebbs, Mr Marrable's managing clerk: an elderly, gentle man in an alpaca coat, who had written the same beautiful round hand for forty years."
+presence = "Mr Ebbs, the clerk, wrote at the high desk."
+unknown_topic = '''"I couldn't say, sir," said Ebbs.'''
+unknown_show = '''Mr Ebbs looked at it politely. "No, sir."'''
+
+[[characters.ebbs.greeting]]
+text = '''"Mr Marrable is within, sir, with Sir Aubrey. If it's the letter book you're wanting, sir, I'm to show it to anyone who asks; Mr Marrable said so this afternoon. There it is on the press."'''
+
+[characters.saltmarsh]
+name = "Mr Saltmarsh"
+aliases = ["saltmarsh", "mr saltmarsh", "examiner", "the examiner", "white-haired gentleman", "old gentleman"]
+location = "saltmarsh_room"
+confidant = true
+description = "Mr Saltmarsh, barrister-at-law and one of the Examiners of the High Court: a white-haired, rosy, precise old gentleman in a velvet smoking cap, who had taken evidence from half the old people in England in his time."
+presence = "Mr Saltmarsh sat by his fire with his feet on the fender."
+unknown_topic = '''"I'm afraid that is not a question of law, sir," said Saltmarsh.'''
+unknown_show = '''Saltmarsh glanced at it over his spectacles. "Hm. Not my department, sir."'''
+
+[[characters.saltmarsh.greeting]]
+text = '''"Mr Holmes! And Dr Watson. Sit down, sit down. Haverell? Yes, I examined those old people in October. You'll want to know what becomes of a deposition when the deponent dies, I suppose. Everybody wants to know that this month."'''
+
+[[characters.saltmarsh.topics.deposition]]
+aliases = ["what becomes of a deposition", "deposition", "a deposition", "depositions", "when the deponent dies", "the deponent", "deponent dies", "the law", "law", "order xxxvii", "haverell"]
+text = '''"Order Thirty-Seven of the Rules of the Supreme Court. Where a witness is old, or ill, or going abroad, the Court may order him to be examined beforehand, before an Examiner, so that his evidence shall not be lost. I took the depositions of Mrs Tremlett, Mr Abney, Mr Gotobed, Mr Lomax, and Mrs Hallam in October, on the Plaintiff's application; Sir Aubrey's counsel opposed it, and cross-examined them, gently, for they were old. Now attend, Doctor, for this is the point. If such a deponent is alive at the trial, he must come and give his evidence again, in the box, and he may there say whatever he pleases, and be cross-examined until his own mother would not believe him. But if he is dead, his deposition is read to the jury as it stands; and no man on earth can take it back, or shake it."'''
+effects = ["clue:saltmarsh_law"]
+
+[[characters.saltmarsh.topics.everybody]]
+aliases = ["everybody", "everybody wants to know", "this month", "who asked", "who else asked", "who wanted to know", "a gentleman"]
+text = '''"Why, Marrable asked me, of course, for he must; and before him, a fortnight ago, a little gentleman from the Plaintiff's side, very civil, very clerkly, who said the old people were anxious to know whether their evidence would be safe if they were taken ill before January. I told him what I have told you."'''
+effects = ["clue:saltmarsh_caller"]
+
+[characters.claimant]
+name = "the Claimant"
+aliases = ["claimant", "the claimant", "mr haverell", "haverell", "big man", "rupert haverell", "sunburned man"]
+location = "hall_inside"
+article = ""
+description = "The Claimant, ten feet below me on the platform in the full blaze of the gas: big, fair-bearded, burned brown, with a voice like a bell. He turned his head to the hall as he spoke, so that I had his left side full to me: the brown cheek, the beard, and the ear, with a full round lobe hanging free below it."
+presence = "The Claimant stood at the front of the platform below us, his left sleeve still rolled up, shaking the hands that reached up to him."
+unknown_topic = '''He could not hear me over the hall.'''
+unknown_show = '''He could not see it from the platform, and I thought better of holding it up before eight hundred people.'''
+clue = "claimant_looks"
+
+[[characters.claimant.greeting]]
+text = '''The Claimant could not have heard me over the hall; he was shaking hands with half of Holborn. I contented myself with looking at him.'''
+
+[characters.percy]
+name = "Percy"
+aliases = ["percy", "percy venn", "office boy", "boy", "sharp-faced boy"]
+location = "committee_office"
+description = "Percy Venn, the Committee's office boy: fifteen, sharp-faced, with a clean collar and an air of having seen through everybody."
+presence = "Percy, the office boy, sat on his high stool."
+unknown_topic = '''"Couldn't tell you, sir," said Percy.'''
+unknown_show = '''Percy looked at it. "Not mine, sir."'''
+
+[[characters.percy.greeting]]
+when = "loc:kitteridge:secretary_room"
+text = '''"Mr Kitteridge is in his room, sir, if you want him; he's going to the meeting at half past seven. I can tell you about the post, sir, and about Mr Kitteridge, if you like; I know all there is."'''
+
+[[characters.percy.greeting]]
+text = '''"Mr Kitteridge, sir? He came back from the meeting at ten past eight, sir, all of a hurry, with his bag, and went into his room and out again in two minutes, and said lock up at nine. Funny, he was. I can tell you about the post, sir, and about Mr Kitteridge, if you like."'''
+
+[[characters.percy.topics.post]]
+aliases = ["the post", "post", "letters", "the letters"]
+text = '''"Mr Kitteridge takes every letter himself, sir, the minute the postman comes; I'm not let touch them. He writes all the answers himself, and copies them himself in the press, and nobody else ever sees them, not Mr Dawe, nor Mr Haverell neither. He's very particular."'''
+effects = ["clue:percy_post"]
+
+[[characters.percy.topics.kitteridge]]
+aliases = ["mr kitteridge", "kitteridge", "him", "the secretary", "secretary", "this week", "evenings"]
+text = '''"He's been out every evening this week, sir, which he never was, and twice this afternoon, with his little black bag; and Monday he come in at past eleven, the porter says. Never touches a drop, sir, nor lets me. He writes a beautiful hand, sir; he wrote all them bonds out in the ledger. And he wrote a book once, he says, about Mr Haverell when he was a boy, only it never come out."'''
+effects = ["clue:percy_kitteridge"]
+
+[[characters.kitteridge.greeting]]
+when = "at:secretary_room"
+text = '''Mr Kitteridge rose from his desk, and bowed, and stood between me and his letter-copying press, without seeming to. "Dr Watson. Is there news? I must go to the meeting at half past seven; Mr Haverell likes me on the platform. If there is anything I can do for Mr Holmes, sir, anything at all... only the Committee's correspondence I cannot show anyone. You'll understand."'''
+
+[[characters.kitteridge.topics.correspondence]]
+aliases = ["the committee's correspondence", "correspondence", "the letters", "letters", "the press", "letter book", "copying book"]
+text = '''"Private, sir. Our witnesses write to us in confidence; some of them are very simple people, and frightened. I could not betray that, sir. Not to anyone."'''
+
+[characters.brine]
+name = "Mrs Brine"
+aliases = ["brine", "mrs brine", "kindly woman", "big woman", "woman", "neighbour"]
+location = "brine_kitchen"
+description = "Mrs Brine, laundress, Mrs Tremlett's neighbour: big, slow, and kind, with arms red from the wash-tub."
+presence = "Mrs Brine stood at her mangle."
+unknown_topic = '''"I couldn't say, sir," said Mrs Brine.'''
+unknown_show = '''Mrs Brine looked at it and wiped her hands. "No, sir."'''
+
+[[characters.brine.greeting]]
+text = '''"The old lady? Yes, sir, poor soul; I gave evidence at the inquest. I said she was very feeble, which she was, and went up and down by her rope. Nobody asked me anything else. My Lizzie there knows more about her letters than I do; Lizzie wrote them for her."'''
+
+[[characters.brine.topics.rope]]
+aliases = ["her rope", "rope", "the rope", "the old lady", "mrs tremlett", "the inquest", "inquest", "feeble"]
+text = '''"Her rope, sir, that she went up and down by, was tied to a staple at the top of the stair by her husband, that was a rigger, forty years since, with a sailor's knot that nothing would shift. And when I found her at the bottom on the Saturday morning, the rope was lying at the bottom with her, all in a heap, untied. I said at the inquest she must have caught at it and pulled it down as she fell. But I've thought since, sir: she couldn't untie that knot, with her poor hands, not if her life depended on it. Nor could I."'''
+effects = ["clue:brine_rope"]
+
+[characters.lizzie]
+name = "Lizzie"
+aliases = ["lizzie", "lizzie brine", "girl", "girl of twelve"]
+location = "brine_kitchen"
+description = "Lizzie Brine: twelve, freckled, and solemn, with a slate on her knee and her tongue between her teeth."
+presence = "Lizzie sat by the fire with her slate."
+unknown_topic = '''"I don't know, sir," said Lizzie.'''
+unknown_show = '''Lizzie looked at it and shook her head.'''
+
+[[characters.lizzie.greeting]]
+text = '''"I wrote her letters for her, sir, because her hands shook, and I read her the answers. The last one I wrote was to a Committee, and the last answer said a gentleman would come Friday. And I saw him come, sir, out of our window. I'll tell you about the letters, sir, and about Friday."'''
+
+[[characters.lizzie.topics.letters]]
+aliases = ["the letters", "letters", "her letters", "the letter", "committee", "the answer", "answers"]
+text = '''"She said, 'Write to the Secretary, Lizzie, at the Committee, like the paper on the wall says, and tell him I've been thinking, and all the things the young man said back to me about the nursery were only the things I told the other gentleman last year, him that was writing the book about Master Rupert, and nothing else. And tell him I can't swear to it no more, and I'm sorry.' And an answer came by the Thursday post, all neat, and I read it to her: the Secretary would call on Friday at nine o'clock to hear her difficulty, and she was to tell nobody. She was ever so pleased."'''
+effects = ["clue:lizzie_letters"]
+
+[[characters.lizzie.topics.friday]]
+aliases = ["friday", "friday night", "him come", "the gentleman", "gentleman", "the window", "what she saw"]
+text = '''"I was at our window, sir, at nine, to see him, because she said he was a gentleman. A little gentleman came up the court with a lamp-light on his spectacles, and a black bag, and knocked, and she let him in. I didn't see him go, sir; Mother sent me to bed. And in the morning she was at the bottom of her stair."'''
+effects = ["clue:lizzie_friday"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.marrable_looks]
+part = "night"
+text = "Mr Marrable, Sir Aubrey's solicitor: small, neat, sixty, gold-rimmed spectacles, a Methodist class leader; drinks water, and wears the blue ribbon of the temperance men."
+
+[clues.marrable_list]
+part = "night"
+text = "Marrable: two witnesses left. Mrs Prudence Hallam, widow, of Croom's Hill, Greenwich, once Miss Ince, the vicar's daughter at Haverell and young Rupert's sweetheart; she swore for the Claimant before the Examiner in October. And Jethro Orchard, the old Haverell groom, living with his son in Hammersmith; never swore for the Claimant; cannot read or write. Both due at Gray's Inn at eleven tomorrow. The Committee's rooms are in Bedford Place."
+
+[clues.marrable_coming]
+part = "night"
+text = "Marrable: every one of the witnesses was coming tomorrow to swear that they had been deceived: that the Claimant knew nothing of their Rupert but what they had first told somebody else."
+
+[clues.coyle_reports]
+part = "night"
+text = "Coyle's reports to Marrable: Mrs Tremlett (4 Nov.), 'the Claimant's nursery tales are her own words, told to a gentleman who came about a book'; Abney (13 Nov.), compared the letters with the boy's exercises, very low, will come; Gotobed (16 Nov.), 'saw the red in the photograph and swore', will come; Lomax (13 Nov.), measuring ears, will come if the figures hold; Mrs Hallam, will come, 'asked to write first to the other side, to be fair to him'; Orchard, never believed him."
+
+[clues.marrable_law]
+part = "night"
+text = "Marrable: the old witnesses were examined before an Examiner in October, on the Claimant's application, because of their age; if they die, their depositions are read to the jury as they stand. Sir Aubrey gains nothing by their deaths. The Examiner is Mr Saltmarsh, King's Bench Walk, in the Temple."
+
+[clues.marrable_where]
+part = "night"
+text = "Marrable: Monday evening at his class meeting at Wesley's Chapel, City Road, until half past nine, with fourteen others. Tuesday in his chambers with Sir Aubrey, his clerk, and clients."
+
+[clues.marrable_letters]
+part = "night"
+text = "Marrable: he never wrote to the other side's witnesses; Coyle did everything by word of mouth."
+
+[clues.marrable_letterbook]
+part = "night"
+text = "Marrable's letter book, shown by his clerk: no letter to any of the witnesses."
+
+[clues.aubrey_brother]
+part = "night"
+text = "Sir Aubrey: the Claimant is a Natal trooper with a good memory and a bad character; Rupert died at Isandlwana."
+
+[clues.aubrey_where]
+part = "night"
+text = "Sir Aubrey: Monday night at the Carlton, dining and playing whist until one; Tuesday at Marrable's since ten."
+
+[clues.saltmarsh_law]
+part = "night"
+text = "Mr Saltmarsh, the Examiner: under Order XXXVII he took the depositions of Mrs Tremlett, Mr Abney, Mr Gotobed, Mr Lomax, and Mrs Hallam in October, on the Claimant's application. A deponent alive at the trial must give his evidence again in the box, where he may take it back and be cross-examined; a deponent who is dead has his deposition read to the jury as it stands, and nobody can take it back or shake it."
+
+[clues.saltmarsh_caller]
+part = "night"
+text = "Mr Saltmarsh: a fortnight ago a little gentleman from the Claimant's side, 'very civil, very clerkly', asked him whether the old people's evidence would be safe if they died before January."
+
+[clues.holmes_motive]
+part = "night"
+text = "Holmes: living, the old witnesses could take back their evidence in January; dead, their depositions stand. The murders were done not against the Claimant, but for him."
+
+[clues.claimant_speech]
+part = "night"
+text = "At St Andrew's Hall the Claimant showed his left forearm: an anchor in blue, and under it the letters R.H. in red. Kitteridge sat at the end of the platform, and left before the end of the speech (about eight)."
+
+[clues.claimant_looks]
+part = "night"
+text = "The Claimant: big, fair-bearded, sunburned; his left ear has a full, round, hanging lobe."
+
+[clues.ear_differs]
+part = "night"
+text = "The boy's left ear in Lomax's 1869 print has its lobe joined to the cheek, with a deep notch above; the Claimant's has a full hanging lobe and no notch."
+
+[clues.bond]
+part = "night"
+text = "A Haverell Bond, signed by the Claimant 'Rupert Haverell' in a big hand sloping forward, with a plain R and plain dots on the i's."
+
+[clues.hand_differs]
+part = "night"
+text = "The boy's Latin exercises slope backwards, with a curl to every capital R and a circle over every i; the Claimant's signature slopes forward, with a plain R and plain dots."
+
+[clues.handbill]
+part = "night"
+text = "A handbill: bonds may be had of the Hon. Secretary, the Haverell Committee, 9 Bedford Place, Bloomsbury."
+
+[clues.committee_board]
+part = "night"
+text = "On the railings of 9 Bedford Place: THE HAVERELL COMMITTEE. Hon. Secretary, Mr J. Kitteridge."
+
+[clues.circular]
+part = "night"
+text = "The Committee's circular to its witnesses, framed in its office: if in any difficulty or doubt whatever, write at once, privately, to the Hon. Secretary, 9 Bedford Place, W.C., who will call without delay. Signed J. Kitteridge, Hon. Sec."
+
+[clues.percy_post]
+part = "night"
+text = "Percy, the Committee's office boy: Mr Kitteridge takes every letter himself, writes every answer, and copies them in the press himself; nobody else sees them, not Dawe nor the Claimant."
+
+[clues.percy_kitteridge]
+part = "night"
+text = "Percy: Kitteridge has been out every evening this week and twice this afternoon with his little black bag, and came in past eleven on Monday. He never drinks. He once wrote a book about Mr Haverell as a boy, which never came out."
+
+[clues.pledge_card]
+part = "night"
+text = "In Kitteridge's room, a framed temperance pledge, signed J. Kitteridge twenty years ago."
+
+[clues.bradshaw]
+part = "night"
+text = "Kitteridge's Bradshaw, open at the Greenwich line, one train ticked: London Bridge 8:40 p.m., Greenwich 8:56. The next trains: 8:55, arriving 9:11; 9:10, arriving 9:26. Greenwich station to Croom's Hill: eight minutes' walk."
+
+[clues.copy_book]
+part = "night"
+text = "The Committee's copying book: a dozen leaves cut out with a very sharp knife; on each facing leaf the copy has gone through faintly, backwards, as in a looking-glass."
+
+[clues.setoffs]
+part = "night"
+text = "Read in the looking-glass, the ghosts of the cut-out letters, all in the Committee's round clerkly hand: the Secretary will call on Mrs Tremlett on Friday the 6th at nine p.m.; on Mr Abney on Monday the 16th at nine p.m.; on Mr Gotobed on Tuesday the 17th at eleven a.m.; on Mr Lomax on Tuesday at a quarter past three; and on Mrs Hallam, at her house in Croom's Hill, Greenwich, this Tuesday at half past nine p.m. Signed J. Kitteridge, Hon. Sec."
+
+[clues.brine_rope]
+part = "night"
+text = "Mrs Brine: Mrs Tremlett's stair-rope was tied to a staple at the top with her late husband's sailor's knot, which neither she nor Mrs Brine could have untied; on the Saturday morning it lay at the foot of the stair with her, untied."
+
+[clues.lizzie_letters]
+part = "night"
+text = "Lizzie Brine wrote Mrs Tremlett's last letter, to the Secretary of the Committee 'like the paper on the wall says': the Claimant's nursery memories were only what she had told 'the other gentleman last year, him that was writing the book about Master Rupert', and she could not swear to it any more. The answer (Thursday) said the Secretary would call on Friday at nine, and she was to tell nobody."
+
+[clues.lizzie_friday]
+part = "night"
+text = "Lizzie: at nine on Friday a little gentleman with spectacles and a black bag came up the court and was let in by Mrs Tremlett. Next morning she was dead at the foot of her stair."
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "night_list"
+when = "clue:holmes_next3"
+done = ["clue:marrable_list", "clue:marrable_coming", "clue:coyle_reports", "clue:marrable_law"]
+texts = [ "\"Gray's Inn, Watson: the list, and what Sir Aubrey's side has to say for itself.\"" ]
+[[hints.parts]]
+done = "clue:marrable_list"
+text = "CAB TO GRAY'S INN, go IN and WEST to Mr Marrable's room, TALK TO MARRABLE, and ASK HIM ABOUT THE LIST."
+[[hints.parts]]
+done = "clue:marrable_coming"
+text = "Ask Marrable ABOUT WHAT THEY WERE COMING TO SAY."
+[[hints.parts]]
+done = "clue:coyle_reports"
+text = "In Marrable's room, EXAMINE THE BIG TABLE, TAKE THE REPORTS, and EXAMINE them."
+[[hints.parts]]
+done = "clue:marrable_law"
+text = "Ask Marrable ABOUT THE LAW."
+
+[[hints]]
+id = "night_examiner"
+when = "clue:marrable_law"
+done = ["clue:saltmarsh_law", "clue:saltmarsh_caller"]
+texts = [ "\"Marrable is an interested party, Watson. Hear the law from a man who is not.\"" ]
+[[hints.parts]]
+done = "clue:saltmarsh_law"
+text = "CAB TO THE TEMPLE, go IN, TALK TO SALTMARSH, and ASK HIM ABOUT A DEPOSITION."
+[[hints.parts]]
+done = "clue:saltmarsh_caller"
+text = "Ask Saltmarsh ABOUT EVERYBODY (who else asked)."
+
+[[hints]]
+id = "night_motive"
+when = "clue:saltmarsh_law"
+done = "clue:holmes_motive"
+texts = [ "\"Now ask me about the evidence, Watson.\"" ]
+
+[[hints]]
+id = "night_hall"
+when = "clue:holmes_next3"
+done = ["clue:claimant_speech", "clue:ear_differs", "clue:hand_differs"]
+texts = [ "\"The Claimant shows himself to London tonight, Watson. You carry two things in your pocket that knew the boy. Hold them up to the man.\"" ]
+[[hints.parts]]
+done = "clue:claimant_speech"
+text = "CAB TO ST ANDREW'S HALL and go NORTH into the hall."
+[[hints.parts]]
+done = "clue:ear_differs"
+text = "In the hall, COMPARE THE PRINT WITH THE CLAIMANT (or USE THE PRINT ON THE CLAIMANT)."
+[[hints.parts]]
+done = "clue:hand_differs"
+text = "Outside the hall, EXAMINE THE TABLE, TAKE THE BOND, and COMPARE THE EXERCISE BOOK WITH THE BOND."
+
+[[hints]]
+id = "night_nurse"
+when = "clue:holmes_next3"
+done = ["clue:brine_rope", "clue:lizzie_letters", "clue:lizzie_friday"]
+texts = [ "\"Nobody has asked anything in Bermondsey, Watson. The inquest asked the wrong questions.\"" ]
+[[hints.parts]]
+done = "clue:brine_rope"
+text = "CAB TO BERMONDSEY, go NORTH into Mrs Brine's kitchen, TALK TO MRS BRINE, and ASK HER ABOUT THE ROPE."
+[[hints.parts]]
+done = "clue:lizzie_letters"
+text = "TALK TO LIZZIE and ASK HER ABOUT THE LETTERS."
+[[hints.parts]]
+done = "clue:lizzie_friday"
+text = "Ask Lizzie ABOUT FRIDAY."
+
+[[hints]]
+id = "night_committee"
+when = "clue:holmes_next3"
+done = ["clue:committee_board", "clue:circular", "clue:percy_post", "clue:percy_kitteridge"]
+texts = [ "\"The Claimant's Committee has rooms in Bloomsbury, Watson, and a framed notice on its wall.\"" ]
+[[hints.parts]]
+done = "clue:committee_board"
+text = "CAB TO BLOOMSBURY and EXAMINE THE PAINTED BOARD."
+[[hints.parts]]
+done = "clue:circular"
+text = "Go WEST into the office and EXAMINE THE FRAMED PAPER."
+[[hints.parts]]
+done = "clue:percy_post"
+text = "TALK TO PERCY and ASK HIM ABOUT THE POST."
+[[hints.parts]]
+done = "clue:percy_kitteridge"
+text = "Ask Percy ABOUT MR KITTERIDGE."
+
+[[hints]]
+id = "night_room"
+when = ["clue:circular", "clue:claimant_speech"]
+done = ["clue:copy_book", "clue:setoffs"]
+texts = [ "\"He has gone from the platform, Watson, and his room is empty. A man who copies every letter he sends keeps a book of them.\"" ]
+[[hints.parts]]
+done = "clue:copy_book"
+text = "In the Committee's rooms, go WEST into the Secretary's room, EXAMINE THE LETTER-COPYING PRESS, TAKE THE COPYING BOOK, and EXAMINE it."
+[[hints.parts]]
+done = "clue:setoffs"
+text = "Take the copying book EAST into the office and HOLD THE COPYING BOOK TO THE LOOKING-GLASS (or EXAMINE THE COPYING BOOK IN THE LOOKING-GLASS)."

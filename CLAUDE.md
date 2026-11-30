@@ -322,8 +322,10 @@ must never learn it outside the game.
   - Build and test it act by act, over several sessions.
   - **In progress** (started 2026-11-30): case id `fog`, "The November Fog", 1885,
     sixpences, five parts planned. Parts one (Baker Street hub and Chelsea), two
-    (Shadwell), and three (Regent Street and Scotland Yard) are written and tested:
-    28 rooms, 22 people, 69 clues, 12 sixpences. Each part's greetings and topics for a
+    (Shadwell), three (Regent Street and Scotland Yard), and four (the night: Gray's
+    Inn, the Temple, Holborn, Bloomsbury, Bermondsey) are written and tested: 40 rooms,
+    30 people, 99 clues, 16 sixpences. Part five (Greenwich, the deadline) and the
+    accusation remain. Each part's greetings and topics for a
     recurring person (Holmes, Lestrade) carry `when`s that exclude one another, since
     the parts' files merge their lists in file order.
     **The deadline must never be baked in** (user, 2026-11-30: "how far back do you
@@ -640,6 +642,10 @@ Exploration premises:
       the notebook, wrong conclusions, and hints bought.
     - `presence` may be [{when, text}] for someone who goes about with the player.
     - `surface = true` on a container: "On the table you see...".
+    - `follows_when` on a person: while it holds, they go wherever the player goes.
+      A `presence` entry with `silent = true` says nothing (Holmes at Watson's elbow).
+    - EXAMINE <thing> IN/WITH <thing> tries the story's actions for the pair (reading
+      a book in a looking-glass); an unknown second thing is ignored.
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
     difficulty each time; just step it up.

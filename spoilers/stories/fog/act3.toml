@@ -375,14 +375,14 @@ when = ["at:lestrade_office", "!clue:holmes_next3"]
 text = '''"Hear Coyle out, Watson, and look at him, and then tell me where we go next. Lestrade believes that it is all over. I do not."'''
 
 [[characters.holmes.greeting]]
-when = "clue:holmes_next3"
+when = ["clue:holmes_next3", "!visited:gray_square"]
 text = '''"Gray's Inn, Watson," said Holmes.'''
 
 [[characters.holmes.tells.marrable]]
 aliases = ["marrable", "mr marrable", "henry marrable", "gray's inn", "grays inn", "marrable's", "marrable's chambers", "the solicitor", "sir aubrey's solicitor", "the list"]
 when = "clue:coyle_list"
 text = '''"Mr Marrable," said Holmes. "Yes. There are two names left on that list, Watson, and only Marrable can tell us where they are to be found; and Lestrade, with his man in handcuffs before him, thinks that there is no more hurry." He took up his hat. "I think there was never more."'''
-effects = ["clue:holmes_next3"]
+effects = ["clue:holmes_next3", "move:kitteridge:secretary_room", "move:dawe:nowhere"]
 
 [characters.hinchcliffe]
 name = "Hinchcliffe"
@@ -521,6 +521,7 @@ unknown_show = '''Kitteridge peered at it through his spectacles, and shook his 
 clue = "kitteridge_looks"
 
 [[characters.kitteridge.greeting]]
+when = "at:yard_waiting"
 text = '''Mr Kitteridge rose and bowed. "I keep the Committee's books, sir, for Mr Haverell; I'm nobody. Mr Dawe will tell you all there is. Only, sir, if you would ask Mr Holmes to see that our poor old witnesses are looked after... I had a great regard for Mr Abney. I came with Mr Dawe because I could not sit still."'''
 
 [[characters.kitteridge.topics.committee]]

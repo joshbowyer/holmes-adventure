@@ -684,6 +684,26 @@ class LongCaseTests(unittest.TestCase):
         g.handle("map")
         self.assertFalse(g.failed)
 
+    def test_follower_goes_along_unremarked(self):
+        g = self.story()
+        bob = g.story.characters["bob"]
+        bob["follows_when"] = "flag:asked"
+        bob["presence"] = [{"silent": True}]
+        g.state.flags.add("asked")
+        g.state.locations["bob"] = "a"
+        g.handle("north")
+        self.assertEqual(g.state.loc("bob"), "b")
+        self.assertNotIn("Bob was there", "".join(g.io.output))
+
+    def test_examine_one_thing_in_another(self):
+        g = self.story()
+        g.story.actions.insert(0, {"verb": "examine", "target": "lamp", "with": "box",
+                                   "id": "pair", "text": "Paired.", "effects": ["set:paired"]})
+        g.handle("examine lamp in box")
+        self.assertIn("paired", g.state.flags)
+        g.handle("examine lamp for clues")           # an unknown second thing is ignored
+        self.assertFalse(g.failed)
+
     def test_notebook_parts(self):
         g = self.story()
         g.state.clues += ["rope_pulled", "found_key"]

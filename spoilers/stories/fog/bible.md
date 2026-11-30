@@ -296,3 +296,41 @@ Committee's books, sir; I am nobody").
 
 Act 3 ends: TELL HOLMES MARRABLE (or GRAY'S INN): the two witnesses still alive are on
 Marrable's list, and Lestrade thinks the danger is over.
+
+### Act 4: the night (written)
+
+Kitteridge's evening: Committee rooms 5 to 7:30; on the platform at St Andrew's Hall
+from 7:45; slips out at 8; back at Bedford Place 8:10 for two minutes (Percy); cab to
+London Bridge for the 8:40 to Greenwich (ticked in his Bradshaw), arriving 8:56; waits
+until his appointment with Mrs Hallam at **half past nine** at Croom's Hill.
+
+The player reads the set-offs at **8:30** (Holmes's watch). The right route: cab to
+London Bridge, the 8:55 (arr. 9:11), eight minutes' walk to Croom's Hill: there by about
+9:20. Wrong routes: a cab all the way (an hour and more in the fog), the 9:10 train
+(9:26 + 8 = 9:34), or Hammersmith (the other way). The Bradshaw page gives the trains and
+the walk, so the route is fair. The `checkpoint` is taken when the set-offs are read.
+
+Finds, by place:
+- **Gray's Inn**: Marrable (spectacles, blue ribbon, water: the misdirection's last
+  stand), the list (Mrs Hallam, Croom's Hill; Orchard, Hammersmith, illiterate), "coming
+  to withdraw", Coyle's reports (the memoir-gentleman detail, the red in the photograph,
+  the ears, Mrs Hallam "asked to write first to the other side"), the law, his alibi
+  (class meeting till 9:30, City Road), his letter book (no letters to witnesses); Sir
+  Aubrey (the Carlton till one; "doesn't know my brother's ear from his elbow").
+- **The Temple**: Saltmarsh: Order XXXVII, all five deponents examined on the
+  Plaintiff's application; "a little gentleman, very clerkly" asked a fortnight ago
+  whether the evidence would be safe if they died.
+- **St Andrew's Hall**: handbill (Hon. Sec., 9 Bedford Place); the bond (signature
+  slopes forward, plain R and dots) and COMPARE with the Latin book; the speech (blue
+  anchor, R.H. in RED: with Act 2's vermilion of 1878, Gotobed's 1870 work was all
+  blue-black); the Claimant's ear (free lobe) and COMPARE with Lomax's print (joined
+  lobe, notch); Kitteridge leaves the platform.
+- **Bermondsey**: Mrs Brine (the rigger's knot untied: no fall); Lizzie (wrote the
+  nurse's letter to the Secretary "like the paper on the wall says": the Claimant's
+  nursery tales were her own words to "him that was writing the book"; the answer fixed
+  Friday at nine; a little gentleman with spectacles and a black bag at nine).
+- **Bloomsbury**: the board (Hon. Secretary, Mr J. Kitteridge), the circular (write to
+  the Hon. Sec., who will call), Percy (Kitteridge alone opens and answers and copies
+  the post; out every evening this week; never drinks; once wrote a book about the boy),
+  the pledge card, the Bradshaw, the copying book, the set-offs (in the looking-glass:
+  HOLD / EXAMINE ... IN / USE ... ON). Kitteridge guards the press while he is there.

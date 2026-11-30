@@ -345,6 +345,11 @@ class Game:
 
     def enter(self, room_id: str) -> None:
         self.state.room = room_id
+        for cid, ch in self.story.characters.items():
+            # someone who goes about with the player (Holmes, in a long case)
+            if ch.get("follows_when") and check(self.state, ch["follows_when"]) \
+                    and self.state.loc(cid) != "nowhere":
+                self.state.locations[cid] = room_id
         self.describe_room()
         room = self.story.rooms[room_id]
         self.run_all(room.get("on_enter"), f"enter:{room_id}")
@@ -371,16 +376,23 @@ class Game:
         for c in here:
             if story.is_character(c):
                 ch = story.characters[c]
-                self.say(self.presence(ch) or f"{ch['name']} was there.", "person")
+                line = self.presence(ch)
+                if line is not None:                 # None: someone at your side, unremarked
+                    self.say(line or f"{ch['name']} was there.", "person")
         self.show_exits()
         self.show_status()
 
-    def presence(self, ch: dict) -> str:
+    def presence(self, ch: dict) -> str | None:
         """A person's line in a room: a string, or [{when, text}] for someone who goes
-        about with the player (the first that holds)."""
+        about with the player (the first that holds). An entry with `silent = true`
+        says nothing at all (None): Holmes at Watson's elbow need not be announced in
+        every room."""
         p = ch.get("presence")
         if isinstance(p, list):
-            return next((v["text"] for v in p if check(self.state, v.get("when"))), "")
+            v = next((v for v in p if check(self.state, v.get("when"))), None)
+            if v is None:
+                return ""
+            return None if v.get("silent") else v.get("text", "")
         return p or ""
 
     def show_status(self) -> None:
@@ -457,6 +469,12 @@ class Game:
             self.describe_room()
             return
         tid = self.resolve(cmd.obj)
+        if tid is not None and cmd.obj2:
+            # "read the book in the glass": an action for the pair, if the story has one
+            found = self.match(cmd.obj2, self.scope())
+            tid2 = found[0] if len(found) == 1 else None
+            if tid2 and (self.try_actions("examine", tid, tid2) or self.try_actions("use", tid, tid2)):
+                return
         if tid is not None and self.passing_mention(tid, cmd.obj):
             return
         if tid is not None and self.story.items.get(tid, {}).get("container"):
