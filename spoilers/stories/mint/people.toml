@@ -1,0 +1,472 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "die_room"
+confidant = true
+description = "Holmes, on his knees on the die-room floor with his lens, his coat-tails in the dust, as happy as I had seen him in a month."
+presence = "Holmes was on his knees by the counter with his lens."
+unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes, without looking up.'''
+unknown_show = '''Holmes glanced at it. "Yes. And where did it come from, and who has seen it?"'''
+
+[[characters.holmes.greeting]]
+text = '''"Watson! Mind the floor; I have not done with it. Ask me about the case, if you have not taken it all in from Mycroft's scrawl. Ask me about the dies, too, for until you understand what a die is, you cannot understand why the Treasury has not slept. And about sixpences, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "what happened", "mycroft", "the theft", "the missing die", "missing die"]
+text = '''"Last night at six, when the dies came back from the presses to be counted and locked away, one did not come back: the reverse die of the half-crown, No. 23, from No. 4 press. The setter who pulled the dies and carried the tray swears it was in the tray. The keeper who counted them swears it was not. Every workman was searched at the gate as he went out, as they are every night, and nothing was found. The gate was shut, the factory was searched from end to end by lantern, and nothing was found. Since then Athelney Jones, whom you remember, has turned the setter's lodging upside down and is dragging the Tower ditch. The Chancellor of the Exchequer is Master of the Mint, Watson, and the Chancellor has spoken to Mycroft, and Mycroft has spoken to me; and there you have the whole of the case, and none of it."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.dies]]
+aliases = ["the dies", "dies", "die", "a die", "what a die is", "treasury", "silver"]
+text = '''"A die is a short cylinder of hardened steel, Watson, with the design of one face of a coin cut into its end. Two of them, the obverse below and the reverse above, and a press to bring them together on a blank of silver, and you have a coin. Now attend. Silver has been falling for fifteen years, and a half-crown has today about eighteen pennyworth of silver in it. The rest is the Queen's word. A coiner with a true die and a fly press, striking half-crowns of honest sterling silver of the right weight, makes a clear shilling on every one; and no shopkeeper, no bank, not the Mint's own balances, can tell his coin from the Queen's, because it is the Queen's, in all but the Queen's leave. That is why the Treasury has not slept, Watson. A thief who took one die meant to use it, or to sell it to a man who will."'''
+effects = ["clue:holmes_dies"]
+
+[[characters.holmes.topics.coins]]
+aliases = ["sixpences", "sixpence", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"A sixpence a time, Watson. Men who make money drop it, like other men. HINT, when you want me."'''
+
+# ================================================================ Inspector Jones
+
+[characters.jones]
+name = "Inspector Jones"
+aliases = ["jones", "athelney jones", "inspector", "inspector jones", "stout inspector", "red-faced inspector", "police"]
+location = "office"
+confidant = true
+description = "Mr Athelney Jones of Scotland Yard: stout, red-faced, and confident, who had once told Holmes that he was a theorist, and had since had cause to think better of him, though not often for long."
+presence = "Inspector Jones stood at the long table."
+unknown_topic = '''"Nothing on that, Doctor," said Jones.'''
+unknown_show = '''Jones looked at it and pursed his lips. "Noted, Doctor."'''
+
+[[characters.jones.greeting]]
+text = '''"Dr Watson! And Mr Holmes is on his knees in the die room, I suppose, measuring the dust. Well, he's welcome. I'll give you the case as I have it, and the search at the gate, and the setter, Gedge, who's my man. And there's what I found on the table, which you may look at and welcome."'''
+
+[[characters.jones.topics.case]]
+aliases = ["the case", "case", "what happened", "the die", "my theory", "theory", "your theory", "the ditch", "ditch"]
+text = '''"It's simple enough, Doctor, once you strip it. Gedge pulls the dies and carries the tray. Gedge says he put No. 23 in it; old Mapplebeck says it never came. One of them's lying, and Mapplebeck has been forty years in the Mint and has nothing to gain, and Gedge owes a bookmaker fourteen pound ten by Saturday. He didn't take it out through the gate, for the sergeant searched him; so he got rid of it on his way across the yard, over the wall into the Tower ditch, for a pal to pick up in the dark. I've two men in the ditch now. They've found a boot and a dead cat, but they'll find the rest."'''
+effects = ["clue:jones_case"]
+
+[[characters.jones.topics.search]]
+aliases = ["the search at the gate", "search at the gate", "the search", "search", "the gate", "gate", "searched"]
+text = '''"Every workman's searched at the gate going out, every night of his life, by the Mint police: pockets, boots, hat, lining. Sixty-eight of them went out between a quarter to six and five past, and the sergeant and his constable searched every man, Gedge among them at five to six, and found nothing. Then the gate was shut and the whole place searched by lantern till twenty past seven. Nothing. The die didn't walk out of the gate, Doctor; I'll take my oath of that."'''
+effects = ["clue:jones_search"]
+
+[[characters.jones.topics.gedge]]
+aliases = ["the setter", "setter", "gedge", "hezekiah gedge", "my man", "your man", "bookmaker", "lodging"]
+text = '''"Hezekiah Gedge, die-setter, eleven years in the Mint. I had his lodging in Wapping turned out last night and found that letter there on the table: a bookmaker's, fourteen pound ten by Saturday or he'll come to the Mint for it. And Gedge tells me he pulled every die himself from half past five till ten to six and never left the press room, and I don't believe a word of it, for he can't look me in the eye. I've got him in the mess room."'''
+effects = ["clue:jones_gedge"]
+
+[[characters.jones.topics.table]]
+aliases = ["the table", "table", "what i found", "what you found", "the lead", "lead", "the american", "american"]
+text = '''"The lead's the American's. Mr Van Vleck of Philadelphia, a collector of coins, who came round the Mint yesterday afternoon with an order and had written beforehand to buy a die, if you please. I had his room at the Langham searched this morning, and that was in his pocket-book. He's in the waiting room now, threatening me with his Minister. The letter's from Gedge's lodging."'''
+
+[[characters.jones.shows.lead_piece]]
+text = '''"The American's," said Jones. "Struck off one of our dies, Mr Pentreath says. Off which, and when, is what I'd like to know."'''
+
+[[characters.jones.shows.bookie_letter]]
+text = '''"Fourteen pound ten by Saturday," said Jones. "That's a motive, Doctor, if ever I saw one."'''
+
+# ================================================================ Mr Pentreath
+
+[characters.pentreath]
+name = "Mr Pentreath"
+aliases = ["pentreath", "mr pentreath", "gervase pentreath", "superintendent", "the superintendent", "pale gentleman", "harassed gentleman", "gentleman in a frock coat"]
+location = "office"
+confidant = true
+description = "Mr Gervase Pentreath, Superintendent of the Operative Department: pale, precise, and harassed, a man who had governed eleven hundred tons of silver a year without losing an ounce, and had now lost a pound and a half of steel."
+presence = "Mr Pentreath sat at his writing desk."
+unknown_topic = '''"I am afraid I cannot help you there," said Pentreath.'''
+unknown_show = '''Pentreath looked at it wearily. "Yes?"'''
+
+[[characters.pentreath.greeting]]
+text = '''"Dr Watson. Thank God Mr Holmes has come. You will want the count, which was where it began; and last night's search, which my report sets down, there on my desk; and I suppose the men. And that American gentleman, whom I wish I had never let in."'''
+
+[[characters.pentreath.topics.count]]
+aliases = ["the count", "count", "where it began", "last night", "the die"]
+text = '''"Mr Mapplebeck came to me at two minutes past six. No. 23 reverse not returned. I had the gate shut at five past, but the men were out by then, every one of them searched, as usual. Only Brindle the melter was still inside, seeing his pots out, and Furze in the engine house, who lives there, and Dr Wenlock in the assay office, who works late. At twelve minutes past six I set the search going: Mr Mapplebeck and I took this building and the die room, the constable the melting house and rolling room, and the sergeant took the press room. It was all in vain."'''
+effects = ["clue:pent_count"]
+
+[[characters.pentreath.topics.search]]
+aliases = ["last night's search", "the search", "search", "my report", "report", "the report"]
+text = '''"It is all in my report, on my desk there: who searched where, and when. I wrote it from what each of them told me, at half past seven, and I would put my name to every word."'''
+
+[[characters.pentreath.topics.men]]
+aliases = ["the men", "men", "the workmen", "workmen", "hollowell", "the pressman", "gedge", "mapplebeck"]
+text = '''"Mr Mapplebeck has kept the dies for forty years; I would trust him with the Crown jewels, though his eyes are not what they were. Gedge is a good setter, but he gambles, I am told. Hollowell, who works No. 4 press, has a grievance: I fined him a week's wages in February for a run of spoiled half-crowns, and he said in the yard that he'd see the Mint paid for it. Men say such things. But he was at No. 4."'''
+effects = ["clue:pent_hollowell"]
+
+[[characters.pentreath.topics.american]]
+aliases = ["that american gentleman", "american gentleman", "the american", "american", "van vleck", "mr van vleck", "visitor", "visitors", "the visit"]
+text = '''"Mr Van Vleck of Philadelphia. He wrote to me in February asking to buy a cancelled die for his cabinet, for any price I liked to name. I refused, of course; we sell nothing. Then he came yesterday with an order from the Deputy Master to see the Mint, with a party of six, and the messenger took them round; they were in the press room from three o'clock to half past, and out at the gate by four. Visitors are not searched, Dr Watson. One does not search a gentleman."'''
+effects = ["clue:pent_vanvleck"]
+
+[[characters.pentreath.shows.lead_piece]]
+text = '''Pentreath turned it to the light. "That is the reverse of the new half-crown, struck from a true die. But the dot in the shield: I don't know that. Mr Mapplebeck will know; he knows every die by its face."'''
+
+# ================================================================ Mr Van Vleck
+
+[characters.vanvleck]
+name = "Mr Van Vleck"
+aliases = ["van vleck", "mr van vleck", "hiram van vleck", "american", "the american", "american gentleman", "lean gentleman", "gentleman with a goatee", "collector"]
+location = "waiting"
+description = "Mr Hiram Van Vleck of Philadelphia: long, lean, and goateed, in a fur-collared coat, with the restless eyes of a collector and the high colour of a man who has never before been searched."
+presence = "Mr Van Vleck paced the waiting room."
+unknown_topic = '''"I have nothing to say to that, sir," said Van Vleck.'''
+unknown_show = '''Van Vleck looked at it with professional interest. "I can't place it, sir."'''
+
+[[characters.vanvleck.greeting]]
+text = '''"Dr Watson? Then perhaps you'll tell your Inspector that I am a citizen of the United States, and that my Minister shall hear of this. I came to see your Mint, sir, by invitation. Ask me about my visit, by all means, and about my collection; I have nothing to hide but my opinion of the Metropolitan Police."'''
+
+[[characters.vanvleck.topics.visit]]
+aliases = ["my visit", "visit", "the visit", "yesterday", "the press room", "press room"]
+text = '''"We were six, and a messenger to show us round. We saw the melting and the rolling, and the press room from three o'clock to half past, and very fine it was: twelve presses, all going at once, and a man at each feeding the blanks. Then the weighing machines, and out by four. I touched nothing, sir. I was not alone for one moment."'''
+effects = ["clue:vanvleck_story"]
+
+[[characters.vanvleck.topics.collection]]
+aliases = ["my collection", "collection", "cabinet", "dies", "a die", "the letter", "pentreath"]
+text = '''"I collect the coins of the world, sir, and the dies they were struck from, when they come on the market, as they do from your country mints and the private mints of Birmingham. I wrote to Mr Pentreath to buy a cancelled die of the new coinage, cut across with the chisel; such a thing is a curiosity and nothing more. He refused me. I don't take a refusal as an insult, sir, and I don't steal what I am refused."'''
+effects = ["clue:vanvleck_story"]
+
+[[characters.vanvleck.shows.lead_piece]]
+text = '''Van Vleck's colour rose higher still. "So they have that. Very well. In the press room, at about a quarter past three, while the messenger was talking to the others, I asked the man who changes the dies whether a fellow might have a souvenir. He took a lead disc out of his pocket, laid it on the lower die of the fourth press, and brought the top die down on it by the hand-wheel, and gave it to me, and I gave him half a crown. It was wrong of us both, and I'll say so to anybody. But the die was in the press when I left it, sir, at half past three, with a man standing at the press, and it's in the press yet for all I know."'''
+effects = ["clue:vanvleck_lead"]
+
+# ================================================================ Dr Wenlock
+
+[characters.wenlock]
+name = "Dr Wenlock"
+aliases = ["wenlock", "dr wenlock", "phineas wenlock", "assayer", "the assayer", "thin gentleman", "bald gentleman"]
+location = "assay_office"
+description = "Dr Phineas Wenlock, the assayer: thin, bald, and dry, in a holland apron, with fingers stained yellow to the second joint by fifty years of aqua fortis."
+presence = "Dr Wenlock sat at his bench."
+unknown_topic = '''"I have no opinion on that," said Dr Wenlock.'''
+unknown_show = '''Dr Wenlock looked at it through his spectacles. "Hm. No."'''
+
+[[characters.wenlock.greeting]]
+text = '''"You are from Mr Holmes? I was at my bench until eight o'clock last night, trying Tuesday's melts, and I suppose you wish to know what I saw from my window. It was not much. The police have not asked me; they never ask the assayer anything."'''
+
+[[characters.wenlock.topics.night]]
+aliases = ["last night", "night", "the night", "my bench", "melts", "until eight"]
+text = '''"I work late, when the presses stop; one cannot weigh to a ten-thousandth with the floor shaking. I heard the gate shut at five past six and Pentreath's voice in the court, and was told the reason; then I went back to my cupels. A die gone! In forty years I never heard of it."'''
+effects = ["clue:wenlock_story"]
+
+[[characters.wenlock.topics.window]]
+aliases = ["my window", "window", "what i saw", "what you saw", "the lantern", "lantern", "press room"]
+text = '''"The press room was dark; they turn the gas off at the meter at six. At about a quarter past, a lantern went into it at the yard door and went along the presses, slowly, from the engine-house end. I watched it, having nothing better to do while my muffles came to heat. It stopped at the fourth window from the engine-house end, and stayed there a long while; five minutes, more, I should say, and moved about a little, up and down. It was about half past six, for I had just put in my first cupels. Then it went on along the row, much faster, to the far end, and I lost interest in it."'''
+effects = ["clue:wenlock_lantern"]
+
+[[characters.wenlock.shows.lead_piece]]
+text = '''Dr Wenlock weighed it on his palm. "Lead. Soft lead, struck from a true die; a good impression. A coiner's trial, or a curiosity. Not my department."'''
+
+# ================================================================ Sergeant Threlfall
+
+[characters.threlfall]
+name = "Sergeant Threlfall"
+aliases = ["threlfall", "sergeant threlfall", "matthias threlfall", "sergeant", "the sergeant", "stout sergeant", "grey-whiskered sergeant"]
+location = "lodge"
+clue = "threlfall_hand"
+description = "Sergeant Matthias Threlfall of the Mint police: stout, grey-whiskered, and slow-spoken, with twenty-six years' service written all over him, a row of keys at his belt, and the knuckles of his right hand skinned raw across the backs."
+presence = "Sergeant Threlfall sat at the high desk."
+unknown_topic = '''"Couldn't say, sir," said the sergeant.'''
+unknown_show = '''The sergeant looked at it and shook his head. "No, sir."'''
+
+[[characters.threlfall.greeting]]
+text = '''"Morning, sir. Sergeant Threlfall, Mint police. You'll want the search of the men at the gate, sir, and the press room, which I searched myself last night. The books are on the desk there, all in order; my own comings and goings are in them, same as any man's. Mr Holmes has had a look already."'''
+
+[[characters.threlfall.topics.men]]
+aliases = ["the search of the men at the gate", "search of the men", "the men", "men", "the gate", "gate", "gedge", "the setter"]
+text = '''"Sixty-eight men out between a quarter to six and five past, sir, and every one of 'em searched, by me and Pym, as they are every night: pockets, boots, cap, lining, and the small of the back. Gedge come out at five to six, and I searched him myself, and he'd nothing on him but his key on its chain and fourpence. A die's not a thing you can hide on a man, sir. It's the size of a pot of jam."'''
+effects = ["clue:threlfall_story"]
+
+[[characters.threlfall.topics.press_room]]
+aliases = ["the press room", "press room", "the search", "search", "searched myself", "presses", "no 4", "lantern"]
+text = '''"I took the press room, sir, with a lantern, for the gas was off. I took the spare die-key, so I could open the holders and look in, in case the die had been left in or knocked back. Every press, one to twelve: both holders opened, and every one empty. Then the floor under each, and the pits, and the tool rack. Nothing, sir. Then the mess room and the lockers at seven. Nothing there neither."'''
+effects = ["clue:threlfall_search"]
+
+[[characters.threlfall.topics.comings]]
+aliases = ["my own comings and goings", "comings and goings", "comings", "last night", "evening", "out", "smith", "the caller", "caller", "old acquaintance"]
+text = '''"I went off at ten, sir, and went out for a walk and a pint; I'd had a night of it, and couldn't have slept. Back before twelve. And a man come for me this morning, an old acquaintance from my division, after a loan, which he didn't get. It's all in the book."'''
+effects = ["clue:threlfall_comings"]
+
+[[characters.threlfall.topics.hand]]
+aliases = ["hand", "your hand", "my hand", "knuckles", "your knuckles", "skinned knuckles"]
+text = '''He looked at his knuckles and rubbed them. "Caught 'em on the latch of the press-room door in the dark last night, sir. It's a stiff old latch."'''
+effects = ["clue:threlfall_hand_story"]
+
+[[characters.threlfall.topics.cutting]]
+aliases = ["the cutting", "cutting", "framed cutting", "quelch", "mordecai quelch", "commendation", "clerkenwell"]
+text = '''He looked up at it, and his face softened. "That's my good day, sir. Eighty-two. Six weeks I watched that shop in Great Sutton Street, nights, off my own bat, and walked in on him with the florins warm in his hand. Mordecai Quelch. He got seven years, and I got that, and a sergeant's stripes, and my posting here. Twenty-six years, and that's the day they'll remember."'''
+effects = ["clue:threlfall_quelch"]
+
+# ================================================================ Constable Pym
+
+[characters.pym]
+name = "Constable Pym"
+aliases = ["pym", "constable pym", "herbert pym", "constable", "tall young constable", "young constable", "policeman"]
+location = "tower_hill"
+description = "Constable Herbert Pym of the Mint police: tall, young, and fresh-faced, with the look of a man who has been on his feet since six and does not expect to sit down before midnight."
+presence = "Constable Pym kept the gate."
+unknown_topic = '''"I couldn't say, sir," said Pym.'''
+unknown_show = '''Pym looked at it. "No, sir."'''
+
+[[characters.pym.greeting]]
+text = '''"Morning, sir. You'll be with Mr Holmes. You'll want the men going out last night, I expect, and last night's search; I had the melting house. The sergeant will tell you the same. And the gate book's in the lodge, sir, if you want the comings and goings, and the callers."'''
+
+[[characters.pym.topics.men]]
+aliases = ["the men going out last night", "men going out", "the men", "men", "last night", "going out"]
+text = '''"The sergeant and me searched the lot of them, sir, side by side at the gate, a quarter to six till five past. Nothing. Gedge the sergeant did himself; I saw him do it. Gedge was in a hurry, I noticed; he generally is, of a night."'''
+effects = ["clue:pym_story"]
+
+[[characters.pym.topics.search]]
+aliases = ["last night's search", "the search", "search", "the melting house", "melting house", "melting", "brindle"]
+text = '''"I had the melting house, sir, and the rolling room and the cutters, from twelve past six. Brindle the melter was there the whole time, seeing his pots out, and he held my lantern into the flues for me. Ten to seven I was done, and took my keys back, and stood the gate again."'''
+effects = ["clue:pym_search"]
+
+[[characters.pym.topics.sergeant]]
+aliases = ["the sergeant", "sergeant", "threlfall", "sergeant threlfall"]
+text = '''Pym lowered his voice. "A better man never wore the uniform, sir. Twenty-six years. He's for his pension in June, twenty-five shillings a week, which is hard, for every penny he'd saved went when the Commercial Building Society broke, last year; and Mrs Threlfall has been bedridden since Christmas, up over the lodge. He don't complain. He's not a complaining man."'''
+effects = ["clue:pym_sergeant"]
+
+[[characters.pym.topics.caller]]
+aliases = ["the caller", "caller", "smith", "the comings and goings", "comings and goings", "this morning", "old acquaintance"]
+when = ["clue:bertie_admits|clue:holder", "clue:bertie_admits|clue:wenlock_lantern", "clue:report"]
+text = '''Pym looked at me for a long moment, and then at the lodge window, and then he spoke very low. "If the die was in that press after six, sir, and the sergeant had the press room to himself... Smith come at ten to seven, sir. A little grey man in a muffler, with a scar through one eyebrow, and his fingers stained yellow, like the assayer's. Asked for the sergeant by name, and said, 'Tell him it's his old acquaintance, he'll know.' And the sergeant went out to him at the gate and they talked, very close, five minutes, and Smith went off up Tower Hill quick. The sergeant was a long time looking after him. I didn't think anything of it, sir. I didn't."'''
+effects = ["clue:pym_caller"]
+
+[[characters.pym.topics.caller]]
+text = '''"A caller for the sergeant is the sergeant's business, sir, and I'll not tattle about my sergeant's friends to anybody. I'd want a better reason than curiosity."'''
+
+# ================================================================ Mr Mapplebeck
+
+[characters.mapplebeck]
+name = "Mr Mapplebeck"
+aliases = ["mapplebeck", "mr mapplebeck", "thaddeus mapplebeck", "keeper", "die-keeper", "die keeper", "old gentleman", "bent old gentleman"]
+location = "die_room"
+description = "Mr Thaddeus Mapplebeck, keeper of the dies: a little bent old gentleman in black sleeve-protectors, with thick spectacles and a careful small hand, forty years in the Mint."
+presence = "Mr Mapplebeck stood behind the counter."
+unknown_topic = '''"I keep the dies, sir," said Mapplebeck. "I know nothing about that."'''
+unknown_show = '''Mapplebeck peered at it. "No, sir."'''
+
+[[characters.mapplebeck.greeting]]
+text = '''"Mapplebeck, sir, keeper of the dies. Forty years, and never one short till last night. You'll want the count, and my book, and the dies, I expect. Ask me anything, sir. I've nothing to hide."'''
+
+[[characters.mapplebeck.topics.count]]
+aliases = ["the count", "count", "last night", "the tray", "tray", "not returned"]
+text = '''"Gedge brought the tray at ten to six, sir, and put it on the counter, and went off quick, and I began entering the returns, press by press, as I always do. At the six o'clock bell I count them into the cupboard; and there was slot 4R, empty. No. 23. I never left this counter from the time the tray came till the bell, sir; I'll swear to that. Nobody came in. Then I went to Mr Pentreath."'''
+effects = ["clue:mapple_count"]
+
+[[characters.mapplebeck.topics.book]]
+aliases = ["my book", "book", "the book", "die book", "the die book", "scratched out", "28", "the erasure", "erasure"]
+when = "clue:diebook"
+text = '''The old man's face went a dull red. "You've seen that. I wrote 28 for No. 4's reverse in the morning, sir, and saw it was wrong, and scratched it out and wrote 23, which was the die I gave out. 28 is in its hole; you may see it. It's my eyes, sir. They're going, and if Mr Pentreath knew how far, I'd be pensioned off, and I don't know what I'd do. That's all it was. I gave Gedge No. 23, and No. 23 went to the press: that lead piece of the American's shows it, they tell me."'''
+effects = ["clue:mapple_book"]
+
+[[characters.mapplebeck.topics.book]]
+text = '''"Every die given out and taken back is in my book, sir, with its number and its press. You may read it; it's open on the counter."'''
+
+[[characters.mapplebeck.topics.dies]]
+aliases = ["the dies", "dies", "die", "no 23", "23", "numbers", "flaws"]
+text = '''"Every working die has its number, sir, on its side, and I give them out against my book in the morning, two to a press, and take them back at night. And every one has its little marks, from the punch or the hardening; I note them when it's proved. I know every die in that cupboard by its face, sir, as you'd know your friends. No. 23 has a little dot in the shield, in the second quarter."'''
+effects = ["clue:mapple_dies"]
+
+[[characters.mapplebeck.shows.lead_piece]]
+text = '''Mapplebeck held it close to his spectacles, and then away. "The dot in the second quarter. That's No. 23, sir, and no other. Struck from it in the press, by the depth."'''
+effects = ["clue:mapple_lead"]
+
+# ================================================================ Gedge
+
+[characters.gedge]
+name = "Gedge"
+aliases = ["gedge", "hezekiah gedge", "setter", "die-setter", "die setter", "sandy man", "sharp-faced man", "man in his shirt-sleeves"]
+location = "mess_room"
+description = "Hezekiah Gedge, the die-setter: sandy, sharp-faced, and quick, in his shirt-sleeves, with clever hands that would not keep still and eyes that would not keep on mine."
+presence = "Gedge sat at the end of a bench."
+unknown_topic = '''"Don't know nothing about that," said Gedge.'''
+unknown_show = '''Gedge looked at it and away. "Never seen it."'''
+
+[[characters.gedge.greeting]]
+text = '''"Gedge. Setter. I suppose you've come to hear me say it too. Well, I pulled them dies like every night, and I put 'em in the tray, and No. 23 was in it. Ask me what you like: last night, the American, my money, anything. I've told the Inspector till I'm sick."'''
+
+[[characters.gedge.topics.night]]
+aliases = ["last night", "night", "the night", "the dies", "dies", "pulled them dies", "the tray", "tray"]
+when = "clue:gedge_admits"
+text = '''"I've told you now, sir. Twelve to nine myself, then the boy, eight to one, with my key, while I was over at Brindle's. I come back at a quarter to six, took my key, picked up the tray, said 'all done?' and he said yes, and I took it to old Mapplebeck. I never looked in it. If 4R was empty, I never saw it."'''
+
+[[characters.gedge.topics.night]]
+text = '''"Engine stops half past five. I start at No. 12 and work along to No. 1, both dies out of each, into the tray, same as every night; finished at ten to six, took the tray to Mapplebeck, and went out the gate. I never left the press room the whole time. No. 23 was in the tray, sir. Mapplebeck's lost it, or somebody's took it off his counter."'''
+effects = ["clue:gedge_story"]
+
+[[characters.gedge.topics.american]]
+aliases = ["the american", "american", "van vleck", "visitors", "visit"]
+text = '''"There was a party come round at three, with the messenger. One of 'em was a Yank. I never spoke to him."'''
+
+[[characters.gedge.topics.money]]
+aliases = ["my money", "money", "debts", "bookmaker", "sallis", "fourteen pounds"]
+text = '''"My money's my business."'''
+
+[[characters.gedge.topics.melting]]
+aliases = ["the melting house", "melting house", "melting", "brindle", "beer", "brindle's"]
+when = ["clue:brindle_admits", "!clue:gedge_admits"]
+text = '''Gedge looked at me, and then at the constable by the door, and his shoulders went down. "Brindle's told you, then. All right. I never pulled them half-crown dies, sir. I done twelve to nine, and then I give the boy my key and told him to do eight to one, and I slipped over to Brindle's for a pint, which is the sack for both of us if it's known. Ten minutes. I was back at a quarter to six, and I took my key and the tray and went. That's why I lied. I never took that die, and I never saw it after I set it in the morning." He wiped his mouth. "You'll want young Bertie Scutt. Tell him I said he's to tell you all of it, and I'll not lay a finger on him."'''
+effects = ["clue:gedge_admits", "set:bertie_free"]
+
+[[characters.gedge.topics.melting]]
+when = "clue:gedge_admits"
+text = '''"Ten minutes at Brindle's, sir. I've told you."'''
+
+[[characters.gedge.topics.melting]]
+text = '''"What about it? I don't go there. Melters is melters and setters is setters."'''
+
+[[characters.gedge.topics.bertie]]
+aliases = ["bertie", "bertie scutt", "the boy", "boy", "scutt"]
+when = "clue:gedge_admits"
+text = '''"Tell him from me he's to speak, sir, and he'll not lose his place for it if I can help it. He's a good boy."'''
+
+[[characters.gedge.topics.bertie]]
+text = '''"The feeder boy? What about him? He sweeps up."'''
+
+[[characters.gedge.shows.lead_piece]]
+text = '''Gedge stared at it and swore under his breath. "The Yank. All right, I done it. He asked for a keepsake, at a quarter past three, while the messenger had his back turned, and I put a bit of lead on the bed of No. 4 and brought the head down by the hand-wheel, and he give me half a crown. That's all. It's against the rules and I'll lose my place for it. But No. 23 was in the press then, sir, and it was in the press at five o'clock when I looked at it last, and I never touched it after."'''
+effects = ["clue:gedge_lead"]
+
+[[characters.gedge.shows.bookie_letter]]
+text = '''Gedge's face went darker. "So he's been through my things. I owe Sallis fourteen pound ten, and I'd have paid him, some road. A man that owes a bookmaker don't steal a die, sir: he'd have to sell it, and who'd he sell it to? I don't know any coiners. I don't want to."'''
+effects = ["clue:gedge_debts"]
+
+[[characters.gedge.shows.jar]]
+when = "!clue:gedge_admits"
+text = '''Gedge looked at the jar a long time, and then at the constable by the door, and his shoulders went down. "All right. I never pulled them half-crown dies, sir. I done twelve to nine, and then I give the boy my key and told him to do eight to one, and I slipped over to Brindle's for a pint, which is the sack for both of us if it's known. Ten minutes. I was back at a quarter to six, and I took my key and the tray and went. That's why I lied. I never took that die, and I never saw it after I set it in the morning." He wiped his mouth. "You'll want young Bertie Scutt. Tell him I said he's to tell you all of it, and I'll not lay a finger on him."'''
+effects = ["clue:gedge_admits", "set:bertie_free"]
+
+[[characters.gedge.shows.jar]]
+text = '''"I've told you, sir. Ten minutes at Brindle's."'''
+
+# ================================================================ Bertie Scutt
+
+[characters.bertie]
+name = "Bertie"
+aliases = ["bertie", "bertie scutt", "scutt", "boy", "the boy", "feeder boy", "boy with a broom"]
+location = "press_room"
+description = "Bertie Scutt, the feeder boy: fourteen, thin, and frightened, with a broom he held like a musket and a face the colour of the whitewash."
+presence = "Bertie swept slowly between the presses."
+unknown_topic = '''"Dunno, sir," said Bertie.'''
+unknown_show = '''Bertie looked at it and shook his head hard.'''
+
+[[characters.bertie.greeting]]
+text = '''"I dunno nothing, sir. I only feeds the blanks and sweeps. I never touched no dies last night, sir, nor no dies ever."'''
+
+[[characters.bertie.topics.dies]]
+aliases = ["the dies", "dies", "die", "no dies", "last night", "touched", "no 4", "pulling"]
+when = "flag:bertie_free"
+text = '''Bertie put down his broom. "Mr Gedge said I might, sir? Then it's like this. He give me his key at twenty-five to six and went off, and said do eight to one. I done eight, and seven, and six, and five. Then four: I got the bottom one out all right, but the top one, the reverse, it wouldn't shift, sir. The screw was stuck solid. I pulled on the key till I near cried, and it never moved. So I left it in, and done three and two and one, and I meant to tell Mr Gedge. Then he come back in a hurry and grabbed the tray and the key and said 'All done?', and I said 'Yes, Mr Gedge', sir, 'cause I was frightened. And then the gate was shut and they was all saying the die was stole, and I thought, somebody's took it out of the press after; and they'll say it was me." He wiped his nose on his sleeve. "Mr Hollowell come back while I was at it, sir, about twenty to six, for his cap, and went off again. He never touched nothing."'''
+effects = ["clue:bertie_admits"]
+
+[[characters.bertie.topics.dies]]
+text = '''Bertie went whiter, if that were possible. "I can't say nothing, sir. Not unless Mr Gedge says I may. He'd have my hide."'''
+
+[[characters.bertie.topics.hollowell]]
+aliases = ["mr hollowell", "hollowell", "the pressman", "pressman", "cap"]
+when = "flag:bertie_free"
+text = '''"He come back for his cap about twenty to six, sir, and went off again. He never touched nothing."'''
+
+[[characters.bertie.topics.hollowell]]
+text = '''"He's No. 4, sir. He's all right."'''
+
+# ================================================================ Hollowell
+
+[characters.hollowell]
+name = "Hollowell"
+aliases = ["hollowell", "caleb hollowell", "pressman", "big pressman", "the pressman"]
+location = "press_room"
+clue = "hollowell_hand"
+description = "Caleb Hollowell, pressman of No. 4: big, slow, and black-browed, his left hand done up in a clean bandage from the knuckles to the wrist."
+presence = "Hollowell sat on his stool by No. 4."
+unknown_topic = '''"Ask somebody else," said Hollowell.'''
+unknown_show = '''Hollowell looked at it and grunted.'''
+
+[[characters.hollowell.greeting]]
+text = '''"I'm No. 4, and I know what that looks like, so don't trouble to say it. Ask me about last night, if you like, or my hand, or the fine. I've nothing to hide but my temper."'''
+
+[[characters.hollowell.topics.night]]
+aliases = ["last night", "night", "the night"]
+text = '''"Engine stopped at half past five; I left my press and went to wash, same as every night. The setter pulls the dies, not me; I've no key and I'm not let touch 'em. I come back about twenty to six for my cap, which I'd left on the step, and the boy was there pulling dies, which he's no business to; and then I went out the gate at ten to six and the sergeant searched me. That's all."'''
+effects = ["clue:hollowell_story"]
+
+[[characters.hollowell.topics.hand]]
+aliases = ["my hand", "hand", "your hand", "bandage"]
+text = '''"Caught it in the feeder at eleven in the morning, and the Mint surgeon done it up. Ask him; it's in his book. A blank went in crooked and I went after it, like a fool."'''
+effects = ["clue:hollowell_cut"]
+
+[[characters.hollowell.topics.fine]]
+aliases = ["the fine", "fine", "a week's wages", "wages", "spoiled", "spoiled coins", "grievance"]
+text = '''"A week's wages, in February, for a run of spoiled half-crowns that was the die's fault and not mine. Yes, I said the Mint would pay for it. I say a lot of things. I'm not a thief, and if I was, I'd steal something you could spend."'''
+effects = ["clue:hollowell_fine"]
+
+# ================================================================ Furze
+
+[characters.furze]
+name = "Furze"
+aliases = ["furze", "isaac furze", "engine-man", "engine man", "engineman", "grizzled man", "man in a greasy cap"]
+location = "engine_house"
+description = "Isaac Furze, the engine-man: grizzled and slow, in a greasy cap, with a can of tea between his boots and the comfortable look of a man who lives by his boilers and likes it."
+presence = "Furze sat on his bench by the boilers."
+unknown_topic = '''"Not my department," said Furze.'''
+unknown_show = '''Furze looked at it. "No."'''
+
+[[characters.furze.greeting]]
+text = '''"Engine-man. I live here, as you might say, sir: the engine, the boilers, and that door, and nothing else. You'll want last night, I suppose. Everybody does."'''
+
+[[characters.furze.topics.night]]
+aliases = ["last night", "night", "the night", "the engine", "engine", "boilers", "gas"]
+text = '''"I stopped the engine at half past five, as always, and turned the press room gas off at the meter at six, as always. Then I banked my fires and had my supper and sat. The police come round at a quarter past six and asked had anybody come through, and I said no. Nobody did. I was here all night, sir, by my boilers."'''
+effects = ["clue:furze_story"]
+
+[[characters.furze.topics.door]]
+aliases = ["that door", "the door", "door", "low door", "chair", "armchair"]
+text = '''Furze scratched his head under the cap. "That door's bolted on my side, sir, and I've my chair against it, under the handle, and I'll be honest: I sleep in that chair, nights, from midnight or so, which I'm not supposed to. But nobody's coming through that door without he lifts me and the chair together. And I've no die-key, nor never had."'''
+effects = ["clue:furze_door"]
+
+# ================================================================ Brindle
+
+[characters.brindle]
+name = "Brindle"
+aliases = ["brindle", "japheth brindle", "melter", "the melter", "bald man", "sooty man", "man in a leather apron"]
+location = "melting_house"
+description = "Japheth Brindle, the melter: thick, bald, and sooty, in a scorched leather apron, with forearms like a blacksmith's and a slow, careful way of not looking at the quench tank."
+presence = "Brindle raked at his furnace."
+unknown_topic = '''"Don't know," said Brindle.'''
+unknown_show = '''Brindle looked at it and went back to his raking.'''
+
+[[characters.brindle.greeting]]
+text = '''"Melter. I was seeing my pots out last night till near seven, with the constable poking about. What d'you want? Last night? The search? I've told it once."'''
+
+[[characters.brindle.topics.night]]
+aliases = ["last night", "night", "the night", "pots", "my pots", "gedge"]
+when = "!clue:brindle_admits"
+text = '''"Pots out at half past five, and I stopped to see 'em cool, as I always do, till near seven. Nobody come in. I never saw Gedge; what would Gedge want in here?"'''
+effects = ["clue:brindle_story"]
+
+[[characters.brindle.topics.night]]
+text = '''"I've told you, sir. Gedge was here from twenty-five to till a quarter to, for his pint."'''
+
+[[characters.brindle.topics.search]]
+aliases = ["the search", "search", "the constable", "constable", "pym", "poking about"]
+text = '''"Young Pym come in at a quarter past six or near it with his lantern and his keys and went through the lot, flues and all; I held the light for him. Went on into the rolling room and the cutters, and I with him, and he was done at ten to seven. A thorough young chap. Found nothing, for there was nothing."'''
+effects = ["clue:brindle_search"]
+
+[[characters.brindle.topics.marks]]
+aliases = ["chalk marks", "chalk", "marks", "tally", "the wall", "names"]
+when = "!clue:brindle_admits"
+text = '''"Skittles. Old scores." He did not look round.'''
+
+[[characters.brindle.topics.marks]]
+text = '''"Pints, sir. A penny a stroke."'''
+
+[[characters.brindle.shows.jar]]
+when = "!clue:brindle_admits"
+text = '''Brindle stopped raking. He looked at the jar, and at the chalk on the wall, and then he leaned his rake against the furnace. "Well, there it is. I keep a drop of beer in the tank, sir, for the men that's dry; a penny a pint, and it's against every rule in the place, and it'll be my place if you tell. Gedge come in at twenty-five to six last night for his pint, and stood there and drank it, and went off at a quarter to, in a hurry. That's the truth. I never saw no die, and he'd none on him that I saw." He picked up his rake again. "And the constable was here with me from a quarter past six till near seven, if you're asking about me."'''
+effects = ["clue:brindle_admits"]
+
+[[characters.brindle.shows.jar]]
+text = '''"I've told you, sir. A penny a pint."'''

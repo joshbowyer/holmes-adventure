@@ -1,0 +1,153 @@
+[rooms.tower_hill]
+name = "Tower Hill"
+aliases = ["tower hill", "street", "hill"]
+description = """
+Tower Hill on a raw March morning, with the grey bulk of the Tower across the way and the smell of the river coming up from the wharves. Before me stood the Royal Mint: a long, pale front with a portico of columns and the royal arms above it, behind high railings. A tall young constable kept the gate, and through it I could see a gravelled court. The gate was to the north.
+"""
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what Mycroft Holmes's note had told us.]", effects = ["clue:found"] },
+]
+[rooms.tower_hill.exits]
+north = { to = "court", aliases = ["gate", "mint", "royal mint", "court", "in"] }
+in = { to = "court", aliases = ["mint"] }
+
+[rooms.court]
+name = "The Court"
+aliases = ["court", "gravelled court"]
+description = """
+A gravelled court behind the front building, very quiet, with a pump in the middle of it. Through an archway at the northeast corner lay the factory, and from it came nothing at all; which Holmes said afterwards was the strangest sound in London, the presses of the Royal Mint standing still. The Superintendent's door was to the north, the assay office to the east, and the gate lodge to the west. The gate to Tower Hill was to the south.
+"""
+[rooms.court.exits]
+south = { to = "tower_hill", aliases = ["gate", "tower hill", "street", "out"] }
+out = { to = "tower_hill", aliases = ["street"] }
+north = { to = "office", aliases = ["superintendent's door", "superintendent's office", "office", "front building"] }
+east = { to = "assay_office", aliases = ["assay office", "assay"] }
+west = { to = "lodge", aliases = ["lodge", "gate lodge"] }
+northeast = { to = "yard", aliases = ["archway", "factory", "factory yard", "yard"] }
+
+[rooms.lodge]
+name = "The Gate Lodge"
+aliases = ["lodge", "gate lodge"]
+description = """
+A whitewashed room by the gateway, with a window on it through which the police see every man who comes and goes. Under the window stood a high desk, and on it lay the gate book, open, and a smaller book, the key book. On the wall hung a key board with a row of keys on numbered hooks, and over the fireplace hung a framed newspaper cutting. A stout, grey-whiskered sergeant of police sat at the desk. The court was to the east.
+"""
+[rooms.lodge.exits]
+east = { to = "court", aliases = ["court", "out"] }
+out = { to = "court", aliases = ["court"] }
+
+[rooms.office]
+name = "The Superintendent's Office"
+aliases = ["office", "superintendent's office"]
+description = """
+A tall, cold room with a Turkey carpet, a bookcase of blue-books, and a long table under the window, on which the police had laid out what they had. By the fire stood a big writing desk, and behind it a pale, harassed gentleman in a frock coat; at the table a stout, red-faced inspector of police was turning things over with a thick forefinger. A door led east to the waiting room, and the court was to the south.
+"""
+[rooms.office.exits]
+south = { to = "court", aliases = ["court", "out"] }
+east = { to = "waiting", aliases = ["waiting room", "waiting"] }
+
+[rooms.waiting]
+name = "The Waiting Room"
+aliases = ["waiting room", "waiting"]
+description = """
+A little waiting room for visitors with orders to see the Mint, with a horsehair sofa and an engraving of the Queen over it. A long, lean gentleman with a goatee beard, in a fur-collared coat, walked up and down it with his hat in his hand. The office was to the west.
+"""
+[rooms.waiting.exits]
+west = { to = "office", aliases = ["office", "out"] }
+
+[rooms.assay_office]
+name = "The Assay Office"
+aliases = ["assay office", "assay"]
+description = """
+A long, quiet room smelling of acids, with a row of little furnaces along one wall, a glass case of fine balances, and a bench of crucibles and bottles. A tall window looked north across the factory yard to the long row of the press room's windows. A thin, bald gentleman in a holland apron sat at the bench with a pair of tongs. The court was to the west.
+"""
+[rooms.assay_office.exits]
+west = { to = "court", aliases = ["court", "out"] }
+
+[rooms.yard]
+name = "The Factory Yard"
+aliases = ["factory yard", "yard", "factory"]
+description = """
+A cobbled yard black with coal dust, shut in by the buildings of the factory on three sides and on the fourth by a high brick wall, over which the helmets of two constables bobbed now and then, as they poked about in the Tower ditch beyond. The press room ran the length of the north side, with a long row of windows. The melting house stood to the east, the die room to the west, and the mess room to the southeast. The archway back to the court was to the southwest.
+"""
+[rooms.yard.exits]
+southwest = { to = "court", aliases = ["archway", "court"] }
+north = { to = "press_room", aliases = ["press room", "pressroom", "coining room"] }
+east = { to = "melting_house", aliases = ["melting house", "melting"] }
+west = { to = "die_room", aliases = ["die room"] }
+southeast = { to = "mess_room", aliases = ["mess room", "mess"] }
+
+[rooms.die_room]
+name = "The Die Room"
+aliases = ["die room"]
+description = """
+A narrow room with barred windows and a counter across it, and behind the counter a great iron cupboard, its front all little numbered doors. On the counter lay a long wooden tray, and the die book, open. In the corner stood an iron box with a padlock, lettered CANCELLED. A little bent old gentleman in black sleeve-protectors stood behind the counter as though he were guarding it, and Holmes was down on his knees on the floor with his lens. A door led north to the hardening shop, and the yard was to the east.
+"""
+[rooms.die_room.exits]
+east = { to = "yard", aliases = ["yard", "out"] }
+north = { to = "hardening", aliases = ["hardening shop", "forge"] }
+
+[rooms.hardening]
+name = "The Hardening Shop"
+aliases = ["hardening shop", "forge"]
+description = """
+The shop where the dies are made: a hot little room with a forge, a tank of oil, and a heavy screw press with a long iron bar across its head, the multiplying press, which strikes each working die off the master punch. On a bench lay a row of new dies, still soft and grey, waiting to be hardened. Nobody was at work. The die room was to the south.
+"""
+[rooms.hardening.exits]
+south = { to = "die_room", aliases = ["die room", "out"] }
+
+[rooms.press_room]
+name = "The Press Room"
+aliases = ["press room", "pressroom", "coining room"]
+description = """
+A long, lofty hall with twelve great coining presses standing in a row down its length, each under its own window and numbered in white paint, from 1 at the engine-house end to 12 at the other. Overhead ran the iron shafting that drives them. A tool rack stood by the door. A boy with a broom was sweeping between the presses very slowly, as though that might make him invisible, and on a stool by No. 4 a big pressman with a bandaged hand sat with his arms folded. The engine house was to the west, a door at the far end led east to the weighing room, and the yard was to the south.
+"""
+[rooms.press_room.exits]
+south = { to = "yard", aliases = ["yard", "out"] }
+west = { to = "engine_house", aliases = ["engine house", "engine-house", "low door"] }
+east = { to = "weighing_room", aliases = ["weighing room"] }
+
+[rooms.engine_house]
+name = "The Engine House"
+aliases = ["engine house", "engine-house"]
+description = """
+A tall brick engine house smelling of hot oil, where a great beam engine stood still with its fly-wheel half sunk in a pit, and two boilers with their fires banked purred to themselves. In the east wall a low door led into the press room, and wedged under its handle stood an old wooden armchair. A grizzled man in a greasy cap sat on a bench by the boilers with a can of tea.
+"""
+[rooms.engine_house.exits]
+east = { to = "press_room", aliases = ["press room", "low door", "door", "out"] }
+
+[rooms.weighing_room]
+name = "The Weighing Room"
+aliases = ["weighing room"]
+description = """
+A clean, bright room full of little machines in glass cases, the automatic balances, which weigh every coin as it comes from the presses and drop it into a box by its weight. A long telling table with brass trays ran down the middle, where the coin is counted into bags. Nobody was at work. The press room was to the west.
+"""
+[rooms.weighing_room.exits]
+west = { to = "press_room", aliases = ["press room", "out"] }
+
+[rooms.melting_house]
+name = "The Melting House"
+aliases = ["melting house", "melting"]
+description = """
+A brick hall full of a dull heat, with a row of furnaces along one side and the iron moulds for the bars along the other, and crucibles stacked in a corner like flowerpots. By the door stood a long iron tank of water, the quench tank, and on the whitewashed wall behind it were chalk marks. A thick, bald, sooty man in a leather apron was raking out a furnace and did not look round. The rolling room was to the north, and the yard to the west.
+"""
+[rooms.melting_house.exits]
+west = { to = "yard", aliases = ["yard", "out"] }
+north = { to = "rolling_room", aliases = ["rolling room"] }
+
+[rooms.rolling_room]
+name = "The Rolling Room"
+aliases = ["rolling room"]
+description = """
+A long room of rolling mills, where the silver bars are squeezed between polished rolls into long ribbons, the fillets; and at the far end a row of cutting presses, which punch the blanks out of the fillets and leave the scissel, a silver lace that goes back to be melted. All stood still. The melting house was to the south.
+"""
+[rooms.rolling_room.exits]
+south = { to = "melting_house", aliases = ["melting house", "out"] }
+
+[rooms.mess_room]
+name = "The Mess Room"
+aliases = ["mess room", "mess"]
+description = """
+The workmen's mess room: a bare room with long tables, a row of lockers, and a cold stove. A young constable from the Yard stood by the door, and at the end of a bench sat a sandy, sharp-faced man in his shirt-sleeves, with his elbows on the table, as sullen as a man can look who expects to be taken up. The yard was to the northwest.
+"""
+[rooms.mess_room.exits]
+northwest = { to = "yard", aliases = ["yard", "out"] }

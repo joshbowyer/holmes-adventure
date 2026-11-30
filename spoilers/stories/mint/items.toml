@@ -1,0 +1,662 @@
+# ================================================================ Tower Hill
+
+[items.tower]
+name = "Tower"
+aliases = ["tower of london", "grey bulk", "bulk"]
+location = "tower_hill"
+scenery = true
+description = "The Tower of London across the way, grey and squat in the mist, with a raven or two on the wall. Between it and the Mint ran the old Tower ditch, long since drained and grassed."
+
+[items.mint_front]
+name = "front"
+aliases = ["mint front", "pale front", "portico", "columns", "royal arms", "arms", "royal mint"]
+location = "tower_hill"
+scenery = true
+description = "A long, pale front of Portland stone, with a portico of columns and the royal arms above it: the house where the money of the kingdom is made, and as quiet this morning as a church."
+
+[items.railings]
+name = "railings"
+aliases = ["high railings", "railing"]
+location = "tower_hill"
+scenery = true
+container = true
+description = "High iron railings with gilded spikes, along the front of the Mint."
+details = [ { when = "loc:coin_street:railings", text = "At the foot of them, in the gutter, lay a sixpence that some workman going home last night had dropped." } ]
+
+[items.coin_street]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "railings"
+coin = true
+description = "A worn old sixpence of the old Queen's young head."
+take_text = "I picked the sixpence out of the gutter."
+
+[items.gate]
+name = "gate"
+aliases = ["gates", "gateway", "court", "gravelled court"]
+location = "tower_hill"
+scenery = true
+description = "A pair of iron gates in the railings, one half open, with the constable in the gap. Beyond lay a gravelled court."
+
+# ================================================================ the court
+
+[items.pump]
+name = "pump"
+aliases = ["iron pump", "trough"]
+location = "court"
+scenery = true
+container = true
+description = "An old iron pump with a stone trough under its spout."
+details = [ { when = "loc:coin_court:pump", text = "In the gravel by the trough lay a sixpence." } ]
+
+[items.coin_court]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "pump"
+coin = true
+description = "A sixpence, thin with wear."
+take_text = "I took the sixpence."
+
+[items.archway]
+name = "archway"
+aliases = ["arch", "factory"]
+location = "court"
+scenery = true
+description = "A plain brick archway into the factory, where the money is made; the front building is only the house of the officers who govern it."
+
+[items.front_building]
+name = "front building"
+aliases = ["building", "superintendent's door", "door"]
+location = "court"
+scenery = true
+description = "The back of the stone front building, all tall windows, with the Superintendent's door in it."
+
+# ================================================================ the gate lodge
+
+[items.lodge_window]
+name = "window"
+aliases = ["lodge window", "gateway"]
+location = "lodge"
+scenery = true
+description = "A window on the gateway, at just the height to look a man in the face as he passes, or into his pockets."
+
+[items.lodge_desk]
+name = "desk"
+aliases = ["high desk"]
+location = "lodge"
+scenery = true
+description = "A high desk under the window, with the gate book open on it and the key book beside."
+
+[items.gate_book]
+name = "gate book"
+aliases = ["book of the gate"]
+location = "lodge"
+scenery = true
+clue = "gatebook"
+description = """
+The gate book, in which the police set down every coming and going not of the ordinary course. I copied the last two days:
+
+  WEDNESDAY 7TH MARCH
+   5:45 to 6:05 p.m.  Workmen out, 68. All searched, nothing found. M.T., H.P.
+   6:05 p.m.   Gate shut by order of Mr Pentreath. Die missing.
+   6:12 p.m.   Search of the factory by order. See Mr Pentreath.
+   7:20 p.m.   Search done. Nothing found.
+   7:55 p.m.   Inspector Jones, Scotland Yard, in.
+   10:00 p.m.  Sgt Threlfall off duty.
+   10:15 p.m.  Sgt Threlfall out.
+   11:40 p.m.  Sgt Threlfall in.
+   11:50 p.m.  Inspector Jones out.
+
+  THURSDAY 8TH MARCH
+   6:00 a.m.   PC Pym on.
+   6:50 a.m.   Caller for Sgt Threlfall, name given Smith, "an old
+               acquaintance". Sgt out to him at the gate, five minutes.
+   8:00 a.m.   Inspector Jones in, with two constables.
+   9:00 a.m.   Mr S. Holmes and Dr Watson, by Mr Pentreath's order.
+"""
+
+[items.key_book]
+name = "key book"
+aliases = ["smaller book", "book of keys"]
+location = "lodge"
+scenery = true
+clue = "keybook"
+description = """
+The key book, for the keys of the factory, which hang in the lodge at night and go out only on signature. The last entries:
+
+  DATE      KEY                                OUT        BY      IN
+  19 Jan    Spare die-key                      7:05 a.m.  H.G.    7:40 a.m.
+            (setter's own key at the smith's)
+  7 Mar     Press room (No. 4)                 6:12 p.m.  Sgt T.  7:20 p.m.
+  7 Mar     Spare die-key                      6:12 p.m.  Sgt T.  7:20 p.m.
+  7 Mar     Melting house, rolling room,       6:12 p.m.  PC P.   6:50 p.m.
+            cutting room (Nos. 7, 8, 9)
+"""
+
+[items.key_board]
+name = "key board"
+aliases = ["keys", "row of keys", "hooks", "numbered hooks", "board"]
+location = "lodge"
+scenery = true
+description = "A board of keys on numbered hooks, the factory's doors, one to a hook; and at the end of the row, on a hook of its own, a T-handled steel key labelled SPARE DIE-KEY."
+
+[items.spare_key]
+name = "spare die-key"
+aliases = ["die-key", "die key", "t-handled key", "spare key", "steel key", "spare die key"]
+location = "lodge"
+scenery = true
+clue = "diekey"
+description = "A T-handled steel key with a square socket at its end, to fit the clamp screws of the die-holders. The sergeant took it down for me to look at, and hung it up again after. Inside the socket the steel was scored bright at the corners, fresh, as a key is scored when it is forced round on a screw that will not turn, and slips."
+
+[items.fireplace]
+name = "fireplace"
+aliases = ["fire", "grate", "mantel", "mantelpiece"]
+location = "lodge"
+scenery = true
+description = "A small fire in a black grate, with a kettle on the hob and a framed newspaper cutting above."
+
+[items.cutting]
+name = "framed cutting"
+aliases = ["cutting", "newspaper cutting", "framed newspaper cutting", "frame", "commendation"]
+location = "lodge"
+scenery = true
+clue = "commendation"
+description = """
+A cutting from the Clerkenwell News, yellow with age, in a black frame:
+
+"POLICE INTELLIGENCE. CLERKENWELL. Mordecai Quelch, 41, die-sinker, was yesterday committed for trial upon a charge of making counterfeit coin at his workshop in Great Sutton Street. Police-constable Threlfall, G Division, deposed that, having kept observation upon the premises for some weeks, he entered them on the night of the 9th instant and found the prisoner at work at a fly press, with a pair of dies of his own sinking and a quantity of counterfeit florins. The magistrate highly commended the constable's conduct."
+
+Below, in ink: "Seven years. Central Criminal Court, December 1882."
+"""
+
+# ================================================================ the office
+
+[items.carpet]
+name = "Turkey carpet"
+aliases = ["carpet"]
+location = "office"
+scenery = true
+description = "A worn Turkey carpet, with a path walked into it between the desk and the door."
+
+[items.bookcase]
+name = "bookcase"
+aliases = ["blue-books", "blue books", "books"]
+location = "office"
+scenery = true
+description = "A bookcase of blue-books: Reports of the Deputy Master and Comptroller, year upon year, and the Royal Commission on Gold and Silver, which is the talk of the City."
+
+[items.long_table]
+name = "long table"
+aliases = ["table"]
+location = "office"
+scenery = true
+container = true
+description = "A long table under the window, where Inspector Jones had laid out his finds like a shopman's wares."
+details = [
+  { when = "loc:lead_piece:long_table", text = "On it lay a lead piece, a little grey disc ticketed 'From the American's hotel'." },
+  { when = "loc:bookie_letter:long_table", text = "Beside it lay a letter, ticketed 'Gedge's lodging, Wapping'." },
+]
+
+[items.lead_piece]
+name = "lead piece"
+aliases = ["disc of lead", "lead disc", "lead", "disc", "lead impression", "impression"]
+location = "long_table"
+clue = "lead"
+description = "A disc of soft lead the size of a half-crown, struck on one face only: the crowned shield of the new Jubilee half-crown, as sharp as a coin from the press. In the second quarter of the shield there stood a tiny raised dot that has no business on any half-crown."
+
+[items.bookie_letter]
+name = "letter"
+aliases = ["bookmaker's letter", "letter from wapping", "sallis's letter"]
+location = "long_table"
+clue = "letter"
+description = "A letter in a round commercial hand: \"Mr H. Gedge. Sir, unless the fourteen pounds ten shillings owing to me is in my hands by Saturday next, I shall be obliged to call upon you at your place of work, which I should regret. J. Sallis, commission agent, the Bell, Aldgate.\""
+
+[items.writing_desk]
+name = "writing desk"
+aliases = ["big writing desk", "desk"]
+location = "office"
+scenery = true
+description = "A big mahogany writing desk, covered with papers, and on the top of them the Superintendent's report of last night's search, in a fair copy for the Deputy Master."
+
+[items.search_report]
+name = "search report"
+aliases = ["report", "report of the search", "superintendent's report", "fair copy"]
+location = "office"
+scenery = true
+clue = "report"
+description = """
+"Royal Mint. Wednesday 7th March 1888. Search of the factory for half-crown reverse die No. 23, not returned at the count, 6:00 p.m. Gate shut 6:05.
+
+Die room, my office, and the weighing room: myself and Mr Mapplebeck, together, 6:12 to 7:20.
+Melting house, rolling room, and cutting presses: Police-constable Pym, 6:12 to 6:50, J. Brindle, melter, being present seeing his pots out.
+Press room: Sergeant Threlfall, alone, with a lantern, the gas being off at the meter; 6:12 to 7:20. Every press opened and every die-holder found empty; the floor, the pits, and the tool rack searched.
+Mess room and lockers: Sergeant Threlfall, 7:00.
+Engine house: not entered; I. Furze, engine-man, states that no person came through.
+Nothing found. G. Pentreath, Superintendent."
+"""
+
+[items.office_fire]
+name = "fire"
+aliases = ["office fire", "grate"]
+location = "office"
+scenery = true
+description = "A thin fire in a big grate, giving no warmth to anybody."
+
+# ================================================================ the waiting room
+
+[items.sofa]
+name = "sofa"
+aliases = ["horsehair sofa", "cushion", "cushions"]
+location = "waiting"
+scenery = true
+container = true
+description = "A slippery horsehair sofa, on which nobody had ever sat for long."
+details = [ { when = "loc:coin_waiting:sofa", text = "Down between the seat and the back, where some visitor's coin had slid, was a sixpence." } ]
+
+[items.coin_waiting]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "sofa"
+coin = true
+description = "A sixpence."
+take_text = "I fished out the sixpence."
+
+[items.engraving]
+name = "engraving"
+aliases = ["engraving of the queen", "queen", "picture"]
+location = "waiting"
+scenery = true
+description = "The Queen in her Jubilee robes, from the new coinage portrait: the little crown perched on the top of her head, which Holmes says the whole country laughs at, and the Mint will not hear of."
+
+# ================================================================ the assay office
+
+[items.assay_furnaces]
+name = "furnaces"
+aliases = ["little furnaces", "muffle furnaces"]
+location = "assay_office"
+scenery = true
+description = "A row of little muffle furnaces, where a clipping from every melt is tried for its fineness before a coin is struck from it."
+
+[items.assay_balances]
+name = "balances"
+aliases = ["fine balances", "glass case"]
+location = "assay_office"
+scenery = true
+description = "Balances in a glass case so fine, the assayer told me, that they will weigh the ink of a signature."
+
+[items.assay_bench]
+name = "bench"
+aliases = ["crucibles", "bottles", "acids", "tongs"]
+location = "assay_office"
+scenery = true
+clue = "acid"
+description = "A bench of little crucibles, cupels of bone-ash, and bottles of acid, among them the aqua fortis, the nitric acid that every engraver, assayer, and die-sinker uses to bite his metal, and which stains his fingers yellow for life."
+
+[items.assay_window]
+name = "window"
+aliases = ["tall window"]
+location = "assay_office"
+scenery = true
+description = "A tall window looking north across the factory yard, on the long row of the press room's windows, twelve of them, one to each press. From here one sees the whole row end to end, the engine house at the left."
+
+# ================================================================ the factory yard
+
+[items.wall]
+name = "wall"
+aliases = ["high wall", "brick wall", "high brick wall"]
+location = "yard"
+scenery = true
+container = true
+clue = "wall"
+description = "A high brick wall, topped with iron spikes, between the factory yard and the old Tower ditch. A man might throw a small thing over it; Inspector Jones has two constables in the ditch beyond, looking for one, and they have found an old boot, a cat, and nothing else."
+details = [ { when = "loc:coin_yard:wall", text = "At its foot, among the coal dust, lay a sixpence." } ]
+
+[items.coin_yard]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "wall"
+coin = true
+description = "A sixpence, black with coal dust."
+take_text = "I picked up the sixpence and rubbed it clean."
+
+[items.ditch]
+name = "Tower ditch"
+aliases = ["ditch", "helmets", "constables", "two constables"]
+location = "yard"
+scenery = true
+description = "I could see nothing of the ditch from the yard but the tops of two police helmets, moving slowly along beyond the wall."
+
+[items.press_windows]
+name = "windows"
+aliases = ["row of windows", "press room windows", "long row of windows"]
+location = "yard"
+scenery = true
+description = "Twelve tall windows along the press room's south wall, one to each press."
+
+# ================================================================ the die room
+
+[items.die_windows]
+name = "barred windows"
+aliases = ["windows", "bars"]
+location = "die_room"
+scenery = true
+description = "Windows barred like a bank's, on the yard."
+
+[items.counter]
+name = "counter"
+aliases = ["counter top"]
+location = "die_room"
+scenery = true
+description = "A heavy counter across the room, over which the dies are given out in the morning and taken back at night. The die book and the tray lay on it."
+
+[items.cupboard]
+name = "cupboard"
+aliases = ["iron cupboard", "great iron cupboard", "little doors", "numbered doors", "doors"]
+location = "die_room"
+scenery = true
+description = "A great iron cupboard, its front all little numbered doors, one to each die, each with its own lock. Mr Mapplebeck had them all open for Holmes, and every die was in its hole, wrapped in its twist of paper, but one: half-crown reverse No. 23, whose hole stood empty."
+
+[items.tray]
+name = "tray"
+aliases = ["wooden tray", "long wooden tray", "slots", "slot 4r", "4r"]
+location = "die_room"
+scenery = true
+clue = "tray"
+description = "A long wooden tray with twenty-four slots, two to each press, lettered 1O, 1R, 2O, 2R, and so on to 12R: O for the obverse, the Queen's head, which is the lower die, and R for the reverse, the upper. The setter puts each die in its slot as he pulls it, and brings the tray to the counter at night. Mr Mapplebeck has left a slip of paper in slot 4R, in his small careful hand: NOT RETURNED, 6:00 P.M."
+
+[items.die_book]
+name = "die book"
+aliases = ["ledger", "open ledger", "book"]
+location = "die_room"
+scenery = true
+clue = "diebook"
+description = """
+The die book, open at Wednesday:
+
+  WEDNESDAY 7TH MARCH. Issued 7:00 a.m. to H. Gedge, setter.
+  HALF-CROWNS
+    Press 1   Obv. 11   Rev. 19
+    Press 2   Obv. 14   Rev. 20
+    Press 3   Obv. 15   Rev. 21
+    Press 4   Obv. 17   Rev. 28 (scratched out) 23
+    Press 5   Obv. 18   Rev. 24
+    Press 6   Obv. 12   Rev. 25
+    Press 7   Obv. 13   Rev. 26
+    Press 8   Obv. 16   Rev. 27
+  FLORINS, Presses 9 to 12: as Tuesday.
+  Returned 5:50 p.m. by H. Gedge: all, but Press 4 Rev.
+  6:00 p.m. HALF-CROWN REV. 23 NOT RETURNED. T.M.
+
+And at the back, among the notes of proving: "Rev. 23. A small raised dot in the second quarter of the shield, from a pit in the punch; too small to stop the die. Passed, 14th Feb."
+"""
+
+[items.cancelled_box]
+name = "cancelled box"
+aliases = ["iron box", "box", "padlock", "cancelled", "cancelled dies"]
+location = "die_room"
+scenery = true
+description = "An iron box with a padlock, lettered CANCELLED, where worn and cracked dies wait to be destroyed, each with a cross cut deep across its face with a cold chisel so that it can strike nothing again. Mr Mapplebeck showed me the count of them in his book; it agreed."
+
+# ================================================================ the hardening shop
+
+[items.forge]
+name = "forge"
+aliases = ["hearth", "bellows"]
+location = "hardening"
+scenery = true
+description = "A forge with a little hearth and a bellows, where the dies are made red hot and then plunged in oil to harden them."
+
+[items.oil_tank]
+name = "tank of oil"
+aliases = ["oil", "tank", "oil tank"]
+location = "hardening"
+scenery = true
+description = "A tank of black oil, for quenching the hot dies."
+
+[items.multiplying_press]
+name = "multiplying press"
+aliases = ["screw press", "heavy screw press", "iron bar", "bar", "master punch", "punch"]
+location = "hardening"
+scenery = true
+description = "A heavy screw press, turned by a long iron bar, that drives the hardened master punch into the face of a soft new die, so that every working die is the punch's twin. A pit or a flaw in the punch, or a speck of grit, will mark the die it makes; such marks are noted when the die is proved, and a die is known by them as a man is by his face."
+
+[items.new_dies]
+name = "new dies"
+aliases = ["dies", "row of new dies", "bench", "soft dies"]
+location = "hardening"
+scenery = true
+description = "A row of new dies, still soft and grey, each a short steel cylinder as thick as a man's wrist, with the design on one end and a number stamped on its side. I hefted one: a pound and a half, perhaps, and small enough to go in a coat pocket."
+
+# ================================================================ the press room
+
+[items.presses]
+name = "presses"
+aliases = ["coining presses", "great coining presses", "twelve presses", "press", "white paint", "numbers"]
+location = "press_room"
+scenery = true
+clue = "presses"
+description = "Twelve great coining presses of iron, each as tall as a man and twice as heavy as a cart, in a row under the windows, numbered from 1 at the engine-house end to 12 at the other. In each the lower die, the obverse, sits in a holder on the bed, and the upper die, the reverse, in a holder in the head that comes down; each holder grips its die by a clamp screw with a square head, turned with a die-key. When the engine runs, the shafting drives every press at once. No. 4, like all the rest, stood empty and still."
+
+[items.press4]
+name = "No. 4"
+aliases = ["no 4", "press 4", "press no 4", "number 4", "fourth press", "press four", "no. 4 press"]
+location = "press_room"
+scenery = true
+description = "No. 4, the press at which Hollowell sat: its lower holder empty on the bed, and its reverse holder empty in the head above it, which I could reach standing on the step."
+
+[items.holder]
+name = "reverse holder"
+aliases = ["holder", "holders", "upper holder", "clamp screw", "screw", "head", "step"]
+location = "press_room"
+scenery = true
+clue = "holder"
+description = "The reverse holder of No. 4, in the head of the press. The square head of its clamp screw was burred bright at two corners, as if a key had been forced on it and had slipped; and on the iron edge of the holder just below, a brown smear of dried blood. The screws of No. 3 and No. 5, which I looked at for comparison, were clean and black."
+
+[items.shafting]
+name = "shafting"
+aliases = ["iron shafting", "belts", "overhead shafting"]
+location = "press_room"
+scenery = true
+description = "Iron shafting along the roof, from the engine house to the far end, with a belt down to each press."
+
+[items.tool_rack]
+name = "tool rack"
+aliases = ["rack", "tools"]
+location = "press_room"
+scenery = true
+container = true
+description = "A rack of spanners, oil cans, and lead hammers. No die-key: the setter keeps his own."
+details = [ { when = "loc:coin_press:tool_rack", text = "On the floor behind the rack, where it had rolled, lay a sixpence." } ]
+
+[items.coin_press]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "tool_rack"
+coin = true
+description = "A sixpence, slightly oily."
+take_text = "I took the sixpence."
+
+# ================================================================ the engine house
+
+[items.beam_engine]
+name = "beam engine"
+aliases = ["engine", "great beam engine", "fly-wheel", "flywheel", "pit"]
+location = "engine_house"
+scenery = true
+description = "A great beam engine, its beam rocking on a column overhead, its fly-wheel half sunk in a pit: still, this morning, by order."
+
+[items.boilers]
+name = "boilers"
+aliases = ["boiler", "fires", "banked fires"]
+location = "engine_house"
+scenery = true
+description = "Two boilers with their fires banked for the night, which the engine-man keeps alive till the morning."
+
+[items.low_door]
+name = "low door"
+aliases = ["door", "press room door"]
+location = "engine_house"
+scenery = true
+description = "A low door into the press room, by which the engine-man goes to oil the shafting. It has a bolt on this side only."
+
+[items.armchair]
+name = "armchair"
+aliases = ["chair", "wooden armchair", "old armchair", "old wooden armchair"]
+location = "engine_house"
+scenery = true
+clue = "chair"
+description = "An old wooden armchair with a flat cushion, wedged with its back under the handle of the low door, so that nobody could open the door from the press room side without lifting the chair and whoever was sitting in it. The cushion was worn to the shape of a man who had spent a good many nights in it."
+
+# ================================================================ the weighing room
+
+[items.automatic_balances]
+name = "automatic balances"
+aliases = ["balances", "machines", "glass cases", "box", "boxes"]
+location = "weighing_room"
+scenery = true
+description = "Little brass machines in glass cases, Mr Cotton's automatic balances, which take the coins one by one and drop each into a box by its weight: too light, too heavy, or right. A coin struck from a stolen die on good silver of the right weight would go into the right box, like its honest brothers."
+
+[items.telling_table]
+name = "telling table"
+aliases = ["table", "long telling table", "brass trays", "trays"]
+location = "weighing_room"
+scenery = true
+container = true
+description = "A long table with brass trays, where the coin is counted into canvas bags of a hundred pounds."
+details = [ { when = "loc:coin_weighing:telling_table", text = "Under the end of it lay a sixpence, which I was careful to tell Mr Pentreath of afterwards." } ]
+
+[items.coin_weighing]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "telling_table"
+coin = true
+description = "A sixpence of 1873."
+take_text = "I took the sixpence."
+
+# ================================================================ the melting house
+
+[items.melting_furnaces]
+name = "furnaces"
+aliases = ["row of furnaces", "furnace"]
+location = "melting_house"
+scenery = true
+description = "A row of furnaces with iron lids, where the silver is melted in its crucibles; the melter was raking the ashes out of the end one."
+
+[items.moulds]
+name = "moulds"
+aliases = ["iron moulds", "bars", "bar moulds"]
+location = "melting_house"
+scenery = true
+description = "Iron moulds for the bars, standing open along the wall."
+
+[items.crucibles]
+name = "crucibles"
+aliases = ["crucible", "flowerpots"]
+location = "melting_house"
+scenery = true
+description = "Black-lead crucibles stacked in a corner, like flowerpots in a nursery garden."
+
+[items.quench_tank]
+name = "quench tank"
+aliases = ["tank", "iron tank", "long iron tank", "water"]
+location = "melting_house"
+scenery = true
+container = true
+description = "A long iron tank of cold water by the door, for cooling the tongs and the hot ladles."
+details = [ { when = "loc:jar:quench_tank", text = "At the bottom of it, in the dark corner under the lip, stood a stone jar, keeping cool." } ]
+
+[items.jar]
+name = "stone jar"
+aliases = ["jar", "stone bottle", "beer"]
+location = "quench_tank"
+clue = "jar"
+description = "A gallon jar of brown stoneware, corked, wet from the tank. I drew the cork: beer, a third full."
+
+[items.chalk_marks]
+name = "chalk marks"
+aliases = ["chalk", "marks", "tally", "wall", "whitewashed wall", "names"]
+location = "melting_house"
+scenery = true
+clue = "tally"
+description = """
+On the wall behind the tank, where nobody in authority would look, a column of chalk marks under a heading, WED:
+
+  HARKER   II
+  OAKLEY   I
+  GEDGE    I
+
+and older columns rubbed half out above it, with the same names. Strokes, I supposed, of a penny each.
+"""
+
+# ================================================================ the rolling room
+
+[items.rolling_mills]
+name = "rolling mills"
+aliases = ["mills", "rolls", "polished rolls", "fillets", "ribbons"]
+location = "rolling_room"
+scenery = true
+description = "Pairs of great polished rolls, which squeeze the silver bars into ribbons, the fillets, a little thinner at each pass."
+
+[items.cutting_presses]
+name = "cutting presses"
+aliases = ["cutters", "blanks"]
+location = "rolling_room"
+scenery = true
+container = true
+description = "A row of cutting presses that punch the round blanks out of the fillets, as a cook cuts biscuits."
+details = [ { when = "loc:coin_rolling:cutting_presses", text = "Under the last of them, among the dust, lay a sixpence." } ]
+
+[items.coin_rolling]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "cutting_presses"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.scissel]
+name = "scissel"
+aliases = ["silver lace", "lace", "bins"]
+location = "rolling_room"
+scenery = true
+description = "Bins of scissel, the fillet that is left when the blanks are cut out, all holes like a lace collar, going back to the melting house."
+
+# ================================================================ the mess room
+
+[items.mess_tables]
+name = "long tables"
+aliases = ["tables", "table", "bench", "benches"]
+location = "mess_room"
+scenery = true
+container = true
+description = "Long deal tables and benches, scrubbed white."
+details = [ { when = "loc:coin_mess:mess_tables", text = "Under the far bench lay a sixpence." } ]
+
+[items.coin_mess]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "mess_tables"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.lockers]
+name = "lockers"
+aliases = ["row of lockers", "locker"]
+location = "mess_room"
+scenery = true
+description = "A row of tin lockers with the men's names on them. GEDGE's had been forced by the police, and stood empty."
+
+[items.stove]
+name = "stove"
+aliases = ["cold stove"]
+location = "mess_room"
+scenery = true
+description = "A cold iron stove; nobody had lit it, this morning."
+
+[items.mess_constable]
+name = "constable"
+aliases = ["young constable", "constable from the yard"]
+location = "mess_room"
+scenery = true
+description = "A young constable of Inspector Jones's, with his thumbs in his belt, keeping an eye on Gedge."

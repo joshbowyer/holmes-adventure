@@ -1,0 +1,869 @@
+[case]
+id = "mint"
+title = "The Royal Mint"
+year = 1888
+order = 180
+start = "tower_hill"
+coin_name = "sixpence"
+coin_plural = "sixpences"
+hint_intro = "I gave Holmes a sixpence. He rang it on the counter, listened, and put it in his waistcoat pocket."
+hint_none = "\"You have been into every corner of the Mint, Watson, and heard everybody in it,\" said Holmes. \"ACCUSE, before the Treasury sends us a Royal Commission.\""
+hint_broke = "I had no sixpence about me. \"In the one building in England where money is made, Watson?\" said Holmes. \"Look about you.\""
+intro = """
+It was a raw Thursday morning in March of 1888, and I had looked in at Baker Street on my way to my practice, to find Holmes's chair empty and a note pinned to it in his hand: "Royal Mint. Come when you can. S.H." Under it lay the note that had fetched him, in a heavy, hurried hand I knew:
+
+"Sherlock. A die is missing from the Royal Mint since six o'clock last evening: a half-crown reverse. The Chancellor is beside himself, and the Treasury is beside the Chancellor. Athelney Jones has the case, God help us. Pentreath, the Superintendent, expects you. Find it before it finds its way into the currency. M."
+
+I sent a wire to my locum, and took a cab to Tower Hill.
+"""
+intro_note = "[The Royal Mint lies north of Tower Hill. Holmes went on ahead of you. Sixpences found while exploring buy hints from Holmes with HINT.]"
+
+# ================================================================ clues
+
+[clues.found]
+text = "Mycroft's note: a half-crown reverse die missing from the Royal Mint since six o'clock last evening. Athelney Jones has the case. Mr Pentreath, the Superintendent, expects Holmes."
+
+[clues.holmes_case]
+text = "Holmes: at the six o'clock count the reverse die No. 23 of No. 4 press did not come back. The setter swears it was in the tray; the keeper swears it was not. Every workman was searched at the gate; the factory was searched by lantern; nothing. Jones suspects the setter and is dragging the Tower ditch."
+
+[clues.holmes_dies]
+text = "Holmes: two dies, obverse below and reverse above, strike a coin. Silver has fallen so far that a half-crown has about eighteen pence of silver in it. A coiner with a true die, striking good sterling of the right weight, makes a shilling on each coin, and nothing can tell it from the Queen's."
+
+[clues.acid]
+text = "On the assayer's bench: aqua fortis, nitric acid, used by every engraver, assayer, and die-sinker, which stains the fingers yellow."
+
+[clues.jones_case]
+text = "Jones: Gedge the setter (in debt to a bookmaker) or old Mapplebeck the keeper must be lying, and Mapplebeck has nothing to gain. Gedge was searched at the gate and had nothing, so Jones thinks he threw the die over the yard wall into the Tower ditch for a confederate. Two constables are searching the ditch."
+
+[clues.jones_search]
+text = "Jones: 68 workmen searched at the gate going out, 5:45 to 6:05, by the sergeant and his constable; Gedge at 5:55; nothing found. Gate shut; the factory searched by lantern until 7:20; nothing."
+
+[clues.jones_gedge]
+text = "Jones: Gedge owes a bookmaker £14 10s by Saturday (letter found at his lodging in Wapping). Gedge says he pulled every die himself, 5:30 to 5:50, and never left the press room. Jones does not believe him."
+
+[clues.pent_count]
+text = "Pentreath: Mapplebeck reported No. 23 missing at 6:02; gate shut 6:05, the men already out and searched. Still inside: Brindle (melting house), Furze (engine house, lives in), Dr Wenlock (assay office). Search from 6:12."
+
+[clues.pent_hollowell]
+text = "Pentreath: Mapplebeck has kept the dies forty years; his eyes are failing. Gedge gambles. Hollowell, pressman of No. 4, was fined a week's wages in February for spoiled half-crowns, and said the Mint would pay for it."
+
+[clues.pent_vanvleck]
+text = "Pentreath: Mr Van Vleck of Philadelphia wrote in February asking to buy a cancelled die; refused. He came yesterday with a party of six; in the press room 3:00 to 3:30; out by 4:00. Visitors are not searched."
+
+[clues.report]
+text = "Pentreath's search report, 6:12 to 7:20: die room, office, weighing room, Pentreath and Mapplebeck together. Melting house, rolling room, cutters: PC Pym, with Brindle present, until 6:50. PRESS ROOM: SERGEANT THRELFALL, ALONE, with a lantern, 6:12 to 7:20; every die-holder found empty. Mess room and lockers: the sergeant, 7:00. Engine house not entered: Furze says nobody came through."
+
+[clues.lead]
+text = "On the office table, from Van Vleck's hotel: a lead piece struck from a true half-crown reverse die, with a tiny raised dot in the second quarter of the shield."
+
+[clues.letter]
+text = "From Gedge's lodging: J. Sallis, commission agent, demands £14 10s by Saturday or he will call at the Mint."
+
+[clues.diebook]
+text = "The die book, Wednesday: Press 4 issued Obv. 17 and Rev. 28 (scratched out) 23. Returned 5:50 by Gedge, all but Press 4 Rev.; 6:00, Rev. 23 not returned. Proving note: Rev. 23 has a small raised dot in the second quarter of the shield."
+
+[clues.tray]
+text = "The die tray: a slot for each press's obverse (lower die) and reverse (upper die). Slot 4R, No. 4's reverse, came back empty."
+
+[clues.mapple_count]
+text = "Mapplebeck: Gedge brought the tray at 5:50 and went off quickly; Mapplebeck entered the returns and counted at the six o'clock bell: slot 4R empty. He never left the counter; nobody came in."
+
+[clues.mapple_book]
+text = "Mapplebeck: he wrote 28 for No. 4's reverse by mistake and corrected it to 23, the die he gave out (28 is in the cupboard). His eyes are failing, and he hid it for fear of being pensioned off."
+
+[clues.mapple_dies]
+text = "Mapplebeck: each die has its number and its own small marks, noted when it is proved. No. 23 has a little dot in the second quarter of the shield."
+
+[clues.mapple_lead]
+text = "Mapplebeck, shown the lead piece: the dot makes it No. 23, and no other, struck in the press."
+
+[clues.vanvleck_story]
+text = "Van Vleck: in the press room 3:00 to 3:30 with the party; never alone. Collects coins and dies; asked to buy a cancelled die, refused; says he does not steal what he is refused."
+
+[clues.vanvleck_lead]
+text = "Van Vleck, shown the lead piece: at about 3:15 the setter struck it for him on No. 4, laying lead on the lower die and bringing the head down by the hand-wheel, for half a crown. The die was in the press when he left at 3:30."
+
+[clues.gedge_story]
+text = "Gedge: engine stopped 5:30; he pulled every die himself from No. 12 to No. 1, finished at 5:50, took the tray to Mapplebeck, and went out; never left the press room. No. 23 was in the tray."
+
+[clues.gedge_lead]
+text = "Gedge, shown the lead piece: he struck it for the American on No. 4 at 3:15 for half a crown. No. 23 was in the press then, and at five o'clock when he last looked."
+
+[clues.gedge_debts]
+text = "Gedge, shown the letter: he owes Sallis £14 10s. Says a man who owes a bookmaker would have to sell a die, and he knows no coiners."
+
+[clues.gedge_admits]
+text = "Gedge: he lied. He pulled Nos. 12 to 9, then at 5:35 gave Bertie his key to pull 8 to 1, and went to Brindle's for a pint. Back at 5:45, took key and tray, asked 'all done?', never looked in the tray. He has told Bertie he may speak."
+
+[clues.bertie_admits]
+text = "Bertie: he pulled 8 to 5; at No. 4 the reverse die would not move, its screw seized, so he LEFT IT IN THE PRESS, pulled the rest, and told Gedge 'all done'. Hollowell came back for his cap at about 5:40 and touched nothing. So No. 23 was still in No. 4 press after six."
+
+[clues.hollowell_hand]
+text = "Hollowell: his left hand bandaged from the knuckles to the wrist."
+
+[clues.hollowell_story]
+text = "Hollowell: left No. 4 at 5:30 to wash; has no die-key. Came back about 5:40 for his cap; the boy was pulling dies. Out at the gate at 5:50, searched."
+
+[clues.hollowell_cut]
+text = "Hollowell: cut his hand in the feeder at 11:00 yesterday morning; the Mint surgeon dressed it."
+
+[clues.hollowell_fine]
+text = "Hollowell: fined a week's wages in February for spoiled half-crowns he blames on the die. Admits he said the Mint would pay."
+
+[clues.presses]
+text = "The presses: Nos. 1 to 12 in a row, one under each window, No. 1 at the engine-house end. Each holds an obverse die below and a reverse die above, in holders gripped by square-headed clamp screws turned with a die-key."
+
+[clues.holder]
+text = "No. 4's reverse holder: the head of its clamp screw burred bright at two corners, as by a key forced and slipping; a smear of dried blood on the holder's edge. The screws of Nos. 3 and 5 are clean."
+
+[clues.furze_story]
+text = "Furze: stopped the engine at 5:30 and turned the press room gas off at the meter at 6:00. In the engine house all night; nobody came through."
+
+[clues.furze_door]
+text = "Furze: the door into the press room is bolted on his side, with his chair wedged under its handle; he sleeps in it from about midnight. He has no die-key."
+
+[clues.chair]
+text = "The engine-house armchair, wedged under the handle of the press room door: nobody could come through from the press room side without lifting it."
+
+[clues.brindle_story]
+text = "Brindle: saw his pots out until near seven; says nobody came in and he never saw Gedge."
+
+[clues.brindle_search]
+text = "Brindle: PC Pym searched the melting house, rolling room, and cutters from about 6:15 until 6:50, Brindle holding his lantern."
+
+[clues.brindle_admits]
+text = "Brindle, shown the jar: he sells beer from the quench tank at a penny a pint. Gedge was with him from 5:35 to 5:45, drinking. Pym was with Brindle from 6:15 to nearly seven."
+
+[clues.jar]
+text = "Hidden in the melting house quench tank: a stone jar of beer, a third full."
+
+[clues.tally]
+text = "Chalk on the wall behind the melting house quench tank, under WED: HARKER II, OAKLEY I, GEDGE I."
+
+[clues.wenlock_story]
+text = "Dr Wenlock: at his bench until eight last night. Heard the gate shut at 6:05."
+
+[clues.wenlock_lantern]
+text = "Dr Wenlock, from his window: about 6:15 a lantern went into the dark press room and along the presses from the engine-house end. At about 6:30 it STOPPED AT THE FOURTH WINDOW from the engine-house end for five minutes or more, moving up and down. Then it went on fast to the far end."
+
+[clues.gatebook]
+text = "The gate book: men out 5:45 to 6:05, searched by the sergeant and PC Pym. Search 6:12 to 7:20. Sgt Threlfall off duty 10:00, out 10:15, in 11:40 p.m. Thursday 6:50 a.m.: a caller for the sergeant, 'Smith, an old acquaintance'; the sergeant out to him at the gate five minutes."
+
+[clues.keybook]
+text = "The key book: Wednesday 6:12 p.m., press room key and the SPARE DIE-KEY out to Sgt T., in at 7:20. Melting house, rolling and cutting rooms to PC P., 6:12 to 6:50. (The spare die-key last used on 19 January, by Gedge.)"
+
+[clues.diekey]
+text = "The spare die-key from the lodge: its square socket scored bright inside, fresh, as when a key is forced on a seized screw and slips."
+
+[clues.commendation]
+text = "A framed cutting in the lodge, 1882: PC Threlfall commended for arresting Mordecai Quelch, 41, DIE-SINKER, for making counterfeit coin at his workshop in GREAT SUTTON STREET, CLERKENWELL, with a fly press and dies of his own sinking. Seven years, December 1882."
+
+[clues.threlfall_hand]
+text = "Sergeant Threlfall: the knuckles of his right hand skinned raw."
+
+[clues.threlfall_hand_story]
+text = "Threlfall: says he skinned his knuckles on the latch of the press room door in the dark last night."
+
+[clues.threlfall_story]
+text = "Threlfall: he and Pym searched all 68 men at the gate; he searched Gedge himself at 5:55: nothing on him but his key and fourpence."
+
+[clues.threlfall_search]
+text = "Threlfall: he took the press room alone with a lantern and the spare die-key; opened both holders of every press, 1 to 12, all empty; searched floor, pits, and tool rack; then the mess room at 7:00."
+
+[clues.threlfall_comings]
+text = "Threlfall: went out at ten last night for a walk and a pint, back before twelve. This morning's caller was an old acquaintance from his division, after a loan he did not get."
+
+[clues.threlfall_quelch]
+text = "Threlfall: his proudest day, 1882: six weeks watching Mordecai Quelch's shop in Great Sutton Street. Quelch got seven years; Threlfall his stripes and his posting to the Mint."
+
+[clues.pym_story]
+text = "Pym: he and the sergeant searched every man at the gate side by side; the sergeant searched Gedge himself. Gedge was in a hurry."
+
+[clues.pym_search]
+text = "Pym: searched the melting house, rolling room, and cutters from 6:12, Brindle with him the whole time holding the lantern; done at 6:50."
+
+[clues.pym_sergeant]
+text = "Pym: the sergeant goes on pension in June, twenty-five shillings a week. Every penny he had saved went when the Commercial Building Society broke last year, and his wife has been bedridden since Christmas."
+
+[clues.pym_caller]
+text = "Pym: 'Smith' came at 6:50 this morning: a little grey man in a muffler, a SCAR THROUGH ONE EYEBROW, FINGERS STAINED YELLOW. Asked for the sergeant as 'his old acquaintance'. They talked close at the gate five minutes; Smith went off up Tower Hill quickly."
+
+[clues.wall]
+text = "The yard wall: a small thing could be thrown over it into the Tower ditch, where Jones's constables have found nothing."
+
+# ================================================================ hints
+
+[[hints]]
+id = "holmes"
+done = ["clue:holmes_case", "clue:holmes_dies"]
+texts = [ "\"Hear me first, Watson. I am in the die room, on the floor.\"" ]
+
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "Through the gate, the court, and the archway to the factory yard, go WEST into the die room, TALK TO HOLMES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:holmes_dies"
+text = "Ask Holmes ABOUT THE DIES."
+
+[[hints]]
+id = "jones"
+done = ["clue:jones_case", "clue:jones_search", "clue:jones_gedge"]
+texts = [ "\"Jones has a theory, Watson. Hear it; it is never dull.\"" ]
+
+[[hints.parts]]
+done = "clue:jones_case"
+text = "NORTH of the court, in the Superintendent's office, TALK TO JONES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:jones_search"
+text = "Ask Jones ABOUT THE SEARCH."
+
+[[hints.parts]]
+done = "clue:jones_gedge"
+text = "Ask Jones ABOUT THE SETTER."
+
+[[hints]]
+id = "pentreath"
+done = ["clue:pent_count", "clue:pent_hollowell", "clue:pent_vanvleck", "clue:report"]
+texts = [ "\"Pentreath governs the place, Watson, and wrote down last night as it was told him. Hear him and read him.\"" ]
+
+[[hints.parts]]
+done = "clue:pent_count"
+text = "In the office, TALK TO PENTREATH and ASK HIM ABOUT THE COUNT."
+
+[[hints.parts]]
+done = "clue:pent_hollowell"
+text = "Ask Pentreath ABOUT THE MEN."
+
+[[hints.parts]]
+done = "clue:pent_vanvleck"
+text = "Ask Pentreath ABOUT THAT AMERICAN GENTLEMAN."
+
+[[hints.parts]]
+done = "clue:report"
+text = "In the office, EXAMINE THE WRITING DESK and EXAMINE THE REPORT."
+
+[[hints]]
+id = "table"
+done = ["clue:lead", "clue:letter"]
+texts = [ "\"Jones has laid out his finds like a shopman, Watson. Look at the goods.\"" ]
+
+[[hints.parts]]
+done = "clue:lead"
+text = "In the office, EXAMINE THE LONG TABLE, TAKE THE LEAD PIECE, and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:letter"
+text = "In the office, TAKE THE LETTER from the long table and EXAMINE it."
+
+[[hints]]
+id = "dieroom"
+done = ["clue:mapple_count", "clue:mapple_dies", "clue:diebook", "clue:tray"]
+texts = [ "\"The keeper of the dies is at your elbow, Watson, with his book and his tray.\"" ]
+
+[[hints.parts]]
+done = "clue:mapple_count"
+text = "In the die room, TALK TO MAPPLEBECK and ASK HIM ABOUT THE COUNT."
+
+[[hints.parts]]
+done = "clue:mapple_dies"
+text = "Ask Mapplebeck ABOUT THE DIES."
+
+[[hints.parts]]
+done = "clue:diebook"
+text = "In the die room, EXAMINE THE DIE BOOK."
+
+[[hints.parts]]
+done = "clue:tray"
+text = "In the die room, EXAMINE THE TRAY."
+
+[[hints]]
+id = "erasure"
+when = "clue:diebook"
+done = "clue:mapple_book"
+texts = [
+  "\"A keeper of forty years does not scratch out a number in his own book without a reason, Watson. Ask him.\"",
+  "\"In the die room, ASK MAPPLEBECK ABOUT MY BOOK.\"",
+]
+
+[[hints]]
+id = "lead"
+when = "clue:lead"
+done = ["clue:mapple_lead", "clue:vanvleck_lead", "clue:gedge_lead"]
+texts = [ "\"That lead was struck from a die, Watson, by somebody, for somebody. Show it about.\"" ]
+
+[[hints.parts]]
+done = "clue:mapple_lead"
+text = "In the die room, SHOW THE LEAD PIECE TO MAPPLEBECK."
+
+[[hints.parts]]
+done = "clue:vanvleck_lead"
+text = "EAST of the office, in the waiting room, SHOW THE LEAD PIECE TO VAN VLECK."
+
+[[hints.parts]]
+done = "clue:gedge_lead"
+text = "SOUTHEAST of the factory yard, in the mess room, SHOW THE LEAD PIECE TO GEDGE."
+
+[[hints]]
+id = "american"
+done = "clue:vanvleck_story"
+texts = [
+  "\"The American wanted a die, and asked for one, Watson. Hear him on it.\"",
+  "\"In the waiting room, EAST of the office, TALK TO VAN VLECK and ASK HIM ABOUT MY VISIT.\"",
+]
+
+[[hints]]
+id = "gedge"
+done = ["clue:gedge_story|clue:gedge_admits", "clue:gedge_debts"]
+texts = [ "\"Jones has his man in the mess room, Watson. Hear him; and he owes money, which Jones can show you.\"" ]
+
+[[hints.parts]]
+done = "clue:gedge_story|clue:gedge_admits"
+text = "In the mess room (SOUTHEAST of the factory yard), TALK TO GEDGE and ASK HIM ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:gedge_debts"
+text = "TAKE THE LETTER from the office's long table and SHOW THE LETTER TO GEDGE."
+
+[[hints]]
+id = "pressroom"
+done = ["clue:presses", "clue:holder", "clue:hollowell_story", "clue:hollowell_cut", "clue:hollowell_fine", "clue:hollowell_hand"]
+texts = [ "\"The die went missing from No. 4, Watson. Look at the press, and at the man who works it.\"" ]
+
+[[hints.parts]]
+done = "clue:presses"
+text = "NORTH of the factory yard, in the press room, EXAMINE THE PRESSES."
+
+[[hints.parts]]
+done = "clue:holder"
+text = "In the press room, EXAMINE NO 4, then EXAMINE THE REVERSE HOLDER."
+
+[[hints.parts]]
+done = "clue:hollowell_story"
+text = "In the press room, TALK TO HOLLOWELL and ASK HIM ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:hollowell_cut"
+text = "Ask Hollowell ABOUT MY HAND."
+
+[[hints.parts]]
+done = "clue:hollowell_fine"
+text = "Ask Hollowell ABOUT THE FINE."
+
+[[hints.parts]]
+done = "clue:hollowell_hand"
+text = "In the press room, EXAMINE HOLLOWELL."
+
+[[hints]]
+id = "gate"
+done = ["clue:pym_story", "clue:pym_search", "clue:threlfall_story", "clue:threlfall_search", "clue:gatebook", "clue:keybook"]
+texts = [ "\"Every man who left was searched, Watson, and the police keep books. Hear the police, and read their books.\"" ]
+
+[[hints.parts]]
+done = "clue:pym_story"
+text = "On Tower Hill, TALK TO PYM and ASK HIM ABOUT THE MEN GOING OUT."
+
+[[hints.parts]]
+done = "clue:pym_search"
+text = "Ask Pym ABOUT LAST NIGHT'S SEARCH."
+
+[[hints.parts]]
+done = "clue:threlfall_story"
+text = "WEST of the court, in the gate lodge, TALK TO THRELFALL and ASK HIM ABOUT THE MEN."
+
+[[hints.parts]]
+done = "clue:threlfall_search"
+text = "Ask Threlfall ABOUT THE PRESS ROOM."
+
+[[hints.parts]]
+done = "clue:gatebook"
+text = "In the gate lodge, EXAMINE THE GATE BOOK."
+
+[[hints.parts]]
+done = "clue:keybook"
+text = "In the gate lodge, EXAMINE THE KEY BOOK."
+
+[[hints]]
+id = "melting"
+done = ["clue:tally", "clue:jar", "clue:brindle_story|clue:brindle_admits", "clue:brindle_search"]
+texts = [ "\"The melter was in the factory after six, Watson, and keeps something in his tank besides tongs.\"" ]
+
+[[hints.parts]]
+done = "clue:tally"
+text = "EAST of the factory yard, in the melting house, EXAMINE THE CHALK MARKS."
+
+[[hints.parts]]
+done = "clue:jar"
+text = "In the melting house, EXAMINE THE QUENCH TANK, TAKE THE STONE JAR, and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:brindle_story|clue:brindle_admits"
+text = "In the melting house, TALK TO BRINDLE and ASK HIM ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:brindle_search"
+text = "Ask Brindle ABOUT THE SEARCH."
+
+[[hints]]
+id = "beer"
+when = ["clue:jar", "clue:tally"]
+done = "clue:brindle_admits|clue:gedge_admits"
+texts = [
+  "\"A penny a stroke, Watson, and a name you know among the strokes. The melter will not deny his own jar.\"",
+  "\"In the melting house, SHOW THE STONE JAR TO BRINDLE.\"",
+]
+
+[[hints]]
+id = "gedge_lie"
+when = "clue:brindle_admits|clue:jar"
+done = "clue:gedge_admits"
+texts = [
+  "\"Gedge was not in the press room at twenty to six, Watson, whatever he says. Somebody was pulling his dies for him.\"",
+  "\"In the mess room, ASK GEDGE ABOUT BRINDLE (or SHOW THE STONE JAR TO GEDGE).\"",
+]
+
+[[hints]]
+id = "bertie"
+when = "clue:gedge_admits"
+done = "clue:bertie_admits"
+texts = [
+  "\"The boy pulled the half-crown dies, Watson, and Gedge has told him he may speak.\"",
+  "\"In the press room, ASK BERTIE ABOUT THE DIES.\"",
+]
+
+[[hints]]
+id = "after_six"
+when = "clue:bertie_admits"
+done = ["clue:report", "clue:wenlock_lantern", "clue:furze_story", "clue:furze_door", "clue:chair"]
+texts = [ "\"So the die was in No. 4 when the count came up short, Watson, and gone in the morning. Who was in that press room after six? Every soul still in the factory, and how they spent the search.\"" ]
+
+[[hints.parts]]
+done = "clue:report"
+text = "In the office, EXAMINE THE REPORT on the writing desk."
+
+[[hints.parts]]
+done = "clue:wenlock_lantern"
+text = "EAST of the court, in the assay office, TALK TO WENLOCK and ASK HIM ABOUT MY WINDOW."
+
+[[hints.parts]]
+done = "clue:furze_story"
+text = "WEST of the press room, in the engine house, TALK TO FURZE and ASK HIM ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:furze_door"
+text = "Ask Furze ABOUT THAT DOOR."
+
+[[hints.parts]]
+done = "clue:chair"
+text = "In the engine house, EXAMINE THE ARMCHAIR."
+
+[[hints]]
+id = "key"
+when = "clue:bertie_admits|clue:holder"
+done = ["clue:keybook", "clue:diekey"]
+texts = [ "\"A seized screw does not come loose with the fingers, Watson. There are two die-keys in the Mint. Where was each of them last night?\"" ]
+
+[[hints.parts]]
+done = "clue:keybook"
+text = "In the gate lodge, EXAMINE THE KEY BOOK."
+
+[[hints.parts]]
+done = "clue:diekey"
+text = "In the gate lodge, EXAMINE THE KEY BOARD, then EXAMINE THE SPARE DIE-KEY."
+
+[[hints]]
+id = "sergeant"
+when = "clue:report|clue:threlfall_search"
+done = ["clue:threlfall_hand", "clue:threlfall_hand_story", "clue:threlfall_comings", "clue:commendation", "clue:threlfall_quelch"]
+texts = [ "\"The sergeant took the press room himself, Watson. Look at him, and at his lodge, and hear him on his own night.\"" ]
+
+[[hints.parts]]
+done = "clue:threlfall_hand"
+text = "In the gate lodge, EXAMINE THRELFALL."
+
+[[hints.parts]]
+done = "clue:threlfall_hand_story"
+text = "Ask Threlfall ABOUT HIS KNUCKLES (ASK THRELFALL ABOUT KNUCKLES)."
+
+[[hints.parts]]
+done = "clue:threlfall_comings"
+text = "Ask Threlfall ABOUT MY OWN COMINGS AND GOINGS."
+
+[[hints.parts]]
+done = "clue:commendation"
+text = "In the gate lodge, EXAMINE THE CUTTING."
+
+[[hints.parts]]
+done = "clue:threlfall_quelch"
+text = "Ask Threlfall ABOUT THE CUTTING."
+
+[[hints]]
+id = "wenlock"
+done = "clue:wenlock_story"
+texts = [
+  "\"The assayer works late, Watson, and nobody ever asks the assayer anything.\"",
+  "\"EAST of the court, in the assay office, TALK TO WENLOCK and ASK HIM ABOUT LAST NIGHT.\"",
+]
+
+[[hints]]
+id = "caller"
+when = ["clue:bertie_admits|clue:holder", "clue:bertie_admits|clue:wenlock_lantern", "clue:report", "clue:gatebook"]
+done = ["clue:pym_caller", "clue:acid"]
+texts = [ "\"Somebody called at the gate at ten to seven this morning, Watson, under the name of Smith. The constable saw him.\"" ]
+
+[[hints.parts]]
+done = "clue:pym_caller"
+text = "On Tower Hill, ASK PYM ABOUT THE CALLER."
+
+[[hints.parts]]
+done = "clue:acid"
+text = "EAST of the court, in the assay office, EXAMINE THE BENCH."
+
+[[hints]]
+id = "sergeant_life"
+done = "clue:pym_sergeant"
+texts = [
+  "\"The constable is fond of his sergeant, Watson, and knows his troubles.\"",
+  "\"On Tower Hill, ASK PYM ABOUT THE SERGEANT.\"",
+]
+
+[[hints]]
+id = "wall"
+when = "clue:jones_case"
+done = "clue:wall"
+texts = [
+  "\"Jones has his men in the ditch, Watson. Look at the wall he thinks it went over.\"",
+  "\"In the factory yard, EXAMINE THE WALL.\"",
+]
+
+[[hints]]
+id = "reckoning"
+texts = [
+  "\"The die never reached the tray, Watson. The boy could not shift No. 4's reverse and left it in, and Gedge, back from his beer, never looked. At six it was in the press; by morning it was gone. Who had the press room after six, alone, with a lantern and the spare die-key?\"",
+  "\"The lantern stopped at No. 4 for five minutes. The spare die-key is scored where it slipped on a seized screw, the screw is burred, and there is blood on the holder; and the sergeant's knuckles are skinned. He reported every holder empty.\"",
+  "\"Sergeant Threlfall took the die from No. 4 in the search, went out at ten, and at ten to seven this morning handed it at the gate to 'Smith': a grey man with a scarred eyebrow and acid-stained fingers, an old acquaintance; Mordecai Quelch, the die-sinker he put away in 1882. His savings are gone and his pension is three months off. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "accuse"
+intro = "I came back to the Superintendent's office, where Holmes stood at the window with his hands behind him, Jones at the long table with his notebook, and Pentreath at his desk with his head in his hands. \"Well, Watson?\" said Holmes, without turning round. \"The Treasury is waiting. Who took the die?\""
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who took the die?"
+options = [
+  { id = "nobody", label = "Nobody: it was miscounted, and lies in the Mint still" },
+  { id = "gedge", label = "Gedge, the die-setter", when = "met:gedge" },
+  { id = "hollowell", label = "Hollowell, the pressman of No. 4", when = "met:hollowell" },
+  { id = "bertie", label = "Bertie Scutt, the feeder boy", when = "met:bertie" },
+  { id = "mapplebeck", label = "Mr Mapplebeck, the keeper of the dies", when = "met:mapplebeck" },
+  { id = "vanvleck", label = "Mr Van Vleck, the American collector", when = "met:vanvleck" },
+  { id = "brindle", label = "Brindle, the melter", when = "met:brindle" },
+  { id = "furze", label = "Furze, the engine-man", when = "met:furze" },
+  { id = "threlfall", label = "Sergeant Threlfall of the Mint police", when = "met:threlfall" },
+  { id = "pym", label = "Constable Pym of the Mint police", when = "met:pym" },
+  { id = "pentreath", label = "Mr Pentreath, the Superintendent", when = "met:pentreath" },
+]
+
+[[final.questions]]
+id = "where"
+prompt = "Where was the die when the count was found short at six o'clock?"
+options = [
+  { id = "ditch", label = "Over the yard wall in the Tower ditch, waiting for a confederate after dark" },
+  { id = "counter", label = "In the tray on the counter, and taken while Mr Mapplebeck's back was turned", when = "met:mapplebeck" },
+  { id = "pocket", label = "In Gedge's pocket, carried out past the search at the gate at 5:55", when = "met:gedge" },
+  { id = "press", label = "Still fast in No. 4's reverse holder, where nobody had thought to look", when = ["clue:bertie_admits|clue:holder", "clue:bertie_admits|clue:wenlock_lantern"] },
+  { id = "american", label = "In the American's pocket-book, carried off at the end of the visit at 3:30", when = "met:vanvleck" },
+]
+
+[[final.questions]]
+id = "when"
+prompt = "When was it taken?"
+options = [
+  { id = "count", label = "Between 5:50 and 6:00, from the tray on the keeper's counter" },
+  { id = "visit", label = "Between 3:00 and 3:30, while the visitors were in the press room", when = "met:vanvleck" },
+  { id = "pulling", label = "Between 5:35 and 5:45, while the setter was out of the press room", when = "clue:gedge_admits|clue:brindle_admits" },
+  { id = "search", label = "Between 6:15 and 7:20, during the lantern search of the dark press room", when = "clue:report|clue:threlfall_search" },
+  { id = "night", label = "Between midnight and 5:00, while the engine-man slept in his chair by the door", when = "clue:furze_door" },
+]
+
+[[final.questions]]
+id = "key"
+prompt = "How was it got out of the press?"
+options = [
+  { id = "loose", label = "It needed no loosening: it lay loose in the tray, and was picked up there" },
+  { id = "own", label = "With the setter's own die-key, lent to the boy at 5:35 while Gedge drank", when = "clue:gedge_admits" },
+  { id = "spare", label = "With the spare die-key from the lodge, signed out for the search at 6:12", when = "clue:keybook" },
+  { id = "spanner", label = "With a spanner from the tool rack, forced on the clamp screw in the dark", when = "visited:press_room" },
+]
+
+[[final.questions]]
+id = "out"
+prompt = "How did it leave the Mint?"
+options = [
+  { id = "still", label = "It has not left: it lies hidden in the factory, waiting to be fetched" },
+  { id = "wall", label = "Over the yard wall into the Tower ditch, for a confederate to fetch" },
+  { id = "boot", label = "In the setter's boot, past the search at the gate at 5:55 last night", when = "met:gedge" },
+  { id = "cane", label = "In the American's hollow cane, as the visitors left by the gate at 4:00", when = "met:vanvleck" },
+  { id = "caller", label = "Handed out at the gate at 6:50 next morning to a caller named Smith", when = "clue:gatebook" },
+]
+
+[[final.questions]]
+id = "lie"
+prompt = "Why did Gedge lie about where he was at twenty to six?"
+options = [
+  { id = "wall", label = "He was passing the die over the yard wall to a confederate in the ditch" },
+  { id = "beer", label = "He was at the melting house drinking a pint from the melter's jar", when = "clue:brindle_admits|clue:gedge_admits" },
+  { id = "lead", label = "He was striking more lead pieces for the American on No. 4 press", when = "clue:gedge_lead|clue:vanvleck_lead" },
+  { id = "runner", label = "He was meeting the bookmaker's runner, to beg a week's more time", when = "clue:letter|clue:gedge_debts" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why was the die taken?"
+options = [
+  { id = "mislaid", label = "Not for gain at all: it was mislaid, and nobody took it" },
+  { id = "debts", label = "To pay Gedge's bookmaker the fourteen pounds ten owing by Saturday", when = "clue:letter|clue:gedge_debts" },
+  { id = "fine", label = "To pay the Mint back for the week's wages docked in February", when = "clue:pent_hollowell|clue:hollowell_fine" },
+  { id = "cabinet", label = "To put a die of the new coinage in a Philadelphia collector's cabinet", when = "clue:pent_vanvleck|clue:vanvleck_story" },
+  { id = "eyes", label = "To hide a muddle in the die book, and the keeper's failing eyes", when = "clue:mapple_book" },
+  { id = "savings", label = "To sell to a coiner, for savings lost when a building society broke", when = "clue:pym_sergeant" },
+]
+
+[final.solution]
+who = "threlfall"
+where = "press"
+when = "search"
+key = "spare"
+out = "caller"
+lie = "beer"
+why = "savings"
+
+[final.followup]
+intro = """
+"Sergeant Threlfall," I said.
+
+Jones's pencil stopped. Pentreath lifted his head out of his hands. Holmes, at the window, did not move at all.
+
+They sent for him, and he came across the court in his own good time, and stood in the doorway with his helmet under his arm, and heard me out without a word. When I had done he looked, not at me, but at Pentreath.
+
+"Twenty-six years, sir," he said. "You've known me eleven of them. A boy that tells lies to his setter, and a lantern seen through a window, and a man that came to me for a loan." He held out his hands, the skinned one and the whole one. "Search me, Inspector. Search my quarters, and my wife's bed, if you like; she's used to being moved. You'll find a pension book and fourpence."
+
+Jones looked at him, and then at me, and he was not happy. "Doctor," he said under his breath, "he's right, as far as it goes. I can't take a sergeant of police into the dock on a lantern. I'll want the die, or I'll want nothing."
+
+"Then tell him where it is, Watson," said Holmes quietly, without turning round. "It left by the gate at ten to seven, in a muffler. Where did it go?"
+"""
+prompt = "Where will Inspector Jones find the die?"
+answer = "clerkenwell"
+wrong_ending = "die_lost"
+right_text = """
+"In Great Sutton Street, Clerkenwell," I said, "in the workshop of a die-sinker named Mordecai Quelch, who came out of prison last autumn, and whom the sergeant put into it in 1882. The man Pym saw at the gate had a scarred eyebrow and fingers stained yellow, as a die-sinker's are; and the cutting over the lodge fire tells you where his shop was, and what he did in it."
+
+Jones did not wait to hear the rest. He was gone in a four-wheeler with two of his men inside the five minutes, and the sergeant stood in the doorway with his helmet under his arm, and looked at the floor.
+
+It was two hours before Jones came back, and he came back with a parcel, which he unwrapped on Pentreath's desk without a word. In it was a short cylinder of hardened steel with the crowned shield of the half-crown on its end, and on its side the number 23; and a canvas bag of half-crowns, forty-one of them, bright, new, and of good sterling silver of the right weight. Mr Mapplebeck was fetched, and put his spectacles on, and looked at the die's face, and touched the little dot in the second quarter of the shield with his forefinger, as a man touches the face of a friend.
+
+"That's 23," he said.
+"""
+options = [
+  { id = "clerkenwell", label = "In a die-sinker's workshop in Great Sutton Street, Clerkenwell" },
+  { id = "quarters", label = "Under the floor of the sergeant's quarters over the gate lodge" },
+  { id = "ditch", label = "In the mud of the Tower ditch, below the yard wall" },
+  { id = "langham", label = "In the American's luggage at the Langham Hotel" },
+  { id = "wapping", label = "Behind a loose brick at the setter's lodging in Wapping" },
+  { id = "tank", label = "At the bottom of the melting house quench tank" },
+]
+
+[[final.wrong]]
+answers = { who = "nobody" }
+ending = "mislaid"
+
+[[final.wrong]]
+answers = { who = "gedge" }
+ending = "gedge_taken"
+
+[[final.wrong]]
+answers = { who = "hollowell" }
+ending = "hollowell_taken"
+
+[[final.wrong]]
+answers = { who = "vanvleck" }
+ending = "vanvleck_taken"
+
+[[final.wrong]]
+answers = { who = "mapplebeck" }
+ending = "mapplebeck_taken"
+
+[[final.wrong]]
+answers = { who = "bertie" }
+ending = "staff_taken"
+
+[[final.wrong]]
+answers = { who = "brindle" }
+ending = "staff_taken"
+
+[[final.wrong]]
+answers = { who = "furze" }
+ending = "staff_taken"
+
+[[final.wrong]]
+answers = { who = "pym" }
+ending = "pym_taken"
+
+[[final.wrong]]
+answers = { who = "pentreath" }
+ending = "pentreath_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "The Queen's Likeness"
+text = """
+"The die never reached the tray," said I. "Gedge pulled Nos. 12 to 9 himself, and then went across to the melting house for a pint from Brindle's jar, and left the boy his key to pull the rest. The boy could not shift No. 4's reverse; its screw was seized; and he left it in, and was too frightened to say so when Gedge came back and swept up the tray without looking. So at six o'clock, when Mr Mapplebeck found slot 4R empty, No. 23 was still fast in the head of No. 4 press, where nobody thought to look for it, because everybody knew it had been stolen.
+
+"Everybody but one man. The sergeant took the press room alone, with a lantern and the spare die-key from the lodge, and Dr Wenlock saw his lantern stop at the fourth window from the engine-house end for five minutes and more, at about half past six. He found the die there, and saw that he was the only man in England who knew it. He forced the seized screw with the spare key, which is scored inside where it slipped; the screw is burred, and there is blood on the holder, from the knuckles he skinned when the key went round. Then he reported every holder empty. Pym and Brindle were together in the melting house; Mr Pentreath and Mr Mapplebeck in the die room; and Furze sleeps in a chair wedged against the only other door.
+
+"At ten he went out, to Clerkenwell, to the man he sent to prison in 1882, who has been out since the autumn and will have been at him before now. At ten to seven this morning that man came to the gate, under the name of Smith, with his scarred eyebrow and his acid-stained fingers, and the die went out of the Royal Mint in his muffler. The sergeant's savings went when his building society broke, and his pension is three months off, and his wife is bedridden over the lodge."
+
+Threlfall stood in the doorway with his helmet under his arm through all of it, and when Jones came back with the parcel, he looked at the die on the desk for a long while.
+
+"I was at it six weeks, nights, in eighty-two," he said at last, to nobody in particular. "Six weeks, to catch him with a die of his own making. And then I gave him the Queen's." He put his helmet down on the desk beside it, very gently. "I'll come quiet, Mr Jones."
+
+Mordecai Quelch went back to penal servitude for fourteen years, and Matthias Threlfall for five; the judge, who had read his record, said that it was the saddest case that had ever come before him, and gave him the longest sentence he could. Gedge and Brindle lost their places, and Bertie Scutt kept his, at Holmes's particular request. The forty-one half-crowns were melted down at the Mint, which Holmes said was the only time in history that perfectly good money had been destroyed for being too good.
+
+Mr Mapplebeck retired that summer, on full pension, with a silver inkstand from the Deputy Master. As for the Mint, it now keeps two sergeants at the gate, and searches them both.
+"""
+
+[endings.wrong_tale]
+title = "Short in the Count"
+text = """
+I gave my answer, and Holmes heard me out, his back to the room.
+
+"Your man, Watson, perhaps; but not his night," said he. "A jury will want to know where the die was at six o'clock, and you have not told them." So it proved. The case collapsed on its own details, and in the autumn perfect half-crowns of good silver began to turn up in the tills of Clerkenwell, and nobody could ever prove them false.
+"""
+
+[endings.mislaid]
+title = "Mislaid"
+text = """
+"It was miscounted," I said. "It is in the Mint somewhere still, and will turn up."
+
+"It turned up," said Holmes, a year later, laying a bright new half-crown on the breakfast table. "Ring it, Watson. Weigh it. Put acid on it. It is the Queen's in everything but her leave." The die was never found, and neither was the thief.
+"""
+
+[endings.gedge_taken]
+title = "The Setter"
+text = """
+"Gedge," I said. "He pulled the dies, he lied about where he was, and he owes a bookmaker money."
+
+"He pulled eight of them," said Holmes, "and he drank a pint while a boy pulled the rest." Gedge was charged, and acquitted, and lost his place for the beer. The die was never found.
+"""
+
+[endings.hollowell_taken]
+title = "No. 4"
+text = """
+"Hollowell," I said. "The Mint fined him, and he swore it would pay; and he came back to No. 4 when nobody was watching."
+
+"With no key, and a boy standing at the press," said Holmes. Hollowell was charged and acquitted, and went to Birmingham to work. The die was never found.
+"""
+
+[endings.vanvleck_taken]
+title = "The Collector"
+text = """
+"Mr Van Vleck," I said. "He wanted a die, and was refused, and was in the press room."
+
+"At half past three, Watson, when the die was striking half-crowns in front of a dozen men," said Holmes. The American Minister called at the Foreign Office the next morning. Mr Van Vleck sailed for Philadelphia within the week, with his lead piece, and the die was never found.
+"""
+
+[endings.mapplebeck_taken]
+title = "Forty Years"
+text = """
+"Mr Mapplebeck," I said. "He had the dies, and he altered his book."
+
+"His book is the one honest thing in this business, Watson, mistakes and all," said Holmes. The old man was suspended, and died in the summer before the inquiry could clear him. The die was never found.
+"""
+
+[endings.staff_taken]
+title = "Below the Officers"
+text = """
+I named my man, and Holmes shook his head.
+
+"A man with neither a key nor a chance," said he. The man was charged and discharged by the magistrate, and lost his place all the same. The die was never found.
+"""
+
+[endings.pym_taken]
+title = "The Constable"
+text = """
+"Pym," I said.
+
+"Pym was in the melting house with the melter all through the search," said Holmes, "and has been honest with you about everything, including what it cost him." Pym was suspended, and cleared, and resigned. The die was never found.
+"""
+
+[endings.pentreath_taken]
+title = "The Superintendent"
+text = """
+"Mr Pentreath," I said.
+
+"Who sent for us," said Holmes, "and was in the die room with the keeper through the whole of the search." The Treasury was not amused. The die was never found.
+"""
+
+[endings.die_lost]
+title = "A Pension Book and Fourpence"
+text = """
+I named the place, and Jones went there with his men, and came back with nothing.
+
+The sergeant was suspended, and the case against him fell to pieces at the magistrate's court for want of the one thing that would have proved it, and he went on his pension in June after all. In the autumn perfect half-crowns of good silver began to turn up in the tills of Clerkenwell, and Holmes, turning one of them over at the breakfast table, said only, "I told you where it went, Watson. Through the gate, in a muffler, to an old acquaintance. You had only to ask whose."
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "examine railings", "take sixpence",
+  "talk to pym", "ask pym about the men going out", "ask pym about last night's search", "ask pym about the sergeant",
+  "n", "examine pump", "take sixpence",
+  "w", "talk to threlfall", "ask threlfall about the men",
+  "ask threlfall about the press room", "ask threlfall about my own comings and goings",
+  "examine threlfall", "ask threlfall about his knuckles",
+  "examine gate book", "examine key book", "examine key board", "examine spare die-key",
+  "examine cutting", "ask threlfall about the cutting",
+  "e", "n", "talk to jones", "ask jones about the case", "ask jones about the search",
+  "ask jones about the setter",
+  "examine long table", "take lead piece", "examine lead piece", "take letter", "examine letter",
+  "talk to pentreath", "ask pentreath about the count", "ask pentreath about the men",
+  "ask pentreath about that american gentleman", "examine writing desk", "examine report",
+  "e", "examine sofa", "take sixpence",
+  "talk to van vleck", "ask van vleck about my visit", "ask van vleck about my collection",
+  "show lead piece to van vleck",
+  "w", "s", "e", "talk to wenlock", "ask wenlock about last night", "ask wenlock about my window",
+  "w", "ne", "examine wall", "take sixpence",
+  "w", "talk to holmes", "ask holmes about the case", "ask holmes about the dies",
+  "talk to mapplebeck", "ask mapplebeck about the count", "examine die book", "examine tray",
+  "ask mapplebeck about my book", "ask mapplebeck about the dies", "show lead piece to mapplebeck",
+  "e", "n", "examine presses", "examine no 4", "examine reverse holder",
+  "examine tool rack", "take sixpence",
+  "talk to hollowell", "ask hollowell about last night", "ask hollowell about my hand",
+  "ask hollowell about the fine", "examine hollowell",
+  "talk to bertie", "ask bertie about the dies",
+  "e", "examine telling table", "take sixpence", "w",
+  "w", "talk to furze", "ask furze about last night", "ask furze about that door", "examine armchair", "e",
+  "s", "se", "examine long tables", "take sixpence",
+  "talk to gedge", "ask gedge about last night", "show letter to gedge", "show lead piece to gedge",
+  "nw", "e", "examine chalk marks", "examine quench tank", "take stone jar", "examine stone jar",
+  "talk to brindle", "ask brindle about last night", "ask brindle about the search",
+  "show stone jar to brindle",
+  "n", "examine cutting presses", "take sixpence", "s",
+  "w", "se", "ask gedge about brindle", "nw",
+  "n", "ask bertie about the dies",
+  "s", "sw", "s", "ask pym about the caller",
+  "n", "e", "examine bench", "w", "n",
+  "accuse", "threlfall", "nobody had thought", "6:15", "spare", "smith", "pint", "building society", "y",
+  "great sutton",
+]
+wrong_path = [
+  "accuse", "nobody", "tower ditch", "keeper's counter", "no loosening", "has not left", "yard wall", "mislaid", "y", "",
+]

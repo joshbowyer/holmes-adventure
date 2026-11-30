@@ -549,6 +549,15 @@ Exploration premises:
     of their own; the cigarette ends said whose they were outright. The user's main
     note, the right accusation answers standing out by length, led to the rule above
     and a pass over every case).
+    And `mint` (E10, The Royal Mint, 1888, 15 rooms, 13 people, 57 clues, 8 sixpences;
+    a theft, not a death: a half-crown reverse die missing at the evening count;
+    `accuse` with seven questions plus a followup (where the police will find the die,
+    which leaves the Mint and cannot be reached in play). Exploration of the coining
+    process: die room and die book, hardening shop, press room, engine house, melting
+    house, rolling room, weighing room, assay office, gate lodge with the police's
+    gate and key books. Built a step harder by depth: the key fact sits three
+    witnesses deep, each freed by the one before, and the physical evidence offers a
+    second route to it. Not yet played).
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
     difficulty each time; just step it up.
@@ -578,6 +587,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-30): The Royal Mint, then The Saleroom. Then the technology backlog. Census Night stays the finale (built last
+- Next step from here (2026-11-30): the user plays The Royal Mint. Then The Saleroom. Then the technology backlog. Census Night stays the finale (built last
   of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.
