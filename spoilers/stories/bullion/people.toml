@@ -136,7 +136,7 @@ text = '''"Colonel Sefton, sir. My wife. We were in No. 1 from Paddington, and w
 
 [[characters.sefton.topics.journey]]
 aliases = ["our journey", "journey", "no. 1", "chippenham", "swindon"]
-text = '''"No. 1, my wife and I, from Paddington to Bath, the whole way, nobody else. At Chippenham I got down to stretch my legs. I'll tell you a thing I noticed: that commercial fellow in the check coat got down from No. 4 saying he wanted a newspaper, and walked off towards the rear of the train, and the bookstall's at the other end. Didn't come back past me. I smoke Havanas myself, sir, but never in a carriage with my wife."'''
+text = '''"No. 1, my wife and I, from Paddington to Bath, the whole way, nobody else. At Chippenham I got down to stretch my legs. I'll tell you a thing I noticed: that commercial fellow in the check coat got down from No. 4 saying he wanted a newspaper, and walked off towards the rear of the train, and the bookstall's at the other end. Didn't come back past me. Off to the smoking compartment for a cigar, I supposed, and making a newspaper his excuse to the parson." He gave a short bark of a laugh. "No shame in it. I'm a cigar man myself; I like a Havana after luncheon as well as any man. But never in a carriage with my wife, sir."'''
 effects = ["clue:sefton_story"]
 
 [[characters.sefton.shows.cigar_end]]
