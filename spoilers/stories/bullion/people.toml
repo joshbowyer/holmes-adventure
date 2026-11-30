@@ -257,19 +257,19 @@ text = '''"Hinges, handles, escutcheons, locks and keys, sir, for the cabinet tr
 
 # ================================================================ the brake van
 
-[characters.hiscock]
-name = "Hiscock"
-aliases = ["hiscock", "guard", "weather-beaten guard"]
+[characters.hallett]
+name = "Hallett"
+aliases = ["hallett", "guard", "weather-beaten guard"]
 location = "brake_van"
-description = "Hiscock, the guard: weather-beaten, slow, upright, twenty years a guard on the Great Western, with a watch-chain like a ship's cable."
-presence = "Hiscock, the guard, stood by his brake wheel."
-unknown_topic = '''"Couldn't say, sir," said Hiscock.'''
-unknown_show = '''Hiscock looked at it. "Not mine, sir."'''
+description = "Hallett, the guard: weather-beaten, slow, upright, twenty years a guard on the Great Western, with a watch-chain like a ship's cable."
+presence = "Hallett, the guard, stood by his brake wheel."
+unknown_topic = '''"Couldn't say, sir," said Hallett.'''
+unknown_show = '''Hallett looked at it. "Not mine, sir."'''
 
-[[characters.hiscock.greeting]]
-text = '''"Hiscock, sir, guard. You'll want the stop in the tunnel, and the seals. It's all in my journal there."'''
+[[characters.hallett.greeting]]
+text = '''"Hallett, sir, guard. You'll want the stop in the tunnel, and the seals. It's all in my journal there."'''
 
-[[characters.hiscock.topics.stop]]
+[[characters.hallett.topics.stop]]
 aliases = ["the stop", "stop", "stop in the tunnel", "tunnel", "seals", "the seals"]
 text = '''"When she stopped in Box, sir, I screwed my brake down hard and stood to it, rule 159: on that bank, a train left without a brake would run. I never left the wheel; I'd my lamp at the rear lookout too, by rule, the whole five minutes. Mr Crowe was on the bench behind me, asleep, snoring, I'm sorry to say. The van seals I examine at every stop, on the platform side, sir: the rule says platform side. Chippenham, they were right."'''
 effects = ["clue:guard_story"]

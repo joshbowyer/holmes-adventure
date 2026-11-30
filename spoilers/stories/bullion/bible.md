@@ -26,7 +26,7 @@ Times: Paddington 1:00; Swindon arr 2:20, dep 2:30 (refreshment stop); Chippenha
 
 The bullion: £3,000 of the Bank of England's gold coin for the Bristol branch, in three
 small iron-bound boxes, each padlocked, in the bullion van. The bank's messenger, Lemuel
-Crowe, rides in the brake van with the guard, Hiscock, and carries the padlock keys. The
+Crowe, rides in the brake van with the guard, Hallett, and carries the padlock keys. The
 guard checks the van's seals at every stop, on the platform side only. The messenger
 counts the boxes at Bath by the bank's rule. One box is found empty at Bath, padlocked,
 not forced; the off-side door seal is broken.
@@ -77,7 +77,7 @@ one left over.
 | Lowe | stranger, moved at Chippenham | says he stayed in 4 | GUILTY |
 | Ferrier | says he was alone in 6, next the van; in debt | lie | carnation; Miss Thursby |
 | Crowe | has the keys; drank | asleep | guard; wax impression shows his keys were copied |
-| Hiscock | railwayman, square key | in the brake van | the gradient: he had to stand at his brake; Crowe's snoring |
+| Hallett | railwayman, square key | in the brake van | the gradient: he had to stand at his brake; Crowe's snoring |
 | Major Harland | alone in 5, next door to 6; half-pay and debts | alone | 5's off-side door clean; the lamp hood is on 6's side |
 
 Coins: shillings (first-class passengers), eight.

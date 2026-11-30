@@ -54,7 +54,7 @@ text = "Tidcombe, the fireman: going forward fifty yards in the tunnel with a la
 text = "The guard's journal: Swindon arr 2:20, dep 2:30, van seals correct. Chippenham arr 2:50, dep 2:52, van seals correct. Box 3:00. Stopped in Box Tunnel 3:01 by a red light ahead; brake held; proceeded 3:06. Bath arr 3:16, six minutes late; one box short."
 
 [clues.guard_story]
-text = "Hiscock, the guard: in the tunnel stop he held his brake by rule the whole five minutes, his lamp at the rear lookout; Mr Crowe asleep and snoring on the bench behind him. He examines the van seals on the platform side only, by rule; at Chippenham they were right."
+text = "Hallett, the guard: in the tunnel stop he held his brake by rule the whole five minutes, his lamp at the rear lookout; Mr Crowe asleep and snoring on the bench behind him. He examines the van seals on the platform side only, by rule; at Chippenham they were right."
 
 [clues.crowe_story]
 text = "Mr Crowe, the Bank's messenger: three padlocked boxes of £1,000; the keys never leave his chain. He took brandy at Swindon and slept from Chippenham. At Bath the third box was empty, and locked."
@@ -171,7 +171,7 @@ text = "Go into the BRAKE VAN at the rear and EXAMINE THE GUARD'S JOURNAL."
 
 [[hints.parts]]
 done = "clue:guard_story"
-text = "In the brake van, TALK TO THE GUARD and ASK HISCOCK ABOUT THE STOP."
+text = "In the brake van, TALK TO THE GUARD and ASK HALLETT ABOUT THE STOP."
 
 [[hints.parts]]
 done = "clue:driver_story"
@@ -409,7 +409,7 @@ options = [
   { id = "ferrier", label = "Mr Ferrier", when = "met:ferrier" },
   { id = "harland", label = "Major Harland", when = "met:harland" },
   { id = "crowe", label = "Mr Crowe, the messenger", when = "met:crowe" },
-  { id = "hiscock", label = "Hiscock, the guard", when = "met:hiscock" },
+  { id = "hallett", label = "Hallett, the guard", when = "met:hallett" },
   { id = "dibden", label = "Mr Dibden", when = "met:dibden" },
 ]
 
@@ -454,7 +454,7 @@ id = "keys"
 prompt = "How were the van and the box opened?"
 options = [
   { id = "forced", label = "The locks were forced" },
-  { id = "guard", label = "With the guard's key and the messenger's own keys", when = "met:hiscock|met:crowe" },
+  { id = "guard", label = "With the guard's key and the messenger's own keys", when = "met:hallett|met:crowe" },
   { id = "wax", label = "With a railway square key, and a padlock key cut from a wax impression of the messenger's", when = "clue:box_key|clue:crowe_admits" },
 ]
 
@@ -492,8 +492,8 @@ answers = { who = "crowe" }
 ending = "crowe_taken"
 
 [[final.wrong]]
-answers = { who = "hiscock" }
-ending = "hiscock_taken"
+answers = { who = "hallett" }
+ending = "hallett_taken"
 
 [[final.wrong]]
 answers = { who = "dibden" }
@@ -569,12 +569,12 @@ text = """
 "And slept, while another man used a copy of them," said Holmes. Crowe was charged, and acquitted, and dismissed by the Bank. The gold was never found.
 """
 
-[endings.hiscock_taken]
+[endings.hallett_taken]
 title = "The Guard"
 text = """
-"Hiscock," I said. "A railwayman, with a square key, next to the van."
+"Hallett," I said. "A railwayman, with a square key, next to the van."
 
-"Holding his brake on a falling incline, as the rule obliged him, with his lamp at the rear," said Holmes. Hiscock was suspended, and reinstated with an apology a month later. The gold was never found.
+"Holding his brake on a falling incline, as the rule obliged him, with his lamp at the rear," said Holmes. Hallett was suspended, and reinstated with an apology a month later. The gold was never found.
 """
 
 [endings.dibden_taken]
@@ -611,7 +611,7 @@ walkthrough = [
   "go compartment 6", "examine lamp", "examine off-side door", "examine ashtray",
   "go off-side", "examine footboard", "go bullion van", "examine off-side door", "examine iron-bound boxes",
   "examine floor", "take cigar band", "examine cigar band", "out",
-  "go brake van", "talk to guard", "ask hiscock about the stop", "talk to pale clerk", "ask crowe about the boxes",
+  "go brake van", "talk to guard", "ask hallett about the stop", "talk to pale clerk", "ask crowe about the boxes",
   "examine guard's journal", "examine brake wheel", "examine locker", "take shilling", "out",
   "n", "w", "show carnation to pretty girl", "e",
   "sw", "show carnation to fair young man", "ne",
