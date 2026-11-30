@@ -171,7 +171,7 @@ aliases = ["little iron door", "linen", "linen chute", "chute"]
 location = "cooling"
 scenery = true
 clue = "chute"
-description = "A little iron door in the wall by the stair, lettered LINEN. Behind it a wooden chute fell steeply into the dark. \"For the soiled towels, sir,\" said Holmes, without turning round, \"down to the laundry in the cellar. The gentlemen are asked to put their own down it, and seldom do.\""
+description = "A little iron door in the wall by the stair, lettered LINEN. Behind it a wooden chute fell steeply into the dark. \"For the soiled towels, Watson,\" said Holmes, without turning round, \"down to the laundry in the cellar. The gentlemen are asked to put their own down it, and seldom do.\""
 
 # ================================================================ the gallery
 
