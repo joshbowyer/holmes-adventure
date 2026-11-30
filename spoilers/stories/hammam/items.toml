@@ -126,7 +126,7 @@ description = "A little fountain tinkling into a marble basin, with goldfish in 
 
 [items.alcoves]
 name = "alcoves"
-aliases = ["couches", "couch", "curtains", "brass numbers", "numbers", "hooks", "alcove", "no 1", "alcove 1", "alcove no 1", "number 1", "couch 1", "no 2", "alcove 2", "alcove no 2", "number 2", "couch 2", "no 4", "alcove 4", "alcove no 4", "number 4", "couch 4", "no 5", "alcove 5", "alcove no 5", "number 5", "couch 5", "no 6", "alcove 6", "alcove no 6", "number 6", "couch 6", "no 7", "alcove 7", "alcove no 7", "number 7", "couch 7", "no 9", "alcove 9", "alcove no 9", "number 9", "couch 9", "no 10", "alcove 10", "alcove no 10", "number 10", "couch 10", "no 11", "alcove 11", "alcove no 11", "number 11", "couch 11", "no 12", "alcove 12", "alcove no 12", "number 12", "couch 12"]
+aliases = ["couches", "couch", "curtains", "brass numbers", "numbers", "hooks", "alcove", "no 1", "alcove 1", "alcove no 1", "number 1", "couch 1", "no 2", "alcove 2", "alcove no 2", "number 2", "couch 2", "no 5", "alcove 5", "alcove no 5", "number 5", "couch 5", "no 6", "alcove 6", "alcove no 6", "number 6", "couch 6", "no 7", "alcove 7", "alcove no 7", "number 7", "couch 7", "no 9", "alcove 9", "alcove no 9", "number 9", "couch 9", "no 10", "alcove 10", "alcove no 10", "number 10", "couch 10", "no 12", "alcove 12", "alcove no 12", "number 12", "couch 12"]
 location = "cooling"
 scenery = true
 description = "A ring of curtained alcoves, each with a couch, a little table, a hook at the couch's head for the bather's brass check, and its number in brass over the arch: 1 to 12 below, and 13 to 24 in the gallery. On each couch the attendant lays three towels for the night, folded."
@@ -144,6 +144,20 @@ aliases = ["couch of no 3", "no 3", "couch 3", "number 3", "alcove 3", "alcove n
 location = "cooling"
 scenery = true
 description = "Sir Hugo's alcove: his clothes still folded on the couch as he had left them, a gold-topped cane in the corner, and Holmes at the foot of it, looking at nothing."
+
+[items.couch4]
+name = "No. 4"
+aliases = ["couch of no 4", "no 4", "couch 4", "number 4", "alcove 4", "alcove no 4", "alcove of no 4", "strang's couch", "mr strang's couch"]
+location = "cooling"
+scenery = true
+description = "Mr Strang's alcove, next to Sir Hugo's. His clothes lay folded on the little table as squarely as a pile of ledgers, with an empty brandy glass beside them and a volume of Gibbon laid open on its face, and Mr Strang sat bolt upright at the head of the couch as though he dared anyone to sit at the foot of it."
+
+[items.couch11]
+name = "No. 11"
+aliases = ["couch of no 11", "no 11", "couch 11", "number 11", "alcove 11", "alcove no 11", "alcove of no 11", "mullock's couch"]
+location = "cooling"
+scenery = true
+description = "Mullock's alcove. His clothes, a loud check suit with a billycock hat on top, lay flung in a heap on the little table, and on the couch, which groaned whenever its owner shifted on it, lay a pink sporting paper folded small at the fights."
 
 [items.couch8]
 name = "No. 8"
