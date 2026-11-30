@@ -169,6 +169,15 @@ def validate(data: dict) -> list[str]:
         errs.append("final: missing")
     elif final.get("type", "accuse") in ("accuse", "timeline", "seating", "morse", "cylinder",
                                          "shadows", "cipher", "compartments"):
+        fu = final.get("followup")
+        if fu:
+            ids = [o.get("id") for o in fu.get("options", [])]
+            if len(ids) < 2 or fu.get("answer") not in ids:
+                errs.append("final followup: needs options and an answer among them")
+            if not fu.get("intro") or not fu.get("prompt"):
+                errs.append("final followup: needs an intro and a prompt")
+            if fu.get("wrong_ending") not in endings:
+                errs.append(f"final followup: wrong_ending {fu.get('wrong_ending')!r} does not exist")
         if final.get("type") == "compartments":
             cs = final.get("compartments", {})
             ids = [p.get("id") for p in cs.get("places", [])]

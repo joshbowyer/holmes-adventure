@@ -13,6 +13,11 @@ spec:
   good           ending id for the right answer
   wrong = [{answers = {question id: option id}, ending}]   first match wins
   default_wrong  ending id when no `wrong` entry matches
+  followup = {intro, prompt, options = [{id, label}], answer, right_text?, wrong_ending}
+                 optional second stage, played only when every answer above is right:
+                 the accusation scene (`intro`), then one more question on which the
+                 case is staked. Right: `right_text`, then the good ending. Wrong:
+                 `wrong_ending`. Enter at the prompt draws back, as at any question.
 
 A wrong answer plays its bad ending in full, is counted, and returns the player to
 the investigation.
@@ -35,7 +40,7 @@ class AccusePuzzle:
         answers = self.ask()
         if answers is None or not self.confirm():
             return self.stop()
-        self.judge(*self.ending_for(answers))
+        self.conclude(answers)
 
     # --- the steps, shared with puzzles built on this one ------------------------------
 
@@ -69,6 +74,21 @@ class AccusePuzzle:
     def confirm(self) -> bool:
         confirm = self.game.io.read("Is that your final word? (y/n) ")
         return (confirm or "").strip().lower() in YES
+
+    def conclude(self, answers: dict) -> None:
+        ending, good = self.ending_for(answers)
+        fu = self.spec.get("followup")
+        if good and fu:
+            g = self.game
+            g.say(fu["intro"])
+            choice = self.choose(fu["prompt"], fu["options"])
+            if choice is None:
+                return self.stop()
+            if choice != fu["answer"]:
+                return self.judge(fu["wrong_ending"], False)
+            if fu.get("right_text"):
+                g.say(fu["right_text"])
+        self.judge(ending, good)
 
     def ending_for(self, answers: dict) -> tuple[str, bool]:
         spec = self.spec

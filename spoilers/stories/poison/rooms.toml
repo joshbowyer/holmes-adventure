@@ -80,14 +80,13 @@ description = """
 A dim landing with three doors: Mr Wylde's room to the north, where he had died; Mrs Wylde's to the east; and Miss Wylde's to the west. The stairs went down.
 """
 details = [
-  { when = "!flag:search_ok", text = "A constable stood at Miss Wylde's door." },
-  { when = "flag:search_ok", text = "Miss Wylde's door stood open now, on Forrester's word, and the constable had stepped aside." },
+  { text = "A constable stood at Miss Wylde's door." },
 ]
 [rooms.landing.exits]
 down = { to = "hall", aliases = ["stairs", "hall"] }
 north = { to = "sickroom", aliases = ["mr wylde's room", "sickroom", "his room"] }
 east = { to = "laura_room", aliases = ["mrs wylde's room", "her room"] }
-west = { to = "theo_room", aliases = ["miss wylde's room"], when = "flag:search_ok", blocked = "Miss Wylde's door was shut, and Forrester's constable stood by it. Nobody was to go into the ladies' rooms without the Inspector's leave." }
+west = { aliases = ["miss wylde's room"], blocked = "Miss Wylde's door was shut, and Forrester's constable stood by it. Nobody was to go into the ladies' rooms without the Inspector's leave, and the Inspector would want a name first." }
 
 [rooms.sickroom]
 name = "Mr Wylde's Room"
@@ -109,15 +108,6 @@ A pretty bedroom of new chintz and a dressing-table crowded with silver-backed b
 """
 [rooms.laura_room.exits]
 west = { to = "landing", aliases = ["landing", "out"] }
-
-[rooms.theo_room]
-name = "Miss Wylde's Room"
-aliases = ["miss wylde's room"]
-description = """
-A narrow, spotless room with a narrow bed, a text on the wall, a Bible on the washstand, and a workbasket on the chair by the window: not the little one she had by her downstairs, but a big one of wicker. The landing was to the east.
-"""
-[rooms.theo_room.exits]
-east = { to = "landing", aliases = ["landing", "out"] }
 
 [rooms.kitchen]
 name = "The Kitchen"

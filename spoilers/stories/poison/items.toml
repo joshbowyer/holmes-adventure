@@ -257,23 +257,6 @@ clue = "lavery_letters"
 withhold = true
 description = "Letters in a dashing hand, signed C.L., the last of them a week old: devoted, despairing, and wholly proper. 'I shall never ask you to do anything that would shame you. I shall only wait.'"
 
-[items.big_basket]
-name = "workbasket"
-aliases = ["big workbasket", "wicker workbasket", "basket"]
-location = "theo_room"
-scenery = true
-container = true
-description = "A big wicker workbasket, very orderly: reels, needles, a darning egg, patterns."
-details = [ { when = "loc:tube:big_basket", text = "At the bottom, wrapped in a handkerchief, a little glass tube with a chemist's label." } ]
-
-[items.tube]
-name = "glass tube"
-aliases = ["tube", "tabloids", "tablets", "little glass tube"]
-location = "big_basket"
-clue = "tube"
-withhold = true
-description = "A little glass tube labelled 'Miss T. Wylde. Tabloids of Strychnine, 1/20 grain. One under the tongue when the heart flutters. Pocock, Oct. 23. No. 100.' I tipped them into my palm and counted them back: thirty."
-
 [items.table_drawer]
 name = "drawer"
 aliases = ["table drawer", "deal table", "table", "pastry"]

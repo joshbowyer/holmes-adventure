@@ -16,7 +16,7 @@ It was a wet Tuesday in November 1884 when Inspector Forrester called at Baker S
 
 "A plain case, a poison book, and a doctor who is not satisfied," said Holmes, reaching for his coat. "Come, Watson. I shall want my test-tubes."
 """
-intro_note = "[The case lies in Upper Street, Islington: the chemist's shop, the doctor's surgery, and Mr Wylde's house in Compton Terrace. Everything in this case comes down to quantities: grains, ounces and doses; the notebook keeps every figure you find. When you have worked something out, TELL <person> <answer> states it. Sixpences found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[The case lies in Upper Street, Islington: the chemist's shop, the doctor's surgery, and Mr Wylde's house in Compton Terrace. Everything in this case comes down to quantities: grains, ounces and doses; the notebook keeps every figure you find. Sixpences found while exploring buy hints from Holmes with HINT.]"
 
 # ================================================================ clues
 
@@ -109,9 +109,6 @@ text = "Mr Wylde's eight-ounce medicine bottle, Pocock's label of 14 November, h
 
 [clues.lavery_letters]
 text = "In Mrs Wylde's dressing-table: letters from 'C.L.', devoted and despairing, and wholly proper. 'I shall never ask you to do anything that would shame you. I shall only wait.'"
-
-[clues.tube]
-text = "In Miss Wylde's workbasket upstairs, wrapped in a handkerchief: her tube of Tabloids of Strychnine, 1/20 grain, No. 100, from Pocock, 23 October. Thirty are left."
 
 [clues.packets]
 text = "In the kitchen table drawer: two packets of Battle's Vermin Killer, their seals unbroken."
@@ -293,25 +290,10 @@ texts = [
 ]
 
 [[hints]]
-id = "search"
-when = ["clue:holmes_test", "clue:packets", "clue:bait", "clue:prescriptions", "clue:chart"]
-done = "flag:search_ok"
-texts = [
-  "\"Do the sum, Watson: how much was put into that bottle, and when, and what in this house held exactly that much. Then take it to Forrester.\"",
-  "\"Work out how much strychnine went into the bottle, and in the hall TELL FORRESTER the figure: TELL FORRESTER THREE GRAINS.\"",
-]
-
-[[hints]]
-id = "tube"
-when = "flag:search_ok"
-done = "clue:tube"
-texts = [ "\"Miss Wylde's room is open. Her workbasket, Watson.\"", "\"UP to the landing, WEST into Miss Wylde's room, EXAMINE THE WORKBASKET, TAKE THE GLASS TUBE and EXAMINE it.\"" ]
-
-[[hints]]
 id = "reckoning"
 texts = [
   "\"The analyst's four ounces hold two grains over strength: half a grain to the ounce. When did it go in? The chart says it was bitter at three on Saturday and not at eleven; four doses of half an ounce gone, six ounces left. Six times a half is three grains. What in this house held three grains of strychnine without flour or Prussian blue?\"",
-  "\"Not Battle's: no blue, and all three packets accounted for. Not Pocock's stock: not a minim out. Not the doctor's bag. A hundred tabloids of a twentieth of a grain, less the ten she says she took, less the thirty in the tube: sixty gone, three grains.\"",
+  "\"Not Battle's: no blue, and all three packets accounted for. Not Pocock's stock: not a minim out. Not the doctor's bag. A hundred tabloids of a twentieth of a grain, less the ten she says she took: if sixty of them went into the bottle, how many should be left in her tube?\"",
   "\"Theodora Wylde read the new will on Saturday morning, and between the eleven and three o'clock doses she dissolved sixty of her own heart tabloids in her brother's tonic, and charted the bitterness herself. She had urged Mrs Wylde to buy Battle's a week before. ACCUSE.\"",
 ]
 
@@ -342,7 +324,7 @@ options = [
   { id = "battles", label = "Mrs Wylde's packets of Battle's Vermin Killer" },
   { id = "stock", label = "The chemist's stock of Liquor Strychninae", when = "clue:stock|clue:pocock_stock" },
   { id = "doctor", label = "The doctor's hypodermic tabloids", when = "clue:doctor_case|clue:prentice_theodora" },
-  { id = "tabloids", label = "Miss Wylde's own heart tabloids", when = "clue:prescriptions|clue:theodora_tablets|clue:prentice_theodora" },
+  { id = "tabloids", label = "Miss Wylde's heart tabloids", when = "clue:prescriptions|clue:theodora_tablets|clue:prentice_theodora" },
 ]
 
 [[final.questions]]
@@ -365,16 +347,6 @@ options = [
 ]
 
 [[final.questions]]
-id = "tabloids"
-prompt = "How many of Miss Wylde's tabloids are unaccounted for?"
-options = [
-  { id = "none", label = "None" },
-  { id = "sixty", label = "Sixty", when = "clue:tube" },
-  { id = "seventy", label = "Seventy", when = "clue:tube" },
-  { id = "ninety", label = "Ninety", when = "clue:tube" },
-]
-
-[[final.questions]]
 id = "why"
 prompt = "Why?"
 options = [
@@ -392,12 +364,44 @@ options = [
   { id = "lavery", label = "Mr Lavery took one", when = "met:lavery" },
 ]
 
+[final.followup]
+intro = """
+"Miss Wylde," I said.
+
+There was a silence in the sickroom. Then Forrester cleared his throat, and Holmes did not move at all.
+
+We went down together to the drawing-room. Miss Wylde looked up from her knitting with her kind eyes, and listened to me without a word, and then she laid the needles down in her lap. "Dr Watson," she said gently, "I nursed my brother for thirty years. I held his head on Sunday when the fits took him. And you come into his house the day before his funeral and say this to me." She turned to Forrester. "Inspector, I am fifty-eight years old and I have a weak heart. I shall not make a scene. I only ask you to look at me."
+
+Forrester looked at her, and then at me, and his face was wretched. "Doctor," he said under his breath, "I hope you can justify this. There's not a jury in London will hang that lady on a sum in grains."
+
+"Then give them a sum they can count, Watson," said Holmes quietly. "Her tabloids are upstairs. If you are right, how many will the Inspector find in her tube?"
+"""
+prompt = "If you are right, how many tabloids are left in Miss Wylde's tube?"
+answer = "thirty"
+wrong_ending = "wrong_count"
+right_text = """
+"Thirty," I said.
+
+Forrester spoke to his constable, and in a few minutes the man came down with a little glass tube wrapped in a handkerchief, from the bottom of the big wicker workbasket in Miss Wylde's room. It bore Pocock's label: Tabloids of Strychnine, 1/20 grain, No. 100, October 23. Forrester tipped them out on the drawing-room table, and counted them with his thick forefinger, one by one, aloud, while Miss Wylde watched him and never moved.
+
+"Twenty-eight. Twenty-nine. Thirty."
+
+Miss Wylde picked up her knitting again. Her hands did not shake.
+"""
+options = [
+  { id = "none", label = "None at all" },
+  { id = "ten", label = "Ten" },
+  { id = "thirty", label = "Thirty" },
+  { id = "forty", label = "Forty" },
+  { id = "sixty", label = "Sixty" },
+  { id = "ninety", label = "Ninety" },
+]
+
 [final.solution]
 who = "theodora"
 source = "tabloids"
 when = "saturday"
 amount = "three"
-tabloids = "sixty"
 why = "will"
 packets = "cellar"
 
@@ -430,7 +434,7 @@ text = """
 
 "Three grains, and Mrs Wylde bought three grains of Battle's; that is what Forrester was meant to think. But there is no flour in that mixture and no Prussian blue, and Battle's is made up with both; and her three packets are all accounted for, two unopened in the drawer and one in a blue paste in the cellar with a dead rat beside it. Pocock's stock is exact to the minim, and the mixture was right when it left his shop: four doses went down without harm. The doctor's tabloids are all in his case.
 
-"But three weeks ago Pocock dispensed a hundred tabloids of strychnine, a twentieth of a grain each, for the heart of Miss Theodora Wylde. She told me herself she had taken perhaps ten. There are thirty in the tube in her workbasket. Sixty are gone, and sixty twentieths of a grain are three grains. She read the solicitors' letter on Saturday morning, and learned that the house she had kept for thirty years went to her brother's wife of three months, with fifty pounds a year for herself; and between eleven and three, alone with him, she dissolved her tabloids in his tonic, and charted the bitterness. And she had sent Mrs Wylde to buy the Battle's herself."
+"But three weeks ago Pocock dispensed a hundred tabloids of strychnine, a twentieth of a grain each, for the heart of Miss Theodora Wylde. She told me herself she had taken perhaps ten. There were thirty in her tube. Sixty are gone, and sixty twentieths of a grain are three grains. She read the solicitors' letter on Saturday morning, and learned that the house she had kept for thirty years went to her brother's wife of three months, with fifty pounds a year for herself; and between eleven and three, alone with him, she dissolved her tabloids in his tonic, and charted the bitterness. And she had sent Mrs Wylde to buy the Battle's herself."
 
 Forrester said nothing for a long time.
 
@@ -439,6 +443,14 @@ Forrester said nothing for a long time.
 "You would," said Holmes. "And the kindest eyes in London would have watched it from the gallery." He looked down at the chart in its neat hand. "She is a careful woman, Watson. She wrote down everything, as nurses do. It is the only way to catch them."
 
 Miss Wylde made no denial. She said only, when Forrester spoke to her, "Thirty years, Inspector. Thirty years." She was found guilty at the Old Bailey and sent to Broadmoor, where she kept the matron's accounts for many years with great exactness. Mrs Wylde married Mr Lavery two years later, very quietly, and they went to live abroad.
+"""
+
+[endings.wrong_count]
+title = "Count Again"
+text = """
+Forrester's constable brought down the tube from Miss Wylde's workbasket, and Forrester counted the tabloids out on the drawing-room table, one by one, aloud. They did not come out as I had said.
+
+Forrester straightened up. "I'm sorry, ma'am," he said to Miss Wylde; and to me, at the door, more quietly: "You've a good head, Doctor, but you've done your sum wrong, and I'll not take a lady in her own drawing-room on a wrong sum." Holmes said nothing whatever in the cab, which was worse.
 """
 
 [endings.wrong_tale]
@@ -516,11 +528,10 @@ walkthrough = [
   "e", "examine dressing-table", "take bundle of letters", "examine bundle of letters", "w", "down",
   "n", "show bundle of letters to lavery", "s",
   "s", "e", "show medicine bottle to pocock", "w", "examine prescription book", "e", "n",
-  "w", "ask forrester about the ladies' rooms", "tell forrester three grains",
-  "up", "w", "examine workbasket", "take glass tube", "examine glass tube",
+  "w", "ask forrester about the ladies' rooms",
   "hint", "y", "hint", "y",
-  "accuse", "miss wylde", "heart tabloids", "between the eleven", "three grains", "sixty", "thirty years", "cellar", "y",
+  "accuse", "miss wylde", "heart tabloids", "between the eleven", "three grains", "thirty years", "cellar", "y", "thirty",
 ]
 wrong_path = [
-  "accuse", "dispensing error", "battle's", "made up", "about a grain", "none", "his money", "all three", "y", "",
+  "accuse", "dispensing error", "battle's", "made up", "about a grain", "his money", "all three", "y", "",
 ]

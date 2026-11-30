@@ -129,7 +129,7 @@ class TimelinePuzzle(AccusePuzzle):
             return self.stop()
         if not self.order_right():
             return self.judge(self.order_ending(), False)
-        self.judge(*self.ending_for(answers))
+        self.conclude(answers)
 
     def settle_order(self) -> bool:
         g = self.game

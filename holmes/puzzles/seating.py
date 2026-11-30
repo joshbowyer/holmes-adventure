@@ -194,7 +194,7 @@ class SeatingPuzzle(AccusePuzzle):
         if verdict != "right":
             return self.judge(sp.get("incomplete_ending", sp["wrong_ending"])
                               if verdict == "incomplete" else sp["wrong_ending"], False)
-        self.judge(*self.ending_for(answers))
+        self.conclude(answers)
 
     def settle_plan(self) -> bool:
         g = self.game

@@ -250,7 +250,7 @@ class CipherPuzzle(AccusePuzzle):
             return self.stop()
         if self.verdict() != "right":
             return self.judge(sp["incomplete_ending"], False)
-        self.judge(*self.ending_for(answers))
+        self.conclude(answers)
 
     def verdict(self) -> str:
         g, problems = self.game, self.spec["cipher"]["problems"]

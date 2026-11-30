@@ -65,27 +65,10 @@ effects = ["clue:analyst"]
 
 [[characters.forrester.topics.rooms]]
 aliases = ["the ladies' rooms", "ladies' rooms", "rooms", "miss wylde's room", "her room", "search", "good cause", "upstairs"]
-when = "flag:search_ok"
-text = '''"Miss Wylde's room is open, Doctor. Look."'''
-
-[[characters.forrester.topics.rooms]]
-text = '''"The ladies' rooms? In a house of mourning? Not on a guess, Doctor. You've a head for figures: when you can tell me how much strychnine went into that bottle, we'll talk."'''
+text = '''"The ladies' rooms? In a house of mourning, on a guess? No, Doctor. If you've a name for me, put it to me plainly, and we'll see then what's to be searched."'''
 
 [[characters.forrester.shows.medicine_bottle]]
-text = '''Forrester looked at the bottle. "The analyst has had his sample. It's the figures I want, Doctor, not the bottle."'''
-
-[[characters.forrester.tells.amount]]
-aliases = ["three grains", "3 grains", "three grains of strychnine", "3 grains of strychnine", "three", "3"]
-when = ["clue:holmes_test", "clue:packets", "clue:bait", "clue:prescriptions", "clue:chart", "!flag:search_ok"]
-text = '''"Three grains," said Forrester slowly, and worked it through on his notebook after me, his lips moving: the analyst's excess, the chart, the bottle at six ounces. It came out. "Not Battle's, by Mr Holmes's test; and the lady's three packets all where they should be; and not a minim gone from Pocock's." He turned back a page, to the copy of Pocock's prescription book. "A hundred tabloids, a twentieth of a grain." He sat a long while with his notebook shut. "God forgive me," he said quietly. "I'd have hanged the wife." He went up the stairs himself and spoke to the constable at Miss Wylde's door.'''
-effects = ["set:search_ok"]
-
-[[characters.forrester.tells.amount]]
-when = "flag:search_ok"
-text = '''"Three grains. So you said, Doctor, and so it comes out. Her room's open."'''
-
-[[characters.forrester.tells.amount]]
-text = '''Forrester wrote it down. "Three grains. Very well, Doctor. Then show me where three grains of strychnine came from in this house, and where they didn't, before I go through a lady's things."'''
+text = '''Forrester looked at the bottle. "The analyst has had his sample. It's what you make of it I want, Doctor."'''
 
 # ================================================================ the household
 

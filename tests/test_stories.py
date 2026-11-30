@@ -367,10 +367,13 @@ class StoryTests(unittest.TestCase):
         from holmes.engine.text import ScriptedConsole
         d = [d for d in build.source_dirs() if d.name == "poison"][0]
         data = build.load_source(d)
+        # no shipped case uses TELL at present, so give the Inspector a table to test it
+        data["characters"]["forrester"]["tells"] = {"amount": [
+            {"aliases": ["three grains", "3 grains"], "text": "Very well.",
+             "effects": ["set:search_ok"]}]}
         g = Game(Story({k: v for k, v in data.items() if k != "test"}), ScriptedConsole([]),
                  autosave=False)
         g.state.room = "hall"
-        g.state.clues += ["holmes_test", "packets", "bait", "prescriptions", "chart"]
         for wrong in ("tell forrester grains", "tell forrester two grains"):
             g.handle(wrong)
             self.assertTrue(g.failed)

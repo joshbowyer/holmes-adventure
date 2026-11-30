@@ -147,10 +147,22 @@ must never learn it outside the game.
   coin of the current case's coinage, free of time; not listed in HELP (user, 2026-11-26).
 - **When working something out is the puzzle, make the answer the key** (user,
   2026-11-29, on the Poison Book: "the math was pointless, the game just gives me the
-  answers once I've read the books"). Gate on TELL <person> <answer>: a character's
-  `tells` table {key: [variants with aliases, when, text, effects]} matched exactly (no
-  partial words), a wrong answer gets `unknown_tell` and costs nothing. Unlock text may
-  then recount the working, since the player supplied it; it must not before.
+  answers once I've read the books"). Unlock text may recount the working only once the
+  player has supplied the answer. Two tools:
+  - **Followup accusation** (Columbo style; user's design, 2026-11-29, now used by the
+    Poison Book): `final.followup` = {intro, prompt, options [{id, label}], answer,
+    right_text?, wrong_ending}. If the main answers are all right, the intro plays (the
+    accused protests, the police want proof), then one more question; a right answer
+    plays right_text (the proof is fetched and checked) then the good ending, a wrong one
+    plays wrong_ending. Any final type can have one. Best when the decisive proof lies
+    somewhere the player must not reach in play (the Poison Book shuts the accused's
+    room for good), or the accusation would be pointless.
+  - **TELL <person> <answer>** (in the engine, no case uses it at present): a character's
+    `tells` table {key: [variants with aliases, when, text, effects]} matched exactly
+    (no partial words); a wrong answer gets `unknown_tell` and costs nothing. For a
+    worked answer that should open something mid-case.
+  - Never word an answer choice so it gives the culprit away (user, 2026-11-29: "Miss
+    Wylde's own heart tabloids"; "own" told them whose).
 - **Gate near-conclusive evidence** (user, 2026-11-28: the Margaret Ainsley's coat,
   findable early, settled the case at once and the rest was "going through the required
   motions"). Anything that all but names the culprit must be reachable only late (behind
@@ -512,7 +524,8 @@ Exploration premises:
     tripped. A multi-line table inside a `details` entry is written as an
     [[items.X.details]] array table with a """ string, not inline with 
  escapes.
-    Not yet played). Item names are now matched as the parser reads a typed line, so
+    In play, partway: the sums were "a good hard", but the books then gave the answers
+    away, so the decisive count moved into a followup accusation). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
