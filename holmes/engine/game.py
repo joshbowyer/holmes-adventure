@@ -729,6 +729,15 @@ class Game:
             if said in [" ".join(re.sub(r"[^\w\s'-]", " ", n).split()) for n in names]:
                 key = k                      # a stated answer must match exactly: no guessing
                 break
+        if key is None:
+            # a message to pass on rather than an answer to guess ("tell him Gedge says he
+            # may speak") may instead name `keywords`, every one of which must be said
+            words = {w[:-2] if w.endswith("'s") else w for w in said.split()}
+            for k, variants in tells.items():
+                kws = [w.lower() for v in as_list(variants) for w in v.get("keywords", [])]
+                if kws and all(w in words for w in kws):
+                    key = k
+                    break
         if key is None or not self.run_first(tells[key], f"tell:{tid}:{key}"):
             self.fail(ch.get("unknown_tell") or
                       f"{ch['name']} heard me out, and was not persuaded.")

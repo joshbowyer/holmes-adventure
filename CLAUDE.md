@@ -161,7 +161,11 @@ must never learn it outside the game.
     room for good), or the accusation would be pointless.
   - **TELL <person> <answer>** (in the engine, no case uses it at present): a character's
     `tells` table {key: [variants with aliases, when, text, effects]} matched exactly
-    (no partial words); a wrong answer gets `unknown_tell` and costs nothing. For a
+    (no partial words); a wrong answer gets `unknown_tell` and costs nothing. A
+    variant may also give `keywords` (all must be said), for a message to pass on
+    rather than an answer to guess. **When someone says "tell him I said he may
+    speak", TALK TO him must work too, and TELL in any words naming the sender**
+    (user, 2026-11-30, the Mint's feeder boy). For a
     worked answer that should open something mid-case.
   - Never word an answer choice so it gives the culprit away (user, 2026-11-29: "Miss
     Wylde's own heart tabloids"; "own" told them whose).

@@ -427,6 +427,29 @@ class StoryTests(unittest.TestCase):
         g.handle("tell forrester it was 3 grains")
         self.assertIn("search_ok", g.state.flags)
 
+    def test_freed_witness_talks_however_told(self):
+        """Once the setter lets the boy speak, talking to him or telling him so in any
+        words that name the setter gets his account (user, 2026-11-30)."""
+        d = [d for d in build.source_dirs() if d.name == "mint"][0]
+        data = build.load_source(d)
+        shipped = {k: v for k, v in data.items() if k != "test"}
+
+        def game(freed):
+            g = Game(Story(shipped), ScriptedConsole([]), autosave=False)
+            g.state.room = "press_room"
+            if freed:
+                g.state.flags.add("bertie_free")
+            return g
+        for line in ("talk to bertie", "tell bertie about gedge", "tell bertie gedge says you can talk",
+                     "tell bertie that mr gedge said he may speak", "tell bertie to tell me everything",
+                     "tell bertie about gedge's permission to talk"):
+            g = game(True)
+            g.handle(line)
+            self.assertIn("bertie_admits", g.state.clues, line)
+            g = game(False)
+            g.handle(line)
+            self.assertNotIn("bertie_admits", g.state.clues, line)
+
     def test_sources_exist(self):
         self.assertTrue(build.source_dirs(), "no story sources found")
 

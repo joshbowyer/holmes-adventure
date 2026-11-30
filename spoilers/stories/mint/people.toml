@@ -352,6 +352,29 @@ description = "Bertie Scutt, the feeder boy: fourteen, thin, and frightened, wit
 presence = "Bertie swept slowly between the presses."
 unknown_topic = '''"Dunno, sir," said Bertie.'''
 unknown_show = '''Bertie looked at it and shook his head hard.'''
+unknown_tell = '''Bertie only stared at me, and gripped his broom.'''
+
+# Once Gedge has said he may speak, Bertie tells it at once, whether Watson talks to him,
+# tells him so, or asks him (user, 2026-11-30: TALK and TELL did nothing).
+[[characters.bertie.greeting]]
+when = ["flag:bertie_free", "!clue:bertie_admits"]
+text = '''I told Bertie that Mr Gedge had said he was to tell us all of it, and that Mr Gedge would not lay a finger on him. Bertie put down his broom. "Mr Gedge said I might, sir? Then it's like this. He give me his key at twenty-five to six and went off, and said do eight to one. I done eight, and seven, and six, and five. Then four: I got the bottom one out all right, but the top one, the reverse, it wouldn't shift, sir. The screw was stuck solid. I pulled on the key till I near cried, and it never moved. So I left it in, and done three and two and one, and I meant to tell Mr Gedge. Then he come back in a hurry and grabbed the tray and the key and said 'All done?', and I said 'Yes, Mr Gedge', sir, 'cause I was frightened. And then the gate was shut and they was all saying the die was stole, and I thought, somebody's took it out of the press after; and they'll say it was me." He wiped his nose on his sleeve. "Mr Hollowell come back while I was at it, sir, about twenty to six, for his cap, and went off again. He never touched nothing."'''
+effects = ["clue:bertie_admits"]
+
+[[characters.bertie.greeting]]
+when = "clue:bertie_admits"
+text = '''"I've told you all of it now, sir. Honest."'''
+
+[[characters.bertie.tells.gedge]]
+aliases = ["you may speak", "you can speak", "you may talk", "you can talk", "speak", "talk", "everything", "all of it", "to tell me everything", "to tell me all of it", "tell me everything", "tell me all of it", "he may speak", "he can speak", "he can talk", "he may talk"]
+keywords = ["gedge"]
+when = ["flag:bertie_free", "!clue:bertie_admits"]
+text = '''Bertie put down his broom. "Mr Gedge said I might, sir? Then it's like this. He give me his key at twenty-five to six and went off, and said do eight to one. I done eight, and seven, and six, and five. Then four: I got the bottom one out all right, but the top one, the reverse, it wouldn't shift, sir. The screw was stuck solid. I pulled on the key till I near cried, and it never moved. So I left it in, and done three and two and one, and I meant to tell Mr Gedge. Then he come back in a hurry and grabbed the tray and the key and said 'All done?', and I said 'Yes, Mr Gedge', sir, 'cause I was frightened. And then the gate was shut and they was all saying the die was stole, and I thought, somebody's took it out of the press after; and they'll say it was me." He wiped his nose on his sleeve. "Mr Hollowell come back while I was at it, sir, about twenty to six, for his cap, and went off again. He never touched nothing."'''
+effects = ["clue:bertie_admits"]
+
+[[characters.bertie.tells.gedge]]
+when = "clue:bertie_admits"
+text = '''"I've told you all of it now, sir. Honest."'''
 
 [[characters.bertie.greeting]]
 text = '''"I dunno nothing, sir. I only feeds the blanks and sweeps. I never touched no dies last night, sir, nor no dies ever."'''
