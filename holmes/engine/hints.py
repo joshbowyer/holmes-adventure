@@ -34,16 +34,57 @@ def ready(game) -> bool:
     return True
 
 
+def needed_clues(game) -> set[str]:
+    """Clues named in the `when` of right final answers not yet offered: what the
+    solution still waits on."""
+    final, st = game.story.final, game.state
+    sol, out = final.get("solution") or {}, set()
+    for q in final.get("questions", []):
+        right = next((o for o in q["options"] if o["id"] == sol.get(q["id"])), None)
+        if right and not check(st, right.get("when")):
+            for part in as_list(right.get("when")):
+                for alt in part.split("|"):
+                    alt = alt.strip()
+                    if alt.startswith("clue:"):
+                        out.add(alt[5:])
+    return out
+
+
+def _step_clues(h: dict) -> set[str]:
+    conds = as_list(h.get("done")) + [p.get("done") for p in h.get("parts", [])]
+    return {a.strip()[5:] for c in conds for part in as_list(c) for a in part.split("|")
+            if a.strip().startswith("clue:")}
+
+
 def current_hint(game) -> dict | None:
-    st = game.state
-    if ready(game):
-        # once every right answer can be given, a hint goes to the reckoning, not to
-        # some small find left behind early on (user, 2026-11-30, on the Mint)
-        for h in game.story.hints:
-            if h.get("ready") and check(st, h.get("when")):
-                return h
-    for h in game.story.hints:
-        if check(st, h.get("when")) and not (h.get("done") and check(st, h["done"])):
+    st, hints = game.state, game.story.hints
+
+    def open_(h):
+        return check(st, h.get("when")) and not (h.get("done") and check(st, h["done"]))
+
+    if any(h.get("ready") for h in hints):
+        # A case that opts in follows the player, not the list (user, 2026-11-30, on the
+        # Mint: "hints shouldn't be forced to run in order").
+        if ready(game):
+            # every right answer can be given: the reckoning, not old ground
+            for h in hints:
+                if h.get("ready") and check(st, h.get("when")):
+                    return h
+        if len(st.clues) * 2 >= len(game.story.clues):
+            # well into the case: first what the solution still waits on...
+            need = needed_clues(game)
+            for h in hints:
+                if open_(h) and not h.get("ready") and _step_clues(h) & need:
+                    return h
+            # ...then what the player's progress has opened, before early survey steps
+            for h in hints:
+                if open_(h) and h.get("when") and not h.get("ready"):
+                    return h
+    for h in hints:
+        if open_(h) and not h.get("ready"):
+            return h
+    for h in hints:
+        if h.get("ready") and check(st, h.get("when")):
             return h
     return None
 

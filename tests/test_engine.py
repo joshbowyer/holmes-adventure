@@ -626,6 +626,14 @@ class HintProgressTests(unittest.TestCase):
         g.state.clues.append("found_key")
         self.assertEqual(tiers(g, h), ['"pull rope"'])
 
+    def test_hints_go_to_what_the_answers_still_need(self):
+        g = self.game()
+        g.story.hints.insert(0, {"id": "early", "done": "flag:never", "texts": ["old ground"]})
+        g.story.final["questions"][0]["options"][0]["when"] = "clue:rope_pulled"
+        self.assertEqual(current_hint(g)["id"], "early")      # not yet far into the case
+        g.state.clues.append("found_key")                      # half the clues found
+        self.assertEqual(current_hint(g)["id"], "two")         # the step with the needed clue
+
     def test_ready_goes_to_the_reckoning(self):
         g = self.game()
         self.assertEqual(current_hint(g)["id"], "two")

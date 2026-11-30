@@ -281,7 +281,7 @@ text = "In the die room, EXAMINE THE TRAY."
 [[hints]]
 id = "erasure"
 when = "clue:diebook"
-done = "clue:mapple_book"
+done = "clue:mapple_book|clue:bertie_admits"
 texts = [
   "\"A keeper of forty years does not scratch out a number in his own book without a reason, Watson. Ask him.\"",
   "\"In the die room, ASK MAPPLEBECK ABOUT MY BOOK.\"",
@@ -290,7 +290,7 @@ texts = [
 [[hints]]
 id = "lead"
 when = "clue:lead"
-done = ["clue:mapple_lead", "clue:vanvleck_lead", "clue:gedge_lead"]
+done = "clue:bertie_admits|clue:mapple_lead|clue:vanvleck_lead|clue:gedge_lead"
 texts = [ "\"That lead was struck from a die, Watson, by somebody, for somebody. Show it about.\"" ]
 
 [[hints.parts]]
@@ -307,7 +307,7 @@ text = "SOUTHEAST of the factory yard, in the mess room, SHOW THE LEAD PIECE TO 
 
 [[hints]]
 id = "american"
-done = "clue:vanvleck_story"
+done = "clue:vanvleck_story|clue:vanvleck_lead|clue:bertie_admits"
 texts = [
   "\"The American wanted a die, and asked for one, Watson. Hear him on it.\"",
   "\"In the waiting room, EAST of the office, TALK TO VAN VLECK and ASK HIM ABOUT MY VISIT.\"",
@@ -500,7 +500,7 @@ text = "Ask Threlfall ABOUT THE CUTTING."
 
 [[hints]]
 id = "wenlock"
-done = "clue:wenlock_story"
+done = "clue:wenlock_story|clue:wenlock_lantern"
 texts = [
   "\"The assayer works late, Watson, and nobody ever asks the assayer anything.\"",
   "\"EAST of the court, in the assay office, TALK TO WENLOCK and ASK HIM ABOUT LAST NIGHT.\"",
@@ -531,7 +531,7 @@ texts = [
 [[hints]]
 id = "wall"
 when = "clue:jones_case"
-done = "clue:wall"
+done = "clue:wall|clue:bertie_admits"
 texts = [
   "\"Jones has his men in the ditch, Watson. Look at the wall he thinks it went over.\"",
   "\"In the factory yard, EXAMINE THE WALL.\"",
@@ -634,6 +634,7 @@ options = [
   { id = "cabinet", label = "To put a die of the new coinage in a Philadelphia collector's cabinet", when = "clue:pent_vanvleck|clue:vanvleck_story" },
   { id = "eyes", label = "To hide a muddle in the die book, and the keeper's failing eyes", when = "clue:mapple_book" },
   { id = "savings", label = "To sell to a coiner, for savings lost when a building society broke", when = "clue:pym_sergeant" },
+  { id = "loan", label = "To pay off an old acquaintance from his division who came for money", when = "clue:threlfall_comings|clue:gatebook" },
 ]
 
 [final.solution]
@@ -745,7 +746,7 @@ title = "Short in the Count"
 text = """
 I gave my answer, and Holmes heard me out, his back to the room.
 
-"Your man, Watson, perhaps; but not his night," said he. "A jury will want to know where the die was at six o'clock, and you have not told them." So it proved. The case collapsed on its own details, and in the autumn perfect half-crowns of good silver began to turn up in the tills of Clerkenwell, and nobody could ever prove them false.
+"Your man, Watson, perhaps; but not his whole story," said he. "Some part of what you have told Jones will not bear weight, and a jury will find which part before you do." So it proved. The case collapsed on its own details, and in the autumn perfect half-crowns of good silver began to turn up in the tills of Clerkenwell, and nobody could ever prove them false.
 """
 
 [endings.mislaid]
