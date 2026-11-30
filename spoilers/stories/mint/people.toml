@@ -225,7 +225,7 @@ unknown_topic = '''"I couldn't say, sir," said Pym.'''
 unknown_show = '''Pym looked at it. "No, sir."'''
 
 [[characters.pym.greeting]]
-text = '''"Morning, sir. You'll be with Mr Holmes. You'll want to hear about the men going out last night, I expect, and last night's search; I had the melting house. The sergeant will tell you the same. And the gate book's in the lodge, sir, if you want the comings and goings, and the callers."'''
+text = '''"Morning, sir. You'll be with Mr Holmes. You'll want to hear about the men going out last night, I expect, and last night's search; I had the melting house. The sergeant will tell you the same, and there's no better man to tell it. And the gate book's in the lodge, sir, if you want the comings and goings, and the callers."'''
 
 [[characters.pym.topics.men]]
 aliases = ["the men going out last night", "men going out", "the men", "men", "last night", "going out"]
@@ -249,7 +249,7 @@ text = '''Pym looked at me for a long moment, and then at the lodge window, and 
 effects = ["clue:pym_caller"]
 
 [[characters.pym.topics.caller]]
-text = '''"A caller for the sergeant is the sergeant's business, sir, and I'll not tattle about my sergeant's friends to anybody. I'd want a better reason than curiosity."'''
+text = '''"There was a caller for the sergeant this morning, sir, early; it's in the gate book. Who comes to see him is his own business, and I'd not like to gossip about it without I knew there was good reason. But the sergeant himself, sir, ask me what you like about him, and welcome: there's no better man in the force."'''
 
 # ================================================================ Mr Mapplebeck
 
