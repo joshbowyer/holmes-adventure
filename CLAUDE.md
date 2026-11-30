@@ -137,7 +137,17 @@ must never learn it outside the game.
   ASK ABOUT X with no one named, in a room with more than one person, always answers
   "Ask whom?" (user, 2026-11-29): never guess whom the player means. Topics ignore which pronoun or name is
   used for the speaker: "what I found" answers to ASK TIDCOMBE ABOUT WHAT HE FOUND,
-  WHAT THEY FOUND or WHAT TIDCOMBE FOUND (user, 2026-11-29). **Hint coins are only coppers, sixpences or shillings** (user,
+  WHAT THEY FOUND or WHAT TIDCOMBE FOUND (user, 2026-11-29).
+  **When the player has it, say so** (user, 2026-11-30, on the Mint: "I figured out who
+  did it a while ago but now I'm stuck in the drudge of satisfying steps that tell me
+  what I've already seen"). A hint step with `ready = true` (the reckoning) is given
+  ahead of undone steps once every right final answer is offered, and HINT then says
+  free of charge that the player may ACCUSE (`case.hint_ready` overrides the words).
+  Check with a walkthrough that this comes late (the Mint: 84%). Once any part of a
+  step is done its vague tiers are skipped. A case with nothing left to unlock should
+  let the police answer any name or exhibit with one neutral "put your whole case to
+  me" (ACCUSE), the same for everyone so it is no tell.
+  **Hint coins are only coppers, sixpences or shillings** (user,
   2026-11-29), by the setting's wealth: coppers where the case is poor (sewers, docks,
   yards, a lighthouse, a village, a remote station), sixpences for middling places, and
   shillings among the rich. All cases were converted: coppers for the tutorial (pennies),
