@@ -340,6 +340,21 @@ class StoryTests(unittest.TestCase):
         g.handle("examine railings")
         self.assertIn(data["items"]["railings"]["description"][:30], " ".join(g.io.output[mark:]))
 
+    def test_ask_without_about(self):
+        from holmes.engine.story import Story
+        from holmes.engine.text import ScriptedConsole
+        d = [d for d in build.source_dirs() if d.name == "bullion"][0]
+        data = build.load_source(d)
+        g = Game(Story({k: v for k, v in data.items() if k != "test"}), ScriptedConsole([]),
+                 autosave=False)
+        g.state.room = "footplate"                       # two people here
+        g.handle("ask tidcombe what he found")          # a name, then the topic, no "about"
+        self.assertIn("clue:fireman_story", ["clue:" + c for c in g.state.clues])
+        g.handle("ask about the stop")                  # only one of them knows it
+        self.assertIn("driver_story", g.state.clues)
+        g.handle("ask tidcombe")                         # a name and no topic
+        self.assertTrue(g.failed)
+
     def test_sources_exist(self):
         self.assertTrue(build.source_dirs(), "no story sources found")
 

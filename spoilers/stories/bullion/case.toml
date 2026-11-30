@@ -48,7 +48,7 @@ text = "The gradient profile: Box Tunnel falls 1 in 100 westward. By the Company
 text = "Bunce, the driver: about half way through Box Tunnel a red hand-lamp was swung across the line ahead, as a platelayer stops a train. He stopped; the light went out; he stood five minutes by rule, whistling, and went on with no light and no man to be seen."
 
 [clues.fireman_story]
-text = "Tidy, the fireman: going forward fifty yards in the tunnel with a lamp, he found no one, but fresh white stone-dust in the ballast, the kind quarrymen carry on their boots, and a man's boot-marks in it going west towards the mouth."
+text = "Tidcombe, the fireman: going forward fifty yards in the tunnel with a lamp, he found no one, but fresh white stone-dust in the ballast, the kind quarrymen carry on their boots, and a man's boot-marks in it going west towards the mouth."
 
 [clues.guard_journal]
 text = "The guard's journal: Swindon arr 2:20, dep 2:30, van seals correct. Chippenham arr 2:50, dep 2:52, van seals correct. Box 3:00. Stopped in Box Tunnel 3:01 by a red light ahead; brake held; proceeded 3:06. Bath arr 3:16, six minutes late; one box short."
@@ -179,7 +179,7 @@ text = "At the front of the platform, go UP on to the footplate, TALK TO THE DRI
 
 [[hints.parts]]
 done = "clue:fireman_story"
-text = "On the footplate, TALK TO THE FIREMAN and ASK TIDY ABOUT WHAT I FOUND."
+text = "On the footplate, TALK TO THE FIREMAN and ASK TIDCOMBE ABOUT WHAT I FOUND."
 
 [[hints.parts]]
 done = "clue:prideaux_story"
@@ -592,7 +592,7 @@ walkthrough = [
   "examine express",
   "e", "talk to stationmaster", "ask stationmaster about the line", "examine flimsies", "take shilling",
   "examine gradient profile", "examine telegraph instrument", "w",
-  "up", "talk to driver", "ask bunce about the stop", "talk to fireman", "ask tidy about what i found",
+  "up", "talk to driver", "ask bunce about the stop", "talk to fireman", "ask tidcombe about what i found",
   "examine gauges", "examine tender", "take shilling", "down",
   "w", "talk to old soldier", "ask colonel about our journey", "talk to formidable lady",
   "ask mrs kemble about our journey", "talk to pretty girl", "ask miss thursby about our journey",

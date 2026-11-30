@@ -637,11 +637,37 @@ class Game:
         elif cmd.prep == "for" and not cmd.obj2:
             who, topic = cmd.obj, ""
         else:
-            # "ask about the cake" parses as obj="", or "ask cake" with nobody named
+            # "ask about the cake" parses as obj="", or "ask cake" with nobody named;
+            # "ask tidy what he found" names a person here first, without "about"
             who, topic = "", cmd.obj2 or cmd.obj
+            if not cmd.obj2 and cmd.obj:
+                words = cmd.obj.split()
+                for i in range(len(words), 0, -1):
+                    if len(self.match(" ".join(words[:i]), self._people_here())) == 1:
+                        who = " ".join(words[:i])
+                        rest = [w for w in words[i:] if w not in
+                                ("about", "what", "whether", "if", "how", "he", "she",
+                                 "they", "did", "was", "were", "is", "for", "on", "of")]
+                        topic = " ".join(rest)
+                        if not topic:
+                            found = self.match(who, self._people_here())[0]
+                            self.fail(f"Ask {self.story.characters[found]['name']} about "
+                                      "what? (For example: ASK THEM ABOUT LAST NIGHT.)",
+                                      "system")
+                            return
+                        break
         if not topic:
             self.fail("Ask about what? (For example: ASK MRS HUDSON ABOUT THE CAKE.)", "system")
             return
+        if not who and len(self._people_here()) > 1:
+            # nobody named and several here: the one of them who knows the topic, or
+            # else the last one spoken to
+            knows = [p for p in self._people_here()
+                     if self._topic_key(self.story.characters[p], topic) is not None]
+            last = getattr(self, "last_person", None)
+            pick = knows[0] if len(knows) == 1 else last if last in self._people_here() else None
+            if pick:
+                who = self.story.characters[pick]["name"].lower()
         tid = self._person(who, "ask")
         if tid is None:
             return

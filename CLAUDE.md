@@ -132,7 +132,9 @@ must never learn it outside the game.
   2026-11-28: a two-find hint sent them after the find they had); give such finds a step
   each. If something the player will want to find is gone for good, the game says so. Hint commands
   must really work as typed; ASK HIM / ASK HER reach the one person present or the
-  last one spoken to. **Hint coins are only coppers, sixpences or shillings** (user,
+  last one spoken to. ASK works without "about" too (ASK TIDCOMBE WHAT HE FOUND), and
+  ASK ABOUT X with several people present goes to the only one who knows X, else the
+  last one spoken to (user, 2026-11-29). **Hint coins are only coppers, sixpences or shillings** (user,
   2026-11-29), by the setting's wealth: coppers where the case is poor (sewers, docks,
   yards, a lighthouse, a village, a remote station), sixpences for middling places, and
   shillings among the rich. All cases were converted: coppers for the tutorial (pennies),

@@ -101,22 +101,22 @@ text = '''"Bunce, sir, driver. You'll want the stop in the tunnel. I never stopp
 
 [[characters.bunce.topics.stop]]
 aliases = ["the stop", "stop", "stop in the tunnel", "tunnel", "red light"]
-text = '''"About half way through, sir, a red light ahead, swung across the line: a hand-lamp, red, as a platelayer shows to stop you. I shut off and stopped her, and Tidy and I looked out, and the light went out. Nothing. By rule I stood five minutes, whistling. Then, no light and no man, I took her on careful, and out at the west end. I'd like to meet the man that swung that lamp."'''
+text = '''"About half way through, sir, a red light ahead, swung across the line: a hand-lamp, red, as a platelayer shows to stop you. I shut off and stopped her, and Tidcombe and I looked out, and the light went out. Nothing. By rule I stood five minutes, whistling. Then, no light and no man, I took her on careful, and out at the west end. I'd like to meet the man that swung that lamp."'''
 effects = ["clue:driver_story"]
 
-[characters.tidy]
-name = "Tidy"
-aliases = ["tidy", "fireman", "lanky fireman", "young fireman"]
+[characters.tidcombe]
+name = "Tidcombe"
+aliases = ["tidcombe", "fireman", "lanky fireman", "young fireman"]
 location = "footplate"
-description = "Tidy, the fireman: lanky, young, smutty-faced, sharp."
-presence = "Tidy, the fireman, wiped his hands on a rag."
-unknown_topic = '''"Dunno, sir," said Tidy.'''
-unknown_show = '''Tidy looked at it. "Dunno, sir."'''
+description = "Tidcombe, the fireman: lanky, young, smutty-faced, sharp."
+presence = "Tidcombe, the fireman, wiped his hands on a rag."
+unknown_topic = '''"Dunno, sir," said Tidcombe.'''
+unknown_show = '''Tidcombe looked at it. "Dunno, sir."'''
 
-[[characters.tidy.greeting]]
-text = '''"Tidy, fireman. I went forward in the tunnel with a lamp, sir, when the light went out. You want what I found? Not much."'''
+[[characters.tidcombe.greeting]]
+text = '''"Tidcombe, fireman. I went forward in the tunnel with a lamp, sir, when the light went out. You want what I found? Not much."'''
 
-[[characters.tidy.topics.found]]
+[[characters.tidcombe.topics.found]]
 aliases = ["what i found", "found", "forward", "lamp", "tunnel"]
 text = '''"Fifty yards forward, sir, and nobody. But there was white in the ballast, stone-dust, the kind the quarrymen tramp about on their boots, fresh, and a man's boot-marks in it going west, towards the mouth. Somebody'd been standing there. Then the driver whistled me back."'''
 effects = ["clue:fireman_story"]
