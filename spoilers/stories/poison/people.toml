@@ -147,7 +147,7 @@ text = '''"Two o'clock to half past, in Mr Wylde's room. He asked for 'The Lost 
 effects = ["clue:lavery_story"]
 
 [[characters.lavery.shows.lavery_letters]]
-text = '''He went white, then red. "Those are mine," he said. "Every word true. I've loved her since before she married him. I never asked her for anything, and she never gave me anything but a kind word. Read them; there's nothing in them a husband could hang a man for." He held out his hand for them, and I gave them back.'''
+text = '''He went white, then red. "Those are mine," he said. "Every word true. I've loved her since before she married him. I never asked her for anything, and she never gave me anything but a kind word. Read them; there's nothing in them a husband could hang a man for." He held out his hand for them. I told him that until the Inspector had done with the case they had better stay with me, and he let his hand fall.'''
 effects = ["clue:lavery_admits"]
 
 [characters.theodora]
