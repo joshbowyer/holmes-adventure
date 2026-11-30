@@ -614,7 +614,14 @@ Exploration premises:
     which leaves the Mint and cannot be reached in play). Exploration of the coining
     process: die room and die book, hardening shop, press room, engine house, melting
     house, rolling room, weighing room, assay office, gate lodge with the police's
-    gate and key books. Built a step harder by depth. Not yet played).
+    gate and key books. Built a step harder by depth. Played and finished 2026-11-30:
+    the user had the culprit well before the end, then bogged down because one missed
+    conversation held back a right answer, and hints kept sending them over old ground
+    (fixed: hints follow the player; a not-yet refusal that sounded final; a passed
+    message that only one ASK accepted; "the search" covering only one of two; a
+    reasonable wrong motive with no choice; "longest" sentence for "shortest").
+    **One missed conversation should not stall a whole case**: if a right answer hangs
+    on a single talk, make that talk easy to reach and give it more than one route).
   - **Long-case engine** (added 2026-11-30 for the London case):
     - `case.draft = true`: validated and tested (every clue written so far must be
       found by the walkthrough), but not shipped to the menu and needs no `final`.
