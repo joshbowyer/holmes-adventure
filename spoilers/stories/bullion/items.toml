@@ -214,11 +214,19 @@ description = "The off-side door of No. 6. Its window was up, but the sill and t
 
 [items.ashtray]
 name = "ashtray"
-aliases = ["ashtray", "armrest", "armrests", "cigar ash", "ash"]
+aliases = ["ashtrays", "armrest", "armrests", "cigar ash", "ash"]
 location = "comp6"
 scenery = true
+container = true
 clue = "cigar6"
-description = "An ashtray in each armrest. In one, a good deal of cigar ash and the end of a Havana, smoked to the band and the band taken off."
+description = "An ashtray in each armrest, and in one of them a good deal of cigar ash, fresh."
+details = [ { when = "loc:cigar_end:ashtray", text = "In the ash lay the end of a Havana, smoked down to where the band had been." } ]
+
+[items.cigar_end]
+name = "cigar end"
+aliases = ["cigar", "end of a havana", "havana", "cigar stub", "stub"]
+location = "ashtray"
+description = "The end of a good Havana, smoked down to where its band had been, and the band taken off. The tip had not been cut: it had been bitten off, and the marks of strong teeth were in the leaf."
 
 [items.footboard_marks]
 name = "footboard"

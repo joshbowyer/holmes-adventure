@@ -152,8 +152,10 @@ must never learn it outside the game.
   given grounds. The user's friend may play these too. **A permission gate opens by showing the
   evidence to the police** (user, 2026-11-28, on the Chess Column: "ask about anybody's
   rooms" was unguessable). Let SHOW <the key find> TO <inspector> grant it, keep an ASK
-  topic too with generous aliases (the suspect's name, the thing searched), and have the
-  not-yet reply say plainly what grounds are still wanting.
+  topic too with generous aliases (the suspect's name, the thing searched). The not-yet
+  reply must NOT list which grounds are missing (user, 2026-11-29: "lets not make the
+  inspector give us clues"); a general refusal ("more than a guess") is enough. If a
+  player is stuck at a gate, look for a broken item or word first.
 - **Never only two real suspects** (user, 2026-11-28, on the Margaret Ainsley): with two
   plausible culprits one piece of evidence settles it, which is too binary. Every case
   needs at least four or five people with a believable motive, opportunity and a hole in

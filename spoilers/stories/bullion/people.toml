@@ -58,36 +58,14 @@ when = "open:sample_case"
 text = '''"Mr Lowe's case is open, Doctor. Look at it."'''
 
 [[characters.mowbray.topics.luggage]]
-when = ["!clue:door6|!clue:footboard_marks", "!open:sample_case"]
-text = '''"Turn out a gentleman's luggage? Not yet. Show me first which way the thief went to the van, Doctor: out of which compartment, and along what. I want to see the marks."'''
-
-[[characters.mowbray.topics.luggage]]
-when = ["!clue:celia_admits", "!open:sample_case"]
-text = '''"Turn out a gentleman's luggage? Not yet. There's young Mr Ferrier, who says himself he sat alone in the smoking compartment next the van. Until I know whether he's lying, I'll not open another man's case."'''
-
-[[characters.mowbray.topics.luggage]]
-when = ["!clue:dibden_story|!clue:harland_story", "!open:sample_case"]
-text = '''"Turn out a gentleman's luggage? Not yet. I want to know who sat in the compartments nearest the smoking one, and what they heard."'''
-
+text = '''"Turn out a gentleman's luggage? Whose, Doctor, and why? I'll want more than a guess."'''
 [[characters.mowbray.shows.cigar_band]]
 when = ["clue:door6", "clue:footboard_marks", "clue:dibden_story", "clue:harland_story", "clue:celia_admits", "!open:sample_case"]
 text = '''I showed him the cigar band from the van floor, black with the same soot as No. 6's off-side door, and told him the rest: the scuffed footboard from 6 to the van, and nowhere else; the Major's lamp going dim from 6's side; the curate alone in 4; Ferrier in No. 3 with the ladies. "Then who was in the smoking compartment, with a Havana?" said Mowbray softly, and went into the refreshment room. "Mr Lowe. I'll trouble you for the key of that case."'''
 effects = ["open:sample_case", "clue:search_ok"]
 
 [[characters.mowbray.shows.cigar_band]]
-when = ["!clue:door6|!clue:footboard_marks", "!open:sample_case"]
-text = '''Mowbray turned the band over. "A cigar band. Half the gentlemen on this train smoke. Show me first which way the thief went to the van, Doctor: out of which compartment, and along what. I want to see the marks."'''
-
-[[characters.mowbray.shows.cigar_band]]
-when = ["!clue:celia_admits", "!open:sample_case"]
-text = '''Mowbray turned the band over. "A cigar band. Half the gentlemen on this train smoke. There's young Mr Ferrier, who says himself he sat alone in the smoking compartment next the van. Until I know whether he's lying, I'll not open another man's case."'''
-
-[[characters.mowbray.shows.cigar_band]]
-when = ["!clue:dibden_story|!clue:harland_story", "!open:sample_case"]
-text = '''Mowbray turned the band over. "A cigar band. Half the gentlemen on this train smoke. I want to know who sat in the compartments nearest the smoking one, and what they heard."'''
-
-[[characters.mowbray.shows.cigar_band]]
-text = '''Mowbray turned the band over. "The cigar band. I've seen it, Doctor."'''
+text = '''Mowbray turned the band over. "A cigar band. Half the gentlemen on this train smoke. Whose, Doctor?"'''
 
 # ================================================================ the station
 
@@ -160,6 +138,13 @@ text = '''"Colonel Sefton, sir. My wife. We were in No. 1 from Paddington, and w
 aliases = ["our journey", "journey", "no. 1", "chippenham", "swindon"]
 text = '''"No. 1, my wife and I, from Paddington to Bath, the whole way, nobody else. At Chippenham I got down to stretch my legs. I'll tell you a thing I noticed: that commercial fellow in the check coat got down from No. 4 saying he wanted a newspaper, and walked off towards the rear of the train, and the bookstall's at the other end. Didn't come back past me. I smoke Havanas myself, sir, but never in a carriage with my wife."'''
 effects = ["clue:sefton_story"]
+
+[[characters.sefton.shows.cigar_end]]
+text = '''The Colonel took the cigar end and turned it over with the air of a judge. "A Havana. Decent leaf. Not mine, sir: I smoke Henry Clays, and I cut the end with a cutter, like a Christian. This fellow bit his off and spat it out. And smoked it down to the band and took the band off, which a gentleman doesn't, if he's sitting where anyone can see him." He handed it back. "Not mine, and not in No. 1."'''
+effects = ["clue:sefton_cigar"]
+
+[[characters.sefton.shows.cigar_band]]
+text = '''"A cigar band," said the Colonel. "Gilt. Off a decent Havana. I don't take mine off. Not mine, sir."'''
 
 [characters.kemble]
 name = "Mrs Kemble"

@@ -86,6 +86,9 @@ text = "Mr Ferrier: says he was alone in the smoking compartment, No. 6, from Sw
 [clues.ferrier_admits]
 text = "Mr Ferrier, shown his carnation: he left No. 6 at Chippenham for No. 3, with Miss Thursby and her aunt, and sat there to Bath. He lied for the engaged girl's sake. He is 'stony broke'."
 
+[clues.sefton_cigar]
+text = "Colonel Sefton, shown the cigar end from No. 6: a Havana, not his; he smokes Henry Clays and cuts his; this one was bitten off, and its band taken off."
+
 [clues.lowe_story]
 text = "Mr Lowe, of a Birmingham cabinet brassfoundry: says he was in No. 4 with the curate from Paddington to Bath, the whole way, and nodded off in the tunnel."
 
@@ -105,7 +108,7 @@ text = "The lamp shared by Nos. 5 and 6: the hood on No. 6's side has lately bee
 text = "No. 6's off-side door: sill and frame black with fresh tunnel soot, as if the window had been down in a tunnel, and a black smear on the brass handle."
 
 [clues.cigar6]
-text = "In No. 6's ashtray: cigar ash and the end of a Havana smoked to the band, the band taken off."
+text = "In No. 6's ashtray: fresh cigar ash, and the end of a Havana smoked down to the band, the band taken off, the tip bitten, not cut."
 
 [clues.footboard_marks]
 text = "The off-side footboard: scuffed by a man's boots going and coming between No. 6's off-side door and the van's, and only there; undisturbed along No. 5 and forward."
@@ -245,7 +248,7 @@ text = "In the bullion van, EXAMINE THE FLOOR, TAKE THE CIGAR BAND and EXAMINE i
 
 [[hints]]
 id = "carriage"
-done = ["clue:watson_own", "clue:lamp5", "clue:door5", "clue:lamp6", "clue:door6", "clue:cigar6", "clue:footboard_marks", "clue:carnation"]
+done = ["clue:watson_own", "clue:lamp5", "clue:door5", "clue:lamp6", "clue:door6", "clue:cigar6", "clue:sefton_cigar", "clue:footboard_marks", "clue:carnation"]
 texts = [ "\"Go through the carriage compartment by compartment, Watson, and look at both sides of everything.\"" ]
 
 [[hints.parts]]
@@ -275,6 +278,10 @@ text = "In compartment 6, EXAMINE THE OFF-SIDE DOOR."
 [[hints.parts]]
 done = "clue:cigar6"
 text = "In compartment 6, EXAMINE THE ASHTRAY."
+
+[[hints.parts]]
+done = "clue:sefton_cigar"
+text = "TAKE THE CIGAR END from No. 6's ashtray, and in the waiting room SHOW THE CIGAR END TO THE COLONEL."
 
 [[hints.parts]]
 done = "clue:footboard_marks"
@@ -608,12 +615,12 @@ walkthrough = [
   "go compartment 3", "examine seats", "take carnation", "examine carnation", "out",
   "go compartment 4", "examine seats", "take shilling", "examine church times", "out",
   "go compartment 5", "examine lamp", "examine off-side door", "out",
-  "go compartment 6", "examine lamp", "examine off-side door", "examine ashtray",
+  "go compartment 6", "examine lamp", "examine off-side door", "examine ashtray", "take cigar end", "examine cigar end",
   "go off-side", "examine footboard", "go bullion van", "examine off-side door", "examine iron-bound boxes",
   "examine floor", "take cigar band", "examine cigar band", "out",
   "go brake van", "talk to guard", "ask hallett about the stop", "talk to pale clerk", "ask crowe about the boxes",
   "examine guard's journal", "examine brake wheel", "examine locker", "take shilling", "out",
-  "n", "w", "show carnation to pretty girl", "e",
+  "n", "w", "show carnation to pretty girl", "show cigar end to old soldier", "e",
   "sw", "show carnation to fair young man", "ne",
   "s", "show cigar band to mowbray",
   "n", "sw", "examine sample case", "take square key", "examine square key", "take little brass key",
