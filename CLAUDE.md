@@ -74,7 +74,8 @@ must never learn it outside the game.
     lamps") is fine.
   - **No grasping at straws** (user feedback on Below Bazalgette, 2026-11-26): every word
     the player needs must appear in text they have seen. Scenery is named in its room's
-    text (or in something else there); parts worth examining are named in the parent's
+    text (or in something else there), in the description itself and not only in the
+    room's title (user, 2026-11-29: "the footboard" was only in the heading); parts worth examining are named in the parent's
     description; every ASK topic is raised in that person's greeting (e.g. "last night"),
     and topics get generous aliases (asking about the lamp should reach the account of the
     night in which the lamp figures). Tests enforce this: `test_scenery_is_named`, and
