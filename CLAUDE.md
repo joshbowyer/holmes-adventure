@@ -144,7 +144,14 @@ must never learn it outside the game.
   ahead of undone steps once every right final answer is offered, and HINT then says
   free of charge that the player may ACCUSE (`case.hint_ready` overrides the words).
   Check with a walkthrough that this comes late (the Mint: 84%). Once any part of a
-  step is done its vague tiers are skipped. A case with nothing left to unlock should
+  step is done its vague tiers are skipped. **Hints follow the player, not the list**
+  (user, 2026-11-30): in a case with a `ready` step, once half the clues are found a
+  hint goes first to a step holding a clue that a not-yet-offered right answer waits
+  on, then to steps with a `when` (opened by progress), then the rest in order. Give
+  every step a `done` that any route to its point satisfies (`clue:a|clue:b`), so a
+  player who learned it another way is never sent back. **A wrong idea a player can
+  reasonably hold must be an answer choice** (user, 2026-11-30: the Mint had no choice
+  for the motive the sergeant's own story suggests). A case with nothing left to unlock should
   let the police answer any name or exhibit with one neutral "put your whole case to
   me" (ACCUSE), the same for everyone so it is no tell.
   **Hint coins are only coppers, sixpences or shillings** (user,
