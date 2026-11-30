@@ -180,9 +180,16 @@ text = '''"Sixty-eight men out between a quarter to six and five past, sir, and 
 effects = ["clue:threlfall_story"]
 
 [[characters.threlfall.topics.press_room]]
-aliases = ["the press room", "press room", "the search", "search", "searched myself", "presses", "no 4", "lantern"]
+aliases = ["the press room", "press room", "searched myself", "presses", "no 4", "lantern", "the press room search", "press room search", "search of the press room"]
 text = '''"I took the press room, sir, with a lantern, for the gas was off. I took the spare die-key, so I could open the holders and look in, in case the die had been left in or knocked back. Every press, one to twelve: both holders opened, and every one empty. Then the floor under each, and the pits, and the tool rack. Nothing, sir. Then the mess room and the lockers at seven. Nothing there neither."'''
 effects = ["clue:threlfall_search"]
+
+# He did two searches last night, so "the search" gets both (user, 2026-11-30: it gave
+# only the press room, and the hint's ABOUT THE MEN then seemed to come from nowhere).
+[[characters.threlfall.topics.search]]
+aliases = ["the search", "search", "searches", "the searches", "last night's search", "your search", "searching"]
+text = '''"Which, sir? There was two. First the men: sixty-eight of 'em out between a quarter to six and five past, and every one searched, by me and Pym, as they are every night: pockets, boots, cap, lining, and the small of the back. Gedge come out at five to six, and I searched him myself, and he'd nothing on him but his key on its chain and fourpence. A die's not a thing you can hide on a man, sir; it's the size of a pot of jam. Then, when the gate was shut, I took the press room, with a lantern, for the gas was off. I took the spare die-key, so I could open the holders and look in, in case the die had been left in or knocked back. Every press, one to twelve: both holders opened, and every one empty. Then the floor under each, and the pits, and the tool rack. Nothing, sir. Then the mess room and the lockers at seven. Nothing there neither."'''
+effects = ["clue:threlfall_story", "clue:threlfall_search"]
 
 [[characters.threlfall.topics.comings]]
 aliases = ["my own comings and goings", "comings and goings", "comings", "last night", "evening", "out", "smith", "the caller", "caller", "old acquaintance"]
