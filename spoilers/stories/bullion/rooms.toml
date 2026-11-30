@@ -134,7 +134,7 @@ out = { to = "platform_rear", aliases = ["platform", "platform door"] }
 name = "The Off-Side Footboard"
 aliases = ["footboard", "off-side footboard", "off-side"]
 description = """
-I stood on the narrow board along the far side of the carriage, above the six-foot way, holding the brass handrail. Along it, the off-side doors of Nos. 5 and 6, and three yards behind 6 the off-side door of the bullion van. In a tunnel, in the dark, with the wall a few feet off, it would be a nervous walk; standing at Bath it was merely an undignified one.
+I stood on the footboard, the narrow board along the far side of the carriage, above the six-foot way, holding the brass handrail; its boards were gritty under my boots. Along it, the off-side doors of Nos. 5 and 6, and three yards behind 6 the off-side door of the bullion van. In a tunnel, in the dark, with the wall a few feet off, it would be a nervous walk; standing at Bath it was merely an undignified one.
 """
 [rooms.footboard.exits]
 "compartment 5" = { to = "comp5", aliases = ["5", "no. 5"] }
