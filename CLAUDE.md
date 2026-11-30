@@ -492,7 +492,11 @@ Exploration premises:
     `incomplete_ending`; TRAIN shows the carriage, PLACE <name> IN <n> (several may share
     a compartment), UNPLACE <name>; kept in `state.attribution`. Exits may now be plain
     names as well as directions ("compartment 4", "off-side", "bullion van"), so a held
-    train's doors are walkable: GO COMPARTMENT 4. Not yet played). Item names are now matched as the parser reads a typed line, so
+    train's doors are walkable: GO COMPARTMENT 4. Played and finished 2026-11-29.
+    Fixed in play: a cigar end described in an ashtray but not takeable (anything a
+    player would plausibly pick up and show should be an item); a witness's telltale
+    detail blurted out unprompted (now it grows from his story); the footboard named only
+    in the room title; ASK needed "about" and the speaker's own pronoun). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -523,7 +527,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-29): the user plays The Bullion Van. Then the other
-  premises chosen on 2026-11-29 (The Poison Book, The Hammam, The Royal Mint, The
-  Saleroom). Census Night stays the finale. Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-29): build The Poison Book, then The Hammam, The Royal
+  Mint and The Saleroom. Then the technology backlog. Census Night stays the finale. Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.
