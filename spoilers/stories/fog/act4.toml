@@ -519,12 +519,12 @@ text = '''I held the copying book up to the glass over the mantelpiece, leaf by 
 And the last, the freshest, dated yesterday: "...Mrs Hallam ... the Secretary will call upon you at your house in Croom's Hill this Tuesday evening, the 17th, at half past nine o'clock, to hear your difficulty, which you will mention to nobody before ... J. Kitteridge, Hon. Sec."
 
 Holmes snatched out his watch. "Half past eight, Watson," he said, very quietly. "He left the hall at eight, and he has a train to catch at London Bridge, and he will be in Greenwich before us whatever we do. But he will not knock until half past nine. We have an hour, and the fog. Think how we are to spend it, and quickly."'''
-effects = ["clue:setoffs", "checkpoint"]
+effects = ["clue:setoffs", "setn:left:60", "checkpoint"]
 
 # ---------------------------------------------------------------- people
 
 [characters.holmes]
-follows_when = ["clue:holmes_next3", "!clue:setoffs"]
+follows_when = "clue:holmes_next3"
 
 [[characters.holmes.presence]]
 silent = true
@@ -653,13 +653,13 @@ clue = "claimant_looks"
 text = '''The Claimant could not have heard me over the hall; he was shaking hands with half of Holborn. I contented myself with looking at him.'''
 
 [characters.percy]
-name = "Percy"
-aliases = ["percy", "percy venn", "office boy", "boy", "sharp-faced boy"]
+name = "Ernie"
+aliases = ["ernie", "ernie venn", "office boy", "boy", "sharp-faced boy"]
 location = "committee_office"
-description = "Percy Venn, the Committee's office boy: fifteen, sharp-faced, with a clean collar and an air of having seen through everybody."
-presence = "Percy, the office boy, sat on his high stool."
-unknown_topic = '''"Couldn't tell you, sir," said Percy.'''
-unknown_show = '''Percy looked at it. "Not mine, sir."'''
+description = "Ernie Venn, the Committee's office boy: fifteen, sharp-faced, with a clean collar and an air of having seen through everybody."
+presence = "Ernie, the office boy, sat on his high stool."
+unknown_topic = '''"Couldn't tell you, sir," said Ernie.'''
+unknown_show = '''Ernie looked at it. "Not mine, sir."'''
 
 [[characters.percy.greeting]]
 when = "loc:kitteridge:secretary_room"
@@ -678,11 +678,16 @@ aliases = ["mr kitteridge", "kitteridge", "him", "the secretary", "secretary", "
 text = '''"He's been out every evening this week, sir, which he never was, and twice this afternoon, with his little black bag; and Monday he come in at past eleven, the porter says. Never touches a drop, sir, nor lets me. He writes a beautiful hand, sir; he wrote all them bonds out in the ledger. And he wrote a book once, he says, about Mr Haverell when he was a boy, only it never come out."'''
 effects = ["clue:percy_kitteridge"]
 
+[[characters.kitteridge.presence]]
+when = "at:secretary_room"
+text = "Mr Kitteridge stood at his desk, by the letter-copying press."
+
 [[characters.kitteridge.greeting]]
 when = "at:secretary_room"
 text = '''Mr Kitteridge rose from his desk, and bowed, and stood between me and his letter-copying press, without seeming to. "Dr Watson. Is there news? I must go to the meeting at half past seven; Mr Haverell likes me on the platform. If there is anything I can do for Mr Holmes, sir, anything at all... only the Committee's correspondence I cannot show anyone. You'll understand."'''
 
 [[characters.kitteridge.topics.correspondence]]
+when = "!flag:saved"
 aliases = ["the committee's correspondence", "correspondence", "the letters", "letters", "the press", "letter book", "copying book"]
 text = '''"Private, sir. Our witnesses write to us in confidence; some of them are very simple people, and frightened. I could not betray that, sir. Not to anyone."'''
 
@@ -813,11 +818,11 @@ text = "The Committee's circular to its witnesses, framed in its office: if in a
 
 [clues.percy_post]
 part = "night"
-text = "Percy, the Committee's office boy: Mr Kitteridge takes every letter himself, writes every answer, and copies them in the press himself; nobody else sees them, not Dawe nor the Claimant."
+text = "Ernie, the Committee's office boy: Mr Kitteridge takes every letter himself, writes every answer, and copies them in the press himself; nobody else sees them, not Dawe nor the Claimant."
 
 [clues.percy_kitteridge]
 part = "night"
-text = "Percy: Kitteridge has been out every evening this week and twice this afternoon with his little black bag, and came in past eleven on Monday. He never drinks. He once wrote a book about Mr Haverell as a boy, which never came out."
+text = "Ernie: Kitteridge has been out every evening this week and twice this afternoon with his little black bag, and came in past eleven on Monday. He never drinks. He once wrote a book about Mr Haverell as a boy, which never came out."
 
 [clues.pledge_card]
 part = "night"
@@ -928,10 +933,10 @@ done = "clue:circular"
 text = "Go WEST into the office and EXAMINE THE FRAMED PAPER."
 [[hints.parts]]
 done = "clue:percy_post"
-text = "TALK TO PERCY and ASK HIM ABOUT THE POST."
+text = "TALK TO ERNIE and ASK HIM ABOUT THE POST."
 [[hints.parts]]
 done = "clue:percy_kitteridge"
-text = "Ask Percy ABOUT MR KITTERIDGE."
+text = "Ask Ernie ABOUT MR KITTERIDGE."
 
 [[hints]]
 id = "night_room"

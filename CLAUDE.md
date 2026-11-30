@@ -324,8 +324,13 @@ must never learn it outside the game.
     sixpences, five parts planned. Parts one (Baker Street hub and Chelsea), two
     (Shadwell), three (Regent Street and Scotland Yard), and four (the night: Gray's
     Inn, the Temple, Holborn, Bloomsbury, Bermondsey) are written and tested: 40 rooms,
-    30 people, 99 clues, 16 sixpences. Part five (Greenwich, the deadline) and the
-    accusation remain. Each part's greetings and topics for a
+    30 people, 99 clues, 16 sixpences. **Finished 2026-11-30**: part five (Greenwich,
+    against the clock) and the accusation (seven questions, no followup; the good
+    ending varies with `good_when`) are written; the case ships: 46 rooms, 32 people,
+    105 clues, 16 sixpences. The clock is the counter `left` (minutes to the deadline),
+    shown by STATUS. `[test.deadline]` {after, counter, arrive, spare, late} checks
+    that the right route from the checkpoint arrives with time to spare and that a late
+    route goes back to the checkpoint. Not yet played. Each part's greetings and topics for a
     recurring person (Holmes, Lestrade) carry `when`s that exclude one another, since
     the parts' files merge their lists in file order.
     **The deadline must never be baked in** (user, 2026-11-30: "how far back do you
@@ -675,6 +680,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-30): the user plays The Royal Mint. Then the long London case (see above). Then The Saleroom. Then the technology backlog. Census Night stays the finale (built last
+- Next step from here (2026-11-30): the user plays the long London case, The November Fog (the Mint is played and finished). Then The Saleroom. Then the technology backlog. Census Night stays the finale (built last
   of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

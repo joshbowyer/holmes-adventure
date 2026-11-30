@@ -462,6 +462,10 @@ def validate(data: dict) -> list[str]:
         for k in ("good", "default_wrong"):
             if final.get(k) not in endings:
                 errs.append(f"final: {k} ending {final.get(k)!r} does not exist")
+        for i, v in enumerate(final.get("good_when", [])):
+            conds.append((f"final good_when[{i}]", v.get("when")))
+            if v.get("ending") not in endings:
+                errs.append(f"final good_when[{i}]: ending {v.get('ending')!r} does not exist")
         for w in final.get("wrong", []):
             if w.get("ending") not in endings:
                 errs.append(f"final: wrong ending {w.get('ending')!r} does not exist")

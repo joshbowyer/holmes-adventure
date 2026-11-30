@@ -11,6 +11,7 @@ spec:
                  what it names, so an unexplored case cannot be answered rightly
   solution = {question id: option id}
   good           ending id for the right answer
+  good_when = [{when, ending}]   optional: the first that holds replaces `good`
   wrong = [{answers = {question id: option id}, ending}]   first match wins
   default_wrong  ending id when no `wrong` entry matches
   followup = {intro, prompt, options = [{id, label}], answer, right_text?, wrong_ending}
@@ -93,6 +94,11 @@ class AccusePuzzle:
     def ending_for(self, answers: dict) -> tuple[str, bool]:
         spec = self.spec
         if all(answers.get(k) == v for k, v in spec["solution"].items()):
+            # the good ending may depend on how the case was played (good_when: first
+            # {when, ending} that holds), e.g. whether the last victim was saved in person
+            for v in spec.get("good_when", []):
+                if check(self.game.state, v.get("when")):
+                    return v["ending"], True
             return spec["good"], True
         for w in spec.get("wrong", []):
             if all(answers.get(k) == v for k, v in w["answers"].items()):

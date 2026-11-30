@@ -300,7 +300,7 @@ Marrable's list, and Lestrade thinks the danger is over.
 ### Act 4: the night (written)
 
 Kitteridge's evening: Committee rooms 5 to 7:30; on the platform at St Andrew's Hall
-from 7:45; slips out at 8; back at Bedford Place 8:10 for two minutes (Percy); cab to
+from 7:45; slips out at 8; back at Bedford Place 8:10 for two minutes (Ernie); cab to
 London Bridge for the 8:40 to Greenwich (ticked in his Bradshaw), arriving 8:56; waits
 until his appointment with Mrs Hallam at **half past nine** at Croom's Hill.
 
@@ -330,7 +330,19 @@ Finds, by place:
   nursery tales were her own words to "him that was writing the book"; the answer fixed
   Friday at nine; a little gentleman with spectacles and a black bag at nine).
 - **Bloomsbury**: the board (Hon. Secretary, Mr J. Kitteridge), the circular (write to
-  the Hon. Sec., who will call), Percy (Kitteridge alone opens and answers and copies
+  the Hon. Sec., who will call), Ernie (Kitteridge alone opens and answers and copies
   the post; out every evening this week; never drinks; once wrote a book about the boy),
   the pledge card, the Bradshaw, the copying book, the set-offs (in the looking-glass:
   HOLD / EXAMINE ... IN / USE ... ON). Kitteridge guards the press while he is there.
+
+### Act 5 and the accusation (written; case finished 2026-11-30)
+
+As planned in the Act 4 notes. The clock is the counter `left`; capture at left < 3 in
+the parlour; deadline at left < 1 (ending too_late, restore). Mrs Hallam's prayer-book
+line was never told to the memoir gentleman, so the Claimant could not know it; she
+recognises Kitteridge when his spectacles fall. The bag holds the life-preserver; his
+bare right middle finger is ink-stained. Good endings: `solved` (saved in person) or
+`solved_telegraph` (accused before the dash: Holmes wires Greenwich). Seven questions:
+who (Kitteridge), why (depositions stand), knew (letters to the Hon. Sec.), door (by
+appointment), nurse (thrown, rope untied), claimant (not Rupert: ear, hand, red), memoir
+(the man writing the book). The office boy was renamed Ernie (Percy is in the Ice Wells).

@@ -1,0 +1,224 @@
+# ================================================================ the reckoning (hint)
+
+[[hints]]
+id = "reckoning"
+ready = true
+texts = [
+  "\"Every one of the dead had sworn for the Claimant, Watson, and every one meant to take it back. Living, they could; dead, they could not. Who gained by their deaths, and who alone knew which of them doubted?\"",
+  "\"The circular told them to write to the Hon. Secretary with any doubt. He opened every letter, answered every one with an appointment, and kept the copies in his book. He had heard all their memories himself, as the memoir gentleman, and taught them to the Claimant.\"",
+  "\"Jasper Kitteridge, the Committee's secretary. He killed them so that their depositions would stand. ACCUSE.\"",
+]
+
+# ================================================================ the accusation
+
+[final]
+type = "accuse"
+intro = "The Greenwich inspector, a slow, careful man with a notebook, sat at Mrs Hallam's work-table and licked his pencil. \"Mr Holmes says you'll give me the whole of it, Doctor,\" said he, \"and the prisoner says nothing. Take your time. Begin at the beginning.\""
+good = "solved_telegraph"
+good_when = [ { when = "flag:saved", ending = "solved" } ]
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Mrs Tremlett, Mr Abney, Mr Gotobed, and Mr Lomax?"
+options = [
+  { id = "madman", label = "A madman nobody has named, who chose his victims out of the newspapers" },
+  { id = "coyle", label = "Roderick Coyle, the inquiry agent, whom Lestrade took on Lomax's stair", when = "met:coyle" },
+  { id = "marrable", label = "Mr Marrable, Sir Aubrey's solicitor, the temperance man of Gray's Inn", when = "met:marrable" },
+  { id = "aubrey", label = "Sir Aubrey Haverell, who stands to lose the estate in January", when = "met:aubrey" },
+  { id = "claimant", label = "The Claimant himself, who feared what his old witnesses might say", when = "clue:claimant_speech|met:claimant" },
+  { id = "dawe", label = "Mr Dawe, the Claimant's solicitor, whose costs hang on the verdict", when = "met:dawe" },
+  { id = "kitteridge", label = "Mr Kitteridge, the Committee's secretary, who keeps its books and post", when = "met:kitteridge" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why were they killed?"
+options = [
+  { id = "chance", label = "For no reason a sane man would know; they were chosen by chance" },
+  { id = "against", label = "To be rid of witnesses who had sworn the Claimant was Rupert Haverell", when = "clue:lestrade_theory|clue:dawe_charge" },
+  { id = "depositions", label = "So their depositions would stand, as a dead witness's evidence is read unchanged", when = "clue:saltmarsh_law|clue:marrable_law" },
+  { id = "bonds", label = "To hide a theft from the bond money, which they had somehow found out", when = "clue:kitteridge_committee|clue:bond" },
+  { id = "papers", label = "To rob them, though nothing was missing but some papers and a book", when = "clue:trunk|clue:pattern_book" },
+]
+
+[[final.questions]]
+id = "knew"
+prompt = "How did the murderer know which of the witnesses meant to take back their evidence?"
+options = [
+  { id = "all", label = "He did not know; he meant to kill every witness on the list in turn" },
+  { id = "letters", label = "They wrote of their doubts to the Hon. Secretary, who opened every letter", when = "clue:circular|clue:lizzie_letters|clue:hallam_letter" },
+  { id = "reports", label = "He read Coyle's reports, left lying on Mr Marrable's table at Gray's Inn", when = "clue:coyle_reports" },
+  { id = "followed", label = "He followed Coyle from door to door and saw whom he called upon", when = "met:coyle" },
+]
+
+[[final.questions]]
+id = "door"
+prompt = "How did he come to each of them without alarm?"
+options = [
+  { id = "stealth", label = "By stealth, at night, through a back window or an unbolted door" },
+  { id = "appointment", label = "By appointment, at an hour fixed in his own letter, and was let in", when = "clue:setoffs|clue:lizzie_letters|clue:hallam_letter" },
+  { id = "messenger", label = "As a messenger from Coyle, with word of Wednesday's meeting at Gray's Inn", when = "clue:coyle_note|clue:pocket_book" },
+  { id = "policeman", label = "Dressed as a policeman, come to warn them against the inquiry agent", when = "clue:lestrade_coyle" },
+]
+
+[[final.questions]]
+id = "nurse"
+prompt = "How did Mrs Tremlett die?"
+options = [
+  { id = "accident", label = "By accident, falling down her steep stair in the dark, as the jury found" },
+  { id = "thrown", label = "Thrown down her stair, with the rope untied to look like a fall", when = "clue:brine_rope" },
+  { id = "fright", label = "Of fright, at a second visit from the inquiry agent that same evening", when = "clue:coyle_reports|clue:pocket_book" },
+  { id = "despair", label = "By her own hand, ashamed of what she had sworn before the Examiner", when = "clue:lizzie_letters|clue:hallam_letter" },
+]
+
+[[final.questions]]
+id = "claimant"
+prompt = "Who is the Claimant?"
+options = [
+  { id = "rupert", label = "Rupert Haverell, come home from Natal, as his old witnesses swore he was" },
+  { id = "impostor", label = "Not Rupert: his ear, his hand, and the red of his tattoo say otherwise", when = "clue:ear_differs|clue:hand_differs|clue:zeke_red" },
+  { id = "hireling", label = "A Natal trooper whom Sir Aubrey paid to bring a weak claim and lose it", when = "met:aubrey" },
+  { id = "halfbrother", label = "Sir Lucas's son by a secret first marriage, with the better claim of the two", when = "met:aubrey|clue:holmes_claim" },
+]
+
+[[final.questions]]
+id = "memoir"
+prompt = "What had the murderer been to the old witnesses before this month?"
+options = [
+  { id = "stranger", label = "A stranger; not one of them had set eyes on him before that night" },
+  { id = "memoir", label = "The gentleman writing a book, to whom they told all they remembered", when = "clue:lizzie_letters|clue:percy_kitteridge|clue:hallam_memoir" },
+  { id = "clerk", label = "A clerk of the Examiner's, who had taken down their depositions in October", when = "clue:deposition" },
+  { id = "comrade", label = "A comrade from Natal, who had carried the wounded boy from the field", when = "clue:holmes_claim" },
+]
+
+[final.solution]
+who = "kitteridge"
+why = "depositions"
+knew = "letters"
+door = "appointment"
+nurse = "thrown"
+claimant = "impostor"
+memoir = "memoir"
+
+[[final.wrong]]
+answers = { who = "madman" }
+ending = "madman"
+
+[[final.wrong]]
+answers = { who = "coyle" }
+ending = "coyle_hanged"
+
+[[final.wrong]]
+answers = { who = "marrable" }
+ending = "marrable_taken"
+
+[[final.wrong]]
+answers = { who = "aubrey" }
+ending = "aubrey_taken"
+
+[[final.wrong]]
+answers = { who = "claimant" }
+ending = "claimant_taken"
+
+[[final.wrong]]
+answers = { who = "dawe" }
+ending = "dawe_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "The Secretary"
+text = """
+I gave it to the Greenwich inspector from the beginning, and Holmes sat by the fire with his eyes closed and corrected me twice; and when I had done, the inspector shut his notebook and looked at the little grey man by the door for a long time, as a man looks at something he has heard of and never expected to see.
+
+It was all as I had said. Jasper Kitteridge had found Noah Haskett, a trooper of the same Natal corps, who had shared a tent for a year with Rupert Haverell and heard every story he had to tell, and who was something like him in size and colour. Kitteridge had gone round the old people of Haverell with his notebook, writing his memoir of the lost heir, and taken down everything they could remember; and Haskett had learned it, and come home, and remembered it back to them, and they had wept and sworn. The bonds had sold by the thousand. Kitteridge held a written promise of a fifth of the estate.
+
+Then Sir Aubrey's agent had begun to show the old people what they had sworn to; and one by one they had done exactly what the Committee's circular told them to do. They had written to the Hon. Secretary. And the Hon. Secretary, who had asked Mr Saltmarsh a fortnight before what became of a deposition when the deponent died, had answered each of them with an appointment, and kept the copy in his book.
+
+They searched his lodging in Lamb's Conduit Street that night, and found in the grate the ashes of a great many papers, and under the hearthstone a bundle that he had not had the heart to burn: the boy's exercise books, a page of a tattooer's pattern book, and two glass negatives wrapped in a silk handkerchief.
+
+The Claimant broke down at the first examination, and wept, and swore that he had known nothing of it; and Kitteridge, who had said nothing to anybody since Greenwich, turned his head and said, in his mild, pleasant voice: "That is perfectly true. He knew nothing. He could never have kept it to himself." It was the only thing he ever said. Haskett got ten years for perjury, and Kitteridge was hanged at Newgate in the February. The Haverell Bonds were waste paper by Christmas, and I am afraid that a great many old ladies in their best bonnets never forgave Sherlock Holmes.
+
+Coyle was released the next morning, and came round to Baker Street to say, at great length and in very strong language, what he thought of Lestrade; and Lestrade, to his credit, came round the morning after and said it himself, more shortly.
+
+Mrs Hallam sent me, at Christmas, a card with a line written on it in a boy's hand, copied out from the flyleaf of a prayer book. I have it still. I have never shown it to anyone; and it is not mine to put in these pages.
+"""
+
+[endings.solved_telegraph]
+title = "By Wire"
+text = """
+Holmes heard me out without a word, and then he was on his feet and out of the door before I had well finished, and I ran after him. He wrote two telegrams in the post office in Southampton Row with a pencil that broke twice: one to the police station at Greenwich, and one to Lestrade.
+
+At twenty-five past nine that night two constables of the R Division stood behind the curtain of Mrs Hallam's parlour in Croom's Hill, with a sergeant in the kitchen; and at half past, when the soft knock came, and a little grey gentleman in spectacles came in out of the fog and took off his gloves and opened his bag, they took him with the thing in his hand.
+
+The rest is as I have told it: Jasper Kitteridge had made the Claimant out of a Natal trooper and the memories of old people, and when the old people began to doubt, and wrote to the Hon. Secretary as his own circular told them, he answered each with an appointment, and went himself. He said nothing at his trial but one sentence, when the Claimant wept in the dock and swore he had known nothing: "That is perfectly true. He could never have kept it to himself." He was hanged in the February, and the Haverell Bonds were waste paper by Christmas.
+
+Holmes said afterwards that he had never been so glad of the electric telegraph, and that he would not forgive himself for having needed it.
+"""
+
+[endings.wrong_tale]
+title = "Not the Whole of It"
+text = """
+I gave my account, and Holmes heard it with his eyes closed, and when I had done he opened them and shook his head very slightly.
+
+"Your man, perhaps, Watson," he said, "but not his story. A jury will be asked to hang a man on that, and it will not, because some part of it will not bear weight, and his counsel will find which." And so it fell out. The case went to pieces in the Old Bailey on its details, and the man walked out of the dock, and I have never been able to read the word acquitted since without seeing that mild grey face.
+"""
+
+[endings.madman]
+title = "The Maniac of the Fog"
+text = """
+The newspapers liked my madman very much, and so did Lestrade, for a madman cannot be found and need not be. The Fog Murders, as they were called, became a thing that mothers frightened children with.
+
+And in the January, at the trial of Haverell v. Haverell, the depositions of four dead old people were read to the jury as they stood, unshaken and unshakeable, and the jury found for the Claimant. Sherlock Holmes did not speak of the case again; but I saw him, once, take down the Bradshaw and look at the Greenwich page, and put it back without a word.
+"""
+
+[endings.coyle_hanged]
+title = "The Inquiry Agent"
+text = """
+Lestrade had his man, and I gave him the rest. Roderick Coyle was tried at the Old Bailey in January, and his own words in the Cross Keys ("the old ones are the hardest to shift") went round the court like a bell. He was hanged in February, swearing to the end that he had been bringing them over.
+
+At the Haverell trial the same month, the depositions of the dead were read to the jury as they stood, and the Claimant won his estate. Holmes would not speak of it; and once, months after, he said to me, out of nothing, "They were coming round, Watson. Every one of them. He told us so, and we hanged him for it."
+"""
+
+[endings.marrable_taken]
+title = "The Temperance Man"
+text = """
+Mr Marrable was arrested at Gray's Inn the next morning, very quiet and very precise, and asked only to be allowed to tell his class. He had his class meeting for Monday night, and fourteen witnesses to it, and Sir Aubrey and his clerk for Tuesday; and in a week the case against him had melted away like the fog.
+
+But the depositions of the dead stood, and were read at the Haverell trial in January, and the Claimant won. "We had the wrong side of the case, Watson," said Holmes, long afterwards. "From the very beginning, we had the wrong side."
+"""
+
+[endings.aubrey_taken]
+title = "The Man in Possession"
+text = """
+Sir Aubrey Haverell was arrested at his hotel, and the newspapers had a festival. But the porter at the Carlton and three gentlemen who had taken eighty pounds off him at whist swore to his Monday night, and Marrable to his Tuesday, and the charge was withdrawn in a fortnight, with apologies.
+
+In January the depositions of the four dead were read at the trial, and the Claimant, who had wept for them on every platform in London, won the estate their deaths had bought him. Holmes said nothing; and I believe it was the bitterest month of his life.
+"""
+
+[endings.claimant_taken]
+title = "The Claimant"
+text = """
+The Claimant was arrested in his hotel that night, and he wept, and swore he knew nothing of it, and Mr Dawe swore that he had not been out of his sight. Both, as it happened, were telling the truth. He had been on a platform at Islington on the Monday night before eight hundred people, and in Dawe's office all day on the Tuesday, and the charge fell to the ground at the first hearing.
+
+He lost his claim in the end, for other reasons. But the man who had made him, and killed for him, was never so much as questioned; and somewhere, I suppose, he is still keeping somebody's books.
+"""
+
+[endings.dawe_taken]
+title = "The Claimant's Attorney"
+text = """
+Mr Dawe was arrested, with some satisfaction on Lestrade's part, for nobody liked him. He was a stout man, fond of his flask, who had not walked up a flight of stairs without stopping for breath in ten years, and he had been at the Claimant's side all the Tuesday. The magistrate discharged him with a warning about the company he kept.
+
+The man we wanted was not in the dock, nor ever was; and the depositions of the dead were read at the Haverell trial in January as they stood.
+"""
+
+[endings.too_late]
+title = "Half Past Nine"
+text = """
+We came up Croom's Hill at a run, Holmes ahead of me, at twenty minutes to ten, and the door of the house with the lamp over its gate stood a little open on the fog.
+
+She was at the foot of her own stair, in the hall, and there was nothing whatever that I could do. The servant girl, who had been sent out to her sister's, came home at ten and found us there. Nobody had seen anyone come or go. On the work-table in the parlour lay an old prayer book, open, with the flyleaf torn out.
+
+Holmes stood in the parlour doorway for a long while without speaking. Then he said, very low, "We knew, Watson. We knew at half past eight." I have never heard him speak in that voice before or since.
+"""

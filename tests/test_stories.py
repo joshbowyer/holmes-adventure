@@ -432,6 +432,40 @@ class StoryTests(unittest.TestCase):
         g.handle("tell forrester it was 3 grains")
         self.assertIn("search_ok", g.state.flags)
 
+    def test_deadline_is_never_baked_in(self):
+        """A case with a deadline ([test.deadline]) must be winnable from its checkpoint
+        with time to spare, and a too-late route must go back to the checkpoint, not to
+        some point already too late (user, 2026-11-30: "how far back do you get sent?").
+        Spec: after (the walkthrough command that starts the clock), counter, arrive (the
+        room the right route reaches), spare (the counter there at least), late (commands
+        played instead, from the checkpoint, that must end in a bad ending)."""
+        for d in build.source_dirs():
+            data = build.load_source(d)
+            spec = data.get("test", {}).get("deadline")
+            if not spec:
+                continue
+            with self.subTest(case=data["case"]["id"]):
+                walk = data["test"]["walkthrough"]
+                cut = walk.index(spec["after"]) + 1
+                g = play(data, walk[:cut])
+                self.assertTrue(g.state.checkpoint, "the clock starts without a checkpoint")
+                start = dict(g.state.checkpoint["counters"])
+                # the right route, played on from the checkpoint, arrives in time
+                g = play(data, walk[:cut])
+                for line in walk[cut:]:
+                    g.handle(line)
+                    if g.state.room == spec["arrive"]:
+                        break
+                self.assertEqual(g.state.room, spec["arrive"], "the right route never arrives")
+                self.assertEqual(g.state.wrong, 0, "the right route is too late")
+                self.assertGreaterEqual(g.state.counters[spec["counter"]], spec["spare"],
+                                        "the right route arrives without time to spare")
+                # a late route goes back to the checkpoint, clock and all
+                g = play(data, walk[:cut] + spec["late"])
+                self.assertEqual(g.state.wrong, 1, "the late route did not end badly")
+                self.assertEqual(g.state.counters[spec["counter"]], start[spec["counter"]])
+                self.assertEqual(g.state.room, g.state.checkpoint["room"])
+
     def test_freed_witness_talks_however_told(self):
         """Once the setter lets the boy speak, talking to him or telling him so in any
         words that name the setter gets his account (user, 2026-11-30)."""

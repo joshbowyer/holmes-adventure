@@ -514,8 +514,13 @@ effects = ["clue:dawe_charge"]
 name = "Mr Kitteridge"
 aliases = ["kitteridge", "mr kitteridge", "jasper kitteridge", "little grey man", "grey man", "quiet gentleman"]
 location = "yard_waiting"
-description = "Mr Jasper Kitteridge: a little grey man of fifty in a decent black coat, steel spectacles, and grey kid gloves, with his hands folded on the handle of an umbrella and his eyes on the floor. He looked like a man who has been frightened all day and expects to be frightened all night."
-presence = "A little grey man in spectacles, Mr Kitteridge, sat at the end of the bench with his hands folded on his umbrella."
+description = "Mr Jasper Kitteridge: a little grey man of fifty in a decent black coat and steel spectacles."
+details = [
+  { when = "!flag:saved", text = "He wore grey kid gloves, and sat with his hands folded on the handle of an umbrella and his eyes on the floor, like a man who has been frightened all day and expects to be frightened all night." },
+]
+presence = [
+  { when = "at:yard_waiting", text = "A little grey man in spectacles, Mr Kitteridge, sat at the end of the bench with his hands folded on his umbrella." },
+]
 unknown_topic = '''"I'm afraid I couldn't say, sir," said Kitteridge, very low.'''
 unknown_show = '''Kitteridge peered at it through his spectacles, and shook his head. "I'm afraid not, sir."'''
 clue = "kitteridge_looks"
@@ -525,11 +530,13 @@ when = "at:yard_waiting"
 text = '''Mr Kitteridge rose and bowed. "I keep the Committee's books, sir, for Mr Haverell; I'm nobody. Mr Dawe will tell you all there is. Only, sir, if you would ask Mr Holmes to see that our poor old witnesses are looked after... I had a great regard for Mr Abney. I came with Mr Dawe because I could not sit still."'''
 
 [[characters.kitteridge.topics.committee]]
+when = "!flag:saved"
 aliases = ["the committee", "committee", "the committee's books", "books", "mr haverell", "haverell"]
 text = '''"The Haverell Committee, sir: the gentlemen who have taken up Mr Haverell's cause. We have rooms in Bloomsbury, where I keep the accounts, and see to the bonds, and the meetings, and the post. Dull work, sir, but somebody must do it."'''
 effects = ["clue:kitteridge_committee"]
 
 [[characters.kitteridge.topics.abney]]
+when = "!flag:saved"
 aliases = ["mr abney", "abney", "our poor old witnesses", "old witnesses", "witnesses", "the witnesses", "regard"]
 text = '''He took off his spectacles and polished them on a silk handkerchief, and put them on again. "A fine old scholar, sir. I sat with him a whole afternoon, last year, while he told me about the boy he taught. He made me see it, sir: the schoolroom, and the dog under the table. I hope they hang the man who did it."'''
 effects = ["clue:kitteridge_abney"]

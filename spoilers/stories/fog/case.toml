@@ -3,7 +3,6 @@ id = "fog"
 title = "The November Fog"
 year = 1885
 order = 190
-draft = true
 start = "sitting_room"
 coin_name = "sixpence"
 coin_plural = "sixpences"
@@ -23,12 +22,19 @@ parts = [
   { id = "shadwell", title = "Shadwell" },
   { id = "regent", title = "Regent Street" },
   { id = "night", title = "The Night" },
+  { id = "greenwich", title = "Greenwich" },
 ]
+wait_turns = 10
+wait_text = "We waited, and the minutes went by."
+
+[case.counters]
+left = 60
 
 [case.travel]
-from = ["baker_street", "lawrence_street", "embankment", "shadwell_high", "stairs", "regent_street", "cab_rank", "yard_street", "gray_square", "kbw", "hall_street", "bedford_place", "ropemaker_court"]
+from = ["baker_street", "lawrence_street", "embankment", "shadwell_high", "stairs", "regent_street", "cab_rank", "yard_street", "gray_square", "kbw", "hall_street", "bedford_place", "ropemaker_court", "croom_hill", "hammersmith"]
 not_here = "There was no cab to be had indoors. We must go out into the street first."
 text = "We took a hansom to {name}."
+effects = ["add:left:-15"]
 
 [case.travel.places.baker_street]
 name = "Baker Street"
@@ -305,9 +311,9 @@ walkthrough = [
   "examine painted board",
   "go west",
   "examine framed paper",
-  "talk to percy",
-  "ask percy about the post",
-  "ask percy about mr kitteridge",
+  "talk to ernie",
+  "ask ernie about the post",
+  "ask ernie about mr kitteridge",
   "go west",
   "examine framed card",
   "examine coat-stand",
@@ -320,4 +326,40 @@ walkthrough = [
   "examine copying book",
   "go east",
   "hold copying book to looking-glass",
+  # ==== PART FIVE: Greenwich, against the clock
+  "go out",
+  "cab to london bridge",
+  "take train",
+  "go west",
+  "go south",
+  "go west",
+  "talk to mrs hallam",
+  "ask hallam about my letter",
+  "ask hallam about rupert",
+  "wait",
+  "examine life-preserver",
+  "examine kitteridge",
+  "talk to mrs hallam",
+  "ask hallam about the memoir gentleman",
+  "talk to holmes",
+  # ==== the accusation
+  "accuse",
+  "kitteridge",
+  "depositions would stand",
+  "hon secretary",
+  "by appointment",
+  "rope untied",
+  "not rupert",
+  "writing a book",
+  "y",
 ]
+wrong_path = [
+  "accuse", "madman", "chosen by chance", "did not know", "stealth", "jury found", "come home", "stranger", "y", "",
+]
+
+[test.deadline]
+after = "hold copying book to looking-glass"
+counter = "left"
+arrive = "hallam_parlour"
+spare = 8
+late = ["go out", "cab to greenwich", ""]

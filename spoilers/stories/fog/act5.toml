@@ -1,0 +1,398 @@
+# ====================================================================================
+# PART FIVE: GREENWICH (the deadline)
+#
+# The clock: counter `left`, the minutes until half past nine, set to 60 when the
+# set-offs are read (8:30) and the checkpoint taken. Every timed command costs a minute;
+# every cab ride costs fifteen more, and its place may add or give back time. At 0 she
+# is dead: ending too_late, then restore to the checkpoint.
+#
+#   Right route: out, CAB TO LONDON BRIDGE (-13 net), TAKE THE TRAIN while 35 or more are
+#   left (the 8:55, in at 9:11: left = 19), walk west and south (two streets, 3 minutes
+#   each) and in: about 11 left. Spare actions at London Bridge: about 10.
+#   Wrong: CAB TO GREENWICH (an hour and ten in the fog); the 9:10 train (in at 9:26);
+#   Hammersmith (the other side of London).
+# ====================================================================================
+
+[verbs]
+board = ["board", "catch"]
+
+[case.travel.places.london_bridge]
+name = "London Bridge"
+aliases = ["london bridge", "london bridge station", "the station", "station", "south eastern", "the train", "train"]
+when = "clue:setoffs"
+text = "We tore through the fog down to the City and over the river, Holmes calling the minutes to the driver through the trap, and the driver swearing at his horse and every other horse in London."
+effects = ["add:left:3"]
+
+[case.travel.places.croom_hill]
+name = "Greenwich"
+aliases = ["greenwich", "croom's hill", "crooms hill", "mrs hallam's", "hallam's", "mrs hallam"]
+when = "clue:setoffs"
+text = "It was six miles to Greenwich by the road, through the Borough and the Old Kent Road and over Blackheath, and the fog lay thicker at every mile. We walked half of it at the horse's head, with a lamp."
+effects = ["add:left:-55"]
+
+[case.travel.places.hammersmith]
+name = "Hammersmith"
+aliases = ["hammersmith", "orchard's", "jethro orchard", "orchard", "the groom", "the old groom"]
+when = "clue:setoffs"
+text = "We drove west, out along the Strand and Piccadilly and the Kensington road to Hammersmith, with London Bridge and Greenwich falling away behind us at every turn of the wheels."
+effects = ["add:left:-25"]
+
+# ---------------------------------------------------------------- rooms
+
+[rooms.london_bridge]
+name = "London Bridge Station"
+aliases = ["london bridge station", "london bridge", "station", "platform"]
+description = """
+The South Eastern platforms at London Bridge, roaring and smoky under the gas, with the fog drifting in at the ends. At the Greenwich platform a short train stood with its doors open and its engine breathing steam, and a porter going along it shouting "Deptford, Greenwich!" Over the platform hung a great clock.
+"""
+[rooms.london_bridge.exits]
+out = { blocked = "There was no time to go anywhere but on, by train or by cab.", aliases = ["street"] }
+
+[rooms.greenwich_station]
+name = "Greenwich Station"
+aliases = ["greenwich station", "station"]
+description = """
+Greenwich station: a little platform in the fog, and a yard beyond it as empty of cabs as a churchyard; every fly in Greenwich was out. The town lay to the west.
+"""
+[rooms.greenwich_station.exits]
+west = { to = "church_street", aliases = ["town", "greenwich", "church street"] }
+
+[rooms.church_street]
+name = "Church Street, Greenwich"
+aliases = ["church street", "greenwich"]
+description = """
+Greenwich town in the fog: Church Street, under the black bulk of St Alfege's, where we ran past shuttered shops with our feet ringing on the wet stones. Croom's Hill went up steeply to the south, along the wall of the Park. The station was to the east.
+"""
+on_enter = [ { effects = ["add:left:-2"] } ]
+[rooms.church_street.exits]
+south = { to = "croom_hill", aliases = ["croom's hill", "crooms hill", "hill", "up"] }
+east = { to = "greenwich_station", aliases = ["station"] }
+
+[rooms.croom_hill]
+name = "Croom's Hill"
+aliases = ["croom's hill", "crooms hill", "hill"]
+description = """
+Croom's Hill: a steep old road climbing beside the high wall of Greenwich Park, with tall old houses on the other side, set back behind railings and little gardens. A lamp burned over the gate of one of them, and a light showed behind the blind of its front parlour. The house was to the west, and the hill went down to the town to the north.
+"""
+on_enter = [ { effects = ["add:left:-2"] } ]
+[rooms.croom_hill.exits]
+west = { to = "hallam_parlour", aliases = ["house", "gate", "mrs hallam's", "in"] }
+in = { to = "hallam_parlour", aliases = ["house"] }
+north = { to = "church_street", aliases = ["town", "down"] }
+down = { to = "church_street", aliases = ["town"] }
+
+[rooms.hallam_parlour]
+name = "Mrs Hallam's Parlour"
+aliases = ["parlour", "mrs hallam's parlour"]
+description = """
+A small, warm, old-fashioned front parlour with a fire, a work-table, a cottage piano with a hymn-book open on it, and heavy curtains across a deep window. The hall door was to the east.
+"""
+on_enter = [
+  { once = true, when = "!flag:saved", text = """
+A small, fair, brisk woman of thirty or so opened the door to us herself, with a lamp in her hand, and looked from Holmes to me in astonishment.
+
+"Mrs Hallam?" said Holmes. "My name is Sherlock Holmes. You are expecting a caller at half past nine, from the Haverell Committee. Forgive me: you have been told to tell nobody. I am not anybody. I have come to ask you to let him in, exactly as you meant to, and to let Dr Watson and me stand behind your curtain while you do it."
+
+She went white, and then, which I have always honoured her for, she put down her lamp and asked no questions at all. "Come in," she said. "The servant is out; he asked me to send her out. Behind the curtain, then. And for God's sake tell me why, Mr Holmes, while we wait."
+""" },
+]
+[rooms.hallam_parlour.exits]
+east = { to = "croom_hill", aliases = ["hall door", "door", "out", "street"] }
+out = { to = "croom_hill", aliases = ["hall door", "street"] }
+
+[rooms.hammersmith]
+name = "Hammersmith"
+aliases = ["hammersmith", "orchard's cottage"]
+description = """
+A row of small cottages by the river at Hammersmith, and in the kitchen of one of them an old man in a smock asleep in his chair by the fire, with his son's children asleep upstairs. Nobody here was expecting anybody. Greenwich was on the other side of London.
+"""
+
+# ---------------------------------------------------------------- items
+
+[items.lb_train]
+name = "train"
+aliases = ["greenwich train", "short train", "doors", "engine", "carriage"]
+location = "london_bridge"
+scenery = true
+description = "The Greenwich train: four little carriages and a tank engine, its doors open, its guard with his flag."
+
+[items.lb_clock]
+name = "clock"
+aliases = ["great clock", "station clock"]
+location = "london_bridge"
+scenery = true
+description = "The station clock, which told me what I did not want to know. (STATUS gives the time left.)"
+
+[items.lb_porter]
+name = "porter"
+aliases = ["porter going along it"]
+location = "london_bridge"
+scenery = true
+description = "A porter in a velveteen waistcoat, shouting the stations."
+
+[items.church]
+name = "St Alfege's"
+aliases = ["st alfege's", "church", "shops", "stones"]
+location = "church_street"
+scenery = true
+description = "The black bulk of St Alfege's church, with the fog round its steeple."
+
+[items.park_wall]
+name = "Park wall"
+aliases = ["wall", "park", "greenwich park", "houses", "railings", "gardens"]
+location = "croom_hill"
+scenery = true
+description = "The high old brick wall of Greenwich Park, dripping, and opposite it the tall houses of Croom's Hill behind their railings."
+
+[items.lit_house]
+name = "house"
+aliases = ["gate", "lamp", "blind", "light"]
+location = "croom_hill"
+scenery = true
+description = "A narrow old house with a lamp over its gate and a light behind the blind of the front parlour: Mrs Hallam's."
+
+[items.piano]
+name = "cottage piano"
+aliases = ["piano", "hymn-book", "hymn book"]
+location = "hallam_parlour"
+scenery = true
+description = "A cottage piano with a hymn-book open on it at 'Abide with Me'."
+
+[items.curtains]
+name = "curtains"
+aliases = ["curtain", "heavy curtains", "deep window", "window"]
+location = "hallam_parlour"
+scenery = true
+description = "Heavy red curtains across a deep bay window: room enough behind them for two men to stand."
+
+[items.work_table]
+name = "work-table"
+aliases = ["work table", "fire", "table", "prayer book", "prayer-book"]
+location = "hallam_parlour"
+scenery = true
+description = "A little work-table by the fire, with her sewing, and an old worn prayer book lying open on it, with something written on the flyleaf in a boy's hand that she had covered with her hand as we came in."
+
+[items.life_preserver]
+name = "life-preserver"
+aliases = ["life preserver", "club", "weapon", "whalebone"]
+location = "nowhere"
+description = "A life-preserver: a short whalebone stick with a knob of lead at the end, sewn up in black leather, the sort a timid man carries against footpads. There was a stain on the leather near the knob that was not wet from the fog."
+clue = "weapon"
+
+# ---------------------------------------------------------------- the deadline and the capture
+
+[[case.every_turn]]
+effects = ["add:left:-1"]
+
+
+[[case.every_turn]]
+when = ["at:hallam_parlour", "lt:left:3", "!flag:saved", "clue:setoffs"]
+once = true
+text = """
+At half past nine by the clock on her mantel there was a knock at the door: very soft.
+
+Mrs Hallam went to it with her lamp, steadily. We heard her open it, and a quiet, pleasant voice, and the door shut; and she came back into the parlour, and behind her, taking off his round hat and his grey gloves, came Mr Jasper Kitteridge. He wiped his spectacles, which the fog had clouded, and put them on again, and set his little black bag on the chair by the door.
+
+"It is very good of you to see me, Mrs Hallam," he said, "and to send your girl out. These are delicate matters. You wrote that you were in some difficulty about your evidence?"
+
+"About the prayer book," she said. Her voice did not shake. "He could not tell me what he wrote in it."
+
+"Ah," said Mr Kitteridge, gently. "Let us look at it together." And as she turned to the work-table he took something out of his bag.
+
+Holmes was out from behind the curtain before I had seen him move. There was a short struggle, very quiet, and a thing fell on the carpet with a dull sound; and Holmes had him by both wrists, and the little man's spectacles had fallen off, and without them his face was not mild at all.
+
+"Good evening, Mr Kitteridge," said Holmes, breathing hard. "You were expected."
+
+Mrs Hallam sat down, very suddenly, on the piano stool. I picked up the thing on the carpet. Holmes sent me running for the constable at the foot of the hill; and the little man stood between us after, handcuffed, and said not one word, not then, nor ever after, except once.
+"""
+effects = ["set:saved", "clue:seized", "move:kitteridge:hallam_parlour", "give:life_preserver"]
+
+[[case.every_turn]]
+when = ["clue:setoffs", "!flag:saved", "lt:left:1"]
+text = "Somewhere in the fog a church clock struck the half hour after nine."
+effects = ["ending:too_late", "restore"]
+
+[[case.status]]
+when = ["clue:setoffs", "!flag:saved"]
+text = "[Mrs Hallam's caller is due at half past nine: {left} minutes from now.]"
+
+# ---------------------------------------------------------------- actions
+
+[[actions]]
+id = "train_855"
+verb = ["take", "board", "use"]
+target = "lb_train"
+when = "ge:left:35"
+text = "We were in the 8:55 as the guard blew his whistle, and out of London Bridge in a cloud of steam. Holmes sat with his watch in his hand the whole way, and did not look out of the window once. At eleven minutes past nine we were in Greenwich, and running."
+effects = ["setn:left:20", "goto:greenwich_station"]
+
+[[actions]]
+id = "train_910"
+verb = ["take", "board", "use"]
+target = "lb_train"
+when = "ge:left:20"
+text = "The 8:55 was gone; we saw its red lamp go into the fog as we came up the steps. We waited for the 9:10 with Holmes walking up and down the platform like a caged thing, and it was six-and-twenty minutes past nine when we got down at Greenwich."
+effects = ["setn:left:5", "goto:greenwich_station"]
+
+[[actions]]
+id = "train_late"
+verb = ["take", "board", "use"]
+target = "lb_train"
+text = "There was no train now that could bring us to Greenwich before half past nine, and we knew it; but we took the next, because there was nothing else to do."
+effects = ["setn:left:0"]
+
+# ---------------------------------------------------------------- people
+
+[[characters.holmes.greeting]]
+when = ["clue:setoffs", "!flag:saved"]
+text = '''"Well, Watson?" said Holmes. "He will be at her door at half past nine. You have his Bradshaw, and London is between us and Greenwich. Every minute you stand here is a minute. Which way?"'''
+
+[[characters.holmes.greeting]]
+when = "flag:saved"
+text = '''"Well, Watson," said Holmes, and he sat down suddenly in Mrs Hallam's chair. "It was nearer than I like. Now put it together, all of it, for the inspector who is coming up the hill, and for Lestrade in the morning; for this one will say nothing, and a jury will want it all. ACCUSE, Watson, when you are ready."'''
+
+[characters.hallam]
+name = "Mrs Hallam"
+aliases = ["hallam", "mrs hallam", "prudence hallam", "mrs prudence hallam", "miss ince", "fair woman", "brisk woman"]
+location = "hallam_parlour"
+confidant = true
+description = "Mrs Prudence Hallam: small, fair, brisk, and pale, a widow of thirty-two in grey, with a steady blue eye and the hands of a woman who does things."
+presence = "Mrs Hallam stood by the fire."
+unknown_topic = '''"I don't know, Doctor," said Mrs Hallam.'''
+unknown_show = '''Mrs Hallam looked at it, and at me. "I don't understand."'''
+
+[[characters.hallam.greeting]]
+when = "!flag:saved"
+text = '''"Ask me what you like, Doctor, in a whisper, while we wait. About my letter; about Rupert. Only quickly."'''
+
+[[characters.hallam.greeting]]
+when = "flag:saved"
+text = '''She was quite steady now, and very white. "I knew him," she said. "When his spectacles fell, I knew him. Ask me, Doctor. Ask me about the memoir gentleman."'''
+
+[[characters.hallam.topics.letter]]
+aliases = ["my letter", "letter", "the letter", "your letter", "the committee", "the reply", "the answer"]
+text = '''"I wrote to the Committee's Secretary on Saturday, as their paper told us to, if we were in any doubt. Mr Coyle said I should be fair, and tell them first. I said I could not swear any more that he was Rupert, and why. The answer came on Monday: the Secretary would call tonight at half past nine, and I was to tell nobody, and send my girl out, for the sake of my own reputation. I thought it very considerate."'''
+effects = ["clue:hallam_letter"]
+
+[[characters.hallam.topics.rupert]]
+aliases = ["rupert", "the claimant", "claimant", "the prayer book", "prayer book", "why"]
+text = '''"Rupert and I were children together at Haverell. When he ran away, in 1870, he left my prayer book on my pew with a line written in it, that I have never shown anyone in fifteen years. I told the gentleman who was writing the book about him everything else, every game and every quarrel; never that. And when I asked the Claimant, last month, what he wrote in my prayer book, he laughed and said he had written his name. He had not, Doctor. I couldn't sleep after that."'''
+effects = ["clue:hallam_doubt"]
+
+[[characters.hallam.topics.memoir]]
+aliases = ["the memoir gentleman", "memoir gentleman", "memoir", "the book", "book", "the gentleman writing the book", "knew him"]
+when = "flag:saved"
+text = '''"In the spring of last year a gentleman came to see me, who said he was writing a memoir of poor Rupert, lost in Africa, for his family. A little grey gentleman with spectacles. He sat in this room for two whole afternoons, and I told him everything I remembered: every game, every quarrel, every word. And six months later the Claimant came, and remembered it all back to me, and I wept, and swore. Mr Kitteridge was that gentleman, Doctor. When his spectacles fell I knew him."'''
+effects = ["clue:hallam_memoir"]
+
+[[characters.kitteridge.greeting]]
+when = "flag:saved"
+text = '''Kitteridge looked at me through his spectacles, which Holmes had picked up and put back on his nose for him, with something like courtesy; and said nothing at all.'''
+
+[[characters.kitteridge.presence]]
+when = "flag:saved"
+text = "Mr Kitteridge stood between two constables by the door, handcuffed, without his gloves."
+
+[[characters.kitteridge.on_examine]]
+when = "flag:saved"
+effects = ["clue:kitteridge_hand"]
+
+[[characters.kitteridge.topics.committee]]
+when = "flag:saved"
+text = '''He looked at me through his spectacles and said nothing at all.'''
+
+[[characters.kitteridge.topics.abney]]
+when = "flag:saved"
+text = '''He looked at me through his spectacles and said nothing at all.'''
+
+[[characters.kitteridge.topics.correspondence]]
+when = "flag:saved"
+text = '''He looked at me through his spectacles and said nothing at all.'''
+
+[[characters.kitteridge.details]]
+when = "flag:saved"
+text = "He stood between two constables without his gloves. His hands were small and white and very clean, but for the side of the right middle finger, which was stained deep blue-black with ink, as a clerk's is who writes all day."
+
+[characters.orchard]
+name = "Orchard"
+aliases = ["orchard", "jethro orchard", "old man", "groom"]
+location = "hammersmith"
+description = "Jethro Orchard, once head groom at Haverell: an old man in a smock, asleep by his fire, safe as a church."
+presence = "Old Orchard slept in his chair by the fire."
+unknown_topic = '''Old Orchard only snored.'''
+unknown_show = '''Old Orchard slept on.'''
+
+[[characters.orchard.greeting]]
+text = '''The old man woke, and blinked, and said that nobody had been near him all day but the coal man, and that the Claimant was no more Master Rupert than he was, and went to sleep again.'''
+
+# ---------------------------------------------------------------- clues
+
+[clues.seized]
+part = "greenwich"
+text = "At half past nine Kitteridge came to Mrs Hallam's door, was let in, asked about her difficulty, and, as she turned to the work-table, took something from his black bag. Holmes seized him."
+
+[clues.weapon]
+part = "greenwich"
+text = "From Kitteridge's bag: a life-preserver, whalebone and lead in black leather, stained near the knob."
+
+[clues.kitteridge_hand]
+part = "greenwich"
+text = "Kitteridge, without his gloves: the side of his right middle finger stained deep blue-black with ink."
+
+[clues.hallam_letter]
+part = "greenwich"
+text = "Mrs Hallam wrote on Saturday to the Committee's Secretary, as their circular said, that she could no longer swear he was Rupert (Coyle told her to be fair and tell them first). The answer, Monday: the Secretary would call tonight at half past nine; tell nobody; send the servant out."
+
+[clues.hallam_doubt]
+part = "greenwich"
+text = "Mrs Hallam: when Rupert ran away in 1870 he wrote a line in her prayer book that she never told anyone, not even the man writing the book about him. Asked last month, the Claimant said he had written his name. He had not."
+
+[clues.hallam_memoir]
+part = "greenwich"
+text = "Mrs Hallam: in the spring of 1884 a little grey gentleman with spectacles, writing 'a memoir of poor Rupert', spent two afternoons hearing everything she remembered of the boy; six months later the Claimant remembered it all back to her. That gentleman was Kitteridge."
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "dash"
+when = "clue:setoffs"
+done = "visited:hallam_parlour"
+texts = [
+  "\"He is going by train, Watson, and he has shown us which. A cab will not do it in this fog; a train might.\"",
+]
+[[hints.parts]]
+done = "visited:hallam_parlour"
+text = "Go OUT to the street, CAB TO LONDON BRIDGE, TAKE THE TRAIN at once, then go WEST to Church Street, SOUTH up Croom's Hill, and IN to Mrs Hallam's."
+
+[[hints]]
+id = "wait"
+when = ["visited:hallam_parlour", "clue:setoffs"]
+done = "flag:saved"
+texts = [ "\"Stay in the parlour, Watson, and WAIT. He will come to us.\"" ]
+
+[[hints]]
+id = "hallam"
+when = "visited:hallam_parlour"
+done = ["clue:hallam_letter", "clue:hallam_doubt", "clue:hallam_memoir|!flag:saved"]
+texts = [ "\"Mrs Hallam knows more than she has said, Watson.\"" ]
+[[hints.parts]]
+done = "clue:hallam_letter"
+text = "TALK TO MRS HALLAM and ASK HER ABOUT MY LETTER."
+[[hints.parts]]
+done = "clue:hallam_doubt"
+text = "Ask Mrs Hallam ABOUT RUPERT."
+[[hints.parts]]
+done = "clue:hallam_memoir|!flag:saved"
+text = "After he is taken, ask Mrs Hallam ABOUT THE MEMOIR GENTLEMAN."
+
+[[hints]]
+id = "seized"
+when = "flag:saved"
+done = ["clue:weapon", "clue:kitteridge_hand"]
+texts = [ "\"Look at what he brought, Watson, and at his hands.\"" ]
+[[hints.parts]]
+done = "clue:weapon"
+text = "EXAMINE THE LIFE-PRESERVER."
+[[hints.parts]]
+done = "clue:kitteridge_hand"
+text = "EXAMINE KITTERIDGE."
