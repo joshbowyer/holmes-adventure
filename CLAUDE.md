@@ -153,7 +153,11 @@ must never learn it outside the game.
   reasonably hold must be an answer choice** (user, 2026-11-30: the Mint had no choice
   for the motive the sergeant's own story suggests). A case with nothing left to unlock should
   let the police answer any name or exhibit with one neutral "put your whole case to
-  me" (ACCUSE), the same for everyone so it is no tell.
+  me" (ACCUSE), the same for everyone so it is no tell. **A not-yet reply must not
+  sound final or wider than its topic** (user, 2026-11-30: the Mint constable's "I'll
+  not tattle about my sergeant's friends" read as "I won't discuss the sergeant", so
+  the player never asked about the sergeant): refuse only the gated thing, and point to
+  what the person will talk about.
   **Hint coins are only coppers, sixpences or shillings** (user,
   2026-11-29), by the setting's wealth: coppers where the case is poor (sewers, docks,
   yards, a lighthouse, a village, a remote station), sixpences for middling places, and
