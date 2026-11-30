@@ -659,15 +659,6 @@ class Game:
         if not topic:
             self.fail("Ask about what? (For example: ASK MRS HUDSON ABOUT THE CAKE.)", "system")
             return
-        if not who and len(self._people_here()) > 1:
-            # nobody named and several here: the one of them who knows the topic, or
-            # else the last one spoken to
-            knows = [p for p in self._people_here()
-                     if self._topic_key(self.story.characters[p], topic) is not None]
-            last = getattr(self, "last_person", None)
-            pick = knows[0] if len(knows) == 1 else last if last in self._people_here() else None
-            if pick:
-                who = self.story.characters[pick]["name"].lower()
         tid = self._person(who, "ask")
         if tid is None:
             return

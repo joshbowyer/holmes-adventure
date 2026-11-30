@@ -350,8 +350,9 @@ class StoryTests(unittest.TestCase):
         g.state.room = "footplate"                       # two people here
         g.handle("ask tidcombe what he found")          # a name, then the topic, no "about"
         self.assertIn("clue:fireman_story", ["clue:" + c for c in g.state.clues])
-        g.handle("ask about the stop")                  # only one of them knows it
-        self.assertIn("driver_story", g.state.clues)
+        g.handle("ask about the stop")                  # nobody named, two here: ask whom?
+        self.assertTrue(g.failed)
+        self.assertNotIn("driver_story", g.state.clues)
         g.handle("ask tidcombe")                         # a name and no topic
         self.assertTrue(g.failed)
 
