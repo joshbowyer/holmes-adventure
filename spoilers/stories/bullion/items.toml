@@ -238,6 +238,13 @@ scenery = true
 clue = "seal_broken"
 description = "The van's off-side door, opposite the platform door. The bank's lead seal on its handle had been snapped through and hung by its wire; the door itself had been locked again, with a railway square key, from outside. The platform-side seal was whole."
 
+[items.platform_door]
+name = "platform door"
+aliases = ["near-side door", "near side door", "platform-side door", "platform seal"]
+location = "bullion_van"
+scenery = true
+description = "The van's door on the platform side, by which the messenger and Mowbray's constable had come in. The bank's lead seal on its handle had been cut through only at Bath, by the messenger himself, before Mowbray's eyes; until then it was whole, as the guard found it at every stop."
+
 [items.boxes]
 name = "iron-bound boxes"
 aliases = ["boxes", "box", "chains", "rings", "padlocks", "padlock"]

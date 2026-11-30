@@ -229,7 +229,7 @@ text = "In the brake van, TALK TO THE PALE CLERK and ASK CROWE ABOUT THE BOXES."
 [[hints]]
 id = "van"
 done = ["clue:seal_broken", "clue:boxes", "clue:cigar_band"]
-texts = [ "\"The van itself, Watson. Both its doors.\"" ]
+texts = [ "\"The van itself, Watson: its doors, its boxes and its floor.\"" ]
 
 [[hints.parts]]
 done = "clue:seal_broken"

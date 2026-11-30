@@ -58,7 +58,16 @@ when = "open:sample_case"
 text = '''"Mr Lowe's case is open, Doctor. Look at it."'''
 
 [[characters.mowbray.topics.luggage]]
-text = '''"Turn out a gentleman's luggage? Whose, Doctor? Show me who was where in that carriage going through the tunnel, and who could get along the footboard to the van, and I'll open whatever you like."'''
+when = ["!clue:door6|!clue:footboard_marks", "!open:sample_case"]
+text = '''"Turn out a gentleman's luggage? Not yet. Show me first which way the thief went to the van, Doctor: out of which compartment, and along what. I want to see the marks."'''
+
+[[characters.mowbray.topics.luggage]]
+when = ["!clue:celia_admits", "!open:sample_case"]
+text = '''"Turn out a gentleman's luggage? Not yet. There's young Mr Ferrier, who says himself he sat alone in the smoking compartment next the van. Until I know whether he's lying, I'll not open another man's case."'''
+
+[[characters.mowbray.topics.luggage]]
+when = ["!clue:dibden_story|!clue:harland_story", "!open:sample_case"]
+text = '''"Turn out a gentleman's luggage? Not yet. I want to know who sat in the compartments nearest the smoking one, and what they heard."'''
 
 [[characters.mowbray.shows.cigar_band]]
 when = ["clue:door6", "clue:footboard_marks", "clue:dibden_story", "clue:harland_story", "clue:celia_admits", "!open:sample_case"]
@@ -66,7 +75,19 @@ text = '''I showed him the cigar band from the van floor, black with the same so
 effects = ["open:sample_case", "clue:search_ok"]
 
 [[characters.mowbray.shows.cigar_band]]
-text = '''Mowbray turned the band over. "A cigar band. Half the gentlemen on this train smoke. Whose, Doctor?"'''
+when = ["!clue:door6|!clue:footboard_marks", "!open:sample_case"]
+text = '''Mowbray turned the band over. "A cigar band. Half the gentlemen on this train smoke. Show me first which way the thief went to the van, Doctor: out of which compartment, and along what. I want to see the marks."'''
+
+[[characters.mowbray.shows.cigar_band]]
+when = ["!clue:celia_admits", "!open:sample_case"]
+text = '''Mowbray turned the band over. "A cigar band. Half the gentlemen on this train smoke. There's young Mr Ferrier, who says himself he sat alone in the smoking compartment next the van. Until I know whether he's lying, I'll not open another man's case."'''
+
+[[characters.mowbray.shows.cigar_band]]
+when = ["!clue:dibden_story|!clue:harland_story", "!open:sample_case"]
+text = '''Mowbray turned the band over. "A cigar band. Half the gentlemen on this train smoke. I want to know who sat in the compartments nearest the smoking one, and what they heard."'''
+
+[[characters.mowbray.shows.cigar_band]]
+text = '''Mowbray turned the band over. "The cigar band. I've seen it, Doctor."'''
 
 # ================================================================ the station
 
