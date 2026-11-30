@@ -458,6 +458,8 @@ class Game:
         own = " ".join([t["name"], t.get("description", "")]
                        + [d.get("text", "") for d in t.get("details", [])]).lower()
         head = words[-1]
+        if head.isdigit():
+            return False                     # a number in a range ("1 to 12") it describes
         stem = head[:-2] if head.endswith("es") else head[:-1] if head.endswith("s") else head
         if re.search(r"(?<![\w-])" + re.escape(stem) + r"(e?s)?(?![\w-])", own):
             return False

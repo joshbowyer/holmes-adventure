@@ -126,7 +126,7 @@ description = "A little fountain tinkling into a marble basin, with goldfish in 
 
 [items.alcoves]
 name = "alcoves"
-aliases = ["couches", "couch", "curtains", "brass numbers", "numbers", "hooks"]
+aliases = ["couches", "couch", "curtains", "brass numbers", "numbers", "hooks", "alcove", "no 1", "alcove 1", "alcove no 1", "number 1", "couch 1", "no 2", "alcove 2", "alcove no 2", "number 2", "couch 2", "no 4", "alcove 4", "alcove no 4", "number 4", "couch 4", "no 5", "alcove 5", "alcove no 5", "number 5", "couch 5", "no 6", "alcove 6", "alcove no 6", "number 6", "couch 6", "no 7", "alcove 7", "alcove no 7", "number 7", "couch 7", "no 9", "alcove 9", "alcove no 9", "number 9", "couch 9", "no 10", "alcove 10", "alcove no 10", "number 10", "couch 10", "no 11", "alcove 11", "alcove no 11", "number 11", "couch 11", "no 12", "alcove 12", "alcove no 12", "number 12", "couch 12"]
 location = "cooling"
 scenery = true
 description = "A ring of curtained alcoves, each with a couch, a little table, a hook at the couch's head for the bather's brass check, and its number in brass over the arch: 1 to 12 below, and 13 to 24 in the gallery. On each couch the attendant lays three towels for the night, folded."
@@ -140,14 +140,14 @@ description = "The gentlemen of the night, in their bath sheets, for Lanner had 
 
 [items.couch3]
 name = "No. 3"
-aliases = ["couch of no 3", "no 3", "couch 3", "number 3", "sir hugo's couch"]
+aliases = ["couch of no 3", "no 3", "couch 3", "number 3", "alcove 3", "alcove no 3", "alcove of no 3", "sir hugo's couch"]
 location = "cooling"
 scenery = true
 description = "Sir Hugo's alcove: his clothes still folded on the couch as he had left them, a gold-topped cane in the corner, and Holmes at the foot of it, looking at nothing."
 
 [items.couch8]
 name = "No. 8"
-aliases = ["couch of no 8", "no 8", "couch 8", "number 8", "curtain of no 8"]
+aliases = ["couch of no 8", "no 8", "couch 8", "number 8", "alcove 8", "alcove no 8", "alcove of no 8", "curtain of no 8"]
 location = "cooling"
 scenery = true
 container = true
@@ -177,7 +177,7 @@ description = "A little iron door in the wall by the stair, lettered LINEN. Behi
 
 [items.gallery_alcoves]
 name = "alcoves"
-aliases = ["empty alcoves", "couches", "couch", "curtains", "no 23", "rail"]
+aliases = ["empty alcoves", "couches", "couch", "curtains", "rail", "alcove", "no 13", "alcove 13", "alcove no 13", "number 13", "couch 13", "no 14", "alcove 14", "alcove no 14", "number 14", "couch 14", "no 15", "alcove 15", "alcove no 15", "number 15", "couch 15", "no 16", "alcove 16", "alcove no 16", "number 16", "couch 16", "no 17", "alcove 17", "alcove no 17", "number 17", "couch 17", "no 18", "alcove 18", "alcove no 18", "number 18", "couch 18", "no 21", "alcove 21", "alcove no 21", "number 21", "couch 21", "no 22", "alcove 22", "alcove no 22", "number 22", "couch 22", "no 23", "alcove 23", "alcove no 23", "number 23", "couch 23", "no 24", "alcove 24", "alcove no 24", "number 24", "couch 24"]
 location = "gallery"
 scenery = true
 container = true
@@ -194,7 +194,7 @@ take_text = "I took the shilling."
 
 [items.couch19]
 name = "No. 19"
-aliases = ["alcove of no 19", "no 19", "couch 19", "number 19", "hook", "brass hook", "pettifer's couch"]
+aliases = ["alcove of no 19", "no 19", "couch 19", "alcove 19", "alcove no 19", "number 19", "hook", "brass hook", "pettifer's couch"]
 location = "gallery"
 scenery = true
 container = true
@@ -210,7 +210,7 @@ description = "A brass check the size of a florin, stamped STAMBOUL BATHS and 19
 
 [items.couch20]
 name = "No. 20"
-aliases = ["alcove of no 20", "no 20", "couch 20", "number 20", "pryor's couch"]
+aliases = ["alcove of no 20", "no 20", "couch 20", "alcove 20", "alcove no 20", "number 20", "pryor's couch"]
 location = "gallery"
 scenery = true
 description = "Mr Pryor's alcove, next to Mr Pettifer's: a couch neatly made, a pair of worn boots under it, and a tin trunk with a planter's name painted on it, which a man does not bring to a bath for one night."
