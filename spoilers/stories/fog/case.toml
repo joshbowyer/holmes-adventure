@@ -1,0 +1,126 @@
+[case]
+id = "fog"
+title = "The November Fog"
+year = 1885
+order = 190
+draft = true
+start = "sitting_room"
+coin_name = "sixpence"
+coin_plural = "sixpences"
+hint_intro = "I gave Holmes a sixpence. He spun it on the nearest flat surface, watched it fall, and put it away."
+hint_none = "\"You have seen all there is to see for the present, Watson,\" said Holmes. \"Now think.\""
+hint_broke = "I had no sixpence about me. \"Then find one, Watson,\" said Holmes. \"London is paved with them, for those who look down.\""
+intro = """
+It was on the morning of Tuesday, the seventeenth of November, 1885, that the fog came down upon London in earnest: a thick, yellow, greasy fog that lay against the windows of our sitting room in Baker Street like wet wool, so that we breakfasted by gaslight at nine o'clock. Holmes had not finished his egg when there was a step upon the stair, and Inspector Lestrade came in, with the fog on his coat and a look on his face that I had learned to know.
+
+"I'm sorry to come at this hour, Mr Holmes," said he. "But there's an old gentleman dead in Chelsea, and I've kept his room as it was, for I know your ways. If you'll come, I'd be glad of it."
+
+I did not know then that it was the beginning of the longest day of my life.
+"""
+intro_note = "[This is a long case, in parts, across London. From the street you may CAB TO any place you have heard of (or GO TO it); MAP lists them. NOTEBOOK shows your notes by part. Sixpences found while exploring buy hints from Holmes with HINT.]"
+parts = [
+  { id = "chelsea", title = "Chelsea" },
+]
+
+[case.travel]
+from = ["baker_street", "lawrence_street", "embankment"]
+not_here = "There was no cab to be had indoors. We must go out into the street first."
+text = "We took a hansom to {name}."
+
+[case.travel.places.baker_street]
+name = "Baker Street"
+aliases = ["baker street", "home", "221b", "our rooms", "rooms", "our lodgings"]
+text = "We took a hansom back through the fog to Baker Street, the horse walking with its nose almost upon the kerb."
+
+[case.travel.places.lawrence_street]
+name = "Chelsea"
+aliases = ["chelsea", "lawrence street", "9 lawrence street", "no 9 lawrence street", "abney's lodging", "abney's"]
+when = "clue:lestrade_case"
+text = "We drove down to Chelsea through the fog, at a walk for most of the way: down Sloane Street, along the King's Road, where the shop lamps hung in the murk like oranges, and so into Lawrence Street."
+
+[test]
+walkthrough = [
+  # ---- Baker Street
+  "talk to holmes",
+  "talk to lestrade",
+  "ask lestrade about the murder",
+  "examine breakfast table",
+  "take newspaper",
+  "examine newspaper",
+  "examine coal-scuttle",
+  "take sixpence",
+  "go down",
+  "cab to chelsea",
+  # ---- Lawrence Street
+  "examine street lamp",
+  "talk to constable",
+  "ask lugg about last night",
+  "go in",
+  "examine hat-pegs",
+  "go up",
+  # ---- Abney's room
+  "talk to holmes",
+  "talk to lestrade",
+  "ask lestrade about the inquiry agent",
+  "ask holmes about the haverell claim",
+  "examine body",
+  "examine small table",
+  "examine bureau",
+  "take diary",
+  "examine diary",
+  "take deposition",
+  "examine deposition",
+  "examine mantel",
+  "take card",
+  "examine card",
+  "take cutting",
+  "examine cutting",
+  "examine grate",
+  "go north",
+  # ---- bedroom
+  "examine trunk",
+  "take exercise book",
+  "examine exercise book",
+  "go south",
+  "go up",
+  # ---- attic
+  "talk to cosgrove",
+  "ask cosgrove about last night",
+  "examine jar",
+  "take sixpence",
+  "go down",
+  "go down",
+  "go down",
+  # ---- kitchen
+  "talk to mrs grimwade",
+  "ask grimwade about last night",
+  "ask grimwade about the big gentleman",
+  "ask grimwade about mr abney",
+  "talk to dorcas",
+  "ask dorcas about this morning",
+  "ask dorcas about the letter",
+  "examine dresser",
+  "take sixpence",
+  "go up",
+  "go out",
+  # ---- Cross Keys
+  "go east",
+  "talk to bulpitt",
+  "ask bulpitt about the big chap",
+  "talk to wilf",
+  "ask wilf about the gentleman",
+  "examine settle",
+  "take sixpence",
+  "go west",
+  # ---- Embankment and the shelter
+  "go south",
+  "examine albert bridge",
+  "go in",
+  "talk to tasker",
+  "ask tasker about the little gent",
+  "go out",
+  "go north",
+  "go in",
+  "go up",
+  "tell holmes gotobed",
+]

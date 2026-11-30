@@ -1,0 +1,205 @@
+# The November Fog (1885): story bible (PRIVATE)
+
+The long London case (user's idea, 2026-11-30). A series of killings across London;
+Holmes and Watson one step behind until the last act, when they must get ahead.
+Built act by act; `case.draft = true` until the last act is written.
+
+## The truth
+
+**The claim.** Rupert Haverell, elder son of Sir Lucas Haverell, Bt., of Haverell Court,
+Shropshire, born 1853, quarrelled with his father at seventeen (1870), ran away to sea
+from London, and after years at the Cape joined a Natal volunteer corps. He was reported
+killed at Isandlwana, 22 January 1879; the bodies there were past knowing. Sir Lucas
+died in 1880 and the title and estate went to the younger son, **Sir Aubrey Haverell**.
+
+In the spring of 1884 a man came home from Natal saying he was Rupert: wounded in the
+rout, carried off by a Zulu family, years wandering. The press calls him **the Natal
+Claimant**. He is an impostor: **Noah Haskett**, a trooper of the same corps who shared
+a tent with Rupert for a year and heard all his stories. He sued Sir Aubrey in
+ejectment (*Haverell v. Haverell*, Queen's Bench Division); trial fixed for the
+Hilary sittings, January 1886. He is financed by "Haverell Bonds" sold to the public
+(£100 bonds repayable at £1,000 when he comes into the estate), run from the
+**Claim Committee's rooms** in Bloomsbury.
+
+**The killer: Mr Jasper Kitteridge**, the Claimant's secretary: small, mild, spectacled,
+a teetotaller, formerly a clerk in the Natal commissariat. He found Haskett, built the
+claim, coached him, and holds bonds and a written promise of a fifth of the estate.
+Haskett knows nothing of the murders.
+
+**How the claim was made.** In 1884 Kitteridge, posing as the writer of a memoir of the
+lost heir, interviewed the people who had known Rupert as a boy and wrote down every
+memory they gave him. Haskett learned them. When he then "remembered" those same things
+to the same people, they wept and swore he was Rupert. Five of them, all old or about to
+go abroad, were examined before an Examiner of the High Court in October 1885 under
+Order XXXVII, so that their evidence would be kept if they died before the trial.
+
+**The lynchpin mechanism (fair-play law).** A deposition taken before an Examiner under
+Order XXXVII may be read at the trial *if the deponent is dead* (or too ill to attend).
+A living witness must come to the trial and may there withdraw or be broken down. So a
+witness who means to recant is worth more to the Claimant dead: his sworn deposition
+stands and cannot be cross-examined further. Everybody assumes the killer must be on
+Sir Aubrey's side, since every victim is a Claimant witness. The truth is the opposite.
+
+**Why they wavered.** Sir Aubrey's solicitor, Mr Henry Marrable (Gray's Inn), hired a
+private inquiry agent, **Mr Roderick Coyle**, to break the Claimant's witnesses. Coyle
+visited each and showed them reasons for doubt. Each came to see that the Claimant's
+"memories" were only what they had told "the memoir gentleman". Each wrote, as they had
+been told to write with any difficulty, to *the Secretary, the Haverell Claim
+Committee*. Kitteridge opens every letter. He answered each in the Claimant's name: "Mr
+Haverell's secretary will call upon you on ___ at ___ to hear your difficulty." He kept
+press copies in the Committee's **letter-copying book**; after each murder he cut the
+copy out, but the damp tissue printed a faint mirror **set-off** of each copy on the
+facing leaf. Those set-offs are the lynchpin (Act 4).
+
+**The Wednesday meeting.** Coyle arranged for the wavering witnesses to come to
+Marrable's chambers at Gray's Inn on **Wednesday 18 November at eleven** to swear
+affidavits withdrawing their evidence. One witness's letter told Kitteridge of it. He
+must silence all who will go, before Wednesday at eleven.
+
+## The five deponents
+
+| # | Who | Where | Evidence sworn | Doubt | Fate |
+|---|---|---|---|---|---|
+| 1 | Mrs Bathsheba Tremlett, 79, Rupert's nurse | Bermondsey, Neckinger | the mark behind his left ear; nursery memories | his nursery memories were her own words to the memoir gentleman | pushed down her stair, Fri 6 Nov, ~9 pm; inquest: accident |
+| 2 | Mr Gilbert Abney, 71, Rupert's tutor 1864-70 | Chelsea, 9 Lawrence Street | lessons and school memories; handwriting "matured" | Coyle showed him the Claimant's letters; Abney compared them with Rupert's exercise books (kept) and with his own words to the memoir gentleman | struck down in his sitting room, Mon 16 Nov, ~9:10 pm (ACT 1) |
+| 3 | Zachary Gotobed, 74, tattooer | Shadwell, High Street | tattooed Rupert's anchor and "R.H." in 1870; knew his own work | his pattern book: 1870 he used blue-black only; the Claimant's anchor has red, which he took up only in 1878 | strangled in his shop, Tue 17 Nov, ~12:40 pm (ACT 2) |
+| 4 | Mr Ralph Lomax, photographic artist | Regent Street | took Rupert's portrait at 16 (1869); swore the likeness | measured the ears in his 1869 negative against the Claimant's portrait: the ear never changes; it does not match | struck down in his dark room, Tue 17 Nov, ~5:40 pm (ACT 3) |
+| 5 | Mrs Prudence Hallam (née Ince), 32, the vicar's daughter at Haverell, Rupert's sweetheart | Greenwich, Croom's Hill | knew him by the things they said in 1870 | he could not tell her what he wrote in her prayer book; she had told the memoir gentleman everything else | appointment with "the secretary" Tue 17 Nov at 9 pm (ACT 5: to be saved) |
+
+A sixth witness for Wednesday, **Jethro Orchard**, Haverell's old groom (Hammersmith),
+was never examined (not a deponent) and cannot write: he wrote no letter, so Kitteridge
+knows nothing of his doubts. He is the wrong answer in Act 5.
+
+## Misdirection (a twist case; recorded in spoilers/twists.md)
+
+- Acts 1-3 point at **Coyle**: tall, caped ulster, his card at each victim's house, seen
+  at each before the murder, arrested on Lomax's stair in Act 3.
+- Acts 3-4 point at **Marrable**, Sir Aubrey's solicitor: spectacles and a teetotaller
+  (Methodist), as the witnesses saw the visitor; his client Sir Aubrey has the motive.
+- **Sir Aubrey**: motive (the estate), out alone on the nights.
+- **Haskett, the Claimant**: an impostor who might fear exposure, but he spoke at public
+  meetings on each night (alibi), and the victims were his own witnesses.
+- **Mr Barnabas Dawe**, the Claimant's solicitor: spectacles, desperate (costs on
+  speculation), but drinks hard.
+- **Kitteridge**: mild, frightened, small; he begs Lestrade for protection for "our
+  poor witnesses" in Act 3. Spectacles; teetotal; but nobody counts the secretary.
+
+Narrowing, in stages:
+1. The visitor came by appointment and was let in by the victim (each act).
+2. A small man, spectacled, who would not drink (Acts 1-3 witnesses): Coyle is tall and
+   drinks; but Coyle is still caught on Lomax's stair.
+3. The Claimant is on a platform at each hour (Act 4 alibi); Dawe drinks (Act 4).
+4. Marrable fits the look; Sir Aubrey's side has the motive... until Order XXXVII and
+   the recantation letters turn the motive round (Act 4): the deaths help the Claim.
+5. Who could know which witnesses wavered? Only whoever reads the Committee's letters.
+   The copying-book set-offs (Act 4, gated) name the secretary's calls on each victim
+   at the hour of each death, and the next: Mrs Hallam, Greenwich, nine o'clock.
+
+## Acts
+
+| Act | Part title | Place | Time | Rooms |
+|---|---|---|---|---|
+| 1 | Chelsea | Abney's lodging, 9 Lawrence Street | Tue 17 Nov, morning | ~9 + Baker Street hub |
+| 2 | Shadwell | Gotobed's shop, High Street, river stairs, Thames Police | early afternoon, hours after | ~11 |
+| 3 | Regent Street | Lomax's studio (minutes after; Coyle on the stair); side trip to Bermondsey (the nurse) | 5:50 pm on | ~12 |
+| 4 | Bloomsbury | Scotland Yard, the Committee rooms, a public meeting, Gray's Inn, the Temple | evening | ~12 |
+| 5 | Greenwich | Croom's Hill; the deadline | to 9 pm | ~10 |
+
+Hub: 221B sitting room and Baker Street (cab). Scotland Yard joins in Act 3.
+
+### Act 1: Chelsea (written)
+
+Tuesday 17 November 1885, a yellow fog. Lestrade calls at Baker Street at breakfast:
+an old gentleman, Mr Gilbert Abney, struck down last night in his lodging in Chelsea; a
+caller at nine, never seen. Lestrade has kept the room as it was for Holmes.
+
+Truth of the night: Kitteridge's letter (in the Claimant's name) fixed nine o'clock.
+Abney told his landlady he would let his caller in himself and she might go down. At
+9:00 a knock; Abney went down; a soft voice; up they went. Abney poured two glasses of
+sherry; the caller did not touch his. Abney gave him his fair-copy grievance; the
+caller struck him on the left temple with a life-preserver (a short whalebone club with
+a leaded head) as he bent to the bureau, took his own letter from the bureau, and took
+the bundle of exercise books Abney had named in his letter (the tape cut; one book, a
+Latin prose book of 1869, had slid down behind the trunk and was missed). He left at
+about 9:30, wiped his spectacles under the lamp opposite, walked to the Embankment, and
+was taken up by a cab near the Albert Bridge at about 9:45. Offered a pull at the
+cabman's flask against the fog, he said he had signed the pledge. He was set down at
+the corner of Southampton Row (Bloomsbury).
+
+**Act 1 must show no sign that Abney was wavering** (that would point at the Claimant's
+side at once). Kitteridge tore out the diary page for 12-15 November, which held Abney's
+doubts, and left the next page, which names the Wednesday meeting at Marrable's (it
+points at Sir Aubrey's side). The taken exercise books are ambiguous: a hand that
+matches would help the Claimant, one that does not would hurt him; the left-behind Latin
+book lets the player settle it in Act 4. The pointer to Gotobed comes from the landlady
+(Abney went to Shadwell on Saturday to see the old tattooer "who swore in the great case
+too"). The Monday letter's W.C. postmark fits Coyle's Gray's Inn card as well as the
+Committee in Bloomsbury; Southampton Row fits both too.
+
+Finds and testimony (as written; this supersedes the draft list below where they differ):
+- body, two glasses, bureau (searched neatly; cash box untouched, eleven pounds),
+  deposition copy (Order XXXVII seed: "under an Order of the Court, the witness being of
+  the age of seventy-one years"), diary (a page to half a week; the page for Thu 12 to
+  Sun 15 torn out; Mon 16: "A caller at nine."; Wed 18: "Gray's Inn, Mr Marrable's,
+  at eleven. Mr C. to call for me at ten."), Coyle's card (4 Field Court, Gray's Inn,
+  W.C.), the Tremlett cutting ("She too!"), the trunk (tape cut, a bundle gone), the
+  Latin prose book behind it.
+- No burnt draft in Act 1.
+
+Draft list:
+- **The body** (as found): struck on the left temple from the right and behind, by a
+  short heavy instrument: a life-preserver. Seated at the bureau, leaning to it.
+- **Two glasses**: his own drunk; the other full, untouched.
+- **The bureau**: pigeon-holes searched by someone who put things back neatly; the
+  pigeon-hole labelled "Haverell" empty but for the deposition copy. **The deposition
+  copy** (Order XXXVII heading: "the witness being of the age of seventy-one years").
+  **His diary**: Sat 14: "Wrote to the Committee. I cannot let it stand." Sat 14
+  afternoon: "To Shadwell: old Gotobed, who pricked the boy's anchor. He too is uneasy
+  about it, & will come on Wednesday." Mon 16: "A caller at nine, from Bloomsbury, in
+  answer." Wed 18: "11. Gray's Inn, Mr Marrable's. Mr Coyle to call for me at 10."
+- **The grate**: a half-burnt draft of his letter: "...cannot in conscience let my
+  deposition stand... the very things I told your memoir gentleman a year ago, and
+  nothing that I did not..." (addressee burnt off).
+- **The mantel**: Coyle's card: "Mr R. Coyle, Private Inquiries, 4 Field Court, Gray's
+  Inn." **A cutting** from the South London Press (inquest, Mrs Bathsheba Tremlett,
+  Neckinger, accidental death, fall on her stair) with "She too!" in pencil.
+- **Bedroom**: the trunk, the cut tape, the gap; behind the trunk the **Latin prose
+  book** (Rupert's hand, 1869): takeable, for Act 4 comparison.
+- **Mrs Ada Grimwade**, landlady: Abney told her a caller at nine, and that he would
+  let him in himself; she heard the knock and the soft voice; heard the street door at
+  half past nine. A big gentleman with a cape (Coyle) called on Friday and on Sunday;
+  Mr Abney was upset after Friday.
+- **Dorcas**, the servant girl: found him at seven. She took in a letter for Mr Abney
+  by the first post on Monday, in a clerk's round hand, with a W.C. postmark; he read it
+  and put it in the bureau. It is gone.
+- **Mr Lucian Cosgrove**, painter, attic: at about half past nine he opened his window
+  for air and saw a man come out under the lamp opposite: not tall; a round hat; he
+  stopped under the lamp and took off his spectacles and wiped them; walked off toward
+  the river.
+- **The Cross Keys**: the landlord, Mr Bulpitt: the big man with the cape (Coyle) asked
+  for Abney's door on Friday and drank two whiskies; at about a quarter to nine on
+  Monday a quiet gentleman asked the potman the way to No. 9 and would take nothing.
+  Potman (Wilf) noticed his spectacles were fogged.
+- **Cabmen's shelter**, Chelsea Embankment: cabman Joe Tasker: at about a quarter to
+  ten, a fare near the Albert Bridge, a small gentleman in spectacles; offered a pull at
+  his flask, refused: "signed the pledge"; set down at the corner of Southampton Row.
+- **PC Lugg** at the door.
+- **Lestrade**: theory: a robbery by someone who knew the old man had money (Abney's
+  cash box untouched? No: Lestrade's theory is Coyle, "a disreputable inquiry agent,
+  who bullied him twice": he means to find Coyle).
+
+Act 1 ends: Holmes asks where the man will go next. TELL HOLMES GOTOBED (or SHADWELL,
+THE TATTOOER...). Holmes: Shadwell opens; Lestrade goes to find Coyle.
+
+## Coinage
+
+Sixpences (middling London; the case ranges from Chelsea lodgings to the docks to
+Greenwich). About four per act.
+
+## Accusation (to be written with Act 5)
+
+Planned questions: who; why kill the Claimant's own witnesses (Order XXXVII);
+how he knew they wavered (he reads the Committee's letters); how he came in (by
+appointment, in the Claimant's name); Mrs Tremlett (no accident); Coyle's part (he
+broke the witnesses, killed nobody); the Claimant (Haskett, an impostor who knows
+nothing of the murders). No followup this time.

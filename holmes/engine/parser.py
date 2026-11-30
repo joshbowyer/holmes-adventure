@@ -64,6 +64,8 @@ BUILTIN_VERBS = {
     "train": ["train", "carriage", "compartments"],
     "place": ["place"],
     "unplace": ["unplace"],
+    "cab": ["cab", "hail", "drive", "ride", "hansom"],
+    "map": ["map", "destinations", "london"],
     "again": ["again", "g"],
 }
 
@@ -89,6 +91,14 @@ PHRASES = [
     ("walk to", "go"),
     ("go into", "go"),
     ("go through", "go"),
+    ("return to", "go"),
+    ("take a cab", "cab"),
+    ("take cab", "cab"),
+    ("take a hansom", "cab"),
+    ("take hansom", "cab"),
+    ("get a cab", "cab"),
+    ("go by cab", "cab"),
+    ("drive to", "cab"),
 ]
 
 ARTICLES = {"the", "a", "an", "some", "my", "his", "her", "its", "this", "that", "their"}

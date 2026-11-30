@@ -22,6 +22,8 @@ Effects are strings too:
   open:ITEM  close:ITEM  goto:ROOM  look
   add:COUNTER:N      add N (may be negative) to a counter
   setn:COUNTER:N     set a counter to N
+  ending:ID          play a bad ending met in play (counted as a wrong conclusion); the
+                     effects after it set the case back so the player can try again
 """
 
 from __future__ import annotations
@@ -33,7 +35,7 @@ COND_ARITY = {"flag": 1, "has": 1, "at": 1, "visited": 1, "met": 1, "clue": 1, "
               "lt": 2, "ge": 2, "eq": 2}
 EFFECT_ARITY = {
     "set": 1, "unset": 1, "clue": 1, "move": 2, "give": 1, "remove": 1,
-    "open": 1, "close": 1, "goto": 1, "look": 0, "add": 2, "setn": 2,
+    "open": 1, "close": 1, "goto": 1, "look": 0, "add": 2, "setn": 2, "ending": 1,
 }
 
 

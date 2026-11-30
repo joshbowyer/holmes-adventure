@@ -38,6 +38,7 @@ def validate(data: dict) -> list[str]:
         errs.append(f"id {d!r} is used by more than one room/item/character")
 
     clue_from_decoding: set[str] = set()
+    gotos_from_travel: list[str] = []
     conds: list[tuple[str, object]] = []
     effects: list[tuple[str, object]] = []
     counters = case.get("counters", {})
@@ -115,6 +116,9 @@ def validate(data: dict) -> list[str]:
         if ch.get("location", "nowhere") not in set(rooms) | {"nowhere"}:
             errs.append(f"character {cid}: unknown location {ch.get('location')!r}")
         conds.append((f"character {cid}.visible_when", ch.get("visible_when")))
+        if isinstance(ch.get("presence"), list):
+            for i, v in enumerate(ch["presence"]):
+                conds.append((f"character {cid} presence[{i}]", v.get("when")))
         for i, det in enumerate(ch.get("details", [])):
             conds.append((f"character {cid} details[{i}]", det.get("when")))
         events(f"character {cid}.on_examine", ch.get("on_examine"))
@@ -163,9 +167,36 @@ def validate(data: dict) -> list[str]:
             conds.append((f"hint {hid}.parts[{j}].done", part.get("done")))
         conds.append((f"hint {hid}.done", h.get("done")))
 
+    # long cases: parts of the notebook, and cab travel
+    part_ids = [p.get("id") for p in case.get("parts", [])]
+    if len(set(part_ids)) != len(part_ids) or not all(part_ids):
+        errs.append("case.parts: each part needs a distinct id")
+    for p in case.get("parts", []):
+        if not p.get("title"):
+            errs.append(f"case.parts: part {p.get('id')!r} has no title")
+    for cid, c in clues.items():
+        if "part" in c and c["part"] not in part_ids:
+            errs.append(f"clue {cid}: unknown part {c['part']!r}")
+    tr = case.get("travel")
+    if tr:
+        for r in tr.get("from", []):
+            if r not in rooms:
+                errs.append(f"case.travel.from: unknown room {r!r}")
+        effects.append(("case.travel.effects", tr.get("effects")))
+        for rid, p in tr.get("places", {}).items():
+            if rid not in rooms:
+                errs.append(f"case.travel.places: unknown room {rid!r}")
+            if not p.get("name"):
+                errs.append(f"case.travel.places.{rid}: no name")
+            conds.append((f"case.travel.places.{rid}.when", p.get("when")))
+            effects.append((f"case.travel.places.{rid}.effects", p.get("effects")))
+            gotos_from_travel.append(rid)
+
     # final puzzle
     final = data.get("final")
-    if not final:
+    if not final and case.get("draft"):
+        pass                                 # a case still being written, not shipped
+    elif not final:
         errs.append("final: missing")
     elif final.get("type", "accuse") in ("accuse", "timeline", "seating", "morse", "cylinder",
                                          "shadows", "cipher", "compartments"):
@@ -444,7 +475,7 @@ def validate(data: dict) -> list[str]:
     clues_given = {it["clue"] for it in items.values() if "clue" in it}
     clues_given |= {ch["clue"] for ch in chars.values() if "clue" in ch}
     clues_given |= clue_from_decoding
-    gotos: list[str] = []
+    gotos: list[str] = list(gotos_from_travel)
     for where, effs in effects:
         for e in as_list(effs):
             neg, kind, args = split_term(e)
@@ -472,6 +503,8 @@ def validate(data: dict) -> list[str]:
                     errs.append(f"{where}: unknown room {args[0]!r}")
             elif kind in ("add", "setn"):
                 counter_ref(where, e, args)
+            elif kind == "ending" and args[0] not in endings:
+                errs.append(f"{where}: unknown ending {args[0]!r}")
 
     # conditions: syntax and references
     for where, cond in conds:

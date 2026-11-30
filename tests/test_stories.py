@@ -67,6 +67,11 @@ def _mentioned(phrase, text):
     return re.search(r"(?<![\w'])" + re.escape(phrase) + r"(s|es)?(?![\w])", _norm(text)) is not None
 
 
+def presence_text(ch):
+    p = ch.get("presence", "")
+    return " ".join(v.get("text", "") for v in p) if isinstance(p, list) else p
+
+
 def unshown_changes(data):
     """Things done out of the player's sight that change another room (a door opened,
     a locker unlocked by someone else's order) must change that room's text too: each
@@ -147,7 +152,7 @@ def signpost_problems(data, commands):
     game = Game(story, console, autosave=False)
     people = list(story.characters)
     said = {c: " ".join([story.characters[c].get("description", ""),
-                         story.characters[c].get("presence", "")]) for c in people}
+                         presence_text(story.characters[c])]) for c in people}
     mark = len(console.output)
     game.enter(game.state.room)
     room_text = "".join(console.output[mark:])
@@ -190,7 +195,7 @@ def unnamed_scenery(data):
     rooms, items, people = data["rooms"], data["items"], data.get("characters", {})
 
     def text_of(o):
-        return " ".join([o.get("description", ""), o.get("presence", "")]
+        return " ".join([o.get("description", ""), presence_text(o)]
                         + [d["text"] for d in o.get("details", [])])
     out = []
     for iid, it in items.items():
@@ -284,6 +289,8 @@ class StoryTests(unittest.TestCase):
         have not yet found are not offered, so the right answer needs the evidence."""
         for d in build.source_dirs():
             data = build.load_source(d)
+            if "final" not in data and data["case"].get("draft"):
+                continue                     # a long case still being written
             with self.subTest(case=data["case"]["id"]):
                 final = data["final"]
                 self.assertFalse(final.get("when"), "accusation is gated")
@@ -306,8 +313,8 @@ class StoryTests(unittest.TestCase):
             return " ".join(re.sub(r"[^\w\s']", " ", t.lower()).split())
         for d in build.source_dirs():
             data = build.load_source(d)
-            spec = data["final"].get("cylinder")
-            if data["final"].get("type") != "cylinder":
+            spec = data.get("final", {}).get("cylinder")
+            if data.get("final", {}).get("type") != "cylinder":
                 continue
             with self.subTest(case=data["case"]["id"]):
                 parts = {p["id"]: p for c in spec["cylinders"].values() for p in c["parts"]}
@@ -431,14 +438,23 @@ class StoryTests(unittest.TestCase):
                 self.assertEqual(validate(data), [], "validation errors (run python -m holmes.build)")
 
                 shipped = build.DATA_DIR / f"{cid}.case"
-                self.assertTrue(shipped.exists(), "not built")
-                expected = {k: v for k, v in data.items() if k != "test"}
-                self.assertEqual(codec.decode(shipped.read_text(encoding="utf-8")), expected,
-                                 "shipped data is stale (run python -m holmes.build)")
+                draft = data["case"].get("draft")
+                if draft:
+                    self.assertFalse(shipped.exists(), "a draft case is shipped")
+                else:
+                    self.assertTrue(shipped.exists(), "not built")
+                    expected = {k: v for k, v in data.items() if k != "test"}
+                    self.assertEqual(codec.decode(shipped.read_text(encoding="utf-8")), expected,
+                                     "shipped data is stale (run python -m holmes.build)")
 
                 tests = data.get("test", {})
                 self.assertIn("walkthrough", tests, "no walkthrough")
                 g = play(data, tests["walkthrough"])
+                if draft:
+                    # written so far: every clue must be findable along the way
+                    missing = sorted(set(data["clues"]) - set(g.state.clues))
+                    self.assertEqual(missing, [], "walkthrough leaves clues unfound")
+                    continue
                 self.assertTrue(g.state.solved, "walkthrough does not solve the case")
                 self.assertEqual(g.state.wrong, 0)
                 missing = sorted(set(data["clues"]) - set(g.state.clues))

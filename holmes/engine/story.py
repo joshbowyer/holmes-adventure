@@ -10,9 +10,10 @@ Story data shape (authored as TOML, shipped encoded as JSON):
               visible_when, aliases, text}}, dark_when, dark_text, on_enter[]
               (an exit with `blocked` and no `to` is a way that is always barred)
   items.ID    name, aliases, location, description, details[], scenery, portable, listed,
-              container, openable, open, coin, visible_when, clue, on_examine[], take_text,
+              container, surface (its contents are "on" it), openable, open, coin, visible_when, clue, on_examine[], take_text,
               cant_take, open_text, on_take
-  characters.ID  name, aliases, location, description, details[], presence, clue,
+  characters.ID  name, aliases, location, description, details[], presence (a string,
+              or [{when, text}] for someone who goes about with the player), clue,
               on_examine[], greeting[], topics{key: [variant]}, shows{item: [variant]},
               unknown_topic, unknown_show, confidant (sees withheld evidence)
   items.withhold  Watson won't SHOW it to anyone but a confidant, unless that show has

@@ -7,6 +7,9 @@ a big case can be split into rooms.toml, people.toml, ...), validates it, drops 
 private [test] section, and writes holmes/data/<id>.case. Needs Python 3.11+ (tomllib);
 the game itself does not.
 
+A case with `draft = true` under [case] is validated but not shipped, so a long case
+can be built and tested a part at a time before it appears in the menu.
+
 Output names ids and counts only, never story text.
 """
 
@@ -65,6 +68,13 @@ def build() -> int:
                 print(f"  - {e}")
             continue
         shipped = {k: v for k, v in data.items() if k != "test"}
+        if data.get("case", {}).get("draft"):
+            # still being written: checked, but not shipped to the menu
+            (DATA_DIR / f"{cid}.case").unlink(missing_ok=True)
+            print(f"draft {cid}: {len(data.get('rooms', {}))} rooms, "
+                  f"{len(data.get('characters', {}))} people, {len(data.get('clues', {}))} clues "
+                  "(not shipped)")
+            continue
         (DATA_DIR / f"{cid}.case").write_text(codec.encode(shipped), encoding="utf-8", newline="\n")
         print(f"built {cid}: {len(data.get('rooms', {}))} rooms, {len(data.get('items', {}))} items, "
               f"{len(data.get('characters', {}))} people, {len(data.get('clues', {}))} clues")

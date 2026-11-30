@@ -29,7 +29,7 @@ HELP = """\
 | People:         TALK TO <person>, ASK <person> ABOUT <subject>,
 |                 SHOW <thing> TO <person>,
 |                 TELL <person> <what you have worked out>
-| Thinking:       NOTEBOOK (your clues), HINT (costs a {coin}),
+| Thinking:       NOTEBOOK (your clues{parts}), HINT (costs a {coin}),
 |                 ACCUSE (when you are ready to name the truth)
 | Other:          SAVE, QUIT (back to the menu; progress is kept),
 |                 AGAIN (G) repeats your last command"""
@@ -42,7 +42,10 @@ UNTIMED = {"notebook", "hint", "help", "save", "quit", "inventory", "exits", "ac
            "seating", "seat", "unseat",
            "tapes", "tape", "decode", "attribute", "codebook",
            "cylinders", "play", "source", "plates", "date",
-           "problems", "problem", "keys", "train", "place", "unplace"}
+           "problems", "problem", "keys", "train", "place", "unplace", "map"}
+
+CAB_WORDS = {"cab", "hansom", "growler", "four-wheeler", "a", "the", "to", "back", "by",
+             "in", "please", "us", "me"}
 
 # Typed alone (spaces and case ignored), grants one hint coin. Not listed in HELP.
 CHEAT_WORD = "persianslipper"
@@ -300,6 +303,14 @@ class Game:
                 st.counters[args[0]] = st.counters.get(args[0], 0) + int(args[1])
             elif kind == "setn":
                 st.counters[args[0]] = int(args[1])
+            elif kind == "ending":
+                # a bad ending met in play (too late, the wrong place): shown in full and
+                # counted like a wrong accusation; the effects after it set the case back
+                self.show_ending(args[0])
+                st.wrong += 1
+                self.note(f"[That was not how it ended. Wrong conclusions so far: {st.wrong}. "
+                          "The case is still open.]")
+                self.io.read("Press Enter to take up the case again. ")
             else:
                 raise ValueError(f"unknown effect {eff!r}")
 
@@ -354,9 +365,17 @@ class Game:
         for c in here:
             if story.is_character(c):
                 ch = story.characters[c]
-                self.say(ch.get("presence") or f"{ch['name']} is here.", "person")
+                self.say(self.presence(ch) or f"{ch['name']} is here.", "person")
         self.show_exits()
         self.show_status()
+
+    def presence(self, ch: dict) -> str:
+        """A person's line in a room: a string, or [{when, text}] for someone who goes
+        about with the player (the first that holds)."""
+        p = ch.get("presence")
+        if isinstance(p, list):
+            return next((v["text"] for v in p if check(self.state, v.get("when"))), "")
+        return p or ""
 
     def show_status(self) -> None:
         text = self.status_text()
@@ -401,6 +420,9 @@ class Game:
                 if cmd.obj in names or (words and all(w in vocab for w in words)):
                     key = d
                     break
+        if key is None and self.travel_place(cmd.obj, quiet=True):
+            self.travel(cmd.obj)
+            return
         if key is None:
             if cmd.obj in DIRECTIONS.values():
                 self.fail("You cannot go that way.")
@@ -480,7 +502,8 @@ class Game:
         if self.accessible(tid):
             inside = self.takeable_contents(tid)
             if inside:
-                self.say(f"In the {t['name']} you see " +
+                prep = "On" if t.get("surface") else "In"      # a table, a mantel, a shelf
+                self.say(f"{prep} the {t['name']} you see " +
                          join_list([self.styled_name(i) for i in inside]) + ".")
             elif t.get("openable"):
                 self.say("It is empty.")
@@ -822,6 +845,81 @@ class Game:
         fail = self.story.case.get("verb_fail", {}).get(cmd.verb)
         self.fail(fail or "Nothing comes of it.")
 
+    # --- travel across London by cab ----------------------------------------------------
+    #
+    # case.travel = {from = [rooms where a cab may be had], not_here, text, effects,
+    #                places = {room: {name, aliases, when, text?, effects?}}}
+    # A place is known once its `when` holds. CAB TO <place>, TAKE A CAB TO <place>, or
+    # GO TO <place> where no exit answers to it; MAP lists the places known.
+
+    def known_places(self) -> dict[str, dict]:
+        tr = self.story.case.get("travel") or {}
+        return {rid: p for rid, p in tr.get("places", {}).items() if check(self.state, p.get("when"))}
+
+    def travel_place(self, phrase: str, quiet: bool = False) -> str | None:
+        words = [w for w in phrase.lower().replace("-", " ").split() if w not in CAB_WORDS]
+        if not words:
+            return None
+        said = " ".join(words)
+        exact, partial = [], []
+        for rid, p in self.known_places().items():
+            names = [n.lower() for n in [p.get("name", "")] + list(p.get("aliases", []))]
+            names = [" ".join(re.sub(r"[^\w\s'-]", " ", n).replace("-", " ").split()) for n in names]
+            if said in names:
+                exact.append(rid)
+            elif all(w in {x for n in names for x in n.split()} for w in words):
+                partial.append(rid)
+        found = exact or partial
+        return found[0] if len(found) == 1 else None
+
+    def travel(self, phrase: str) -> None:
+        tr = self.story.case.get("travel") or {}
+        place = self.travel_place(phrase)
+        if place is None:
+            self.fail("I knew of no such place to drive to. (MAP lists the places you know of.)",
+                      "system")
+            return
+        if place == self.state.room:
+            self.fail("We were there already.")
+            return
+        if self.state.room not in tr.get("from", []):
+            self.fail(tr.get("not_here", "There was no cab to be had here. We must go out "
+                                         "into the street first."))
+            return
+        p = tr["places"][place]
+        self.say(p.get("text") or tr.get("text", "We took a hansom to {name}.").format(
+            name=p.get("name", self.story.rooms[place]["name"])))
+        self.apply(tr.get("effects"))
+        self.apply(p.get("effects"))
+        if not self.finished:
+            self.enter(place)
+
+    def do_cab(self, cmd: Command) -> None:
+        if not self.story.case.get("travel"):
+            # a case with a cab of its own to climb into (TAKE CAB, USE CAB)
+            tid = self.resolve("cab")
+            if tid is not None and not (self.try_actions("take", tid) or self.try_actions("use", tid)):
+                self.fail("Nothing comes of that.")
+            return
+        where = " ".join(x for x in (cmd.obj, cmd.obj2) if x)
+        if not [w for w in where.split() if w not in CAB_WORDS]:
+            self.fail("Drive where? (MAP lists the places you know of.)", "system")
+            return
+        self.travel(where)
+
+    def do_map(self, cmd: Command) -> None:
+        if not self.story.case.get("travel"):
+            self.fail("We had no call to go further afield in this case.")
+            return
+        known = self.known_places()
+        lines = []
+        for rid, p in known.items():
+            mark = "  (you are here)" if rid == self.state.room else ""
+            lines.append(f"  {p.get('name', self.story.rooms[rid]['name'])}{mark}")
+        self.say("PLACES IN LONDON", "heading")
+        self.io.raw("\n".join(lines) + "\n")
+        self.note("[CAB TO <place> from the street, or GO TO <place>.]")
+
     def do_wait(self, cmd: Command) -> None:
         """Lets several turns pass (case.wait_turns), stopping early if anything happens."""
         case = self.story.case
@@ -838,10 +936,31 @@ class Game:
     def do_notebook(self, cmd: Command) -> None:
         st, story = self.state, self.story
         self.say(f"NOTEBOOK: {story.title}", "heading")
+        parts = story.case.get("parts")
         if not st.clues:
             self.say("My notebook is as yet a blank page.")
-        for i, cid in enumerate(st.clues, 1):
-            self.say(f"{i}. {story.clues[cid]['text'].strip()}")
+        elif not parts:
+            for i, cid in enumerate(st.clues, 1):
+                self.say(f"{i}. {story.clues[cid]['text'].strip()}")
+        else:
+            # a long case: the notes grouped under its parts, or only the part asked for
+            want = [w for w in self._rest(cmd).lower().split() if w not in ("the", "part")]
+            groups = [{"id": None, "title": story.case.get("parts_general", "General")}] + parts
+            shown, i = 0, 0
+            for g in groups:
+                cids = [c for c in st.clues if story.clues[c].get("part") == g["id"]]
+                i0, i = i, i + len(cids)
+                names = f"{g['title']} {g['id'] or ''} {groups.index(g)}".lower()
+                if not cids or (want and not all(w in names.split() for w in want)):
+                    continue
+                shown += 1
+                self.say(g["title"].upper(), "title")
+                for j, cid in enumerate(cids, i0 + 1):
+                    self.say(f"{j}. {story.clues[cid]['text'].strip()}")
+            if not shown:
+                titles = [g["title"] for g in parts]
+                self.fail("There is no such part in my notes. The parts are: "
+                          + join_list(titles) + ".", "system")
         n = st.coins
         self.note(f"[{n} {story.coin_name(n)} in your purse.]")
 
@@ -853,7 +972,11 @@ class Game:
         run_final(self)
 
     def do_help(self, cmd: Command) -> None:
-        text = HELP.format(coin=self.story.coin_name())
+        parts = "; NOTEBOOK <part> for one part" if self.story.case.get("parts") else ""
+        text = HELP.format(coin=self.story.coin_name(), parts=parts)
+        if self.story.case.get("travel"):
+            text += ("\n| Travelling:     CAB TO <place> (or GO TO <place>) from the street;"
+                     "\n|                 MAP lists the places you know of in London")
         if has_timeline(self):
             text += ("\n| Timeline:       TIMELINE shows the events you can fix to a time;"
                      "\n|                 ARRANGE <letters> puts them in order")

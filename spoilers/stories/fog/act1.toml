@@ -1,0 +1,1003 @@
+# ====================================================================================
+# PART ONE: CHELSEA (and the Baker Street hub)
+# ====================================================================================
+
+# ---------------------------------------------------------------- rooms
+
+[rooms.sitting_room]
+name = "Our Sitting Room, 221B"
+aliases = ["sitting room", "221b", "our rooms"]
+description = """
+Our sitting room at 221B, with the gas lit at nine in the morning and nothing at the window but yellow fog. There were the breakfast table, the fire, and by the hearth the coal-scuttle in which Holmes kept his cigars. The stairs led down to the street.
+"""
+[rooms.sitting_room.exits]
+down = { to = "baker_street", aliases = ["stairs", "street", "baker street", "out"] }
+out = { to = "baker_street", aliases = ["street"] }
+
+[rooms.baker_street]
+name = "Baker Street"
+aliases = ["baker street", "street"]
+description = """
+Baker Street, or so much of it as the fog allowed: the area railings of our own house, a street lamp still burning at half past nine in the morning, and a hansom waiting at the kerb, its horse steaming. Our door was behind us, and our rooms up the stairs.
+"""
+[rooms.baker_street.exits]
+up = { to = "sitting_room", aliases = ["door", "221b", "our rooms", "rooms", "stairs", "in"] }
+in = { to = "sitting_room", aliases = ["door", "221b"] }
+
+[rooms.lawrence_street]
+name = "Lawrence Street, Chelsea"
+aliases = ["lawrence street", "chelsea", "street"]
+description = """
+Lawrence Street: a narrow old street of brown brick houses running down through the fog towards the river, which I could smell but not see. A constable stood at the door of No. 9, and on the pavement opposite it a street lamp burned. Across the way, under its swinging sign, stood an old public house, the Cross Keys. No. 9 was to the west, the Cross Keys to the east, and the river to the south.
+"""
+on_enter = [
+  { once = true, text = "Holmes and Lestrade went in before me, and up the stairs.", effects = ["move:holmes:abney_room", "move:lestrade:abney_room"] },
+]
+[rooms.lawrence_street.exits]
+west = { to = "hall", aliases = ["no 9", "number 9", "house", "door", "abney's", "in"] }
+in = { to = "hall", aliases = ["no 9", "house"] }
+east = { to = "cross_keys", aliases = ["cross keys", "the cross keys", "public house", "pub", "inn"] }
+south = { to = "embankment", aliases = ["river", "embankment", "chelsea embankment"] }
+
+[rooms.hall]
+name = "The Hall of No. 9"
+aliases = ["hall"]
+description = """
+The narrow hall of No. 9, smelling of beeswax and boiled cabbage, with a row of hat-pegs by the door. The stairs went up to Mr Abney's rooms, and a steep little stair went down to the kitchen. The street door was to the east.
+"""
+[rooms.hall.exits]
+east = { to = "lawrence_street", aliases = ["street door", "street", "out"] }
+out = { to = "lawrence_street", aliases = ["street"] }
+up = { to = "abney_room", aliases = ["stairs", "abney's rooms", "sitting room", "first floor"] }
+down = { to = "kitchen", aliases = ["kitchen", "kitchen stair"] }
+
+[rooms.kitchen]
+name = "The Kitchen"
+aliases = ["kitchen"]
+description = """
+The basement kitchen, warm and steamy: a black range, a dresser of blue-and-white plates, and a deal table at which a stout woman in a widow's cap sat before a cup of tea she had not touched. A thin girl of fourteen or so was blacking the range as though her life depended on it. The stairs went up to the hall.
+"""
+[rooms.kitchen.exits]
+up = { to = "hall", aliases = ["stairs", "hall", "out"] }
+out = { to = "hall", aliases = ["hall"] }
+
+[rooms.abney_room]
+name = "Mr Abney's Sitting Room"
+aliases = ["abney's sitting room", "sitting room", "first floor"]
+description = """
+Mr Abney's sitting room on the first floor: a low brown room smelling of books and cold tobacco, with bookshelves to the ceiling, a dead fire in the grate, and a mantel crowded with papers. By the fire stood a small table with a decanter on it. In the window was an old mahogany bureau with its flap let down, and at it, fallen forward over the flap in his chair as though he had gone to sleep there, sat the body of an old gentleman in a grey dressing gown. A door at the back led north to the bedroom; the stairs went down to the hall and up to the attic.
+"""
+[rooms.abney_room.exits]
+down = { to = "hall", aliases = ["stairs", "hall", "out"] }
+up = { to = "attic", aliases = ["attic", "attic stairs"] }
+north = { to = "abney_bedroom", aliases = ["bedroom", "door", "back"] }
+
+[rooms.abney_bedroom]
+name = "Mr Abney's Bedroom"
+aliases = ["bedroom", "abney's bedroom"]
+description = """
+A narrow back bedroom, as cold as a well: an iron bed, a wash-stand, and against the wall an old tin trunk with its lid thrown back. The sitting room was to the south.
+"""
+[rooms.abney_bedroom.exits]
+south = { to = "abney_room", aliases = ["sitting room", "out"] }
+out = { to = "abney_room", aliases = ["sitting room"] }
+
+[rooms.attic]
+name = "The Attic Studio"
+aliases = ["attic", "studio", "attic studio"]
+description = """
+The attic, which a painter had made his studio: a north light in the roof, canvases stacked against every wall, an easel with a half-finished picture of the river in fog, and a little front window with a jar of brushes on its sill. A young man in a velvet coat stood at the easel. The stairs led down.
+"""
+[rooms.attic.exits]
+down = { to = "abney_room", aliases = ["stairs", "out"] }
+out = { to = "abney_room", aliases = ["stairs"] }
+
+[rooms.cross_keys]
+name = "The Cross Keys"
+aliases = ["cross keys", "the cross keys", "tap room", "public house", "pub"]
+description = """
+The tap room of the Cross Keys: low, dark, and very old, with a fire, a bar with pewter hanging over it, and a high-backed settle in the corner. A fat landlord in his shirt-sleeves was polishing a glass behind the bar, and a potman in a green baize apron was sweeping the sawdust. The street was to the west.
+"""
+[rooms.cross_keys.exits]
+west = { to = "lawrence_street", aliases = ["street", "lawrence street", "out"] }
+out = { to = "lawrence_street", aliases = ["street"] }
+
+[rooms.embankment]
+name = "The Chelsea Embankment"
+aliases = ["embankment", "chelsea embankment"]
+description = """
+The Chelsea Embankment: a broad new road along the river wall, with a row of lamps going off into the fog, and below the wall the river, invisible, talking to itself. Upstream the towers of the Albert Bridge stood up out of the murk like the ghost of a bridge. Close by stood a cabmen's shelter, a little green wooden hut with a smoking chimney, and two growlers waited beside it. Lawrence Street was to the north.
+"""
+[rooms.embankment.exits]
+north = { to = "lawrence_street", aliases = ["lawrence street", "street"] }
+in = { to = "shelter", aliases = ["shelter", "cabmen's shelter", "hut"] }
+
+[rooms.shelter]
+name = "The Cabmen's Shelter"
+aliases = ["shelter", "cabmen's shelter", "hut"]
+description = """
+The inside of the shelter: a hot stove, a bench along each wall, and a counter at which coffee and bread-and-butter were sold, with a smell of wet wool and onions. A big, red-faced cabman in a muffler sat alone over a mug of coffee. The door led out to the Embankment.
+"""
+[rooms.shelter.exits]
+out = { to = "embankment", aliases = ["door", "embankment"] }
+
+# ---------------------------------------------------------------- items: Baker Street
+
+[items.window_221b]
+name = "window"
+aliases = ["fog", "yellow fog", "gas", "curtains"]
+location = "sitting_room"
+scenery = true
+description = "Nothing to be seen through the window but fog, yellow and thick, pressing on the glass. The gas burned in its globes as though it were midnight."
+
+[items.breakfast_table]
+name = "breakfast table"
+aliases = ["table", "breakfast things", "breakfast", "egg"]
+location = "sitting_room"
+scenery = true
+container = true
+surface = true
+description = "The ruins of breakfast: Holmes's eggshell, my own cold bacon, and the coffee-pot."
+details = [ { when = "loc:newspaper:breakfast_table", text = "Holmes's morning paper lay folded by his plate, the Standard." } ]
+
+[items.newspaper]
+name = "newspaper"
+aliases = ["paper", "morning paper", "standard", "the standard"]
+location = "breakfast_table"
+description = """
+The Standard of this morning. Holmes had folded it open at a column headed THE NATAL CLAIMANT:
+
+"Mr Haverell, the Natal Claimant, addressed a crowded meeting of bondholders and supporters at the Albion Rooms, Islington, last evening, speaking from half past eight until nearly ten o'clock, and was loudly cheered. He was attended on the platform by Mr Dawe, his solicitor. He will speak again this evening at eight o'clock at St Andrew's Hall, Holborn. The trial of the action, Haverell v. Haverell, is fixed for the Hilary sittings in January."
+"""
+clue = "newspaper"
+take_text = "I took the paper."
+
+[items.fire_221b]
+name = "fire"
+aliases = ["hearth", "hearthrug"]
+location = "sitting_room"
+scenery = true
+description = "A good fire, and Lestrade's boots steaming before it."
+
+[items.coal_scuttle]
+name = "coal-scuttle"
+aliases = ["coal scuttle", "scuttle", "cigars"]
+location = "sitting_room"
+scenery = true
+container = true
+description = "The coal-scuttle in which Holmes kept his cigars, for reasons that he never troubled to explain."
+details = [ { when = "loc:coin_scuttle:coal_scuttle", text = "Among the cigars lay a sixpence, which had no business there either." } ]
+
+[items.coin_scuttle]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "coal_scuttle"
+coin = true
+description = "A sixpence, smelling faintly of tobacco."
+take_text = "I took the sixpence from among the cigars."
+
+[items.bs_railings]
+name = "railings"
+aliases = ["area railings", "railing"]
+location = "baker_street"
+scenery = true
+description = "The area railings of our own house, beaded with wet."
+
+[items.bs_lamp]
+name = "street lamp"
+aliases = ["lamp", "lamp-post", "lamppost"]
+location = "baker_street"
+scenery = true
+description = "A street lamp, still burning at half past nine in the morning, and making a little room of yellow light in the fog."
+
+[items.bs_hansom]
+name = "hansom"
+aliases = ["cab", "hansom cab", "horse", "kerb"]
+location = "baker_street"
+scenery = true
+description = "A hansom from the rank, its driver hunched on his perch and its horse steaming. In weather like this a cab is the only way to get across London at all; from the street we might take one to anywhere we had business. (CAB TO a place, or GO TO it; MAP lists the places you know of.)"
+
+[items.bs_door]
+name = "door"
+aliases = ["our door", "front door", "221b"]
+location = "baker_street"
+scenery = true
+description = "Our own front door, with the knocker that Mrs Hudson polishes every morning, fog or no fog."
+
+# ---------------------------------------------------------------- items: Lawrence Street
+
+[items.ls_lamp]
+name = "street lamp"
+aliases = ["lamp", "lamp opposite", "lamp-post", "lamppost", "pavement"]
+location = "lawrence_street"
+scenery = true
+description = "An ordinary street lamp on the pavement opposite No. 9, still alight. In the fog its light made a kind of yellow room about it, a few yards across, outside which there was nothing."
+
+[items.ls_house]
+name = "No. 9"
+aliases = ["no 9", "number 9", "house", "door", "step", "houses", "brown brick houses", "street", "river"]
+location = "lawrence_street"
+scenery = true
+description = "No. 9 was a narrow old house of brown brick, three storeys and an attic, like its neighbours in the street. A knocker on the door, a scrubbed step, and a constable on it."
+
+[items.ls_inn]
+name = "Cross Keys"
+aliases = ["cross keys", "the cross keys", "sign", "swinging sign", "public house", "pub"]
+location = "lawrence_street"
+scenery = true
+description = "An old public house, older than anything about it, with crossed keys on its swinging sign."
+
+# ---------------------------------------------------------------- items: No. 9
+
+[items.hat_pegs]
+name = "hat-pegs"
+aliases = ["hat pegs", "pegs", "hat", "coat", "greatcoat"]
+location = "hall"
+scenery = true
+description = "On the hat-pegs hung Mr Abney's old brown greatcoat, with his hat on the peg above it. Nobody else's."
+
+[items.range]
+name = "range"
+aliases = ["black range", "kitchen range"]
+location = "kitchen"
+scenery = true
+description = "A black kitchen range, half blacked."
+
+[items.dresser]
+name = "dresser"
+aliases = ["plates", "blue-and-white plates"]
+location = "kitchen"
+scenery = true
+container = true
+description = "A dresser of blue-and-white plates, with a row of tea-canisters along the shelf below them."
+details = [ { when = "loc:coin_dresser:dresser", text = "On the shelf, behind the canisters, where some lodger had once put it down and forgotten it, lay a sixpence." } ]
+
+[items.coin_dresser]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "dresser"
+coin = true
+description = "A sixpence, black with kitchen grease."
+take_text = "I took the sixpence from behind the canisters."
+
+[items.deal_table]
+name = "deal table"
+aliases = ["table", "cup", "tea", "cup of tea"]
+location = "kitchen"
+scenery = true
+description = "A scrubbed deal table, and on it a cup of tea going cold."
+
+[items.bookshelves]
+name = "bookshelves"
+aliases = ["books", "shelves", "bookshelf"]
+location = "abney_room"
+scenery = true
+description = "An old schoolmaster's books, to the ceiling: Horace, Virgil, Livy, grammars, lexicons, and a long row of Arnold's Latin Prose, with Mr Abney's name in all of them."
+
+[items.grate]
+name = "grate"
+aliases = ["fire", "dead fire", "fireplace", "ashes"]
+location = "abney_room"
+scenery = true
+description = "The fire had burned itself out in the night and lay grey and cold in the grate. Nothing had been burned in it but coal."
+
+[items.mantel]
+name = "mantel"
+aliases = ["mantelpiece", "mantel-shelf", "papers"]
+location = "abney_room"
+scenery = true
+container = true
+surface = true
+description = "A mantelpiece crowded with an old man's papers: letters, bills, and notices of the meetings of learned societies, stuck behind a pair of china dogs."
+details = [
+  { when = "loc:card:mantel", text = "Propped against one of the china dogs, where it would be seen, was a visiting card." },
+  { when = "loc:cutting:mantel", text = "Tucked into the frame of the glass above was a newspaper cutting." },
+]
+
+[items.card]
+name = "visiting card"
+aliases = ["card", "coyle's card", "calling card"]
+location = "mantel"
+description = """
+A visiting card: "Mr R. Coyle. Private Inquiries. 4 Field Court, Gray's Inn, W.C." On the back, in pencil, in a big, sprawling hand: "I shall call again. You will want to see what I have to show you. R.C."
+"""
+clue = "card"
+take_text = "I took the card."
+
+[items.cutting]
+name = "newspaper cutting"
+aliases = ["cutting", "inquest", "south london press"]
+location = "mantel"
+description = """
+A cutting from the South London Press of Wednesday last:
+
+"INQUEST AT BERMONDSEY. On Monday Mr Wexcombe held an inquest on the body of Mrs Bathsheba Tremlett, 79, widow, of Ropemaker's Court, Neckinger, who was found dead at the foot of her stair on the morning of Saturday, the 7th. A neighbour deposed that the deceased, who lived alone, was very infirm and went up and down by a rope. The jury returned a verdict of Accidental Death."
+
+Across the top, in pencil, in Mr Abney's small hand: "She too!"
+"""
+clue = "cutting"
+take_text = "I took the cutting."
+
+[items.small_table]
+name = "small table"
+aliases = ["table", "decanter", "glasses", "two glasses", "glass", "sherry"]
+location = "abney_room"
+scenery = true
+description = "A little round table by the fire, with a decanter of brown sherry on it and two glasses. One glass had been drained, and had a brown ring dried in the bottom of it. The other had been filled to the brim and never touched: there was not so much as the mark of a lip upon its rim."
+clue = "glasses"
+
+[items.bureau]
+name = "bureau"
+aliases = ["mahogany bureau", "flap", "pigeon-holes", "pigeonholes", "cash box", "window"]
+location = "abney_room"
+scenery = true
+container = true
+description = "An old mahogany bureau with its flap let down for a desk, and a nest of pigeon-holes behind, each with a little ivory label. Somebody had been through the pigeon-holes, I thought, and had put everything back very neatly: too neatly, for the papers in them stood square and upright, where everything else in that room leaned. The cash box stood on the flap, unlocked, with eleven pounds in it. The pigeon-hole labelled HAVERELL had been all but emptied."
+details = [
+  { when = "loc:deposition:bureau", text = "Only a single folded paper was left in it: a copy of a deposition." },
+  { when = "loc:diary:bureau", text = "On the flap, by the old man's hand, lay his pocket diary." },
+]
+clue = "bureau"
+
+[items.deposition]
+name = "deposition"
+aliases = ["copy of a deposition", "copy", "folded paper", "paper", "haverell v haverell"]
+location = "bureau"
+description = """
+A fair copy, on brief paper, of a deposition:
+
+"In the High Court of Justice, Queen's Bench Division. HAVERELL v. HAVERELL. The deposition of Gilbert Abney, of 9 Lawrence Street, Chelsea, Gentleman, a witness on behalf of the Plaintiff, taken on the 2nd day of October, 1885, before Mr Saltmarsh, one of the Examiners of the Court, under an Order of the Court, the deponent being of the age of seventy-one years."
+
+He swore that the Plaintiff was Rupert Haverell, his pupil at Haverell Court from 1864 to 1870, whom he knew by his face, grown older; by his voice; and above all by his memories of their lessons: the ode of Horace that the boy could never construe, the inkpot he had upset over Sir Lucas's estate map, and the dog Nero that slept under the schoolroom table. "No man could know these things who was not that boy," it ended; and it was signed, in a shaky hand, G. Abney.
+"""
+clue = "deposition"
+take_text = "I took the copy of the deposition."
+
+[items.diary]
+name = "diary"
+aliases = ["pocket diary", "letts's diary", "letts"]
+location = "bureau"
+description = """
+A Letts's pocket diary for 1885, half a week to a page, in Mr Abney's small, old-fashioned hand. One leaf had been torn out, cleanly, close to the stitching: the page for Thursday the 12th to Sunday the 15th of November. The next page was there. Under Monday, the 16th: "A caller at nine." Under Wednesday, the 18th: "Gray's Inn, Mr Marrable's, at eleven. Mr C. to call for me at ten." There was nothing after that.
+"""
+clue = "diary"
+take_text = "I took the diary."
+
+[items.body]
+name = "body"
+aliases = ["mr abney", "abney", "dead man", "corpse", "old gentleman", "dressing gown", "chair"]
+location = "abney_room"
+scenery = true
+description = "Mr Gilbert Abney had been a small, frail old man with a scholar's stoop and a fringe of white hair. He sat in his chair at the bureau, fallen forward over the flap, his cheek on his folded arms. I looked at him as a medical man. He had been struck once, on the left temple, a little above and behind the eye, by something short, heavy, and rounded: a life-preserver, or a loaded stick, by the look of the wound. The blow had come from behind him and to his right, as he leaned forward to the bureau. He had been dead ten hours or more; since about nine o'clock, I judged."
+clue = "body"
+
+[items.bed]
+name = "bed"
+aliases = ["iron bed"]
+location = "abney_bedroom"
+scenery = true
+description = "A narrow iron bed, neatly made. He had not gone to bed."
+
+[items.wash_stand]
+name = "wash-stand"
+aliases = ["wash stand", "washstand", "basin", "jug"]
+location = "abney_bedroom"
+scenery = true
+description = "A wash-stand with a cracked jug and basin."
+
+[items.trunk]
+name = "trunk"
+aliases = ["tin trunk", "old trunk", "lid", "tape", "red tape"]
+location = "abney_bedroom"
+scenery = true
+container = true
+description = "An old tin trunk, painted brown, with G.A. on the lid. In it lay an old scholar's treasures: letters tied with ribbon, a testimonial on vellum from Sir Lucas Haverell, and a schoolboy's cricket cap. At one end there was a gap in the packing, as if a bundle the size of a large dictionary had been lifted out; and lying across the gap was the length of red tape that had tied it, cut through with a knife."
+details = [ { when = "loc:latin_book:trunk", text = "Down behind the trunk, where it had slipped between the trunk and the wall, lay a thin exercise book." } ]
+clue = "trunk"
+
+[items.latin_book]
+name = "exercise book"
+aliases = ["thin exercise book", "latin book", "latin prose book", "latin prose", "book"]
+location = "trunk"
+description = """
+A thin exercise book in marbled covers, labelled on the front in a schoolboy's hand: "R. Haverell. Latin Prose. Haverell Court, 1869." Inside, page after page of Latin prose in the same hand, with Mr Abney's corrections in red ink in the margins. The boy wrote a big, open hand that sloped backwards, with a curious curl to every capital R, and he dotted his i's with tiny circles.
+"""
+clue = "latin_book"
+take_text = "I put the exercise book in my pocket."
+
+[items.north_light]
+name = "north light"
+aliases = ["skylight", "roof"]
+location = "attic"
+scenery = true
+description = "A big north light let into the slope of the roof, grey with fog."
+
+[items.canvases]
+name = "canvases"
+aliases = ["canvas", "pictures", "paintings"]
+location = "attic"
+scenery = true
+description = "Canvases stacked against every wall, all of them the river: the river at dawn, the river by night, the river in fog."
+
+[items.easel]
+name = "easel"
+aliases = ["picture", "half-finished picture", "painting"]
+location = "attic"
+scenery = true
+description = "On the easel, a half-finished picture of the river in fog, with a single lamp in it, and under the lamp, just begun, the shape of a man."
+
+[items.attic_window]
+name = "front window"
+aliases = ["window", "little front window", "sill", "jar", "jar of brushes", "brushes"]
+location = "attic"
+scenery = true
+container = true
+description = "A little window in the front of the house, looking down into Lawrence Street. From it one looked straight down upon the street lamp opposite. On the sill stood a jar of brushes."
+details = [ { when = "loc:coin_jar:attic_window", text = "Among the brushes in the jar, where it had been dropped, was a sixpence." } ]
+
+[items.coin_jar]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "attic_window"
+coin = true
+description = "A sixpence with a smear of Prussian blue on it."
+take_text = "I fished the sixpence out of the jar."
+
+# ---------------------------------------------------------------- items: the Cross Keys
+
+[items.ck_fire]
+name = "fire"
+aliases = ["fireplace"]
+location = "cross_keys"
+scenery = true
+description = "A coal fire, very welcome."
+
+[items.ck_bar]
+name = "bar"
+aliases = ["pewter", "counter"]
+location = "cross_keys"
+scenery = true
+description = "A bar black with age, with pewter pots hanging over it."
+
+[items.settle]
+name = "settle"
+aliases = ["high-backed settle", "corner", "bench"]
+location = "cross_keys"
+scenery = true
+container = true
+description = "A high-backed oak settle in the corner, worn smooth by two hundred years of breeches."
+details = [ { when = "loc:coin_settle:settle", text = "In the crack at the back of the seat, a sixpence had worked its way down." } ]
+
+[items.coin_settle]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "settle"
+coin = true
+description = "A sixpence."
+take_text = "I worked the sixpence out of the crack with my penknife."
+
+# ---------------------------------------------------------------- items: the Embankment
+
+[items.river_wall]
+name = "river wall"
+aliases = ["wall", "river", "lamps", "row of lamps", "road"]
+location = "embankment"
+scenery = true
+description = "The new granite wall of the Embankment, with the river below it, invisible in the fog. One could hear it, slapping and sucking at the wall, and smell it."
+
+[items.albert_bridge]
+name = "Albert Bridge"
+aliases = ["albert bridge", "bridge", "towers"]
+location = "embankment"
+scenery = true
+description = "The Albert Bridge, upstream: only its nearer towers showed, pale and enormous, the rest lost in the fog."
+
+[items.shelter_hut]
+name = "cabmen's shelter"
+aliases = ["shelter", "hut", "chimney", "green hut"]
+location = "embankment"
+scenery = true
+description = "One of the green wooden shelters that the cabmen's charity has put up about London, where a driver may get a hot drink and keep out of the public houses. Its chimney smoked."
+
+[items.growlers]
+name = "growlers"
+aliases = ["growler", "cabs", "cab", "four-wheelers"]
+location = "embankment"
+scenery = true
+description = "Two four-wheelers waiting for fares, their horses in nosebags. One could be had to anywhere."
+
+[items.shelter_stove]
+name = "stove"
+aliases = ["hot stove"]
+location = "shelter"
+scenery = true
+description = "A hot iron stove, with a kettle on it."
+
+[items.shelter_benches]
+name = "benches"
+aliases = ["bench"]
+location = "shelter"
+scenery = true
+description = "Wooden benches, polished by cabmen's coats."
+
+[items.shelter_counter]
+name = "counter"
+aliases = ["coffee", "bread-and-butter"]
+location = "shelter"
+scenery = true
+description = "A counter with an urn of coffee and a plate of bread-and-butter, and a card on the wall: NO INTOXICATING LIQUORS."
+
+# ---------------------------------------------------------------- people
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "sitting_room"
+confidant = true
+description = "Sherlock Holmes: tall, lean, and grey-eyed, in his old mouse-coloured dressing gown, with the look of a man who has been bored for a fortnight and has just been offered a puzzle."
+presence = [
+  { when = "at:sitting_room", text = "Holmes sat at the breakfast table in his dressing gown." },
+  { when = "at:abney_room", text = "Holmes was going over the room with his lens, quick and silent as a hound on a scent." },
+  { text = "Holmes was with me." },
+]
+unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
+unknown_show = '''Holmes glanced at it. "Yes, Watson. Where did it come from, and what does it tell you?"'''
+unknown_tell = '''"Hm," said Holmes. "I think not, Watson. Look again at what he has left us."'''
+details = [ { when = "!at:sitting_room", text = "He had put on his ulster and his ear-flapped travelling cap against the fog." } ]
+
+[[characters.holmes.greeting]]
+when = "clue:holmes_next"
+text = '''"Shadwell, Watson, and quickly," said Holmes.'''
+
+[[characters.holmes.greeting]]
+when = "at:sitting_room"
+text = '''"Lestrade has brought us a murder, Watson, and has waited with admirable patience while I finished my egg. Ask him about it, and then we shall go. If you want my opinion later in the day, it will cost you a sixpence, as usual."'''
+
+[[characters.holmes.greeting]]
+text = '''"Come in, Watson, and mind where you tread. You are the medical man: look at the body. Then look at everything else, and read what is in the bureau, for I have, and I think you will want me to tell you about the Haverell claim. And when you have done, I shall want to know whom our caller means to visit next."'''
+
+[[characters.holmes.topics.claim]]
+aliases = ["the haverell claim", "haverell claim", "claim", "haverell", "the claimant", "claimant", "natal claimant", "rupert haverell", "rupert", "sir aubrey", "deposition", "the case in the courts"]
+text = '''"The Haverell claim, Watson: you cannot have escaped it, though I know you skip the law reports. Rupert Haverell, the elder son of old Sir Lucas Haverell of Haverell Court, in Shropshire, quarrelled with his father and ran away to sea at seventeen, in 1870; drifted to the Cape; joined a Natal volunteer corps; and was killed, as everybody supposed, at Isandlwana in 'seventy-nine, where the dead were past knowing. Sir Lucas died the next year, and the title and the estate went to the younger son, Sir Aubrey. Last year a man came home from Natal saying that he is Rupert: that he was carried off the field wounded, and lived among the Zulus for years. Half England believes him. He has sued Sir Aubrey for the estate; the trial comes on in January; and the public has bought his Haverell Bonds by the thousand, to be paid ten for one when he wins. The papers call him the Natal Claimant. Our old gentleman there swore that he was Rupert."'''
+effects = ["clue:holmes_claim"]
+
+[[characters.holmes.topics.next]]
+aliases = ["next", "who next", "whom he means to visit next", "visit next", "what next", "where next", "who he will visit next", "our caller"]
+text = '''"Look at what he has left us, Watson. That is where the answer is. When you know whom he means to visit next, tell me." (TELL HOLMES the name.)'''
+
+[[characters.holmes.topics.coins]]
+aliases = ["sixpences", "sixpence", "coins", "coin", "hint", "hints", "help", "advice", "my opinion", "opinion"]
+text = '''"A sixpence a time, Watson. HINT, when you want me."'''
+
+[[characters.holmes.tells.gotobed]]
+aliases = ["gotobed", "old gotobed", "mr gotobed", "the tattooer", "tattooer", "the old tattooer", "gotobed the tattooer", "tattooist", "shadwell", "gotobed in shadwell"]
+when = ["clue:grimwade_shadwell", "clue:cutting"]
+text = '''"Gotobed," said Holmes, and he was on his feet. "Yes. Two of the old witnesses in the Haverell claim are dead within ten days: the nurse who fell down her stair in Bermondsey, and now the tutor, who let in a caller he expected, poured him a glass of sherry, and was struck down from behind for his hospitality. And a third went with the tutor on Saturday to talk the matter over. If I were our soft-voiced caller, Watson, I should be in Shadwell now; and I very much fear that he is.
+
+"Lestrade, you will want your inquiry agent, I suppose."
+
+"I will, Mr Holmes," said Lestrade, "and I'll have him by dinner-time. Go to your tattooer, and welcome." He clapped on his hat and was gone down the stairs.
+
+"Come, Watson," said Holmes. "A cab, and the East End."'''
+effects = ["clue:holmes_next", "remove:lestrade"]
+
+[characters.lestrade]
+name = "Inspector Lestrade"
+aliases = ["lestrade", "inspector lestrade", "inspector", "police"]
+location = "sitting_room"
+confidant = true
+description = "Lestrade of Scotland Yard: small, sallow, and sharp-faced, in a pea-jacket, with quick dark eyes that went everywhere. He has his faults, as Holmes says; but he is as tenacious as a bulldog, and he does not give up."
+presence = [
+  { when = "at:sitting_room", text = "Lestrade stood on the hearthrug before the fire, steaming gently." },
+  { text = "Lestrade stood by the door with his hands in his pockets, watching Holmes." },
+]
+unknown_topic = '''"Nothing on that, Doctor," said Lestrade.'''
+unknown_show = '''Lestrade glanced at it. "Hm. Noted, Doctor."'''
+
+[[characters.lestrade.greeting]]
+when = "at:sitting_room"
+text = '''"Good morning, Doctor. I've come to carry Mr Holmes off to Chelsea, and you with him, if you'll come. Ask me about the murder, and I'll give it you as I have it."'''
+
+[[characters.lestrade.greeting]]
+text = '''"There he is, Doctor, as the girl found him; I've had nothing moved. And there's my man's card on the mantel: an inquiry agent, who has been bullying the old gentleman. Ask me about the inquiry agent."'''
+
+[[characters.lestrade.topics.murder]]
+aliases = ["the murder", "murder", "chelsea", "abney", "mr abney", "old gentleman", "the old gentleman", "the case", "case"]
+text = '''"Mr Gilbert Abney, seventy-one, a retired tutor, lodging these six years at No. 9, Lawrence Street, Chelsea. He was struck on the head in his own sitting room last night, and the servant girl found him dead at seven this morning. He had a caller at nine o'clock, whom nobody saw. Nothing was taken that we know of: there's eleven pound in his cash box. I've a man in my eye already; but I'll say no more until you've seen the room."'''
+effects = ["clue:lestrade_case"]
+
+[[characters.lestrade.topics.coyle]]
+aliases = ["the inquiry agent", "inquiry agent", "agent", "coyle", "mr coyle", "roderick coyle", "your man", "my man", "the card", "card"]
+text = '''"Roderick Coyle, private inquiries, of Gray's Inn: an ex-sergeant of the Liverpool police, dismissed the force for taking money, and now does dirty work for solicitors. The landlady says he called on Friday and again on Sunday, a big man in a caped ulster, and the old gentleman was in a rare taking after the first time. He's the very kind to frighten an old man for a fee, and to go further if he was crossed. I'm off to Gray's Inn to have him, as soon as Mr Holmes has done with me."'''
+effects = ["clue:lestrade_coyle"]
+
+[characters.lugg]
+name = "PC Lugg"
+aliases = ["lugg", "pc lugg", "constable", "policeman"]
+location = "lawrence_street"
+description = "PC Lugg: a solid young constable with a wet moustache and the fog in his eyebrows."
+presence = "A constable stood at the door of No. 9."
+unknown_topic = '''"Couldn't say, sir," said the constable.'''
+unknown_show = '''"I couldn't say, sir," said the constable.'''
+
+[[characters.lugg.greeting]]
+text = '''"Morning, sir. The Inspector's upstairs. I was on this beat last night, sir, as it happens, and I told him what I saw, which wasn't much."'''
+
+[[characters.lugg.topics.last_night]]
+aliases = ["last night", "this beat", "beat", "what i saw", "the window", "shadows", "the blind", "blind"]
+text = '''"I came down the street about a quarter past nine, sir, on my round. There was a light in the old gentleman's window on the first floor, and the blind down, and two shadows on the blind, plain as a magic lantern: one sitting, and one standing behind him, like. I thought nothing of it, sir. I didn't see anybody go in or out, for I went on down to the Embankment, and the fog was that thick you couldn't see across the street at the level of a man."'''
+effects = ["clue:lugg_beat"]
+
+[characters.grimwade]
+name = "Mrs Grimwade"
+aliases = ["grimwade", "mrs grimwade", "ada grimwade", "landlady", "stout woman", "woman", "the missis", "missis"]
+location = "kitchen"
+description = "Mrs Ada Grimwade, Mr Abney's landlady: a stout, decent widow with red eyes, who had kept lodgers in Chelsea for twenty years and had never before had the police in her house."
+presence = "Mrs Grimwade, the landlady, sat at the table."
+unknown_topic = '''"I couldn't tell you that, sir, I'm sure," said Mrs Grimwade.'''
+unknown_show = '''Mrs Grimwade shook her head. "I never saw it before, sir."'''
+
+[[characters.grimwade.greeting]]
+text = '''"Oh, sir, the poor old gentleman! Six years he's lodged with me, and never a cross word. You'll want to know about last night, and I'll tell you all I can, though it isn't much. And I've told the Inspector about that big gentleman with the cape, that upset him so. Ask me anything about Mr Abney, sir; I knew him as well as anybody living."'''
+
+[[characters.grimwade.topics.last_night]]
+aliases = ["last night", "the caller", "caller", "his caller", "nine o'clock", "the knock", "knock", "what happened", "visitor", "his visitor", "sherry"]
+text = '''"He told me at tea-time that he'd a caller coming at nine, on business, and he would let him in himself, and I needn't wait up; and he had me put out the sherry and two glasses. Pleased, he was, as if it was somebody of consequence. At nine o'clock by the kitchen clock there was a knock, very soft, and I heard him go down and open the door, and a man's voice, very quiet and pleasant; I couldn't hear the words. And they went up. And at half past nine, or near it, I heard the street door shut, gently, and I thought, there, the gentleman's gone, and I went to my bed. I never heard a sound, sir. Not a sound."'''
+effects = ["clue:grimwade_night"]
+
+[[characters.grimwade.topics.big_gentleman]]
+aliases = ["big gentleman", "that big gentleman", "the big man", "big man", "cape", "the cape", "coyle", "mr coyle", "inquiry agent", "friday", "sunday"]
+text = '''"A great big man in a caped ulster, with a red face and a voice like a coal-heaver's. He came on Friday, the thirteenth, and sat with Mr Abney an hour, and when he'd gone the old gentleman wouldn't eat his supper, and sat up half the night with a candle. Then on Sunday he came again, and Mr Abney wouldn't have him up at first, and then saw him on the stairs; and I heard the big man say as he went, quite loud, "Wednesday at ten, then, sir, and I'll call for you." That's all I know, sir, and I told the Inspector so."'''
+effects = ["clue:grimwade_coyle"]
+
+[[characters.grimwade.topics.abney]]
+aliases = ["mr abney", "abney", "the old gentleman", "old gentleman", "tutor", "his pupil", "the great case", "shadwell", "saturday", "the nurse", "nurse"]
+text = '''"He was a tutor, sir, in his time: to the young gentleman at Haverell Court, in Shropshire, him that the papers are so full of, that was killed by the savages and came back. Mr Abney swore to him before a judge, or some such, last month, and was very proud of it. He was cut up last week when he read that the old nurse had died, that was nurse to the same young gentleman, for she'd sworn in the case too, he said. And on Saturday, if you please, at his age, he went all the way to Shadwell in the fog to see an old man there, a tattooer by the name of Gotobed, that did a tattoo for the young gentleman once, when he ran away to sea. "We're in the same boat, old Gotobed and I," he said to me, "for we both swore in the great case." That was the last time I heard him laugh, sir."'''
+effects = ["clue:grimwade_shadwell"]
+
+[characters.dorcas]
+name = "Dorcas"
+aliases = ["dorcas", "girl", "thin girl", "servant", "servant girl", "maid"]
+location = "kitchen"
+description = "Dorcas, the maid-of-all-work: thin, freckled, and fourteen, with blacklead to the elbows and eyes as round as saucers."
+presence = "Dorcas, the servant girl, was blacking the range."
+unknown_topic = '''"I don't know, sir," whispered Dorcas.'''
+unknown_show = '''Dorcas looked at it and shook her head.'''
+
+[[characters.dorcas.greeting]]
+text = '''"Please, sir, it was me found him, this morning, when I took up his hot water. And there's the letter, sir. I keep thinking about the letter."'''
+
+[[characters.dorcas.topics.morning]]
+aliases = ["this morning", "found him", "finding him", "hot water", "seven", "how she found him"]
+text = '''"At seven, sir, with his hot water, like always. The fire was out, and he was sitting at the bureau, leaning over, like he'd gone to sleep, only he hadn't. And the sherry was on the little table, his glass empty and the other glass full to the top, never touched. I screamed, sir, and the missis came, and she sent me running for the constable."'''
+effects = ["clue:dorcas_found"]
+
+[[characters.dorcas.topics.letter]]
+aliases = ["the letter", "letter", "post", "the post", "monday", "first post"]
+text = '''"It came by the first post on Monday, sir, and I took it up to him. Addressed in a clerk's hand, very round and neat, like a copy-book, and the postmark was W.C. He read it at his breakfast and looked pleased, and put it in the bureau, in one of the little holes. The Inspector says it isn't there now. I looked, sir, this morning, for it's me that dusts them, and it isn't."'''
+effects = ["clue:dorcas_letter"]
+
+[characters.cosgrove]
+name = "Mr Cosgrove"
+aliases = ["cosgrove", "mr cosgrove", "lucian cosgrove", "painter", "young man", "artist"]
+location = "attic"
+description = "Mr Lucian Cosgrove, the lodger in the attic: a young painter with long hair and a velvet coat with paint on the cuffs, who was painting the fog, he said, because it was the only model in London who never asked to be paid."
+presence = "Mr Cosgrove, the painter, stood at his easel."
+unknown_topic = '''"Can't help you there, I'm afraid," said Cosgrove.'''
+unknown_show = '''Cosgrove looked at it with an artist's eye, and shrugged.'''
+
+[[characters.cosgrove.greeting]]
+text = '''"You're the doctor? Come in, but mind the wet paint. I've told the Inspector about last night, though what I saw was precious little: a man under a lamp. I've been trying to paint him ever since."'''
+
+[[characters.cosgrove.topics.last_night]]
+aliases = ["last night", "what i saw", "the man", "man under a lamp", "a man under a lamp", "the lamp", "lamp"]
+text = '''"I was working late by lamplight, and at about half past nine I put up the window for some air, for my stove smokes. The fog was thick, but the street lamp opposite makes a kind of room in it, a yellow room, and a man walked into it from our door. Not a tall man; middling, or less; in a dark coat and a round hat. He stopped right under the lamp, took off his spectacles and wiped them on his handkerchief, as a man does in a fog, and put them on again; and walked off down towards the river, not hurrying. I never saw his face, only the lamp shining on his spectacles. I thought it was Abney's caller going home. So it was, I suppose."'''
+effects = ["clue:cosgrove_saw"]
+
+[characters.bulpitt]
+name = "Mr Bulpitt"
+aliases = ["bulpitt", "mr bulpitt", "landlord", "fat landlord"]
+location = "cross_keys"
+description = "Mr Bulpitt, landlord of the Cross Keys: fat, bald, and shrewd, who had stood behind that bar for thirty years and forgot nothing he saw over it."
+presence = "Mr Bulpitt, the landlord, was polishing a glass behind the bar."
+unknown_topic = '''"Couldn't say, sir," said Bulpitt.'''
+unknown_show = '''Bulpitt looked at it and shook his head. "Not one of mine, sir."'''
+
+[[characters.bulpitt.greeting]]
+text = '''"Mr Abney? A sad business, sir. He had his half-pint here of an evening, regular as the clock. If it's strangers you're after, there was that big chap on Friday, asking for him; and Wilf there had a gentleman asking the way on Monday night. Wilf'll tell you."'''
+
+[[characters.bulpitt.topics.big_chap]]
+aliases = ["big chap", "that big chap", "the big man", "big man", "friday", "strangers", "stranger", "coyle", "cape"]
+text = '''"Big as a door, sir, in a caped ulster, red in the face. Friday, about four, he come in and had two whiskies hot, and asked which was old Mr Abney's door. Said he was from Gray's Inn, on business. Talked like a policeman, I thought. I saw him go across, and come out an hour after, and he stopped in for another whisky going back, and laughed, and said to nobody in particular, "The old ones are the hardest to shift."'''
+effects = ["clue:bulpitt_coyle"]
+
+[[characters.bulpitt.topics.abney]]
+aliases = ["mr abney", "abney", "half-pint", "the old gentleman"]
+text = '''"A quiet old gentleman, sir, and a scholar. He'd sit by that fire with his half-pint and a book in a foreign language, and say good night very civil. He was proud of being in the papers, over that Haverell business; told everybody. Too many, maybe."'''
+
+[characters.wilf]
+name = "Wilf"
+aliases = ["wilf", "potman", "the potman"]
+location = "cross_keys"
+description = "Wilf, the potman: a lanky youth in a green baize apron, with a broom."
+presence = "Wilf, the potman, was sweeping the sawdust."
+unknown_topic = '''"Dunno, sir," said Wilf.'''
+unknown_show = '''Wilf looked at it and shook his head.'''
+
+[[characters.wilf.greeting]]
+text = '''"It were me, sir: the gentleman on Monday night, as asked me the way."'''
+
+[[characters.wilf.topics.gentleman]]
+aliases = ["the gentleman", "gentleman", "monday night", "the way", "asked the way", "asked me the way"]
+text = '''"About a quarter to nine, sir, Monday, I were putting up the shutter on the side window, and a gentleman come along out of the fog and asked me very civil which was No. 9. Quiet-spoke. I says, "Will you take something against the fog first, sir?" and he says, "No, thank you," pleasant but short. I couldn't hardly see his face for the fog, and his spectacles was all steamed up, so he had to take 'em off to read the numbers. Middling sort of size. That's all, sir."'''
+effects = ["clue:wilf_caller"]
+
+[characters.tasker]
+name = "Tasker"
+aliases = ["tasker", "joe tasker", "cabman", "red-faced cabman", "driver", "cabby"]
+location = "shelter"
+description = "Joe Tasker, cabman: big, red-faced, and muffled to the ears, with hands like hams wrapped round his mug."
+presence = "Tasker, the cabman, sat over his coffee."
+unknown_topic = '''"Can't help you there, guv'nor," said Tasker.'''
+unknown_show = '''Tasker squinted at it. "Not mine, guv'nor."'''
+
+[[characters.tasker.greeting]]
+text = '''"Fare last night, guv'nor? Fog like pea soup, and I'd only the one fare worth the name: a little gent by the Albert Bridge, wanting the other side of town."'''
+
+[[characters.tasker.topics.fare]]
+aliases = ["little gent", "the little gent", "fare", "the fare", "last night", "the little gentleman", "gent", "other side of town", "the other side of town"]
+text = '''"Quarter to ten, near enough. I was crawling along by the Albert Bridge looking for anybody fool enough to be out, and a little gent come up out of the fog and stopped me. Spectacles, and a round hat, and a black bag. Wanted Southampton Row, the corner by Holborn. Took the best part of an hour, the fog was that bad. I offered him a pull at my flask before we started, for it was raw, and he says, "No, thank you, cabman; I have signed the pledge." I set him down at the corner of Southampton Row, and he paid me fair and walked off, and I couldn't see which way for the fog."'''
+effects = ["clue:tasker_fare"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.newspaper]
+part = "chelsea"
+text = "The Standard, Tuesday: the Natal Claimant spoke at the Albion Rooms, Islington, last night from half past eight until nearly ten, with Mr Dawe, his solicitor, on the platform. He speaks again tonight at eight at St Andrew's Hall, Holborn. The trial of Haverell v. Haverell is fixed for January."
+
+[clues.lestrade_case]
+part = "chelsea"
+text = "Lestrade: Mr Gilbert Abney, 71, retired tutor, 9 Lawrence Street, Chelsea, struck on the head in his sitting room last night; found dead at seven this morning. A caller at nine whom nobody saw. Eleven pounds left in his cash box."
+
+[clues.holmes_claim]
+part = "chelsea"
+text = "Holmes: the Haverell claim. Rupert Haverell, elder son of Sir Lucas Haverell of Haverell Court, Shropshire, ran away to sea in 1870, aged seventeen; reported killed with the Natal volunteers at Isandlwana, 1879. Sir Lucas died 1880; title and estate to the younger son, Sir Aubrey. In 1884 a man came from Natal saying he is Rupert: the Natal Claimant. He sues Sir Aubrey (trial in January), financed by Haverell Bonds sold to the public, ten for one if he wins. Abney swore he was Rupert."
+
+[clues.body]
+part = "chelsea"
+text = "Abney's body: struck once on the left temple, from behind and to his right, as he leaned forward at his bureau, with something short, heavy, and rounded (a life-preserver). Dead since about nine last night."
+
+[clues.glasses]
+part = "chelsea"
+text = "On the small table, sherry: Abney's glass drained; the caller's glass filled to the brim and never touched."
+
+[clues.bureau]
+part = "chelsea"
+text = "Abney's bureau: searched by someone who put everything back square and neat. The cash box untouched, with eleven pounds in it. The pigeon-hole labelled HAVERELL all but emptied."
+
+[clues.deposition]
+part = "chelsea"
+text = "Abney's copy of his deposition in Haverell v. Haverell, for the Plaintiff (the Claimant), taken 2 October 1885 before Mr Saltmarsh, an Examiner of the Court, under an Order of the Court, 'the deponent being of the age of seventy-one years'. He swore the Claimant was his pupil Rupert, by his memories of their lessons: the Horace ode, the inkpot on the estate map, the dog Nero."
+
+[clues.diary]
+part = "chelsea"
+text = "Abney's diary: the leaf for Thursday 12 to Sunday 15 November torn out. Monday 16: 'A caller at nine.' Wednesday 18: 'Gray's Inn, Mr Marrable's, at eleven. Mr C. to call for me at ten.'"
+
+[clues.card]
+part = "chelsea"
+text = "On Abney's mantel, a card: 'Mr R. Coyle, Private Inquiries, 4 Field Court, Gray's Inn, W.C.' On the back: 'I shall call again. You will want to see what I have to show you. R.C.'"
+
+[clues.cutting]
+part = "chelsea"
+text = "A cutting on Abney's mantel: inquest on Mrs Bathsheba Tremlett, 79, widow, of Ropemaker's Court, Neckinger, Bermondsey, found dead at the foot of her stair on Saturday 7 November; very infirm, lived alone; Accidental Death. Across it in Abney's hand: 'She too!'"
+
+[clues.trunk]
+part = "chelsea"
+text = "Abney's trunk: a bundle the size of a large dictionary lifted out, and the red tape that tied it cut through with a knife."
+
+[clues.latin_book]
+part = "chelsea"
+text = "Found behind Abney's trunk: 'R. Haverell. Latin Prose. Haverell Court, 1869.' The boy's hand: big, open, sloping backwards; a curl to every capital R; i's dotted with tiny circles."
+
+[clues.lestrade_coyle]
+part = "chelsea"
+text = "Lestrade suspects Roderick Coyle, private inquiry agent of Gray's Inn, ex-sergeant of the Liverpool police, dismissed for taking money, who called on Abney on Friday and Sunday. Lestrade has gone to arrest him."
+
+[clues.lugg_beat]
+part = "chelsea"
+text = "PC Lugg: about a quarter past nine, a light in Abney's window and two shadows on the blind: one sitting, one standing behind."
+
+[clues.grimwade_night]
+part = "chelsea"
+text = "Mrs Grimwade: Abney expected a caller at nine on business, would let him in himself, had sherry and two glasses put out, and seemed pleased. At nine a soft knock; a quiet, pleasant man's voice; they went up. About half past nine the street door shut gently."
+
+[clues.grimwade_coyle]
+part = "chelsea"
+text = "Mrs Grimwade: a big, red-faced man in a caped ulster (Coyle) sat an hour with Abney on Friday the 13th; afterwards Abney would not eat and sat up half the night. Coyle came again on Sunday and said, leaving: 'Wednesday at ten, then, sir, and I'll call for you.'"
+
+[clues.grimwade_shadwell]
+part = "chelsea"
+text = "Mrs Grimwade: Abney was cut up last week when the Claimant's old nurse died, for she had sworn in the case too. On Saturday he went to Shadwell to see an old tattooer named Gotobed, who once tattooed young Rupert when he ran away to sea: 'We're in the same boat, old Gotobed and I, for we both swore in the great case.'"
+
+[clues.dorcas_found]
+part = "chelsea"
+text = "Dorcas found Abney at seven: the fire out; his glass empty, the other full and untouched."
+
+[clues.dorcas_letter]
+part = "chelsea"
+text = "Dorcas: a letter came for Abney by Monday's first post, in a round, neat clerk's hand, postmarked W.C. He read it, looked pleased, and put it in a pigeon-hole of the bureau. It is gone."
+
+[clues.cosgrove_saw]
+part = "chelsea"
+text = "Mr Cosgrove, from the attic window, about half past nine: a man came out of No. 9 into the light of the street lamp opposite: not tall, a dark coat, a round hat. He took off his spectacles and wiped them, and walked off towards the river."
+
+[clues.bulpitt_coyle]
+part = "chelsea"
+text = "Mr Bulpitt: on Friday about four, a big man in a caped ulster (Coyle) drank two whiskies, asked for Abney's door, said he was from Gray's Inn on business. An hour later, another whisky, and: 'The old ones are the hardest to shift.'"
+
+[clues.wilf_caller]
+part = "chelsea"
+text = "Wilf, potman: about a quarter to nine on Monday a quiet-spoken gentleman of middling size asked the way to No. 9. Would take nothing against the fog. His spectacles were fogged and he took them off to read the numbers."
+
+[clues.tasker_fare]
+part = "chelsea"
+text = "Tasker, cabman: about a quarter to ten last night, by the Albert Bridge, a little gentleman in spectacles and a round hat, with a black bag, hired him to the corner of Southampton Row by Holborn. Offered a pull at the flask, he said: 'No, thank you, cabman; I have signed the pledge.'"
+
+[clues.holmes_next]
+part = "chelsea"
+text = "Holmes: two of the Claimant's old witnesses dead within ten days, the nurse and the tutor, and a third, Gotobed the tattooer, went over it with the tutor on Saturday. We go to Shadwell."
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "lestrade"
+done = "clue:lestrade_case"
+texts = [ "\"Lestrade did not come out in the fog for the pleasure of my company, Watson.\"" ]
+[[hints.parts]]
+done = "clue:lestrade_case"
+text = "TALK TO LESTRADE and ASK HIM ABOUT THE MURDER."
+
+[[hints]]
+id = "to_chelsea"
+done = "visited:abney_room"
+texts = [ "\"The room is in Chelsea, Watson, and we are not.\"" ]
+[[hints.parts]]
+done = "visited:abney_room"
+text = "Go DOWN to the street and CAB TO CHELSEA. At No. 9 (WEST from Lawrence Street), go UP to Mr Abney's sitting room."
+
+[[hints]]
+id = "room"
+done = ["clue:body", "clue:glasses", "clue:bureau"]
+texts = [ "\"Begin with the dead man and what is nearest him, Watson. A room is a page.\"" ]
+[[hints.parts]]
+done = "clue:body"
+text = "In Mr Abney's sitting room, EXAMINE THE BODY."
+[[hints.parts]]
+done = "clue:glasses"
+text = "EXAMINE THE SMALL TABLE."
+[[hints.parts]]
+done = "clue:bureau"
+text = "EXAMINE THE BUREAU."
+
+[[hints]]
+id = "papers"
+done = ["clue:diary", "clue:deposition"]
+texts = [ "\"He left some of his papers behind him, Watson. Read them.\"" ]
+[[hints.parts]]
+done = "clue:diary"
+text = "From the bureau, TAKE THE DIARY and EXAMINE it."
+[[hints.parts]]
+done = "clue:deposition"
+text = "From the bureau, TAKE THE DEPOSITION and EXAMINE it."
+
+[[hints]]
+id = "mantel"
+done = ["clue:card", "clue:cutting"]
+texts = [ "\"An old man keeps what matters to him where he can see it, Watson.\"" ]
+[[hints.parts]]
+done = "clue:card"
+text = "EXAMINE THE MANTEL, TAKE THE CARD, and EXAMINE it."
+[[hints.parts]]
+done = "clue:cutting"
+text = "From the mantel, TAKE THE CUTTING and EXAMINE it."
+
+[[hints]]
+id = "lestrade_coyle"
+done = "clue:lestrade_coyle"
+texts = [ "\"Lestrade has a theory, Watson. He always has.\"" ]
+[[hints.parts]]
+done = "clue:lestrade_coyle"
+text = "In Mr Abney's sitting room, TALK TO LESTRADE and ASK HIM ABOUT THE INQUIRY AGENT."
+
+[[hints]]
+id = "claim"
+done = "clue:holmes_claim"
+texts = [ "\"The deposition will mean little to you until you know the case it was sworn in, Watson.\"" ]
+[[hints.parts]]
+done = "clue:holmes_claim"
+text = "TALK TO HOLMES in Mr Abney's sitting room and ASK HIM ABOUT THE HAVERELL CLAIM."
+
+[[hints]]
+id = "bedroom"
+done = ["clue:trunk", "clue:latin_book"]
+texts = [ "\"There is a bedroom, Watson. Murderers go into bedrooms.\"" ]
+[[hints.parts]]
+done = "clue:trunk"
+text = "Go NORTH into the bedroom and EXAMINE THE TRUNK."
+[[hints.parts]]
+done = "clue:latin_book"
+text = "Behind the trunk: TAKE THE EXERCISE BOOK and EXAMINE it."
+
+[[hints]]
+id = "landlady"
+done = ["clue:grimwade_night", "clue:grimwade_coyle", "clue:grimwade_shadwell"]
+texts = [ "\"Landladies hear everything, Watson, and most of it through the floor.\"" ]
+[[hints.parts]]
+done = "clue:grimwade_night"
+text = "Go DOWN to the kitchen, TALK TO MRS GRIMWADE, and ASK HER ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:grimwade_coyle"
+text = "Ask Mrs Grimwade ABOUT THE BIG GENTLEMAN."
+[[hints.parts]]
+done = "clue:grimwade_shadwell"
+text = "Ask Mrs Grimwade ABOUT MR ABNEY."
+
+[[hints]]
+id = "dorcas"
+done = ["clue:dorcas_found", "clue:dorcas_letter"]
+texts = [ "\"Somebody found him, Watson, and somebody takes up his post.\"" ]
+[[hints.parts]]
+done = "clue:dorcas_found"
+text = "In the kitchen, TALK TO DORCAS and ASK HER ABOUT THIS MORNING."
+[[hints.parts]]
+done = "clue:dorcas_letter"
+text = "Ask Dorcas ABOUT THE LETTER."
+
+[[hints]]
+id = "house"
+done = ["clue:cosgrove_saw", "clue:lugg_beat"]
+texts = [ "\"A house has windows, Watson, and a street has a policeman. Both see things.\"" ]
+[[hints.parts]]
+done = "clue:cosgrove_saw"
+text = "Go UP to the attic, TALK TO MR COSGROVE, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:lugg_beat"
+text = "In Lawrence Street, TALK TO THE CONSTABLE and ASK LUGG ABOUT LAST NIGHT."
+
+[[hints]]
+id = "inn"
+done = ["clue:bulpitt_coyle", "clue:wilf_caller"]
+texts = [ "\"A public house across the street from a murder, Watson, is a public house full of witnesses.\"" ]
+[[hints.parts]]
+done = "clue:bulpitt_coyle"
+text = "Go EAST from Lawrence Street into the Cross Keys, TALK TO BULPITT, and ASK HIM ABOUT THE BIG CHAP."
+[[hints.parts]]
+done = "clue:wilf_caller"
+text = "In the Cross Keys, TALK TO WILF and ASK HIM ABOUT THE GENTLEMAN."
+
+[[hints]]
+id = "cab"
+done = "clue:tasker_fare"
+texts = [ "\"Our man left at half past nine on a night of fog, Watson. How do you leave Chelsea on such a night?\"" ]
+[[hints.parts]]
+done = "clue:tasker_fare"
+text = "Go SOUTH to the Embankment, go IN to the cabmen's shelter, TALK TO TASKER, and ASK HIM ABOUT THE LITTLE GENT."
+
+[[hints]]
+id = "paper"
+done = "clue:newspaper"
+texts = [ "\"I read the paper this morning before Lestrade came, Watson, and folded it at a column. You might read it too.\"" ]
+[[hints.parts]]
+done = "clue:newspaper"
+text = "In our sitting room at Baker Street, EXAMINE THE BREAKFAST TABLE, TAKE THE NEWSPAPER, and EXAMINE it."
+
+[[hints]]
+id = "next"
+done = "clue:holmes_next"
+texts = [
+  "\"Whom does our man mean to visit next, Watson? Somebody told us where Mr Abney went on Saturday, and why.\"",
+  "\"Two of the old witnesses are dead. Who else swore in the great case, and talked it over with Mr Abney?\"",
+]
+[[hints.parts]]
+done = "clue:holmes_next"
+text = "Once you have heard Mrs Grimwade on Mr Abney and read the cutting, go to Holmes in Mr Abney's sitting room and TELL HOLMES GOTOBED."

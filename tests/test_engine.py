@@ -602,5 +602,67 @@ class GameTests(unittest.TestCase):
         self.assertTrue(g.finished)
 
 
+class LongCaseTests(unittest.TestCase):
+    """Cab travel, a notebook in parts, and a bad ending met in play."""
+
+    def story(self, inputs=()):
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        data["rooms"]["d"] = {"name": "Far Street", "description": "D.", "exits": {}}
+        data["case"]["counters"] = {"clock": 0}
+        data["case"]["parts"] = [{"id": "one", "title": "Chelsea"},
+                                 {"id": "two", "title": "Shadwell"}]
+        data["clues"]["found_key"]["part"] = "two"
+        data["case"]["travel"] = {
+            "from": ["a", "d"], "effects": ["add:clock:5"],
+            "places": {"a": {"name": "Home", "aliases": ["baker street"]},
+                       "d": {"name": "Far Street", "aliases": ["shadwell"],
+                             "when": "clue:found_key"}}}
+        data["actions"].insert(0, {"verb": "pull", "target": "rope", "id": "late",
+                                "when": "ge:clock:5",
+                                "effects": ["ending:lose", "setn:clock:0", "goto:a"]})
+        self.assertEqual(validate(data), [])
+        return Game(Story(data), ScriptedConsole(inputs), autosave=False)
+
+    def test_cab_needs_a_known_place_and_a_street(self):
+        g = self.story()
+        g.handle("cab to shadwell")
+        self.assertTrue(g.failed)                        # not yet heard of
+        g.state.clues.append("found_key")
+        g.handle("go to shadwell")
+        self.assertEqual(g.state.room, "d")
+        self.assertEqual(g.state.counters["clock"], 5)
+        g.handle("take a cab back to baker street")
+        self.assertEqual(g.state.room, "a")
+        g.handle("north")
+        g.handle("drive to far street")
+        self.assertTrue(g.failed)                        # no cab to be had in room b
+        self.assertEqual(g.state.room, "b")
+        g.handle("map")
+        self.assertFalse(g.failed)
+
+    def test_notebook_parts(self):
+        g = self.story()
+        g.state.clues += ["rope_pulled", "found_key"]
+        mark = len(g.io.output)
+        g.handle("notebook shadwell")
+        said = "".join(g.io.output[mark:])
+        self.assertIn("A key.", said)
+        self.assertNotIn("Pulled.", said)
+        g.handle("notebook nowhere")
+        self.assertTrue(g.failed)
+
+    def test_ending_in_play_sets_the_case_back(self):
+        g = self.story([""])
+        g.state.clues.append("found_key")
+        g.handle("go shadwell")
+        g.state.room = "c"
+        g.state.locations["lamp"] = "player"
+        g.handle("pull rope")
+        self.assertIn("Lost.", "".join(g.io.output))
+        self.assertEqual((g.state.wrong, g.state.room, g.state.counters["clock"]), (1, "a", 0))
+        self.assertFalse(g.finished)
+
+
 if __name__ == "__main__":
     unittest.main()

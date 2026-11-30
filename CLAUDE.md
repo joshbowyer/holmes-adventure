@@ -295,6 +295,11 @@ must never learn it outside the game.
     Murders* (random-seeming series hiding one real target), *The Six Napoleons*
     (working down a list of targets). Mind the Great Hiatus for the year.
   - Build and test it act by act, over several sessions.
+  - **In progress** (started 2026-11-30): case id `fog`, "The November Fog", 1885,
+    sixpences, five parts planned. Part one (Baker Street hub and Chelsea: 11 rooms,
+    9 people, 24 clues, 4 sixpences) is written and tested. The bible in
+    `spoilers/stories/fog/bible.md` holds the whole plan; each part goes in its own
+    `actN.toml` (hints in file order, so parts' hints come in act order).
 
 - **Backlog: new technology of the era** (added 2026-11-29 at the user's choice; to be
   built after the 2026-11-29 premises; each is a hook or a clue mechanic, not yet a full
@@ -580,6 +585,19 @@ Exploration premises:
     process: die room and die book, hardening shop, press room, engine house, melting
     house, rolling room, weighing room, assay office, gate lodge with the police's
     gate and key books. Built a step harder by depth. Not yet played).
+  - **Long-case engine** (added 2026-11-30 for the London case):
+    - `case.draft = true`: validated and tested (every clue written so far must be
+      found by the walkthrough), but not shipped to the menu and needs no `final`.
+    - `case.parts` [{id, title}] and `part` on each clue: NOTEBOOK groups notes under
+      the parts; NOTEBOOK <part> shows one.
+    - `case.travel` {from [rooms where a cab may be had], not_here, text, effects,
+      places {room: {name, aliases, when, text?, effects?}}}: CAB TO / TAKE A CAB TO /
+      DRIVE TO <place>, or GO TO <place> where no exit answers; MAP lists the places
+      known (`when` holds). A ride is one timed turn plus its effects.
+    - Effect `ending:ID`: a bad ending met in play (too late), shown in full and counted
+      as a wrong conclusion; the effects after it set the case back to try again.
+    - `presence` may be [{when, text}] for someone who goes about with the player.
+    - `surface = true` on a container: "On the table you see...".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
     difficulty each time; just step it up.
