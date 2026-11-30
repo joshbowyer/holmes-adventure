@@ -272,6 +272,30 @@ must never learn it outside the game.
   mechanic), Snow Tracks, The Watermark, Winter Quarters, The Waxworks, The Department
   Store, The Time Ball, The Tea Warehouse.
 
+- **The long London case** (user's idea, 2026-11-30; next to be built, before The
+  Saleroom). A serial killer, Holmes and Watson one step behind him across London. Three
+  to four times a usual case (about 50-60 rooms, 40+ people, 150-200 clues). Agreed
+  shape, all approved by the user:
+  - **Dark is fine** (user, 2026-11-30): a series of killings, still in the Doyle
+    register (horror in the detail, not gore).
+  - **Acts as chapters**, four or five, each opening a new part of London, each a
+    small case of its own with real inferences; the acts' conclusions together link
+    the victims. Depth, not volume. A hub carries over (Baker Street, the Yard, a cab
+    rank); the notebook groups by act.
+  - **Cab travel** between districts once they have been named in play, costing time.
+  - **Behind him, by the player's progress, not a fixed clock**: cracking the chain
+    that points to the next place takes the player there just after him, and the
+    scene he just left is the richest to explore. TELL (Holmes or the police) is the
+    natural way to make a mid-case deduction that opens the next act.
+  - **The final act turns to getting ahead of him**: predict where and when he strikes
+    next, under a real deadline (user, 2026-11-30: "a great idea"); arriving too late
+    plays a bad ending and the player may resume, as with a wrong accusation. Earlier
+    acts never fail on time.
+  - **Avoid**: the Ripper (no Whitechapel, no autumn 1888; Frogwares did it), *The ABC
+    Murders* (random-seeming series hiding one real target), *The Six Napoleons*
+    (working down a list of targets). Mind the Great Hiatus for the year.
+  - Build and test it act by act, over several sessions.
+
 - **Backlog: new technology of the era** (added 2026-11-29 at the user's choice; to be
   built after the 2026-11-29 premises; each is a hook or a clue mechanic, not yet a full
   premise). Mind the Great Hiatus (May 1891 to 1894): X-rays and the films mean cases
@@ -585,6 +609,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-30): the user plays The Royal Mint. Then The Saleroom. Then the technology backlog. Census Night stays the finale (built last
+- Next step from here (2026-11-30): the user plays The Royal Mint. Then the long London case (see above). Then The Saleroom. Then the technology backlog. Census Night stays the finale (built last
   of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.
