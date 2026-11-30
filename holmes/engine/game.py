@@ -303,6 +303,12 @@ class Game:
                 st.counters[args[0]] = st.counters.get(args[0], 0) + int(args[1])
             elif kind == "setn":
                 st.counters[args[0]] = int(args[1])
+            elif kind == "checkpoint":
+                st.take_checkpoint()
+            elif kind == "restore":
+                # back to the checkpoint, knowing what was learned since
+                st.restore_checkpoint()
+                self.describe_room()
             elif kind == "ending":
                 # a bad ending met in play (too late, the wrong place): shown in full and
                 # counted like a wrong accusation; the effects after it set the case back
@@ -365,7 +371,7 @@ class Game:
         for c in here:
             if story.is_character(c):
                 ch = story.characters[c]
-                self.say(self.presence(ch) or f"{ch['name']} is here.", "person")
+                self.say(self.presence(ch) or f"{ch['name']} was there.", "person")
         self.show_exits()
         self.show_status()
 

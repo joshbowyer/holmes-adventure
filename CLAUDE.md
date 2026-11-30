@@ -296,8 +296,13 @@ must never learn it outside the game.
     (working down a list of targets). Mind the Great Hiatus for the year.
   - Build and test it act by act, over several sessions.
   - **In progress** (started 2026-11-30): case id `fog`, "The November Fog", 1885,
-    sixpences, five parts planned. Part one (Baker Street hub and Chelsea: 11 rooms,
-    9 people, 24 clues, 4 sixpences) is written and tested. The bible in
+    sixpences, five parts planned. Parts one (Baker Street hub and Chelsea) and two
+    (Shadwell) are written and tested: 18 rooms, 16 people, 45 clues, 8 sixpences.
+    **The deadline must never be baked in** (user, 2026-11-30: "how far back do you
+    get sent?"): the final part's clock starts from a fixed value at a `checkpoint`
+    effect, earlier parts never spend it, a too-late `ending:` is always followed by
+    `restore` (the validator insists), and the final part needs a test that its right
+    route, played from the checkpoint, arrives with time to spare. The bible in
     `spoilers/stories/fog/bible.md` holds the whole plan; each part goes in its own
     `actN.toml` (hints in file order, so parts' hints come in act order).
 
@@ -595,7 +600,9 @@ Exploration premises:
       DRIVE TO <place>, or GO TO <place> where no exit answers; MAP lists the places
       known (`when` holds). A ride is one timed turn plus its effects.
     - Effect `ending:ID`: a bad ending met in play (too late), shown in full and counted
-      as a wrong conclusion; the effects after it set the case back to try again.
+      as a wrong conclusion; it must be followed by `restore`. Effect `checkpoint`
+      saves the whole world (where a deadline begins); `restore` puts it back, keeping
+      the notebook, wrong conclusions, and hints bought.
     - `presence` may be [{when, text}] for someone who goes about with the player.
     - `surface = true` on a container: "On the table you see...".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than

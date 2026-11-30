@@ -203,3 +203,36 @@ how he knew they wavered (he reads the Committee's letters); how he came in (by
 appointment, in the Claimant's name); Mrs Tremlett (no accident); Coyle's part (he
 broke the witnesses, killed nobody); the Claimant (Haskett, an impostor who knows
 nothing of the murders). No followup this time.
+
+### Act 2: Shadwell (written)
+
+Tuesday, about 12:45 pm; Gotobed was killed at about 11:05, so we are two hours behind.
+
+Truth: Gotobed (who can write, slowly) wrote to "the Secretary" on Sunday; Kitteridge
+replied by Monday's last post (round clerk's hand, W.C.) fixing eleven on Tuesday.
+Gotobed sent his apprentice out for tobacco at ten to eleven ("take your time"), poured
+two tots of rum, and was struck at his counter as he turned to his pattern book, from
+behind and to the right, with the same life-preserver. Kitteridge cut page 41 (Haverell,
+August 1870) out of the pattern book, took Gotobed's deposition copy from the tin box,
+LEFT Coyle's note (it points at Coyle), and went down the alley at about 11:20 to
+Shadwell Dock Stairs, where Hosea Gubbins rowed him upriver to the Temple Stairs.
+
+- **Coyle** came on Monday afternoon and showed Gotobed a photograph (the Claimant's
+  forearm, taken for the defence): Gotobed went white, swore, and turned him out. The
+  apprentice reads this as anger at Coyle; in truth Gotobed saw red ink in the letters.
+- **The vermilion jar** on the ink shelf: "Vermilion. From Hori Toyo, Yokohama, 1878."
+  All the other pots are Indian ink. Zeke: the master never used red until '78. The
+  Claimant's tattoo has red letters (Act 4 shows it), so Gotobed's 1870 work cannot be
+  the Claimant's tattoo. Meaningless in Act 2; a chain closed in Act 4.
+- **Footmarks** in the sawdust: small, narrow, a gentleman's boot (Coyle's are huge).
+- **Act-level suspects**: Zeke Mudge the apprentice (alibi: Mr Abrahams the tobacconist,
+  draughts, 10:55 to 11:30); Nils Halvorsen, a Norwegian sailor who quarrelled over the
+  price of a mermaid and was sent off at half past ten (Inspector Mabey's theory; alibi:
+  Mrs Coker of the Ship and Shovel, drinking there from 10:35 on).
+- **The visitor**: Mrs Esther Pask (chandlery opposite) saw a little man in spectacles
+  and a round hat, with a black bag, go in at eleven and come out at about twenty past,
+  down the alley. Gubbins: took him to Temple Stairs; ink on the right middle finger
+  "like a clerk"; exact fare.
+- **Pointer to Act 3**: Coyle's note in the tin box: he will call for Gotobed at half
+  past nine on Wednesday and take up Mr Lomax at his studio in Regent Street on the way
+  to Gray's Inn. TELL HOLMES LOMAX.

@@ -29,6 +29,7 @@ class GameState:
     seating: dict = field(default_factory=dict)      # place id -> sitter, player's plan
     decoded: list = field(default_factory=list)      # tape passages read correctly
     attribution: dict = field(default_factory=dict)  # tape passage -> sender, player's view
+    checkpoint: dict | None = None                   # the world as it was when a deadline began
 
     @classmethod
     def new(cls, story) -> "GameState":
@@ -41,6 +42,24 @@ class GameState:
 
     def loc(self, thing: str) -> str:
         return self.locations.get(thing, "nowhere")
+
+    # What a restore keeps: what the player has learned and what it has cost them.
+    KEPT_ON_RESTORE = ("clues", "wrong", "hints_bought", "hint_levels", "turns", "checkpoint")
+
+    def take_checkpoint(self) -> None:
+        import copy
+        d = self.to_dict()
+        d.pop("checkpoint", None)
+        self.checkpoint = copy.deepcopy(d)       # not shared with the live state
+
+    def restore_checkpoint(self) -> None:
+        if not self.checkpoint:
+            return
+        import copy
+        back = GameState.from_dict(copy.deepcopy(self.checkpoint))
+        for k in back.__dataclass_fields__:
+            if k not in self.KEPT_ON_RESTORE:
+                setattr(self, k, getattr(back, k))
 
     def to_dict(self) -> dict:
         d = dict(self.__dict__)

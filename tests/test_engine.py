@@ -620,7 +620,9 @@ class LongCaseTests(unittest.TestCase):
                              "when": "clue:found_key"}}}
         data["actions"].insert(0, {"verb": "pull", "target": "rope", "id": "late",
                                 "when": "ge:clock:5",
-                                "effects": ["ending:lose", "setn:clock:0", "goto:a"]})
+                                "effects": ["ending:lose", "restore"]})
+        data["actions"].append({"verb": "pull", "target": "rope", "id": "start",
+                                "when": "lt:clock:5", "effects": ["checkpoint"]})
         self.assertEqual(validate(data), [])
         return Game(Story(data), ScriptedConsole(inputs), autosave=False)
 
@@ -652,16 +654,23 @@ class LongCaseTests(unittest.TestCase):
         g.handle("notebook nowhere")
         self.assertTrue(g.failed)
 
-    def test_ending_in_play_sets_the_case_back(self):
+    def test_ending_in_play_goes_back_to_the_checkpoint(self):
         g = self.story([""])
         g.state.clues.append("found_key")
-        g.handle("go shadwell")
+        g.apply(["checkpoint"])                          # the deadline begins in room a
+        g.handle("go shadwell")                          # costs time: clock 5
         g.state.room = "c"
         g.state.locations["lamp"] = "player"
-        g.handle("pull rope")
+        g.state.clues.append("rope_pulled")              # learned after the checkpoint
+        g.handle("pull rope")                            # too late
         self.assertIn("Lost.", "".join(g.io.output))
-        self.assertEqual((g.state.wrong, g.state.room, g.state.counters["clock"]), (1, "a", 0))
+        st = g.state
+        self.assertEqual((st.wrong, st.room, st.counters["clock"]), (1, "a", 0))
+        self.assertEqual(st.loc("lamp"), "a")            # the world is as it was
+        self.assertIn("rope_pulled", st.clues)           # what was learned is kept
         self.assertFalse(g.finished)
+        saved = GameState.from_dict(st.to_dict())       # and it survives a save
+        self.assertEqual(saved.checkpoint["room"], "a")
 
 
 if __name__ == "__main__":

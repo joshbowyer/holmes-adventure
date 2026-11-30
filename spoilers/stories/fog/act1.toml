@@ -538,22 +538,25 @@ description = "Sherlock Holmes: tall, lean, and grey-eyed, in his old mouse-colo
 presence = [
   { when = "at:sitting_room", text = "Holmes sat at the breakfast table in his dressing gown." },
   { when = "at:abney_room", text = "Holmes was going over the room with his lens, quick and silent as a hound on a scent." },
-  { text = "Holmes was with me." },
 ]
 unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
 unknown_show = '''Holmes glanced at it. "Yes, Watson. Where did it come from, and what does it tell you?"'''
 unknown_tell = '''"Hm," said Holmes. "I think not, Watson. Look again at what he has left us."'''
 details = [ { when = "!at:sitting_room", text = "He had put on his ulster and his ear-flapped travelling cap against the fog." } ]
 
+# Each part's greetings have `when`s that exclude one another, so the parts' files can
+# each add their own without caring about order.
+
 [[characters.holmes.greeting]]
-when = "clue:holmes_next"
+when = ["clue:holmes_next", "!visited:shop"]
 text = '''"Shadwell, Watson, and quickly," said Holmes.'''
 
 [[characters.holmes.greeting]]
-when = "at:sitting_room"
+when = ["at:sitting_room", "!clue:holmes_next"]
 text = '''"Lestrade has brought us a murder, Watson, and has waited with admirable patience while I finished my egg. Ask him about it, and then we shall go. If you want my opinion later in the day, it will cost you a sixpence, as usual."'''
 
 [[characters.holmes.greeting]]
+when = ["at:abney_room", "!clue:holmes_next"]
 text = '''"Come in, Watson, and mind where you tread. You are the medical man: look at the body. Then look at everything else, and read what is in the bureau, for I have, and I think you will want me to tell you about the Haverell claim. And when you have done, I shall want to know whom our caller means to visit next."'''
 
 [[characters.holmes.topics.claim]]

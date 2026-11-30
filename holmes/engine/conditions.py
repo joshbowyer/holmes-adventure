@@ -24,6 +24,10 @@ Effects are strings too:
   setn:COUNTER:N     set a counter to N
   ending:ID          play a bad ending met in play (counted as a wrong conclusion); the
                      effects after it set the case back so the player can try again
+  checkpoint         remember the whole world as it is now (where a deadline begins)
+  restore            put the world back to the checkpoint, keeping the notebook, wrong
+                     conclusions, and hints bought: always follow `ending` with this, so
+                     a player sent back is never sent back already too late
 """
 
 from __future__ import annotations
@@ -36,6 +40,7 @@ COND_ARITY = {"flag": 1, "has": 1, "at": 1, "visited": 1, "met": 1, "clue": 1, "
 EFFECT_ARITY = {
     "set": 1, "unset": 1, "clue": 1, "move": 2, "give": 1, "remove": 1,
     "open": 1, "close": 1, "goto": 1, "look": 0, "add": 2, "setn": 2, "ending": 1,
+    "checkpoint": 0, "restore": 0,
 }
 
 

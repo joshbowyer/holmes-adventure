@@ -476,7 +476,14 @@ def validate(data: dict) -> list[str]:
     clues_given |= {ch["clue"] for ch in chars.values() if "clue" in ch}
     clues_given |= clue_from_decoding
     gotos: list[str] = list(gotos_from_travel)
+    kinds_used = {split_term(e)[1] for _, effs in effects for e in as_list(effs)}
+    if "restore" in kinds_used and "checkpoint" not in kinds_used:
+        errs.append("effects: 'restore' is used but no 'checkpoint' is ever taken")
     for where, effs in effects:
+        ks = [split_term(e)[1] for e in as_list(effs)]
+        if "ending" in ks and "restore" not in ks[ks.index("ending"):]:
+            errs.append(f"{where}: an ending met in play must be followed by 'restore', "
+                        "so the player is not sent back already too late")
         for e in as_list(effs):
             neg, kind, args = split_term(e)
             if neg or kind not in EFFECT_ARITY or len(args) != EFFECT_ARITY[kind]:

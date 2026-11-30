@@ -1,0 +1,750 @@
+# ====================================================================================
+# PART TWO: SHADWELL
+# ====================================================================================
+
+[case.travel.places.shadwell_high]
+name = "Shadwell"
+aliases = ["shadwell", "shadwell high street", "high street", "gotobed's", "gotobed's shop", "the tattooer's", "tattooer's"]
+when = "clue:holmes_next"
+text = "It was an hour's drive and more to Shadwell, through the City and out along the Commercial Road, the fog growing browner and the street cries stranger with every mile. Holmes sat with his chin on his chest and said not one word."
+
+# ---------------------------------------------------------------- rooms
+
+[rooms.shadwell_high]
+name = "Shadwell High Street"
+aliases = ["shadwell high street", "high street", "shadwell", "street"]
+description = """
+Shadwell High Street: a long, mean, crooked street of ship-chandlers, slop-shops, and sailors' boarding houses, with the masts in the Shadwell Basin showing now and then through the fog like the bones of drowned trees. Over one narrow shop on the north side hung a painted board. Opposite it, to the south, was a ship-chandler's; to the east a tobacconist's, with a wooden Highlander at its door; and to the west a public house, the Ship and Shovel. Between the houses an alley ran down, southeast, to the river stairs.
+"""
+on_enter = [
+  { once = true, text = "A knot of loafers stood about the tattooer's door, and a constable was keeping them off it. Holmes went straight in.", effects = ["move:holmes:shop"] },
+]
+[rooms.shadwell_high.exits]
+north = { to = "shop", aliases = ["shop", "tattooer's", "gotobed's", "tattoo shop", "in"] }
+in = { to = "shop", aliases = ["shop"] }
+south = { to = "chandlery", aliases = ["chandler's", "ship-chandler's", "chandlery"] }
+east = { to = "tobacconist", aliases = ["tobacconist's", "tobacconist"] }
+west = { to = "ship_shovel", aliases = ["ship and shovel", "public house", "pub"] }
+southeast = { to = "stairs", aliases = ["alley", "river stairs", "stairs", "river"] }
+
+[rooms.shop]
+name = "Gotobed's Shop"
+aliases = ["shop", "tattoo shop", "gotobed's shop", "tattooer's"]
+description = """
+Gotobed's shop: one low room with a sawdust floor, lit by a gas jet at noon. The walls were papered with designs, all coloured by hand and priced: anchors, hearts, mermaids, ships in full sail, and the Crucifixion. There were a barber's chair for the customer, a counter with a big pattern book open upon it, and a shelf of ink pots; and on an upturned barrel by the stove stood two little glasses. On the floor behind the counter, under a sheet, lay the tattooer's body. A door behind the counter led north to the back parlour, and the street was to the south.
+"""
+[rooms.shop.exits]
+south = { to = "shadwell_high", aliases = ["street", "high street", "out"] }
+out = { to = "shadwell_high", aliases = ["street"] }
+north = { to = "parlour", aliases = ["back parlour", "parlour", "door"] }
+
+[rooms.parlour]
+name = "The Back Parlour"
+aliases = ["back parlour", "parlour"]
+description = """
+The back parlour, where the old man had lived: a bed in the corner, a sea chest, a ship in a bottle on the mantel, and on the table a tin box with its lid thrown open. A lanky youth of seventeen sat on the bed with his face in his hands. The shop was to the south.
+"""
+[rooms.parlour.exits]
+south = { to = "shop", aliases = ["shop", "out"] }
+out = { to = "shop", aliases = ["shop"] }
+
+[rooms.chandlery]
+name = "The Ship-Chandler's"
+aliases = ["chandler's", "chandlery", "ship-chandler's"]
+description = """
+Mrs Pask's ship-chandlery: coils of rope, lanterns, and oilskins hanging from the beams like hanged men, and a counter under the window, from which one looked straight across the street at the tattooer's door. A sharp-eyed little woman in a shawl sat behind the counter. The street was to the north.
+"""
+[rooms.chandlery.exits]
+north = { to = "shadwell_high", aliases = ["street", "out"] }
+out = { to = "shadwell_high", aliases = ["street"] }
+
+[rooms.tobacconist]
+name = "The Tobacconist's"
+aliases = ["tobacconist's", "tobacconist"]
+description = """
+A narrow tobacconist's, smelling richly of shag and snuff, with jars of tobacco along the shelves and a draughts board set out on the counter. An old man in a velvet skull-cap stood behind it. The street was to the west.
+"""
+[rooms.tobacconist.exits]
+west = { to = "shadwell_high", aliases = ["street", "out"] }
+out = { to = "shadwell_high", aliases = ["street"] }
+
+[rooms.ship_shovel]
+name = "The Ship and Shovel"
+aliases = ["ship and shovel", "public house", "pub"]
+description = """
+The Ship and Shovel: a dark, low bar full of tobacco smoke and the smell of rum, with a fire, benches along the walls, and the bar. A big, fair-bearded sailor sat alone at a table with a pot of beer and a grievance, and a bony landlady watched him from behind the bar. The street was to the east.
+"""
+[rooms.ship_shovel.exits]
+east = { to = "shadwell_high", aliases = ["street", "out"] }
+out = { to = "shadwell_high", aliases = ["street"] }
+
+[rooms.stairs]
+name = "Shadwell Dock Stairs"
+aliases = ["shadwell dock stairs", "river stairs", "stairs"]
+description = """
+Shadwell Dock Stairs: a flight of slimy stone steps going down between two warehouses into the fog, and at the foot of them the river, brown and moving, though one could see no farther than a boat's length. A waterman's skiff lay at the foot of the steps, and the waterman sat in it under a tarpaulin, smoking. The alley led back up, northwest, to the High Street.
+"""
+[rooms.stairs.exits]
+northwest = { to = "shadwell_high", aliases = ["alley", "high street", "street", "up"] }
+up = { to = "shadwell_high", aliases = ["alley"] }
+
+# ---------------------------------------------------------------- items: the High Street
+
+[items.sh_board]
+name = "painted board"
+aliases = ["board", "sign", "painted arm", "narrow shop", "shop"]
+location = "shadwell_high"
+scenery = true
+description = "A board painted with a brawny arm covered in anchors, hearts, and serpents, and the words: Z. GOTOBED, TATTOOER. ANY DESIGN. SAILORS' WORK A SPECIALITY. ESTd. 1846."
+
+[items.sh_masts]
+name = "masts"
+aliases = ["shadwell basin", "basin", "bones"]
+location = "shadwell_high"
+scenery = true
+description = "The masts of the ships in the Shadwell Basin, bare and black, appearing and disappearing in the fog."
+
+[items.highlander]
+name = "wooden Highlander"
+aliases = ["highlander"]
+location = "shadwell_high"
+scenery = true
+description = "The tobacconist's wooden Highlander, taking snuff for ever, with the paint worn off his nose."
+
+[items.sh_alley]
+name = "alley"
+aliases = ["passage"]
+location = "shadwell_high"
+scenery = true
+description = "A narrow alley between two houses, going down steeply towards the river."
+
+# ---------------------------------------------------------------- items: the shop
+
+[items.designs]
+name = "designs"
+aliases = ["walls", "design", "anchors", "hearts", "mermaids", "ships", "crucifixion"]
+location = "shop"
+scenery = true
+description = "Sheets of designs pasted on the walls, each coloured by hand and priced in pencil: an anchor 2s., a heart and name 2s. 6d., a mermaid 5s., a full-rigged ship 10s., the Crucifixion across the back £1. All of them were in blue-black, the old sailors' way, but a few of the newest, at one end, had touches of red."
+
+[items.barber_chair]
+name = "barber's chair"
+aliases = ["chair", "customer's chair"]
+location = "shop"
+scenery = true
+description = "An old barber's chair with a padded arm-rest, worn black, where the customer laid his arm."
+
+[items.pattern_book]
+name = "pattern book"
+aliases = ["book", "big pattern book", "ledger", "index"]
+location = "shop"
+scenery = true
+cant_take = "It was a great ledger as heavy as a family Bible, and better left where it lay."
+description = "A great ledger, open on the counter: the old man's pattern book, in which every piece of work he had done for forty years was entered in a slow, square hand, with a little drawing beside each: date, name, ship, design, and price. At the back was an index of names. I turned to H, and found: \"Haverell, young gent. Anchor & R.H., forearm. 3 Aug. 1870. p. 41.\" I turned to page 41. It was not there. It had been cut out, close to the binding, with a very sharp knife, so neatly that one had to look twice to see that it was gone."
+clue = "pattern_book"
+
+[items.ink_shelf]
+name = "shelf"
+aliases = ["ink pots", "ink", "pots", "shelf of ink pots", "inks"]
+location = "shop"
+scenery = true
+description = "A shelf of little stone pots of Indian ink, the blue-black that sailors' tattoos are done in, all labelled in the same square hand; and at the end of the row, one red jar, different from the rest."
+
+[items.red_jar]
+name = "red jar"
+aliases = ["jar", "vermilion", "red"]
+location = "shop"
+scenery = true
+description = "A squat red jar with a Japanese brush drawn on the lid, and on it a label in the old man's hand: \"Vermilion. Had of a Japanese tattooer off the Yokohama boat, 1878. Mind it.\""
+clue = "vermilion"
+
+[items.barrel]
+name = "barrel"
+aliases = ["upturned barrel", "glasses", "two glasses", "two little glasses", "rum", "stove"]
+location = "shop"
+scenery = true
+description = "On the barrel head, a black bottle of rum and two little glasses. One had been drunk and had a sticky ring in it. The other was full to the brim, and nobody had touched it."
+clue = "tots"
+
+[items.sawdust]
+name = "floor"
+aliases = ["sawdust", "sawdust floor", "footmarks", "footprints", "prints"]
+location = "shop"
+scenery = true
+description = "The fog had come in on everybody's boots and damped the sawdust, so that it held a print. Most of the marks were the constable's great boots and the boy's. But there was one other set, clear in the damp patch by the counter and again by the parlour door: small and narrow, with a neat heel, a gentleman's walking boot, a size six or seven at the most."
+clue = "sawdust"
+
+[items.body2]
+name = "body"
+aliases = ["gotobed", "old man", "tattooer", "sheet", "dead man", "corpse"]
+location = "shop"
+scenery = true
+description = "I turned back the sheet. Zachary Gotobed had been a big, bald, broad old seaman, tattooed to the eyebrows, with forearms like hams. He lay on his side behind the counter, as he had fallen. He had been struck once, on the left temple, from behind and a little to his right, by a short, heavy, rounded weapon. It was the same blow as in Chelsea, in the same place, to an inch; and he had been dead some two hours."
+clue = "body2"
+
+# ---------------------------------------------------------------- items: the parlour
+
+[items.p_bed]
+name = "bed"
+aliases = ["corner"]
+location = "parlour"
+scenery = true
+description = "An old man's bed, made up as tight as a hammock."
+
+[items.sea_chest]
+name = "sea chest"
+aliases = ["chest"]
+location = "parlour"
+scenery = true
+container = true
+description = "A sailor's sea chest with rope beckets, his name cut in the lid: Z. GOTOBED, H.M.S. TERMAGANT. Inside, an old pea-jacket, a sextant, and a bundle of letters from a sister in Deal."
+details = [ { when = "loc:coin_chest:sea_chest", text = "In the till of the chest, among some buttons, lay a sixpence." } ]
+
+[items.coin_chest]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "sea_chest"
+coin = true
+description = "A sixpence, green with sea air."
+take_text = "I took the sixpence from among the buttons."
+
+[items.ship_bottle]
+name = "ship in a bottle"
+aliases = ["ship", "bottle", "mantel"]
+location = "parlour"
+scenery = true
+description = "A full-rigged ship in a bottle, very finely made: the old man's own work, I supposed, from some long middle watch."
+
+[items.tin_box]
+name = "tin box"
+aliases = ["box", "lid", "table"]
+location = "parlour"
+scenery = true
+container = true
+surface = false
+description = "A japanned tin box with its lid thrown open, in which the old man had kept what papers he had: his discharge from the Navy, a burial-club card, a Bible with his family's births in it. It had been turned over."
+details = [ { when = "loc:coyle_note:tin_box", text = "On top of the papers lay a note, folded once." } ]
+clue = "tin_box"
+
+[items.coyle_note]
+name = "note"
+aliases = ["folded note", "coyle's note", "letter"]
+location = "tin_box"
+description = "A note in the same big, sprawling hand as the back of the card in Chelsea: \"Mr Gotobed. I will call for you at half past nine on Wednesday, and we shall go up to Gray's Inn together, taking up Mr Lomax, the photographer, at his studio in Regent Street on the way, for he is of your mind. Say nothing to anybody. R. Coyle.\""
+clue = "coyle_note"
+take_text = "I took the note."
+
+# ---------------------------------------------------------------- items: about the street
+
+[items.rope]
+name = "rope"
+aliases = ["coils", "coils of rope", "coil"]
+location = "chandlery"
+scenery = true
+container = true
+description = "Coils of new manila rope, piled up like cheeses."
+details = [ { when = "loc:coin_rope:rope", text = "In the middle of the topmost coil, where some customer had dropped it, lay a sixpence." } ]
+
+[items.coin_rope]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "rope"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence out of the coil."
+
+[items.lanterns]
+name = "lanterns"
+aliases = ["lantern"]
+location = "chandlery"
+scenery = true
+description = "Ships' lanterns, red, green, and white."
+
+[items.oilskins]
+name = "oilskins"
+aliases = ["oilskin", "beams"]
+location = "chandlery"
+scenery = true
+description = "Oilskin coats and sou'westers hanging from the beams, turning slowly in the draught from the door."
+
+[items.ch_counter]
+name = "counter"
+aliases = ["window"]
+location = "chandlery"
+scenery = true
+description = "A counter under the window. Sitting behind it, Mrs Pask could see the tattooer's door across the street without lifting her head, and plainly did."
+
+[items.tobacco_jars]
+name = "jars"
+aliases = ["jars of tobacco", "shelves", "tobacco", "snuff"]
+location = "tobacconist"
+scenery = true
+description = "Jars of shag, bird's-eye, and Cavendish, and a row of snuffs."
+
+[items.draughts]
+name = "draughts board"
+aliases = ["draughts", "board", "counter"]
+location = "tobacconist"
+scenery = true
+description = "A draughts board with a game half played on it, left off in a hurry."
+
+[items.ss_fire]
+name = "fire"
+aliases = ["fireplace"]
+location = "ship_shovel"
+scenery = true
+description = "A smoky coal fire."
+
+[items.ss_benches]
+name = "benches"
+aliases = ["bench"]
+location = "ship_shovel"
+scenery = true
+container = true
+description = "Wooden benches along the walls, carved with the names of ships and sweethearts."
+details = [ { when = "loc:coin_bench:ss_benches", text = "Under the end of one, in the sawdust, a sixpence glinted." } ]
+
+[items.coin_bench]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "ss_benches"
+coin = true
+description = "A sixpence."
+take_text = "I picked up the sixpence."
+
+[items.ss_bar]
+name = "bar"
+aliases = ["counter"]
+location = "ship_shovel"
+scenery = true
+description = "A bar wet with rings, and a row of rum casks behind it."
+
+[items.steps]
+name = "steps"
+aliases = ["stone steps", "slimy steps", "flight"]
+location = "stairs"
+scenery = true
+container = true
+surface = true
+description = "Stone steps green with weed and slime, going down into the river."
+details = [ { when = "loc:coin_steps:steps", text = "In a crack of the third step from the top, a sixpence had lodged." } ]
+
+[items.coin_steps]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "steps"
+coin = true
+description = "A sixpence, wet."
+take_text = "I worked the sixpence out of the crack."
+
+[items.river2]
+name = "river"
+aliases = ["water"]
+location = "stairs"
+scenery = true
+description = "The river, brown and quick, carrying sticks and straw past the foot of the steps and out of sight."
+
+[items.warehouses]
+name = "warehouses"
+aliases = ["warehouse"]
+location = "stairs"
+scenery = true
+description = "Two blind brick warehouses, with cranes overhead."
+
+[items.skiff]
+name = "skiff"
+aliases = ["boat", "tarpaulin"]
+location = "stairs"
+scenery = true
+description = "A waterman's skiff, freshly tarred, with a pair of long sculls shipped and a tarpaulin over the stern sheets."
+
+# ---------------------------------------------------------------- people
+
+[[characters.holmes.presence]]
+when = "at:shop"
+text = "Holmes was on his knees in the sawdust."
+
+[[characters.holmes.greeting]]
+when = ["at:shop", "!clue:holmes_next2"]
+text = '''"Two hours, Watson," said Holmes, without looking up. "He has been here two hours before us, and he has done it again. Look at the old man, and tell me whether it is not the same hand. Then look at everything else. And when you have done, ask me about the same hand, and I will tell you what I see."'''
+
+[[characters.holmes.greeting]]
+when = "clue:holmes_next2"
+text = '''"Regent Street, Watson," said Holmes, "and pray God the fog is thinner in the West End."'''
+
+[[characters.holmes.topics.same_hand]]
+aliases = ["the same hand", "same hand", "the same man", "same man", "what he sees", "what you see", "chelsea"]
+when = ["clue:body2", "clue:tots", "clue:sawdust"]
+text = '''"The same man, Watson, beyond a doubt. The same blow, from the same side, with the same weapon: a right-handed man standing behind and to the right of a seated or a stooping victim. The same glass poured and left. A man let in by appointment, by somebody who was pleased to see him, as Abney was pleased. And the same little man that Chelsea saw, small boots and all. Inspector Mabey would like it to be his sailor. It is not his sailor."'''
+effects = ["clue:holmes_series"]
+
+[[characters.holmes.topics.same_hand]]
+text = '''"Look at the old man first, Watson, and at the glasses, and at the floor. Then ask me."'''
+
+[[characters.holmes.tells.lomax]]
+aliases = ["lomax", "mr lomax", "ralph lomax", "the photographer", "photographer", "regent street", "lomax the photographer", "the studio", "his studio"]
+when = "clue:coyle_note"
+text = '''"Lomax," said Holmes. "Yes. The photographer in Regent Street, who is 'of your mind', and who was to be taken up on the way to Gray's Inn tomorrow. Two hours behind, Watson, at Shadwell; how far behind shall we be at Regent Street? Inspector, I leave you your sailor, with my compliments. Come, Watson!"'''
+effects = ["clue:holmes_next2"]
+
+[characters.mabey]
+name = "Inspector Mabey"
+aliases = ["mabey", "inspector mabey", "inspector", "police", "local inspector"]
+location = "shop"
+confidant = true
+description = "Inspector Mabey of the local division: a heavy, slow, honest man with a walrus moustache, who knew every crimp and boarding-master between the Tower and Limehouse, and did not care for gentlemen from Baker Street."
+presence = "Inspector Mabey stood by the stove with his notebook."
+unknown_topic = '''"I couldn't say," said Mabey.'''
+unknown_show = '''Mabey looked at it, and at me. "Well?"'''
+
+[[characters.mabey.greeting]]
+text = '''"Baker Street, is it? Well, you're welcome to look, gentlemen, but I've a man in my eye. I'll tell you about the old man, if you like; and about the sailor, which is where this ends."'''
+
+[[characters.mabey.topics.old_man]]
+aliases = ["the old man", "old man", "gotobed", "zachary gotobed", "the case", "case", "the murder", "murder"]
+text = '''"Zachary Gotobed, seventy-four, tattooer, forty years in this shop and a seaman before that. His boy found him on the floor at twenty-five to twelve, when he came back from the tobacconist's, and ran for the constable. Struck on the head. There's money in the till, four pound odd, not touched. The boy says the old man sent him out at ten to eleven and told him to take his time."'''
+effects = ["clue:mabey_case"]
+
+[[characters.mabey.topics.sailor]]
+aliases = ["the sailor", "sailor", "halvorsen", "nils halvorsen", "norwegian", "your man", "the man in your eye"]
+text = '''"A big Norwegian off a timber boat, Halvorsen, came in this morning wanting a mermaid on his chest for half the price, and the old man wouldn't have it and turned him out at half past ten, and Halvorsen swore at him from the street, the chandler's woman says, so that you could hear it at the Basin. He's in the Ship and Shovel now, drinking. He's the size to do it, and he's got the temper, and I'll have him at the station before dark."'''
+effects = ["clue:mabey_sailor"]
+
+[characters.zeke]
+name = "Zeke"
+aliases = ["zeke", "zeke mudge", "ezekiel mudge", "mudge", "apprentice", "boy", "the boy", "youth", "lanky youth"]
+location = "parlour"
+description = "Ezekiel Mudge, called Zeke, the old man's apprentice: a lanky youth of seventeen with blue-stained fingers, a fine anchor half finished on his own wrist, and eyes red from crying, which he did not try to hide."
+presence = "Zeke, the apprentice, sat on the bed."
+unknown_topic = '''"Dunno, sir," said Zeke, wiping his nose.'''
+unknown_show = '''Zeke looked at it and shook his head.'''
+
+[[characters.zeke.greeting]]
+text = '''"It was me found him, sir. If I hadn't gone out for his baccy... He sent me, sir; he said take your time. I'll tell you about this morning, and the letters, and the big gent in the cape, and the court paper, and anything you like, sir, if it'll catch him."'''
+
+[[characters.zeke.topics.morning]]
+aliases = ["this morning", "morning", "found him", "baccy", "the baccy", "tobacco", "take your time"]
+text = '''"At ten to eleven he give me a shilling and says, 'Go and get me an ounce of shag from Abrahams, Zeke, and take your time; I've a gentleman coming at eleven on private business.' He'd put out the rum and the two glasses himself, which he never did for anybody. So I went to Abrahams', and his grandson was there and we had a game of draughts, and I come back at twenty-five to twelve, and the shop door was on the latch, and he was on the floor behind the counter."'''
+effects = ["clue:zeke_morning"]
+
+[[characters.zeke.topics.letters]]
+aliases = ["the letters", "letters", "letter", "the post", "post", "secretary"]
+text = '''"He wrote a letter Sunday, sir, which he never does: sat over it two hours with his tongue out, and sent me to post it. It was to a Mister Somebody, Secretary, somewhere up West; I can't read joined-up, sir, not proper. And Monday, by the last post, there come a letter back for him, in a clerk's hand, very round and neat, postmark W.C.; and he read it and nodded, and said, 'Eleven tomorrow, then.' He kept it in his jacket. It ain't there now. I looked."'''
+effects = ["clue:zeke_letters"]
+
+[[characters.zeke.topics.big_gent]]
+aliases = ["the big gent", "big gent", "big gent in the cape", "the cape", "cape", "coyle", "mr coyle", "monday"]
+text = '''"Monday afternoon, sir: a big gent in a cape, red in the face, with a voice like a bosun's. He'd been once before, Saturday week. He showed the master a photograph, close, and the master put on his spectacles and looked at it a long while, and went white as paper, and swore something terrible; and then he told the big gent to get out, and he got. The master wouldn't say a word about it after. Only he sat up late with his pattern book."'''
+effects = ["clue:zeke_coyle"]
+
+[[characters.zeke.topics.court_paper]]
+aliases = ["the court paper", "court paper", "paper", "the deposition", "deposition", "the great case", "case", "tin box", "the box"]
+text = '''"He'd a paper from the court, sir, all about the young gent's tattoo, that he swore to before a judge in October; proud of it, he was, and read it to everybody. He kept it in the tin box. It's gone. Somebody's turned the box over, and it's gone, and there's nothing else gone that I can see."'''
+effects = ["clue:zeke_paper"]
+
+[[characters.zeke.topics.red]]
+aliases = ["the red", "red", "vermilion", "red jar", "the red jar", "jar", "red ink", "colours"]
+text = '''"The red, sir? The master never touched red till '78, when he had that jar off a Japanese tattooer off the Yokohama boat. Before that it was all blue-black, the old sailors' way. English red goes bad in the skin, he used to say, and runs; the Japanese red don't. He was proud of that jar."'''
+effects = ["clue:zeke_red"]
+
+[characters.pask]
+name = "Mrs Pask"
+aliases = ["pask", "mrs pask", "esther pask", "chandler", "little woman", "woman"]
+location = "chandlery"
+description = "Mrs Esther Pask, widow, ship-chandler: small, sharp, and grey, in a shawl, with eyes that missed nothing that crossed the street."
+presence = "Mrs Pask sat behind her counter."
+unknown_topic = '''"Not that I know of," said Mrs Pask.'''
+unknown_show = '''"Never seen it," said Mrs Pask.'''
+
+[[characters.pask.greeting]]
+text = '''"You'll be wanting to know what I saw this morning. Everybody does, and I saw it all, for I sit here, and there's nothing else to look at."'''
+
+[[characters.pask.topics.morning]]
+aliases = ["this morning", "what i saw", "morning", "the gentleman", "the visitor", "visitor", "the sailor", "sailor"]
+text = '''"At half past ten that great Norwegian came out of the old man's door swearing like a heathen, and went off to the Ship and Shovel. At eleven, by St Paul's clock (the Shadwell one, not the City), a little gentleman came along out of the fog: a round hat, spectacles, a dark coat, a black bag in his hand. He looked at the board, and went in, and the door shut. At twenty past, or near it, out he came again, quick but not running, with his bag, and turned down the alley to the stairs. A little, quiet, respectable sort. I thought he was a doctor, or a clerk come about a debt."'''
+effects = ["clue:pask_saw"]
+
+[characters.abrahams]
+name = "Mr Abrahams"
+aliases = ["abrahams", "mr abrahams", "tobacconist", "old man in a skull-cap"]
+location = "tobacconist"
+description = "Mr Abrahams, tobacconist: a gentle old man in a velvet skull-cap, with a white beard stained with snuff."
+presence = "Mr Abrahams stood behind his counter."
+unknown_topic = '''"I could not tell you, sir," said Mr Abrahams.'''
+unknown_show = '''Mr Abrahams shook his head.'''
+
+[[characters.abrahams.greeting]]
+text = '''"Terrible, terrible, sir. Such a neighbour, forty years. And the apprentice, poor boy, was here with my grandson when it happened; the Inspector asked me."'''
+
+[[characters.abrahams.topics.apprentice]]
+aliases = ["the apprentice", "apprentice", "zeke", "the boy", "boy", "draughts", "grandson"]
+text = '''"He came in for an ounce of shag at five minutes to eleven, and my grandson had the board out, and they sat down to draughts, as boys will. He was here till half past eleven, sir, never out of my sight; and then he said, 'Lor, the master,' and ran. A minute after, I heard him crying out in the street."'''
+effects = ["clue:abrahams_alibi"]
+
+[characters.halvorsen]
+name = "Halvorsen"
+aliases = ["halvorsen", "nils halvorsen", "sailor", "norwegian", "fair-bearded sailor"]
+location = "ship_shovel"
+description = "Nils Halvorsen, A.B., of the barque Solveig, timber from Drammen: a huge, fair, slow man with a beard like a haystack and a pot of beer in front of him, aggrieved with all England."
+presence = "Halvorsen sat at a table with his beer."
+unknown_topic = '''"I know nothing," said Halvorsen heavily.'''
+unknown_show = '''Halvorsen looked at it and shrugged his great shoulders.'''
+
+[[characters.halvorsen.greeting]]
+text = '''"You are police? No? Good. I tell you about the old man. He was a thief, but I did not kill him. I have sat here since, all the morning."'''
+
+[[characters.halvorsen.topics.old_man]]
+aliases = ["the old man", "old man", "gotobed", "the mermaid", "mermaid", "this morning", "thief"]
+text = '''"I go to him at ten for a mermaid, here, on my chest. Five shillings he wants! I offer half a crown. He laughs, and then he looks at his clock, and he says, 'Get out, I have a gentleman at eleven, private,' and he puts me out of the door at half past ten. So I swear at him; yes. Then I come here, and here I sit. Ask her." He jerked his beard at the landlady.'''
+effects = ["clue:halvorsen_story"]
+
+[characters.coker]
+name = "Mrs Coker"
+aliases = ["coker", "mrs coker", "landlady", "bony landlady"]
+location = "ship_shovel"
+description = "Mrs Coker of the Ship and Shovel: bony, black-eyed, and unimpressed by anything on two legs."
+presence = "Mrs Coker watched from behind the bar."
+unknown_topic = '''"Don't know," said Mrs Coker.'''
+unknown_show = '''"Don't know it," said Mrs Coker.'''
+
+[[characters.coker.greeting]]
+text = '''"If it's about the sailor, he's been there since twenty-five to eleven, and he ain't moved but to the yard and back, and he's had seven pints. I don't hold with him, but there it is."'''
+
+[[characters.coker.topics.sailor]]
+aliases = ["the sailor", "sailor", "halvorsen", "norwegian", "him"]
+text = '''"Twenty-five to eleven he come in, swearing about the old man, and sat down where he is now. Out to the yard twice, a minute each time; you can't get out of my yard but through this bar. Seven pints, and not a penny over his reckoning. He never went near the old man's, mister. I'll swear to it, and so will the four others that was in."'''
+effects = ["clue:coker_alibi"]
+
+[characters.gubbins]
+name = "Gubbins"
+aliases = ["gubbins", "hosea gubbins", "waterman", "boatman"]
+location = "stairs"
+description = "Hosea Gubbins, licensed waterman: an old, brown, close-mouthed man in a tarpaulin hat, who had rowed on that river man and boy for sixty years."
+presence = "Gubbins, the waterman, sat in his skiff."
+unknown_topic = '''Gubbins took his pipe out, considered, and put it back. "No," he said.'''
+unknown_show = '''Gubbins looked at it and said nothing.'''
+
+[[characters.gubbins.greeting]]
+text = '''"Boat, sir? Not in this, sir, not for less than double. I've had one fool today already. A gentleman, it was."'''
+
+[[characters.gubbins.topics.gentleman]]
+aliases = ["the gentleman", "gentleman", "a gentleman", "the fool", "fool", "today", "fare", "the fare"]
+text = '''"Twenty past eleven, or thereabouts, sir, a little gentleman come down them steps in a hurry and says, 'Temple Stairs, waterman, as quick as you like.' Round hat, spectacles, a little black bag he held on his knees all the way. Never said a word more, sir, all the way up, and it took an hour, the fog being what it was. Paid me the fare to the penny, and not a penny over, and went up the Temple Stairs into the fog. I noticed his hand when he paid me, sir: the middle finger of his right hand all stained blue with ink, at the side, like a clerk's."'''
+effects = ["clue:gubbins_fare"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.mabey_case]
+part = "shadwell"
+text = "Inspector Mabey: Zachary Gotobed, 74, tattooer, found dead behind his counter at 11:35 by his apprentice. Struck on the head. Four pounds in the till untouched. The old man had sent the boy out at ten to eleven, telling him to take his time."
+
+[clues.mabey_sailor]
+part = "shadwell"
+text = "Inspector Mabey suspects Nils Halvorsen, a Norwegian sailor, who quarrelled with Gotobed over the price of a mermaid, was turned out at half past ten, and swore at him from the street."
+
+[clues.body2]
+part = "shadwell"
+text = "Gotobed's body: struck once on the left temple, from behind and a little to his right, with a short, heavy, rounded weapon: the same blow as Abney's. Dead some two hours (since about eleven)."
+
+[clues.tots]
+part = "shadwell"
+text = "On the barrel by the stove: rum and two little glasses; one drunk, one full to the brim and untouched."
+
+[clues.sawdust]
+part = "shadwell"
+text = "In the damp sawdust of Gotobed's shop, by the counter and the parlour door: a small, narrow gentleman's walking boot, size six or seven at most."
+
+[clues.pattern_book]
+part = "shadwell"
+text = "Gotobed's pattern book: the index has 'Haverell, young gent. Anchor & R.H., forearm. 3 Aug. 1870. p. 41.' Page 41 has been cut out, close to the binding, with a very sharp knife."
+
+[clues.vermilion]
+part = "shadwell"
+text = "On Gotobed's ink shelf, all Indian ink (blue-black) but one red jar: 'Vermilion. Had of a Japanese tattooer off the Yokohama boat, 1878. Mind it.'"
+
+[clues.tin_box]
+part = "shadwell"
+text = "Gotobed's tin box of papers has been turned over."
+
+[clues.coyle_note]
+part = "shadwell"
+text = "In Gotobed's tin box, a note from Coyle: he will call for Gotobed at half past nine on Wednesday to go up to Gray's Inn together, 'taking up Mr Lomax, the photographer, at his studio in Regent Street on the way, for he is of your mind. Say nothing to anybody.'"
+
+[clues.holmes_series]
+part = "shadwell"
+text = "Holmes: the same man as in Chelsea: the same blow by a right-handed man standing behind; the same glass poured and left; let in by appointment by a man who was glad to see him; small boots. Not the sailor."
+
+[clues.zeke_morning]
+part = "shadwell"
+text = "Zeke Mudge, the apprentice: at ten to eleven Gotobed sent him for tobacco, saying 'take your time; I've a gentleman coming at eleven on private business', and put out the rum and two glasses himself. Zeke came back at 11:35 and found him."
+
+[clues.zeke_letters]
+part = "shadwell"
+text = "Zeke: on Sunday Gotobed spent two hours writing a letter 'to a Mister Somebody, Secretary, somewhere up West'. A reply came by Monday's last post, in a round, neat clerk's hand, postmarked W.C. Gotobed said 'Eleven tomorrow, then', and kept it in his jacket. It is gone."
+
+[clues.zeke_coyle]
+part = "shadwell"
+text = "Zeke: the big gent in the cape (Coyle) came on Saturday week and again on Monday afternoon, and showed Gotobed a photograph. The old man looked a long while through his spectacles, went white, swore, and turned him out; then sat up late with his pattern book."
+
+[clues.zeke_paper]
+part = "shadwell"
+text = "Zeke: Gotobed kept his copy of the paper he swore in court in October, about the young gent's tattoo, in the tin box. It is gone, and nothing else."
+
+[clues.zeke_red]
+part = "shadwell"
+text = "Zeke: Gotobed never used red until 1878, when he had the jar of vermilion off a Japanese tattooer; before that his work was all blue-black."
+
+[clues.pask_saw]
+part = "shadwell"
+text = "Mrs Pask, chandler, opposite: the Norwegian came out swearing at half past ten. At eleven a little gentleman in a round hat and spectacles, with a black bag, went in; he came out at about twenty past and went down the alley to the stairs."
+
+[clues.abrahams_alibi]
+part = "shadwell"
+text = "Mr Abrahams, tobacconist: Zeke was in his shop, playing draughts with his grandson, from five to eleven until half past, never out of sight."
+
+[clues.halvorsen_story]
+part = "shadwell"
+text = "Halvorsen: Gotobed turned him out at half past ten, saying he had a gentleman coming at eleven, private."
+
+[clues.coker_alibi]
+part = "shadwell"
+text = "Mrs Coker, the Ship and Shovel: Halvorsen came in at twenty-five to eleven and never left but to the yard, which has no way out except through the bar. Four others will swear to it."
+
+[clues.gubbins_fare]
+part = "shadwell"
+text = "Gubbins, waterman: about twenty past eleven a little gentleman in a round hat and spectacles, with a black bag, took his skiff to the Temple Stairs, an hour's pull; paid the exact fare. The side of his right middle finger was stained blue with ink, like a clerk's."
+
+[clues.holmes_next2]
+part = "shadwell"
+text = "Holmes: Lomax, the photographer in Regent Street, was to go to Gray's Inn on Wednesday with Gotobed. We go to Regent Street."
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "to_shadwell"
+when = "clue:holmes_next"
+done = "visited:shop"
+texts = [ "\"Shadwell, Watson. The man is ahead of us.\"" ]
+[[hints.parts]]
+done = "visited:shop"
+text = "Go out into the street (Lawrence Street) and CAB TO SHADWELL, then go NORTH into the tattooer's shop."
+
+[[hints]]
+id = "shop"
+when = "visited:shop"
+done = ["clue:body2", "clue:tots", "clue:sawdust"]
+texts = [ "\"Compare, Watson. You have seen one of these rooms already today.\"" ]
+[[hints.parts]]
+done = "clue:body2"
+text = "In the shop, EXAMINE THE BODY."
+[[hints.parts]]
+done = "clue:tots"
+text = "EXAMINE THE BARREL."
+[[hints.parts]]
+done = "clue:sawdust"
+text = "EXAMINE THE FLOOR."
+
+[[hints]]
+id = "shop_things"
+when = "visited:shop"
+done = ["clue:pattern_book", "clue:vermilion"]
+texts = [ "\"He came for something here as well as for the old man, Watson. What does a tattooer keep?\"" ]
+[[hints.parts]]
+done = "clue:pattern_book"
+text = "In the shop, EXAMINE THE PATTERN BOOK."
+[[hints.parts]]
+done = "clue:vermilion"
+text = "EXAMINE THE SHELF, then EXAMINE THE RED JAR."
+
+[[hints]]
+id = "mabey"
+when = "visited:shop"
+done = ["clue:mabey_case", "clue:mabey_sailor"]
+texts = [ "\"The local man has been here longer than we have, Watson.\"" ]
+[[hints.parts]]
+done = "clue:mabey_case"
+text = "In the shop, TALK TO MABEY and ASK HIM ABOUT THE OLD MAN."
+[[hints.parts]]
+done = "clue:mabey_sailor"
+text = "Ask Mabey ABOUT THE SAILOR."
+
+[[hints]]
+id = "parlour"
+when = "visited:shop"
+done = ["clue:tin_box", "clue:coyle_note"]
+texts = [ "\"An old man lives behind his shop, Watson, and keeps his papers there.\"" ]
+[[hints.parts]]
+done = "clue:tin_box"
+text = "Go NORTH into the back parlour and EXAMINE THE TIN BOX."
+[[hints.parts]]
+done = "clue:coyle_note"
+text = "From the tin box, TAKE THE NOTE and EXAMINE it."
+
+[[hints]]
+id = "zeke"
+when = "visited:parlour"
+done = ["clue:zeke_morning", "clue:zeke_letters", "clue:zeke_coyle", "clue:zeke_paper", "clue:zeke_red"]
+texts = [ "\"The boy knew the old man's ways better than anyone, Watson. Hear him out, all of it.\"" ]
+[[hints.parts]]
+done = "clue:zeke_morning"
+text = "In the back parlour, TALK TO ZEKE and ASK HIM ABOUT THIS MORNING."
+[[hints.parts]]
+done = "clue:zeke_letters"
+text = "Ask Zeke ABOUT THE LETTERS."
+[[hints.parts]]
+done = "clue:zeke_coyle"
+text = "Ask Zeke ABOUT THE BIG GENT."
+[[hints.parts]]
+done = "clue:zeke_paper"
+text = "Ask Zeke ABOUT THE COURT PAPER."
+[[hints.parts]]
+done = "clue:zeke_red"
+text = "Ask Zeke ABOUT THE RED."
+
+[[hints]]
+id = "street"
+when = "visited:shop"
+done = ["clue:pask_saw", "clue:gubbins_fare"]
+texts = [ "\"In a street like this, Watson, somebody always sits at a window. And a man who leaves by an alley to the river leaves by water.\"" ]
+[[hints.parts]]
+done = "clue:pask_saw"
+text = "Go SOUTH from the High Street into the chandler's, TALK TO MRS PASK, and ASK HER ABOUT THIS MORNING."
+[[hints.parts]]
+done = "clue:gubbins_fare"
+text = "Go SOUTHEAST down the alley to the stairs, TALK TO GUBBINS, and ASK HIM ABOUT THE GENTLEMAN."
+
+[[hints]]
+id = "alibis"
+when = ["clue:mabey_sailor", "clue:zeke_morning"]
+done = ["clue:abrahams_alibi", "clue:halvorsen_story", "clue:coker_alibi"]
+texts = [ "\"The Inspector has his sailor, and the boy was out of the shop. Where were they both, Watson?\"" ]
+[[hints.parts]]
+done = "clue:abrahams_alibi"
+text = "Go EAST from the High Street into the tobacconist's, TALK TO ABRAHAMS, and ASK HIM ABOUT THE APPRENTICE."
+[[hints.parts]]
+done = "clue:halvorsen_story"
+text = "Go WEST into the Ship and Shovel, TALK TO HALVORSEN, and ASK HIM ABOUT THE OLD MAN."
+[[hints.parts]]
+done = "clue:coker_alibi"
+text = "In the Ship and Shovel, TALK TO MRS COKER and ASK HER ABOUT THE SAILOR."
+
+[[hints]]
+id = "series"
+when = "visited:shop"
+done = "clue:holmes_series"
+texts = [ "\"I have an opinion on this room, Watson, when you have looked at it.\"" ]
+[[hints.parts]]
+done = "clue:holmes_series"
+text = "When you have examined the body, the barrel, and the floor, ask Holmes ABOUT THE SAME HAND."
+
+[[hints]]
+id = "next2"
+when = "visited:shop"
+done = "clue:holmes_next2"
+texts = [
+  "\"Whom will he visit next, Watson? Somebody in this house was to go to Gray's Inn tomorrow in company.\"",
+  "\"Read what the inquiry agent left in the old man's box.\"",
+]
+[[hints.parts]]
+done = "clue:holmes_next2"
+text = "Once you have read the note from the tin box, go to Holmes in the shop and TELL HOLMES LOMAX."
