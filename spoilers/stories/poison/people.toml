@@ -31,6 +31,9 @@ text = '''"Sixpence a time, Watson. HINT, when you want me."'''
 text = '''Holmes took the bottle, poured a little into a test-tube, and went to work with his reagents for some minutes in silence. "Clear, Watson," said he at last. "Gentian and strychnine, a great deal more strychnine than any doctor ordered. But no flour, no starch, and not a trace of Prussian blue: and Battle's Vermin Killer is made up with flour and coloured with Prussian blue, by the Act, so that nobody may mistake it. Whatever went into this bottle, it did not come out of a packet of Battle's."'''
 effects = ["clue:holmes_test"]
 
+[[characters.holmes.shows.wrapper]]
+text = '''Holmes turned the torn paper over. "Battle's, opened, and the blue still on it. That is the third of Mrs Wylde's three, Watson, and it went to the rats, by the look of it."'''
+
 [[characters.holmes.shows.packets]]
 text = '''Holmes looked at the seals. "Unbroken, both. So two of Mrs Wylde's three packets have never been opened, Watson. Where is the third?"'''
 

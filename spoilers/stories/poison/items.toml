@@ -312,8 +312,10 @@ name = "saucer"
 aliases = ["drain", "corner", "bait", "rat"]
 location = "cellar"
 scenery = true
+container = true
 clue = "bait"
 description = "A saucer set by the drain, holding the dried remains of a paste of flour and something bright blue, and beside it a dead rat. Prussian blue: the colour Battle's put in their poison, so that nobody should mistake it for flour."
+details = [ { when = "loc:wrapper:saucer", text = "Under the rim of the saucer lay a torn, empty paper packet." } ]
 
 [items.wine_bins]
 name = "wine-bins"
@@ -331,3 +333,9 @@ location = "wine_bins"
 coin = true
 description = "A silver sixpence, dusty."
 take_text = "I took the sixpence."
+
+[items.wrapper]
+name = "torn packet"
+aliases = ["wrapper", "empty packet", "opened packet", "third packet", "torn wrapper", "paper"]
+location = "saucer"
+description = "The wrapper of a packet of Battle's Vermin Killer, torn open and empty, with a smear of the blue paste still on the paper: 'Each packet contains one grain of strychnine, made up with flour and coloured with Prussian blue.'"
