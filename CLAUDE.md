@@ -243,6 +243,21 @@ must never learn it outside the game.
   mechanic), Snow Tracks, The Watermark, Winter Quarters, The Waxworks, The Department
   Store, The Time Ball, The Tea Warehouse.
 
+- **Backlog: new technology of the era** (added 2026-11-29 at the user's choice; to be
+  built after the 2026-11-29 premises; each is a hook or a clue mechanic, not yet a full
+  premise). Mind the Great Hiatus (May 1891 to 1894): X-rays and the films mean cases
+  after 1894.
+  - **Seismograph** (Milne's horizontal pendulum, Isle of Wight, 1895): the instrument
+    timed a distant "thunder" that was really an explosion.
+  - **Fingerprints** (Faulds 1880, Galton 1892, Henry's classification 1897): the first
+    time prints are offered as evidence, and nobody trusts them yet.
+  - **X-rays** (Röntgen, Dec 1895; London demonstrations Jan 1896): a sealed parcel or a
+    patient "photographed through" at a scientific evening shows what is hidden.
+  - **Moving pictures** (Friese-Greene 1889; Lumière 1896): a few seconds of street film
+    shot for a demonstration catch something in the background; studied frame by frame.
+  - **Magnesium flash powder** (1887): a photograph taken in a pitch-dark room by
+    someone the person who arranged the darkness did not expect.
+
 Numbering and running order are not final. The unlock condition is undecided (was "solve all
 five"; needs revisiting now there are more cases).
 
