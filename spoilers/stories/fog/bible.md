@@ -236,3 +236,63 @@ Shadwell Dock Stairs, where Hosea Gubbins rowed him upriver to the Temple Stairs
 - **Pointer to Act 3**: Coyle's note in the tin box: he will call for Gotobed at half
   past nine on Wednesday and take up Mr Lomax at his studio in Regent Street on the way
   to Gray's Inn. TELL HOLMES LOMAX.
+
+### Act 3: Regent Street and Scotland Yard (written)
+
+**Times revised:** Lomax was killed at about 3:20 pm, not 5:40; we arrive at about 3:35,
+minutes behind. (Kitteridge's day: Abney Mon 9 pm; Gotobed Tue 11 am, river to the Temple
+by 12:20; Lomax Tue 3:15 appointment; Mrs Hallam Tue 9 pm, Greenwich.)
+
+**Keeping the misdirection honest.** The surface reading must stay: staunch Claimant
+witnesses, harassed by the family's agent, killed one by one. Any proof that a victim
+was *wavering* points at the Claimant's side at once, so it is kept back for Act 4, and
+until then is only ever ambiguous. Two things make it ambiguous:
+- Zeke could not read whom Gotobed wrote to: "Mister Somebody, S-something: Secretary
+  or Solicitor or some such." Marrable is a solicitor in Gray's Inn (W.C.), small,
+  spectacled, a Methodist teetotaller (Act 4). The letters fit him as well.
+- Coyle's own story at the Yard is the truth ("they were coming round, every one, and
+  somebody is killing them before Wednesday"), but it is the self-serving word of a
+  dismissed policeman caught on the dead man's stair; Lestrade scoffs, and Coyle has no
+  alibi for Monday night or Tuesday morning.
+- Kitteridge appears at the Yard with Dawe, demanding protection for "our witnesses".
+  He is introduced as the man "who keeps the Committee's books", never as secretary
+  (his title shows first on the Committee's letter paper, Act 4). He wears grey gloves
+  (no ink to be seen) and is not offered drink.
+
+**Truth at Lomax's.** Lomax (photographic artist, 214 Regent Street, top floor) had
+measured Rupert's left ear in his own 1869 negative against the Claimant's ear in a
+profile Coyle showed him: they differ (the ear does not change from boyhood). He wrote to
+the Committee; Kitteridge fixed 3:15 Tuesday. Lomax sent his assistant, Miss Amy
+Starling, to the chemist at 3:05 ("take your time"), told the hall porter to send up a
+gentleman by appointment, poured two glasses of port. Kitteridge struck him down in the
+dark room at about 3:20 as he bent over the washing tank; forced the negative cabinet,
+took the 1869 negative and the 1884 negative of the Claimant, smashed the enlargements
+he found, and missed one print of the ear soaking face-down in the tank under the red
+lamp. Down at 3:28 (porter), a hansom from the Oxford Circus rank at 3:30 to the corner
+of Southampton Row. Coyle came at 3:33 to settle Wednesday with Lomax; we find the body
+at about 3:36 and Coyle comes in on top of us; Lestrade, who has had Coyle's
+description out all day, arrives on a constable's heels and takes him to the Yard.
+
+**Finds:** porter (expected gentleman, up 3:10, down 3:28, black bag, north); Coyle at
+3:33; appointment book ("3:15. Private, by letter. Send Miss S. out." / "Wed. 9:45. Mr C.
+calls. Gray's Inn."); Miss Starling (sent out; Lomax had worked late for days on old
+negatives, measuring with compasses: "an ear is a man's signature, Amy; it never changes
+from the cradle to the grave"; Coyle called Friday with a side-view photograph); the two
+glasses of port (one untouched); the body (same blow; minutes dead; still warm); the red
+lamp still burning; the negative cabinet (1869 and 1884 drawers forced, the Haverell
+envelopes gone); broken glass in the sink; the ear print in the tank (takeable; pencil on
+the back "R.H., 1869, left ear, x4"); the rank waterman (Bowdery): a small gentleman with
+a black bag, wiping his spectacles, took a hansom to the corner of Southampton Row.
+
+**At the Yard:** Coyle (huge, red, whisky, no spectacles, boots like barges; worked
+for Marrable since September; "coming round"; no alibi Monday night, "in my office";
+Tuesday morning "at the Central Office reading affidavits", unproved); Coyle's pocket
+book (Lestrade): "Wed. Abney 10. Gotobed 9:30, with Lomax. Gray's Inn 11. Mrs H.: by
+train from Greenwich. J.O.: Hammersmith, fetch in cab. Mrs T.: dead, 6th. Damn." Coyle
+will not give addresses: "Mr Marrable has the list." Dawe (stout, red-nosed, gold
+pince-nez, a flask; the Claimant was on the platform at Islington Monday night and in
+Dawe's office with Dawe from ten this morning) and Kitteridge (meek, gloves, "I keep the
+Committee's books, sir; I am nobody").
+
+Act 3 ends: TELL HOLMES MARRABLE (or GRAY'S INN): the two witnesses still alive are on
+Marrable's list, and Lestrade thinks the danger is over.

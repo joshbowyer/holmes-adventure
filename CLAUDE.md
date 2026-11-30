@@ -321,8 +321,11 @@ must never learn it outside the game.
     (working down a list of targets). Mind the Great Hiatus for the year.
   - Build and test it act by act, over several sessions.
   - **In progress** (started 2026-11-30): case id `fog`, "The November Fog", 1885,
-    sixpences, five parts planned. Parts one (Baker Street hub and Chelsea) and two
-    (Shadwell) are written and tested: 18 rooms, 16 people, 45 clues, 8 sixpences.
+    sixpences, five parts planned. Parts one (Baker Street hub and Chelsea), two
+    (Shadwell), and three (Regent Street and Scotland Yard) are written and tested:
+    28 rooms, 22 people, 69 clues, 12 sixpences. Each part's greetings and topics for a
+    recurring person (Holmes, Lestrade) carry `when`s that exclude one another, since
+    the parts' files merge their lists in file order.
     **The deadline must never be baked in** (user, 2026-11-30: "how far back do you
     get sent?"): the final part's clock starts from a fixed value at a `checkpoint`
     effect, earlier parts never spend it, a too-late `ending:` is always followed by

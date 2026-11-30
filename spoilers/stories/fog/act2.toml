@@ -369,7 +369,7 @@ when = ["at:shop", "!clue:holmes_next2"]
 text = '''"Two hours, Watson," said Holmes, without looking up. "He has been here two hours before us, and he has done it again. Look at the old man, and tell me whether it is not the same hand. Then look at everything else. And when you have done, ask me about the same hand, and I will tell you what I see."'''
 
 [[characters.holmes.greeting]]
-when = "clue:holmes_next2"
+when = ["clue:holmes_next2", "!visited:darkroom"]
 text = '''"Regent Street, Watson," said Holmes, "and pray God the fog is thinner in the West End."'''
 
 [[characters.holmes.topics.same_hand]]
@@ -429,7 +429,7 @@ effects = ["clue:zeke_morning"]
 
 [[characters.zeke.topics.letters]]
 aliases = ["the letters", "letters", "letter", "the post", "post", "secretary"]
-text = '''"He wrote a letter Sunday, sir, which he never does: sat over it two hours with his tongue out, and sent me to post it. It was to a Mister Somebody, Secretary, somewhere up West; I can't read joined-up, sir, not proper. And Monday, by the last post, there come a letter back for him, in a clerk's hand, very round and neat, postmark W.C.; and he read it and nodded, and said, 'Eleven tomorrow, then.' He kept it in his jacket. It ain't there now. I looked."'''
+text = '''"He wrote a letter Sunday, sir, which he never does: sat over it two hours with his tongue out, and sent me to post it. It was to a Mister Somebody, S-something: Secretary, or Solicitor, or some such, somewhere up West; I can't read joined-up, sir, not proper. And Monday, by the last post, there come a letter back for him, in a clerk's hand, very round and neat, postmark W.C.; and he read it and nodded, and said, 'Eleven tomorrow, then.' He kept it in his jacket. It ain't there now. I looked."'''
 effects = ["clue:zeke_letters"]
 
 [[characters.zeke.topics.big_gent]]
@@ -580,7 +580,7 @@ text = "Zeke Mudge, the apprentice: at ten to eleven Gotobed sent him for tobacc
 
 [clues.zeke_letters]
 part = "shadwell"
-text = "Zeke: on Sunday Gotobed spent two hours writing a letter 'to a Mister Somebody, Secretary, somewhere up West'. A reply came by Monday's last post, in a round, neat clerk's hand, postmarked W.C. Gotobed said 'Eleven tomorrow, then', and kept it in his jacket. It is gone."
+text = "Zeke: on Sunday Gotobed spent two hours writing a letter 'to a Mister Somebody, S-something (Secretary or Solicitor or some such), somewhere up West'. A reply came by Monday's last post, in a round, neat clerk's hand, postmarked W.C. Gotobed said 'Eleven tomorrow, then', and kept it in his jacket. It is gone."
 
 [clues.zeke_coyle]
 part = "shadwell"

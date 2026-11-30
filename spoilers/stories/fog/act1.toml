@@ -602,6 +602,7 @@ when = "at:sitting_room"
 text = '''"Good morning, Doctor. I've come to carry Mr Holmes off to Chelsea, and you with him, if you'll come. Ask me about the murder, and I'll give it you as I have it."'''
 
 [[characters.lestrade.greeting]]
+when = "at:abney_room"
 text = '''"There he is, Doctor, as the girl found him; I've had nothing moved. And there's my man's card on the mantel: an inquiry agent, who has been bullying the old gentleman. Ask me about the inquiry agent."'''
 
 [[characters.lestrade.topics.murder]]
@@ -611,6 +612,7 @@ effects = ["clue:lestrade_case"]
 
 [[characters.lestrade.topics.coyle]]
 aliases = ["the inquiry agent", "inquiry agent", "agent", "coyle", "mr coyle", "roderick coyle", "your man", "my man", "the card", "card"]
+when = "!clue:lestrade_arrest"
 text = '''"Roderick Coyle, private inquiries, of Gray's Inn: an ex-sergeant of the Liverpool police, dismissed the force for taking money, and now does dirty work for solicitors. The landlady says he called on Friday and again on Sunday, a big man in a caped ulster, and the old gentleman was in a rare taking after the first time. He's the very kind to frighten an old man for a fee, and to go further if he was crossed. I'm off to Gray's Inn to have him, as soon as Mr Holmes has done with me."'''
 effects = ["clue:lestrade_coyle"]
 

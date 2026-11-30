@@ -1,0 +1,750 @@
+# ====================================================================================
+# PART THREE: REGENT STREET, AND SCOTLAND YARD
+# ====================================================================================
+
+[case.travel.places.regent_street]
+name = "Regent Street"
+aliases = ["regent street", "lomax's", "lomax's studio", "the studio", "studio", "214 regent street", "no 214"]
+when = "clue:holmes_next2"
+text = "Back through the City we went, with Holmes leaning out over the apron of the cab and crying to the driver to whip up, and the driver crying back that he couldn't see his own horse. It was black night at half past three. Regent Street, when we came into it at last, was a canyon of shop lamps with no bottom and no top."
+
+[case.travel.places.yard_entrance]
+name = "Scotland Yard"
+aliases = ["scotland yard", "the yard", "yard", "whitehall place", "police", "lestrade"]
+when = "clue:lestrade_arrest"
+text = "We drove down Regent Street and through Trafalgar Square, where the lions were gone into the fog, and so into Whitehall Place."
+
+# ---------------------------------------------------------------- rooms
+
+[rooms.regent_street]
+name = "Regent Street"
+aliases = ["regent street", "street"]
+description = """
+Regent Street in the fog: a curve of great shop windows blazing with gas, and the people going by them like fish past the glass of an aquarium. A narrow door between a hosier's and a music shop bore a brass plate. To the north, at Oxford Circus, the lamps of a cab rank glowed. The door of No. 214 was to the east.
+"""
+on_enter = [
+  { once = true, text = "Holmes was out of the cab before it had stopped, and in at the narrow door, and I heard him go up the stairs three at a time.", effects = ["move:holmes:darkroom"] },
+]
+[rooms.regent_street.exits]
+east = { to = "lomax_hall", aliases = ["door", "narrow door", "no 214", "214", "in"] }
+in = { to = "lomax_hall", aliases = ["door", "no 214"] }
+north = { to = "cab_rank", aliases = ["oxford circus", "cab rank", "rank", "cabs"] }
+
+[rooms.lomax_hall]
+name = "The Hall of No. 214"
+aliases = ["hall"]
+description = """
+A narrow hall with a long stair going up and up into the dark, past the doors of a dentist, a court dressmaker, and a teacher of the banjo, to the photographer's rooms under the roof. By the foot of the stair was a hall porter's box with a little window in it. The street was to the west.
+"""
+[rooms.lomax_hall.exits]
+west = { to = "regent_street", aliases = ["street", "regent street", "out"] }
+out = { to = "regent_street", aliases = ["street"] }
+up = { to = "reception", aliases = ["stair", "stairs", "photographer's rooms", "top floor", "lomax's"] }
+
+[rooms.reception]
+name = "Mr Lomax's Reception Room"
+aliases = ["reception room", "reception"]
+description = """
+The photographer's reception room at the top of the house: a thick carpet, a writing desk, and walls hung with specimen portraits in gilt frames, of actresses, bishops, and babies, under a placard: LOMAX & CO., PHOTOGRAPHIC ARTISTS, BY APPOINTMENT. An umbrella stand stood by the door. A door to the north led into the studio, and the stairs went down.
+"""
+[rooms.reception.exits]
+down = { to = "lomax_hall", aliases = ["stairs", "stair", "hall", "out"] }
+north = { to = "glasshouse", aliases = ["studio", "glass house", "door"] }
+
+[rooms.glasshouse]
+name = "The Studio"
+aliases = ["studio", "glass house", "glasshouse"]
+description = """
+The studio proper, a long room roofed with glass, through which there came no light at all today but a dull brown glow from the street lamps far below. There were a great camera on a stand, a posing chair with an iron head-rest behind it, painted backcloths of Italian lakes rolled up on poles, and a little table with a decanter on it. A low door to the west, with a curtain over it, led to the dark room; the reception room was to the south.
+"""
+[rooms.glasshouse.exits]
+south = { to = "reception", aliases = ["reception room", "reception", "out"] }
+west = { to = "darkroom", aliases = ["dark room", "darkroom", "low door", "curtain"] }
+
+[rooms.darkroom]
+name = "The Dark Room"
+aliases = ["dark room", "darkroom"]
+description = """
+A little close black room smelling of chemicals, lit only by a lamp with a ruby-red glass, which made everything in it the colour of blood. There were a stone sink, a washing tank of water under a dripping tap, and a tall cabinet of narrow drawers. On the floor between the sink and the tank lay the body of a man. The studio was to the east.
+"""
+on_enter = [
+  { once = true, text = """
+Holmes looked up at me in the red light as I came in, and I knew before he spoke.
+
+"Five minutes, Watson," he said. "Perhaps less. He is warm still." He was very quiet, as he always is when he is most moved.
+
+Then there were feet on the stair: heavy feet, coming up fast, and a voice shouting, "Lomax! Lomax, are you there, man?" A great figure in a caped ulster filled the doorway of the studio, and stopped dead at the sight of us. I knew him at once from three descriptions. Holmes was across the room and had him by the collar before he could turn.
+
+"Let go of me, damn you!" roared Coyle (for it was he). "I came to see Lomax. I'd an appointment, half past three; the door was open. What's happened to him? Who the devil are you?"
+
+He had not done struggling when there were more feet on the stair, a constable's helmet behind him, and behind the helmet the sharp, sallow face of Lestrade.
+
+"I've had his description out since noon, Mr Holmes," said Lestrade, and he was very pale, "and the porter sent for the constable when he went up. Roderick Coyle, I arrest you for the wilful murder of Ralph Lomax, and I'll add the others as I go. You'll find us at the Yard, Mr Holmes, when you've done here." And they took him down the stairs between them, swearing, and I heard the cab door slam in the street.
+""", effects = ["clue:coyle_stair", "clue:lestrade_arrest", "move:coyle:lestrade_office", "move:lestrade:lestrade_office"] },
+]
+[rooms.darkroom.exits]
+east = { to = "glasshouse", aliases = ["studio", "out", "curtain"] }
+out = { to = "glasshouse", aliases = ["studio"] }
+
+[rooms.cab_rank]
+name = "The Cab Rank, Oxford Circus"
+aliases = ["cab rank", "rank", "oxford circus"]
+description = """
+The cab rank in the middle of Oxford Circus: a line of hansoms with their lamps lit, and their horses' heads hanging, and a long iron horse trough. A little old man in a coat of many capes went up and down the line with a bucket: the waterman of the rank. Regent Street was to the south.
+"""
+[rooms.cab_rank.exits]
+south = { to = "regent_street", aliases = ["regent street", "street"] }
+
+[rooms.yard_entrance]
+name = "Scotland Yard"
+aliases = ["scotland yard", "the yard", "yard", "entrance"]
+description = """
+The old police offices in Whitehall Place: a bare, gas-lit hall with benches round the walls and bills on them offering rewards for persons wanted, and the smell of wet coats. The stairs went up to the inspectors' rooms, and a door to the east led to a waiting room. The street door was to the west.
+"""
+on_enter = [
+  { once = true, text = "Holmes went up the stairs before me to Lestrade's room.", effects = ["move:holmes:lestrade_office"] },
+]
+[rooms.yard_entrance.exits]
+up = { to = "lestrade_office", aliases = ["stairs", "lestrade's room", "inspectors' rooms"] }
+east = { to = "yard_waiting", aliases = ["waiting room", "door"] }
+west = { to = "yard_street", aliases = ["street door", "street", "whitehall place", "out"] }
+out = { to = "yard_street", aliases = ["street"] }
+
+[rooms.yard_street]
+name = "Whitehall Place"
+aliases = ["whitehall place", "street"]
+description = """
+Whitehall Place: a short dark street of government offices running off Whitehall, with a cab or two drawn up in the fog. The police offices were to the east.
+"""
+[rooms.yard_street.exits]
+east = { to = "yard_entrance", aliases = ["police offices", "scotland yard", "yard", "in"] }
+in = { to = "yard_entrance", aliases = ["police offices"] }
+
+[rooms.lestrade_office]
+name = "Lestrade's Room"
+aliases = ["lestrade's room", "office"]
+description = """
+A small, bare office with a fire, a desk covered in papers, and a window on the fog. The stairs went down to the hall.
+"""
+[rooms.lestrade_office.exits]
+down = { to = "yard_entrance", aliases = ["stairs", "hall", "out"] }
+out = { to = "yard_entrance", aliases = ["hall"] }
+
+[rooms.yard_waiting]
+name = "The Waiting Room"
+aliases = ["waiting room"]
+description = """
+A dingy waiting room with a long bench, a table of old Police Gazettes, and a fire that smoked. The hall was to the west.
+"""
+[rooms.yard_waiting.exits]
+west = { to = "yard_entrance", aliases = ["hall", "out"] }
+out = { to = "yard_entrance", aliases = ["hall"] }
+
+# ---------------------------------------------------------------- items: Regent Street
+
+[items.rs_windows]
+name = "shop windows"
+aliases = ["windows", "shops", "hosier's", "music shop", "aquarium"]
+location = "regent_street"
+scenery = true
+description = "Great plate-glass windows full of gas and silks and silver, with nobody looking in them but the fog."
+
+[items.brass_plate]
+name = "brass plate"
+aliases = ["plate", "narrow door", "door"]
+location = "regent_street"
+scenery = true
+description = "A brass plate by the narrow door, among half a dozen others: LOMAX & CO., PHOTOGRAPHIC ARTISTS. STUDIO ON THE TOP FLOOR. LIFT NOT YET IN WORKING ORDER."
+
+[items.porter_box]
+name = "porter's box"
+aliases = ["box", "hall porter's box", "little window", "window"]
+location = "lomax_hall"
+scenery = true
+description = "A glazed box at the foot of the stair, from which the hall porter could see everybody who came in and went up."
+
+[items.rh_stair]
+name = "stair"
+aliases = ["stairs", "long stair", "doors", "dentist", "court dressmaker", "banjo"]
+location = "lomax_hall"
+scenery = true
+description = "A long, steep, carpeted stair, going up past brass-plated doors to the top of the house: five flights."
+
+[items.specimens]
+name = "specimen portraits"
+aliases = ["portraits", "specimens", "frames", "gilt frames", "walls", "actresses", "bishops", "babies", "placard"]
+location = "reception"
+scenery = true
+description = "Specimen portraits in gilt frames: actresses, bishops, babies, and a famous general. Lomax had been a good photographer, and a fashionable one."
+
+[items.writing_desk]
+name = "writing desk"
+aliases = ["desk"]
+location = "reception"
+scenery = true
+container = true
+surface = true
+description = "A neat writing desk with a blotter and an inkstand."
+details = [ { when = "loc:appt_book:writing_desk", text = "On it lay the appointment book, open at today." } ]
+
+[items.appt_book]
+name = "appointment book"
+aliases = ["book", "appointments"]
+location = "writing_desk"
+description = """
+The studio's appointment book, open at today, Tuesday the 17th. The morning had been blank, the fog having put off the sitters. Under the afternoon, in Lomax's own hand: "3:15. Private. By letter. (Send Miss S. out.)" And under tomorrow, Wednesday: "9:45. Mr C. calls. Gray's Inn."
+"""
+clue = "appt_book"
+take_text = "I took the appointment book."
+
+[items.umbrella_stand]
+name = "umbrella stand"
+aliases = ["stand", "umbrellas"]
+location = "reception"
+scenery = true
+container = true
+description = "A brass umbrella stand, with a dripping umbrella in it and a little water in the tray."
+details = [ { when = "loc:coin_stand:umbrella_stand", text = "In the tray, in the water, lay a sixpence." } ]
+
+[items.coin_stand]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "umbrella_stand"
+coin = true
+description = "A wet sixpence."
+take_text = "I fished the sixpence out of the tray."
+
+[items.glass_roof]
+name = "glass roof"
+aliases = ["roof", "glass"]
+location = "glasshouse"
+scenery = true
+description = "The glass roof that photographers must have, brown and blind with fog. One could have taken no portraits here today."
+
+[items.camera]
+name = "camera"
+aliases = ["great camera", "stand"]
+location = "glasshouse"
+scenery = true
+description = "A great mahogany camera on a stand with a black cloth over it, its brass lens capped. It had not been used today."
+
+[items.posing_chair]
+name = "posing chair"
+aliases = ["chair", "head-rest", "iron head-rest", "head rest"]
+location = "glasshouse"
+scenery = true
+container = true
+description = "A carved posing chair, very grand, with an iron head-rest on a stand behind it to keep the sitter still through a long exposure."
+details = [ { when = "loc:coin_chair:posing_chair", text = "Down the side of the seat, where a sitter's coin had slipped, was a sixpence." } ]
+
+[items.coin_chair]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "posing_chair"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence from the side of the seat."
+
+[items.backcloths]
+name = "backcloths"
+aliases = ["backcloth", "italian lakes", "poles"]
+location = "glasshouse"
+scenery = true
+description = "Painted backcloths rolled up on their poles: Italian lakes, a terrace with an urn, and a library of books that were never written."
+
+[items.port_table]
+name = "little table"
+aliases = ["table", "decanter", "port", "glasses", "two glasses", "glass"]
+location = "glasshouse"
+scenery = true
+description = "A little table with a decanter of port on it and two glasses. One had been drunk from. The other had been filled and never touched."
+clue = "port"
+
+[items.red_lamp]
+name = "red lamp"
+aliases = ["lamp", "ruby lamp", "ruby-red glass"]
+location = "darkroom"
+scenery = true
+description = "A dark-room lamp with a ruby glass, still burning. In its light one could see well enough to work, and nothing whatever of colour."
+
+[items.sink]
+name = "sink"
+aliases = ["stone sink", "broken glass", "glass"]
+location = "darkroom"
+scenery = true
+description = "A stone sink full of broken glass: photographic plates, smashed small, and a litter of torn and crumpled prints, too wet and torn to make anything of. Somebody had broken them in a hurry."
+clue = "sink"
+
+[items.tank]
+name = "washing tank"
+aliases = ["tank", "water", "tap"]
+location = "darkroom"
+scenery = true
+container = true
+description = "A shallow tank of running water under a dripping tap, where prints are washed after fixing."
+details = [ { when = "loc:ear_print:tank", text = "Lying face down at the bottom, where nobody would see it by that red light, was a single print." } ]
+
+[items.ear_print]
+name = "print"
+aliases = ["photograph", "ear", "enlargement", "wet print"]
+location = "tank"
+description = "A wet photographic print, enlarged from a negative: a human ear, nothing else, as big as my hand, every curve and fold of it sharp. On the back, in pencil: \"R.H., 1869. Left ear, x4.\""
+clue = "ear_print"
+take_text = "I lifted the print out of the water, and put it between the leaves of my notebook."
+
+[items.cabinet]
+name = "cabinet"
+aliases = ["tall cabinet", "drawers", "narrow drawers", "negatives"]
+location = "darkroom"
+scenery = true
+description = "A tall cabinet of narrow drawers for glass negatives, each drawer labelled with a year. Two had been forced with something flat and strong, and pulled out: 1869 and 1884. In each, the envelopes stood in alphabetical order, and in each, between the G's and the I's, there was a gap."
+clue = "cabinet"
+
+[items.body3]
+name = "body"
+aliases = ["lomax", "mr lomax", "ralph lomax", "dead man", "man", "corpse", "photographer"]
+location = "darkroom"
+scenery = true
+description = "Ralph Lomax had been a dapper little man of sixty with a pointed grey beard, and his shirt-sleeves rolled up, and his fingers black with silver. He had been struck once on the left temple, from behind and to his right, as he bent over the washing tank: the same blow, for the third time. He was still warm. He could not have been dead more than a quarter of an hour."
+clue = "body3"
+
+[items.trough]
+name = "horse trough"
+aliases = ["trough", "iron trough", "hansoms", "cabs", "horses"]
+location = "cab_rank"
+scenery = true
+container = true
+description = "A long iron horse trough, with a skin of ice coming on the water."
+details = [ { when = "loc:coin_trough:trough", text = "On its broad edge, where some cabman had laid it down and forgotten it, lay a sixpence." } ]
+
+[items.coin_trough]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "trough"
+coin = true
+description = "A cold sixpence."
+take_text = "I took the sixpence."
+
+[items.yard_benches]
+name = "benches"
+aliases = ["bench", "bills", "rewards", "notices"]
+location = "yard_entrance"
+scenery = true
+description = "Benches round the walls, and above them bills offering rewards for persons wanted for burglary, forgery, and worse."
+
+[items.lestrade_desk]
+name = "desk"
+aliases = ["papers", "fire", "window"]
+location = "lestrade_office"
+scenery = true
+description = "Lestrade's desk, buried in papers. On top of them all lay a fat, greasy pocket book."
+
+[items.waiting_bench]
+name = "long bench"
+aliases = ["bench", "police gazettes", "gazettes", "table", "fire"]
+location = "yard_waiting"
+scenery = true
+container = true
+description = "A long bench, polished by a generation of the anxious, and a table of old Police Gazettes."
+details = [ { when = "loc:coin_waiting_y:waiting_bench", text = "Under the end of the bench, a sixpence had rolled into the corner." } ]
+
+[items.coin_waiting_y]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "waiting_bench"
+coin = true
+description = "A sixpence."
+take_text = "I picked up the sixpence."
+
+# ---------------------------------------------------------------- people
+
+[[characters.holmes.presence]]
+when = "at:darkroom"
+text = "Holmes was on his knees by the body, his lens in his hand."
+
+[[characters.holmes.presence]]
+when = "at:lestrade_office"
+text = "Holmes stood by the fire, very still."
+
+[[characters.holmes.greeting]]
+when = ["at:darkroom", "!clue:holmes_next3"]
+text = '''"He was here, Watson, a quarter of an hour ago; he went down the stair as we came up Regent Street. Look at everything, and quickly, before Lestrade's people trample it. Then the porter, and the rank in the Circus; then the Yard, and Coyle."'''
+
+[[characters.holmes.greeting]]
+when = ["at:lestrade_office", "!clue:holmes_next3"]
+text = '''"Hear Coyle out, Watson, and look at him, and then tell me where we go next. Lestrade believes that it is all over. I do not."'''
+
+[[characters.holmes.greeting]]
+when = "clue:holmes_next3"
+text = '''"Gray's Inn, Watson," said Holmes.'''
+
+[[characters.holmes.tells.marrable]]
+aliases = ["marrable", "mr marrable", "henry marrable", "gray's inn", "grays inn", "marrable's", "marrable's chambers", "the solicitor", "sir aubrey's solicitor", "the list"]
+when = "clue:coyle_list"
+text = '''"Mr Marrable," said Holmes. "Yes. There are two names left on that list, Watson, and only Marrable can tell us where they are to be found; and Lestrade, with his man in handcuffs before him, thinks that there is no more hurry." He took up his hat. "I think there was never more."'''
+effects = ["clue:holmes_next3"]
+
+[characters.hinchcliffe]
+name = "Hinchcliffe"
+aliases = ["hinchcliffe", "porter", "hall porter"]
+location = "lomax_hall"
+description = "Hinchcliffe, the hall porter: an old soldier with one arm and a row of medals on his porter's coat, who had seen a good deal in his time, and did not like what he had seen today."
+presence = "Hinchcliffe, the hall porter, sat in his box."
+unknown_topic = '''"Couldn't say, sir," said Hinchcliffe.'''
+unknown_show = '''Hinchcliffe looked at it and shook his head.'''
+
+[[characters.hinchcliffe.greeting]]
+text = '''"You'll be with the police, sir. I sent for the constable when that big fellow went up, for I'd seen his description in the paper at noon. But it's the other one you'll want, sir: Mr Lomax's gentleman, the one that went up before him. I'll tell you about the other one."'''
+
+[[characters.hinchcliffe.topics.other_one]]
+aliases = ["the other one", "other one", "mr lomax's gentleman", "lomax's gentleman", "the gentleman", "gentleman", "the big fellow", "big fellow", "coyle", "this afternoon"]
+text = '''"Mr Lomax come down to me at three, sir, which he never does, and says, 'Hinchcliffe, there's a gentleman coming at a quarter past to see me privately; send him straight up, and nobody else.' And he sent his young lady out on an errand. At ten past three the gentleman come: a little gentleman in a round hat and spectacles, with a black bag, very quiet-spoken. Asked for Mr Lomax, and went up. At twenty-eight minutes past, by my clock there, down he come again, quick, and out, and turned up towards the Circus. Then at three-and-thirty minutes past, that big fellow in the cape come in and went straight up the stairs without a word to me, and I knew him for the one in the paper, and sent the boy running for a constable. And then you gentlemen."'''
+effects = ["clue:porter_saw"]
+
+[characters.amy]
+name = "Miss Starling"
+aliases = ["starling", "miss starling", "amy starling", "amy", "assistant", "young lady", "girl"]
+location = "reception"
+visible_when = "visited:darkroom"
+description = "Miss Amy Starling, Mr Lomax's assistant and retoucher: a slim, plain, sensible young woman in a grey stuff dress, with a sharp pencil behind her ear, holding herself together by main force."
+presence = "Miss Starling, the assistant, sat at the writing desk with a parcel from the chemist in her lap, very white."
+unknown_topic = '''"I don't know, sir," said Miss Starling. "I'm sorry."'''
+unknown_show = '''Miss Starling looked at it and shook her head.'''
+
+[[characters.amy.greeting]]
+text = '''"He sent me out, sir. At five past three, to the chemist in Great Marlborough Street for hypo, and he said, 'Take your time, Amy.' I came back at twenty to four and there were policemen on the stairs. You'll want to know about this afternoon, I suppose, and about the work he'd been doing. He'd been doing nothing else all week."'''
+
+[[characters.amy.topics.afternoon]]
+aliases = ["this afternoon", "afternoon", "the errand", "errand", "the chemist", "hypo", "sent out"]
+text = '''"He said he'd a private sitting at a quarter past, and he'd do it himself. There was nobody due; the book was empty, with the fog. He put out the port, which he did for gentlemen. And he sent me out, which he never did, and told me to take my time. I thought it was a lady, sir, if you'll forgive me. I didn't think anything else."'''
+effects = ["clue:amy_afternoon"]
+
+[[characters.amy.topics.work]]
+aliases = ["the work", "work", "the work he'd been doing", "his work", "this week", "negatives", "old negatives", "ears", "ear", "the ear"]
+text = '''"Old negatives, sir. Ever since the big man in the cape came on Friday and showed him a photograph, a side view of a gentleman, he'd been in the dark room every night with old plates out of the cabinet, making enlargements, and measuring them with compasses, and writing down figures. Ears, sir. He enlarged ears. He said to me, 'An ear is a man's signature, Amy. It never changes, from the cradle to the grave.' He was very low all week. He wouldn't tell me what it was."'''
+effects = ["clue:amy_work"]
+
+[characters.bowdery]
+name = "Bowdery"
+aliases = ["bowdery", "waterman", "old man", "little old man"]
+location = "cab_rank"
+description = "Bowdery, waterman of the Oxford Circus rank: a little old man in a coat of many capes, who watered the horses, opened the doors, and knew every cab and cabman on the stand by sight and by sound."
+presence = "Bowdery, the waterman, went up and down the rank with his bucket."
+unknown_topic = '''"Don't know nothing about that, sir," said Bowdery.'''
+unknown_show = '''Bowdery looked at it and shook his head.'''
+
+[[characters.bowdery.greeting]]
+text = '''"Cab, sir? Plenty of cabs, sir, and nobody fit to go anywhere. Unless it's the gent you want, sir, that went off from here half an hour since in a hurry? The constable's been asking."'''
+
+[[characters.bowdery.topics.gent]]
+aliases = ["the gent", "gent", "the gentleman", "gentleman", "half an hour since", "in a hurry"]
+text = '''"Half past three, or near it, sir. A little gent come out of the fog from down Regent Street, quick, with a black bag, and took the first on the rank. Round hat, spectacles; he stood under the lamp and wiped 'em while I got the door, for they was all over fog. 'Holborn,' he says, 'the corner of Southampton Row,' and off. Number 4417, that cab was; Ned Cheshire's. He'll be back on the rank by six, I dessay, if you want him."'''
+effects = ["clue:bowdery_gent"]
+
+[characters.coyle]
+name = "Coyle"
+aliases = ["coyle", "mr coyle", "roderick coyle", "inquiry agent", "big man", "prisoner"]
+location = "nowhere"
+description = "Roderick Coyle, private inquiry agent: a huge, red-faced, heavy-jowled man of fifty in a caped ulster, smelling of whisky, with small angry eyes, no spectacles, and boots like a pair of coal barges, size twelve if they were an inch. He sat handcuffed on a hard chair with a constable at his back."
+presence = "Coyle sat handcuffed on a hard chair, with a constable at his back."
+unknown_topic = '''"I've nothing to say to that," said Coyle.'''
+unknown_show = '''Coyle glanced at it. "Never seen it."'''
+clue = "coyle_looks"
+
+[[characters.coyle.greeting]]
+text = '''"Holmes, is it? Then listen to me, if this fool won't. I never killed anybody in my life. I'll tell you what I was doing for Mr Marrable, and where I was last night and this morning, for what good it'll do me; and I'll tell you about the list, which is what matters now. Somebody's killing my witnesses, Holmes, and it isn't me."'''
+
+[[characters.coyle.topics.marrable]]
+aliases = ["what i was doing", "what i was doing for mr marrable", "mr marrable", "marrable", "my witnesses", "witnesses", "the witnesses", "your work", "work"]
+text = '''"Mr Marrable is Sir Aubrey's solicitor, of Gray's Inn, and he took me on in September to look into the Claimant's witnesses. Not to bully them: to show them. I've a photograph of the Claimant's arm, taken in court, and his ear, and his letters, and I took 'em round to the old people who'd sworn he was Rupert, and showed 'em, and let 'em think. The old ones are the hardest to shift; but they were coming round, Holmes. Every one of 'em. The tutor, and the old tattooer, and Lomax, and the old nurse would have, God rest her. I was taking them to Gray's Inn tomorrow, to swear it. And somebody's killing them before I can get them there."'''
+effects = ["clue:coyle_story"]
+
+[[characters.coyle.topics.where]]
+aliases = ["where i was", "where he was", "where", "alibi", "last night", "this morning", "monday", "tuesday"]
+text = '''"Monday night? In my own office in Field Court, alone, writing my reports. This morning, from ten till one, at the Central Office in the Law Courts, reading affidavits in the Haverell action; ask the clerks, if they'll remember a face in that crowd. This afternoon I went to Lomax at half past three to settle tomorrow, and walked in on a dead man and Sherlock Holmes."'''
+effects = ["clue:coyle_where"]
+
+[[characters.coyle.topics.list]]
+aliases = ["the list", "list", "addresses", "the others", "who is left", "mrs h", "j o", "names"]
+text = '''"There are two left that I know of, and I'll not give their names and addresses to the police so they can be in the papers in the morning; they're Mr Marrable's witnesses, and Mr Marrable has the list. Go to Gray's Inn. And for God's sake, go tonight."'''
+effects = ["clue:coyle_list"]
+
+[[characters.lestrade.greeting]]
+when = "at:lestrade_office"
+text = '''"Well, Mr Holmes, Doctor: there's your man. Three murders, and I'd have had him at noon if he hadn't slipped my fellows in Chancery Lane. You can hear him, if you like; he talks enough. And you'd best see his pocket book, which tells the whole story; and I'll give you my theory, which is as plain as a pikestaff."'''
+
+[[characters.lestrade.topics.pocket_book]]
+aliases = ["his pocket book", "pocket book", "pocketbook", "the pocket book", "the whole story", "whole story", "coyle's pocket book"]
+text = '''Lestrade tossed it across the desk. In it, under tomorrow's date, Coyle had written: "Abney: call 10. Gotobed 9:30, with Lomax on the way. Gray's Inn 11. Mrs H.: by train from Greenwich. J.O.: Hammersmith, fetch in cab." And under the 6th, heavily underscored: "Mrs T. Dead. Damn." "There you are," said Lestrade. "Every one of them on his own list, and three of them dead. The other two are safe enough now he's here."'''
+effects = ["clue:pocket_book"]
+
+[[characters.lestrade.topics.coyle]]
+when = "clue:lestrade_arrest"
+text = '''"There he sits, Doctor, and there he'll stay. Ask me my theory, if you want the rest."'''
+
+[[characters.lestrade.topics.theory]]
+aliases = ["theory", "my theory", "your theory", "why", "motive", "the motive", "pikestaff"]
+when = "at:lestrade_office"
+text = '''"Plain as a pikestaff. He's paid to shift the Claimant's witnesses, and the old ones wouldn't shift; you heard what he said in the public house in Chelsea. So he shifted them his own way, before the trial, and made it look like they were coming round to him. A dismissed sergeant, Mr Holmes, with a temper and no alibi worth the name."'''
+effects = ["clue:lestrade_theory"]
+
+[characters.dawe]
+name = "Mr Dawe"
+aliases = ["dawe", "mr dawe", "barnabas dawe", "solicitor", "stout gentleman"]
+location = "yard_waiting"
+description = "Mr Barnabas Dawe, the Claimant's solicitor: stout, florid, and loud, with gold pince-nez on a ribbon, a nose that had seen a great deal of port, and a silver flask he was not shy of."
+presence = "Mr Dawe, the Claimant's solicitor, stood before the fire with his coat-tails up."
+unknown_topic = '''"I have nothing to say on that, sir," said Dawe. "Nothing whatever."'''
+unknown_show = '''Dawe looked at it through his pince-nez. "I have no idea what that is, sir."'''
+
+[[characters.dawe.greeting]]
+text = '''"Mr Sherlock Holmes's friend? Then you may tell him this from me, sir: three of my client's witnesses are murdered, and the police have only now laid hands on the ruffian Sir Aubrey's solicitor set on them. I demand protection for my client's witnesses, and for my client. You may ask me about my client, sir, and I will tell you where he was; I have nothing to hide."'''
+
+[[characters.dawe.topics.client]]
+aliases = ["my client", "client", "the claimant", "claimant", "mr haverell", "haverell", "where he was"]
+text = '''"Mr Haverell spoke at Islington last night from half past eight till ten, before eight hundred people. Since ten o'clock this morning he has been in my office in Bedford Row with me, preparing tonight's speech at St Andrew's Hall: I have not let him out of my sight. He is a man of great heart, sir, and this has nearly broken it." He took a long pull at his flask. "Medicinal," he said.'''
+effects = ["clue:dawe_client"]
+
+[[characters.dawe.topics.protection]]
+aliases = ["protection", "witnesses", "my client's witnesses", "the witnesses", "the ruffian", "sir aubrey"]
+text = '''"Sir Aubrey Haverell's solicitor hired a dismissed policeman to bully old people out of their sworn evidence, sir. When they would not be bullied, they died. Draw your own conclusions. I have drawn mine, and so will a jury."'''
+effects = ["clue:dawe_charge"]
+
+[characters.kitteridge]
+name = "Mr Kitteridge"
+aliases = ["kitteridge", "mr kitteridge", "jasper kitteridge", "little grey man", "grey man", "quiet gentleman"]
+location = "yard_waiting"
+description = "Mr Jasper Kitteridge: a little grey man of fifty in a decent black coat, steel spectacles, and grey kid gloves, with his hands folded on the handle of an umbrella and his eyes on the floor. He looked like a man who has been frightened all day and expects to be frightened all night."
+presence = "A little grey man in spectacles, Mr Kitteridge, sat at the end of the bench with his hands folded on his umbrella."
+unknown_topic = '''"I'm afraid I couldn't say, sir," said Kitteridge, very low.'''
+unknown_show = '''Kitteridge peered at it through his spectacles, and shook his head. "I'm afraid not, sir."'''
+clue = "kitteridge_looks"
+
+[[characters.kitteridge.greeting]]
+text = '''Mr Kitteridge rose and bowed. "I keep the Committee's books, sir, for Mr Haverell; I'm nobody. Mr Dawe will tell you all there is. Only, sir, if you would ask Mr Holmes to see that our poor old witnesses are looked after... I had a great regard for Mr Abney. I came with Mr Dawe because I could not sit still."'''
+
+[[characters.kitteridge.topics.committee]]
+aliases = ["the committee", "committee", "the committee's books", "books", "mr haverell", "haverell"]
+text = '''"The Haverell Committee, sir: the gentlemen who have taken up Mr Haverell's cause. We have rooms in Bloomsbury, where I keep the accounts, and see to the bonds, and the meetings, and the post. Dull work, sir, but somebody must do it."'''
+effects = ["clue:kitteridge_committee"]
+
+[[characters.kitteridge.topics.abney]]
+aliases = ["mr abney", "abney", "our poor old witnesses", "old witnesses", "witnesses", "the witnesses", "regard"]
+text = '''He took off his spectacles and polished them on a silk handkerchief, and put them on again. "A fine old scholar, sir. I sat with him a whole afternoon, last year, while he told me about the boy he taught. He made me see it, sir: the schoolroom, and the dog under the table. I hope they hang the man who did it."'''
+effects = ["clue:kitteridge_abney"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.porter_saw]
+part = "regent"
+text = "Hinchcliffe, hall porter: at three Lomax told him to send up a gentleman coming privately at a quarter past, and nobody else. At 3:10 a little gentleman in a round hat and spectacles, with a black bag, went up; at 3:28 he came down quick and turned north towards Oxford Circus. At 3:33 the big man in the cape (Coyle) went straight up; the porter sent for a constable."
+
+[clues.appt_book]
+part = "regent"
+text = "Lomax's appointment book: today '3:15. Private. By letter. (Send Miss S. out.)' Wednesday: '9:45. Mr C. calls. Gray's Inn.'"
+
+[clues.port]
+part = "regent"
+text = "In Lomax's studio, port: two glasses, one drunk from, one filled and never touched."
+
+[clues.body3]
+part = "regent"
+text = "Ralph Lomax, photographer: struck once on the left temple from behind and to his right, as he bent over the washing tank in his dark room: the same blow for the third time. Still warm; dead under a quarter of an hour when we found him (about 3:36)."
+
+[clues.sink]
+part = "regent"
+text = "Lomax's dark-room sink: photographic plates smashed small, and prints torn up, in a hurry."
+
+[clues.cabinet]
+part = "regent"
+text = "Lomax's negative cabinet: the drawers for 1869 and 1884 forced, and in each a gap in the envelopes between G and I."
+
+[clues.ear_print]
+part = "regent"
+text = "Left face down in Lomax's washing tank, missed in the red light: an enlarged print of a human ear, marked on the back 'R.H., 1869. Left ear, x4.'"
+
+[clues.coyle_stair]
+part = "regent"
+text = "Coyle came up Lomax's stair at about 3:35, shouting for Lomax; he says he had an appointment at half past three and found the door open."
+
+[clues.lestrade_arrest]
+part = "regent"
+text = "Lestrade, who had Coyle's description out since noon, arrested him on Lomax's stair for the murders and took him to Scotland Yard."
+
+[clues.amy_afternoon]
+part = "regent"
+text = "Miss Starling, Lomax's assistant: he sent her to the chemist at 3:05, 'take your time', which he never did; said he had a private sitting at a quarter past and put out the port. Nobody was in the book. She came back at twenty to four."
+
+[clues.amy_work]
+part = "regent"
+text = "Miss Starling: since Coyle called on Friday and showed him a photograph (a side view of a gentleman), Lomax worked every night on old negatives, enlarging ears and measuring them with compasses: 'An ear is a man's signature, Amy. It never changes, from the cradle to the grave.' He was very low."
+
+[clues.bowdery_gent]
+part = "regent"
+text = "Bowdery, waterman of the Oxford Circus rank: about half past three a little gentleman with a black bag, in a round hat and spectacles, wiped his spectacles under the lamp and took cab No. 4417 to Holborn, the corner of Southampton Row."
+
+[clues.coyle_looks]
+part = "regent"
+text = "Coyle: huge, red-faced, fifty, smelling of whisky; no spectacles; boots size twelve if an inch."
+
+[clues.coyle_story]
+part = "regent"
+text = "Coyle: Mr Marrable (Sir Aubrey's solicitor, Gray's Inn) hired him in September to show the Claimant's witnesses the Claimant's photographs and letters. He says they were 'coming round, every one' (Abney, Gotobed, Lomax, and the nurse would have), and he was to take them to Gray's Inn on Wednesday to swear it; somebody is killing them first."
+
+[clues.coyle_where]
+part = "regent"
+text = "Coyle: Monday night alone in his office in Field Court; Tuesday ten till one at the Central Office of the Law Courts, reading affidavits (unproved); came to Lomax at half past three."
+
+[clues.coyle_list]
+part = "regent"
+text = "Coyle: two witnesses are left; he will not give their names and addresses to the police. 'Mr Marrable has the list. Go to Gray's Inn, tonight.'"
+
+[clues.pocket_book]
+part = "regent"
+text = "Coyle's pocket book, for Wednesday: 'Abney: call 10. Gotobed 9:30, with Lomax on the way. Gray's Inn 11. Mrs H.: by train from Greenwich. J.O.: Hammersmith, fetch in cab.' Under the 6th: 'Mrs T. Dead. Damn.'"
+
+[clues.lestrade_theory]
+part = "regent"
+text = "Lestrade: Coyle was paid to shift the Claimant's witnesses; the old ones would not shift, so he killed them before the trial and pretended they were coming round. He has no alibi worth the name."
+
+[clues.dawe_client]
+part = "regent"
+text = "Mr Dawe, the Claimant's solicitor: the Claimant spoke at Islington last night from half past eight till ten; since ten this morning he has been in Dawe's office in Bedford Row with Dawe, never out of his sight. Dawe drinks from a silver flask."
+
+[clues.dawe_charge]
+part = "regent"
+text = "Mr Dawe: Sir Aubrey's solicitor hired a dismissed policeman to bully old witnesses; when they would not be bullied, they died."
+
+[clues.kitteridge_looks]
+part = "regent"
+text = "Mr Kitteridge: a little grey man of fifty, steel spectacles, grey kid gloves, an umbrella; frightened."
+
+[clues.kitteridge_committee]
+part = "regent"
+text = "Mr Kitteridge keeps the books of the Haverell Committee, the Claimant's supporters, who have rooms in Bloomsbury: the accounts, the bonds, the meetings, and the post."
+
+[clues.kitteridge_abney]
+part = "regent"
+text = "Mr Kitteridge sat a whole afternoon with Mr Abney last year while Abney told him about the boy he taught: the schoolroom and the dog under the table."
+
+[clues.holmes_next3]
+part = "regent"
+text = "Holmes: two names are left on Coyle's list, and only Mr Marrable can tell us where they are. We go to Gray's Inn."
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "to_regent"
+when = "clue:holmes_next2"
+done = "visited:darkroom"
+texts = [ "\"Regent Street, Watson, and the top of the house.\"" ]
+[[hints.parts]]
+done = "visited:darkroom"
+text = "From the street in Shadwell, CAB TO REGENT STREET; go EAST into No. 214, UP the stairs, NORTH into the studio, and WEST into the dark room."
+
+[[hints]]
+id = "lomax_rooms"
+when = "visited:darkroom"
+done = ["clue:body3", "clue:port", "clue:cabinet", "clue:ear_print"]
+texts = [ "\"He was a quarter of an hour ahead of us, Watson, and he was in a hurry, and the light was red. What did he do, and what did he miss?\"" ]
+[[hints.parts]]
+done = "clue:body3"
+text = "In the dark room, EXAMINE THE BODY."
+[[hints.parts]]
+done = "clue:cabinet"
+text = "EXAMINE THE CABINET."
+[[hints.parts]]
+done = "clue:ear_print"
+text = "EXAMINE THE WASHING TANK, TAKE THE PRINT, and EXAMINE it."
+[[hints.parts]]
+done = "clue:port"
+text = "In the studio, EXAMINE THE LITTLE TABLE."
+
+[[hints]]
+id = "lomax_people"
+when = "visited:darkroom"
+done = ["clue:porter_saw", "clue:appt_book", "clue:amy_afternoon", "clue:amy_work"]
+texts = [ "\"A porter at the foot of the stair, Watson, a book on the desk, and a young woman who was sent out.\"" ]
+[[hints.parts]]
+done = "clue:amy_afternoon"
+text = "In the reception room, TALK TO MISS STARLING and ASK HER ABOUT THIS AFTERNOON."
+[[hints.parts]]
+done = "clue:amy_work"
+text = "Ask Miss Starling ABOUT THE WORK."
+[[hints.parts]]
+done = "clue:appt_book"
+text = "EXAMINE THE WRITING DESK, TAKE THE APPOINTMENT BOOK, and EXAMINE it."
+[[hints.parts]]
+done = "clue:porter_saw"
+text = "In the hall downstairs, TALK TO HINCHCLIFFE and ASK HIM ABOUT THE OTHER ONE."
+
+[[hints]]
+id = "rank"
+when = "visited:darkroom"
+done = "clue:bowdery_gent"
+texts = [ "\"He went towards the Circus, Watson, in a hurry, on a night when nobody walks.\"" ]
+[[hints.parts]]
+done = "clue:bowdery_gent"
+text = "Go NORTH from Regent Street to the cab rank, TALK TO BOWDERY, and ASK HIM ABOUT THE GENT."
+
+[[hints]]
+id = "yard_coyle"
+when = "clue:lestrade_arrest"
+done = ["clue:coyle_story", "clue:coyle_where", "clue:coyle_list", "clue:coyle_looks"]
+texts = [ "\"Lestrade has his man, Watson. Go and look at him, and hear him.\"" ]
+[[hints.parts]]
+done = "clue:coyle_looks"
+text = "CAB TO SCOTLAND YARD, go UP to Lestrade's room, and EXAMINE COYLE."
+[[hints.parts]]
+done = "clue:coyle_story"
+text = "TALK TO COYLE and ASK HIM ABOUT MR MARRABLE."
+[[hints.parts]]
+done = "clue:coyle_where"
+text = "Ask Coyle ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:coyle_list"
+text = "Ask Coyle ABOUT THE LIST."
+
+[[hints]]
+id = "yard_lestrade"
+when = "clue:lestrade_arrest"
+done = ["clue:pocket_book", "clue:lestrade_theory"]
+texts = [ "\"Lestrade has a pocket book on his desk, Watson, and a theory in his head. Have both.\"" ]
+[[hints.parts]]
+done = "clue:pocket_book"
+text = "In Lestrade's room at the Yard, TALK TO LESTRADE and ASK HIM ABOUT THE POCKET BOOK."
+[[hints.parts]]
+done = "clue:lestrade_theory"
+text = "Ask Lestrade ABOUT HIS THEORY (ASK LESTRADE ABOUT THEORY)."
+
+[[hints]]
+id = "yard_claimant"
+when = "clue:lestrade_arrest"
+done = ["clue:dawe_client", "clue:dawe_charge", "clue:kitteridge_looks", "clue:kitteridge_committee", "clue:kitteridge_abney"]
+texts = [ "\"The Claimant's people have come to the Yard, Watson, to make a noise. Let them.\"" ]
+[[hints.parts]]
+done = "clue:dawe_client"
+text = "In the Yard's waiting room (EAST of the hall), TALK TO DAWE and ASK HIM ABOUT MY CLIENT."
+[[hints.parts]]
+done = "clue:dawe_charge"
+text = "Ask Dawe ABOUT PROTECTION."
+[[hints.parts]]
+done = "clue:kitteridge_looks"
+text = "EXAMINE KITTERIDGE."
+[[hints.parts]]
+done = "clue:kitteridge_committee"
+text = "TALK TO KITTERIDGE and ASK HIM ABOUT THE COMMITTEE."
+[[hints.parts]]
+done = "clue:kitteridge_abney"
+text = "Ask Kitteridge ABOUT MR ABNEY."
+
+[[hints]]
+id = "next3"
+when = "clue:lestrade_arrest"
+done = "clue:holmes_next3"
+texts = [
+  "\"Two names are left, Watson, and Lestrade will not lift a finger for them. Who can tell us where they are?\"",
+]
+[[hints.parts]]
+done = "clue:holmes_next3"
+text = "Once Coyle has told you about the list, go to Holmes in Lestrade's room and TELL HOLMES MARRABLE."
