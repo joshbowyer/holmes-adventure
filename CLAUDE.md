@@ -496,7 +496,17 @@ Exploration premises:
     Fixed in play: a cigar end described in an ashtray but not takeable (anything a
     player would plausibly pick up and show should be an item); a witness's telltale
     detail blurted out unprompted (now it grows from his story); the footboard named only
-    in the room title; ASK needed "about" and the speaker's own pronoun). Item names are now matched as the parser reads a typed line, so
+    in the room title; ASK needed "about" and the speaker's own pronoun).
+    And `poison` (deduction 9, The Poison Book, 1884, 13 rooms, 10 people, 33 clues,
+    8 sixpences; `accuse` with seven questions; a chemist's shop and surgery in Upper
+    Street, Islington, and the dead man's house in Compton Terrace. The puzzle is dose
+    arithmetic in grains and fluid ounces, worked in the head from the analyst's figures,
+    a dosing chart, the poison book, the prescription book and a stock bottle; decimals
+    are written in words ("two grains and two tenths") so the clock-time test is not
+    tripped. A multi-line table inside a `details` entry is written as an
+    [[items.X.details]] array table with a """ string, not inline with 
+ escapes.
+    Not yet played). Item names are now matched as the parser reads a typed line, so
     "No. 7" answers to "no 7".
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
@@ -527,6 +537,7 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-29): build The Poison Book, then The Hammam, The Royal
-  Mint and The Saleroom. Then the technology backlog. Census Night stays the finale. Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-29): the user plays The Poison Book. Then The Hammam, The
+  Royal Mint and The Saleroom. Then the technology backlog. Census Night stays the
+  finale. Census Night stays the finale (built last of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

@@ -1,0 +1,526 @@
+[case]
+id = "poison"
+title = "The Poison Book"
+year = 1884
+order = 160
+start = "street"
+coin_name = "sixpence"
+coin_plural = "sixpences"
+hint_intro = "I gave Holmes a sixpence. He weighed it in his palm as if it were a scruple on a chemist's scales."
+hint_none = "\"You have every grain of it, Watson,\" said Holmes. \"ACCUSE, when you have done your sums.\""
+hint_broke = "I had no sixpence about me. \"Look about you, Watson,\" said Holmes. \"Sixpences turn up in the oddest drawers.\""
+intro = """
+It was a wet Tuesday in November 1884 when Inspector Forrester called at Baker Street, dripping and apologetic.
+
+"It's a plain case, Mr Holmes, I'll not pretend otherwise," said he. "A gentleman in Islington, Mr Wylde, poisoned with strychnine on Sunday; and his wife, a young woman he married in August, bought strychnine for rats a week before and signed the poison book for it in her own hand, and gave him his last dose, and inherits under a will he made on Friday. I'm only waiting for the analyst. But the doctor's an old acquaintance of yours, and asked if you might look in, and I'd sooner be sure."
+
+"A plain case, a poison book, and a doctor who is not satisfied," said Holmes, reaching for his coat. "Come, Watson. I shall want my test-tubes."
+"""
+intro_note = "[The case lies in Upper Street, Islington: the chemist's shop, the doctor's surgery, and Mr Wylde's house in Compton Terrace. Everything in this case comes down to quantities: grains, ounces and doses; the notebook keeps every figure you find. Sixpences found while exploring buy hints from Holmes with HINT.]"
+
+# ================================================================ clues
+
+[clues.found]
+text = "Inspector Forrester: Mr Horace Wylde of Compton Terrace, Islington, poisoned with strychnine on Sunday. His young wife bought strychnine for rats a week before, signed the poison book, gave him his last dose, and inherits under a will made on Friday."
+
+[clues.holmes_case]
+text = "Holmes: Mr Wylde, 63, weak heart, died on Sunday evening in convulsions; the analyst found strychnine in him and in his tonic. Forrester waits only for the analyst's second report to arrest the wife."
+
+[clues.holmes_poisons]
+text = "Holmes: strychnine is intensely bitter; a few grains will kill a strong man. Sixty minims to the fluid drachm, eight drachms to the ounce. 'Everything in this case comes down to quantities.'"
+
+[clues.holmes_test]
+text = "Holmes's test of the mixture: a great deal more strychnine than prescribed, but no flour, no starch and no Prussian blue. Battle's Vermin Killer is made up with flour and coloured with Prussian blue: whatever went into the bottle, it was not Battle's."
+
+[clues.forrester_case]
+text = "Forrester: Mrs Wylde bought three packets of Battle's at Pocock's on the 8th. On Friday her husband signed a will leaving her everything. On Sunday she gave the three o'clock dose; he died that evening. She has an admirer who calls."
+
+[clues.analyst]
+text = "The analyst: the bottle as received held 4 fluid ounces of mixture containing two grains and two tenths of strychnine in all; the prescription would give two tenths of a grain in that quantity."
+
+[clues.phoebe_medicine]
+text = "Phoebe: Miss Wylde gave every dose and wrote it on her card, Friday, Saturday and Sunday morning; on Sunday at three Mrs Wylde gave it, Miss Wylde lying down with her heart. On Saturday morning Miss Wylde took up a lawyers' letter to her brother and came down 'ever so white'."
+
+[clues.phoebe_callers]
+text = "Phoebe: Mr Lavery called on Saturday, 2:00 to 2:30, to sing to the master; Mrs Wylde and Miss Wylde were both in the room with him the whole time."
+
+[clues.laura_rats]
+text = "Mrs Wylde: it was Miss Wylde who said they must have Battle's for the rats, and went with her to Pocock's; Fenn signed for her. She laid one packet on a saucer in the cellar on the Monday and put the other two in the kitchen drawer."
+
+[clues.laura_sunday]
+text = "Mrs Wylde: on Sunday at three she gave her husband his spoonful from the bottle, as Miss Wylde had shown her; he said it was bitterer than ever."
+
+[clues.lavery_story]
+text = "Mr Lavery: in Mr Wylde's room on Saturday 2:00 to 2:30, singing 'The Lost Chord'; Mrs Wylde at the piano and Miss Wylde by the bed throughout. He never went near the night-table."
+
+[clues.lavery_admits]
+text = "Mr Lavery, shown his letters: he has loved Mrs Wylde since before her marriage; he never asked anything of her, and the letters are proper."
+
+[clues.theodora_medicine]
+text = "Miss Wylde: she gave every dose but the last and charted them for Dr Prentice. On Saturday afternoon her brother said the medicine was very bitter; she thought it the gentian. On Sunday at three she lay down with her heart and Mrs Wylde gave the dose."
+
+[clues.theodora_tablets]
+text = "Miss Wylde: Dr Prentice gave her 'little tablets' for her heart three weeks ago, to go under the tongue when it flutters. 'I've taken perhaps ten.'"
+
+[clues.grice_rats]
+text = "Mrs Grice: Mrs Wylde laid one packet in the cellar on the Monday, mixed with flour and water, 'blue as a cornflower'; two dead rats since. The other two packets went into the table drawer and have not been touched."
+
+[clues.pocock_stock]
+text = "Mr Pocock: twenty ounces of Liquor Strychninae on 1 October; two ounces dispensed since by his prescription book; the bottle stands at eighteen. Nothing gone from his shop but what is written down."
+
+[clues.fenn_dispensing]
+text = "Fenn: he made up the mixture on Friday at nine, forty minims of Liquor Strychninae, Pocock watching, water to eight ounces. Mr Wylde took it three times on Friday and once on Saturday morning and was no worse."
+
+[clues.fenn_book]
+text = "Fenn: Mrs Wylde came for the Battle's on the 8th with Miss Wylde; he signed as introducer. Miss Wylde said the cellar was 'something shocking'."
+
+[clues.prentice_patient]
+text = "Dr Prentice: a tonic with Liquor Strychninae, forty minims to eight ounces, a fortieth of a grain a dose. On Sunday at 5:40, convulsions, arching, the jaw set, the grin: strychnine. Died at 6:15."
+
+[clues.prentice_theodora]
+text = "Dr Prentice: three weeks ago he gave Miss Wylde tabloids of strychnine, a twentieth of a grain, one under the tongue at need, for palpitations."
+
+[clues.prentice_sunday]
+text = "Dr Prentice: on Sunday the fits came at every touch and sound, the mind clear between; Mr Wylde said, 'Bitter, Prentice, bitter.'"
+
+[clues.poison_book]
+text = "Pocock's poison book: Nov 8, Mrs L. Wylde, Compton Terrace, Battle's Vermin Killer, 3 packets (strychnine), for rats; signed L. Wylde; introduced H. Fenn."
+
+[clues.prescriptions]
+text = "Pocock's prescription book: Oct 23, Miss T. Wylde, Tabloids of Strychnine, 1/20 grain, No. 100, one under the tongue when the heart flutters (Prentice). Nov 14, H. Wylde, Liq. Strychninae 40 minims, Tinct. Gent. Co., water to 8 fl oz, a tablespoonful (half an ounce) three times a day (Prentice). All the autumn's Liquor Strychninae: 2 fl oz."
+
+[clues.stock]
+text = "Pocock's stock bottle of Liquor Strychninae, 1 grain in 100 minims: 20 fl oz received 1 October; it stands at the 18-ounce mark."
+
+[clues.battles]
+text = "Battle's Vermin Killer: each packet holds one grain of strychnine, made up with flour and coloured with Prussian blue."
+
+[clues.doctor_case]
+text = "Dr Prentice's hypodermic case: strychnine tabloids of 1/30 grain, twenty, which is the count in his pocket-book."
+
+[clues.will]
+text = "Solicitors' letter, Friday 14 November: Mr Wylde's new will leaves his whole estate to Mrs Laura Wylde, with an annuity of £50 to Miss Theodora Wylde. It came by Saturday's first post and was opened and folded again."
+
+[clues.chart]
+text = "Miss Wylde's dosing chart: half an ounce at Fri 11, 3, 7; Sat 11; Sat 3 ('says his medicine very bitter today'); Sat 7 ('twitching of the hands; jaw stiff'); Sun 11; Sun 3 (given by Laura). Sun 5:40 convulsions; 6:15 dead."
+
+[clues.bottle]
+text = "Mr Wylde's eight-ounce medicine bottle, Pocock's label of 14 November, half full of a clear brown mixture smelling of gentian."
+
+[clues.lavery_letters]
+text = "In Mrs Wylde's dressing-table: letters from 'C.L.', devoted and despairing, and wholly proper. 'I shall never ask you to do anything that would shame you. I shall only wait.'"
+
+[clues.tube]
+text = "In Miss Wylde's workbasket upstairs, wrapped in a handkerchief: her tube of Tabloids of Strychnine, 1/20 grain, No. 100, from Pocock, 23 October. Thirty are left."
+
+[clues.packets]
+text = "In the kitchen table drawer: two packets of Battle's Vermin Killer, their seals unbroken."
+
+[clues.bait]
+text = "In the cellar by the drain: a saucer of dried paste, flour and bright Prussian blue, and a dead rat."
+
+# ================================================================ actions
+
+[verbs]
+force = ["force", "prise"]
+
+# ================================================================ hints
+
+[[hints]]
+id = "start"
+done = ["clue:holmes_case", "clue:holmes_poisons", "clue:forrester_case", "clue:analyst"]
+texts = [ "\"Hear Forrester, and me, Watson. Forrester has the analyst's figures.\"" ]
+
+[[hints.parts]]
+done = "clue:forrester_case"
+text = "Go WEST into Compton Terrace, TALK TO FORRESTER and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:analyst"
+text = "Ask Forrester ABOUT THE ANALYST."
+
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "UP the stairs and NORTH into Mr Wylde's room, TALK TO HOLMES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:holmes_poisons"
+text = "Ask Holmes ABOUT POISONS."
+
+[[hints]]
+id = "sickroom"
+done = ["clue:chart", "clue:bottle", "clue:holmes_test"]
+texts = [ "\"The sickroom, Watson. Whoever looked after him wrote things down.\"" ]
+
+[[hints.parts]]
+done = "clue:chart"
+text = "In Mr Wylde's room, EXAMINE THE CARD on the mantelpiece."
+
+[[hints.parts]]
+done = "clue:bottle"
+text = "In Mr Wylde's room, TAKE THE MEDICINE BOTTLE and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:holmes_test"
+text = "SHOW THE MEDICINE BOTTLE TO HOLMES."
+
+[[hints]]
+id = "household"
+done = ["clue:phoebe_medicine", "clue:phoebe_callers", "clue:laura_rats", "clue:laura_sunday", "clue:lavery_story", "clue:theodora_medicine", "clue:theodora_tablets", "clue:grice_rats"]
+texts = [ "\"Hear the house, Watson: the family in the drawing-room, and the servants.\"" ]
+
+[[hints.parts]]
+done = "clue:phoebe_medicine"
+text = "In the hall, TALK TO PHOEBE and ASK HER ABOUT THE MASTER'S MEDICINE."
+
+[[hints.parts]]
+done = "clue:phoebe_callers"
+text = "Ask Phoebe ABOUT THE CALLERS."
+
+[[hints.parts]]
+done = "clue:laura_rats"
+text = "In the drawing-room (NORTH of the hall), TALK TO THE YOUNG WOMAN and ASK MRS WYLDE ABOUT THE RATS."
+
+[[hints.parts]]
+done = "clue:laura_sunday"
+text = "Ask Mrs Wylde ABOUT SUNDAY."
+
+[[hints.parts]]
+done = "clue:lavery_story"
+text = "In the drawing-room, TALK TO THE DARK YOUNG MAN and ASK LAVERY ABOUT SATURDAY AFTERNOON."
+
+[[hints.parts]]
+done = "clue:theodora_medicine"
+text = "In the drawing-room, TALK TO THE ELDERLY LADY and ASK MISS WYLDE ABOUT HIS MEDICINE."
+
+[[hints.parts]]
+done = "clue:theodora_tablets"
+text = "Ask Miss Wylde ABOUT MY HEART."
+
+[[hints.parts]]
+done = "clue:grice_rats"
+text = "DOWN the back stairs to the kitchen, TALK TO THE COOK and ASK MRS GRICE ABOUT THE RATS."
+
+[[hints]]
+id = "rats"
+done = ["clue:packets", "clue:bait"]
+texts = [ "\"Mrs Wylde bought three packets, Watson. Find all three.\"" ]
+
+[[hints.parts]]
+done = "clue:packets"
+text = "In the kitchen, EXAMINE THE DRAWER and TAKE THE TWO PACKETS, and EXAMINE them."
+
+[[hints.parts]]
+done = "clue:bait"
+text = "Go DOWN from the kitchen to the cellar and EXAMINE THE SAUCER."
+
+[[hints]]
+id = "chemist"
+done = ["clue:poison_book", "clue:stock", "clue:battles", "clue:pocock_stock", "clue:fenn_dispensing", "clue:fenn_book"]
+texts = [ "\"The chemist's, Watson: his books, his bottles, and the men who keep them.\"" ]
+
+[[hints.parts]]
+done = "clue:pocock_stock"
+text = "In Upper Street go EAST into Pocock's, TALK TO THE CHEMIST and ASK POCOCK ABOUT MY STOCK."
+
+[[hints.parts]]
+done = "clue:poison_book"
+text = "Go WEST into the dispensary and EXAMINE THE POISON BOOK."
+
+[[hints.parts]]
+done = "clue:stock"
+text = "In the dispensary, EXAMINE THE STOCK BOTTLE."
+
+[[hints.parts]]
+done = "clue:battles"
+text = "In the dispensary, EXAMINE THE POISON CUPBOARD."
+
+[[hints.parts]]
+done = "clue:fenn_dispensing"
+text = "In the dispensary, TALK TO FENN and ASK HIM ABOUT THE DISPENSING."
+
+[[hints.parts]]
+done = "clue:fenn_book"
+text = "Ask Fenn ABOUT THE POISON BOOK."
+
+[[hints]]
+id = "doctor"
+done = ["clue:prentice_patient", "clue:prentice_theodora", "clue:prentice_sunday", "clue:doctor_case"]
+texts = [ "\"The doctor who was not satisfied, Watson. Hear him out, and look in his bag.\"" ]
+
+[[hints.parts]]
+done = "clue:prentice_patient"
+text = "From Upper Street go NORTHEAST into the surgery, TALK TO PRENTICE and ASK HIM ABOUT MY PATIENT."
+
+[[hints.parts]]
+done = "clue:prentice_sunday"
+text = "Ask Prentice ABOUT WHAT I SAW ON SUNDAY."
+
+[[hints.parts]]
+done = "clue:prentice_theodora"
+text = "Ask Prentice ABOUT THE HOUSEHOLD."
+
+[[hints.parts]]
+done = "clue:doctor_case"
+text = "In the surgery, EXAMINE THE BLACK BAG."
+
+[[hints]]
+id = "papers"
+done = ["clue:will", "clue:lavery_letters"]
+texts = [ "\"Who gains, Watson, and who loves whom? Papers say.\"" ]
+
+[[hints.parts]]
+done = "clue:will"
+text = "In the study (EAST of the hall), EXAMINE THE ROLL-TOP DESK, TAKE THE SOLICITOR'S LETTER and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:lavery_letters"
+text = "UP to the landing, EAST into Mrs Wylde's room, EXAMINE THE DRESSING-TABLE, TAKE THE BUNDLE OF LETTERS and EXAMINE them."
+
+[[hints]]
+id = "lavery"
+when = "clue:lavery_letters"
+done = "clue:lavery_admits"
+texts = [ "\"A man who writes such letters should be asked about them.\"", "\"In the drawing-room, SHOW THE BUNDLE OF LETTERS TO LAVERY.\"" ]
+
+[[hints]]
+id = "rxbook"
+when = "clue:holmes_test"
+done = "clue:prescriptions"
+texts = [
+  "\"It was not Battle's, Watson. Then the chemist will want his good name cleared, and he keeps another book besides the poison book.\"",
+  "\"In the shop, SHOW THE MEDICINE BOTTLE TO POCOCK; then in the dispensary EXAMINE THE PRESCRIPTION BOOK.\"",
+]
+
+[[hints]]
+id = "search"
+when = ["clue:holmes_test", "clue:packets", "clue:bait", "clue:prescriptions", "clue:chart"]
+done = "flag:search_ok"
+texts = [
+  "\"Do the sum, Watson: how much was put into that bottle, and when, and what in this house held exactly that much. Then take it to Forrester.\"",
+  "\"In the hall, SHOW THE MEDICINE BOTTLE TO FORRESTER (or ASK HIM ABOUT THE LADIES' ROOMS).\"",
+]
+
+[[hints]]
+id = "tube"
+when = "flag:search_ok"
+done = "clue:tube"
+texts = [ "\"Miss Wylde's room is open. Her workbasket, Watson.\"", "\"UP to the landing, WEST into Miss Wylde's room, EXAMINE THE WORKBASKET, TAKE THE GLASS TUBE and EXAMINE it.\"" ]
+
+[[hints]]
+id = "reckoning"
+texts = [
+  "\"The analyst's four ounces hold two grains over strength: half a grain to the ounce. When did it go in? The chart says it was bitter at three on Saturday and not at eleven; four doses of half an ounce gone, six ounces left. Six times a half is three grains. What in this house held three grains of strychnine without flour or Prussian blue?\"",
+  "\"Not Battle's: no blue, and all three packets accounted for. Not Pocock's stock: not a minim out. Not the doctor's bag. A hundred tabloids of a twentieth of a grain, less the ten she says she took, less the thirty in the tube: sixty gone, three grains.\"",
+  "\"Theodora Wylde read the new will on Saturday morning, and between the eleven and three o'clock doses she dissolved sixty of her own heart tabloids in her brother's tonic, and charted the bitterness herself. She had urged Mrs Wylde to buy Battle's a week before. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "accuse"
+intro = "I found Holmes in the sickroom, washing out his test-tubes, and Forrester at the window. \"Well, Watson?\" said Holmes. \"Do your sums aloud.\""
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who poisoned Horace Wylde?"
+options = [
+  { id = "error", label = "Nobody: it was a dispensing error" },
+  { id = "laura", label = "Mrs Wylde", when = "met:laura" },
+  { id = "lavery", label = "Mr Lavery", when = "met:lavery" },
+  { id = "theodora", label = "Miss Wylde", when = "met:theodora" },
+  { id = "fenn", label = "Mr Fenn", when = "met:fenn" },
+  { id = "prentice", label = "Dr Prentice", when = "met:prentice" },
+]
+
+[[final.questions]]
+id = "source"
+prompt = "Where did the strychnine come from?"
+options = [
+  { id = "battles", label = "Mrs Wylde's packets of Battle's Vermin Killer" },
+  { id = "stock", label = "The chemist's stock of Liquor Strychninae", when = "clue:stock|clue:pocock_stock" },
+  { id = "doctor", label = "The doctor's hypodermic tabloids", when = "clue:doctor_case|clue:prentice_theodora" },
+  { id = "tabloids", label = "Miss Wylde's own heart tabloids", when = "clue:prescriptions|clue:theodora_tablets|clue:prentice_theodora" },
+]
+
+[[final.questions]]
+id = "when"
+prompt = "When was it put into the medicine?"
+options = [
+  { id = "dispensing", label = "When the mixture was made up, on Friday" },
+  { id = "saturday", label = "On Saturday, between the eleven o'clock and three o'clock doses", when = "clue:chart" },
+  { id = "sunday", label = "On Sunday, at the three o'clock dose", when = "clue:laura_sunday|clue:chart" },
+]
+
+[[final.questions]]
+id = "amount"
+prompt = "How much strychnine was added to the bottle?"
+options = [
+  { id = "one", label = "About a grain" },
+  { id = "two", label = "Two grains", when = "clue:analyst" },
+  { id = "twotwo", label = "Two grains and two tenths", when = "clue:analyst" },
+  { id = "three", label = "Three grains", when = "clue:analyst" },
+]
+
+[[final.questions]]
+id = "tabloids"
+prompt = "How many of Miss Wylde's tabloids are unaccounted for?"
+options = [
+  { id = "none", label = "None" },
+  { id = "sixty", label = "Sixty", when = "clue:tube" },
+  { id = "seventy", label = "Seventy", when = "clue:tube" },
+  { id = "ninety", label = "Ninety", when = "clue:tube" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why?"
+options = [
+  { id = "money", label = "For his money" },
+  { id = "marry", label = "To be free to marry Mr Lavery, and rich", when = "clue:lavery_letters|clue:forrester_case" },
+  { id = "will", label = "Because the new will turned her out of the house she had kept for thirty years, with fifty pounds a year", when = "clue:will" },
+]
+
+[[final.questions]]
+id = "packets"
+prompt = "What became of Mrs Wylde's three packets of Battle's?"
+options = [
+  { id = "medicine", label = "All three went into the medicine" },
+  { id = "cellar", label = "One was laid for the rats in the cellar; two lie unopened in the kitchen drawer", when = "clue:packets|clue:bait|clue:grice_rats" },
+  { id = "lavery", label = "Mr Lavery took one", when = "met:lavery" },
+]
+
+[final.solution]
+who = "theodora"
+source = "tabloids"
+when = "saturday"
+amount = "three"
+tabloids = "sixty"
+why = "will"
+packets = "cellar"
+
+[[final.wrong]]
+answers = { who = "error" }
+ending = "error"
+
+[[final.wrong]]
+answers = { who = "laura" }
+ending = "laura_taken"
+
+[[final.wrong]]
+answers = { who = "lavery" }
+ending = "lavery_taken"
+
+[[final.wrong]]
+answers = { who = "fenn" }
+ending = "fenn_taken"
+
+[[final.wrong]]
+answers = { who = "prentice" }
+ending = "prentice_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "Bitter Today"
+text = """
+"Quantities, Holmes," said I. "The analyst's four ounces held two grains and two tenths; the prescription allows two tenths. Two grains too much in four ounces: half a grain to every ounce. When was it put in? The chart says it, in Miss Wylde's own hand: on Saturday at eleven he took his medicine and said nothing, and at three he said it was very bitter today. Four doses of half an ounce had gone by then, and six ounces were left in the bottle. Half a grain to the ounce in six ounces: three grains.
+
+"Three grains, and Mrs Wylde bought three grains of Battle's; that is what Forrester was meant to think. But there is no flour in that mixture and no Prussian blue, and Battle's is made up with both; and her three packets are all accounted for, two unopened in the drawer and one in a blue paste in the cellar with a dead rat beside it. Pocock's stock is exact to the minim, and the mixture was right when it left his shop: four doses went down without harm. The doctor's tabloids are all in his case.
+
+"But three weeks ago Pocock dispensed a hundred tabloids of strychnine, a twentieth of a grain each, for the heart of Miss Theodora Wylde. She told me herself she had taken perhaps ten. There are thirty in the tube in her workbasket. Sixty are gone, and sixty twentieths of a grain are three grains. She read the solicitors' letter on Saturday morning, and learned that the house she had kept for thirty years went to her brother's wife of three months, with fifty pounds a year for herself; and between eleven and three, alone with him, she dissolved her tabloids in his tonic, and charted the bitterness. And she had sent Mrs Wylde to buy the Battle's herself."
+
+Forrester said nothing for a long time.
+
+"I'd have hanged the wife," he said at last.
+
+"You would," said Holmes. "And the kindest eyes in London would have watched it from the gallery." He looked down at the chart in its neat hand. "She is a careful woman, Watson. She wrote down everything, as nurses do. It is the only way to catch them."
+
+Miss Wylde made no denial. She said only, when Forrester spoke to her, "Thirty years, Inspector. Thirty years." She was found guilty at the Old Bailey and sent to Broadmoor, where she kept the matron's accounts for many years with great exactness. Mrs Wylde married Mr Lavery two years later, very quietly, and they went to live abroad.
+"""
+
+[endings.wrong_tale]
+title = "Short Weight"
+text = """
+I gave my answer, and Holmes heard me out, turning a test-tube in his fingers.
+
+"Your poisoner, Watson, and the wrong quantities," said he. "A defending counsel with a chemist in the box will weigh your story grain by grain, and it will not balance." So it proved, and the death of Horace Wylde was left an open verdict.
+"""
+
+[endings.error]
+title = "A Dispensing Error"
+text = """
+"An error at the chemist's," I said. "Too much of the Liquor in the mixture."
+
+"Which was right at eleven on Saturday and bitter at three," said Holmes, "and Pocock's bottle not a minim out." But the coroner's jury, who knew nothing of minims, found that Mr Wylde had died by misadventure, and Pocock's shop closed within the year. Miss Wylde nursed her sister-in-law through the shock with great devotion.
+"""
+
+[endings.laura_taken]
+title = "The Poison Book"
+text = """
+"Mrs Wylde," I said. "She bought the strychnine and signed for it, she gave him his last dose, and she inherits."
+
+"She bought Battle's, Watson, and there is no Battle's in that bottle," said Holmes heavily. Forrester arrested her that evening. She was tried at the Old Bailey; the defence called a chemist, and the jury acquitted her; but she was cut by everyone she knew. Miss Wylde sat in the gallery every day of the trial.
+"""
+
+[endings.lavery_taken]
+title = "The Lost Chord"
+text = """
+"Lavery," I said. "He loves her, and he was in the sickroom on Saturday afternoon."
+
+"Singing, with both ladies in the room," said Holmes, "and with no strychnine of his own to put anywhere." Lavery was charged and released, and lost his pupils. The case was never closed.
+"""
+
+[endings.fenn_taken]
+title = "The Assistant"
+text = """
+"Fenn," I said. "He made up the mixture, and he signed for Mrs Wylde."
+
+"And the mixture did no harm for four doses," said Holmes. Fenn was charged and acquitted, and left the trade. The case was never closed.
+"""
+
+[endings.prentice_taken]
+title = "The Doctor"
+text = """
+"Prentice," I said. "He prescribed it, and he carries strychnine in his bag."
+
+"Every tabloid of which is in its tube," said Holmes, "and it was he who would not sign the certificate." Prentice was not charged; but the talk ruined his practice. The case was never closed.
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "examine terrace", "take sixpence",
+  "e", "talk to chemist", "ask pocock about my stock", "examine counter", "take sixpence",
+  "w", "examine poison book", "examine stock bottle", "examine poison cupboard", "examine dispensing bench",
+  "take sixpence", "talk to fenn", "ask fenn about the dispensing", "ask fenn about the poison book", "e", "n",
+  "ne", "talk to prentice", "ask prentice about my patient", "ask prentice about what i saw on sunday",
+  "ask prentice about the household", "examine black bag", "examine medical books", "take sixpence", "sw",
+  "w", "talk to forrester", "ask forrester about the case", "ask forrester about the analyst",
+  "talk to phoebe", "ask phoebe about the master's medicine", "ask phoebe about the callers",
+  "examine black-bordered card",
+  "n", "talk to young woman", "ask mrs wylde about the rats", "ask mrs wylde about sunday",
+  "talk to dark young man", "ask lavery about saturday afternoon",
+  "talk to elderly lady", "ask miss wylde about his medicine", "ask miss wylde about my heart",
+  "examine sofa", "take sixpence", "examine piano", "examine little workbasket", "s",
+  "e", "examine roll-top desk", "take solicitor's letter", "examine solicitor's letter", "examine cigar cabinet",
+  "take sixpence", "w",
+  "down", "talk to cook", "ask mrs grice about the rats", "examine drawer", "take two packets",
+  "examine two packets", "examine dresser", "take sixpence",
+  "down", "examine saucer", "examine wine-bins", "take sixpence", "up", "up",
+  "up", "n", "talk to holmes", "ask holmes about the case", "ask holmes about poisons", "examine card",
+  "take medicine bottle", "examine medicine bottle", "show medicine bottle to holmes", "examine night-table", "s",
+  "e", "examine dressing-table", "take bundle of letters", "examine bundle of letters", "w", "down",
+  "n", "show bundle of letters to lavery", "s",
+  "s", "e", "show medicine bottle to pocock", "w", "examine prescription book", "e", "n",
+  "w", "show medicine bottle to forrester",
+  "up", "w", "examine workbasket", "take glass tube", "examine glass tube",
+  "hint", "y", "hint", "y",
+  "accuse", "miss wylde", "heart tabloids", "between the eleven", "three grains", "sixty", "thirty years", "cellar", "y",
+]
+wrong_path = [
+  "accuse", "dispensing error", "battle's", "made up", "about a grain", "none", "his money", "all three", "y", "",
+]

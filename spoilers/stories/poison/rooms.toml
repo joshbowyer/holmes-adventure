@@ -1,0 +1,139 @@
+[rooms.street]
+name = "Upper Street, Islington"
+aliases = ["upper street", "street"]
+description = """
+Upper Street on a raw November morning, all omnibuses and costers and the smell of wet straw. On the corner opposite, a chemist's shop with great coloured carboys glowing in its window and POCOCK, PHARMACEUTICAL CHEMIST over the door, to the east. Beside it a brass plate on a door said DR A. PRENTICE, SURGEON, to the northeast. To the west a quiet terrace of tall houses ran off behind railings: Compton Terrace, where Mr Wylde had lived and died.
+"""
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what Inspector Forrester had told us in the cab.]", effects = ["clue:found"] },
+]
+[rooms.street.exits]
+east = { to = "shop", aliases = ["chemist's", "chemist", "shop", "pocock's"] }
+northeast = { to = "surgery", aliases = ["surgery", "doctor", "dr prentice", "prentice"] }
+west = { to = "hall", aliases = ["compton terrace", "terrace", "house", "wylde's", "mr wylde's"] }
+
+[rooms.shop]
+name = "Pocock's Shop"
+aliases = ["shop", "chemist's shop", "pocock's"]
+description = """
+A chemist's shop of the old fine sort: mahogany counter, ranks of gilt-labelled jars, drawers lettered in Latin, the great carboys red and green in the window, and a smell of orris and camphor. A stout, white-haired chemist in a black coat stood behind the counter with his hands spread on it. A door behind the counter led west into the dispensary. The street door was to the north.
+"""
+[rooms.shop.exits]
+north = { to = "street", aliases = ["street", "out", "door"] }
+west = { to = "dispensary", aliases = ["dispensary", "door behind the counter"] }
+
+[rooms.dispensary]
+name = "The Dispensary"
+aliases = ["dispensary"]
+description = """
+A narrow back room lined with shelves of stock bottles, with a dispensing bench under the window, brass scales, measures and a pill-machine. On a shelf by the bench lay two fat books, the poison book and the prescription book; and in the corner, with a key in its lock, stood the poison cupboard. A thin, anxious young man in a linen jacket was washing measures at the sink. The shop was to the east.
+"""
+[rooms.dispensary.exits]
+east = { to = "shop", aliases = ["shop", "out"] }
+
+[rooms.surgery]
+name = "Dr Prentice's Surgery"
+aliases = ["surgery"]
+description = """
+A plain consulting room with a desk, a couch, a cabinet of instruments, a shelf of medical books, and the doctor's black bag on a chair. A tall, grave, tired man with grey whiskers sat at the desk writing. The street was to the southwest.
+"""
+[rooms.surgery.exits]
+southwest = { to = "street", aliases = ["street", "out", "door"] }
+
+# ================================================================ Compton Terrace
+
+[rooms.hall]
+name = "The Hall, Compton Terrace"
+aliases = ["hall", "front hall"]
+description = """
+A tall, cold, shuttered hall with a black-bordered card on the table and a smell of carbolic and lilies. A young maid in black with red eyes stood by the stairs, and Inspector Forrester, a square, slow, sandy man, was making notes at the hall table. The drawing-room was to the north, the study to the east, and the stairs went up; the back stairs went down to the kitchen. The street door was to the south.
+"""
+[rooms.hall.exits]
+south = { to = "street", aliases = ["street", "out", "front door", "door"] }
+north = { to = "drawing_room", aliases = ["drawing-room", "drawing room"] }
+east = { to = "study", aliases = ["study"] }
+up = { to = "landing", aliases = ["stairs", "upstairs"] }
+down = { to = "kitchen", aliases = ["kitchen", "back stairs"] }
+
+[rooms.drawing_room]
+name = "The Drawing-Room"
+aliases = ["drawing-room", "drawing room"]
+description = """
+A large, dim drawing-room, the blinds down, the furniture in holland covers but for a sofa by the fire and a piano. On the sofa sat a young woman in new black, very pale and very handsome; at the piano, not playing it, a slim, dark young man with long fingers; and by the fire, in a straight chair, with a shawl and a little workbasket at her feet, a small, grey, upright elderly lady, knitting, who looked up at me with the kindest eyes in London. The hall was to the south.
+"""
+[rooms.drawing_room.exits]
+south = { to = "hall", aliases = ["hall", "out"] }
+
+[rooms.study]
+name = "Mr Wylde's Study"
+aliases = ["study"]
+description = """
+A small, snug, tobacco-coloured study: a roll-top desk, a cigar cabinet, a framed photograph of a warehouse with WYLDE & SON in great letters, and a fire laid but not lit. The hall was to the west.
+"""
+[rooms.study.exits]
+west = { to = "hall", aliases = ["hall", "out"] }
+
+[rooms.landing]
+name = "The Landing"
+aliases = ["landing", "upstairs"]
+description = """
+A dim landing with three doors: Mr Wylde's room to the north, where he had died; Mrs Wylde's to the east; and Miss Wylde's to the west. The stairs went down.
+"""
+details = [
+  { when = "!flag:search_ok", text = "A constable stood at Miss Wylde's door." },
+  { when = "flag:search_ok", text = "Miss Wylde's door stood open now, on Forrester's word, and the constable had stepped aside." },
+]
+[rooms.landing.exits]
+down = { to = "hall", aliases = ["stairs", "hall"] }
+north = { to = "sickroom", aliases = ["mr wylde's room", "sickroom", "his room"] }
+east = { to = "laura_room", aliases = ["mrs wylde's room", "her room"] }
+west = { to = "theo_room", aliases = ["miss wylde's room"], when = "flag:search_ok", blocked = "Miss Wylde's door was shut, and Forrester's constable stood by it. Nobody was to go into the ladies' rooms without the Inspector's leave." }
+
+[rooms.sickroom]
+name = "Mr Wylde's Room"
+aliases = ["sickroom", "mr wylde's room", "his room"]
+description = """
+A large bedroom, the bed stripped and the windows open to the cold. On the mantelpiece a card was propped against the clock, written close in a small hand; on the night-table stood a tablespoon and a glass. Holmes was at the night-table with a test-tube in his hand. The landing was to the south.
+"""
+details = [
+  { when = "loc:medicine_bottle:sickroom", text = "Beside the glass on the night-table stood a medicine bottle." },
+]
+[rooms.sickroom.exits]
+south = { to = "landing", aliases = ["landing", "out"] }
+
+[rooms.laura_room]
+name = "Mrs Wylde's Room"
+aliases = ["mrs wylde's room", "her room"]
+description = """
+A pretty bedroom of new chintz and a dressing-table crowded with silver-backed brushes and bottles of scent. The landing was to the west.
+"""
+[rooms.laura_room.exits]
+west = { to = "landing", aliases = ["landing", "out"] }
+
+[rooms.theo_room]
+name = "Miss Wylde's Room"
+aliases = ["miss wylde's room"]
+description = """
+A narrow, spotless room with a narrow bed, a text on the wall, a Bible on the washstand, and a workbasket on the chair by the window: not the little one she had by her downstairs, but a big one of wicker. The landing was to the east.
+"""
+[rooms.theo_room.exits]
+east = { to = "landing", aliases = ["landing", "out"] }
+
+[rooms.kitchen]
+name = "The Kitchen"
+aliases = ["kitchen"]
+description = """
+A big warm kitchen with a range, a dresser, and a long deal table with a drawer in it, where a stout cook in a print dress was rolling pastry as if her life depended on it. A door in the corner led down to the cellar. The back stairs went up to the hall.
+"""
+[rooms.kitchen.exits]
+up = { to = "hall", aliases = ["back stairs", "hall"] }
+down = { to = "cellar", aliases = ["cellar", "door in the corner"] }
+
+[rooms.cellar]
+name = "The Cellar"
+aliases = ["cellar"]
+description = """
+A cold brick cellar of coal and wine-bins and old boxes, smelling of rats. In the corner by the drain, set down on the flags, was a saucer. The stairs went up to the kitchen.
+"""
+[rooms.cellar.exits]
+up = { to = "kitchen", aliases = ["kitchen", "stairs"] }

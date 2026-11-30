@@ -1,0 +1,276 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "sickroom"
+confidant = true
+description = "Holmes, in his shirt-sleeves at the night-table, with a rack of test-tubes he had brought in a cab, and the expression of a man at his happiest."
+presence = "Holmes stood at the night-table among his test-tubes."
+unknown_topic = '''"Nothing to say to that, Watson," said Holmes.'''
+unknown_show = '''Holmes glanced at it. "Yes. And?"'''
+
+[[characters.holmes.greeting]]
+text = '''"Watson. A poisoning, and Forrester has a poisoner, and a poison book with her name in it in her own hand. Ask me about the case, if you like; or about poisons, for you know your strychnine but you will want it fresh; or about sixpences, when you want my opinion and can pay for it. And if you find anything that held a poison, bring it to me: I have my reagents here."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "poisoning", "what happened"]
+text = '''"Mr Horace Wylde, sixty-three, retired grocer, a weak heart, died on Sunday evening of convulsions, which his doctor, very properly, did not like. The analyst found strychnine in him and in his tonic. His young wife of three months bought strychnine for rats a week ago, signed for it, and gave him his last dose. She also inherits. Forrester is a patient man, and he is waiting only for the analyst's second report to arrest her. I should like him to wait a little longer."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.poisons]]
+aliases = ["poisons", "poison", "strychnine", "doses"]
+text = '''"Strychnine, Watson, as you know, is the bitterest thing in the pharmacopoeia, and a few grains of it will kill a strong man; a single grain has killed a child. Given in a mixture already bitter, a man may swallow a good deal of it and only complain of the taste. The chemist measures it in grains and minims: sixty minims to the fluid drachm, eight drachms to the ounce. Everything in this case, Watson, comes down to quantities."'''
+effects = ["clue:holmes_poisons"]
+
+[[characters.holmes.topics.coins]]
+aliases = ["sixpences", "sixpence", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"Sixpence a time, Watson. HINT, when you want me."'''
+
+[[characters.holmes.shows.medicine_bottle]]
+text = '''Holmes took the bottle, poured a little into a test-tube, and went to work with his reagents for some minutes in silence. "Clear, Watson," said he at last. "Gentian and strychnine, a great deal more strychnine than any doctor ordered. But no flour, no starch, and not a trace of Prussian blue: and Battle's Vermin Killer is made up with flour and coloured with Prussian blue, by the Act, so that nobody may mistake it. Whatever went into this bottle, it did not come out of a packet of Battle's."'''
+effects = ["clue:holmes_test"]
+
+[[characters.holmes.shows.packets]]
+text = '''Holmes looked at the seals. "Unbroken, both. So two of Mrs Wylde's three packets have never been opened, Watson. Where is the third?"'''
+
+# ================================================================ Forrester
+
+[characters.forrester]
+name = "Inspector Forrester"
+aliases = ["forrester", "inspector", "inspector forrester", "police", "square man", "sandy man"]
+location = "hall"
+confidant = true
+description = "Inspector Forrester: square, slow, sandy, and honest as a plank."
+presence = "Inspector Forrester was making notes at the hall table."
+unknown_topic = '''"Can't say, Doctor," said Forrester.'''
+unknown_show = '''Forrester looked at it. "Noted."'''
+
+[[characters.forrester.greeting]]
+text = '''"Dr Watson. A plain case, I'm afraid, and a sad one. Ask me about the case, if you like, or the analyst; I've his report this morning. And I'll tell you now: I'll not have the ladies' rooms upstairs turned over without good cause."'''
+
+[[characters.forrester.topics.case]]
+aliases = ["the case", "case", "plain case"]
+text = '''"Mrs Wylde bought three packets of Battle's Vermin Killer at Pocock's on the 8th: it's in his poison book in her own hand. On Friday her husband signed a new will leaving her everything. On Sunday she gave him his three o'clock dose, and at twenty to six he went into convulsions and died. She has a young man, besides, who calls. I'm waiting only for the analyst to say it's Battle's."'''
+effects = ["clue:forrester_case"]
+
+[[characters.forrester.topics.analyst]]
+aliases = ["the analyst", "analyst", "report", "analyst's report"]
+text = '''He read it out. "'The bottle, as received, contained four fluid ounces of mixture, holding in all two grains and two tenths of strychnine. The prescription as written would give two tenths of a grain in that quantity. The stomach contained strychnine sufficient to account for death.' He's to look further into the mixture this week."'''
+effects = ["clue:analyst"]
+
+[[characters.forrester.topics.rooms]]
+aliases = ["the ladies' rooms", "ladies' rooms", "rooms", "miss wylde's room", "her room", "search", "good cause", "upstairs"]
+when = ["clue:holmes_test", "clue:packets", "clue:bait", "clue:prescriptions", "clue:chart", "!flag:search_ok"]
+text = '''I gave him all of it, the figures first: half a grain over strength in every ounce, put in when the bottle held six ounces, the day it tasted bitter, so three grains; no Battle's in it; Mrs Wylde's three grains of Battle's all accounted for, two in the drawer and one in the cellar; and in Pocock's book, three weeks ago, a hundred tabloids of strychnine at a twentieth of a grain each, for the heart of the lady who nursed him. Forrester sat a long while with his notebook shut. "God forgive me," he said quietly. "I'd have hanged the wife." He went up the stairs himself and spoke to the constable at Miss Wylde's door.'''
+effects = ["set:search_ok"]
+
+[[characters.forrester.topics.rooms]]
+when = "flag:search_ok"
+text = '''"Miss Wylde's room is open, Doctor. Look."'''
+
+[[characters.forrester.topics.rooms]]
+text = '''"The ladies' rooms? On what grounds, Doctor? I'll want more than a guess before I go through a lady's things in a house of mourning."'''
+
+[[characters.forrester.shows.medicine_bottle]]
+when = ["clue:holmes_test", "clue:packets", "clue:bait", "clue:prescriptions", "clue:chart", "!flag:search_ok"]
+text = '''I put the bottle down in front of him and gave him all of it, the figures first: half a grain over strength in every ounce, put in when the bottle held six ounces, the day it tasted bitter, so three grains; no Battle's in it; Mrs Wylde's three grains of Battle's all accounted for, two in the drawer and one in the cellar; and in Pocock's book, three weeks ago, a hundred tabloids of strychnine at a twentieth of a grain each, for the heart of the lady who nursed him. Forrester sat a long while with his notebook shut. "God forgive me," he said quietly. "I'd have hanged the wife." He went up the stairs himself and spoke to the constable at Miss Wylde's door.'''
+effects = ["set:search_ok"]
+
+[[characters.forrester.shows.medicine_bottle]]
+text = '''Forrester looked at the bottle. "The analyst has had his sample. What of it, Doctor?"'''
+
+# ================================================================ the household
+
+[characters.phoebe]
+name = "Phoebe"
+aliases = ["phoebe", "maid", "young maid"]
+location = "hall"
+description = "Phoebe, the house-parlourmaid: eighteen, red-eyed, frightened, and devoted to Miss Wylde."
+presence = "Phoebe stood by the stairs."
+unknown_topic = '''"I don't know, sir," said Phoebe.'''
+unknown_show = '''Phoebe looked at it. "No, sir."'''
+
+[[characters.phoebe.greeting]]
+text = '''She bobbed. "Phoebe, sir. You'll want to know about the master's medicine, I s'pose, and the callers. Miss Wylde was that good to him, sir."'''
+
+[[characters.phoebe.topics.medicine]]
+aliases = ["the master's medicine", "medicine", "master's medicine", "doses", "dose"]
+text = '''"Miss Wylde gave him every dose, sir, and wrote it down on her card, all through, Friday and Saturday and Sunday morning. Only on Sunday at three she was lying down with her heart, and the mistress gave it him instead. Saturday morning, sir, when the post come, there was a letter for the master from the lawyers, and Miss Wylde took it up to him, and she come down again ever so white."'''
+effects = ["clue:phoebe_medicine"]
+
+[[characters.phoebe.topics.callers]]
+aliases = ["the callers", "callers", "caller", "mr lavery", "lavery", "visitors"]
+text = '''"Only Mr Lavery, sir, on Saturday, two o'clock till half past, that teaches the mistress singing. The master liked a song. I showed him up, and the mistress and Miss Wylde was both in the room with him the whole time; I heard 'em, sir, through the door, singing 'The Lost Chord'."'''
+effects = ["clue:phoebe_callers"]
+
+[characters.laura]
+name = "Mrs Wylde"
+aliases = ["mrs wylde", "laura", "laura wylde", "young woman", "widow", "pale young woman"]
+location = "drawing_room"
+description = "Mrs Laura Wylde: twenty-nine, tall, dark, handsome, in new black; a widow twice over now, with the look of a woman who knows exactly what everyone is thinking."
+presence = "Mrs Wylde sat on the sofa."
+unknown_topic = '''"I don't know," said Mrs Wylde.'''
+unknown_show = '''Mrs Wylde looked at it. "No."'''
+
+[[characters.laura.greeting]]
+text = '''"Dr Watson. I know what the Inspector thinks. Ask me about the rats, then, since everyone does; or about Sunday."'''
+
+[[characters.laura.topics.rats]]
+aliases = ["the rats", "rats", "battle's", "vermin killer", "poison book", "packets"]
+text = '''"The cellar was overrun. It was Theodora who said we must have Battle's; she'd had it at the old house. She came with me to Pocock's and Mr Fenn signed for me. I laid one packet on a saucer in the cellar myself on the Monday, and put the other two in the kitchen drawer. Ask Mrs Grice."'''
+effects = ["clue:laura_rats"]
+
+[[characters.laura.topics.sunday]]
+aliases = ["sunday", "last dose", "the dose", "three o'clock"]
+text = '''"Theodora was lying down with her heart, so I gave Horace his three o'clock spoonful out of the bottle, as she'd shown me. He made a face and said it was bitterer than ever. At twenty to six." She stopped, and did not go on.'''
+effects = ["clue:laura_sunday"]
+
+[characters.lavery]
+name = "Mr Lavery"
+aliases = ["lavery", "mr lavery", "cosmo lavery", "young man", "dark young man", "music master"]
+location = "drawing_room"
+description = "Mr Cosmo Lavery, teacher of singing: slim, dark, twenty-eight, with long fingers and a fine baritone and the air of a man who would rather be anywhere else."
+presence = "Mr Lavery sat at the piano, not playing."
+unknown_topic = '''"I couldn't say," said Lavery.'''
+unknown_show = '''Lavery looked at it. "No."'''
+
+[[characters.lavery.greeting]]
+text = '''"Lavery. I teach Mrs Wylde to sing. You'll want Saturday afternoon, I imagine, since I was in the sickroom."'''
+
+[[characters.lavery.topics.saturday]]
+aliases = ["saturday afternoon", "saturday", "sickroom", "afternoon"]
+text = '''"Two o'clock to half past, in Mr Wylde's room. He asked for 'The Lost Chord'. Mrs Wylde accompanied me on the little cottage piano they'd had carried up, and Miss Wylde sat by the bed the whole time, knitting. I never went near the night-table. I left at half past."'''
+effects = ["clue:lavery_story"]
+
+[[characters.lavery.shows.lavery_letters]]
+text = '''He went white, then red. "Those are mine," he said. "Every word true. I've loved her since before she married him. I never asked her for anything, and she never gave me anything but a kind word. Read them; there's nothing in them a husband could hang a man for." He held out his hand for them, and I gave them back.'''
+effects = ["clue:lavery_admits"]
+
+[characters.theodora]
+name = "Miss Wylde"
+aliases = ["miss wylde", "theodora", "theodora wylde", "elderly lady", "grey lady", "sister"]
+location = "drawing_room"
+description = "Miss Theodora Wylde, the dead man's sister: small, grey, upright, fifty-eight, in a shawl, with soft hands, a soft voice, and the kindest eyes I ever saw."
+presence = "Miss Wylde sat knitting by the fire."
+unknown_topic = '''"I'm afraid I don't know, Doctor," said Miss Wylde gently.'''
+unknown_show = '''Miss Wylde looked at it gently. "No, Doctor."'''
+
+[[characters.theodora.greeting]]
+text = '''She put down her knitting. "Dr Watson. You're very kind to come. You'll want to know about my poor brother, I expect, and his medicine; I gave him nearly all of it myself. And don't mind my heart; I've my little tablets."'''
+
+[[characters.theodora.topics.brother]]
+aliases = ["my poor brother", "brother", "horace", "mr wylde"]
+text = '''"Thirty years I kept his house, Doctor, before he married. He was a good brother. He told me I should always have a home." She smiled at the fire. "Laura has been very kind."'''
+
+[[characters.theodora.topics.medicine]]
+aliases = ["his medicine", "medicine", "doses", "the card", "chart"]
+text = '''"I gave him every dose but the last, and wrote it on my card; Dr Prentice likes a card. On Saturday afternoon he said it was very bitter, and I wrote that down too. I thought it was the gentian. On Sunday at three my heart was bad and I lay down, so Laura gave it him."'''
+effects = ["clue:theodora_medicine"]
+
+[[characters.theodora.topics.heart]]
+aliases = ["my heart", "heart", "little tablets", "tablets", "tabloids"]
+text = '''"Dr Prentice gave me some little tablets three weeks ago, to put under my tongue when it flutters. I've taken perhaps ten. They're very bitter, but they help." She took up her knitting again.'''
+effects = ["clue:theodora_tablets"]
+
+[characters.grice]
+name = "Mrs Grice"
+aliases = ["mrs grice", "grice", "cook", "stout cook"]
+location = "kitchen"
+description = "Mrs Grice, the cook: stout, floury, outspoken, and not to be hurried."
+presence = "Mrs Grice was rolling pastry."
+unknown_topic = '''"Don't ask me," said Mrs Grice.'''
+unknown_show = '''Mrs Grice looked at it. "Not mine."'''
+
+[[characters.grice.greeting]]
+text = '''"You'll be wanting the rats, I s'pose, like the Inspector. Ask."'''
+
+[[characters.grice.topics.rats]]
+aliases = ["the rats", "rats", "battle's", "packets", "cellar"]
+text = '''"The mistress laid one packet down there on the Monday, on a saucer, mixed up with flour and water; I saw her do it; blue as a cornflower. Two dead rats since. The other two packets she put in the table drawer, and they've not been touched, for I'd have seen."'''
+effects = ["clue:grice_rats"]
+
+# ================================================================ the chemist's
+
+[characters.pocock]
+name = "Mr Pocock"
+aliases = ["pocock", "mr pocock", "chemist", "stout chemist", "white-haired chemist"]
+location = "shop"
+description = "Mr Thomas Pocock, pharmaceutical chemist, forty years in Upper Street: stout, white-haired, precise, and anxious for the good name of his shop."
+presence = "Mr Pocock stood behind his counter."
+unknown_topic = '''"I can't help you there, sir," said Pocock.'''
+unknown_show = '''Pocock looked at it. "Not one of mine, sir."'''
+
+[[characters.pocock.greeting]]
+text = '''"Sir. A dreadful business for the trade. You'll want my poison book, I don't doubt, which is open to any officer of the law; and my stock. My prescription book is another matter, sir: that's between a doctor and his patient and me."'''
+
+[[characters.pocock.topics.stock]]
+aliases = ["my stock", "stock", "liquor strychninae", "stock bottle", "poison book"]
+text = '''"My poison book's on the shelf in the dispensary, sir; look at it. My Liquor Strychninae: I had twenty ounces on the first of October, and by my prescription book I've dispensed two ounces of it since, in all; and the bottle stands at eighteen. Not a minim out. Nothing has gone from my shop but what's written down."'''
+effects = ["clue:pocock_stock"]
+
+[[characters.pocock.topics.book]]
+aliases = ["my prescription book", "prescription book", "prescriptions", "another matter"]
+when = "!flag:rx_ok"
+text = '''"No, sir. Not without the doctor's leave, or a magistrate's. If it should turn out that what's in that poor gentleman's bottle didn't come from my poison book, sir, that's another thing; then I'd want my book looked at, to clear my shop."'''
+
+[[characters.pocock.topics.book]]
+when = "flag:rx_ok"
+text = '''"It's open to you, sir, on the shelf in the dispensary."'''
+
+[[characters.pocock.shows.medicine_bottle]]
+when = "clue:holmes_test"
+text = '''I told him what Holmes had found: no flour, no Prussian blue. He let out his breath. "Then it wasn't Battle's," he said, "and it wasn't any poison I sold over my counter; and it wasn't my dispensing, for that mixture was right when it left this shop, I'll swear. Then it came from a prescription, sir, if it came from anywhere I know of. Go into the dispensary and look at my book; I'd rather you did than a magistrate."'''
+effects = ["set:rx_ok"]
+
+[[characters.pocock.shows.medicine_bottle]]
+text = '''Pocock looked at his own label. "My label, sir, and my dispensing; Fenn made it up, to Dr Prentice's prescription, and I checked it myself."'''
+
+[characters.fenn]
+name = "Mr Fenn"
+aliases = ["fenn", "mr fenn", "assistant", "young man", "anxious young man"]
+location = "dispensary"
+description = "Mr Harry Fenn, Pocock's assistant: thin, young, anxious, with chemist's-yellow fingers."
+presence = "Mr Fenn was washing measures at the sink."
+unknown_topic = '''"I don't know, sir," said Fenn.'''
+unknown_show = '''Fenn looked at it. "No, sir."'''
+
+[[characters.fenn.greeting]]
+text = '''"Fenn, sir. I made up Mr Wylde's mixture. You'll want to know about the dispensing, I suppose; and the poison book, since I signed for the lady."'''
+
+[[characters.fenn.topics.dispensing]]
+aliases = ["the dispensing", "dispensing", "mixture", "the mixture"]
+text = '''"Friday morning at nine, sir, to Dr Prentice's prescription: forty minims of the Liquor Strychninae, measured in the minim glass, Mr Pocock watching, and the gentian, and water to eight ounces. It was right. He took it three times on Friday and once on Saturday morning, the lady says, and was no worse."'''
+effects = ["clue:fenn_dispensing"]
+
+[[characters.fenn.topics.book]]
+aliases = ["the poison book", "poison book", "signed", "introduced"]
+text = '''"Mrs Wylde, sir, with Miss Wylde along with her, on the 8th, for the rats. The law says a person known to us must introduce a stranger; I know the family, so I signed. Miss Wylde said the cellar was something shocking."'''
+effects = ["clue:fenn_book"]
+
+[characters.prentice]
+name = "Dr Prentice"
+aliases = ["prentice", "dr prentice", "doctor", "tall man", "grave man"]
+location = "surgery"
+description = "Dr Prentice: tall, grave, grey-whiskered, tired, a good plain physician of the old sort."
+presence = "Dr Prentice sat writing at his desk."
+unknown_topic = '''"I can't say," said Prentice.'''
+unknown_show = '''Prentice looked at it. "No."'''
+
+[[characters.prentice.greeting]]
+text = '''"Watson; I know your name. You'll want my patient, and what I saw on Sunday, and perhaps the household, since I attend them all. I'll tell you plainly: it was strychnine, and I said so."'''
+
+[[characters.prentice.topics.patient]]
+aliases = ["my patient", "patient", "mr wylde", "wylde", "tonic", "prescription"]
+text = '''"A weak heart, a slow pulse; I gave him a tonic with a little strychnine, forty minims of the Liquor to eight ounces, a fortieth of a grain a dose, which is nothing. On Sunday at twenty to six they sent for me: he was in convulsions, arched on the bed, the jaw set, the face drawn into that dreadful grin. Strychnine, Doctor, there's no mistaking it. He died at a quarter past six."'''
+effects = ["clue:prentice_patient"]
+
+[[characters.prentice.topics.household]]
+aliases = ["the household", "household", "miss wylde", "sister", "heart"]
+text = '''"Miss Wylde? A good woman, and a tired one; palpitations. I gave her tabloids of strychnine, three weeks since, a twentieth of a grain, one under the tongue at need. It's the commonest thing."'''
+effects = ["clue:prentice_theodora"]
+
+[[characters.prentice.topics.sunday]]
+aliases = ["what i saw on sunday", "sunday", "what you saw"]
+text = '''"The arching, the grin, the fits coming at every touch and every sound, and the mind clear between them. He knew me. He said, 'Bitter, Prentice, bitter,' and then the last fit came."'''
+effects = ["clue:prentice_sunday"]

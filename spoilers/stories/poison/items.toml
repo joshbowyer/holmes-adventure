@@ -1,0 +1,333 @@
+# ================================================================ Upper Street
+
+[items.terrace]
+name = "terrace"
+aliases = ["compton terrace", "tall houses", "railings", "omnibuses", "costers"]
+location = "street"
+scenery = true
+container = true
+description = "A quiet terrace of tall, flat-fronted houses behind railings, its blinds all down at one door."
+details = [ { when = "loc:coin_street:terrace", text = "Caught in the railings at the corner, a sixpence." } ]
+
+[items.coin_street]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence"]
+location = "terrace"
+coin = true
+description = "A silver sixpence."
+take_text = "I took the sixpence."
+
+# ================================================================ the chemist's
+
+[items.counter]
+name = "counter"
+aliases = ["mahogany counter", "jars", "drawers", "carboys"]
+location = "shop"
+scenery = true
+container = true
+description = "A long mahogany counter, polished by forty years of elbows, with gilt-labelled jars behind it and drawers lettered in Latin."
+details = [ { when = "loc:coin_shop:counter", text = "In the change-bowl, forgotten, a sixpence." } ]
+
+[items.coin_shop]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence"]
+location = "counter"
+coin = true
+description = "A silver sixpence."
+take_text = "I took the sixpence."
+
+[items.poison_book]
+name = "poison book"
+aliases = ["poison register", "register"]
+location = "dispensary"
+scenery = true
+clue = "poison_book"
+description = """
+The poison book, kept as the Act requires: a ruled page for every sale of a scheduled poison, with the buyer's name, address and purpose, and the signature of the buyer and of a person known to the seller who introduced them. The entries for the last month:
+
+| DATE     PURCHASER          POISON & QUANTITY             PURPOSE   SIGNED     INTRODUCED
+| Oct 28   J. Hobday, carter  Arsenic, 1 oz                 sheep dip J. Hobday  T. Pocock
+| Nov 8    Mrs L. Wylde,      Battle's Vermin Killer,       for rats  L. Wylde   H. Fenn
+|            Compton Terr.      3 packets (strychnine)
+"""
+
+[items.prescription_book]
+name = "prescription book"
+aliases = ["prescriptions", "fat book", "book of prescriptions"]
+location = "dispensary"
+scenery = true
+description = "The prescription book, a fat leather volume in which Pocock's copies every prescription he dispenses, with the patient, the doctor and the date."
+on_examine = [ { when = "flag:rx_ok", once = true, effects = ["clue:prescriptions"] } ]
+
+[[items.prescription_book.details]]
+when = "!flag:rx_ok"
+text = "Mr Pocock kept a hand on it. Prescriptions, he said, were a matter between a doctor, his patient and his chemist, and he would show his book to the police on a proper occasion and to nobody else."
+
+[[items.prescription_book.details]]
+when = "flag:rx_ok"
+text = """
+Pocock had opened it for me. I went through the autumn's entries page by page. Two concerned the Wylde household:
+
+| Oct 23  Miss T. Wylde.  Tabloids of Strychnine, 1/20 grain, No. 100.
+|           One under the tongue when the heart flutters.     A. Prentice
+| Nov 14  H. Wylde Esq.   Liq. Strychninae 40 minims; Tinct. Gent. Co.;
+|           Aq. ad 8 fl oz. A tablespoonful (half an ounce)
+|           three times a day.                                A. Prentice
+
+The Liquor Strychninae in all the autumn's prescriptions came, by Pocock's own reckoning in the margin, to two fluid ounces.
+"""
+
+[items.stock_bottle]
+name = "stock bottle"
+aliases = ["liquor strychninae", "liq strychninae", "stock bottles", "shelves", "bottle of liquor strychninae"]
+location = "dispensary"
+scenery = true
+clue = "stock"
+description = "Among the stock bottles, a stoppered one graduated down its side and labelled LIQ. STRYCHNINAE. 1 GRAIN IN 100 MINIMS. POISON. On a slip pasted beneath, in Pocock's hand: 'Recd. 20 fl. oz. Oct. 1.' The liquid stood exactly at the eighteen-ounce mark."
+
+[items.poison_cupboard]
+name = "poison cupboard"
+aliases = ["cupboard", "key"]
+location = "dispensary"
+scenery = true
+clue = "battles"
+description = "A locked cupboard of poisons, the key in the lock. On its shelf, a stack of small paper packets printed BATTLE'S VERMIN KILLER. POISON. 'Each packet contains one grain of strychnine, made up with flour and coloured with Prussian blue for the safety of the public.'"
+
+[items.bench]
+name = "dispensing bench"
+aliases = ["bench", "scales", "brass scales", "measures", "pill-machine", "sink"]
+location = "dispensary"
+scenery = true
+container = true
+description = "A dispensing bench with brass scales, glass measures graduated in minims and drachms, a pill-machine, and the sink."
+details = [ { when = "loc:coin_disp:bench", text = "Under the scales, a sixpence." } ]
+
+[items.coin_disp]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence"]
+location = "bench"
+coin = true
+description = "A silver sixpence."
+take_text = "I took the sixpence."
+
+# ================================================================ the surgery
+
+[items.black_bag]
+name = "black bag"
+aliases = ["bag", "doctor's bag", "hypodermic case", "case"]
+location = "surgery"
+scenery = true
+clue = "doctor_case"
+description = "Prentice's black bag, which he opened for me without being asked: instruments, bandages, and a hypodermic case with tubes of tabloids, strychnine among them, 1/30 grain. He counted the strychnine tube before me against the note in his pocket-book: twenty, as it should be."
+
+[items.surgery_books]
+name = "medical books"
+aliases = ["books", "shelf", "cabinet", "instruments", "couch", "desk"]
+location = "surgery"
+scenery = true
+container = true
+description = "Taylor's Medical Jurisprudence, Quain's Anatomy, and a shelf of the Lancet, with a cabinet of instruments beside."
+details = [ { when = "loc:coin_surgery:surgery_books", text = "On the shelf, behind a volume of the Lancet, a sixpence." } ]
+
+[items.coin_surgery]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence"]
+location = "surgery_books"
+coin = true
+description = "A silver sixpence."
+take_text = "I took the sixpence."
+
+# ================================================================ Compton Terrace
+
+[items.card]
+name = "black-bordered card"
+aliases = ["card", "hall table", "table", "lilies"]
+location = "hall"
+scenery = true
+description = "A black-bordered card on the hall table: the funeral was to be on Thursday."
+
+[items.sofa]
+name = "sofa"
+aliases = ["holland covers", "covers", "fire", "blinds"]
+location = "drawing_room"
+scenery = true
+container = true
+description = "A sofa by the fire, the only furniture not under its holland cover."
+details = [ { when = "loc:coin_drawing:sofa", text = "Down the side of a cushion, a sixpence." } ]
+
+[items.coin_drawing]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence"]
+location = "sofa"
+coin = true
+description = "A silver sixpence."
+take_text = "I took the sixpence."
+
+[items.piano]
+name = "piano"
+aliases = ["music"]
+location = "drawing_room"
+scenery = true
+description = "A walnut piano with a song open on the rest: 'The Lost Chord'."
+
+[items.little_basket]
+name = "little workbasket"
+aliases = ["workbasket", "knitting", "basket", "shawl"]
+location = "drawing_room"
+scenery = true
+description = "A little workbasket of knitting wools at Miss Wylde's feet: grey wool, needles, a half-made comforter for a poor man in the parish."
+
+[items.rolltop]
+name = "roll-top desk"
+aliases = ["desk", "roll top", "papers"]
+location = "study"
+scenery = true
+container = true
+description = "Mr Wylde's roll-top desk, tidy as a counting-house."
+details = [ { when = "loc:solicitor_letter:rolltop", text = "On the blotter lay a letter on a solicitor's paper, opened." } ]
+
+[items.solicitor_letter]
+name = "solicitor's letter"
+aliases = ["letter", "solicitor's paper", "will"]
+location = "rolltop"
+clue = "will"
+description = "From Messrs Fothergill & Pyne, Gray's Inn, dated Friday the 14th: 'We enclose for your retention a copy of your Will executed by you this day, by which the whole of your estate passes to Mrs Laura Wylde, subject to an annuity of fifty pounds to Miss Theodora Wylde.' Someone had opened it, read it, and folded it again with care; it had been in its envelope on the hall table on Saturday morning, the maid said, when the post came."
+
+[items.cigars]
+name = "cigar cabinet"
+aliases = ["cigars", "photograph", "warehouse"]
+location = "study"
+scenery = true
+container = true
+description = "A cigar cabinet, and over it a photograph of a warehouse: WYLDE & SON."
+details = [ { when = "loc:coin_study:cigars", text = "In the cabinet's tray, a sixpence." } ]
+
+[items.coin_study]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence"]
+location = "cigars"
+coin = true
+description = "A silver sixpence."
+take_text = "I took the sixpence."
+
+[items.chart]
+name = "card"
+aliases = ["card on the mantelpiece", "chart", "dosing chart", "mantelpiece", "clock"]
+location = "sickroom"
+scenery = true
+clue = "chart"
+description = """
+A card in a small, neat, ladylike hand, propped against the clock: a chart of every dose.
+
+|  Fri 14   11 a.m.  ½ oz.     3 p.m.  ½ oz.     7 p.m.  ½ oz.
+|  Sat 15   11 a.m.  ½ oz.     3 p.m.  ½ oz.  Says his medicine very bitter today.
+|           7 p.m.   ½ oz.  Some twitching of the hands; says his jaw is stiff.
+|  Sun 16   11 a.m.  ½ oz.     3 p.m.  ½ oz.  (given by Laura)
+|           5:40     convulsions.  Dr P. sent for.  6:15  He is gone.
+"""
+
+[items.medicine_bottle]
+name = "medicine bottle"
+aliases = ["bottle", "mixture", "medicine", "tonic"]
+location = "sickroom"
+clue = "bottle"
+description = "An eight-ounce medicine bottle, ribbed, with Pocock's label: 'H. Wylde Esq. THE MIXTURE. A tablespoonful three times a day. Nov. 14.' It was half full of a clear brown liquid that smelt of gentian. The rest, Forrester told me, had gone to the analyst in a sealed jar and come back measured."
+
+[items.night_table]
+name = "night-table"
+aliases = ["night table", "glass", "tablespoon", "spoon", "bed", "windows"]
+location = "sickroom"
+scenery = true
+description = "A night-table with a tablespoon and a medicine glass, both washed. The bed beside it was stripped."
+
+[items.dressing_table]
+name = "dressing-table"
+aliases = ["dressing table", "brushes", "scent", "silver-backed brushes", "chintz"]
+location = "laura_room"
+scenery = true
+container = true
+description = "A dressing-table crowded with silver-backed brushes and scent bottles, and a little drawer."
+details = [ { when = "loc:lavery_letters:dressing_table", text = "In the drawer, under the gloves, a bundle of letters tied with ribbon." } ]
+
+[items.lavery_letters]
+name = "bundle of letters"
+aliases = ["letters", "ribbon", "bundle"]
+location = "dressing_table"
+clue = "lavery_letters"
+withhold = true
+description = "Letters in a dashing hand, signed C.L., the last of them a week old: devoted, despairing, and wholly proper. 'I shall never ask you to do anything that would shame you. I shall only wait.'"
+
+[items.big_basket]
+name = "workbasket"
+aliases = ["big workbasket", "wicker workbasket", "basket"]
+location = "theo_room"
+scenery = true
+container = true
+description = "A big wicker workbasket, very orderly: reels, needles, a darning egg, patterns."
+details = [ { when = "loc:tube:big_basket", text = "At the bottom, wrapped in a handkerchief, a little glass tube with a chemist's label." } ]
+
+[items.tube]
+name = "glass tube"
+aliases = ["tube", "tabloids", "tablets", "little glass tube"]
+location = "big_basket"
+clue = "tube"
+withhold = true
+description = "A little glass tube labelled 'Miss T. Wylde. Tabloids of Strychnine, 1/20 grain. One under the tongue when the heart flutters. Pocock, Oct. 23. No. 100.' I tipped them into my palm and counted them back: thirty."
+
+[items.table_drawer]
+name = "drawer"
+aliases = ["table drawer", "deal table", "table", "pastry"]
+location = "kitchen"
+scenery = true
+container = true
+description = "The drawer of the long deal table, full of string, skewers and paper bags."
+details = [ { when = "loc:packets:table_drawer", text = "In the front of it, two small paper packets." } ]
+
+[items.packets]
+name = "two packets"
+aliases = ["packets", "battle's", "vermin killer", "battle's vermin killer"]
+location = "table_drawer"
+clue = "packets"
+description = "Two packets of Battle's Vermin Killer, their printed seals unbroken."
+
+[items.dresser]
+name = "dresser"
+aliases = ["plates", "range"]
+location = "kitchen"
+scenery = true
+container = true
+description = "A dresser of blue-and-white plates."
+details = [ { when = "loc:coin_kitchen:dresser", text = "Behind a plate, a sixpence." } ]
+
+[items.coin_kitchen]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence"]
+location = "dresser"
+coin = true
+description = "A silver sixpence."
+take_text = "I took the sixpence."
+
+[items.saucer]
+name = "saucer"
+aliases = ["drain", "corner", "bait", "rat"]
+location = "cellar"
+scenery = true
+clue = "bait"
+description = "A saucer set by the drain, holding the dried remains of a paste of flour and something bright blue, and beside it a dead rat. Prussian blue: the colour Battle's put in their poison, so that nobody should mistake it for flour."
+
+[items.wine_bins]
+name = "wine-bins"
+aliases = ["wine bins", "bins", "coal", "old boxes", "boxes"]
+location = "cellar"
+scenery = true
+container = true
+description = "Wine-bins with a few dusty bottles in them, and old boxes and coal."
+details = [ { when = "loc:coin_cellar:wine_bins", text = "On a dusty bottle's shoulder lay a sixpence." } ]
+
+[items.coin_cellar]
+name = "sixpence"
+aliases = ["coin", "sixpence", "silver sixpence"]
+location = "wine_bins"
+coin = true
+description = "A silver sixpence, dusty."
+take_text = "I took the sixpence."
