@@ -1,0 +1,780 @@
+[case]
+id = "hammam"
+title = "The Hammam"
+year = 1889
+order = 170
+start = "jermyn"
+coin_name = "shilling"
+coin_plural = "shillings"
+hint_intro = "I gave Holmes a shilling. He turned it over, as if to see whose number was on the back."
+hint_none = "\"You have been into every room of the place, Watson, the hot ones included,\" said Holmes. \"ACCUSE, before Lanner lets them all put their trousers on.\""
+hint_broke = "I had no shilling about me. \"Gentlemen undressing drop them everywhere, Watson,\" said Holmes. \"Look.\""
+intro = """
+It was a raw morning in the December of 1889, and I had come round to Baker Street early to take Holmes to breakfast, when Inspector Lanner's note arrived before us.
+
+"Sir Hugo Quennell found dead in the hottest room of the Stamboul Baths, Jermyn Street, at a quarter past one this morning, with his head broke. Surgeon says the heat and a fall. I don't like it, and I can't say why. I have kept everybody in the building, and they don't like that. Lanner."
+
+"A Turkish bath, Watson," said Holmes, reaching for his ulster with every sign of pleasure. "A place where a man takes off everything that tells you who he is. Come along."
+"""
+intro_note = "[The Stamboul Baths are north of Jermyn Street. The laconicum, the hottest room, can be borne only a few minutes at a time: STATUS shows how long you have left there. Shillings found while exploring buy hints from Holmes with HINT.]"
+counters = { heat = 0 }
+
+every_turn = [
+  { when = "at:laconicum", effects = ["add:heat:1"] },
+  { when = "!at:laconicum", effects = ["setn:heat:0"] },
+  { when = ["at:laconicum", "ge:heat:4"], text = "The heat was more than I could bear. The room swam, my ears sang, and I got the door open and stumbled out into the hot room, which felt cool.", effects = ["goto:calidarium", "setn:heat:0"] },
+]
+
+status = [
+  { when = ["at:laconicum", "eq:heat:1"], text = "[The laconicum: you can bear it for three more turns.]" },
+  { when = ["at:laconicum", "eq:heat:2"], text = "[The laconicum: you can bear it for two more turns.]" },
+  { when = ["at:laconicum", "eq:heat:3"], text = "[The laconicum: you can bear it for one more turn.]" },
+]
+
+# ================================================================ clues
+
+[clues.found]
+text = "Lanner's note: Sir Hugo Quennell found dead in the hottest room of the Stamboul Baths, Jermyn Street, at 1:15 this morning, his head broken. The surgeon says the heat and a fall. Lanner has kept everybody in the building."
+
+[clues.holmes_case]
+text = "Holmes: Sir Hugo Quennell, chairman of the Golden Reef company among others, came every Thursday night to sweat and sleep. Found dead in the laconicum at 1:15 with a broken head. Lanner suspects but cannot say why."
+
+[clues.holmes_bath]
+text = "Holmes: in the bath a man is his number. His brass check, on his wrist, gets him past the attendant (who chalks it on a slate in and out), his coffee, his shampoo, his valuables; asleep, he hangs it on the hook at his couch's head. Pattens from the rack by the door, and back. Three towels on each couch, down the linen chute afterwards."
+
+[clues.lanner_case]
+text = "Lanner: Pinchbeck found Sir Hugo dead on the laconicum slab at 1:15, his head broken at the crown; in there since before 12:30. Looks like a faint and a fall. But Mullock the prize-fighter threatened him at midnight and was in the hot room next door; the shampooer was struck by him; and the heat was up at 1:00."
+
+[clues.surgeon]
+text = "The surgeon: heat-stroke. A wound at the crown, skull cracked, STRAIGHT-EDGED, an inch and a half long, 'as from the edge of something squared', consistent with a fall. The hour cannot be told from the body's warmth: it was in an oven."
+
+[clues.bathers]
+text = "Lanner: after midnight, No. 3 Sir Hugo; No. 4 Strang, his secretary; No. 8 young Ardagh, a first visit, who asked for Sir Hugo's couch (but out of the hot rooms at 12:10 by the slate); No. 11 Mullock, ex-prize-fighter; No. 19 old Pettifer, drunk; No. 20 Pryor, from Ceylon. Staff: Pinchbeck (attendant), Kallergis (shampooer), the coffee boy, Haig (stoker), Mrs Haig (laundress). No. 6 went home at 11:20."
+
+[clues.murder]
+text = "Lanner agrees: not a fall. Sir Hugo was struck on the crown with the heel-bar of a patten, which was then put back in the rack. He has had the laundry hamper opened."
+
+[clues.pinch_night]
+text = "Pinchbeck: rounds every half hour. At 12:30 Sir Hugo on the laconicum slab, waved him off. At 1:00 lying face down, towel over his head; taken for asleep; but the laconicum at 236. At 1:15 went in: dead."
+
+[clues.pinch_slate]
+text = "Pinchbeck: nobody passes the door without showing his check. He chalked 19 in at 12:35 and out at 12:58, looking only at the check, not the man: Strang was at his desk arguing at that very minute."
+
+[clues.pinch_strang]
+text = "Pinchbeck: Strang came to the desk at 12:28 wanting the money office opened for Sir Hugo's envelope ('Sir Hugo wants a letter'); refused without the owner's check; argued until 12:40, then went to his couch."
+
+[clues.pinch_temps]
+text = "Pinchbeck: the laconicum stands at 205 to 210 and its vent is always kept open at night. He never saw it above 215 in twenty years. 236 at 1:00 means somebody had the fire up."
+
+[clues.pinch_tube]
+text = "Pinchbeck: at 1:00 he called down the speaking tube to Haig to damp down. Haig answered that he had only just been told to fire up. Pinchbeck never spoke down the tube all night until then."
+
+[clues.pinch_gentlemen]
+text = "Pinchbeck: old Pettifer comes in drunk and goes into the hot rooms once, early, never twice. Pryor has slept here nine nights running. Mullock threatened Sir Hugo at midnight. Young Ardagh, new, came at 11:10, bought a pamphlet, and asked which was Sir Hugo's couch."
+
+[clues.pinch_pattens]
+text = "Pinchbeck: gentlemen take their own pattens from the rack and put them back. Pettifer wears small; Strang middling; Sir Hugo, Mullock, Pryor, and Ardagh large."
+
+[clues.pinch_towels]
+text = "Pinchbeck, counting: three towels on every couch that was used, and two on No. 3 (the other two went in with Sir Hugo). Except No. 8, which has two. One towel of No. 8's is missing."
+
+[clues.strang_story]
+text = "Strang: into the hot rooms with Sir Hugo at 12:00; left him at 12:20; to his couch, read, a brandy and soda about 12:45; nothing more until the alarm."
+
+[clues.strang_admits]
+text = "Strang, shown the auditors' letter: he took the money. Sir Hugo told him at 12:10 in the warm room he would hand him to the police in the morning. He tried to get the envelope from Pinchbeck, 12:28 to 12:40, and failed; then his couch and the brandy."
+
+[clues.ardagh_arms]
+text = "Mr Ardagh: brown from his finger-ends to his ELBOWS, and white above, like a man who has worked in the sun with his sleeves rolled up."
+
+[clues.ardagh_story]
+text = "Ardagh: came at 11:10 to 'look at' Sir Hugo; asked for his couch; hot rooms 11:30 to 12:10, looked at Sir Hugo across the warm room from 12:00; then lay on his couch, No. 8, curtain drawn, and slept until the alarm."
+
+[clues.ardagh_father]
+text = "Ardagh: his father put everything into the Golden Reef. Sent out to the Rand, Julian found the mine salted. His father shot himself before he got home. He means to ruin Sir Hugo in the Times; 'I didn't need to kill him.'"
+
+[clues.ardagh_transvaal]
+text = "Ardagh: four months at the diggings with his sleeves rolled to the elbow."
+
+[clues.mullock_story]
+text = "Mullock: in the hot room from 12:30, eyes shut; then shampooed by the Greek. Saw nothing. Will remember more if shown who else was in there with him."
+
+[clues.mullock_motive]
+text = "Mullock: Sir Hugo kept his daughter Nell, nineteen, of the Gaiety chorus, in a flat in St John's Wood. Mullock told him at midnight he'd break his neck."
+
+[clues.mullock_saw]
+text = "Mullock, shown check 19: about 12:38 a tall man with a towel over his head came through the hot room, BROWN TO THE ELBOWS and white above; not the Greek. Went into the laconicum, out after about three minutes into the shampooing room; later back through and out to the warm room, and into the plunge. Never saw his face."
+
+[clues.pryor_arms]
+text = "Mr Pryor: face, neck, and hands burnt brown; but the brown stops at the WRISTS, and his arms are white."
+
+[clues.pryor_story]
+text = "Pryor: out of the hot rooms at 11:40; in the coffee divan from 12:15 until near 1:00, with coffee; then up to his couch, No. 20, next to Pettifer's, who was snoring."
+
+[clues.pryor_motive]
+text = "Pryor: ruined planter; knew Sir Hugo in Colombo. Asked him for a loan of fifty pounds last night and was laughed at before the cooling room. Has slept at the bath nine nights because he cannot pay for a room."
+
+[clues.pryor_ceylon]
+text = "Pryor: in Ceylon one wears one's sleeves down and buttoned; only the face and hands see the sun."
+
+[clues.pettifer_night]
+text = "Pettifer: came in at ten, drunk; went into the hot rooms once, early; lay down and slept until the alarm about 1:30. Never goes in twice."
+
+[clues.pettifer_story]
+text = "Pettifer: hung his check on his hook when he lay down, dry. At the alarm it was on the hook, but its cord was wringing wet, and he had not been near the water since eleven."
+
+[clues.kallergis_story]
+text = "Kallergis: shampooed Sir Hugo at 12:15; nobody at 12:30; shampooed Mullock 12:50 to 1:05; says he never left the shampooing room."
+
+[clues.kallergis_struck]
+text = "Kallergis: Sir Hugo struck him across the face during the shampoo for pulling his hair, and said he would have him dismissed in the morning."
+
+[clues.kallergis_admits]
+text = "Kallergis, shown the cigarette ends: every night 12:40 to 12:50 he smokes in the stokehold with Haig (forbidden). While there the tube called 'fire up' in a young gentleman's voice. When he came back his staff door stood ajar and the passage gas was turned up high: someone had been in the passage."
+
+[clues.tilney_rounds]
+text = "Archie: at 12:45 brandy to No. 4, Strang, on his couch, reading. Same time coffee to No. 20, Pryor, in the divan, signed with his check. At 12:50 in the gallery, old Pettifer on No. 19 snoring, and NO CHECK ON HIS HOOK. Curtains drawn on No. 8; didn't look."
+
+[clues.tilney_gentlemen]
+text = "Archie: the young gentleman on No. 8, 'brown as a sailor', gave him a shilling last night to point out Sir Hugo."
+
+[clues.haig_call]
+text = "Haig: at 12:44 by the stokehold clock the tube called, 'Stoker! The laconicum's cold. Fire up!', and he fired up hard. A young gentleman's voice, not Pinchbeck's; and it said 'Stoker', where everybody here says 'Haig'. At 1:00 Pinchbeck called to damp down."
+
+[clues.haig_admits]
+text = "Haig, shown the cigarette ends: Kallergis was with him in the stokehold from 12:40 to 12:50 and heard the voice in the tube too."
+
+[clues.letter]
+text = "In Sir Hugo's envelope: a letter from his auditors, Pilgrim & Voce, of 11 December: £6,140 missing from the Golden Reef books kept by Mr C. Strang."
+
+[clues.pamphlet]
+text = "On the couch of No. 8: the bath's pamphlet, bought last night, turned down at THE HEATING OF THE ROOMS: the laconicum's vent is worked by a cord from the attendants' passage; to raise the heat, close it and call to the stoker by the speaking-tube."
+
+[clues.chute]
+text = "In the cooling room by the stair: the linen chute, down to the laundry hamper in the cellar."
+
+[clues.check19]
+text = "Pettifer's brass check, No. 19: its cord dried crinkled, as cord does that has been wet."
+
+[clues.newspaper]
+text = "The Times, 29 November: inquest on Mr Charles Ardagh, shot in his study. His son Julian said his father's fortune went into the Golden Reef, Sir Hugo's company, whose mine was salted. Suicide while of unsound mind."
+
+[clues.slate]
+text = "The hot-room slate: 19 in 10:10 out 10:50; 6 in 10:40 out 11:20; 20 in 11:00 out 11:40; 8 in 11:30 out 12:10; 3 in 12:00 (never out); 4 in 12:00 out 12:20; 11 in 12:30 out 1:05; 19 in 12:35 out 12:58."
+
+[clues.temps]
+text = "The temperature book: laconicum 204 to 210 from 11:00 to 12:30; 236 at 1:00; 190 at 1:30. Hot room and warm room up a little at 1:00. 'Called down to damp' at 1:00."
+
+[clues.patten]
+text = "A large patten from the rack: the brass on its heel-bar squared, an inch and a half long; the heel-bar split, with dried blood and two short grey hairs in the crack."
+
+[clues.slab]
+text = "The laconicum slab: its edge rounded smooth from end to end; no corner, no mark."
+
+[clues.vent_inside]
+text = "The laconicum vent: shut tight."
+
+[clues.vent_cord]
+text = "In the attendants' passage: the vent cords. All slack and open but the LACONICUM's, hauled taut, its vent shut, and made fast round its cleat."
+
+[clues.tube]
+text = "In the attendants' passage: a speaking tube to the stokehold, STOKEHOLD. BLOW, THEN SPEAK."
+
+[clues.cigarettes]
+text = "By the stokehold furnace: two gold-tipped Turkish cigarette ends, a shampooer's smoke, not a stoker's."
+
+[clues.towel]
+text = "In the laundry hamper, on top: a plain bath towel wiped with blood in long straight strokes, with two short grey hairs."
+
+# ================================================================ actions
+
+[[actions]]
+id = "hamper_shut"
+verb = ["open", "force", "use", "unstrap"]
+target = "hamper"
+when = "!open:hamper"
+text = "Mrs Haig put a red hand flat on the lid. \"Not without the Inspector's word, sir.\""
+
+[verbs]
+force = ["force", "prise", "break"]
+unstrap = ["unstrap", "unbuckle"]
+
+# ================================================================ hints
+
+[[hints]]
+id = "holmes"
+done = ["clue:holmes_case", "clue:holmes_bath"]
+texts = [ "\"Hear me first, Watson. I am in the cooling room, on a dead man's couch.\"" ]
+
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "Go NORTH twice into the cooling room, TALK TO HOLMES and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:holmes_bath"
+text = "Ask Holmes ABOUT THE BATH."
+
+[[hints]]
+id = "lanner"
+done = ["clue:lanner_case", "clue:surgeon", "clue:bathers"]
+texts = [ "\"Lanner has been up all night with his notebook. Take what is in it.\"" ]
+
+[[hints.parts]]
+done = "clue:lanner_case"
+text = "From the cooling room go NORTH to the lobby, TALK TO LANNER and ASK HIM ABOUT THE CASE."
+
+[[hints.parts]]
+done = "clue:surgeon"
+text = "Ask Lanner ABOUT THE BODY."
+
+[[hints.parts]]
+done = "clue:bathers"
+text = "Ask Lanner ABOUT THE GENTLEMEN."
+
+[[hints]]
+id = "records"
+done = ["clue:slate", "clue:temps"]
+texts = [ "\"In this place everything is written down, Watson, by a man who never looks up. Read what he wrote.\"" ]
+
+[[hints.parts]]
+done = "clue:slate"
+text = "In the lobby, EXAMINE THE SLATE."
+
+[[hints.parts]]
+done = "clue:temps"
+text = "In the lobby, EXAMINE THE BOOK."
+
+[[hints]]
+id = "pinchbeck"
+done = ["clue:pinch_night", "clue:pinch_slate", "clue:pinch_temps", "clue:pinch_tube", "clue:pinch_gentlemen", "clue:pinch_pattens"]
+texts = [ "\"The night attendant kept the door all night, Watson. Hear everything he has.\"" ]
+
+[[hints.parts]]
+done = "clue:pinch_night"
+text = "In the lobby, TALK TO PINCHBECK and ASK HIM ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:pinch_slate"
+text = "Ask Pinchbeck ABOUT THE SLATE."
+
+[[hints.parts]]
+done = "clue:pinch_temps"
+text = "Ask Pinchbeck ABOUT THE TEMPERATURES."
+
+[[hints.parts]]
+done = "clue:pinch_tube"
+text = "Ask Pinchbeck ABOUT THE TUBE."
+
+[[hints.parts]]
+done = "clue:pinch_gentlemen"
+text = "Ask Pinchbeck ABOUT THE GENTLEMEN."
+
+[[hints.parts]]
+done = "clue:pinch_pattens"
+text = "Ask Pinchbeck ABOUT THE PATTENS."
+
+[[hints]]
+id = "below"
+done = ["clue:strang_story", "clue:ardagh_story", "clue:mullock_story"]
+texts = [ "\"Three of the gentlemen are in the cooling room with me, Watson. Hear each of them on last night.\"" ]
+
+[[hints.parts]]
+done = "clue:strang_story"
+text = "In the cooling room, TALK TO STRANG and ASK HIM ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:ardagh_story"
+text = "In the cooling room, TALK TO ARDAGH and ASK HIM ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:mullock_story"
+text = "In the cooling room, TALK TO MULLOCK and ASK HIM ABOUT LAST NIGHT."
+
+[[hints]]
+id = "upstairs"
+done = ["clue:pettifer_night", "clue:pettifer_story", "clue:pryor_story"]
+texts = [ "\"Two more of them are up in the gallery, Watson, and one of them has lost his number and found it again.\"" ]
+
+[[hints.parts]]
+done = "clue:pettifer_night"
+text = "Go UP from the cooling room to the gallery, TALK TO PETTIFER and ASK HIM ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:pettifer_story"
+text = "Ask Pettifer ABOUT HIS CHECK (ASK PETTIFER ABOUT MY CHECK)."
+
+[[hints.parts]]
+done = "clue:pryor_story"
+text = "In the gallery, TALK TO PRYOR and ASK HIM ABOUT LAST NIGHT."
+
+[[hints]]
+id = "coffee"
+done = ["clue:tilney_rounds", "clue:tilney_gentlemen", "clue:newspaper"]
+texts = [ "\"The coffee boy went everywhere last night, Watson, and boys notice things. And the coffee divan keeps the papers.\"" ]
+
+[[hints.parts]]
+done = "clue:tilney_rounds"
+text = "EAST of the cooling room, in the coffee divan, TALK TO ARCHIE and ASK HIM ABOUT HIS ROUNDS (ASK ARCHIE ABOUT MY ROUNDS)."
+
+[[hints.parts]]
+done = "clue:tilney_gentlemen"
+text = "Ask Archie ABOUT THE GENTLEMEN."
+
+[[hints.parts]]
+done = "clue:newspaper"
+text = "In the coffee divan, EXAMINE THE NEWSPAPERS."
+
+[[hints]]
+id = "laconicum"
+when = "clue:lanner_case|clue:holmes_case"
+done = ["clue:slab", "clue:vent_inside"]
+texts = [ "\"Lanner says he fell, Watson. Go and look at what he fell against. Look about you while you are there, but do not stay long.\"" ]
+
+[[hints.parts]]
+done = "clue:slab"
+text = "Through the lobby, the warm room and the hot room, go NORTH into the laconicum and EXAMINE THE SLAB."
+
+[[hints.parts]]
+done = "clue:vent_inside"
+text = "In the laconicum, EXAMINE THE VENT."
+
+[[hints]]
+id = "patten"
+when = "clue:surgeon"
+done = ["clue:patten", "clue:pinch_pattens"]
+texts = [ "\"Something squared, the surgeon says, Watson, an inch and a half long. What does every man in a Turkish bath carry about with him, on his feet?\"" ]
+
+[[hints.parts]]
+done = "clue:patten"
+text = "In the lobby, EXAMINE THE RACK OF PATTENS, TAKE THE LARGE PATTEN, and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:pinch_pattens"
+text = "Ask Pinchbeck ABOUT THE PATTENS."
+
+[[hints]]
+id = "passage"
+when = "clue:pinch_temps|clue:vent_inside|clue:pinch_tube"
+done = ["clue:vent_cord", "clue:tube"]
+texts = [ "\"A vent that is always open was shut, Watson, and nobody on the staff shut it. Where is it shut from?\"" ]
+
+[[hints.parts]]
+done = "clue:vent_cord"
+text = "From the hot room go EAST to the shampooing room, EAST through the staff door into the attendants' passage, and EXAMINE THE VENT CORDS."
+
+[[hints.parts]]
+done = "clue:tube"
+text = "In the attendants' passage, EXAMINE THE SPEAKING TUBE."
+
+[[hints]]
+id = "stoker"
+when = "clue:pinch_tube|clue:tube"
+done = "clue:haig_call"
+texts = [
+  "\"Somebody spoke down that tube to the stoker, Watson. The stoker heard him.\"",
+  "\"Go DOWN from the attendants' passage to the stokehold, TALK TO HAIG and ASK HIM ABOUT THE FIRE.\"",
+]
+
+[[hints]]
+id = "shampooer"
+done = ["clue:kallergis_story", "clue:kallergis_struck"]
+texts = [ "\"The shampooer was struck, Watson, and keeps the door to the attendants' passage. Hear him.\"" ]
+
+[[hints.parts]]
+done = "clue:kallergis_story"
+text = "In the shampooing room (EAST of the hot room), TALK TO KALLERGIS and ASK HIM ABOUT LAST NIGHT."
+
+[[hints.parts]]
+done = "clue:kallergis_struck"
+text = "Ask Kallergis ABOUT THE GENTLEMAN WHO STRUCK ME."
+
+[[hints]]
+id = "smoke"
+when = ["clue:kallergis_story", "clue:haig_call"]
+done = ["clue:cigarettes", "clue:kallergis_admits", "clue:haig_admits"]
+texts = [ "\"The shampooer says he never left his room, Watson, and the stoker says he was alone. One of them has been smoking something better than his pipe.\"" ]
+
+[[hints.parts]]
+done = "clue:cigarettes"
+text = "In the stokehold, EXAMINE THE FURNACE, TAKE THE CIGARETTE ENDS, and EXAMINE them."
+
+[[hints.parts]]
+done = "clue:haig_admits"
+text = "SHOW THE CIGARETTE ENDS TO HAIG."
+
+[[hints.parts]]
+done = "clue:kallergis_admits"
+text = "In the shampooing room, SHOW THE CIGARETTE ENDS TO KALLERGIS."
+
+[[hints]]
+id = "murder"
+when = ["clue:surgeon", "clue:slab", "clue:patten"]
+done = "open:hamper"
+texts = [
+  "\"You can show Lanner it was no fall, Watson. He told you he was keeping the laundry back without knowing why. Give him the why.\"",
+  "\"In the lobby, SHOW THE LARGE PATTEN TO LANNER (or ASK LANNER ABOUT THE LAUNDRY).\"",
+]
+
+[[hints]]
+id = "hamper"
+when = "open:hamper"
+done = ["clue:towel", "clue:pinch_towels"]
+texts = [ "\"The blood was wiped off the patten, Watson. It was wiped on something, and that something went where the towels go.\"" ]
+
+[[hints.parts]]
+done = "clue:towel"
+text = "Down in the laundry (EAST of the stokehold), EXAMINE THE HAMPER, TAKE THE SMEARED TOWEL, and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:pinch_towels"
+text = "In the lobby, ASK PINCHBECK ABOUT THE TOWELS."
+
+[[hints]]
+id = "check"
+when = "clue:pettifer_story|clue:tilney_rounds"
+done = "clue:check19"
+texts = [
+  "\"Old Pettifer's number went into the hot rooms while Pettifer slept, Watson. The number is hanging on his hook again. Look at it.\"",
+  "\"In the gallery, EXAMINE NO 19, TAKE THE BRASS CHECK, and EXAMINE it.\"",
+]
+
+[[hints]]
+id = "mullock"
+when = ["clue:slate", "clue:tilney_rounds|clue:pettifer_story", "clue:mullock_story", "clue:check19"]
+done = "clue:mullock_saw"
+texts = [
+  "\"Mullock sat in the hot room all through it, Watson, and told you what it would take to make him remember. You can show him who else was in there.\"",
+  "\"In the cooling room, SHOW THE BRASS CHECK TO MULLOCK.\"",
+]
+
+[[hints]]
+id = "arms"
+when = "clue:mullock_saw"
+done = ["clue:ardagh_arms", "clue:pryor_arms"]
+texts = [ "\"Brown to the elbows, Watson, and white above. A Turkish bath is the one place in London where you may look at every man's arms.\"" ]
+
+[[hints.parts]]
+done = "clue:ardagh_arms"
+text = "In the cooling room, EXAMINE ARDAGH."
+
+[[hints.parts]]
+done = "clue:pryor_arms"
+text = "In the gallery, EXAMINE PRYOR."
+
+[[hints]]
+id = "strang"
+when = "clue:pinch_slate"
+done = ["clue:pinch_strang", "clue:letter", "clue:strang_admits"]
+texts = [ "\"Strang was at Pinchbeck's desk at the very minute, Watson, about the money office. What did he want in it?\"" ]
+
+[[hints.parts]]
+done = "clue:pinch_strang"
+text = "In the lobby, ASK PINCHBECK ABOUT MR STRANG."
+
+[[hints.parts]]
+done = "clue:letter"
+text = "WEST of the entrance hall, in the money office, EXAMINE THE ENVELOPE, TAKE THE LETTER, and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:strang_admits"
+text = "In the cooling room, SHOW THE LETTER TO STRANG."
+
+[[hints]]
+id = "motives"
+done = ["clue:ardagh_father", "clue:ardagh_transvaal", "clue:mullock_motive", "clue:pryor_motive", "clue:pryor_ceylon"]
+texts = [ "\"Sir Hugo had a gift for making enemies, Watson. Have each of them tell you his own grievance.\"" ]
+
+[[hints.parts]]
+done = "clue:ardagh_father"
+text = "In the cooling room, ASK ARDAGH ABOUT MY FATHER."
+
+[[hints.parts]]
+done = "clue:ardagh_transvaal"
+text = "Ask Ardagh ABOUT THE TRANSVAAL."
+
+[[hints.parts]]
+done = "clue:mullock_motive"
+text = "In the cooling room, ASK MULLOCK ABOUT THE OLD MAN."
+
+[[hints.parts]]
+done = "clue:pryor_motive"
+text = "In the gallery, ASK PRYOR ABOUT SIR HUGO."
+
+[[hints.parts]]
+done = "clue:pryor_ceylon"
+text = "Ask Pryor ABOUT CEYLON."
+
+[[hints]]
+id = "couch8"
+when = "clue:vent_cord|clue:tube"
+done = ["clue:pamphlet", "clue:chute"]
+texts = [ "\"Whoever shut that vent knew where its cord was, Watson, and the staff say no gentleman does. And whoever wiped the patten had to be rid of what he wiped it on.\"" ]
+
+[[hints.parts]]
+done = "clue:pamphlet"
+text = "In the cooling room, EXAMINE NO 8, TAKE THE PAMPHLET, and EXAMINE it."
+
+[[hints.parts]]
+done = "clue:chute"
+text = "In the cooling room, EXAMINE THE IRON DOOR."
+
+[[hints]]
+id = "reckoning"
+texts = [
+  "\"He did not fall, Watson: the slab is rounded and the wound is square, like the heel of a patten. And he did not grow too hot by accident: somebody shut his vent from the passage and called down the tube to fire up, in a voice that did not know the stoker's name. Somebody who was in the hot rooms between 12:35 and 12:58.\"",
+  "\"Only two numbers went in then: 11, which is Mullock, and 19, which is old Pettifer, who was snoring on his couch with an empty hook and woke with a wet cord. Whoever wore 19 was brown to the elbows and white above, and wiped the patten on a towel from his own couch, and put it down the chute.\"",
+  "\"Julian Ardagh took the sleeping man's check off its hook, went in past Pinchbeck while Strang held his attention, struck Sir Hugo down with a patten, shut the vent and called down the tube as his sixpenny pamphlet told him, and came out with his own number clean on the slate. His father shot himself over the Golden Reef. ACCUSE.\"",
+]
+
+# ================================================================ the reckoning
+
+[final]
+type = "accuse"
+intro = "I came back to the cooling room, and found Holmes still on the couch of No. 3, with Lanner standing over him and the gentlemen in their sheets watching us both. \"Well, Watson?\" said Holmes. \"Lanner would like to let them dress. Who killed Sir Hugo Quennell?\""
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Sir Hugo Quennell?"
+options = [
+  { id = "nobody", label = "Nobody: he fainted in the heat and fell" },
+  { id = "mullock", label = "Toby Mullock", when = "met:mullock" },
+  { id = "kallergis", label = "Kallergis, the shampooer", when = "met:kallergis" },
+  { id = "strang", label = "Mr Strang", when = "met:strang" },
+  { id = "pryor", label = "Mr Pryor", when = "met:pryor" },
+  { id = "pettifer", label = "Mr Pettifer", when = "met:pettifer" },
+  { id = "ardagh", label = "Mr Ardagh", when = "met:ardagh" },
+  { id = "pinchbeck", label = "Pinchbeck, the night attendant", when = "met:pinchbeck" },
+  { id = "haig", label = "Haig, the stoker", when = "met:haig" },
+]
+
+[[final.questions]]
+id = "how"
+prompt = "How did he come by the wound on his head?"
+options = [
+  { id = "fall", label = "He fell against the edge of the marble slab" },
+  { id = "fist", label = "A blow of a man's fist", when = "met:mullock" },
+  { id = "patten", label = "He was struck on the crown with the heel-bar of a patten, as he lay on the slab", when = "clue:patten" },
+]
+
+[[final.questions]]
+id = "heat"
+prompt = "Why was the laconicum so hot?"
+options = [
+  { id = "usual", label = "It was no hotter than it always is" },
+  { id = "stoker", label = "The stoker overfired the furnace of his own accord", when = "met:haig" },
+  { id = "pinchbeck", label = "Pinchbeck shut the vent, and called down for more heat, and forgot it", when = "met:pinchbeck" },
+  { id = "killer", label = "The murderer shut its vent by the cord in the attendants' passage, and called down the speaking tube to the stoker to fire up", when = ["clue:vent_cord|clue:vent_inside", "clue:haig_call|clue:pinch_tube"] },
+]
+
+[[final.questions]]
+id = "when"
+prompt = "When was he struck?"
+options = [
+  { id = "early", label = "Before half past twelve" },
+  { id = "window", label = "Between 12:35 and 12:58, while No. 19 was in the hot rooms", when = "clue:slate" },
+  { id = "late", label = "After one o'clock", when = "clue:pinch_night" },
+]
+
+[[final.questions]]
+id = "check"
+prompt = "How did the murderer get past the attendant at the hot-room door?"
+options = [
+  { id = "own", label = "He showed his own check, as everyone does" },
+  { id = "eleven", label = "He was Mullock, No. 11, already inside", when = "clue:slate" },
+  { id = "stair", label = "He never passed it: he came up from the stokehold by the attendants' passage", when = "visited:passage" },
+  { id = "nineteen", label = "He showed Mr Pettifer's check, No. 19, taken from its hook while Pettifer slept", when = ["clue:slate", "clue:tilney_rounds|clue:pettifer_story|clue:check19"] },
+]
+
+[[final.questions]]
+id = "unseen"
+prompt = "How did he cross the shampooing room to the attendants' passage unseen?"
+options = [
+  { id = "never", label = "He never went into the attendants' passage" },
+  { id = "let", label = "The shampooer let him through", when = "met:kallergis" },
+  { id = "smoking", label = "The shampooer was down in the stokehold, smoking with the stoker, from 12:40 to 12:50", when = "clue:kallergis_admits|clue:haig_admits" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why?"
+options = [
+  { id = "robbery", label = "Robbery" },
+  { id = "nell", label = "For Mullock's daughter, whom Sir Hugo kept", when = "clue:mullock_motive" },
+  { id = "slap", label = "For the blow, and the threat of dismissal", when = "clue:kallergis_struck" },
+  { id = "letter", label = "To stop the auditors' letter going to the police", when = "clue:letter|clue:strang_admits" },
+  { id = "loan", label = "For the loan refused, and the laughter", when = "clue:pryor_motive" },
+  { id = "father", label = "For the Golden Reef, which ruined Charles Ardagh and drove him to shoot himself", when = "clue:newspaper|clue:ardagh_father" },
+]
+
+[final.solution]
+who = "ardagh"
+how = "patten"
+heat = "killer"
+when = "window"
+check = "nineteen"
+unseen = "smoking"
+why = "father"
+
+[[final.wrong]]
+answers = { who = "nobody" }
+ending = "accident"
+
+[[final.wrong]]
+answers = { who = "mullock" }
+ending = "mullock_taken"
+
+[[final.wrong]]
+answers = { who = "kallergis" }
+ending = "kallergis_taken"
+
+[[final.wrong]]
+answers = { who = "strang" }
+ending = "strang_taken"
+
+[[final.wrong]]
+answers = { who = "pryor" }
+ending = "pryor_taken"
+
+[[final.wrong]]
+answers = { who = "pettifer" }
+ending = "pettifer_taken"
+
+[[final.wrong]]
+answers = { who = "pinchbeck" }
+ending = "staff_taken"
+
+[[final.wrong]]
+answers = { who = "haig" }
+ending = "staff_taken"
+
+# ================================================================ endings
+
+[endings.solved]
+title = "Number Nineteen"
+text = """
+"He did not fall," said I. "The surgeon's wound is straight-edged and an inch and a half long, and the slab in the laconicum is rounded from end to end; the heel-bar of a large patten is squared, an inch and a half of brass, and split, with his blood and his hair in the split. Somebody struck him on the crown as he lay face down with a towel over his head, and put the patten back in the rack for Pinchbeck to count. Then he shut the laconicum's vent from the attendants' passage, which is always open, and called down the tube at 12:44 for the stoker to fire up; in a young gentleman's voice that called Haig 'Stoker', which nobody in this building does. The heat did the rest by one o'clock, and was meant to.
+
+"Between 12:35 and 12:58 only two numbers were in the hot rooms with Sir Hugo: Mullock's, which was Mullock, sitting with his eyes shut; and 19, which is Mr Pettifer's. But at 12:50 Mr Pettifer was snoring on his couch with nothing on his hook, and he woke with his cord wet, though he had not been in the water since eleven. Somebody took his check off the hook, and went in with it while Mr Strang was begging Pinchbeck for the money office and Pinchbeck looked only at the brass. Mullock saw him go into the laconicum and out to the shampooing room, which was empty because Kallergis was smoking in the stokehold: a tall man with a towel over his head, brown to the elbows and white above. Afterwards he went into the plunge to wash, with the check on his wrist, and that is how Mr Pettifer's cord came to be wet.
+
+"Mr Pryor is brown to the wrist, and was drinking coffee in the divan. Mr Strang was at Pinchbeck's desk. Kallergis was with Haig, listening to the voice in the tube. Mr Ardagh has worked four months on the Rand with his sleeves rolled to the elbow. He bought the pamphlet that tells how the laconicum's vent is shut and the stoker called, and it lies on his couch, turned down at the page. He wiped the patten on one of his own towels and put it down the chute; there is one towel missing from No. 8, and no other. And Sir Hugo's Golden Reef ruined his father, who shot himself in October."
+
+Ardagh had listened to it all sitting on the edge of his couch, with his brown hands hanging between his knees. When I had done, he looked up, not at me, but at Holmes.
+
+"He'd have got away with it, you know," he said. "The Times wouldn't have printed a word; his lawyers would have seen to that. I came here to look at him, and I looked at him, and he didn't even know my name." He stood up in his sheet. "May I put my clothes on, Inspector?"
+
+"The Golden Reef will come out at your trial, Mr Ardagh," said Holmes quietly, "every ounce of it. I am sorry it had to be there."
+
+So it did. Julian Ardagh was convicted at the Old Bailey in February, and the evidence of the salted mine, which the Times would never have printed, the whole of London read in the report of his trial. The jury added a strong recommendation to mercy, and he went to penal servitude for life, not to the gallows. The Golden Reef Development Company was wound up within the month. Mr Strang went to prison too, for two years, on the evidence of the letter, and I have heard that he was glad of it. As for the Stamboul Baths, they now issue a check that is locked to the wrist with a little brass clasp, which Holmes says is the only lasting good that ever came of Sir Hugo Quennell.
+"""
+
+[endings.wrong_tale]
+title = "A Matter of Numbers"
+text = """
+I gave my answer, and Holmes heard me out, turning a shilling over in his fingers.
+
+"Your man, Watson, but not his night," said he. "A counsel will read the slate to the jury, and the slate says he was not there." So it proved. The prosecution failed on its own details, and the coroner's verdict of misadventure stood.
+"""
+
+[endings.accident]
+title = "Misadventure"
+text = """
+"He fainted in the heat," I said, "and struck his head on the slab as he fell."
+
+"On a rounded edge, Watson, a straight wound," said Holmes, "in a room somebody had heated past bearing." The coroner's jury found misadventure, all the same, and the Stamboul Baths put up a notice warning elderly gentlemen against the laconicum. The man who had shut its vent read it on his way out.
+"""
+
+[endings.mullock_taken]
+title = "The Bermondsey Pet"
+text = """
+"Mullock," I said. "He threatened him at midnight, and was in the next room all the while."
+
+"And sat in the hot room under his own number the whole time, with a voice like a coal barge, while somebody with another man's number did the work," said Holmes. Mullock was charged, and acquitted, and Nell came home to the public house in Bermondsey. The case was never closed.
+"""
+
+[endings.kallergis_taken]
+title = "The Shampooer"
+text = """
+"Kallergis," I said. "Sir Hugo struck him; and only the staff know the attendants' passage and the tube."
+
+"Only the staff, and anybody with sixpence for the pamphlet," said Holmes. Kallergis was charged and acquitted, and lost his place all the same. The case was never closed.
+"""
+
+[endings.strang_taken]
+title = "The Secretary"
+text = """
+"Strang," I said. "He had robbed him, and was to be handed to the police in the morning."
+
+"And at the very minute was standing at Pinchbeck's desk, begging for the letter," said Holmes. Strang was charged and acquitted of murder, and went to prison for his theft. The case was never closed.
+"""
+
+[endings.pryor_taken]
+title = "The Planter"
+text = """
+"Pryor," I said. "He was laughed at, and he slept next to the man whose check was taken."
+
+"And sat in the coffee divan at the time, signing for his coffee," said Holmes. Pryor was charged and acquitted, and went home to Ceylon on a subscription raised by the bath's gentlemen. The case was never closed.
+"""
+
+[endings.pettifer_taken]
+title = "The Old Gentleman"
+text = """
+"Pettifer," I said. "His own check went in and came out."
+
+"His check did," said Holmes. "He did not; he was snoring." The magistrate would not commit him, and said some hard things to the police. The case was never closed.
+"""
+
+[endings.staff_taken]
+title = "Below Stairs"
+text = """
+I named my man, and Holmes shook his head.
+
+"A servant of the house, who would never have called the stoker 'Stoker'," said he. The man was charged and released. The case was never closed.
+"""
+
+# ================================================================ test (private: not shipped)
+
+[test]
+walkthrough = [
+  "examine shoeblack's box", "take shilling",
+  "n", "examine pay desk", "take shilling",
+  "w", "examine clerk's desk", "examine envelope", "take letter", "examine letter", "e",
+  "n", "talk to holmes", "ask holmes about the case", "ask holmes about the bath",
+  "examine iron door", "examine no 8", "take pamphlet", "examine pamphlet",
+  "talk to ardagh", "ask ardagh about last night", "ask ardagh about my father",
+  "ask ardagh about the transvaal", "examine ardagh",
+  "talk to strang", "ask strang about last night", "ask strang about sir hugo", "show letter to strang",
+  "talk to mullock", "ask mullock about last night", "ask mullock about the old man",
+  "e", "talk to archie", "ask archie about my rounds", "ask archie about the gentlemen",
+  "examine newspapers", "examine coffee bar", "take shilling", "w",
+  "up", "talk to pettifer", "ask pettifer about last night", "ask pettifer about my check",
+  "examine no 19", "take brass check", "examine brass check",
+  "talk to pryor", "ask pryor about last night", "ask pryor about sir hugo", "ask pryor about ceylon",
+  "examine pryor", "examine alcoves", "take shilling", "down",
+  "n", "talk to lanner", "ask lanner about the case", "ask lanner about the body",
+  "ask lanner about the gentlemen",
+  "talk to pinchbeck", "ask pinchbeck about last night", "ask pinchbeck about the slate",
+  "ask pinchbeck about mr strang", "ask pinchbeck about the temperatures", "ask pinchbeck about the tube",
+  "ask pinchbeck about the gentlemen", "ask pinchbeck about the pattens",
+  "examine slate", "examine book", "examine rack of pattens", "take large patten", "examine large patten",
+  "n", "examine marble benches", "take shilling",
+  "w", "examine tank", "take shilling", "e",
+  "n", "examine heavy door", "n", "examine marble slab", "examine vent", "s",
+  "e", "talk to kallergis", "ask kallergis about last night",
+  "ask kallergis about the gentleman who struck me", "ask kallergis about my staff door",
+  "e", "examine vent cords", "examine speaking tube",
+  "down", "talk to haig", "ask haig about the fire", "examine furnace", "take cigarette ends",
+  "examine cigarette ends", "show cigarette ends to haig", "examine coal", "take shilling",
+  "e", "talk to mrs haig", "ask mrs haig about the hamper", "examine mangle", "take shilling",
+  "w", "up", "w", "show cigarette ends to kallergis",
+  "w", "s", "s", "show large patten to lanner",
+  "n", "n", "e", "e", "down", "e", "examine hamper", "take smeared towel", "examine smeared towel",
+  "w", "up", "w", "w", "s", "s", "show smeared towel to lanner", "ask pinchbeck about the towels",
+  "s", "show brass check to mullock",
+  "hint", "y", "hint", "y",
+  "accuse", "ardagh", "heel-bar", "speaking tube", "between", "pettifer's check", "smoking", "golden reef", "y",
+]
+wrong_path = [
+  "accuse", "nobody", "fell against", "no hotter", "before half past", "own check", "never went", "robbery", "y", "",
+]

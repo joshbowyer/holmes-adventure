@@ -154,7 +154,9 @@ must never learn it outside the game.
     right_text?, wrong_ending}. If the main answers are all right, the intro plays (the
     accused protests, the police want proof), then one more question; a right answer
     plays right_text (the proof is fetched and checked) then the good ending, a wrong one
-    plays wrong_ending. Any final type can have one. Best when the decisive proof lies
+    plays wrong_ending. Any final type can have one. **Use it where it fits, but only
+    sometimes** (user, 2026-11-29: "where fitting but only sometimes"), so it never
+    becomes expected. Best when the decisive proof lies
     somewhere the player must not reach in play (the Poison Book shuts the accused's
     room for good), or the accusation would be pointless.
   - **TELL <person> <answer>** (in the engine, no case uses it at present): a character's
@@ -525,8 +527,18 @@ Exploration premises:
     [[items.X.details]] array table with a """ string, not inline with 
  escapes.
     In play, partway: the sums were "a good hard", but the books then gave the answers
-    away, so the decisive count moved into a followup accusation). Item names are now matched as the parser reads a typed line, so
-    "No. 7" answers to "no 7".
+    away, so the decisive count moved into a followup accusation; finished 2026-11-29:
+    the user liked the followup mechanic and the ending). Item names are now matched as
+    the parser reads a typed line, so "No. 7" answers to "no 7".
+    And `hammam` (E9, The Hammam, 1889, 15 rooms, 12 people, 51 clues, 8 shillings;
+    `accuse` with seven questions; the Stamboul Baths, a Turkish bath in Jermyn Street,
+    the morning after a death in the laconicum, with the night's bathers held in their
+    sheets. Bathers are known by numbered brass checks, and the records are tables: the
+    attendant's hot-room slate and his temperature book. The laconicum can be borne for
+    three actions, then Watson staggers out (counter `heat`). A character can carry a
+    `clue` noted when examined, so a body seen in a bath sheet can be evidence. Built a
+    step harder by depth: several records to cross-check against what people saw. No
+    followup stage. Not yet played).
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
     difficulty each time; just step it up.
@@ -556,7 +568,7 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-29): the user plays The Poison Book. Then The Hammam, The
-  Royal Mint and The Saleroom. Then the technology backlog. Census Night stays the
-  finale. Census Night stays the finale (built last of the main cases); Letters from
+- Next step from here (2026-11-29): the user plays The Hammam. Then The Royal Mint and
+  The Saleroom. Then the technology backlog. Census Night stays the finale (built last
+  of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

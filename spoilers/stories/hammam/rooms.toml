@@ -1,0 +1,155 @@
+[rooms.jermyn]
+name = "Jermyn Street"
+aliases = ["jermyn street", "street", "pavement"]
+description = """
+Jermyn Street at eight on a raw December morning, with the shops of the hatters and the shirtmakers still shuttered and a fog lying in the gutters. On the north side stood the Stamboul Baths: a narrow front of striped brick in the Moorish taste, with a horseshoe arch over the door, a little onion dome on the roof that steamed gently into the fog, and a gilt board, OPEN DAY AND NIGHT. A constable stood at the door. A shoeblack's box stood at the kerb, unattended at this hour.
+"""
+on_enter = [
+  { once = true, text = "[I opened my notebook and set down what Inspector Lanner's note had told us.]", effects = ["clue:found"] },
+]
+[rooms.jermyn.exits]
+north = { to = "hall", aliases = ["baths", "stamboul baths", "door", "arch", "in"] }
+in = { to = "hall", aliases = ["baths"] }
+
+[rooms.hall]
+name = "The Entrance Hall"
+aliases = ["entrance hall", "hall"]
+description = """
+A little hall tiled in blue and white like a mosque, smelling of warm marble and Turkish tobacco. Behind a pay desk with a brass grille the day clerk's stool stood empty. To the west a door with a sliding window was lettered MONEY OFFICE: VALUABLES MAY BE DEPOSITED. A curtained archway led north into the cooling room, and the street door was to the south.
+"""
+[rooms.hall.exits]
+south = { to = "jermyn", aliases = ["street", "jermyn street", "out", "street door"] }
+out = { to = "jermyn", aliases = ["street"] }
+west = { to = "money_office", aliases = ["money office", "office"] }
+north = { to = "cooling", aliases = ["cooling room", "archway", "curtained archway"] }
+
+[rooms.money_office]
+name = "The Money Office"
+aliases = ["money office", "office"]
+description = """
+A box of a room, with the sliding window on the hall and a wall of pigeon-holes, each with its numbered envelope, where the bathers' watches and purses are kept while they bathe. The clerk's desk stood under the window. Lanner had had the room opened in the night, and the clerk sent home. The hall was to the east.
+"""
+[rooms.money_office.exits]
+east = { to = "hall", aliases = ["hall", "out"] }
+
+[rooms.cooling]
+name = "The Cooling Room"
+aliases = ["cooling room", "frigidarium"]
+description = """
+A tall hall under a painted dome, with a little fountain playing in a marble basin in the middle, and round the walls a ring of curtained alcoves, each with its couch and its brass number, 1 to 12. A wooden gallery ran round above, with more alcoves. Some of the gentlemen of the night, held there by the police since two in the morning, sat or lay about the couches wrapped in white sheets like so many senators, and were not enjoying it. Holmes, in his ulster, sat on the couch of No. 3 with his knees drawn up, and the curtain of No. 8 was half drawn. In the wall by the stair a little iron door was lettered LINEN. The coffee divan was to the east, the hot-room lobby to the north, and a stair went up to the gallery. The hall was to the south.
+"""
+[rooms.cooling.exits]
+south = { to = "hall", aliases = ["hall", "entrance hall", "out"] }
+north = { to = "lobby", aliases = ["lobby", "hot rooms", "hot-room lobby"] }
+east = { to = "divan", aliases = ["divan", "coffee divan", "coffee room", "reading room"] }
+up = { to = "gallery", aliases = ["stair", "stairs", "gallery"] }
+
+[rooms.gallery]
+name = "The Gallery"
+aliases = ["gallery"]
+description = """
+A wooden gallery running round the dome, with alcoves numbered 13 to 24, most of them empty, their curtains looped back. From the rail I could look down on the fountain and the senators. In the alcove of No. 19 a small, pink old gentleman lay propped on his couch with a wet cloth on his brow; next to it, at No. 20, a lean brown man sat on the edge of his couch with his hands between his knees. The stair went down.
+"""
+[rooms.gallery.exits]
+down = { to = "cooling", aliases = ["stair", "stairs", "cooling room"] }
+
+[rooms.divan]
+name = "The Coffee Divan"
+aliases = ["divan", "coffee divan", "coffee room", "reading room"]
+description = """
+A low room carpeted and cushioned in the Turkish fashion, set about with little brass tables, where gentlemen take coffee and a cigarette after the bath. A coffee bar with a copper urn stood in the corner, a file of the morning newspapers hung on a rack, and a boy in a striped waistcoat and a fez was polishing cups as though his life depended on it. The cooling room was to the west.
+"""
+[rooms.divan.exits]
+west = { to = "cooling", aliases = ["cooling room", "out"] }
+
+[rooms.lobby]
+name = "The Hot-Room Lobby"
+aliases = ["lobby", "hot-room lobby", "hot room lobby"]
+description = """
+A narrow marble lobby before a heavy glazed door, through which came a breath of heat like an oven's. Here the night attendant keeps his post: a high desk with a slate hung beside it, and a book open on it, and against the wall a rack of pattens, the wooden bath clogs, in three sizes. A grey, stooping, anxious man in a white jacket stood at the desk, and beside him a burly, red-whiskered inspector of police. The glazed door led north into the hot rooms, and the cooling room was to the south.
+"""
+[rooms.lobby.exits]
+south = { to = "cooling", aliases = ["cooling room", "out"] }
+north = { to = "tepidarium", aliases = ["glazed door", "door", "hot rooms", "warm room", "tepidarium"] }
+
+[rooms.tepidarium]
+name = "The Warm Room"
+aliases = ["warm room", "tepidarium"]
+description = """
+The first of the hot rooms: a long, dim room of white marble, warm as a July noon, with marble benches round the walls and a floor so warm I felt it through my boots. An archway to the west gave on the plunge bath, the hot room was through a door to the north, and the lobby to the south.
+"""
+[rooms.tepidarium.exits]
+south = { to = "lobby", aliases = ["lobby", "glazed door", "out"] }
+north = { to = "calidarium", aliases = ["hot room", "calidarium"] }
+west = { to = "plunge", aliases = ["plunge", "plunge bath", "archway"] }
+
+[rooms.plunge]
+name = "The Plunge Bath"
+aliases = ["plunge", "plunge bath"]
+description = """
+A square tank of cold water, sunk in the floor and lined with white tiles, with brass steps going down into it and a brass rail round. After the warm room the air struck chill. The warm room was to the east.
+"""
+[rooms.plunge.exits]
+east = { to = "tepidarium", aliases = ["warm room", "tepidarium", "out"] }
+
+[rooms.calidarium]
+name = "The Hot Room"
+aliases = ["hot room", "calidarium"]
+description = """
+A domed room of marble, lit through little star-shaped glasses in the dome, and so hot that my collar was wet through in a minute. Marble benches ran round it, with wooden slatted seats for the gentlemen. To the north was a small, heavy door with a glass panel in it: the laconicum, the hottest room of all. A doorway to the east led into the shampooing room, and the warm room was to the south.
+"""
+[rooms.calidarium.exits]
+south = { to = "tepidarium", aliases = ["warm room", "tepidarium", "out"] }
+north = { to = "laconicum", aliases = ["laconicum", "hottest room", "small door", "heavy door"] }
+east = { to = "shampoo", aliases = ["shampooing room", "doorway"] }
+
+[rooms.laconicum]
+name = "The Laconicum"
+aliases = ["laconicum", "hottest room"]
+description = """
+A small, low, white room, no bigger than a ship's cabin, so hot that the air hurt my nose and I breathed through my handkerchief. A marble slab ran along one wall, where Sir Hugo had been found. High in the wall over the slab was the vent, and in the door, the glass panel through which the attendant looks in. The hot room was to the south, and I did not mean to stay long.
+"""
+[rooms.laconicum.exits]
+south = { to = "calidarium", aliases = ["hot room", "calidarium", "out", "door"] }
+
+[rooms.shampoo]
+name = "The Shampooing Room"
+aliases = ["shampooing room", "shampoo room"]
+description = """
+A hot, steamy room of grey marble with two long marble slabs, and brass taps and basins along the wall, where gentlemen are soaped and kneaded and pummelled by the shampooer. A dark, broad, bald man in a striped loincloth stood by the nearer slab with his arms folded. In the east wall was a plain staff door. The hot room was to the west.
+"""
+[rooms.shampoo.exits]
+west = { to = "calidarium", aliases = ["hot room", "calidarium", "out"] }
+east = { to = "passage", aliases = ["staff door", "door", "attendants' passage", "passage"] }
+
+[rooms.passage]
+name = "The Attendants' Passage"
+aliases = ["attendants' passage", "passage"]
+description = """
+A narrow, hot, whitewashed passage running behind the hot rooms, lit by one gas jet, for the attendants to go about the bath unseen. Along the wall ran a row of brass cleats with cords on them, the vent cords, each with a brass label. Beside the stair head a speaking tube came up out of the floor, with a whistle in its mouth. A stair went down to the stokehold, and the staff door led back west to the shampooing room.
+"""
+[rooms.passage.exits]
+west = { to = "shampoo", aliases = ["staff door", "shampooing room", "door"] }
+down = { to = "stokehold", aliases = ["stair", "stairs", "stokehold"] }
+
+[rooms.stokehold]
+name = "The Stokehold"
+aliases = ["stokehold", "furnace room", "cellar"]
+description = """
+A brick cellar under the hot rooms, as hot as a ship's stokehold and very like one, with the great iron furnace that heats the whole bath glowing behind its doors, a heap of coal, and an iron damper wheel on the flue. A clock hung on the wall, and the mouth of the speaking tube hung beside it. A tall, gaunt, black-faced man in a singlet leaned on his shovel. A door led east to the laundry, and the stair went up.
+"""
+[rooms.stokehold.exits]
+up = { to = "passage", aliases = ["stair", "stairs", "passage"] }
+east = { to = "laundry", aliases = ["laundry", "door"] }
+
+[rooms.laundry]
+name = "The Laundry"
+aliases = ["laundry", "wash-house"]
+description = """
+A steamy, whitewashed cellar full of steaming coppers and tubs, with a great mangle in the middle and a drying rack overhead hung with towels. Under the mouth of a wooden chute from above stood a big wicker hamper. A stout woman with her sleeves rolled to the shoulder sat on an upturned tub by it with her arms folded, like a sentry. The stokehold was to the west.
+"""
+details = [
+  { when = "open:hamper", text = "The hamper's lid stood open now, on the Inspector's word." },
+]
+[rooms.laundry.exits]
+west = { to = "stokehold", aliases = ["stokehold", "out", "door"] }

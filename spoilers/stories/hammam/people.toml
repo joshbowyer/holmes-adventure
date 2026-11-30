@@ -1,0 +1,384 @@
+# ================================================================ Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "cooling"
+confidant = true
+description = "Holmes, in his ulster and his ear-flapped travelling cap, sitting on a dead man's couch in a Turkish bath with his knees drawn up to his chin, and as comfortable as a cat on a hearth."
+presence = "Holmes sat on the couch of No. 3."
+unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
+unknown_show = '''Holmes glanced at it. "Yes. And where did it come from?"'''
+
+[[characters.holmes.greeting]]
+text = '''"Watson. You will forgive me if I do not rise; I am thinking, and it is the only warm place in London. Ask me about the case, if you like. Ask me about the bath, too, for you have never spent a night in one, and its ways are the whole of this business. And about shillings, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "what happened", "sir hugo", "the dead man"]
+text = '''"Sir Hugo Quennell, chairman of half a dozen companies, the latest of them a gold mine in the Transvaal which has lately ceased to be one, came here every Thursday night of his life to sweat and to sleep. Last night at a quarter past one the attendant found him dead in the laconicum, the hottest room in the place, with a broken head. Lanner's surgeon says the heat killed him and the head was broken by a fall. Lanner is not satisfied, which does him credit; but he has held every man in the building in a sheet since two in the morning on the strength of it, and he does not know what to do next. Neither, as yet, do I."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.bath]]
+aliases = ["the bath", "bath", "baths", "turkish bath", "its ways", "the ways of the bath"]
+text = '''"Attend, Watson, for this is the heart of it. A gentleman takes a couch here, and the couch has a number, and he is given a brass check with that number on a cord, to wear on his wrist. In this place nobody knows anybody's name; he is his number. He shows it to go into the hot rooms, and the attendant at the door chalks it on a slate going in and coming out, for men faint in there, and he must know who is inside. He shows it for his coffee, for his shampoo, for his watch from the money office. When he lies down to sleep he hangs it on the hook at the head of his couch. He takes his pattens, the wooden clogs, from the rack by the door, and puts them back. He has three towels on his couch, and puts them down the linen chute in the morning, or more often does not. Every one of those things leaves a record, Watson, and every one of them has been looked at by the police as a record of numbers. Nobody has yet asked whose wrist the numbers were on."'''
+effects = ["clue:holmes_bath"]
+
+[[characters.holmes.topics.coins]]
+aliases = ["shillings", "shilling", "coins", "coin", "hint", "hints", "help", "advice", "my opinion"]
+text = '''"A shilling a time, Watson. Gentlemen undressing drop them everywhere. HINT, when you want me."'''
+
+# ================================================================ Lanner
+
+[characters.lanner]
+name = "Inspector Lanner"
+aliases = ["lanner", "inspector", "inspector lanner", "burly inspector", "red-whiskered inspector", "police"]
+location = "lobby"
+confidant = true
+description = "Inspector Lanner of the Yard: burly, red-whiskered, slow and patient, who had been up all night and had a strong suspicion that he was being made a fool of, without knowing by whom."
+presence = "Inspector Lanner stood by the high desk."
+unknown_topic = '''"I've nothing on that, Doctor," said Lanner.'''
+unknown_show = '''Lanner looked at it and grunted. "Noted."'''
+
+[[characters.lanner.greeting]]
+text = '''"Dr Watson. Glad to see you, sir, and Mr Holmes. I'll give you the case as I have it, and the body as the surgeon gives it, and the gentlemen; I've kept every one of them in his sheet. And I've told the laundress she's not to wash so much as a handkerchief till I say, though I'm hanged if I know yet what I'm keeping it for."'''
+
+[[characters.lanner.topics.case]]
+aliases = ["the case", "case", "last night", "the night", "what happened"]
+text = '''"Pinchbeck there found him at a quarter past one, on the slab in the laconicum, dead, with his head broke at the crown. He'd been in there since before half past twelve. Fainted in the heat, fell and struck his head, and the heat did the rest: that's how it looks, and that's how the surgeon reads it, and old men die so in these places every winter. Only he had enemies in this building, Doctor, more than one. A prize-fighter who swore at midnight he'd break his neck, and was in the hot room next door to him all the while. A Greek shampooer he'd struck. And I don't care for the heat being up at one o'clock, as Pinchbeck will tell you it was."'''
+effects = ["clue:lanner_case"]
+
+[[characters.lanner.topics.body]]
+aliases = ["the body", "body", "surgeon", "the surgeon", "wound", "head", "his head"]
+text = '''He read from his book. "'Death from heat-stroke, the body very hot. A bruised wound of the scalp at the crown of the head, the skull cracked beneath it: the wound straight-edged, an inch and a half long, as from the edge of something squared, consistent with a fall.' And the surgeon says he can't give me the hour by the warmth of the body, because the body was in an oven; so it'll have to come out of Pinchbeck's books, if it comes at all. His watch and forty pounds were in the money office, safe."'''
+effects = ["clue:surgeon"]
+
+[[characters.lanner.topics.gentlemen]]
+aliases = ["the gentlemen", "gentlemen", "who was here", "the bathers", "bathers", "who was in the building"]
+text = '''"Six gentlemen were in the house after midnight, and I have five of them, the sixth being dead. No. 3, Sir Hugo. No. 4, his secretary, Mr Strang, who came in with him. No. 8, a young Mr Ardagh, who'd never been here before and asked which was Sir Hugo's couch; but the slate has him out of the hot rooms at ten past twelve and never back, so he's no business of mine. No. 11, Toby Mullock, that used to fight as the Bermondsey Pet and keeps a public house now. No. 19, old Mr Pettifer, who was drunk; and No. 20, a Mr Pryor from Ceylon. Then the staff: Pinchbeck, the night attendant; Kallergis, the shampooer; the coffee boy; and Haig the stoker and his wife, who does the laundry, below. One more, No. 6, went home at twenty past eleven; we've seen him; he was in his bed in Kensington by twelve."'''
+effects = ["clue:bathers"]
+
+[[characters.lanner.topics.laundry]]
+aliases = ["the laundry", "laundry", "the laundress", "laundress", "hamper", "linen", "towels", "search", "keeping it for", "mrs haig"]
+when = ["clue:surgeon", "clue:slab", "clue:patten", "!open:hamper"]
+text = '''I put it to him plainly: the wound straight-edged, the slab rounded from end to end, and the heel-bar of a patten squared, split, and bloody, put back in the rack among the rest. Lanner turned the patten over for a long time. "Not a fall," he said at last. "Somebody knocked him on the head with that, and put it back on the rack for Pinchbeck to count." He sent his constable down to Mrs Haig, and the constable came back to say the hamper was open. "If the blood was wiped off that, Doctor, it was wiped on something," said Lanner, "and the somethings in this place go down a chute."'''
+effects = ["open:hamper", "clue:murder"]
+
+[[characters.lanner.topics.laundry]]
+when = "open:hamper"
+text = '''"The hamper's open, Doctor. Mrs Haig won't like it."'''
+
+[[characters.lanner.topics.laundry]]
+text = '''"Turn over every soiled towel in a bath of this size, on a fancy? He fell, Doctor, as far as I can prove. Give me more than a fancy, and I'll have the hamper out on the floor."'''
+
+[[characters.lanner.shows.patten]]
+when = ["clue:surgeon", "clue:slab", "!open:hamper"]
+text = '''I put it to him plainly: the wound straight-edged, the slab rounded from end to end, and the heel-bar of this patten squared, split, and bloody, put back in the rack among the rest. Lanner turned the patten over for a long time. "Not a fall," he said at last. "Somebody knocked him on the head with that, and put it back on the rack for Pinchbeck to count." He sent his constable down to Mrs Haig, and the constable came back to say the hamper was open. "If the blood was wiped off that, Doctor, it was wiped on something," said Lanner, "and the somethings in this place go down a chute."'''
+effects = ["open:hamper", "clue:murder"]
+
+[[characters.lanner.shows.patten]]
+text = '''Lanner turned the patten over and looked at the split in the heel-bar. "Blood," he said. "Well, there's a deal of blood about when an old man cracks his head on a slab."'''
+
+[[characters.lanner.shows.towel]]
+text = '''Lanner looked at the brown wipes on the towel, and the grey hairs. "Wiped the patten on it, and sent it down the chute. That's a man that knew his way about," he said. "Whose towel, though? They're all alike."'''
+
+# ================================================================ Pinchbeck
+
+[characters.pinchbeck]
+name = "Pinchbeck"
+aliases = ["pinchbeck", "septimus pinchbeck", "mr pinchbeck", "attendant", "night attendant", "grey man", "stooping man", "anxious man", "man in a white jacket"]
+location = "lobby"
+description = "Septimus Pinchbeck, the night attendant: grey, stooping, and anxious, in a white jacket, with a stick of chalk behind his ear and the look of a man who has kept a slate for twenty years and never before had it doubted."
+presence = "Pinchbeck stood at his high desk."
+unknown_topic = '''"I couldn't say, sir," said Pinchbeck.'''
+unknown_show = '''Pinchbeck looked at it. "No, sir."'''
+
+[[characters.pinchbeck.greeting]]
+text = '''"Pinchbeck, sir, night attendant these twenty years. A dreadful thing. You'll want last night, I dare say, and the slate, and the temperatures. And the gentlemen, and their pattens and their towels, which are mine to count. And that business of the tube, sir, which I can't account for, and which I've told the Inspector."'''
+
+[[characters.pinchbeck.topics.night]]
+aliases = ["last night", "night", "the night", "rounds", "my rounds", "found him", "how you found him"]
+text = '''"I go my rounds every half hour, sir, and read the thermometers through the door glasses. At half past twelve Sir Hugo was on the slab in the laconicum and waved me off, as he always does; he don't like to be looked at. At one o'clock he was lying face down, and I took him for asleep; he'd a towel over his head. But the laconicum was up at two hundred and thirty-six, which it never is, and at a quarter past I went in to rouse him, slate or no slate, and he was gone, sir. Gone."'''
+effects = ["clue:pinch_night"]
+
+[[characters.pinchbeck.topics.slate]]
+aliases = ["the slate", "slate", "checks", "the checks", "chalk", "nineteen", "no 19", "number 19"]
+text = '''"No gentleman goes through that door, sir, but he shows me his check, and I chalk it in and out; it's for their lives. You'll see No. 19 went in at twenty-five to one and out at two minutes to: that's old Mr Pettifer's check. I'll own I didn't look at the gentleman, only at the check. Mr Strang was at me that very minute, at this desk, about the money office, and I'd my back half to the door."'''
+effects = ["clue:pinch_slate"]
+
+[[characters.pinchbeck.topics.strang]]
+aliases = ["mr strang", "strang", "the money office", "money office", "the envelope", "sir hugo's envelope"]
+text = '''"Mr Strang come to my desk at about twenty-eight minutes past twelve, sir, and wanted the money office opened for Sir Hugo's envelope. Sir Hugo wanted a letter out of it, he said. I said the clerk's gone home and the key's with me, and nothing comes out of the money office without the gentleman's own check, and that's the rule. He argued it with me till twenty to one, and went off to his couch very put out. I chalked 19 in while he was at me."'''
+effects = ["clue:pinch_strang"]
+
+[[characters.pinchbeck.topics.temperatures]]
+aliases = ["the temperatures", "temperatures", "thermometers", "the heat", "heat", "two hundred and thirty-six", "236", "vent", "the vent"]
+text = '''"The laconicum stands at two hundred and five or ten, sir, and its vent's kept open always, at night above all, or it would soon be more than a man could bear. Two hundred and thirty-six, at one o'clock! I never saw her above two hundred and fifteen in twenty years. Somebody had the fire up, sir, and it wasn't me."'''
+effects = ["clue:pinch_temps"]
+
+[[characters.pinchbeck.topics.tube]]
+aliases = ["the tube", "tube", "speaking tube", "that business of the tube", "business", "the stoker", "haig"]
+text = '''"When I saw two hundred and thirty-six at one o'clock, sir, I went through to the passage and blew down the tube to Haig in the stokehold: 'Haig, damp her down, the laconicum's at two thirty-six.' And Haig says back, 'Damp her? You've only just told me fire up, not a quarter of an hour since!' And I never did, sir. I never spoke down the tube all night till then. Somebody did, and it wasn't me."'''
+effects = ["clue:pinch_tube"]
+
+[[characters.pinchbeck.topics.gentlemen]]
+aliases = ["the gentlemen", "gentlemen", "the bathers", "bathers"]
+text = '''"Sir Hugo every Thursday, sir, with Mr Strang. Old Mr Pettifer comes in drunk and goes into the hot rooms once, early, and sleeps it off; never twice. Mr Pryor's slept here nine nights running, which is a thing a gentleman don't do if he's got a room to go to. Mullock threatened Sir Hugo at midnight in the cooling room, I heard him: said he'd break his neck. And the young gentleman, Mr Ardagh, never been here before: come in at ten past eleven, bought one of our pamphlets, and asked me which was Sir Hugo's couch, very civil."'''
+effects = ["clue:pinch_gentlemen"]
+
+[[characters.pinchbeck.topics.pattens]]
+aliases = ["pattens", "the pattens", "patten", "rack", "the rack", "sizes", "clogs"]
+text = '''"The gentlemen take their own from the rack, sir, small, middling, or large, and put them back, and I count them in the morning. Old Mr Pettifer has small, always; he's a little gentleman. Mr Strang, middling. Sir Hugo and Mullock and Mr Pryor and the young gentleman are large men, sir, large."'''
+effects = ["clue:pinch_pattens"]
+
+[[characters.pinchbeck.topics.towels]]
+aliases = ["towels", "the towels", "towel", "couches", "the couches", "count", "whose towel"]
+when = "clue:towel"
+text = '''"Three towels to a couch, sir, laid at eleven, and I laid them myself." He took his lamp and went round the alcoves below and the gallery above, counting under his breath, while I followed. "Three on every couch that was used," he said when he came back, "and two on No. 3, which is right, for the other two went into the hot rooms with Sir Hugo and the police have them. All but No. 8, sir. No. 8 has two."'''
+effects = ["clue:pinch_towels"]
+
+[[characters.pinchbeck.topics.towels]]
+text = '''"Three towels to a couch, sir, laid at eleven, and they go down the chute in the morning, or the gentlemen leave them lying."'''
+
+# ================================================================ Strang
+
+[characters.strang]
+name = "Mr Strang"
+aliases = ["strang", "mr strang", "crispin strang", "secretary", "thin man", "man in spectacles", "spectacles"]
+location = "cooling"
+description = "Mr Crispin Strang, Sir Hugo's secretary: thin, pale, neat even in a sheet, with gold spectacles and a cough; a man of thirty-four who looked as though he had been forty since he was born."
+presence = "Mr Strang sat very upright on the couch of No. 4."
+unknown_topic = '''"I really cannot help you there," said Strang.'''
+unknown_show = '''Strang looked at it through his spectacles. "No."'''
+
+[[characters.strang.greeting]]
+text = '''"Strang. I was Sir Hugo's secretary for six years. I suppose you'll want last night, Doctor, like everybody else; and something of Sir Hugo, I dare say."'''
+
+[[characters.strang.topics.night]]
+aliases = ["last night", "night", "the night"]
+text = '''"We came in at eleven, as always on a Thursday, and went into the hot rooms together at twelve. I left Sir Hugo at twenty past; the heat does not agree with me. I came out, went to my couch, and read, and had a brandy and soda about a quarter to one. I knew nothing until the alarm."'''
+effects = ["clue:strang_story"]
+
+[[characters.strang.topics.hugo]]
+aliases = ["sir hugo", "hugo", "something of sir hugo", "your master", "the company", "golden reef"]
+text = '''"A hard man of business, and a generous employer. I will say no more than that of him this morning."'''
+
+[[characters.strang.shows.letter]]
+text = '''He read the letter through, and the colour went out of his thin face. "Yes," he said at last, very quietly. "It is true. I meant to put it back. He told me so in the warm room, at ten past twelve: that he had that letter in his envelope, and he would hand me to the police in the morning, and enjoy it. I came out and tried to get the envelope from Pinchbeck; I said Sir Hugo wanted it. I was at his desk from twenty-eight minutes past twelve until twenty to one, begging, and he would not give it me without the check. Then I went to my couch and drank a brandy, and thought about the river." He took off his spectacles and polished them. "So I did not kill him, Doctor. I had not even the courage for that. Ask Pinchbeck; ask the boy."'''
+effects = ["clue:strang_admits"]
+
+# ================================================================ Ardagh
+
+[characters.ardagh]
+name = "Mr Ardagh"
+aliases = ["ardagh", "mr ardagh", "julian ardagh", "young gentleman", "young man", "brown young man"]
+location = "cooling"
+clue = "ardagh_arms"
+description = "Mr Julian Ardagh: a tall, fair young man of twenty-eight, with a hard, quiet face, very sunburnt. In his sheet one saw how: he was brown as a gipsy from his finger-ends to his elbows, and above the elbow as white as milk, as a man is who has worked a summer in the sun with his sleeves rolled up."
+presence = "Mr Ardagh sat on the edge of the couch of No. 8."
+unknown_topic = '''"I can't tell you that," said Ardagh.'''
+unknown_show = '''Ardagh glanced at it. "What of it?"'''
+
+[[characters.ardagh.greeting]]
+text = '''He looked up at me without rising. "Ardagh. You're with Holmes. I'll save you some trouble, Doctor: I hated Sir Hugo Quennell, and I came here last night to look at him. Ask me about last night, or about Sir Hugo and his Golden Reef, or my father, if you like. Or the Transvaal; everybody asks about the Transvaal, because of my arms."'''
+
+[[characters.ardagh.topics.night]]
+aliases = ["last night", "night", "the night", "look at him"]
+text = '''"I'd heard he came here on Thursdays. I came at ten past eleven, took a night ticket, and asked which was his couch. I went into the hot rooms at half past eleven to wait for him. He came in at twelve with his secretary, and I sat across the warm room and looked at him for ten minutes, and he never looked at me. I came out at ten past twelve; your slate will tell you. Then I lay down on my couch and drew the curtain and didn't go near him again. I'd seen his face. That was all I came for. I slept until the alarm."'''
+effects = ["clue:ardagh_story"]
+
+[[characters.ardagh.topics.father]]
+aliases = ["my father", "father", "your father", "sir hugo", "hugo", "golden reef", "the golden reef", "the company", "quennell"]
+text = '''"My father put every penny he had into the Golden Reef, on Sir Hugo's prospectus. When the shares began to go he sent me out to the Rand to look at the mine. I worked on it four months, Doctor, in my shirt-sleeves, under that sun, and found out that the gold in it had been put there with a shotgun. I came home in November to tell him. He'd shot himself a month before. The coroner wouldn't let me say it in his court." He looked at his brown hands. "I'm going to say it in the Times instead. I didn't need to kill Sir Hugo. I was going to ruin him."'''
+effects = ["clue:ardagh_father"]
+
+[[characters.ardagh.topics.transvaal]]
+aliases = ["the transvaal", "transvaal", "the rand", "rand", "my arms", "arms", "your arms", "sunburn", "brown"]
+text = '''"Four months at the diggings with my sleeves rolled to the elbow, and the African sun on my arms all day. You see the result. I'm told it'll fade by the spring."'''
+effects = ["clue:ardagh_transvaal"]
+
+# ================================================================ Mullock
+
+[characters.mullock]
+name = "Mullock"
+aliases = ["mullock", "toby mullock", "mr mullock", "prize-fighter", "prizefighter", "fighter", "bermondsey pet", "the pet", "big man", "tattooed man"]
+location = "cooling"
+description = "Toby Mullock, once the Bermondsey Pet: a vast, slab-sided man of fifty, bald as an egg, his ears thickened, his nose spread, and his arms, which were white as lard, tattooed from wrist to shoulder with hearts, anchors, and the names of women."
+presence = "Mullock sat hunched on the couch of No. 11, like a bull in a sheet."
+unknown_topic = '''"Don't know nothing about that," said Mullock.'''
+unknown_show = '''Mullock looked at it. "What's that to me?"'''
+
+[[characters.mullock.greeting]]
+text = '''"Toby Mullock. You'll have heard I threatened the old man; well, I did, and I'd say it again. Ask me about the old man if you want it. Ask me about last night if you like, and much good may it do you."'''
+
+[[characters.mullock.topics.night]]
+aliases = ["last night", "night", "the night", "the hot room", "hot room"]
+text = '''"I was in the hot room from half past twelve, sweating the drink out of me, with my eyes shut. Then the Greek give me a shampoo. I saw nothing and I heard nothing." He looked at me sideways out of his little eyes. "I've been in front of the beaks before, Doctor. I've not been in them hot rooms with anybody but the old man and the ghosts, far as the police are concerned. You show me who else was in there with me, and maybe I'll remember something."'''
+effects = ["clue:mullock_story"]
+
+[[characters.mullock.topics.hugo]]
+aliases = ["the old man", "old man", "sir hugo", "hugo", "threatened", "threat"]
+text = '''"He's got my Nell. My girl, that was in the chorus at the Gaiety. He's keeping her in a flat in St John's Wood like a canary, and he's sixty, and she's nineteen. I come here last night a-purpose and told him at midnight, before them all, I'd break his neck if he didn't let her go. And I would've." He opened and shut his great hands. "Only somebody's saved me the trouble."'''
+effects = ["clue:mullock_motive"]
+
+[[characters.mullock.shows.check19]]
+when = ["clue:slate", "clue:tilney_rounds|clue:pettifer_story"]
+text = '''I showed him the check and told him: No. 19 had gone into the hot rooms at twenty-five to one and come out at two minutes to, and it was not old Mr Pettifer who wore it, for he was snoring on his couch. Mullock looked at the brass check a long while. "Then it ain't Toby Mullock they'll want," he said. "All right. There was a cove come through, while I sat there. Twenty to one, near enough. Tall, with a towel over his head like an Arab, so I never saw his face. But I saw his arms in the steam: brown to the elbows, and white as a plucked fowl above, like a navvy. Not the Greek; I know the Greek, he's brown all over. This cove went into the laconicum, where the old man was, and come out after a bit, three minutes maybe, quick, and went through into the shampooing room. Then a bit after he come back through, and out to the warm room, and I heard him go into the plunge after, splash, like a man in a hurry. I took no notice. Gentlemen go to and fro." He looked at me. "That's all. And I never saw his face."'''
+effects = ["clue:mullock_saw"]
+
+[[characters.mullock.shows.check19]]
+text = '''Mullock looked at the check. "A brass check. Every cove here's got one. What of it?"'''
+
+# ================================================================ Pryor
+
+[characters.pryor]
+name = "Mr Pryor"
+aliases = ["pryor", "mr pryor", "hereward pryor", "lean man", "brown man", "lean brown man", "planter"]
+location = "gallery"
+clue = "pryor_arms"
+description = "Mr Hereward Pryor: a lean, stooped, yellowish man of forty-five with a drooping moustache, his face, neck, and hands burnt the colour of a saddle; but his sheet showed that the brown stopped short at the wrists, where a planter's shirt-cuff buttons, and his arms above were white as paper."
+presence = "Mr Pryor sat on the edge of the couch of No. 20."
+unknown_topic = '''"I'm afraid I can't say," said Pryor.'''
+unknown_show = '''Pryor looked at it. "No. Sorry."'''
+
+[[characters.pryor.greeting]]
+text = '''"Pryor. Uva, in Ceylon: coffee, then tea, then nothing. You'll want last night, I suppose; and you'll hear I knew Sir Hugo, so you'd better have that from me."'''
+
+[[characters.pryor.topics.night]]
+aliases = ["last night", "night", "the night"]
+text = '''"I came out of the hot rooms at twenty to twelve, and sat in the coffee divan with the papers from a quarter past twelve till near one, and had coffee; the boy will tell you. Then I came up here to sleep, and old Pettifer was snoring like a sawmill next door, and I'd hardly got off when the alarm went."'''
+effects = ["clue:pryor_story"]
+
+[[characters.pryor.topics.hugo]]
+aliases = ["sir hugo", "hugo", "knew sir hugo", "knew him", "quennell"]
+text = '''"I knew him in Colombo, years ago, when he was floating a tea company and I was fool enough to be in it. The blight took my estate in '87. Last night I asked him for the loan of fifty pounds, for old times' sake." He laughed, without any amusement. "He laughed at me, Doctor, in front of the cooling room, and asked me if I slept here. I do. I have slept here nine nights; it's five shillings, and a room in a decent hotel is not. You may make what you like of that."'''
+effects = ["clue:pryor_motive"]
+
+[[characters.pryor.topics.ceylon]]
+aliases = ["ceylon", "uva", "tea", "coffee", "the colour of a saddle", "brown", "arms", "your arms"]
+text = '''"Eighteen years in the hills. One wears one's sleeves down there, Doctor, and buttoned, or the sun has the skin off one's arms in a week; it's only the face and hands that ever see it."'''
+effects = ["clue:pryor_ceylon"]
+
+# ================================================================ Pettifer
+
+[characters.pettifer]
+name = "Mr Pettifer"
+aliases = ["pettifer", "mr pettifer", "jolyon pettifer", "old gentleman", "pink old gentleman", "small old gentleman", "old man"]
+location = "gallery"
+description = "Mr Jolyon Pettifer: a small, plump, pink old gentleman of seventy, a retired wine merchant who had evidently not retired from wine, lying on his couch with a wet cloth on his brow and his little feet sticking out of his sheet."
+presence = "Mr Pettifer lay on the couch of No. 19 with a wet cloth on his brow."
+unknown_topic = '''"My dear sir, I couldn't tell you," said Mr Pettifer.'''
+unknown_show = '''Mr Pettifer peered at it. "Eh? No."'''
+
+[[characters.pettifer.greeting]]
+text = '''"Pettifer. Forgive me if I don't get up, my dear sir; my head. You want to know about last night? I'll tell you what I can, which is nothing. And they tell me my check went into the hot rooms at half past twelve without me, which is the damnedest thing."'''
+
+[[characters.pettifer.topics.night]]
+aliases = ["last night", "night", "the night", "what i can", "the hot rooms", "hot rooms"]
+text = '''"I came in at ten, a little elevated, my dear sir, I'll own it; I'd dined. I went into the hot rooms once, as I always do, and came out, and lay down here and slept like the dead until the alarm, at half past one or so. Go in twice? At my age, after a dinner? Never in my life."'''
+effects = ["clue:pettifer_night"]
+
+[[characters.pettifer.topics.check]]
+aliases = ["my check", "check", "the check", "nineteen", "no 19", "number 19", "hook", "cord", "the damnedest thing"]
+text = '''"I hung it on my hook when I lay down; I always do. When the alarm went I put out my hand for it, and there it was on the hook. But the cord was wet, my dear sir, wringing wet, and I hadn't been near the water since eleven; it was dry as a bone when I hung it up. I thought I'd knocked my glass over it. But the glass was standing full."'''
+effects = ["clue:pettifer_story"]
+
+# ================================================================ Kallergis
+
+[characters.kallergis]
+name = "Kallergis"
+aliases = ["kallergis", "dimitri kallergis", "dimitri", "shampooer", "the greek", "greek", "bald man", "broad man", "dark man"]
+location = "shampoo"
+description = "Dimitri Kallergis, the shampooer, from Smyrna: a broad, bald, powerful man of forty, olive-brown all over, with forearms like a blacksmith's and a grave, wary face."
+presence = "Kallergis stood by the slab with his arms folded."
+unknown_topic = '''"I do not know this," said Kallergis.'''
+unknown_show = '''Kallergis looked at it gravely. "No, sir."'''
+
+[[characters.kallergis.greeting]]
+text = '''"Kallergis, sir. Shampooer. Twelve years in this house. You wish to know about last night. And about the gentleman who struck me, yes; they will all tell you, so I tell you myself. And you look at my staff door. Everybody looks at my staff door this morning."'''
+
+[[characters.kallergis.topics.night]]
+aliases = ["last night", "night", "the night", "shampoo", "shampoos"]
+text = '''"At a quarter past twelve I shampoo Sir Hugo. At half past twelve, nobody. At ten to one I shampoo Mr Mullock, till five past one. All the time I am here, in this room, sir. I do not go out."'''
+effects = ["clue:kallergis_story"]
+
+[[characters.kallergis.topics.struck]]
+aliases = ["the gentleman who struck me", "struck", "struck you", "sir hugo", "hugo", "blow"]
+text = '''He touched his cheek. "I shampoo his head; I pull his hair, a little, it happens. He strikes me with his open hand, here, and says he will have me sent away in the morning. Twelve years. I have a wife and four children in Soho." He shrugged his great shoulders. "But I do not kill old men for a slap, sir."'''
+effects = ["clue:kallergis_struck"]
+
+[[characters.kallergis.topics.door]]
+aliases = ["my staff door", "staff door", "the staff door", "door", "the passage", "passage"]
+text = '''"It goes to the attendants' passage, and the stair to the stokehold. Only the staff use it. No gentleman goes there; no gentleman knows it is there."'''
+
+[[characters.kallergis.shows.cigarettes]]
+text = '''He looked at the cigarette ends, and then at the floor, and was silent a long time. "Yes," he said at last. "They are mine. Every night, at twenty to one, I go down to Haig for one cigarette, ten minutes; it is forbidden, while gentlemen are in the rooms. I tell the police I never leave, because I lose my place." He looked up. "So I tell you now. At twenty to one I go down; at ten to one I come back. While I am down, the tube whistles, and a voice says fire up, and Haig fires up. Not Pinchbeck's voice: a young gentleman's. And when I come back up, my staff door is standing open a little, and the gas in the passage is turned up high; and I always leave it low. Somebody was in my passage, sir, while I smoked."'''
+effects = ["clue:kallergis_admits"]
+
+# ================================================================ Archie Tilney
+
+[characters.tilney]
+name = "Archie"
+aliases = ["archie", "archie tilney", "tilney", "boy", "coffee boy", "boy in a fez"]
+location = "divan"
+description = "Archie Tilney, the coffee boy: fourteen, sharp, freckled, in a striped waistcoat and a fez with a tassel, which he wore with great seriousness."
+presence = "Archie was polishing cups at the coffee bar."
+unknown_topic = '''"Dunno, sir," said Archie.'''
+unknown_show = '''Archie looked at it. "Dunno, sir."'''
+
+[[characters.tilney.greeting]]
+text = '''"Archie, sir. Coffee. I was up all night with the coffee, sir, same as always. You want my rounds, sir? I can tell you every cup. Or the gentlemen; I know all the gentlemen."'''
+
+[[characters.tilney.topics.rounds]]
+aliases = ["my rounds", "rounds", "the rounds", "every cup", "cups", "coffee", "last night"]
+text = '''"Quarter to one, sir, I takes a brandy and soda to No. 4, Mr Strang, on his couch; he was sitting up reading with his spectacles on and his face like a sheet. Same time a coffee to No. 20, Mr Pryor, in here, reading the papers; he signs for it with his check. Then at ten to one I goes up the gallery for the cups, and old Mr Pettifer on 19 snoring fit to wake the dead, and his check weren't on his hook. I noticed, sir, 'cause I hang my chits on the hooks, and there weren't nothing to hang it on. Downstairs the curtains was drawn on No. 8, so I didn't look."'''
+effects = ["clue:tilney_rounds"]
+
+[[characters.tilney.topics.gentlemen]]
+aliases = ["the gentlemen", "gentlemen", "all the gentlemen"]
+text = '''"Sir Hugo, sir: sixpence and a clip on the ear. Mr Strang: a shilling, regular. Mr Pryor: nothing, 'cause he's got nothing, but he's kind. The Pet: a sixpence and a story. Old Mr Pettifer: a shilling when he's had a drop, which is always. And the new one on No. 8, the young gentleman, brown as a sailor: he give me a shilling last night to tell him which was Sir Hugo, and I showed him."'''
+effects = ["clue:tilney_gentlemen"]
+
+# ================================================================ Haig
+
+[characters.haig]
+name = "Haig"
+aliases = ["haig", "obadiah haig", "stoker", "gaunt man", "tall man", "black-faced man", "man in a singlet"]
+location = "stokehold"
+description = "Obadiah Haig, the stoker: tall, gaunt, black with coal to the eyes, in a singlet, with a short clay pipe in his teeth."
+presence = "Haig leaned on his shovel by the furnace."
+unknown_topic = '''"Couldn't say," said Haig.'''
+unknown_show = '''Haig looked at it. "No."'''
+
+[[characters.haig.greeting]]
+text = '''"Haig. Stoker. You'll want the fire, I s'pose, and the tube. I'll tell you what I told the Inspector."'''
+
+[[characters.haig.topics.fire]]
+aliases = ["the fire", "fire", "the tube", "tube", "last night", "night", "fire up", "what you told the inspector"]
+text = '''"Sixteen minutes to one by that clock the tube whistles, and a voice says, 'Stoker! The laconicum's cold. Fire up!' So I fire up, hard. Then at one, Pinchbeck whistles and says, 'Haig, damp her down,' and I says, 'You've only just told me fire up,' and he says he never. And he never, neither; it weren't his voice. Young, and a gentleman's, and shouting, like a man as ain't used to a tube. And he says 'Stoker.' Pinchbeck says 'Haig.' Everybody here says 'Haig.'" He sucked his pipe. "Nobody come down here all night, neither. I was alone."'''
+effects = ["clue:haig_call"]
+
+[[characters.haig.shows.cigarettes]]
+text = '''Haig looked at the cigarette ends and swore, without heat. "All right. Dimitri come down for his smoke, twenty to one, like every night; ten minutes, back at ten to. He was stood there by me when the tube went. He heard it same as me. I said I was alone 'cause it's his place if they know, and he's got four kids." He spat into the fire. "That's all it was."'''
+effects = ["clue:haig_admits"]
+
+# ================================================================ Mrs Haig
+
+[characters.mrs_haig]
+name = "Mrs Haig"
+aliases = ["mrs haig", "bessie haig", "laundress", "stout woman", "woman"]
+location = "laundry"
+description = "Mrs Bessie Haig, the laundress: stout, red-armed, and immovable, who had been told by a policeman to sit by a hamper, and would have sat by it till the Day of Judgement."
+presence = "Mrs Haig sat on an upturned tub by the hamper."
+unknown_topic = '''"Not my business, sir," said Mrs Haig.'''
+unknown_show = '''Mrs Haig looked at it. "No."'''
+
+[[characters.mrs_haig.greeting]]
+text = '''"Bessie Haig, sir. Laundry. If it's the hamper you're after, it's the Inspector says, not me."'''
+
+[[characters.mrs_haig.topics.hamper]]
+aliases = ["the hamper", "hamper", "linen", "towels", "the chute", "chute"]
+when = "!open:hamper"
+text = '''"All the night's towels come down that chute into that hamper, sir, and I wash 'em at six, and this morning I'm told I mustn't, and I'm to sit here. Inspector Lanner's orders. You get his word, and you can have the lot."'''
+
+[[characters.mrs_haig.topics.hamper]]
+text = '''"It's open, sir, on the Inspector's word. Help yourself; they're none of 'em sweet."'''

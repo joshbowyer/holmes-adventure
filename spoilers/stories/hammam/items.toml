@@ -1,0 +1,574 @@
+# ================================================================ Jermyn Street
+
+[items.front]
+name = "front"
+aliases = ["striped brick", "brick", "horseshoe arch", "arch", "moorish front", "narrow front"]
+location = "jermyn"
+scenery = true
+description = "A narrow front of red and yellow brick in stripes, with a horseshoe arch over the door in the Moorish taste, wedged between a hatter's and a shirtmaker's as though it had strayed there from Cairo."
+
+[items.street_dome]
+name = "onion dome"
+aliases = ["dome", "little dome", "roof", "steam"]
+location = "jermyn"
+scenery = true
+description = "A little onion dome of copper on the roof, gone green, with steam curling from the vents round its foot into the fog. The furnace below, I learnt, is never let out, winter or summer."
+
+[items.gilt_board]
+name = "gilt board"
+aliases = ["board", "sign", "open day and night"]
+location = "jermyn"
+scenery = true
+description = "THE STAMBOUL BATHS. TURKISH BATHS FOR GENTLEMEN. OPEN DAY AND NIGHT. NIGHT TICKET, WITH COUCH, FIVE SHILLINGS."
+
+[items.street_constable]
+name = "constable"
+aliases = ["policeman", "officer"]
+location = "jermyn"
+scenery = true
+description = "A large constable, stamping his feet. He knew who we were, and touched his helmet."
+
+[items.shoeblack_box]
+name = "shoeblack's box"
+aliases = ["box", "shoeblack", "kerb", "gutter"]
+location = "jermyn"
+scenery = true
+container = true
+description = "A shoeblack's box with its brushes strapped down, chained to the railing to wait for its owner."
+details = [ { when = "loc:coin_street:shoeblack_box", text = "In the gutter behind it, where some gentleman had dropped it last night and the shoeblack had not yet come to find it, lay a shilling." } ]
+
+[items.coin_street]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "shoeblack_box"
+coin = true
+description = "A silver shilling."
+take_text = "I picked the shilling out of the gutter."
+
+# ================================================================ the entrance hall
+
+[items.pay_desk]
+name = "pay desk"
+aliases = ["desk", "grille", "brass grille", "stool", "clerk's stool", "pamphlets"]
+location = "hall"
+scenery = true
+container = true
+description = "A little mahogany pay desk with a brass grille, a ticket roll, and a printed card: BATH, TWO SHILLINGS. NIGHT TICKET, FIVE SHILLINGS. THE BATH AND ITS WORKING, AN ACCOUNT OF THIS ESTABLISHMENT, SIXPENCE. A pile of the sixpenny pamphlets stood by the roll; the pile was down to its last few, and those dusty."
+details = [ { when = "loc:coin_hall:pay_desk", text = "On the floor behind the grille, where the clerk had dropped it, lay a shilling." } ]
+
+[items.coin_hall]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "pay_desk"
+coin = true
+description = "A silver shilling."
+take_text = "I reached through and took the shilling."
+
+[items.office_door]
+name = "money office door"
+aliases = ["sliding window", "window", "money office"]
+location = "hall"
+scenery = true
+description = "A door with a little sliding window in it, lettered in gilt: MONEY OFFICE. VALUABLES MAY BE DEPOSITED. GENTLEMEN ARE REQUESTED TO SHOW THEIR CHECK WHEN WITHDRAWING THEM."
+
+# ================================================================ the money office
+
+[items.pigeon_holes]
+name = "pigeon-holes"
+aliases = ["pigeon holes", "envelopes", "numbered envelopes", "wall"]
+location = "money_office"
+scenery = true
+description = "Rows of pigeon-holes numbered like the couches, 1 to 24, with a stout numbered envelope in each that was in use: 4, 8, 11, 19, and 20. The hole for No. 3 was empty."
+
+[items.clerk_desk]
+name = "clerk's desk"
+aliases = ["desk", "clerk's desk"]
+location = "money_office"
+scenery = true
+container = true
+description = "A plain desk under the sliding window, with the clerk's ledger and his pen. On it lay Sir Hugo's envelope, No. 3, slit open by the police."
+
+[items.envelope]
+name = "envelope No. 3"
+aliases = ["envelope", "no 3 envelope", "sir hugo's envelope", "envelope no 3"]
+location = "money_office"
+scenery = true
+container = true
+description = "A stout envelope with 3 on it and SIR H. QUENNELL in the clerk's hand, slit open by the police and emptied of his watch and money, which Lanner had."
+details = [ { when = "loc:letter:envelope", text = "There was still a folded letter inside it." } ]
+
+[items.letter]
+name = "letter"
+aliases = ["folded letter", "auditors' letter", "auditor's letter", "pilgrim and voce"]
+location = "envelope"
+clue = "letter"
+description = """
+A letter on the paper of a firm of accountants in Moorgate:
+
+"Pilgrim & Voce, Chartered Accountants. 11th December 1889. Private. Dear Sir Hugo, We regret to report that our examination of the books of the Golden Reef Development Company, kept by your secretary Mr C. Strang, discloses a deficiency of six thousand one hundred and forty pounds, the greater part disguised as payments to the Company's agents at Johannesburg which those agents never received. We await your instructions before taking any further step. Your obedient servants, Pilgrim & Voce."
+"""
+
+# ================================================================ the cooling room
+
+[items.cool_dome]
+name = "painted dome"
+aliases = ["dome"]
+location = "cooling"
+scenery = true
+description = "A dome painted deep blue with gold stars, and an Arabic text round its rim that nobody in the building could read."
+
+[items.fountain]
+name = "fountain"
+aliases = ["basin", "marble basin"]
+location = "cooling"
+scenery = true
+description = "A little fountain tinkling into a marble basin, with goldfish in it, to soothe the gentlemen after the heat. It was not soothing anybody this morning."
+
+[items.alcoves]
+name = "alcoves"
+aliases = ["couches", "couch", "curtains", "brass numbers", "numbers", "hooks"]
+location = "cooling"
+scenery = true
+description = "A ring of curtained alcoves, each with a couch, a little table, a hook at the couch's head for the bather's brass check, and its number in brass over the arch: 1 to 12 below, and 13 to 24 in the gallery. On each couch the attendant lays three towels for the night, folded."
+
+[items.gentlemen]
+name = "gentlemen"
+aliases = ["senators", "sheets", "white sheets", "gentlemen of the night", "bathers"]
+location = "cooling"
+scenery = true
+description = "The gentlemen of the night, in their bath sheets, for Lanner had let nobody put on so much as a collar. I could see what Lanner meant by it: in a sheet a man's arms are bare, and a scratch or a bruise shows."
+
+[items.couch3]
+name = "No. 3"
+aliases = ["couch of no 3", "no 3", "couch 3", "number 3", "sir hugo's couch"]
+location = "cooling"
+scenery = true
+description = "Sir Hugo's alcove: his clothes still folded on the couch as he had left them, a gold-topped cane in the corner, and Holmes at the foot of it, looking at nothing."
+
+[items.couch8]
+name = "No. 8"
+aliases = ["couch of no 8", "no 8", "couch 8", "number 8", "curtain of no 8"]
+location = "cooling"
+scenery = true
+container = true
+description = "The alcove of No. 8, its curtain half drawn. Its couch was rumpled, and its towels lay in a heap on the little table."
+details = [ { when = "loc:pamphlet:couch8", text = "On the couch lay a little paper-covered pamphlet." } ]
+
+[items.pamphlet]
+name = "pamphlet"
+aliases = ["paper-covered pamphlet", "the bath and its working", "little pamphlet"]
+location = "couch8"
+clue = "pamphlet"
+description = """
+THE BATH AND ITS WORKING, an account of the Stamboul Baths, Jermyn Street, sixpence; new, and bought last night, for the pay desk's stamp on it was dated the 12th. One page was turned down, at THE HEATING OF THE ROOMS:
+
+"...The furnace in the stokehold heats all the rooms by flues. Each hot room has a ventilator near its roof, opened and shut by a cord from the attendants' passage behind; the Laconicum's stands open, else its heat would soon exceed what the human frame can bear. Should a bather desire a greater heat, the attendant closes the ventilator a little, and calls to the stoker by the speaking-tube to fire up..."
+"""
+
+[items.linen_door]
+name = "iron door"
+aliases = ["little iron door", "linen", "linen chute", "chute"]
+location = "cooling"
+scenery = true
+clue = "chute"
+description = "A little iron door in the wall by the stair, lettered LINEN. Behind it a wooden chute fell steeply into the dark. \"For the soiled towels, sir,\" said Holmes, without turning round, \"down to the laundry in the cellar. The gentlemen are asked to put their own down it, and seldom do.\""
+
+# ================================================================ the gallery
+
+[items.gallery_alcoves]
+name = "alcoves"
+aliases = ["empty alcoves", "couches", "couch", "curtains", "no 23", "rail"]
+location = "gallery"
+scenery = true
+container = true
+description = "The gallery alcoves, numbered 13 to 24, most of them empty, their curtains looped back and their couches made up."
+details = [ { when = "loc:coin_gallery:gallery_alcoves", text = "Under the couch of No. 23, among the fluff, lay a shilling." } ]
+
+[items.coin_gallery]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "gallery_alcoves"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling."
+
+[items.couch19]
+name = "No. 19"
+aliases = ["alcove of no 19", "no 19", "couch 19", "number 19", "hook", "brass hook", "pettifer's couch"]
+location = "gallery"
+scenery = true
+container = true
+description = "Mr Pettifer's alcove: a couch, a little table with a glass on it smelling of brandy, and a brass hook at the couch's head for the check."
+details = [ { when = "loc:check19:couch19", text = "On the hook hung his brass check, on its cord." } ]
+
+[items.check19]
+name = "brass check"
+aliases = ["check", "check no 19", "no 19 check", "check 19", "pettifer's check", "cord"]
+location = "couch19"
+clue = "check19"
+description = "A brass check the size of a florin, stamped STAMBOUL BATHS and 19, on a loop of red cord to go round the wrist. The cord was dry now and stiff, but it had dried out of shape, crinkled, as cord does that has been wet."
+
+[items.couch20]
+name = "No. 20"
+aliases = ["alcove of no 20", "no 20", "couch 20", "number 20", "pryor's couch"]
+location = "gallery"
+scenery = true
+description = "Mr Pryor's alcove, next to Mr Pettifer's: a couch neatly made, a pair of worn boots under it, and a tin trunk with a planter's name painted on it, which a man does not bring to a bath for one night."
+
+# ================================================================ the coffee divan
+
+[items.coffee_bar]
+name = "coffee bar"
+aliases = ["bar", "copper urn", "urn", "cups"]
+location = "divan"
+scenery = true
+container = true
+description = "A little bar with a great copper urn for the coffee, which is made in the Turkish way, thick and sweet, and rows of tiny cups in brass holders."
+details = [ { when = "loc:coin_divan:coffee_bar", text = "In a saucer on the bar, a gentleman's tip had been left and forgotten: a shilling." } ]
+
+[items.coin_divan]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "coffee_bar"
+coin = true
+description = "A silver shilling."
+take_text = "I took the shilling, and gave the boy a penny of my own for it, which he thought a poor bargain."
+
+[items.newspapers]
+name = "newspapers"
+aliases = ["papers", "morning papers", "file", "rack", "the times", "times"]
+location = "divan"
+scenery = true
+clue = "newspaper"
+description = """
+The file of the Times, kept for the gentlemen. Somebody had left it open at a fortnight-old paragraph in the issue of the 29th of November, and the page was creased as if a hand had smoothed it many times:
+
+"THE GOLDEN REEF COMPANY. An inquest was held at Hampstead yesterday on Mr Charles Ardagh, aged 61, who was found shot in his study on the 26th. His son, Mr Julian Ardagh, lately returned from the Transvaal, stated that the whole of his father's fortune had been invested in the Golden Reef Development Company, of which Sir Hugo Quennell is chairman, whose shares have lately fallen to nothing; and that the Company's mine, which he had himself visited, had been 'salted' to deceive the investors. The Coroner said he could not allow such statements to be made in his court. Verdict, suicide while of unsound mind."
+"""
+
+[items.brass_tables]
+name = "brass tables"
+aliases = ["tables", "little brass tables", "carpets", "cushions"]
+location = "divan"
+scenery = true
+description = "Little round brass tables, engraved all over, among cushions on the carpets. On one of them stood a cup of coffee long cold."
+
+# ================================================================ the lobby
+
+[items.lobby_desk]
+name = "high desk"
+aliases = ["desk", "attendant's desk", "post"]
+location = "lobby"
+scenery = true
+description = "A high, sloping desk like a clerk's, where the night attendant stands to watch the door into the hot rooms. The slate hung beside it, and the book lay open on it."
+
+[items.slate]
+name = "slate"
+aliases = ["hot-room slate", "chalk"]
+location = "lobby"
+scenery = true
+clue = "slate"
+description = """
+A school slate, hung by the desk, ruled in chalk into columns. Pinchbeck chalks every check that goes in at the glazed door, and the time, and the time it comes out; it had not been wiped since the night:
+
+| CHECK    IN      OUT
+|  19     10:10   10:50
+|   6     10:40   11:20
+|  20     11:00   11:40
+|   8     11:30   12:10
+|   3     12:00
+|   4     12:00   12:20
+|  11     12:30    1:05
+|  19     12:35   12:58
+"""
+
+[items.temp_book]
+name = "book"
+aliases = ["temperature book", "temperatures", "open book", "thermometer book"]
+location = "lobby"
+scenery = true
+clue = "temps"
+description = """
+The temperature book, in which the attendant writes up each room's thermometer every half hour, reading it through the glass of its door. Thursday night's page, in degrees of Fahrenheit:
+
+|  TIME    WARM ROOM   HOT ROOM   LACONICUM
+|  11:00      118         162         204
+|  11:30      120         165         208
+|  12:00      119         164         206
+|  12:30      120         166         210
+|   1:00      124         172         236
+|   1:30      112         150         190
+
+By the 1:00 reading of the laconicum someone had written, and underlined twice: Called down to damp.
+"""
+
+[items.patten_rack]
+name = "rack of pattens"
+aliases = ["rack", "pattens", "patten rack", "wooden pattens", "clogs"]
+location = "lobby"
+scenery = true
+container = true
+description = "A rack of pattens, the wooden clogs gentlemen wear in the hot rooms because the marble floors would burn their feet: a flat wooden sole on two cross-bars, the heel-bar shod with a strip of brass, and a leather strap over the instep. They stood in three rows, SMALL, MIDDLING, and LARGE, every pair together."
+details = [ { when = "loc:patten:patten_rack", text = "In the LARGE row, one patten of a pair stood a little askew, with a dark line along its heel-bar." } ]
+
+[items.patten]
+name = "large patten"
+aliases = ["patten", "clog", "askew patten", "heel-bar", "heel bar"]
+location = "patten_rack"
+clue = "patten"
+description = "A large patten. The brass strip on its heel-bar had a squared edge, an inch and a half long where it showed beyond the wood, and the wood behind it was split along the grain. Something had been wiped off it, but not out of the split: in the crack there was dried blood, and two short grey hairs."
+
+[items.glazed_door]
+name = "glazed door"
+aliases = ["door", "heavy door"]
+location = "lobby"
+scenery = true
+description = "A heavy door of frosted glass with a brass handle, warm to the touch. Nobody passes it without the attendant seeing his check."
+
+# ================================================================ the warm room and the plunge
+
+[items.warm_benches]
+name = "marble benches"
+aliases = ["benches", "bench", "floor", "white marble"]
+location = "tepidarium"
+scenery = true
+container = true
+description = "Long marble benches round the walls, warm as a hearthstone, where gentlemen sit to begin their sweat."
+details = [ { when = "loc:coin_warm:warm_benches", text = "In the angle of a bench and the wall lay a shilling." } ]
+
+[items.coin_warm]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "warm_benches"
+coin = true
+description = "A silver shilling, warm."
+take_text = "I took the shilling. It was warm as toast."
+
+[items.tank]
+name = "tank"
+aliases = ["water", "plunge", "cold water", "brass steps", "steps", "brass rail", "tiles"]
+location = "plunge"
+scenery = true
+container = true
+description = "Six feet of clear, cold water over white tiles, with brass steps down into it. A gentleman fresh from the hot rooms goes down them and comes up again gasping, and is the better for it, I am told."
+details = [ { when = "loc:coin_plunge:tank", text = "On the bottom step, under a foot of water, lay a shilling." } ]
+
+[items.coin_plunge]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "tank"
+coin = true
+description = "A silver shilling, wet."
+take_text = "I rolled up my sleeve and fished the shilling off the step. The water was as cold as charity."
+
+# ================================================================ the hot room and the laconicum
+
+[items.hot_benches]
+name = "marble benches"
+aliases = ["benches", "bench", "seats", "slatted seats", "wooden slatted seats"]
+location = "calidarium"
+scenery = true
+description = "Marble benches with wooden slatted seats laid on them, for the marble here would blister a man. From the bench nearest the shampooing room a man could see the laconicum's door and the doorway both."
+
+[items.star_glasses]
+name = "star-shaped glasses"
+aliases = ["glasses", "dome", "stars", "star glasses"]
+location = "calidarium"
+scenery = true
+description = "Little star-shaped lights of thick glass set in the dome, letting down a dim, greenish daylight through the steam."
+
+[items.lac_door]
+name = "laconicum door"
+aliases = ["small door", "heavy door", "glass panel", "panel"]
+location = "calidarium"
+scenery = true
+description = "A small, heavy door, with a panel of thick glass at the height of a man's eyes. Through it I could see a thermometer on the far wall of the laconicum, and the end of the marble slab; not the whole of the slab."
+
+[items.slab]
+name = "marble slab"
+aliases = ["slab", "edge"]
+location = "laconicum"
+scenery = true
+clue = "slab"
+description = "A long slab of white marble along the wall, to lie on. Its front edge was rounded off smooth, a full round like the edge of a step, so that a man who lay on it should not cut his legs; I ran my hand along it end to end and found no corner and no arris anywhere. There was no mark on it at all."
+
+[items.vent]
+name = "vent"
+aliases = ["ventilator", "vent flap", "flap"]
+location = "laconicum"
+scenery = true
+clue = "vent_inside"
+description = "A brass flap high in the wall over the slab, hinged to swing open on to a flue, worked by a cord that ran away through the wall. It was shut tight."
+
+[items.lac_panel]
+name = "glass panel"
+aliases = ["panel", "thermometer", "door"]
+location = "laconicum"
+scenery = true
+description = "The panel in the door, through which the attendant reads the thermometer on the wall here. From inside I saw that a man looking in through it would see the foot of the slab, and the feet of a man lying on it, and little more."
+
+# ================================================================ the shampooing room
+
+[items.shampoo_slabs]
+name = "marble slabs"
+aliases = ["slabs", "slab", "long slabs"]
+location = "shampoo"
+scenery = true
+description = "Two long slabs of grey marble, wet and soapy, where the bather lies to be shampooed."
+
+[items.taps]
+name = "taps and basins"
+aliases = ["taps", "basins", "brass taps"]
+location = "shampoo"
+scenery = true
+description = "Brass taps of hot and cold, and marble basins under them, and a brass bowl of soap in the shape of a lotus."
+
+[items.staff_door]
+name = "staff door"
+aliases = ["plain door", "door"]
+location = "shampoo"
+scenery = true
+description = "A plain painted door in the marble, with no handle on this side but a brass push-plate, lettered STAFF. It swung both ways."
+
+# ================================================================ the attendants' passage
+
+[items.cords]
+name = "vent cords"
+aliases = ["cords", "cord", "cleats", "brass cleats", "labels", "brass labels", "laconicum cord", "laconicum vent"]
+location = "passage"
+scenery = true
+clue = "vent_cord"
+description = "A row of brass cleats, each with its cord running up into the wall and a brass label: WARM ROOM, HOT ROOM, SHAMPOOING ROOM, LACONICUM. Each cord hung slack, its vent open, except the last. The LACONICUM cord had been hauled down taut, so that its vent was shut tight, and made fast round its cleat with half a dozen turns and a hitch."
+
+[items.speaking_tube]
+name = "speaking tube"
+aliases = ["tube", "whistle", "mouthpiece"]
+location = "passage"
+scenery = true
+clue = "tube"
+description = "A speaking tube coming up through the floor from the stokehold below, with a whistle in its mouth. A brass plate on it: STOKEHOLD. BLOW, THEN SPEAK."
+
+[items.passage_stair]
+name = "stair"
+aliases = ["stairs", "stair head", "gas jet", "jet", "whitewash"]
+location = "passage"
+scenery = true
+description = "A steep wooden stair going down into the red glow of the stokehold."
+
+# ================================================================ the stokehold
+
+[items.furnace]
+name = "furnace"
+aliases = ["iron furnace", "great iron furnace", "furnace doors", "hearth", "hearth plate"]
+location = "stokehold"
+scenery = true
+container = true
+description = "A great iron furnace, banked down, glowing red through the cracks of its doors, with an iron hearth plate before it, swept clean every hour."
+details = [ { when = "loc:cigarettes:furnace", text = "At the edge of the hearth plate, where the broom had not quite reached, lay two cigarette ends." } ]
+
+[items.cigarettes]
+name = "cigarette ends"
+aliases = ["cigarette ends", "cigarette end", "cigarettes", "ends", "stubs", "two cigarette ends"]
+location = "furnace"
+clue = "cigarettes"
+description = "Two ends of Turkish cigarettes, gold-tipped, of the expensive kind a bath shampooer gets given by the gentlemen; not a stoker's smoke, who sat by with a clay pipe."
+
+[items.coal]
+name = "coal"
+aliases = ["heap of coal", "heap", "shovel"]
+location = "stokehold"
+scenery = true
+container = true
+description = "A heap of good Welsh steam coal, against the wall."
+details = [ { when = "loc:coin_stoke:coal", text = "At the foot of the heap, black as the coal and only to be told from it by its shape, lay a shilling." } ]
+
+[items.coin_stoke]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "coal"
+coin = true
+description = "A shilling, black with coal dust."
+take_text = "I took the shilling and wiped it."
+
+[items.damper]
+name = "damper wheel"
+aliases = ["damper", "wheel", "iron damper wheel", "flue"]
+location = "stokehold"
+scenery = true
+description = "An iron wheel on the flue that damps the furnace down or opens it up. A painted pointer showed it at BANKED."
+
+[items.stoke_clock]
+name = "clock"
+aliases = ["wall clock"]
+location = "stokehold"
+scenery = true
+description = "A plain round clock on the brick, keeping good time by my watch."
+
+[items.tube_mouth]
+name = "mouth of the speaking tube"
+aliases = ["speaking tube", "tube", "mouth"]
+location = "stokehold"
+scenery = true
+description = "The lower end of the speaking tube, hanging by the clock on a hook. When anyone blows the whistle above, it shrieks down here like a kettle."
+
+# ================================================================ the laundry
+
+[items.coppers]
+name = "coppers and tubs"
+aliases = ["coppers", "tubs", "upturned tub", "tub"]
+location = "laundry"
+scenery = true
+description = "Great brick-set coppers for boiling the linen, and wooden tubs for rinsing, all cold this morning by the Inspector's order."
+
+[items.mangle]
+name = "mangle"
+aliases = ["great mangle", "rollers"]
+location = "laundry"
+scenery = true
+container = true
+description = "A great mangle with wooden rollers a yard long and a wheel like a ship's."
+details = [ { when = "loc:coin_laundry:mangle", text = "Caught between the foot of the mangle and the floor lay a shilling, washed out of some gentleman's linen." } ]
+
+[items.coin_laundry]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "mangle"
+coin = true
+description = "A silver shilling, very clean."
+take_text = "I took the shilling."
+
+[items.drying_rack]
+name = "drying rack"
+aliases = ["rack", "towels", "clean towels"]
+location = "laundry"
+scenery = true
+description = "A wooden rack hauled up to the ceiling on a rope, hung with yesterday's towels, clean and dry."
+
+[items.laundry_chute]
+name = "chute"
+aliases = ["wooden chute", "mouth of the chute"]
+location = "laundry"
+scenery = true
+description = "The foot of the linen chute from the cooling room, a wooden trunk coming out of the ceiling and ending over the hamper, so that whatever is put down it above falls in here."
+
+[items.hamper]
+name = "hamper"
+aliases = ["wicker hamper", "big hamper", "big wicker hamper", "linen", "soiled linen"]
+location = "laundry"
+scenery = true
+container = true
+openable = true
+open_text = "Mrs Haig lifted the lid."
+description = "A big wicker hamper for the soiled linen, under the mouth of the chute."
+details = [
+  { when = "!open:hamper", text = "Its lid was strapped down, and Mrs Haig sat beside it." },
+  { when = ["open:hamper", "loc:towel:hamper"], text = "In it lay the night's soiled towels, a damp heap of them; and at the top, where it had fallen last, one towel was smeared brown." },
+  { when = ["open:hamper", "!loc:towel:hamper"], text = "In it lay the night's soiled towels, a damp heap of them." },
+]
+
+[items.towel]
+name = "smeared towel"
+aliases = ["towel", "brown towel", "smeared towel", "bloody towel"]
+location = "hamper"
+clue = "towel"
+description = "A bath towel, like every other towel in the building and unmarked. It was smeared with blood, gone brown, in long straight wipes, as though the edge of something had been wiped clean on it again and again; and caught in one wipe were two short grey hairs."

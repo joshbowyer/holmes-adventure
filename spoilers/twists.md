@@ -25,6 +25,7 @@ turns it. Never tell the user which cases these are. Space them irregularly.
 | cabyard | no | Tapsell (reported by Brayne, licence hearing Friday) in the field from the start and guilty; doubt from three cabs whose figures are wrong for small sins (Mudd's sweetheart, Pinnock asleep, Hemsworth gambling); proof by the register arithmetic, tyre ruts, cuff-link, potman |
 | bullion | no | Lowe (a stranger who moved compartments at Chippenham) in the field from the start and guilty; doubt from the guard, the messenger, the Major next door, and Ferrier, who claims the compartment next to the van; two people lie to protect an engaged girl |
 | poison | **YES** | Laura (bought Battle's, signed the poison book, inherits, gave the last dose, has an admirer) obvious; Theodora, the devoted sister and nurse with a weak heart, did it; lynchpin = her own strychnine tabloids in the prescription book, sixty missing = three grains = the analyst's excess at six ounces |
+| hammam | no | Ardagh (first visit, asked for Sir Hugo's couch, father ruined) in the field from the start and guilty; doubt from identity: the slate clears him because he wore the sleeping Pettifer's check No. 19; others with motives and holes (Mullock, Kallergis, Strang, Pryor) |
 
 For later cases, decide when writing the bible and record it here and in the bible.
 Sketch for a twist case: the suspect the evidence points at has motive, means, a broken
