@@ -145,6 +145,12 @@ must never learn it outside the game.
   sixpences for the Medium, the Crystal Palace and the Chess Column; shillings for the
   Bell-Board, the Wax Cylinder, the Sun Prints and the Panorama. Secret cheat word `persianslipper` (typed alone, spaces/case ignored) grants one
   coin of the current case's coinage, free of time; not listed in HELP (user, 2026-11-26).
+- **When working something out is the puzzle, make the answer the key** (user,
+  2026-11-29, on the Poison Book: "the math was pointless, the game just gives me the
+  answers once I've read the books"). Gate on TELL <person> <answer>: a character's
+  `tells` table {key: [variants with aliases, when, text, effects]} matched exactly (no
+  partial words), a wrong answer gets `unknown_tell` and costs nothing. Unlock text may
+  then recount the working, since the player supplied it; it must not before.
 - **Gate near-conclusive evidence** (user, 2026-11-28: the Margaret Ainsley's coat,
   findable early, settled the case at once and the rest was "going through the required
   motions"). Anything that all but names the culprit must be reachable only late (behind

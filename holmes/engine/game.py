@@ -27,7 +27,8 @@ HELP = """\
 | Handling:       TAKE, DROP, OPEN, CLOSE, USE <thing> [ON <thing>],
 |                 INVENTORY (I), WAIT (Z), STATUS (time, light...)
 | People:         TALK TO <person>, ASK <person> ABOUT <subject>,
-|                 SHOW <thing> TO <person>
+|                 SHOW <thing> TO <person>,
+|                 TELL <person> <what you have worked out>
 | Thinking:       NOTEBOOK (your clues), HINT (costs a {coin}),
 |                 ACCUSE (when you are ready to name the truth)
 | Other:          SAVE, QUIT (back to the menu; progress is kept),
@@ -666,6 +667,40 @@ class Game:
         key = self._topic_key(ch, topic)
         if key is None or not self.run_first(ch["topics"][key], f"topic:{tid}:{key}"):
             self.fail(ch.get("unknown_topic") or f"{ch['name']} has nothing to say on that head.")
+
+    def do_tell(self, cmd: Command) -> None:
+        """TELL <person> <answer>: state a figure, a name or a finding to someone whose
+        `tells` table expects it. Only a right answer does anything; a wrong one is
+        turned away without saying why, and costs no turn."""
+        if cmd.prep == "about" and cmd.obj:
+            who, said = cmd.obj, cmd.obj2 or ""
+        else:
+            who, said = "", " ".join(x for x in (cmd.obj, cmd.obj2) if x)
+            words = said.split()
+            for i in range(len(words), 0, -1):
+                if len(self.match(" ".join(words[:i]), self._people_here())) == 1:
+                    who, said = " ".join(words[:i]), " ".join(words[i:])
+                    break
+        said = " ".join(w for w in said.split() if w not in ("that", "it", "was", "is", "him", "her", "them"))
+        if not said:
+            self.fail("Tell them what? (For example: TELL THE INSPECTOR THREE GRAINS.)", "system")
+            return
+        tid = self._person(who, "tell")
+        if tid is None:
+            return
+        ch = self.story.characters[tid]
+        tells = ch.get("tells", {})
+        said = " ".join(re.sub(r"[^\w\s'-]", " ", said.lower()).split())
+        key = None
+        for k, variants in tells.items():
+            names = [k.replace("_", " ")] + [a.lower() for v in as_list(variants)
+                                             for a in v.get("aliases", [])]
+            if said in [" ".join(re.sub(r"[^\w\s'-]", " ", n).split()) for n in names]:
+                key = k                      # a stated answer must match exactly: no guessing
+                break
+        if key is None or not self.run_first(tells[key], f"tell:{tid}:{key}"):
+            self.fail(ch.get("unknown_tell") or
+                      f"{ch['name']} heard me out, and was not persuaded.")
 
     PERSON_WORDS = {"i", "me", "my", "mine", "myself", "you", "your", "yours", "yourself",
                     "he", "him", "his", "himself", "she", "her", "hers", "herself",

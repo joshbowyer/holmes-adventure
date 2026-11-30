@@ -16,7 +16,7 @@ It was a wet Tuesday in November 1884 when Inspector Forrester called at Baker S
 
 "A plain case, a poison book, and a doctor who is not satisfied," said Holmes, reaching for his coat. "Come, Watson. I shall want my test-tubes."
 """
-intro_note = "[The case lies in Upper Street, Islington: the chemist's shop, the doctor's surgery, and Mr Wylde's house in Compton Terrace. Everything in this case comes down to quantities: grains, ounces and doses; the notebook keeps every figure you find. Sixpences found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[The case lies in Upper Street, Islington: the chemist's shop, the doctor's surgery, and Mr Wylde's house in Compton Terrace. Everything in this case comes down to quantities: grains, ounces and doses; the notebook keeps every figure you find. When you have worked something out, TELL <person> <answer> states it. Sixpences found while exploring buy hints from Holmes with HINT.]"
 
 # ================================================================ clues
 
@@ -298,7 +298,7 @@ when = ["clue:holmes_test", "clue:packets", "clue:bait", "clue:prescriptions", "
 done = "flag:search_ok"
 texts = [
   "\"Do the sum, Watson: how much was put into that bottle, and when, and what in this house held exactly that much. Then take it to Forrester.\"",
-  "\"In the hall, SHOW THE MEDICINE BOTTLE TO FORRESTER (or ASK HIM ABOUT THE LADIES' ROOMS).\"",
+  "\"Work out how much strychnine went into the bottle, and in the hall TELL FORRESTER the figure: TELL FORRESTER THREE GRAINS.\"",
 ]
 
 [[hints]]
@@ -516,7 +516,7 @@ walkthrough = [
   "e", "examine dressing-table", "take bundle of letters", "examine bundle of letters", "w", "down",
   "n", "show bundle of letters to lavery", "s",
   "s", "e", "show medicine bottle to pocock", "w", "examine prescription book", "e", "n",
-  "w", "show medicine bottle to forrester",
+  "w", "ask forrester about the ladies' rooms", "tell forrester three grains",
   "up", "w", "examine workbasket", "take glass tube", "examine glass tube",
   "hint", "y", "hint", "y",
   "accuse", "miss wylde", "heart tabloids", "between the eleven", "three grains", "sixty", "thirty years", "cellar", "y",

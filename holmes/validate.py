@@ -121,6 +121,8 @@ def validate(data: dict) -> list[str]:
         events(f"character {cid}.greeting", ch.get("greeting"))
         for key, vs in ch.get("topics", {}).items():
             events(f"character {cid} topic {key}", vs)
+        for key, vs in ch.get("tells", {}).items():
+            events(f"character {cid} tell {key}", vs)
         for key, vs in ch.get("shows", {}).items():
             if key not in items:
                 errs.append(f"character {cid}: show for unknown item {key!r}")

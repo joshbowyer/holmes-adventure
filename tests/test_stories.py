@@ -362,6 +362,22 @@ class StoryTests(unittest.TestCase):
         g.handle("ask tidcombe about what tidcombe found")
         self.assertIn("fireman_story", g.state.clues)
 
+    def test_tell_needs_the_exact_answer(self):
+        from holmes.engine.story import Story
+        from holmes.engine.text import ScriptedConsole
+        d = [d for d in build.source_dirs() if d.name == "poison"][0]
+        data = build.load_source(d)
+        g = Game(Story({k: v for k, v in data.items() if k != "test"}), ScriptedConsole([]),
+                 autosave=False)
+        g.state.room = "hall"
+        g.state.clues += ["holmes_test", "packets", "bait", "prescriptions", "chart"]
+        for wrong in ("tell forrester grains", "tell forrester two grains"):
+            g.handle(wrong)
+            self.assertTrue(g.failed)
+            self.assertNotIn("search_ok", g.state.flags)
+        g.handle("tell forrester it was 3 grains")
+        self.assertIn("search_ok", g.state.flags)
+
     def test_sources_exist(self):
         self.assertTrue(build.source_dirs(), "no story sources found")
 

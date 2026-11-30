@@ -30,6 +30,7 @@ BUILTIN_VERBS = {
     "inventory": ["inventory", "inv", "i"],
     "go": ["go", "walk", "run", "enter", "head", "move"],
     "ask": ["ask", "question", "query"],
+    "tell": ["tell", "inform"],
     "talk": ["talk", "speak", "greet", "chat"],
     "show": ["show", "give", "offer", "hand", "present"],
     "use": ["use", "apply"],
