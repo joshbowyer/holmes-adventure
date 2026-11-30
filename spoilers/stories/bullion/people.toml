@@ -140,7 +140,7 @@ text = '''"No. 1, my wife and I, from Paddington to Bath, the whole way, nobody 
 effects = ["clue:sefton_story"]
 
 [[characters.sefton.shows.cigar_end]]
-text = '''The Colonel took the cigar end and turned it over with the air of a judge. "A Havana. Decent leaf. Not mine, sir: I smoke Henry Clays, and I cut the end with a cutter, like a Christian. This fellow bit his off and spat it out. And smoked it down to the band and took the band off, which a gentleman doesn't, if he's sitting where anyone can see him." He handed it back. "Not mine, and not in No. 1."'''
+text = '''The Colonel took the cigar end and turned it over with the air of a judge. "A Havana, and decent leaf. Not one of mine, though, sir: mine are Henry Clays, Havanas too, and I cut the end with a cutter, like a Christian. This fellow bit his off and spat it out. And smoked it down to the band and took the band off, which a gentleman doesn't, if he's sitting where anyone can see him." He handed it back. "Not mine, and not in No. 1."'''
 effects = ["clue:sefton_cigar"]
 
 [[characters.sefton.shows.cigar_band]]
