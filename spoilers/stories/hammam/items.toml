@@ -485,7 +485,7 @@ name = "cigarette ends"
 aliases = ["cigarette ends", "cigarette end", "cigarettes", "ends", "stubs", "two cigarette ends"]
 location = "furnace"
 clue = "cigarettes"
-description = "Two ends of Turkish cigarettes, gold-tipped, of the expensive kind a bath shampooer gets given by the gentlemen; not a stoker's smoke, who sat by with a clay pipe."
+description = "Two ends of Turkish cigarettes, gold-tipped, of a dear kind, each smoked down to the gold."
 
 [items.coal]
 name = "coal"

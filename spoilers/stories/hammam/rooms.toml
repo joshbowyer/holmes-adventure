@@ -136,7 +136,7 @@ down = { to = "stokehold", aliases = ["stair", "stairs", "stokehold"] }
 name = "The Stokehold"
 aliases = ["stokehold", "furnace room", "cellar"]
 description = """
-A brick cellar under the hot rooms, as hot as a ship's stokehold and very like one, with the great iron furnace that heats the whole bath glowing behind its doors, a heap of coal, and an iron damper wheel on the flue. A clock hung on the wall, and the mouth of the speaking tube hung beside it. A tall, gaunt, black-faced man in a singlet leaned on his shovel. A door led east to the laundry, and the stair went up.
+A brick cellar under the hot rooms, as hot as a ship's stokehold and very like one, with the great iron furnace that heats the whole bath glowing behind its doors, a heap of coal, and an iron damper wheel on the flue. A clock hung on the wall, and the mouth of the speaking tube hung beside it. A tall, gaunt, black-faced man in a singlet leaned on his shovel, with a short clay pipe in his teeth. A door led east to the laundry, and the stair went up.
 """
 [rooms.stokehold.exits]
 up = { to = "passage", aliases = ["stair", "stairs", "passage"] }

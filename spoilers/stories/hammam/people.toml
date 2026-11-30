@@ -303,7 +303,7 @@ effects = ["clue:kallergis_story"]
 
 [[characters.kallergis.topics.struck]]
 aliases = ["the gentleman who struck me", "struck", "struck you", "sir hugo", "hugo", "blow"]
-text = '''He touched his cheek. "I shampoo his head; I pull his hair, a little, it happens. He strikes me with his open hand, here, and says he will have me sent away in the morning. Twelve years. I have a wife and four children in Soho." He shrugged his great shoulders. "But I do not kill old men for a slap, sir."'''
+text = '''He touched his cheek. "I shampoo his head; I pull his hair, a little, it happens. He strikes me with his open hand, here, and says he will have me sent away in the morning. Twelve years. I have a wife and four children in Soho." He shrugged his great shoulders. "He is the only one. Most of the gentlemen are kind to me; they give me something for the job, a few cigarettes, a good cigar sometimes, at Christmas a sovereign. Not Sir Hugo. But I do not kill old men for a slap, sir."'''
 effects = ["clue:kallergis_struck"]
 
 [[characters.kallergis.topics.door]]
