@@ -172,10 +172,10 @@ unknown_topic = '''"Couldn't say, sir," said the sergeant.'''
 unknown_show = '''The sergeant looked at it and shook his head. "No, sir."'''
 
 [[characters.threlfall.greeting]]
-text = '''"Morning, sir. Sergeant Threlfall, Mint police. You'll want the search of the men at the gate, sir, and the press room, which I searched myself last night. The books are on the desk there, all in order; my own comings and goings are in them, same as any man's. Mr Holmes has had a look already."'''
+text = '''"Morning, sir. Sergeant Threlfall, Mint police. You'll want to hear about the men, sir, and how we searched every man of them at the gate last night; and about the press room, which I searched myself after. The books are on the desk there, all in order; my own comings and goings are in them, same as any man's. Mr Holmes has had a look already."'''
 
 [[characters.threlfall.topics.men]]
-aliases = ["the search of the men at the gate", "search of the men", "the men", "men", "the gate", "gate", "gedge", "the setter"]
+aliases = ["the search of the men at the gate", "search of the men", "the men", "men", "the men at the gate", "men at the gate", "the search at the gate", "search at the gate", "searched at the gate", "every man", "the gate", "gate", "gedge", "the setter"]
 text = '''"Sixty-eight men out between a quarter to six and five past, sir, and every one of 'em searched, by me and Pym, as they are every night: pockets, boots, cap, lining, and the small of the back. Gedge come out at five to six, and I searched him myself, and he'd nothing on him but his key on its chain and fourpence. A die's not a thing you can hide on a man, sir. It's the size of a pot of jam."'''
 effects = ["clue:threlfall_story"]
 
@@ -211,7 +211,7 @@ unknown_topic = '''"I couldn't say, sir," said Pym.'''
 unknown_show = '''Pym looked at it. "No, sir."'''
 
 [[characters.pym.greeting]]
-text = '''"Morning, sir. You'll be with Mr Holmes. You'll want the men going out last night, I expect, and last night's search; I had the melting house. The sergeant will tell you the same. And the gate book's in the lodge, sir, if you want the comings and goings, and the callers."'''
+text = '''"Morning, sir. You'll be with Mr Holmes. You'll want to hear about the men going out last night, I expect, and last night's search; I had the melting house. The sergeant will tell you the same. And the gate book's in the lodge, sir, if you want the comings and goings, and the callers."'''
 
 [[characters.pym.topics.men]]
 aliases = ["the men going out last night", "men going out", "the men", "men", "last night", "going out"]
