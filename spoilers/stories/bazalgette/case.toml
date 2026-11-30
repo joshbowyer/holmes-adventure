@@ -435,10 +435,10 @@ options = [
 id = "how"
 prompt = "How did his body come to the outfall chamber?"
 options = [
-  { id = "fell", label = "He fell into the stream in the dark and was carried down" },
-  { id = "two", label = "He was carried down by Dunn's two o'clock flush", when = "clue:flush_log|clue:dunn_night|clue:mott_flood" },
-  { id = "early", label = "He was carried down by a flush let go without warning at about a quarter past twelve", when = "clue:flush_log|clue:dunn_night|clue:mott_flood" },
-  { id = "carried", label = "He was carried there by hand and left" },
+  { id = "fell", label = "He slipped from the benching in the dark and was carried down on the stream" },
+  { id = "two", label = "He was carried down by Dunn's flush at two o'clock, with the whistle blown", when = "clue:flush_log|clue:dunn_night|clue:mott_flood" },
+  { id = "early", label = "He was carried down by a silent flush at about a quarter past twelve", when = "clue:flush_log|clue:dunn_night|clue:mott_flood" },
+  { id = "carried", label = "He was carried there by hand through the sewers and left in the chamber" },
 ]
 
 [[final.questions]]
@@ -446,9 +446,9 @@ id = "stayed"
 prompt = "Why was he not carried out into the river?"
 options = [
   { id = "wind", label = "The east wind held the tide up, so the flaps were shut", when = "clue:flaps|clue:pellow_tide" },
-  { id = "weir", label = "He caught on the weir and only slid down later", when = "clue:weir" },
-  { id = "heavy", label = "The flaps are too heavy for any flush to open", when = "clue:flaps|clue:pellow_tide" },
-  { id = "wedged", label = "Someone had wedged the flaps shut" },
+  { id = "weir", label = "He caught on the storm weir and only slid down into the chamber later", when = "clue:weir" },
+  { id = "heavy", label = "The flaps are too heavy for any flush in dry weather to open them", when = "clue:flaps|clue:pellow_tide" },
+  { id = "wedged", label = "Someone had wedged the tidal flaps shut beforehand to keep him there" },
 ]
 
 [[final.questions]]
@@ -456,9 +456,9 @@ id = "why"
 prompt = "Why was he killed?"
 options = [
   { id = "sham", label = "To stop him reporting that the relining was a sham", when = "clue:sham_wall|clue:notebook_entry" },
-  { id = "robbery", label = "For his watch", when = "clue:watch_chain|met:mott" },
-  { id = "tosher", label = "Because he caught a tosher at work", when = "met:mott" },
-  { id = "none", label = "He was not killed" },
+  { id = "robbery", label = "For the gold watch he wore, taken off him in the dark", when = "clue:watch_chain|met:mott" },
+  { id = "tosher", label = "Because he came upon a tosher working the Fleet where none should be", when = "met:mott" },
+  { id = "none", label = "He was not killed: he fell and drowned by misadventure" },
 ]
 
 [final.solution]
@@ -610,5 +610,5 @@ walkthrough = [
   "accuse", "ruddock", "quarter past twelve", "wind", "sham", "y",
 ]
 wrong_path = [
-  "w", "examine body", "accuse", "nobody", "fell", "wedged", "not killed", "y", "",
+  "w", "examine body", "accuse", "nobody", "slipped", "wedged", "not killed", "y", "",
 ]

@@ -312,20 +312,20 @@ options = [
 id = "hand"
 prompt = "How was the murderer's hand free in an unbroken circle?"
 options = [
-  { id = "unbroken", label = "It was not: no hand in the circle was free" },
+  { id = "unbroken", label = "It was not: every sitter held both neighbours' hands from first to last, as all swear" },
   { id = "substitution", label = "He freed it by the substitution trick, letting his two neighbours touch one hand of his" },
-  { id = "confederate", label = "Madame's own right hand was free for her tricks, so the man who swore he held it held nothing", when = "clue:reaching_rod|clue:hands" },
-  { id = "outside", label = "The circle let go in the dark, and someone came from outside it" },
+  { id = "confederate", label = "Madame's right hand was free for her tricks, so the man who swore he held it held nothing", when = "clue:reaching_rod|clue:hands" },
+  { id = "outside", label = "The circle let go in the dark, and someone came in from outside it through the cabinet curtain" },
 ]
 
 [[final.questions]]
 id = "weapon"
 prompt = "What was the weapon, and where did it go?"
 options = [
-  { id = "carried", label = "A thin blade, carried away on the murderer's person" },
+  { id = "carried", label = "A thin blade, carried out on the murderer's person before the police came" },
   { id = "hatpin", label = "Miss Brayfield's hatpin, pushed up into the underside of the table", when = "clue:hatpin" },
   { id = "rod", label = "The point of Madame's own telescopic rod, hidden in her skirt", when = "clue:reaching_rod" },
-  { id = "trumpet", label = "A blade hidden inside the trumpet", when = "clue:trumpet" },
+  { id = "trumpet", label = "A thin blade hidden inside the luminous trumpet, which she dropped", when = "clue:trumpet" },
 ]
 
 [[final.questions]]
@@ -334,8 +334,8 @@ prompt = "Why was she killed?"
 options = [
   { id = "fraud", label = "In rage at being cheated by a false medium" },
   { id = "theft", label = "Because she meant to prosecute him for robbing her", when = "clue:quarrel|clue:solicitor_letter" },
-  { id = "marriage", label = "To stop her marrying Sir Walter", when = "clue:engagement|met:cecily" },
-  { id = "libel", label = "To stop her action for libel", when = "clue:libel" },
+  { id = "marriage", label = "To stop her marrying Sir Walter Brayfield in January", when = "clue:engagement|met:cecily" },
+  { id = "libel", label = "To stop her action for libel before it came to court", when = "clue:libel" },
 ]
 
 [final.solution]

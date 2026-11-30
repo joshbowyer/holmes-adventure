@@ -239,7 +239,46 @@ def undealt_times(data):
     return out
 
 
+HAS_TIME = re.compile(r"\b\d{1,2}:\d\d\b")
+
+
+def standout_answers(data: dict) -> list[str]:
+    """The right answer must not give itself away by its look (user, 2026-11-30: the
+    right one was usually the longest, or the only one with times in it). In a case,
+    the right answer may be the longest of its question in at most a third of the
+    questions, and never by more than a quarter; if it gives a clock time or a figure,
+    some wrong answer must too."""
+    final = data.get("final", {})
+    questions = [q for q in final.get("questions", []) if q["id"] in final.get("solution", {})]
+    out, longest = [], 0
+    for q in questions:
+        right = final["solution"][q["id"]]
+        labels = {o["id"]: o["label"] for o in q["options"]}
+        if right not in labels or len(labels) < 2:
+            continue
+        mine = len(labels[right].split())
+        theirs = max(len(v.split()) for k, v in labels.items() if k != right)
+        if mine > theirs:
+            longest += 1
+        if mine > theirs * 1.25 + 1:
+            out.append(f"{q['id']}: right answer {mine} words, longest wrong {theirs}")
+        for pat, what in ((HAS_TIME, "a clock time"), (re.compile(r"\d"), "a figure")):
+            if pat.search(labels[right]) and not any(
+                    pat.search(v) for k, v in labels.items() if k != right):
+                out.append(f"{q['id']}: only the right answer has {what}")
+                break
+    if longest > len(questions) // 3:
+        out.append(f"right answer is the longest in {longest} of {len(questions)} questions")
+    return out
+
+
 class StoryTests(unittest.TestCase):
+    def test_right_answers_do_not_stand_out(self):
+        for d in build.source_dirs():
+            data = build.load_source(d)
+            with self.subTest(case=data["case"]["id"]):
+                self.assertEqual(standout_answers(data), [])
+
     def test_unexplored_case_cannot_be_solved(self):
         """The player may accuse at any time (user, 2026-11-27), but the answers they
         have not yet found are not offered, so the right answer needs the evidence."""

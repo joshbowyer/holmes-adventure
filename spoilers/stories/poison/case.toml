@@ -331,9 +331,10 @@ options = [
 id = "when"
 prompt = "When was it put into the medicine?"
 options = [
-  { id = "dispensing", label = "When the mixture was made up, on Friday" },
-  { id = "saturday", label = "On Saturday, between the eleven o'clock and three o'clock doses", when = "clue:chart" },
-  { id = "sunday", label = "On Sunday, at the three o'clock dose", when = "clue:laura_sunday|clue:chart" },
+  { id = "dispensing", label = "On Friday, when the mixture was made up at the shop" },
+  { id = "saturday", label = "On Saturday, between the eleven and three o'clock doses", when = "clue:chart" },
+  { id = "evening", label = "On Saturday evening, between the seven o'clock dose and morning", when = "clue:chart" },
+  { id = "sunday", label = "On Sunday, just before the three o'clock dose was given", when = "clue:laura_sunday|clue:chart" },
 ]
 
 [[final.questions]]
@@ -350,18 +351,21 @@ options = [
 id = "why"
 prompt = "Why?"
 options = [
-  { id = "money", label = "For his money" },
-  { id = "marry", label = "To be free to marry Mr Lavery, and rich", when = "clue:lavery_letters|clue:forrester_case" },
-  { id = "will", label = "Because the new will turned her out of the house she had kept for thirty years, with fifty pounds a year", when = "clue:will" },
+  { id = "money", label = "For his money: the new will, made on Friday, left everything to her" },
+  { id = "mercy", label = "To end his suffering, his heart being past all mending" },
+  { id = "marry", label = "To be free to marry Mr Lavery, the music master, and be rich", when = "clue:lavery_letters|clue:forrester_case" },
+  { id = "will", label = "The new will put her out of the house, with fifty pounds a year", when = "clue:will" },
 ]
 
 [[final.questions]]
 id = "packets"
 prompt = "What became of Mrs Wylde's three packets of Battle's?"
 options = [
-  { id = "medicine", label = "All three went into the medicine" },
-  { id = "cellar", label = "One was laid for the rats in the cellar; two lie unopened in the kitchen drawer", when = "clue:packets|clue:bait|clue:grice_rats" },
-  { id = "lavery", label = "Mr Lavery took one", when = "met:lavery" },
+  { id = "medicine", label = "All three were stirred into the medicine bottle on the Saturday" },
+  { id = "twomed", label = "Two went into the medicine bottle; the third lies in the kitchen drawer" },
+  { id = "cellar", label = "One laid for the rats in the cellar, two unopened in the kitchen drawer", when = "clue:packets|clue:bait|clue:grice_rats" },
+  { id = "rats", label = "Each was laid out in the cellar for the rats, and eaten", when = "clue:bait" },
+  { id = "lavery", label = "Mr Lavery took one from the drawer when he called on Saturday", when = "met:lavery" },
 ]
 
 [final.followup]
@@ -530,7 +534,7 @@ walkthrough = [
   "s", "e", "show medicine bottle to pocock", "w", "examine prescription book", "e", "n",
   "w", "ask forrester about the ladies' rooms",
   "hint", "y", "hint", "y",
-  "accuse", "miss wylde", "heart tabloids", "between the eleven", "three grains", "thirty years", "cellar", "y", "thirty",
+  "accuse", "miss wylde", "heart tabloids", "saturday eleven", "three grains", "fifty pounds", "two unopened", "y", "thirty",
 ]
 wrong_path = [
   "accuse", "dispensing error", "battle's", "made up", "about a grain", "his money", "all three", "y", "",

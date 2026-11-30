@@ -415,28 +415,29 @@ options = [
 id = "where"
 prompt = "Where did he die?"
 options = [
-  { id = "fall", label = "On the dock floor, falling from the forecastle head" },
-  { id = "cabin", label = "In his cabin", when = "visited:mate_cabin" },
-  { id = "hold", label = "In No. 1 hold", when = "visited:no1_hold" },
-  { id = "forecastle", label = "On the forecastle head, and was thrown over", when = "visited:forecastle_head" },
+  { id = "fall", label = "On the dock floor under the bow, falling from the forecastle head" },
+  { id = "cabin", label = "In his cabin aft, where his watch hung on its hook", when = "visited:mate_cabin" },
+  { id = "hold", label = "In No. 1 hold, down on the tank top", when = "visited:no1_hold" },
+  { id = "chartroom", label = "In the chartroom, where he sat up writing after 11:00" },
+  { id = "forecastle", label = "On the forecastle head by the gap in the rail, and thrown over", when = "visited:forecastle_head" },
 ]
 
 [[final.questions]]
 id = "route"
 prompt = "How did his murderer come to him, and go?"
 options = [
-  { id = "gangway", label = "Up and down the gangway, past the watchman" },
-  { id = "aboard", label = "He was aboard all night already", when = "clue:captain_alibi|clue:gangway_book" },
-  { id = "bottom", label = "From the dock floor, through the hole in her bottom and the double bottom", when = "clue:route|clue:opening" },
-  { id = "rope", label = "By a rope over the bow", when = "visited:forecastle_head" },
+  { id = "gangway", label = "Up and down the gangway, past Kerr while the watchman's back was turned" },
+  { id = "aboard", label = "He was aboard all night already, lying hidden forward in the forecastle", when = "clue:captain_alibi|clue:gangway_book" },
+  { id = "bottom", label = "From the dock floor, through the hole cut in her bottom", when = "clue:route|clue:opening" },
+  { id = "rope", label = "By a rope over the bow from the dock side, and down again", when = "visited:forecastle_head" },
 ]
 
 [[final.questions]]
 id = "when"
 prompt = "When was he killed?"
 options = [
-  { id = "early", label = "Early in the evening, before the watchman came on" },
-  { id = "laverty_time", label = "Between 11:20 and 11:50, while Laverty was aboard", when = "clue:gangway_book|clue:lestrade_case" },
+  { id = "early", label = "Early in the evening, before 10:00, while the dock gate stood open" },
+  { id = "laverty_time", label = "Between 11:20 and 11:50, while Laverty was aboard for his ditty box", when = "clue:gangway_book|clue:lestrade_case" },
   { id = "after_cocoa", label = "Some time after 12:30, when he took his cocoa forward", when = "clue:cocoa" },
 ]
 
@@ -444,20 +445,20 @@ options = [
 id = "why"
 prompt = "Why was he killed?"
 options = [
-  { id = "robbery", label = "For his gold watch" },
-  { id = "quarrel", label = "For logging a man at sea", when = "clue:lestrade_case" },
-  { id = "woman", label = "Over the young woman in Greenock", when = "visited:mate_cabin" },
-  { id = "log", label = "For his black book: the true account of the grounding, which would have damned the owners at the inquiry", when = "clue:black_book" },
+  { id = "robbery", label = "For his gold watch, pawned in Rotherhithe Street next morning" },
+  { id = "quarrel", label = "For logging a man at sea, and the threats made at the pay table", when = "clue:lestrade_case" },
+  { id = "woman", label = "Over the young woman in Greenock, from jealousy or a broken promise", when = "visited:mate_cabin" },
+  { id = "log", label = "For his black book and its true account of the grounding", when = "clue:black_book" },
 ]
 
 [[final.questions]]
 id = "laverty"
 prompt = "What did Laverty do that night?"
 options = [
-  { id = "killed", label = "Killed the mate and took his watch" },
+  { id = "killed", label = "Killed the mate in drink, took his watch, and went down the gangway" },
   { id = "watch", label = "Took the mate's watch from his empty cabin, and nothing more", when = "clue:laverty_story" },
-  { id = "helped", label = "Let the murderer in", when = "met:laverty" },
-  { id = "found", label = "Found the watch on the body", when = "met:laverty" },
+  { id = "helped", label = "Let the murderer aboard while he kept Kerr talking at the gangway", when = "met:laverty" },
+  { id = "found", label = "Found the mate already dead and took the watch off the body", when = "met:laverty" },
 ]
 
 [final.solution]

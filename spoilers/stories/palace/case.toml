@@ -600,18 +600,18 @@ options = [
 id = "where"
 prompt = "Where was he struck down?"
 options = [
-  { id = "gallery", label = "Nowhere: he fell from the Alhambra gallery" },
-  { id = "alhambra", label = "In the Alhambra Court, by the fountain, where he was found", when = "visited:alhambra_court" },
-  { id = "pompeian", label = "In the Pompeian Court", when = "visited:pompeian_court" },
-  { id = "egyptian", label = "In the Egyptian Court", when = "visited:egyptian_court" },
+  { id = "gallery", label = "Nowhere: he fell from the Alhambra gallery to the floor" },
+  { id = "alhambra", label = "In the Alhambra Court, by the fountain where he was found", when = "visited:alhambra_court" },
+  { id = "pompeian", label = "In the Pompeian Court, at the station key-box there", when = "visited:pompeian_court" },
+  { id = "egyptian", label = "In the Egyptian Court, at the station key-box there", when = "visited:egyptian_court" },
 ]
 
 [[final.questions]]
 id = "when"
 prompt = "When did he die?"
 options = [
-  { id = "late", label = "Not long before Crouch found him at 11:50" },
-  { id = "eleven", label = "About eleven o'clock, as the police surgeon says", when = "clue:surgeon" },
+  { id = "late", label = "Some while after 11:30, not long before Crouch found him at 11:50" },
+  { id = "eleven", label = "About eleven o'clock, as the police surgeon says, well after closing", when = "clue:surgeon" },
   { id = "after_dial", label = "Soon after 10:40, when his dial shows him keying the Pompeian Court", when = "clue:pike_dial" },
   { id = "half_past", label = "A minute or so after 10:30, while the courts were still lit", when = "clue:kell_heard|clue:gas_book" },
 ]
@@ -620,19 +620,19 @@ options = [
 id = "trick"
 prompt = "What is wrong with the times?"
 options = [
-  { id = "none", label = "Nothing: the times are true" },
-  { id = "transept", label = "The transept clock was wrong on Thursday night", when = "clue:kell_heard|clue:gas_book|clue:clock_true" },
-  { id = "carried", label = "The murderer took Pike's clock on and keyed the Pompeian station himself", when = "clue:pike_dial" },
-  { id = "fast", label = "Pike's clock had been set ten minutes fast, so every time on his dial is ten minutes late", when = "clue:pike_dial" },
+  { id = "none", label = "Nothing: the times are true, by the dials and by the transept clock" },
+  { id = "transept", label = "The transept clock was wrong on Thursday night, so every witness's time is out", when = "clue:kell_heard|clue:gas_book|clue:clock_true" },
+  { id = "carried", label = "The murderer took Pike's clock on afterwards and keyed the Pompeian station with it himself", when = "clue:pike_dial" },
+  { id = "fast", label = "Pike's clock had been set ten minutes fast, so his dial shows every time late", when = "clue:pike_dial" },
 ]
 
 [[final.questions]]
 id = "weapon"
 prompt = "What killed him?"
 options = [
-  { id = "fall", label = "The fall, on the lip of the fountain" },
-  { id = "lantern", label = "A blow with his own lantern", when = "clue:lantern_unlit" },
-  { id = "stick", label = "A rocket-stick from Brock's troughs", when = "met:hatch" },
+  { id = "fall", label = "The fall itself, on the stone lip of the Alhambra fountain" },
+  { id = "lantern", label = "A blow from behind with his own lantern, swung by its handle", when = "clue:lantern_unlit" },
+  { id = "stick", label = "A blow with a rocket-stick carried in from Brock's troughs on the terrace", when = "met:hatch" },
   { id = "bar", label = "A blow with the hydrant bar from the Pompeian Court", when = "clue:bar_found|clue:hydrant_case" },
 ]
 
@@ -640,11 +640,11 @@ options = [
 id = "why"
 prompt = "Why was he killed?"
 options = [
-  { id = "accident", label = "He was not killed; it was an accident" },
-  { id = "thief", label = "He came upon a thief", when = "clue:hopkins_theory|clue:shutter" },
-  { id = "pipe", label = "He had reported a man for smoking in the organ", when = "clue:kell_fined" },
-  { id = "frames", label = "He had quarrelled over the fireworks frames", when = "clue:hatch_quarrel" },
-  { id = "figures", label = "He had found that the attendance figures were being cut, and meant to tell the Secretary", when = "clue:pike_notebook|clue:lusk_figures" },
+  { id = "accident", label = "He was not killed at all; it was an accident in the dark" },
+  { id = "thief", label = "He came upon a thief at the jeweller's shutter in the south nave", when = "clue:hopkins_theory|clue:shutter" },
+  { id = "pipe", label = "He had reported the organ tuner for smoking in the organ, and had him fined", when = "clue:kell_fined" },
+  { id = "frames", label = "He had quarrelled with the firework men over the frames on the terrace walk", when = "clue:hatch_quarrel" },
+  { id = "figures", label = "He had found the attendance figures were being cut, and meant to tell the Secretary", when = "clue:pike_notebook|clue:lusk_figures" },
 ]
 
 [final.solution]

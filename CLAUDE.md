@@ -165,6 +165,12 @@ must never learn it outside the game.
     worked answer that should open something mid-case.
   - Never word an answer choice so it gives the culprit away (user, 2026-11-29: "Miss
     Wylde's own heart tabloids"; "own" told them whose).
+  - **The right answer must not stand out by its look** (user, 2026-11-30, after the
+    Hammam: the right one was usually the longest and the only one with times or a
+    precise range). Give every choice in a question about the same length and the same
+    kind of detail; wrong choices are specific red herrings drawn from the case.
+    `test_right_answers_do_not_stand_out` enforces it (longest in at most a third of
+    questions, never by much; a time or figure in the right one means one in a wrong one).
 - **Gate near-conclusive evidence** (user, 2026-11-28: the Margaret Ainsley's coat,
   findable early, settled the case at once and the rest was "going through the required
   motions"). Anything that all but names the culprit must be reachable only late (behind
@@ -538,7 +544,11 @@ Exploration premises:
     three actions, then Watson staggers out (counter `heat`). A character can carry a
     `clue` noted when examined, so a body seen in a bath sheet can be evidence. Built a
     step harder by depth: several records to cross-check against what people saw. No
-    followup stage. Not yet played).
+    followup stage. Played and finished 2026-11-30. Fixed in play: Holmes called Watson
+    "sir"; the alcoves did not answer to their numbers, and two occupied ones had no text
+    of their own; the cigarette ends said whose they were outright. The user's main
+    note, the right accusation answers standing out by length, led to the rule above
+    and a pass over every case).
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
     difficulty each time; just step it up.
@@ -568,7 +578,6 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-29): the user plays The Hammam. Then The Royal Mint and
-  The Saleroom. Then the technology backlog. Census Night stays the finale (built last
+- Next step from here (2026-11-30): The Royal Mint, then The Saleroom. Then the technology backlog. Census Night stays the finale (built last
   of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

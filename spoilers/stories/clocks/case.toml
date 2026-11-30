@@ -374,10 +374,10 @@ options = [
 id = "how"
 prompt = "How was the murderer's alibi made?"
 options = [
-  { id = "station", label = "The station clock was put on" },
-  { id = "inn", label = "The inn clock was keeping church time", when = "clue:inn_std" },
+  { id = "station", label = "The station clock had been put forward, and the porter's time was wrong" },
+  { id = "inn", label = "The inn clock was keeping church time, not railway time as its notice says", when = "clue:inn_std" },
   { id = "school", label = "The school clock had been put back to church time, and he knew it", when = "clue:school_std" },
-  { id = "lie", label = "His witness lied for him" },
+  { id = "lie", label = "His witness lied for him about the hour, out of friendship or for money" },
 ]
 
 [[final.questions]]
@@ -394,9 +394,9 @@ options = [
 id = "why"
 prompt = "Why was Gloyne killed?"
 options = [
-  { id = "money", label = "To inherit his money" },
-  { id = "farm", label = "To save a farm from foreclosure", when = "clue:luxton_threat|clue:diary" },
-  { id = "clock", label = "To stop the church clock being changed", when = "clue:vestry_motion" },
+  { id = "money", label = "To come into his money in time to pay off his debts" },
+  { id = "farm", label = "To save Week Farm from his foreclosure of the mortgage", when = "clue:luxton_threat|clue:diary" },
+  { id = "clock", label = "To stop the vestry putting the church clock on Greenwich time", when = "clue:vestry_motion" },
   { id = "trust", label = "To stop him exposing a theft from the Market Trust", when = "clue:draft_notice" },
 ]
 

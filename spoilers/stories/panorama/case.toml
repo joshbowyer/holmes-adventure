@@ -379,11 +379,11 @@ id = "who"
 prompt = "Who killed Captain Pennefather?"
 options = [
   { id = "stranger", label = "A stranger who slipped in among the guests and out again" },
-  { id = "peck", label = "Mr Peck", when = "met:peck" },
-  { id = "rollo", label = "Rollo Pennefather", when = "met:rollo" },
-  { id = "garbutt", label = "Mr Garbutt", when = "met:garbutt" },
-  { id = "vervoort", label = "Monsieur Vervoort", when = "met:vervoort" },
-  { id = "fairbrass", label = "Mr Fairbrass", when = "met:fairbrass" },
+  { id = "peck", label = "Mr Peck, the lecturer", when = "met:peck" },
+  { id = "rollo", label = "Rollo Pennefather, the Captain's nephew", when = "met:rollo" },
+  { id = "garbutt", label = "Mr Garbutt, the critic", when = "met:garbutt" },
+  { id = "vervoort", label = "Monsieur Vervoort, the painter", when = "met:vervoort" },
+  { id = "fairbrass", label = "Mr Fairbrass, the proprietor", when = "met:fairbrass" },
   { id = "fosse", label = "Elijah Fosse, the gasman", when = "met:fosse" },
   { id = "sowter", label = "Sowter, the limelight man", when = "met:sowter" },
 ]
@@ -392,8 +392,8 @@ options = [
 id = "meant"
 prompt = "Whom did the murderer mean to kill?"
 options = [
-  { id = "captain", label = "Captain Pennefather" },
-  { id = "peck", label = "Mr Peck, who stood beside him", when = "met:peck" },
+  { id = "captain", label = "Captain Pennefather himself, for what he said on the platform" },
+  { id = "peck", label = "Mr Peck, who stood beside him at the rail in the dark", when = "met:peck" },
   { id = "fairbrass", label = "Mr Fairbrass, whose cloak and place the Captain had taken", when = ["clue:surgeon|clue:fairbrass_swap|clue:peck_admits", "clue:fairbrass_mark|clue:programme|clue:sowter_story|clue:fairbrass_swap|clue:peck_admits"] },
 ]
 
@@ -401,40 +401,40 @@ options = [
 id = "how"
 prompt = "How did the murderer reach him?"
 options = [
-  { id = "beside", label = "Stood beside him at the rail in the dark" },
-  { id = "over", label = "Climbed down over the rail into the false foreground and back", when = "clue:holmes_panorama|clue:mark" },
-  { id = "trap", label = "Came up through the trap from the machinery room and struck upward from behind the boat", when = "clue:sand_marks|clue:blood_bulwark" },
+  { id = "beside", label = "Stood beside him at the rail in the dark, and struck while the guns flashed" },
+  { id = "over", label = "Climbed down over the rail into the false foreground, and back up before the lights", when = "clue:holmes_panorama|clue:mark" },
+  { id = "trap", label = "Came up through the trap from below and struck upward from behind the boat", when = "clue:sand_marks|clue:blood_bulwark" },
 ]
 
 [[final.questions]]
 id = "lights"
 prompt = "How did the lights stay down while the murderer was away?"
 options = [
-  { id = "held", label = "The gasman held the lever the whole time, as he says" },
-  { id = "sowter", label = "The limelight man kept the gun-flashes going to cover it", when = "met:sowter" },
-  { id = "wedge", label = "The sprung lever was wedged at LOW, and the gasman went up the ladder", when = "clue:wedge" },
+  { id = "held", label = "The gasman held the lever down the whole time, as he says he did" },
+  { id = "sowter", label = "The limelight man kept the gun-flashes going longer, to cover it in the dark", when = "met:sowter" },
+  { id = "wedge", label = "The lever was wedged at LOW while the gasman went up the ladder", when = "clue:wedge" },
 ]
 
 [[final.questions]]
 id = "weapon"
 prompt = "With what?"
 options = [
-  { id = "knife", label = "A knife" },
-  { id = "palette", label = "A palette knife from the loft", when = "met:vervoort" },
-  { id = "spike", label = "The marlinspike from the prop coil of rope in the false foreground", when = "clue:spike" },
+  { id = "knife", label = "A knife, carried up under a coat and taken away again after" },
+  { id = "palette", label = "A palette knife from the painter's loft behind the canvas", when = "met:vervoort" },
+  { id = "spike", label = "The marlinspike from the coil of rope in the false foreground", when = "clue:spike" },
 ]
 
 [[final.questions]]
 id = "why"
 prompt = "Why?"
 options = [
-  { id = "robbery", label = "Robbery" },
-  { id = "fraud", label = "Because the Captain exposed the lecturer's fraud", when = "clue:garbutt_story|clue:peck_story" },
-  { id = "will", label = "For the Captain's money, before he changed his will", when = "clue:rollo_story|clue:garbutt_story" },
-  { id = "whip", label = "For the horsewhipping", when = "clue:garbutt_whip" },
-  { id = "sky", label = "Because he said the painter's sky was copied", when = "clue:vervoort_story|clue:garbutt_story" },
-  { id = "money", label = "Because he refused to invest in the Panorama", when = "clue:fairbrass_invest" },
-  { id = "holborn", label = "Revenge on Fairbrass for the Holborn Diorama fire, in which the gasman's daughter died", when = "clue:memorial|clue:cutting" },
+  { id = "robbery", label = "Robbery, by some thief who came in with the guests" },
+  { id = "fraud", label = "Because the Captain exposed the lecturer's fraud before the company", when = "clue:garbutt_story|clue:peck_story" },
+  { id = "will", label = "For the Captain's money, before he could change his will", when = "clue:rollo_story|clue:garbutt_story" },
+  { id = "whip", label = "Revenge for the horsewhipping the Captain once gave the critic", when = "clue:garbutt_whip" },
+  { id = "sky", label = "Because he said the painter's sky was copied from a photograph", when = "clue:vervoort_story|clue:garbutt_story" },
+  { id = "money", label = "Because he refused to put his money into the Panorama", when = "clue:fairbrass_invest" },
+  { id = "holborn", label = "Revenge on Fairbrass, for a death in the Holborn Diorama fire", when = "clue:memorial|clue:cutting" },
 ]
 
 [final.solution]
@@ -592,5 +592,5 @@ walkthrough = [
   "accuse", "fosse", "whose cloak", "trap", "wedged", "marlinspike", "holborn", "y",
 ]
 wrong_path = [
-  "accuse", "stranger", "captain pennefather", "beside him", "as he says", "a knife", "robbery", "y", "",
+  "accuse", "stranger", "captain pennefather", "beside him", "as he says", "carried up", "robbery", "y", "",
 ]

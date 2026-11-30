@@ -553,46 +553,49 @@ options = [
 id = "how"
 prompt = "How did he come by the wound on his head?"
 options = [
-  { id = "fall", label = "He fell against the edge of the marble slab" },
-  { id = "fist", label = "A blow of a man's fist", when = "met:mullock" },
-  { id = "patten", label = "He was struck on the crown with the heel-bar of a patten, as he lay on the slab", when = "clue:patten" },
+  { id = "fall", label = "He fainted in the heat and fell, striking his head on the edge of the marble slab" },
+  { id = "door", label = "The heavy laconicum door swung to on its spring and caught him on the crown as he went in" },
+  { id = "fist", label = "A blow of a man's fist in the hot room, before he went into the laconicum to lie down", when = "met:mullock" },
+  { id = "patten", label = "A blow on the crown with the brass-shod heel-bar of a patten, as he lay face down on the slab", when = "clue:patten" },
 ]
 
 [[final.questions]]
 id = "heat"
 prompt = "Why was the laconicum so hot?"
 options = [
-  { id = "usual", label = "It was no hotter than it always is" },
-  { id = "stoker", label = "The stoker overfired the furnace of his own accord", when = "met:haig" },
-  { id = "pinchbeck", label = "Pinchbeck shut the vent, and called down for more heat, and forgot it", when = "met:pinchbeck" },
-  { id = "killer", label = "The murderer shut its vent by the cord in the attendants' passage, and called down the speaking tube to the stoker to fire up", when = ["clue:vent_cord|clue:vent_inside", "clue:haig_call|clue:pinch_tube"] },
+  { id = "usual", label = "It was no hotter than on any other night; a man of his age and habit could not bear it" },
+  { id = "stoker", label = "The stoker overfired the furnace of his own accord, and the open vent could not carry it off", when = "met:haig" },
+  { id = "pinchbeck", label = "Pinchbeck shut its vent for a bather who liked it hot, called down for more heat, and forgot it", when = "met:pinchbeck" },
+  { id = "killer", label = "The murderer shut its vent by the cord in the passage, and called down the tube to the stoker to fire up", when = ["clue:vent_cord|clue:vent_inside", "clue:haig_call|clue:pinch_tube"] },
 ]
 
 [[final.questions]]
 id = "when"
 prompt = "When was he struck?"
 options = [
-  { id = "early", label = "Before half past twelve" },
+  { id = "early", label = "Between 12:15 and 12:25, while the shampooer had him alone on the slab" },
+  { id = "eleven", label = "Between 12:30 and 12:35, while No. 11 sat alone with him in the hot rooms", when = "clue:slate" },
   { id = "window", label = "Between 12:35 and 12:58, while No. 19 was in the hot rooms", when = "clue:slate" },
-  { id = "late", label = "After one o'clock", when = "clue:pinch_night" },
+  { id = "late", label = "Between 1:00 and 1:15, after the attendant's round and before he went in", when = "clue:pinch_night" },
 ]
 
 [[final.questions]]
 id = "check"
 prompt = "How did the murderer get past the attendant at the hot-room door?"
 options = [
-  { id = "own", label = "He showed his own check, as everyone does" },
-  { id = "eleven", label = "He was Mullock, No. 11, already inside", when = "clue:slate" },
-  { id = "stair", label = "He never passed it: he came up from the stokehold by the attendants' passage", when = "visited:passage" },
-  { id = "nineteen", label = "He showed Mr Pettifer's check, No. 19, taken from its hook while Pettifer slept", when = ["clue:slate", "clue:tilney_rounds|clue:pettifer_story|clue:check19"] },
+  { id = "own", label = "He showed his own check at the door, as every bather does, and was chalked in by its number" },
+  { id = "eleven", label = "He needed no check: he was Mullock, No. 11, already sitting inside in the hot room", when = "clue:slate" },
+  { id = "stair", label = "He never passed it: he came up from the stokehold by the stair and the attendants' passage", when = "visited:passage" },
+  { id = "nineteen", label = "He showed Mr Pettifer's check, No. 19, taken off its hook in the gallery while Pettifer slept", when = ["clue:slate", "clue:tilney_rounds|clue:pettifer_story|clue:check19"] },
 ]
 
 [[final.questions]]
 id = "unseen"
 prompt = "How did he cross the shampooing room to the attendants' passage unseen?"
 options = [
-  { id = "never", label = "He never went into the attendants' passage" },
-  { id = "let", label = "The shampooer let him through", when = "met:kallergis" },
+  { id = "never", label = "He never went into the passage: the vent was shut and the tube called from somewhere else" },
+  { id = "let", label = "The shampooer saw him and let him through the staff door, and has held his tongue since", when = "met:kallergis" },
+  { id = "shampoo", label = "The shampooer had a gentleman on the far slab from 12:40 to 12:50, his back to the staff door", when = "met:kallergis" },
   { id = "smoking", label = "The shampooer was down in the stokehold, smoking with the stoker, from 12:40 to 12:50", when = "clue:kallergis_admits|clue:haig_admits" },
 ]
 
@@ -600,11 +603,11 @@ options = [
 id = "why"
 prompt = "Why?"
 options = [
-  { id = "robbery", label = "Robbery" },
-  { id = "nell", label = "For Mullock's daughter, whom Sir Hugo kept", when = "clue:mullock_motive" },
-  { id = "slap", label = "For the blow, and the threat of dismissal", when = "clue:kallergis_struck" },
-  { id = "letter", label = "To stop the auditors' letter going to the police", when = "clue:letter|clue:strang_admits" },
-  { id = "loan", label = "For the loan refused, and the laughter", when = "clue:pryor_motive" },
+  { id = "robbery", label = "For his watch and his purse, left in his envelope at the money office for the night" },
+  { id = "nell", label = "For Mullock's daughter, Nell, whom Sir Hugo kept in a flat in St John's Wood", when = "clue:mullock_motive" },
+  { id = "slap", label = "For the blow across the face, and the threat of dismissal after twelve years in the house", when = "clue:kallergis_struck" },
+  { id = "letter", label = "To stop the auditors' letter on the Golden Reef accounts going to the police in the morning", when = "clue:letter|clue:strang_admits" },
+  { id = "loan", label = "For the loan refused, and the laughter, from a man he had known in Colombo in better days", when = "clue:pryor_motive" },
   { id = "father", label = "For the Golden Reef, which ruined Charles Ardagh and drove him to shoot himself", when = "clue:newspaper|clue:ardagh_father" },
 ]
 
@@ -773,8 +776,8 @@ walkthrough = [
   "w", "up", "w", "w", "s", "s", "show smeared towel to lanner", "ask pinchbeck about the towels",
   "s", "show brass check to mullock",
   "hint", "y", "hint", "y",
-  "accuse", "ardagh", "heel-bar", "speaking tube", "between", "pettifer's check", "smoking", "golden reef", "y",
+  "accuse", "ardagh", "heel-bar", "called down the tube", "no. 19 was", "pettifer's check", "smoking", "shoot himself", "y",
 ]
 wrong_path = [
-  "accuse", "nobody", "fell against", "no hotter", "before half past", "own check", "never went", "robbery", "y", "",
+  "accuse", "nobody", "fainted", "no hotter", "12:15", "own check", "never went", "money office", "y", "",
 ]

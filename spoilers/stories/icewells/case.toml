@@ -493,20 +493,20 @@ options = [
 id = "when"
 prompt = "When was he killed?"
 options = [
-  { id = "friday", label = "On Friday night" },
-  { id = "afternoon", label = "On Saturday afternoon, after 4:15 and before No. 7 came home at 6:35", when = "clue:scrap" },
-  { id = "night", label = "On Saturday night, after the yard was shut", when = "clue:rennie_saturday|clue:wragg_story" },
-  { id = "sunday", label = "On Sunday", when = "clue:jones_case" },
-  { id = "monday", label = "Early on Monday, before the new course went in", when = "clue:well_book|clue:gammage_monday" },
+  { id = "friday", label = "On Friday night, after Friday's course was laid in the New Well" },
+  { id = "afternoon", label = "On Saturday afternoon, between 4:15 and No. 7's return at 6:35", when = "clue:scrap" },
+  { id = "night", label = "On Saturday night, after the weigh-boy went home at 6:45", when = "clue:rennie_saturday|clue:wragg_story" },
+  { id = "sunday", label = "On Sunday, while the yard stood shut and the wells unwatched", when = "clue:jones_case" },
+  { id = "monday", label = "Early on Monday, before the new course went in at 7:00", when = "clue:well_book|clue:gammage_monday" },
 ]
 
 [[final.questions]]
 id = "where"
 prompt = "Where was he killed?"
 options = [
-  { id = "well", label = "In the New Well itself" },
-  { id = "counting", label = "In the counting-house, at the safe", when = "visited:counting_house" },
-  { id = "wharf", label = "On the wharf, by the barge", when = "visited:wharf" },
+  { id = "well", label = "In the New Well itself, down among the straw and sawdust" },
+  { id = "counting", label = "In the counting-house, at the safe, after the clerk left at 2:30", when = "visited:counting_house" },
+  { id = "wharf", label = "On the wharf, beside the bargeman's boat as it lay moored", when = "visited:wharf" },
   { id = "round", label = "Out on No. 7's round, away from the yard", when = "clue:scrap|clue:round_book" },
 ]
 
@@ -514,31 +514,31 @@ options = [
 id = "how"
 prompt = "How did he come into the well?"
 options = [
-  { id = "hatch", label = "Thrown down the New Well hatch in the night" },
-  { id = "door", label = "Through the old loading door from the wharf", when = "visited:wharf|clue:chute" },
-  { id = "monday", label = "Laid in the gap on Monday morning, as the new course went in", when = "clue:gammage_monday" },
-  { id = "returns", label = "Brought home on No. 7 among its returns, lowered with them, and packed into the gap at the wall", when = "clue:weigh_book" },
+  { id = "hatch", label = "Carried in by night, thrown down the New Well hatch, and covered with sawdust" },
+  { id = "door", label = "Pushed in through the old loading door from the wharf, and down the ice chute", when = "visited:wharf|clue:chute" },
+  { id = "monday", label = "Laid in the gap at 7:00 on Monday, as the new course went in over him", when = "clue:gammage_monday" },
+  { id = "returns", label = "Brought home among No. 7's returns, lowered with them, and packed into the gap", when = "clue:weigh_book" },
 ]
 
 [[final.questions]]
 id = "why"
 prompt = "Why was he killed?"
 options = [
-  { id = "robbery", label = "For the week's takings" },
-  { id = "freight", label = "Over the freight he had docked the bargeman", when = "clue:toller_docked|clue:tilley_book" },
-  { id = "betting", label = "Over the junior clerk's betting", when = "clue:tilley_book" },
-  { id = "stopped", label = "For stopping a carter's commission", when = "clue:pay_sheet|clue:bassett_story" },
-  { id = "nightsale", label = "He had found that ice written off as melted was being sold by night", when = "clue:tilley_book|clue:bassett_nights" },
+  { id = "robbery", label = "For the week's takings, locked in the counting-house safe on Saturday" },
+  { id = "freight", label = "Over the three tons of freight he had docked the bargeman for short delivery", when = "clue:toller_docked|clue:tilley_book" },
+  { id = "betting", label = "Because he had found out the junior clerk's betting, and meant to speak of it", when = "clue:tilley_book" },
+  { id = "stopped", label = "For stopping a carter's commission at Saturday's pay table, over short-ticketed deliveries", when = "clue:pay_sheet|clue:bassett_story" },
+  { id = "nightsale", label = "Because he had found ice written off as melted being sold by night", when = "clue:tilley_book|clue:bassett_nights" },
 ]
 
 [[final.questions]]
 id = "takings"
 prompt = "Who took the takings from the safe?"
 options = [
-  { id = "tilley", label = "Tilley himself, before he went" },
-  { id = "murderer", label = "His murderer, with his keys", when = "clue:jones_case" },
-  { id = "gilsland", label = "Mr Gilsland, on Monday morning", when = "met:gilsland" },
-  { id = "lamb", label = "Percy Lamb", when = "met:lamb" },
+  { id = "tilley", label = "Tilley himself, on Saturday afternoon, before he went out" },
+  { id = "murderer", label = "His murderer, with the keys from his pocket, on Saturday night", when = "clue:jones_case" },
+  { id = "gilsland", label = "Mr Gilsland, on Monday morning, before the clerk came in", when = "met:gilsland" },
+  { id = "lamb", label = "Percy Lamb, on Monday morning, when he found the safe open", when = "met:lamb" },
 ]
 
 [final.solution]

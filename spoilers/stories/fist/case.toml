@@ -497,9 +497,9 @@ options = [
 id = "why"
 prompt = "Why was he killed?"
 options = [
-  { id = "robbery", label = "For his pocket-book and what was in it" },
-  { id = "report", label = "To stop him betraying the false report of the Corisande", when = "clue:overdue|clue:false_report|met:tagg" },
-  { id = "gleaner", label = "Because he was blackmailing his killer over the night of the Gleaner", when = "clue:wreck_reply|clue:blackmail_book" },
+  { id = "robbery", label = "For his pocket-book, which was missing from him when he was found" },
+  { id = "report", label = "To stop him betraying the false report of the Corisande to Lloyd's", when = "clue:overdue|clue:false_report|met:tagg" },
+  { id = "gleaner", label = "Because he was blackmailing his killer over the Gleaner night", when = "clue:wreck_reply|clue:blackmail_book" },
 ]
 
 [final.solution]

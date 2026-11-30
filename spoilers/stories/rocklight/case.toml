@@ -525,48 +525,48 @@ options = [
 id = "how"
 prompt = "How did he die?"
 options = [
-  { id = "fell", label = "He fell from the gallery in the gale" },
-  { id = "drunk", label = "He was drunk on the rum and fell", when = "clue:bottle_shards" },
-  { id = "knife", label = "He was attacked with a knife and went over in the struggle", when = "clue:knife" },
-  { id = "struck", label = "He was struck down in the lantern from behind and put over the rail", when = "clue:body|clue:lantern_blood" },
+  { id = "fell", label = "He fell from the gallery rail, blown over by the gale in the dark" },
+  { id = "drunk", label = "He was drunk on Spargo's rum and went over the rail", when = "clue:bottle_shards" },
+  { id = "knife", label = "He was attacked with a knife on the gallery and went over in the struggle", when = "clue:knife" },
+  { id = "struck", label = "He was struck down from behind in the lantern and put over the rail", when = "clue:body|clue:lantern_blood" },
 ]
 
 [[final.questions]]
 id = "when"
 prompt = "When?"
 options = [
-  { id = "four", label = "Just before four, at the change of watch" },
-  { id = "after2", label = "After two, the last time the journal shows him alive", when = "clue:journal" },
+  { id = "four", label = "Just before four, at the change of watch, when Spargo came up to the lantern" },
+  { id = "after2", label = "After two, when the journal last shows him alive and the rain came on", when = "clue:journal" },
   { id = "fixed", label = "Before ten past one, when the clock ran down and the light showed fixed", when = "clue:fixed_light" },
-  { id = "midnight", label = "At midnight, at the handing over", when = "clue:ifor_night" },
+  { id = "midnight", label = "Soon after midnight, at the handing over, when Bevan had gone below", when = "clue:ifor_night" },
 ]
 
 [[final.questions]]
 id = "why"
 prompt = "Why?"
 options = [
-  { id = "grudge", label = "A grudge" },
-  { id = "rum", label = "He had taken Spargo's rum and meant to write him up", when = "clue:kit_bottle|clue:daubeny_case" },
-  { id = "oil", label = "He had found out the oil going ashore", when = "clue:oil_cans" },
-  { id = "struck", label = "He had written Treloar up for striking Hockin", when = "clue:treloar_quarrel" },
-  { id = "charges", label = "He had found the gun-cotton charges short and meant to report it at the relief", when = "clue:store_book|clue:treloar_quarrel|clue:ifor_pk" },
+  { id = "grudge", label = "For an old grudge, the Principal Keeper being a hard man to serve under" },
+  { id = "rum", label = "He had taken Spargo's rum and meant to write him up at the relief", when = "clue:kit_bottle|clue:daubeny_case" },
+  { id = "oil", label = "He had found out the colza oil going ashore and meant to report it", when = "clue:oil_cans" },
+  { id = "struck", label = "He had written Treloar up for striking Hockin, and meant to see him dismissed", when = "clue:treloar_quarrel" },
+  { id = "charges", label = "He had found the gun-cotton charges short and meant to report it", when = "clue:store_book|clue:treloar_quarrel|clue:ifor_pk" },
 ]
 
 [[final.questions]]
 id = "knife"
 prompt = "How did Spargo's knife and the rum bottle come to be on the gallery?"
 options = [
-  { id = "his", label = "Spargo dropped them there in the struggle" },
-  { id = "planted", label = "The murderer took them from the table and the forced cupboard and left them there to hang Spargo", when = "clue:kit_knife|clue:cupboard_forced" },
-  { id = "griffiths", label = "Griffiths took them up himself, as evidence against Spargo", when = "clue:kit_bottle" },
+  { id = "his", label = "Spargo brought them up himself, drinking on the gallery, and dropped them in the struggle" },
+  { id = "planted", label = "The murderer brought them from the kitchen table and the forced cupboard to hang Spargo", when = "clue:kit_knife|clue:cupboard_forced" },
+  { id = "griffiths", label = "Griffiths took them up himself from the cupboard, as evidence against Spargo at the relief", when = "clue:kit_bottle" },
 ]
 
 [[final.questions]]
 id = "journal"
 prompt = "Who wrote the journal entries for 1:00 and 2:00?"
 options = [
-  { id = "griffiths", label = "Griffiths, on his watch, as they say" },
-  { id = "kit", label = "Spargo, to cover himself", when = "met:kit" },
+  { id = "griffiths", label = "Griffiths himself, with the lantern pencil, on his watch, as they say" },
+  { id = "kit", label = "Spargo, after the death, to cover himself with a later hour", when = "met:kit" },
   { id = "murderer", label = "The murderer, in copying pencil, to make the death seem later", when = "clue:copying_ink" },
 ]
 

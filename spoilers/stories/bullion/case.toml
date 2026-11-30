@@ -424,8 +424,8 @@ options = [
 id = "route"
 prompt = "How did the thief reach the van?"
 options = [
-  { id = "brake", label = "From the guard's van, past the guard" },
-  { id = "five", label = "Along the off-side footboard from No. 5", when = "clue:lamp5|clue:door5|clue:harland_story" },
+  { id = "brake", label = "From the brake van behind it, past the guard and the messenger" },
+  { id = "five", label = "Along the off-side footboard from No. 5, where the Major sat alone", when = "clue:lamp5|clue:door5|clue:harland_story" },
   { id = "six", label = "Along the off-side footboard from No. 6, the smoking compartment", when = "clue:door6|clue:footboard_marks" },
 ]
 
@@ -433,8 +433,8 @@ options = [
 id = "when"
 prompt = "When?"
 options = [
-  { id = "swindon", label = "During the refreshment stop at Swindon" },
-  { id = "chippenham", label = "While the train stood at Chippenham", when = "clue:guard_journal|clue:guard_story" },
+  { id = "swindon", label = "During the ten minutes' refreshment stop on the platform at Swindon" },
+  { id = "chippenham", label = "During the two minutes the train stood at Chippenham", when = "clue:guard_journal|clue:guard_story" },
   { id = "tunnel", label = "During the five minutes' stop in Box Tunnel", when = "clue:guard_journal|clue:driver_story|clue:box_telegram" },
 ]
 
@@ -442,34 +442,36 @@ options = [
 id = "stop"
 prompt = "What stopped the train in the tunnel?"
 options = [
-  { id = "signal", label = "A signal at danger" },
-  { id = "lamp", label = "A confederate in the tunnel, swinging a red hand-lamp", when = "clue:driver_story|clue:box_telegram" },
-  { id = "cord", label = "Somebody pulled the communication cord", when = "clue:holmes_train" },
+  { id = "signal", label = "A signal at danger by the tunnel mouth, put up in error" },
+  { id = "lamp", label = "A confederate on the line, swinging a red hand-lamp", when = "clue:driver_story|clue:box_telegram" },
+  { id = "cord", label = "A passenger in the rear carriage pulled the communication cord", when = "clue:holmes_train" },
 ]
 
 [[final.questions]]
 id = "gold"
 prompt = "Where did the gold go?"
 options = [
-  { id = "train", label = "It is still hidden somewhere on the train" },
-  { id = "case", label = "Into Mr Lowe's sample case", when = "met:lowe" },
-  { id = "confederate", label = "Handed down from the van to the confederate in the tunnel, who carried it off west towards the quarries", when = "clue:fireman_story|clue:prideaux_story" },
+  { id = "train", label = "It is still hidden somewhere on the train, under a seat or in the brake van" },
+  { id = "case", label = "Into Mr Lowe's sample case of brass fittings, and off the train at Bath", when = "met:lowe" },
+  { id = "confederate", label = "Handed down to a confederate in the tunnel, and carried off to the quarries", when = "clue:fireman_story|clue:prideaux_story" },
+  { id = "thrown", label = "Thrown out of the van door in the tunnel, to be fetched by night" },
 ]
 
 [[final.questions]]
 id = "keys"
 prompt = "How were the van and the box opened?"
 options = [
-  { id = "forced", label = "The locks were forced" },
-  { id = "guard", label = "With the guard's key and the messenger's own keys", when = "met:hallett|met:crowe" },
-  { id = "wax", label = "With a railway square key, and a padlock key cut from a wax impression of the messenger's", when = "clue:box_key|clue:crowe_admits" },
+  { id = "forced", label = "The locks were forced, and the box padlock put back to hide it" },
+  { id = "guard", label = "With the guard's square key, and the messenger's keys borrowed while he lay asleep", when = "met:hallett|met:crowe" },
+  { id = "wax", label = "With a carriage square key, and a box key cut from a wax impression", when = "clue:box_key|clue:crowe_admits" },
 ]
 
 [[final.questions]]
 id = "ferrier"
 prompt = "Where was Mr Ferrier going through the tunnel?"
 options = [
-  { id = "six", label = "Alone in the smoking compartment, as he says" },
+  { id = "six", label = "Alone in No. 6, the smoking compartment, as he says" },
+  { id = "five", label = "In No. 5, keeping Major Harland company over a cigar", when = "met:harland" },
   { id = "three", label = "In No. 3, with Miss Thursby and her aunt", when = "clue:carnation|clue:celia_admits|clue:ferrier_admits" },
 ]
 

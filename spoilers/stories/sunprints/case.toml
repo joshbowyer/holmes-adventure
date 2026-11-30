@@ -427,18 +427,19 @@ options = [
 id = "where"
 prompt = "Where?"
 options = [
-  { id = "weir", label = "At the weir" },
+  { id = "weir", label = "At the weir, where the body came over at six" },
   { id = "river", label = "On the open river, off the landing stage", when = "visited:landing_stage" },
   { id = "backwater", label = "In the backwater, at the boathouse slip", when = "visited:backwater" },
-  { id = "lock", label = "By the lock", when = "visited:lock" },
+  { id = "lock", label = "By the lock, where the Captain sat with Hebditch", when = "visited:lock" },
 ]
 
 [[final.questions]]
 id = "plate7"
 prompt = "Where did plate No. 7 come from?"
 options = [
-  { id = "taken", label = "It was taken on Saturday at 4:30, as the book says" },
-  { id = "dacre", label = "Captain Dacre made it with his own camera", when = "clue:dacre_camera" },
+  { id = "taken", label = "It was taken on Saturday at 4:30, just as the exposure book records it" },
+  { id = "earlier", label = "It was taken on Saturday, nearer three o'clock, and the book misnumbers it" },
+  { id = "dacre", label = "Captain Dacre made it with his own detective camera and slipped it in", when = "clue:dacre_camera" },
   { id = "may", label = "It was taken in May, kept undeveloped, and put in among Saturday's plates", when = "clue:may_box|clue:cushions" },
 ]
 
@@ -446,29 +447,30 @@ options = [
 id = "why"
 prompt = "Why?"
 options = [
-  { id = "money", label = "For his money" },
-  { id = "debt", label = "Over the Captain's debt", when = "clue:dacre_story|clue:mac_case" },
-  { id = "letters", label = "Over Lady Sybil's letters", when = "met:sybil" },
-  { id = "cane", label = "For the caning he gave the boatman", when = "met:pether" },
-  { id = "terms", label = "He would forgive the family's debts only if she married him, and would not take no", when = "clue:terms" },
+  { id = "money", label = "For his money, and the pocket-book he carried in his coat" },
+  { id = "debt", label = "Over the Captain's debt of eight hundred pounds, which Varley meant to call in", when = "clue:dacre_story|clue:mac_case" },
+  { id = "letters", label = "Over Lady Sybil's letters, which he held and meant to use against her", when = "met:sybil" },
+  { id = "cane", label = "For the caning he gave the boatman last month, which was never forgiven", when = "met:pether" },
+  { id = "terms", label = "He would tear up the family's notes only if she married him", when = "clue:terms" },
 ]
 
 [[final.questions]]
 id = "pocketbook"
 prompt = "What became of his pocket-book?"
 options = [
-  { id = "river", label = "It went into the river with him" },
-  { id = "murderer", label = "His murderer took it", when = "clue:coat" },
-  { id = "fenwick", label = "Mrs Fenwick took it from his coat, to burn her husband's notes", when = "clue:budge_burn|clue:ash" },
-  { id = "pether", label = "Pether took it when he found the punt", when = "met:pether" },
+  { id = "river", label = "It went into the river with him and was carried down towards the weir" },
+  { id = "murderer", label = "His murderer took it from his coat, for the notes and letters in it", when = "clue:coat" },
+  { id = "fenwick", label = "Mrs Fenwick took it from his coat and burned her husband's notes", when = "clue:budge_burn|clue:ash" },
+  { id = "pether", label = "Pether took it from the punt when he found it drifting at five", when = "met:pether" },
 ]
 
 [[final.questions]]
 id = "hartigan"
 prompt = "What did Mr Hartigan do?"
 options = [
-  { id = "nothing", label = "Nothing: he looked for Miss Fenwick and never found her" },
-  { id = "silent", label = "He met her coming up from the backwater, and has said nothing since", when = "clue:polly_path" },
+  { id = "nothing", label = "Nothing: he left the tea-tables to look for Miss Fenwick and never found her" },
+  { id = "boathouse", label = "He followed Mr Varley down to the boathouse, and has kept it to himself since" },
+  { id = "silent", label = "He met her coming up the backwater path, and has said nothing since", when = "clue:polly_path" },
 ]
 
 [final.solution]
@@ -631,5 +633,5 @@ walkthrough = [
   "accuse", "", "miss fenwick", "half past three", "backwater", "may", "married", "burn", "said nothing", "y",
 ]
 wrong_path = [
-  "accuse", "", "nobody", "after", "weir", "taken", "money", "river", "nothing", "y", "",
+  "accuse", "", "nobody", "after", "weir", "exposure book", "money", "river", "never found", "y", "",
 ]

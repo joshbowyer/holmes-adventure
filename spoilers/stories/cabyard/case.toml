@@ -466,27 +466,27 @@ options = [
 id = "taken"
 prompt = "Where did he take the cab?"
 options = [
-  { id = "door", label = "At his own door in Dorset Square" },
+  { id = "door", label = "At his own door in Dorset Square, as he came out" },
   { id = "rank", label = "At the head of the Baker Street rank", when = "clue:venables" },
-  { id = "oxford", label = "At Oxford Circus", when = "clue:waybill3" },
+  { id = "oxford", label = "At Oxford Circus, on his way home from the theatre", when = "clue:waybill3" },
 ]
 
 [[final.questions]]
 id = "why"
 prompt = "Why was he killed?"
 options = [
-  { id = "robbery", label = "For his watch and purse" },
-  { id = "patent", label = "To stop the sale of the patent over Hemsworth's head", when = "clue:patent_offer" },
-  { id = "cheques", label = "Because he had found out the clerk's cheques", when = "clue:cheques" },
-  { id = "licence", label = "Because he had reported Tapsell to the Carriage Office, and his licence was to be heard on Friday", when = "clue:report|clue:tapsell_brayne" },
+  { id = "robbery", label = "For his watch and purse, taken in the dark by Hanover Gate" },
+  { id = "patent", label = "To stop the sale of the patent register over Hemsworth's head", when = "clue:patent_offer" },
+  { id = "cheques", label = "Because he had found out the clerk's cheques and meant to prosecute", when = "clue:cheques" },
+  { id = "licence", label = "Because he had reported Tapsell to the Carriage Office over his licence", when = "clue:report|clue:tapsell_brayne" },
 ]
 
 [[final.questions]]
 id = "mudd"
 prompt = "What were the miles on No. 3's register that Mudd's card does not own to?"
 options = [
-  { id = "error", label = "An error in the register" },
-  { id = "brayne", label = "Brayne's last ride", when = "clue:register_book" },
+  { id = "error", label = "An error in the register, which is a new and untried device" },
+  { id = "brayne", label = "Brayne's last ride, out to the park at Hanover Gate and back", when = "clue:register_book" },
   { id = "polly", label = "A young lady driven home to Hammersmith for nothing", when = "clue:mudd_admits" },
 ]
 
@@ -494,17 +494,17 @@ options = [
 id = "pinnock"
 prompt = "Why does No. 7's card come to more miles than its register?"
 options = [
-  { id = "faulty", label = "The register is faulty" },
-  { id = "flag", label = "Pinnock drove Brayne with the flag up", when = "clue:register_book" },
-  { id = "asleep", label = "Pinnock was asleep on the rank and wrote in fares he never drove", when = "clue:pinnock_admits" },
+  { id = "faulty", label = "The new register is faulty, and lost miles he truly drove" },
+  { id = "flag", label = "He drove Brayne with the flag up, so the dial did not count it", when = "clue:register_book" },
+  { id = "asleep", label = "He lay asleep on the rank and wrote in fares he never drove", when = "clue:pinnock_admits" },
 ]
 
 [[final.questions]]
 id = "hemsworth"
 prompt = "Where was Mr Hemsworth that night?"
 options = [
-  { id = "home", label = "At home in bed, as he says" },
-  { id = "park", label = "In the park, at Hanover Gate", when = "met:hemsworth" },
+  { id = "home", label = "At home in bed from eleven, as he says" },
+  { id = "park", label = "In the park by Hanover Gate, near the gap in the railings", when = "met:hemsworth" },
   { id = "soho", label = "At the gaming tables in Greek Street, Soho", when = "clue:waybill12|clue:hale_story|clue:hemsworth_admits" },
 ]
 

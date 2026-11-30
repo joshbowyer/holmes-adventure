@@ -557,10 +557,10 @@ options = [
 id = "how"
 prompt = "How did he come to die of gas?"
 options = [
-  { id = "accident", label = "The flame blew out, or the company's pressure failed" },
-  { id = "tap", label = "Someone came into his room and turned his tap on, unlit, while he slept", when = "clue:gas_tap|clue:g_case" },
-  { id = "meter", label = "Someone shut the gas off at the meter, so his burning jet went out, and turned it on again", when = "clue:meter" },
-  { id = "chloral", label = "He was given too much chloral, and the gas was only a blind", when = "clue:chloral|clue:surgeon" },
+  { id = "accident", label = "The flame blew out in a draught, or the company's pressure failed and came back in the night" },
+  { id = "tap", label = "Someone came quietly into his room while he slept and turned his tap full on, unlit", when = "clue:gas_tap|clue:g_case" },
+  { id = "meter", label = "Someone shut the gas at the meter until his jet went out, then turned it on again", when = "clue:meter" },
+  { id = "chloral", label = "He was given too much chloral in his hot water, and the open gas was only a blind", when = "clue:chloral|clue:surgeon" },
 ]
 
 [[final.questions]]
@@ -571,46 +571,47 @@ options = [
   { id = "lady", label = "At 9:50, as the veiled lady left", when = "clue:visitors|clue:prothero_night" },
   { id = "reisz", label = "At 11:05, as Mr Reisz left", when = "clue:visitors|clue:prothero_night" },
   { id = "gap", label = "Between 11:40 and 11:55", when = "clue:kitchen_gas|clue:vesey_watch" },
+  { id = "visit", label = "Between 10:30 and 11:05, while Mr Reisz sat with him", when = "clue:visitors|clue:prothero_night" },
 ]
 
 [[final.questions]]
 id = "why"
 prompt = "Why?"
 options = [
-  { id = "money", label = "For whatever money he had about him" },
-  { id = "feud", label = "Over the quarrel in print about his problems", when = "met:gilchrist" },
-  { id = "bribe", label = "Because he knew of the offer to buy the match", when = "clue:a1_read|clue:divan_row" },
-  { id = "letters", label = "Because he held Mrs Mallender's letters", when = "clue:b1_read|clue:b2_read|clue:isobel_story" },
-  { id = "stakes", label = "Because he knew the match stakes had been spent, and wanted money for his silence", when = "clue:c1_read|clue:c2_read" },
+  { id = "money", label = "For the money and the week's fees he had about him that night" },
+  { id = "feud", label = "Over the long quarrel in print about his problems, grown past bearing", when = "met:gilchrist" },
+  { id = "bribe", label = "Because he knew of the offer to buy the match, and might tell the Divan", when = "clue:a1_read|clue:divan_row" },
+  { id = "letters", label = "Because he held Mrs Mallender's letters and would not give them back", when = "clue:b1_read|clue:b2_read|clue:isobel_story" },
+  { id = "stakes", label = "Because he knew the match stakes had been spent, and asked a price for silence", when = "clue:c1_read|clue:c2_read" },
 ]
 
 [[final.questions]]
 id = "fortuna"
 prompt = "What did the 'Fortuna' problems carry?"
 options = [
-  { id = "chess", label = "Nothing: they were only bad problems" },
-  { id = "tips", label = "Betting tips for the sporting men at the Divan", when = "clue:scrapbook" },
-  { id = "offer", label = "Carbury's offer to buy Reisz to lose the match, and Reisz's refusal", when = "clue:a1_read|clue:a2_read" },
-  { id = "sale", label = "Reisz offering to sell the match, and Carbury agreeing", when = "clue:a1_read|clue:a2_read" },
+  { id = "chess", label = "Nothing: they were only bad problems, set by an idle amateur" },
+  { id = "tips", label = "Betting tips on the coming match, for the sporting men at the Divan", when = "clue:scrapbook" },
+  { id = "offer", label = "Carbury's offer to buy Reisz to lose the match, and the refusal", when = "clue:a1_read|clue:a2_read" },
+  { id = "sale", label = "Reisz's offer to sell the match to Carbury, and Carbury's agreement", when = "clue:a1_read|clue:a2_read" },
 ]
 
 [[final.questions]]
 id = "amaranth"
 prompt = "What did the 'Amaranth' problems carry?"
 options = [
-  { id = "chess", label = "Nothing: they were only bad problems" },
-  { id = "elope", label = "An elopement, planned between Mr Vesey and Mrs Mallender, and given up", when = "clue:b1_read|clue:b2_read" },
-  { id = "demands", label = "Pardew's demands for money from Mrs Mallender", when = "clue:b1_read|clue:b2_read|clue:isobel_story" },
-  { id = "verse", label = "Lines of Mr Vesey's verse, for those who had the book", when = "clue:key_b" },
+  { id = "chess", label = "Nothing: they were only bad problems, set by an idle amateur" },
+  { id = "elope", label = "An elopement planned by Mr Vesey and Mrs Mallender, then given up", when = "clue:b1_read|clue:b2_read" },
+  { id = "demands", label = "Pardew's demands for money from Mrs Mallender, and her promises to pay", when = "clue:b1_read|clue:b2_read|clue:isobel_story" },
+  { id = "verse", label = "Lines of Mr Vesey's verse, sent to those who owned his book", when = "clue:key_b" },
 ]
 
 [[final.questions]]
 id = "redbook"
 prompt = "What became of Pardew's little red book?"
 options = [
-  { id = "never", label = "There was no such book" },
-  { id = "lady", label = "The veiled lady took it", when = "met:isobel" },
-  { id = "reisz", label = "Mr Reisz took it on Saturday night", when = "met:reisz" },
+  { id = "never", label = "There was no such book, whatever his clients may have supposed" },
+  { id = "lady", label = "The veiled lady took it from his desk on Saturday evening", when = "met:isobel" },
+  { id = "reisz", label = "Mr Reisz took it from the desk when he called on Saturday night", when = "met:reisz" },
   { id = "burned", label = "Mr Gilchrist picked the drawer, took it, and burned it in his grate", when = "clue:red_ash" },
 ]
 
@@ -856,7 +857,7 @@ walkthrough = [
   "up", "up", "w", "examine grate", "examine felt slippers", "examine chest of drawers",
   "take passbook", "examine passbook",
   "hint", "y", "hint", "y",
-  "accuse", "gilchrist", "meter", "11:40", "stakes", "carbury's offer", "elopement", "burned", "y",
+  "accuse", "gilchrist", "meter", "11:40", "stakes", "buy reisz", "elopement", "burned", "y",
 ]
 wrong_path = [
   "accuse", "nobody", "blew out", "after midnight", "money", "only bad", "only bad", "no such", "y", "",

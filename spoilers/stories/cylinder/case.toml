@@ -610,7 +610,7 @@ prompt = "What is the will cylinder?"
 options = [
   { id = "genuine", label = "Genuine: Mr Ashdown spoke it, as Quarrie says" },
   { id = "another_day", label = "Mr Ashdown's own words, spoken on some other day than Quarrie says", when = "clue:rain_book|clue:will_bell_true" },
-  { id = "imitation", label = "Another man imitating Mr Ashdown's voice", when = "met:edmund" },
+  { id = "imitation", label = "Another man imitating Mr Ashdown's voice closely enough to deceive his children", when = "met:edmund" },
   { id = "pieced", label = "A copy pieced together from parts of Mr Ashdown's other cylinders", when = "clue:will_fork_true|clue:horns" },
 ]
 
@@ -619,7 +619,7 @@ id = "where"
 prompt = "Where was it made?"
 options = [
   { id = "study", label = "In Mr Ashdown's study at the Larches" },
-  { id = "laboratory", label = "In the laboratory at the Larches", when = "visited:laboratory" },
+  { id = "laboratory", label = "In the laboratory at the Larches, on the new machine", when = "visited:laboratory" },
   { id = "kentish", label = "In Quarrie's rooms in Kentish Town", when = "visited:orme_room" },
 ]
 
@@ -627,19 +627,19 @@ options = [
 id = "when"
 prompt = "When was it made?"
 options = [
-  { id = "second", label = "On the afternoon of 2 May, as Quarrie says" },
-  { id = "third", label = "Late on the night of 3 May", when = "clue:rain_book" },
+  { id = "second", label = "On the afternoon of 2 May, in the study, as Quarrie says" },
+  { id = "third", label = "Late on the night of 3 May, four days before Mr Ashdown died", when = "clue:rain_book" },
   { id = "ninth", label = "Late on the night of 9 May, two days after Mr Ashdown died", when = "clue:rain_book" },
-  { id = "eleventh", label = "On the morning of 11 May, before it was produced", when = "clue:new_will|clue:orme_story" },
+  { id = "eleventh", label = "On the morning of 11 May, before it was produced to the family", when = "clue:new_will|clue:orme_story" },
 ]
 
 [[final.questions]]
 id = "signed"
 prompt = "What did Mr Ashdown believe he was signing on 2 May?"
 options = [
-  { id = "will", label = "His new will, knowing what it was" },
+  { id = "will", label = "His new will, knowing what it was and what it left" },
   { id = "assignment", label = "The assignment of his patents to the American syndicate", when = "clue:dunn_signing|clue:bates_signing" },
-  { id = "nothing", label = "Nothing: his signature was forged", when = "clue:new_will" },
+  { id = "nothing", label = "Nothing at all: his signature on the will was forged", when = "clue:new_will" },
 ]
 
 [[final.questions]]
@@ -647,8 +647,8 @@ id = "death"
 prompt = "How did Mr Ashdown die?"
 options = [
   { id = "natural", label = "Naturally, of his heart, in his sleep" },
-  { id = "poison", label = "Poisoned with his digitalis drops", when = "clue:edmund_claim" },
-  { id = "overdose", label = "An overdose given by mistake", when = "clue:medicine_book" },
+  { id = "poison", label = "Poisoned with his digitalis drops, given in a heavy dose", when = "clue:edmund_claim" },
+  { id = "overdose", label = "An overdose of his drops, given by mistake in the night", when = "clue:medicine_book" },
 ]
 
 [final.solution]
