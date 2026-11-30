@@ -134,7 +134,9 @@ must never learn it outside the game.
   must really work as typed; ASK HIM / ASK HER reach the one person present or the
   last one spoken to. ASK works without "about" too (ASK TIDCOMBE WHAT HE FOUND). But
   ASK ABOUT X with no one named, in a room with more than one person, always answers
-  "Ask whom?" (user, 2026-11-29): never guess whom the player means. **Hint coins are only coppers, sixpences or shillings** (user,
+  "Ask whom?" (user, 2026-11-29): never guess whom the player means. Topics ignore which pronoun or name is
+  used for the speaker: "what I found" answers to ASK TIDCOMBE ABOUT WHAT HE FOUND,
+  WHAT THEY FOUND or WHAT TIDCOMBE FOUND (user, 2026-11-29). **Hint coins are only coppers, sixpences or shillings** (user,
   2026-11-29), by the setting's wealth: coppers where the case is poor (sewers, docks,
   yards, a lighthouse, a village, a remote station), sixpences for middling places, and
   shillings among the rich. All cases were converted: coppers for the tutorial (pennies),

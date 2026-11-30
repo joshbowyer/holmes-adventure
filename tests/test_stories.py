@@ -355,6 +355,12 @@ class StoryTests(unittest.TestCase):
         self.assertNotIn("driver_story", g.state.clues)
         g.handle("ask tidcombe")                         # a name and no topic
         self.assertTrue(g.failed)
+        g.state.clues.remove("fireman_story")
+        g.handle("ask tidcombe about what he found")    # "what i found", as he put it
+        self.assertIn("fireman_story", g.state.clues)
+        g.state.clues.remove("fireman_story")
+        g.handle("ask tidcombe about what tidcombe found")
+        self.assertIn("fireman_story", g.state.clues)
 
     def test_sources_exist(self):
         self.assertTrue(build.source_dirs(), "no story sources found")

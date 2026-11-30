@@ -667,8 +667,26 @@ class Game:
         if key is None or not self.run_first(ch["topics"][key], f"topic:{tid}:{key}"):
             self.fail(ch.get("unknown_topic") or f"{ch['name']} has nothing to say on that head.")
 
+    PERSON_WORDS = {"i", "me", "my", "mine", "myself", "you", "your", "yours", "yourself",
+                    "he", "him", "his", "himself", "she", "her", "hers", "herself",
+                    "they", "them", "their", "theirs", "themselves", "we", "us", "our"}
+
+    def _person_blind(self, text: str, own: set[str]) -> str:
+        """A topic with its pronouns and the speaker's own name made alike, so that
+        'what i found', 'what he found' and 'what tidcombe found' are one topic."""
+        out = []
+        for w in text.replace("-", " ").split():
+            w = "*" if w in self.PERSON_WORDS or w in own else w
+            if not (w == "*" and out and out[-1] == "*"):
+                out.append(w)
+        return " ".join(out)
+
     def _topic_key(self, ch: dict, topic: str) -> str | None:
         topic = topic.strip().lower()
+        own = {w for n in [ch.get("name", "")] + list(ch.get("aliases", []))
+               for w in n.lower().replace("-", " ").split()
+               if w not in ("mr", "mrs", "miss", "the", "a", "an", "dr", "sir")}
+        blind = self._person_blind(topic, own)
         words = topic.replace("-", " ").split()
         partial = None
         for key, variants in ch["topics"].items():
@@ -677,6 +695,9 @@ class Game:
                 names += [a.lower() for a in v.get("aliases", [])]
             if topic in names:
                 return key
+            if blind != topic or "*" in blind:
+                if blind in [self._person_blind(n, own) for n in names]:
+                    return key
             vocab = {w for n in names for w in n.replace("-", " ").split()}
             if partial is None and words and all(w in vocab for w in words):
                 partial = key
