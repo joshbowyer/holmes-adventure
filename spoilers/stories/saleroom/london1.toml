@@ -1,0 +1,579 @@
+# ====================================================================================
+# LONDON, FIRST PART: the restorer, the framers, the cab rank, Vine Street, the agency
+# ====================================================================================
+
+[case.travel.places.fitzroy_square]
+name = "Fitzroy Square"
+aliases = ["fitzroy square", "brancaleone's", "the restorer's", "restorer's", "the restorer", "brancaleone"]
+when = "clue:wynn_vermeer|clue:wynn_notes|clue:day_book"
+text = "We drove up through Soho to Fitzroy Square, a tall, grey, faded square of painters and foreigners, where the windows stood open in the heat and somebody was playing a fiddle badly."
+
+[case.travel.places.long_acre]
+name = "Long Acre"
+aliases = ["long acre", "glazebrook's", "glazebrook", "the framers", "framers", "the frame-makers"]
+when = "clue:frame|clue:ashby_frame|clue:day_book"
+text = "We drove to Long Acre, the street of the coach-builders and the carvers and gilders, loud with hammers and smelling of size and glue."
+
+[case.travel.places.vine_street]
+name = "Vine Street"
+aliases = ["vine street", "vine street station", "the police station", "police station", "dunmore", "c division"]
+when = "clue:arrivals|clue:fludd_night"
+text = "We drove the short way round to Vine Street, a narrow lane behind Piccadilly, where the police station of C Division stands."
+
+[case.travel.places.greek_street]
+name = "Soho"
+aliases = ["soho", "greek street", "burrows'", "burrows' agency", "the agency", "agency", "burrows"]
+when = "clue:ashby_self"
+text = "We drove into Soho, through streets of little French and Italian shops and eating-houses, to Greek Street."
+
+# ---------------------------------------------------------------- rooms: Fitzroy Square
+
+[rooms.fitzroy_square]
+name = "Fitzroy Square"
+aliases = ["fitzroy square", "square", "street"]
+description = """
+Fitzroy Square: tall houses of grey stone round a dusty garden, gone down in the world to studios and lodgings. On the door of one, a brass plate. The door was to the north.
+"""
+[rooms.fitzroy_square.exits]
+north = { to = "studio", aliases = ["door", "brancaleone's", "in"] }
+in = { to = "studio", aliases = ["door"] }
+
+[rooms.studio]
+name = "Signor Brancaleone's Studio"
+aliases = ["studio", "brancaleone's studio"]
+description = """
+A great bare north-lit room on the first floor, smelling of turpentine, mastic, and coffee: pictures in every stage of cleaning on easels and against the walls, a long table of bottles and swabs and spirit-lamps, and at a big easel by the window a picture under a cloth. A dark girl was grinding colour at a slab. A door to the east led to a little back room; the stairs went down to the square.
+"""
+[rooms.studio.exits]
+down = { to = "fitzroy_square", aliases = ["stairs", "square", "out"] }
+out = { to = "fitzroy_square", aliases = ["square"] }
+east = { to = "back_room", aliases = ["back room", "little back room", "door"] }
+
+[rooms.back_room]
+name = "The Back Room"
+aliases = ["back room"]
+description = """
+A little back room with a window on a yard, where the restorer kept his books, his files of photographs in a tall press, and a camera on a tripod. The studio was to the west.
+"""
+[rooms.back_room.exits]
+west = { to = "studio", aliases = ["studio", "out"] }
+
+# ---------------------------------------------------------------- rooms: Long Acre
+
+[rooms.long_acre]
+name = "Long Acre"
+aliases = ["long acre", "street"]
+description = """
+Long Acre: a long, busy, noisy street of coach-builders' yards and carvers' and gilders' shops, with gilt frames hanging in the windows like empty mirrors. Over one shop, GLAZEBROOK & SON. The shop was to the south.
+"""
+[rooms.long_acre.exits]
+south = { to = "glaze_shop", aliases = ["shop", "glazebrook's", "in"] }
+in = { to = "glaze_shop", aliases = ["shop"] }
+
+[rooms.glaze_shop]
+name = "Glazebrook's Shop"
+aliases = ["shop", "glazebrook's shop"]
+description = """
+A long shop full of frames, new and old, gilt and black, hanging on every wall and stacked on the floor; a counter; and behind it an old man with gold leaf on his cuffs. A door at the back led south to the workroom; the street was to the north.
+"""
+[rooms.glaze_shop.exits]
+north = { to = "long_acre", aliases = ["street", "out"] }
+out = { to = "long_acre", aliases = ["street"] }
+south = { to = "workroom", aliases = ["workroom", "back", "door"] }
+
+[rooms.workroom]
+name = "The Workroom"
+aliases = ["workroom"]
+description = """
+The workroom: long benches under skylights, carvers at work with chisels on garlands of limewood, a gilder laying leaf with a squirrel-hair brush, a pot of size on a stove, and by the door a high desk with a big book on it. A lean, bald foreman in a leather apron stood at the desk. The shop was to the north.
+"""
+[rooms.workroom.exits]
+north = { to = "glaze_shop", aliases = ["shop", "out"] }
+out = { to = "glaze_shop", aliases = ["shop"] }
+
+# ---------------------------------------------------------------- rooms: Vine Street
+
+[rooms.vine_street]
+name = "Vine Street"
+aliases = ["vine street", "lane", "street"]
+description = """
+Vine Street: a mean little lane behind the grandeur of Piccadilly, with the blue lamp of the police station over a door. The station was to the west.
+"""
+[rooms.vine_street.exits]
+west = { to = "charge_room", aliases = ["station", "police station", "door", "in"] }
+in = { to = "charge_room", aliases = ["station"] }
+
+[rooms.charge_room]
+name = "The Charge Room"
+aliases = ["charge room", "station"]
+description = """
+The charge room of Vine Street station: a high desk, a bench for prisoners, a clock, and a smell of carbolic. A massive sergeant sat at the desk. A stair went up to the section house, where the single men sleep; the street was to the east.
+"""
+[rooms.charge_room.exits]
+east = { to = "vine_street", aliases = ["street", "out"] }
+out = { to = "vine_street", aliases = ["street"] }
+up = { to = "section_house", aliases = ["stair", "section house"] }
+
+[rooms.section_house]
+name = "The Section House"
+aliases = ["section house", "dormitory"]
+description = """
+A long dormitory under the roof, with iron beds in rows and the blinds down against the sun, where the night men sleep by day. One big young constable sat on the edge of his bed in his shirt, rubbing his eyes. The stair went down.
+"""
+[rooms.section_house.exits]
+down = { to = "charge_room", aliases = ["stair", "out"] }
+
+# ---------------------------------------------------------------- rooms: Soho
+
+[rooms.greek_street]
+name = "Greek Street"
+aliases = ["greek street", "soho", "street"]
+description = """
+Greek Street, Soho: narrow and hot and foreign, with onions hanging in the shop doors and a smell of coffee. Up one dark stair, a painted board on the door-post. The stair was to the west.
+"""
+[rooms.greek_street.exits]
+west = { to = "agency", aliases = ["stair", "door", "burrows'", "agency", "up", "in"] }
+up = { to = "agency", aliases = ["stair"] }
+in = { to = "agency", aliases = ["stair"] }
+
+[rooms.agency]
+name = "Burrows' Agency"
+aliases = ["agency", "burrows' agency", "office"]
+description = """
+A small, close office on the first floor: a counter, a bench for clerks waiting to be hired, a card cabinet of little drawers, and a window on Greek Street. A stout widow in black with a pen behind her ear sat behind the counter. The stair went down to the street.
+"""
+[rooms.agency.exits]
+down = { to = "greek_street", aliases = ["stair", "street", "out"] }
+out = { to = "greek_street", aliases = ["street"] }
+
+# ---------------------------------------------------------------- items
+
+[items.fs_plate]
+name = "brass plate"
+aliases = ["plate", "door", "garden", "houses"]
+location = "fitzroy_square"
+scenery = true
+description = "A brass plate: SIG. T. BRANCALEONE. RESTORATION OF PICTURES. FIRST FLOOR."
+
+[items.studio_table]
+name = "long table"
+aliases = ["table", "bottles", "swabs", "spirit-lamps", "spirit lamps"]
+location = "studio"
+scenery = true
+description = "A long table of bottles and jars, cotton-wool swabs, palette-knives, and spirit-lamps: the restorer's whole pharmacy."
+
+[items.studio_pictures]
+name = "pictures"
+aliases = ["easels", "walls", "slab", "colour"]
+location = "studio"
+scenery = true
+container = true
+description = "Pictures half cleaned, with clean windows of colour opened in a brown fog of old varnish."
+details = [ { when = "loc:coin_studio:studio_pictures", text = "On the ledge of one easel lay a shilling, among the brushes." } ]
+
+[items.coin_studio]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "studio_pictures"
+coin = true
+description = "A shilling with a smear of vermilion on it."
+take_text = "I took the shilling."
+
+[items.big_easel]
+name = "big easel"
+aliases = ["cloth", "picture under a cloth", "covered picture", "copy"]
+location = "studio"
+scenery = true
+description = "I lifted the cloth before anyone could stop me. On the big easel stood a Dutch landscape of a road between trees, a watermill, and a cloudy sky, very fresh and fine; and on a small easel beside it, a photograph of the same picture, with a label: \"Easterbrook. Hobbema.\" The landscape on the easel was not being cleaned. It was being painted, and was all but finished."
+clue = "copies"
+
+[items.photo_press]
+name = "press"
+aliases = ["tall press", "files", "photographs", "books"]
+location = "back_room"
+scenery = true
+description = "A tall press of files, one for every picture Brancaleone had cleaned in twenty years, each with photographs before and after."
+details = [ { text = "The Vermeer file was on top, labelled \"Easterbrook. Vermeer. May.\"" } ]
+
+[items.vermeer_file]
+name = "Vermeer file"
+aliases = ["file", "easterbrook", "may", "photograph after cleaning"]
+location = "back_room"
+scenery = true
+description = "In the file, two photographs of the Vermeer: one before cleaning, brown as gravy, and one after, dated on the back \"28 May 1895\", in which the picture was as bright as the day it was painted. In the window-sill, lower left, quite clear, was a pin-hole with a little forked crack running from it, like a Y."
+clue = "branc_photo"
+
+[items.bs_camera]
+name = "camera"
+aliases = ["tripod", "window", "yard"]
+location = "back_room"
+scenery = true
+description = "A camera on a tripod by the window, for the photographs."
+
+[items.frames_wall]
+name = "frames"
+aliases = ["walls", "gilt frames", "black frames", "counter"]
+location = "glaze_shop"
+scenery = true
+container = true
+description = "Frames of every size and style, from a locket's to a cathedral's."
+details = [ { when = "loc:coin_frames:frames_wall", text = "In the corner of a small frame on the counter, somebody had dropped a shilling." } ]
+
+[items.coin_frames]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "frames_wall"
+coin = true
+description = "A shilling with gold leaf on its edge."
+take_text = "I took the shilling."
+
+[items.benches]
+name = "benches"
+aliases = ["skylights", "carvers", "gilder", "size", "stove", "limewood"]
+location = "workroom"
+scenery = true
+description = "Carvers' benches under the skylights, and a gilder at his cushion, laying gold leaf on a frame with his breath held."
+
+[items.workbook]
+name = "big book"
+aliases = ["book", "workbook", "work book", "high desk", "desk"]
+location = "workroom"
+scenery = true
+description = """
+The workroom book, in which every job is entered with the date and what was found. Under 14 June: "Messrs L. & P., lot 87, Vermeer, 18 x 15 1/4. Old frame off (to be regilt, kept here). Canvas on its old oak stretcher, held by the old square iron tacks, 32, rusty but sound. Small loss in paint of sill, lower left (pin-hole, crack). Fitted to new carved frame with 4 brass plates and screws. T." And under 15 June: "Lot 87 called for 3:30 by Mr Ashby, in four-wheeler."
+"""
+clue = "glaze_book"
+
+[items.old_frame]
+name = "old frame"
+aliases = ["shabby frame", "the old frame"]
+location = "workroom"
+scenery = true
+description = "The Vermeer's old frame, leaning against the wall to be regilt: shabby, chipped, and two hundred years old, with the dust of the picture's outline still in its rebate."
+
+[items.vs_desk]
+name = "high desk"
+aliases = ["desk", "bench", "clock", "carbolic"]
+location = "charge_room"
+scenery = true
+description = "The sergeant's high desk, with the occurrence book open on it."
+
+[items.beds]
+name = "beds"
+aliases = ["iron beds", "blinds", "dormitory"]
+location = "section_house"
+scenery = true
+container = true
+description = "Iron beds in rows, most of them with a sleeping policeman in them."
+details = [ { when = "loc:coin_beds:beds", text = "On the floor between two beds lay a shilling." } ]
+
+[items.coin_beds]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "beds"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling, and left a shilling's worth of guilt."
+
+[items.gs_board]
+name = "painted board"
+aliases = ["board", "door-post", "stair", "onions", "shops"]
+location = "greek_street"
+scenery = true
+description = "A painted board: BURROWS' CLERICAL AGENCY. CLERKS, BOOKKEEPERS, AND COPYISTS SUPPLIED. E. BURROWS, PROPRIETRESS. FIRST FLOOR."
+
+[items.card_cabinet]
+name = "card cabinet"
+aliases = ["cabinet", "drawers", "little drawers", "counter", "bench"]
+location = "agency"
+scenery = true
+description = "A cabinet of little drawers, in which, I supposed, every clerk on Mrs Burrows's books had his card."
+
+[items.eng_letter]
+name = "agency letter"
+aliases = ["letter", "engagement letter", "ashby's letter", "burrows' letter"]
+location = "nowhere"
+description = "A letter on the printed paper of BURROWS' CLERICAL AGENCY, GREEK STREET, SOHO: \"Messrs Lydgate & Pomfret. Gentlemen, We have pleasure in sending you Mr Valentine Ashby, of whom we can speak in the highest terms, as clerk for your season, at two guineas a week. We are, Gentlemen, &c., J. Burrows.\""
+
+# ---------------------------------------------------------------- people
+
+[characters.brancaleone]
+name = "Signor Brancaleone"
+aliases = ["brancaleone", "signor brancaleone", "tullio brancaleone", "restorer", "italian"]
+location = "studio"
+description = "Signor Tullio Brancaleone, restorer of pictures: a little, round, bald Italian of sixty with a fringe of white hair, quick black eyes, and fingers stained every colour of the rainbow."
+presence = "Signor Brancaleone stood at his table, mixing something in a saucer."
+unknown_topic = '''"Non so, signore. I don't know," said Brancaleone.'''
+unknown_show = '''Brancaleone looked at it, and shrugged with his whole body.'''
+
+[[characters.brancaleone.greeting]]
+text = '''"The doctor of Mr Holmes! Come in, come in; mind the varnish. The Vermeer? Ah, Dio, I have heard. You want to know what I did to it, and when, and who came to see me at work, yes? I tell you all. And I have photographs of everything; always, before and after. They are in the back room."'''
+
+[[characters.brancaleone.topics.vermeer]]
+aliases = ["the vermeer", "vermeer", "what i did", "what he did", "what you did", "when", "the varnish", "varnish"]
+text = '''"It came on the 14th of May, with Mr Wynn, and went back on the 1st of June, with Mr Wynn. In between I take off the old varnish, very slow, very careful, and put a new one, mastic, very thin. I touch nothing else; a little retouch in the carpet, that is all. Nobody else work on it. On the 28th I photograph it, after, as I always do. A noble picture, signore. I wept a little, cleaning the face."'''
+effects = ["clue:branc_story"]
+
+[[characters.brancaleone.topics.visitors]]
+aliases = ["who came to see me at work", "who came", "visitors", "who came to see him at work", "who came to see you at work", "at work"]
+text = '''"Mr Wynn came twice, to see how it went. And the young clerk from Lydgate's, Mr Ashby, came once, on the 20th, to ask when it would be ready; and he stay a whole hour, watching me work, asking about my varnishes, how I make the old crackle stand up, what spirit I use. Very intelligent young man. Very interested. I like him."'''
+effects = ["clue:branc_ashby"]
+
+[[characters.brancaleone.shows.needle]]
+text = '''Brancaleone looked at the needle, and at me, and his face went grave. "You have tried the paint with this? Soft? Then it is new paint, signore. Two hundred years and it is like glass. That is not the picture I cleaned."'''
+
+[characters.lucia]
+name = "Lucia"
+aliases = ["lucia", "girl", "dark girl", "daughter"]
+location = "studio"
+description = "Lucia Brancaleone, the restorer's daughter: dark, fierce, and twenty, grinding colour with her sleeves rolled up, who looked at me as though I had come to arrest her father."
+presence = "Lucia, his daughter, ground colour at a slab."
+unknown_topic = '''Lucia only looked at me.'''
+unknown_show = '''Lucia glanced at it and went on grinding.'''
+
+[[characters.lucia.greeting]]
+text = '''"My father is a great restorer, signore. Whatever they say. If you want to know about the copies, ask him, not me."'''
+
+[[characters.lucia.topics.copies]]
+aliases = ["the copies", "copies", "copy", "the hobbema", "hobbema", "big easel"]
+text = '''She put down her muller. "He paints copies of what he cleans, sometimes, when he loves a picture. And some dealers buy them, and sell them as 'school of', and nobody is cheated who knows anything. That one is the Easterbrook Hobbema; he cleaned it last year. It is not a crime, signore. It is not the Vermeer."'''
+effects = ["clue:lucia_copies"]
+
+[characters.glazebrook]
+name = "Mr Glazebrook"
+aliases = ["glazebrook", "mr glazebrook", "samuel glazebrook", "old man", "carver"]
+location = "glaze_shop"
+description = "Mr Samuel Glazebrook, carver and gilder: a little old man with gold leaf on his cuffs and in his eyebrows, who had framed pictures for three generations of dukes."
+presence = "Mr Glazebrook stood behind his counter."
+unknown_topic = '''"Couldn't tell you that, sir," said Glazebrook.'''
+unknown_show = '''Glazebrook looked at it. "Not our work, sir."'''
+
+[[characters.glazebrook.greeting]]
+text = '''"Lydgate's Vermeer? A beautiful job, sir, that frame, though I say it. Toft fitted it, in the workroom; it's all in the book. Ask me how we fit, if you like; we fit as our grandfathers did."'''
+
+[[characters.glazebrook.topics.fit]]
+aliases = ["how we fit", "how you fit", "how they fit", "fit", "fitting", "the fitting", "the second fitting", "second fitting", "holes", "rough holes", "wax"]
+text = '''"Brass plates and brass screws, sir, four to a picture, and every hole we leave filled with gilder's wax, so you'd never see it. That's Glazebrook's fitting." He listened while I told him what I had seen in the rebate. "Rough holes beside ours? Then somebody's had that picture out of our frame and put a picture back, sir, since it left this shop. Not us."'''
+effects = ["clue:glaze_fit"]
+
+[characters.toft]
+name = "Toft"
+aliases = ["toft", "foreman", "lean foreman", "bald foreman"]
+location = "workroom"
+description = "Toft, Glazebrook's foreman: lean, bald, and silent, with a carpenter's pencil behind his ear and forty years of frames in his hands."
+presence = "Toft, the foreman, stood at the high desk."
+unknown_topic = '''"Couldn't say," said Toft.'''
+unknown_show = '''Toft looked at it and said nothing.'''
+
+[[characters.toft.greeting]]
+text = '''"I fitted it, sir. The 14th. It's in the book. Ask me about the young gentleman, if it's him you've come about; he never took his eyes off it."'''
+
+[[characters.toft.topics.young_gentleman]]
+aliases = ["the young gentleman", "young gentleman", "ashby", "mr ashby", "him", "the clerk"]
+text = '''"Came with it in a four-wheeler, the 14th, and sat by my bench the whole morning while I fitted it, asking how we did this and that, and talking about Paris, where he'd been, he said. Never took his eyes off it. Came back for it the next day, half past three, and carried it out to his cab himself, in its case. Pleasant young gentleman. Very handy with his hands, I noticed; he'd done carpentering, I'd say."'''
+effects = ["clue:toft"]
+
+[characters.pedley]
+name = "Pedley"
+aliases = ["pedley", "four-wheeler man", "cabman", "old cabman", "driver"]
+location = "st_james_rank"
+description = "Pedley, driver of an old four-wheeler: a fat, purple, sleepy old man in a coat of capes, who had driven the same growler off the same rank for twenty years."
+presence = "Old Pedley sat on the box of his four-wheeler, half asleep."
+unknown_topic = '''"Couldn't say, guv'nor," said Pedley.'''
+unknown_show = '''Pedley looked at it. "No, guv'nor."'''
+
+[[characters.pedley.greeting]]
+text = '''"Four-wheeler, guv'nor? I do Lydgate's work mostly: pictures in cases, to and fro. Ask me about Lydgate's work, any day you like; I mind 'em all."'''
+
+[[characters.pedley.topics.work]]
+aliases = ["lydgate's work", "work", "pictures", "the 15th", "15th", "the 14th", "14th", "the vermeer", "glazebrook's", "long acre"]
+when = "clue:day_book"
+text = '''"The 14th and the 15th, guv'nor? Aye: the young clerk, Mr Ashby, and a picture in a flat case, to Long Acre and back. Going back on the 15th, from Long Acre, he has me stop on the way in Cambridge Street, Pimlico, No. 31, for some papers he'd forgot, he says, and takes the case in with him, careful, and he's a good twenty minutes; then out again with the case and on to King Street. I mind it because I nearly got a summons for loitering."'''
+effects = ["clue:pedley"]
+
+[[characters.pedley.topics.work]]
+text = '''"Lydgate's work? Pictures to framers and cleaners and such, guv'nor, twice a week. You'd have to tell me which."'''
+
+[characters.oakshott]
+name = "Sergeant Oakshott"
+aliases = ["oakshott", "sergeant oakshott", "sergeant", "massive sergeant", "desk sergeant"]
+location = "charge_room"
+description = "Sergeant Oakshott: vast, calm, and grey, who had sat at that desk through two Jubilees and a coronation riot, and would sit through the Last Judgement."
+presence = "Sergeant Oakshott sat at the high desk."
+unknown_topic = '''"Couldn't say, sir," said Oakshott.'''
+unknown_show = '''Oakshott looked at it. "No, sir."'''
+
+[[characters.oakshott.greeting]]
+text = '''"Morning, sir. Lydgate's? Aye: I put Dunmore on their strongroom door two nights, at their asking. He's upstairs in the section house; you can go up. Ask me about the orders, if you want them."'''
+
+[[characters.oakshott.topics.orders]]
+aliases = ["the orders", "orders", "dunmore", "two nights"]
+text = '''"Thursday night and Friday night, nine till seven, PC Dunmore, 214 C, on the strongroom door at Lydgate & Pomfret's, King Street, at the firm's request, on account of a threatening letter. Relieved seven a.m. by nobody; the firm's own people take over by day. It's in the book."'''
+effects = ["clue:oakshott"]
+
+[characters.dunmore]
+name = "PC Dunmore"
+aliases = ["dunmore", "pc dunmore", "constable", "young constable", "big young constable"]
+location = "section_house"
+description = "PC Dunmore, 214 C: a big, fair, honest young Devonian, sleepy, unshaven, and plainly frightened of being in trouble."
+presence = "PC Dunmore sat on the edge of his bed, rubbing his eyes."
+unknown_topic = '''"I couldn't say, sir," said Dunmore.'''
+unknown_show = '''Dunmore looked at it, worried. "No, sir."'''
+
+[[characters.dunmore.greeting]]
+text = '''"Is it about last night, sir? I never left my chair, sir, not once. Nobody come by. You can ask me about last night, and about this morning; I'll tell the truth."'''
+
+[[characters.dunmore.topics.night]]
+aliases = ["last night", "night", "never left", "the chair", "chair", "the gin", "gin", "slept"]
+text = '''He went red. "I never left my chair, sir. That's the truth. Old Fludd brought me a drop of something at three, for the damp down there, and I'll own I dozed after, maybe an hour. But I was sat across the door, sir, on my chair, against it. Nobody could have got by me without walking over my legs, and nobody did, for I'd have woke. And the door was locked, both locks; I tried it at six."'''
+effects = ["clue:dunmore_night"]
+
+[[characters.dunmore.topics.morning]]
+aliases = ["this morning", "morning", "seven", "who came"]
+text = '''"Mr Ashby come down first, sir, a bit before seven, the young clerk, with his folder under his arm, and stood by me chatting very pleasant about policemen in France till Mr Pomfret come and opened up. Then the porters come in and started carrying, and Mr Ashby went in with them to help, and Fludd after, and then Fludd found the card. I come off at seven and went home."'''
+effects = ["clue:dunmore_morning"]
+
+[characters.burrows]
+name = "Mrs Burrows"
+aliases = ["burrows", "mrs burrows", "widow", "stout widow", "proprietress"]
+location = "agency"
+description = "Mrs Burrows, proprietress of Burrows' Agency: a stout, shrewd widow in black bombazine with a pen behind her ear, who had placed clerks in half the counting-houses of London and remembered every one."
+presence = "Mrs Burrows sat behind her counter."
+unknown_topic = '''"That's not a thing I'd know, sir," said Mrs Burrows.'''
+unknown_show = '''Mrs Burrows glanced at it. "Nothing to do with me, sir."'''
+
+[[characters.burrows.greeting]]
+text = '''"Good morning, sir. If it's a clerk you want, I have several. If it's particulars of one of my clerks you want, I don't give them to strangers who walk in off the street, sir, not for the asking. If you've a letter with my name on it, about one of mine, show it me, and we'll see."'''
+
+[[characters.burrows.topics.clerks]]
+aliases = ["particulars", "my clerks", "clerks", "ashby", "valentine ashby", "mr ashby", "one of mine"]
+text = '''"I don't discuss my clerks with strangers, sir. Show me something with my name on it, and I'll tell you if it's mine."'''
+
+[[characters.burrows.shows.eng_letter]]
+text = '''Mrs Burrows read the letter through twice, and her face set like a jelly in a cold larder. "That is my paper, sir, or near enough; the heading's set in the wrong type. And I never wrote it. My husband was Joseph Burrows, and he has been in Kensal Green these two years; I sign E. Burrows, and always have." She pulled open a drawer of her cabinet and laid a card on the counter. "Valentine Ashby: yes, he's one of mine. Forty-one years of age, tall, red-haired, freckled, a good bookkeeper and a teetotaller. And he is not at Lydgate & Pomfret's, sir. He's at Margate. He was taken for a fortnight's private engagement on the 10th, by a gentleman's letter with the money in it, to write up a hotel's books at Cliftonville; and here's his postcard to me from there, Thursday." She put down a picture postcard of the Margate jetty. "Whoever you've got in King Street, sir, it is not my Mr Ashby."'''
+effects = ["clue:agency"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.branc_story]
+part = "london"
+text = "Brancaleone: the Vermeer was with him from 14 May to 1 June (Wynn escorted it both ways); he took off the old varnish and laid a thin new mastic one; one small retouch in the carpet; nobody else worked on it. He photographed it after cleaning on 28 May."
+
+[clues.branc_photo]
+part = "london"
+text = "Brancaleone's photograph of the Vermeer after cleaning, dated 28 May: the pin-hole with its forked crack is plain in the window-sill, lower left."
+
+[clues.branc_ashby]
+part = "london"
+text = "Brancaleone: Ashby came on 20 May to ask when the Vermeer would be ready, and stayed an hour watching him work, asking about his varnishes, how to make old crackle stand up, and what spirit he used."
+
+[clues.copies]
+part = "london"
+text = "On Brancaleone's big easel, under a cloth: a new copy, all but finished, of the Easterbrook Hobbema, beside a photograph of it."
+
+[clues.lucia_copies]
+part = "london"
+text = "Lucia Brancaleone: her father sometimes paints copies of pictures he cleans, and dealers sell them as 'school of'. The one on the easel is the Easterbrook Hobbema, cleaned last year. 'It is not the Vermeer.'"
+
+[clues.glaze_book]
+part = "london"
+text = "Glazebrook's workroom book, 14 June: lot 87 taken out of its old frame; canvas on its old oak stretcher, held by its old square iron tacks, 32, rusty; a small loss on the sill, lower left (pin-hole, crack); fitted to the new frame with 4 brass plates and screws (Toft). 15 June: called for at 3:30 by Mr Ashby, in a four-wheeler."
+
+[clues.glaze_fit]
+part = "london"
+text = "Mr Glazebrook: his firm fits with four brass plates and screws and fills every hole with gilder's wax. Rough holes beside theirs mean somebody had the picture out of the frame and put a picture back after it left his shop."
+
+[clues.toft]
+part = "london"
+text = "Toft, Glazebrook's foreman: Ashby sat by his bench all the morning of the 14th while he fitted it, asking how things were done and talking of Paris; called for it on the 15th at 3:30 and carried it to his cab himself. 'Very handy with his hands; he'd done carpentering.'"
+
+[clues.pedley]
+part = "london"
+text = "Pedley, four-wheeler driver at the St James's Street rank: on 15 June, driving Ashby and the picture back from Long Acre, he was told to stop at 31 Cambridge Street, Pimlico, 'for some papers'; Ashby took the case in with him and was a good twenty minutes, then came out with it and went on to King Street."
+
+[clues.oakshott]
+part = "london"
+text = "Sergeant Oakshott, Vine Street: PC Dunmore, 214 C, was on the strongroom door at Lydgate & Pomfret's Thursday and Friday nights, nine to seven, at the firm's request; not relieved by police at seven."
+
+[clues.dunmore_night]
+part = "london"
+text = "PC Dunmore: never left his chair, which was set across the strongroom door; Fludd brought him a drop at three and he dozed an hour, but nobody could have passed without walking over his legs; both locks were fast when he tried them at six."
+
+[clues.dunmore_morning]
+part = "london"
+text = "PC Dunmore: Ashby came down first, a little before seven, with his folder under his arm, and chatted by the door about French policemen until Pomfret opened up; then went in with the porters to help, and Fludd after; then Fludd found the card."
+
+[clues.agency]
+part = "london"
+text = "Mrs Burrows, Burrows' Agency: the letter Ashby brought is not hers: the heading's type is wrong, and it is signed 'J. Burrows', though her husband Joseph has been dead two years and she signs 'E. Burrows'. Her Valentine Ashby is forty-one, tall, red-haired, freckled, and a teetotaller, and has been at Margate since 10 June on a private engagement taken by letter, keeping a hotel's books at Cliftonville; his postcard came Thursday. The man in King Street is not her Mr Ashby."
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "restorer"
+when = "clue:wynn_vermeer|clue:wynn_notes|clue:day_book"
+done = ["clue:branc_story", "clue:branc_photo", "clue:branc_ashby", "clue:copies|clue:lucia_copies"]
+texts = [ "\"The restorer had the picture for a fortnight in May, Watson, and he photographs everything.\"" ]
+[[hints.parts]]
+done = "clue:branc_story"
+text = "CAB TO FITZROY SQUARE, go NORTH into the studio, TALK TO BRANCALEONE, and ASK HIM ABOUT THE VERMEER."
+[[hints.parts]]
+done = "clue:branc_ashby"
+text = "Ask Brancaleone ABOUT WHO CAME."
+[[hints.parts]]
+done = "clue:branc_photo"
+text = "Go EAST into the back room, EXAMINE THE PRESS, and EXAMINE THE VERMEER FILE."
+[[hints.parts]]
+done = "clue:copies|clue:lucia_copies"
+text = "In the studio, EXAMINE THE BIG EASEL."
+
+[[hints]]
+id = "framers"
+when = "clue:frame|clue:ashby_frame|clue:day_book"
+done = ["clue:glaze_book", "clue:glaze_fit", "clue:toft"]
+texts = [ "\"The new frame came from Long Acre, Watson. Framers keep books, and remember how they fit.\"" ]
+[[hints.parts]]
+done = "clue:glaze_fit"
+text = "CAB TO LONG ACRE, go SOUTH into Glazebrook's, TALK TO GLAZEBROOK, and ASK HIM ABOUT HOW THEY FIT."
+[[hints.parts]]
+done = "clue:glaze_book"
+text = "Go SOUTH into the workroom and EXAMINE THE BIG BOOK."
+[[hints.parts]]
+done = "clue:toft"
+text = "TALK TO TOFT and ASK HIM ABOUT THE YOUNG GENTLEMAN."
+
+[[hints]]
+id = "cabman"
+when = "clue:day_book"
+done = "clue:pedley"
+texts = [ "\"The day book says a four-wheeler from the rank, Watson. Cabmen remember stops; they are paid by them.\"" ]
+[[hints.parts]]
+done = "clue:pedley"
+text = "EAST of King Street, at the rank in St James's Street, TALK TO PEDLEY and ASK HIM ABOUT LYDGATE'S WORK."
+
+[[hints]]
+id = "vine_street"
+when = "clue:arrivals|clue:fludd_night"
+done = ["clue:oakshott", "clue:dunmore_night", "clue:dunmore_morning"]
+texts = [ "\"A constable sat at that door all night, Watson. Hear him.\"" ]
+[[hints.parts]]
+done = "clue:oakshott"
+text = "CAB TO VINE STREET, go WEST into the station, TALK TO OAKSHOTT, and ASK HIM ABOUT THE ORDERS."
+[[hints.parts]]
+done = "clue:dunmore_night"
+text = "Go UP to the section house, TALK TO DUNMORE, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:dunmore_morning"
+text = "Ask Dunmore ABOUT THIS MORNING."
+
+[[hints]]
+id = "agency"
+when = ["clue:day_book", "clue:toft|clue:glaze_book"]
+done = "clue:agency"
+texts = [
+  "\"Everyone in this business has a history, Watson, except the one man who has a letter instead.\"",
+  "\"Mr Lydgate keeps his clerk's agency letter in his safe. The agency is in Soho.\"",
+]
+[[hints.parts]]
+done = "clue:agency"
+text = "At King Street, ASK LYDGATE ABOUT THE AGENCY LETTER; then CAB TO SOHO, go WEST up the stair, and SHOW THE AGENCY LETTER TO MRS BURROWS."

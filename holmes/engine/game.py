@@ -354,7 +354,10 @@ class Game:
         for cid, ch in self.story.characters.items():
             # someone who goes about with the player (Holmes, in a long case)
             if ch.get("follows_when") and check(self.state, ch["follows_when"]) \
-                    and self.state.loc(cid) != "nowhere":
+                    and self.state.loc(cid) != "nowhere" \
+                    and room_id in ch.get("follows_in", [room_id]):
+                # (`follows_in`: only into these rooms; elsewhere he waits, and rejoins
+                # the player when the player comes back into one of them)
                 self.state.locations[cid] = room_id
         self.describe_room()
         room = self.story.rooms[room_id]

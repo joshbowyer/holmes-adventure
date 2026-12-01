@@ -708,6 +708,13 @@ class LongCaseTests(unittest.TestCase):
         g.handle("north")
         self.assertEqual(g.state.loc("bob"), "b")
         self.assertNotIn("Bob was there", "".join(g.io.output))
+        bob["follows_in"] = ["a", "b"]                 # only within these rooms
+        g.handle("south")
+        g.state.room = "a"
+        g.enter("c")
+        self.assertEqual(g.state.loc("bob"), "a")        # waits behind
+        g.enter("a")
+        self.assertEqual(g.state.loc("bob"), "a")
 
     def test_examine_one_thing_in_another(self):
         g = self.story()

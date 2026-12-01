@@ -117,6 +117,9 @@ def validate(data: dict) -> list[str]:
             errs.append(f"character {cid}: unknown location {ch.get('location')!r}")
         conds.append((f"character {cid}.visible_when", ch.get("visible_when")))
         conds.append((f"character {cid}.follows_when", ch.get("follows_when")))
+        for r in ch.get("follows_in", []):
+            if r not in rooms:
+                errs.append(f"character {cid}: follows_in unknown room {r!r}")
         if isinstance(ch.get("presence"), list):
             for i, v in enumerate(ch["presence"]):
                 conds.append((f"character {cid} presence[{i}]", v.get("when")))

@@ -715,11 +715,13 @@ Exploration premises:
   painting away). **He slips out of custody in the conclusion**, as Lupin always does.
   In 1895 he is young, early in his career (Leblanc's first story is 1905).
   - **In progress** (started 2026-11-30): case id `saleroom`, a draft. The whole plan
-    is in `spoilers/stories/saleroom/bible.md` (private). Built so far: Baker Street
-    and the auction house in King Street (15 rooms, 10 people, 32 clues, 4 shillings),
-    with a walkthrough. Still to build: the places across London (restorer, framers,
-    agency, hotels, the seller's house, the police station, a lodging), the unmasking,
-    the race, the accusation, and the endings. Engine for it: `final.lead_in` (a right
+    is in `spoilers/stories/saleroom/bible.md` (private). Built so far: Baker Street,
+    the auction house in King Street, the restorer (Fitzroy Square), the framers (Long
+    Acre), the St James's Street rank, Vine Street station, and the agency (Soho): 26
+    rooms, 18 people, 45 clues, 8 shillings, with a walkthrough. Still to build: the
+    two hotels (the American, the Frenchman), the seller's house, the Pimlico lodging,
+    the unmasking, the race, the accusation, and the endings. `follows_in` (rooms a
+    follower keeps to) keeps the guide inside the house. Engine for it: `final.lead_in` (a right
     accusation before the climax leads into it, not around it) and `solve:ENDING`
     (the climax closes the case); a `ready` hint step's `when` holds back the "ready"
     notice until after the climax. Then the technology backlog. Census Night stays the finale (built last

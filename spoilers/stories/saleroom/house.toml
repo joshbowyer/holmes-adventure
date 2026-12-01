@@ -607,7 +607,20 @@ unknown_topic = '''"I'm afraid I can't help you there," said Lydgate.'''
 unknown_show = '''Lydgate looked at it and shook his head.'''
 
 [[characters.lydgate.greeting]]
+when = ["clue:day_book", "clue:toft|clue:glaze_book", "!has:eng_letter"]
+text = '''"Dr Watson. You look grave." He glanced at Ashby, and back at me. "If it's about our clerk's engagement, I have his agency letter in the safe; ask me for it, and you shall see it. I'll not believe anything against him without proof."'''
+
+[[characters.lydgate.greeting]]
 text = '''"Dr Watson! Thank heaven. Mr Holmes is below, I suppose, with the picture. Ask me what you like: about the card, about last night, about the sale. And you'll want a guide, I think; the house is a rabbit-warren. Ask me for one."'''
+
+[[characters.lydgate.topics.engagement]]
+aliases = ["engagement", "his engagement", "our clerk's engagement", "clerk's engagement", "agency letter", "the agency letter", "his agency letter", "the letter", "letter", "ashby's letter", "references", "it"]
+when = ["clue:day_book", "clue:toft|clue:glaze_book"]
+text = '''Lydgate unlocked the safe and gave me a letter. "Burrows' Agency, of Greek Street, Soho. He brought it with him three weeks ago. There's nothing wrong with it that I could see." Ashby, at my elbow, smiled and said nothing.'''
+effects = ["give:eng_letter"]
+
+[[characters.lydgate.topics.engagement]]
+text = '''"Ashby's engagement? He came from an agency with a very good letter, three weeks ago. Why do you ask?"'''
 
 [[characters.lydgate.topics.card]]
 aliases = ["the card", "card", "cards", "lupin", "the first card", "thursday"]
@@ -651,6 +664,7 @@ name = "Mr Ashby"
 aliases = ["ashby", "mr ashby", "valentine ashby", "clerk", "young man", "guide"]
 location = "partners_room"
 follows_when = "flag:guide"
+follows_in = ["front_hall", "saleroom", "east_gallery", "partners_room", "catalogue_room", "roof_studio", "strong_passage", "strongroom", "watchman_room", "porters_yard", "packing_room"]
 description = "Mr Valentine Ashby, the firm's clerk for the season: a slim, dark, quick young man of five-and-twenty, very neat, with a pleasant open face, merry eyes, and a portfolio of catalogue proofs under his arm, which he never seemed to put down."
 presence = [
   { when = "!flag:guide", text = "A slim, dark young clerk stood by the window with a portfolio under his arm." },
