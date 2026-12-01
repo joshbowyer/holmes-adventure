@@ -462,6 +462,11 @@ def validate(data: dict) -> list[str]:
         for k in ("good", "default_wrong"):
             if final.get(k) not in endings:
                 errs.append(f"final: {k} ending {final.get(k)!r} does not exist")
+        if final.get("lead_in"):
+            conds.append(("final lead_in.when", final["lead_in"].get("when")))
+            effects.append(("final lead_in.effects", final["lead_in"].get("effects")))
+            if not final["lead_in"].get("text"):
+                errs.append("final lead_in: needs a text")
         for i, v in enumerate(final.get("good_when", [])):
             conds.append((f"final good_when[{i}]", v.get("when")))
             if v.get("ending") not in endings:
@@ -515,7 +520,7 @@ def validate(data: dict) -> list[str]:
                     errs.append(f"{where}: unknown room {args[0]!r}")
             elif kind in ("add", "setn"):
                 counter_ref(where, e, args)
-            elif kind == "ending" and args[0] not in endings:
+            elif kind in ("ending", "solve") and args[0] not in endings:
                 errs.append(f"{where}: unknown ending {args[0]!r}")
 
     # conditions: syntax and references

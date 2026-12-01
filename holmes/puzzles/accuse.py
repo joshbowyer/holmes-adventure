@@ -12,6 +12,10 @@ spec:
   solution = {question id: option id}
   good           ending id for the right answer
   good_when = [{when, ending}]   optional: the first that holds replaces `good`
+  lead_in = {when, text, effects}   optional: if every answer is right while `when`
+                 holds (the climax not yet played), the text plays and the effects run
+                 instead of an ending; the case goes on. A `solve:ENDING` effect later
+                 (at the climax) can then end the case without a second accusation.
   wrong = [{answers = {question id: option id}, ending}]   first match wins
   default_wrong  ending id when no `wrong` entry matches
   followup = {intro, prompt, options = [{id, label}], answer, right_text?, wrong_ending}
@@ -78,6 +82,15 @@ class AccusePuzzle:
 
     def conclude(self, answers: dict) -> None:
         ending, good = self.ending_for(answers)
+        lead = self.spec.get("lead_in")
+        if good and lead and check(self.game.state, lead.get("when")):
+            # Right, but the case is not over: the climax is still to be played, and a
+            # right answer leads into it, never around it (user, 2026-11-30). Not a wrong
+            # conclusion; the effects start it (and should take its checkpoint).
+            g = self.game
+            g.say(lead["text"])
+            g.apply(lead.get("effects"))
+            return
         fu = self.spec.get("followup")
         if good and fu:
             g = self.game

@@ -303,6 +303,12 @@ class Game:
                 st.counters[args[0]] = st.counters.get(args[0], 0) + int(args[1])
             elif kind == "setn":
                 st.counters[args[0]] = int(args[1])
+            elif kind == "solve":
+                # the case ends here with this ending (a climax played after a right
+                # accusation that led into it)
+                self.show_ending(args[0])
+                self.case_closed()
+                return
             elif kind == "checkpoint":
                 st.take_checkpoint()
             elif kind == "restore":

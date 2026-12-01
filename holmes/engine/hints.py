@@ -21,8 +21,9 @@ YES = {"y", "yes", "aye", "yea", "ok", "very well"}
 def ready(game) -> bool:
     """Has the player found everything that the right answers to the final questions
     are gated on? Then the hints should stop sending them back over old ground."""
-    if not any(h.get("ready") for h in game.story.hints):
-        return False                     # only for a case that has a reckoning step for it
+    if not any(h.get("ready") and check(game.state, h.get("when")) for h in game.story.hints):
+        return False                     # only for a case that has a reckoning step for it,
+                                         # and only once its `when` holds (after a climax)
     final = game.story.final
     sol = final.get("solution")
     if not sol or not final.get("questions"):

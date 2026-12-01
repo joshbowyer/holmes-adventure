@@ -684,6 +684,20 @@ class LongCaseTests(unittest.TestCase):
         g.handle("map")
         self.assertFalse(g.failed)
 
+    def test_right_accusation_leads_into_the_climax(self):
+        """A right answer before the climax starts it instead of ending the case; the
+        climax then closes the case itself (user, 2026-11-30)."""
+        g = self.story(["1", "y"])
+        g.story.final["lead_in"] = {"when": "!flag:caught", "text": "Then after him!",
+                                    "effects": ["set:racing"]}
+        g.state.clues.append("found_key")
+        g.handle("accuse")
+        self.assertEqual((g.state.solved, g.state.wrong), (False, 0))
+        self.assertIn("racing", g.state.flags)
+        g.apply(["set:caught", "solve:win"])
+        self.assertTrue(g.state.solved)
+        self.assertIn("Won.", "".join(g.io.output))
+
     def test_follower_goes_along_unremarked(self):
         g = self.story()
         bob = g.story.characters["bob"]
