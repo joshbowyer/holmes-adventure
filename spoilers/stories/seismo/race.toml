@@ -1,0 +1,198 @@
+# ====================================================================================
+# THE NUDGE, THE MACHINE, AND THE CHASE (chase-case order, CLAUDE.md)
+#
+# 1. When the right answers' evidence is in, a wire from Holmes asks Watson to ACCUSE.
+# 2. A right accusation (final.lead_in) sends Watson to the Newport police yard, where
+#    Rolfe's No. 14 now stands.
+# 3. EXAMINE the bicycle there: the chase starts (checkpoint, left = 40 minutes to 6:25).
+#    Three ways off the island within the hour: Cowes (Southampton boat 6:00), Ryde
+#    (Portsmouth boat 6:15), Yarmouth (Lymington boat 6:25, and the Petrel). Cowes costs
+#    15 by fly or train, Ryde and Yarmouth 25. Right: Yarmouth, the pier, ARREST: about
+#    10 spare. Cowes first, then Yarmouth: too late.
+# 4. ARREST him on Yarmouth pier.
+# ====================================================================================
+
+[verbs]
+arrest = ["arrest", "seize", "collar", "grab", "apprehend"]
+
+[case.travel.places.yarmouth_quay]
+name = "Yarmouth"
+aliases = ["yarmouth", "yarmouth pier", "the lymington boat", "lymington boat", "lymington"]
+when = "flag:race"
+text = "We took the Freshwater line from Newport, Holmes and I and the superintendent, ten miles through the green fields to Yarmouth at the best pace the little engine could make, with Holmes's watch open on his knee the whole way."
+effects = ["add:left:-10"]
+
+# ---------------------------------------------------------------- 1. the nudge
+
+[[case.every_turn]]
+when = ["clue:holmes_time", "clue:body", "clue:rumbold_coat", "clue:clip|clue:tull", "clue:damp_rockets|clue:brigg_truth", "clue:honoria_frere|clue:frere_plans", "clue:tapp_truth|clue:merriott", "clue:letter_book|clue:passbook|clue:deed", "!flag:nudged", "!flag:accused_right"]
+text = """
+A telegraph boy came running after me with a buff envelope. It was from Holmes, at the Medina: "WELL WATSON YOU HAVE BEEN ALL OVER THE ISLAND SINCE BREAKFAST HAVE YOU PUT IT TOGETHER THEN SAY IT ALL FROM THE BEGINNING WHEN YOU ARE READY ACCUSE HOLMES."
+"""
+effects = ["set:nudged"]
+
+[[characters.holmes.greeting]]
+when = ["flag:nudged", "!flag:accused_right"]
+text = '''"Well, Watson? You have the look of a man carrying something heavy. Put it down. Say it all, from the beginning, when you are ready. ACCUSE."'''
+
+[[characters.holmes.greeting]]
+when = ["flag:accused_right", "!flag:race"]
+text = '''"The machine, Watson. Baskin's constable has it in the yard behind the station; the yard is to the west. Go and look at it."'''
+
+# ---------------------------------------------------------------- 3. the chase
+
+[[case.every_turn]]
+when = ["clue:bicycle", "flag:accused_right", "!flag:race"]
+text = """
+I had not straightened my back from the bicycle when PC Cheke came pounding into the yard from the street, his helmet in his hand, with Holmes and the superintendent behind him.
+
+"He's gone, sir! Mr Kerslake! Left Godsfield at five with his bag, in a fly, the maid says, and told her he was going back to Cowes; but the flyman was told Newport station, and he never came to the station here; I've asked."
+
+Holmes had his watch out. "A quarter to six," said he. "He knows, then, or guesses; a man who has a cutter does not wait to be asked. There are three ways off this island within the hour, Baskin: the Southampton boat from Cowes at six, the Portsmouth boat from Ryde pier at a quarter past, and the Lymington boat from Yarmouth at twenty-five past; and from Newport a man may be at any of them in half an hour by fly or train. We can be at one in time; not at two. Which, Watson? You have been all over the island; you know him better than I."
+"""
+effects = ["set:race", "setn:left:40", "move:kerslake:yarmouth_pier", "move:ellery:yarmouth_pier", "move:cheke:nowhere", "checkpoint"]
+
+[[case.every_turn]]
+when = ["flag:race", "!flag:caught"]
+effects = ["add:left:-1"]
+
+[[case.every_turn]]
+when = ["flag:race", "!flag:caught", "lt:left:1"]
+text = "Holmes snapped his watch shut. Twenty-five past six."
+effects = ["ending:too_late", "restore"]
+
+[[case.status]]
+when = ["flag:race", "!flag:caught"]
+text = "[The last boat goes at 6:25: {left} minutes from now.]"
+
+[rooms.parade]
+on_enter = [
+  { when = ["flag:race", "!flag:caught"], text = "We ran along to the Fountain Quay, Holmes and I, and looked at every face going aboard the Southampton boat, and every face on the quay, and asked the man at the ticket hut. Kerslake was not there, and nobody had seen him. The boat cast off as we stood there." },
+]
+
+[rooms.ryde_esplanade]
+on_enter = [
+  { when = ["flag:race", "!flag:caught"], text = "We rode the pier tramway out to the head of the pier, Holmes and I, and went through the Portsmouth boat from end to end, and asked the pier master. Kerslake was not there, and nobody had seen him. We came back along the half mile of planks with the boat churning away behind us." },
+]
+
+[rooms.yarmouth_quay]
+name = "Yarmouth Quay"
+aliases = ["yarmouth quay", "quay", "yarmouth"]
+description = """
+The little quay at Yarmouth under the walls of the old castle, with the Lymington boat getting up steam alongside and the harbour full of yachts. Out in the Roads, with her mainsail half up and her anchor hove short, lay a black-hulled cutter. The pier ran out to the north.
+"""
+[rooms.yarmouth_quay.exits]
+north = { to = "yarmouth_pier", aliases = ["pier", "the pier"] }
+
+[rooms.yarmouth_pier]
+name = "Yarmouth Pier"
+aliases = ["yarmouth pier", "pier"]
+description = """
+The long wooden pier, with the tide running out green under it and steps going down at the end to the water, where a yacht's gig lay waiting with two men at the oars. The quay was to the south.
+"""
+[rooms.yarmouth_pier.exits]
+south = { to = "yarmouth_quay", aliases = ["quay", "out"] }
+
+[items.yarmouth_harbour]
+name = "harbour"
+aliases = ["castle", "old castle", "walls", "lymington boat", "yachts", "roads"]
+location = "yarmouth_quay"
+scenery = true
+description = "The little harbour, the old grey castle, and the Lymington boat getting up steam at the quay."
+
+[items.black_cutter]
+name = "black-hulled cutter"
+aliases = ["cutter", "petrel", "the petrel", "mainsail", "anchor"]
+location = "yarmouth_quay"
+scenery = true
+description = "A fifty-ton cutter with black topsides, her mainsail half hoisted and her anchor hove short, ready to go: the Petrel."
+
+[items.gig]
+name = "gig"
+aliases = ["yacht's gig", "steps", "oars", "men", "water", "tide"]
+location = "yarmouth_pier"
+scenery = true
+description = "The Petrel's gig at the foot of the pier steps, her two oarsmen in their PETREL jerseys holding her to the steps with boathooks, waiting for their owner."
+
+[[characters.kerslake.greeting]]
+when = ["flag:race", "!flag:caught"]
+text = '''He was at the head of the steps with a bag in his hand, and he turned and saw us, and for a moment his face was quite empty. Then he smiled, the old easy smile. "Holmes. And the doctor. I wondered which of you it would be." He set his foot on the top step. "I'm going for a sail. You've no warrant that I know of." (ARREST him, or he is gone.)'''
+
+[[characters.kerslake.presence]]
+when = ["flag:race", "!flag:caught"]
+text = "Kerslake stood at the head of the pier steps with a bag in his hand."
+
+[[characters.kerslake.presence]]
+when = "!flag:race"
+text = "Mr Kerslake stood at the mantel."
+
+[[characters.ellery.presence]]
+when = "flag:race"
+text = "Captain Ellery stood in the stern of the gig below, staring up at us."
+
+[[characters.ellery.presence]]
+when = "!flag:race"
+text = "Captain Ellery of the Petrel sat on a bollard by the steps, smoking."
+
+[[actions]]
+id = "arrest_kerslake"
+verb = ["arrest"]
+target = "kerslake"
+when = ["flag:race", "!flag:caught"]
+text = """
+I had him by the arm before his foot found the second step, and Baskin had him by the other, and the bag went into the harbour with a splash. He did not struggle for long; he was not a fool. "Lancelot Kerslake," said the superintendent, a little out of breath, "I arrest you for the wilful murder of Benedict Royle at Godsfield, and I warn you that anything you say may be given in evidence."
+
+Kerslake looked at Holmes, and then, strangely, at me. "It was the bicycle, I suppose," said he.
+
+"It was a little light on a strip of paper in a cellar at Shide," said Holmes. "But the bicycle helped."
+"""
+effects = ["set:caught", "clue:caught", "solve:solved"]
+
+[characters.holmes]
+follows_when = "flag:race"
+
+[[characters.holmes.presence]]
+when = "flag:race"
+silent = true
+
+[[characters.holmes.presence]]
+when = "!flag:race"
+text = "Holmes sat in the window-seat with his pipe."
+
+[[characters.holmes.greeting]]
+when = ["flag:race", "!flag:caught"]
+text = '''"Which, Watson? Cowes, Ryde, or Yarmouth? Think, and quickly: the boats will not wait."'''
+
+[clues.caught]
+part = "newport"
+text = "On Yarmouth pier, at the head of the Petrel's steps, Superintendent Baskin arrested Kerslake for the murder of Benedict Royle."
+
+[endings.too_late]
+title = "The Petrel"
+text = """
+We came out on to Yarmouth pier as the Petrel's gig pulled away from the steps; and by the time Baskin had found a boatman willing to row after her, the black cutter had her anchor up and her mainsail drawing, and was standing out past the Needles with the ebb under her and the evening breeze on her quarter, faster than anything in the harbour could follow.
+
+She was found three days afterwards, sailed into Cherbourg by her crew, who knew nothing; her owner had gone ashore in the night, and was never seen in England again.
+"""
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "machine"
+when = ["flag:accused_right", "!flag:race"]
+done = "clue:bicycle"
+texts = [ "\"The machine is at Newport, Watson, in the police station yard.\"" ]
+[[hints.parts]]
+done = "clue:bicycle"
+text = "FLY TO NEWPORT, go NORTH into the police station, WEST into the yard, and EXAMINE THE BICYCLE."
+
+[[hints]]
+id = "chase"
+when = ["flag:race", "!flag:caught"]
+done = "flag:caught"
+texts = [
+  "\"Where would a man with a cutter of his own go, Watson? Where did he send her this morning?\"",
+]
+[[hints.parts]]
+done = "flag:caught"
+text = "From the square, FLY TO YARMOUTH at once, go NORTH on to the pier, and ARREST KERSLAKE."

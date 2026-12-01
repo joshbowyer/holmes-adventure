@@ -1,0 +1,858 @@
+# ====================================================================================
+# COWES: the Medina Hotel, the Parade, the Castle, the coastguard, the High Street,
+# Rolfe's, the Anchorage Hotel, the Fountain Quay
+# ====================================================================================
+
+# ---------------------------------------------------------------- rooms
+
+[rooms.hotel_room]
+name = "Our Sitting Room, the Medina Hotel"
+aliases = ["sitting room", "our sitting room", "our rooms", "hotel", "medina hotel"]
+description = """
+A bow-windowed sitting room over the Parade, full of the white light off the water, with the Solent beyond the window crowded with yachts at anchor. The Ordnance map of the island lay spread on the table, weighted at the corners with Holmes's books. The stair went down to the Parade.
+"""
+[rooms.hotel_room.exits]
+down = { to = "parade", aliases = ["stair", "stairs", "parade", "out", "street"] }
+out = { to = "parade", aliases = ["parade", "street"] }
+
+[rooms.parade]
+name = "The Parade, Cowes"
+aliases = ["parade", "the parade", "cowes"]
+description = """
+The Parade on the morning after the storm, the puddles steaming in the sun: a promenade along the sea wall, with the Solent beyond the rail and the anchorage full of yachts, and a rank of island flies waiting by the kerb. The Castle stood at the western end of it; the High Street ran off to the east; and the door of the Medina Hotel was behind me.
+"""
+[rooms.parade.exits]
+in = { to = "hotel_room", aliases = ["hotel", "medina hotel", "door", "hotel door"] }
+up = { to = "hotel_room", aliases = ["hotel", "stair"] }
+west = { to = "castle_gate", aliases = ["castle", "the castle", "squadron"] }
+east = { to = "high_street", aliases = ["high street"] }
+
+[rooms.castle_gate]
+name = "The Castle"
+aliases = ["castle", "the castle", "squadron", "platform", "lawn"]
+description = """
+The Castle: the little grey battlemented fort on the point where the Royal Yacht Squadron keeps its house, with its row of brass starting guns on the platform above the water, a smooth lawn, and the tall white flagstaff, split and blackened from the truck to the ground. The door stood open to the north. The Parade was to the east, and a path ran west along the Green to the coastguard station.
+"""
+[rooms.castle_gate.exits]
+east = { to = "parade", aliases = ["parade"] }
+north = { to = "castle_hall", aliases = ["door", "in", "castle", "house"] }
+in = { to = "castle_hall", aliases = ["door", "house"] }
+west = { to = "coastguard", aliases = ["green", "path", "coastguard station", "coastguard", "egypt point"] }
+
+[rooms.castle_hall]
+name = "The Castle Hall"
+aliases = ["castle hall", "hall"]
+description = """
+A low stone hall hung with the half-models of famous yachts, cool and dim after the lawn. A cloakroom counter stood by the door, with a grey-haired attendant behind it. The card room was through an archway to the west, and the lawn was to the south.
+"""
+[rooms.castle_hall.exits]
+south = { to = "castle_gate", aliases = ["lawn", "door", "out"] }
+out = { to = "castle_gate", aliases = ["lawn", "door"] }
+west = { to = "card_room", aliases = ["card room", "archway"] }
+
+[rooms.card_room]
+name = "The Card Room"
+aliases = ["card room"]
+description = """
+A square room with green tables and deep chairs, its long window looking out over the lawn at the ruined flagstaff. At one table a lean, brown, white-moustached man in a blue reefer was playing patience. The hall was to the east.
+"""
+[rooms.card_room.exits]
+east = { to = "castle_hall", aliases = ["hall", "archway", "out"] }
+
+[rooms.coastguard]
+name = "The Coastguard Station"
+aliases = ["coastguard station", "coastguard", "watch-house", "watch house"]
+description = """
+The coastguard's whitewashed watch-house at the end of the Green, looking out over the mouth of the Medina and the Roads: a long glass on its stand at the window, a barometer on the wall, and on a desk under the window the station's log. A thickset man in a blue jersey sat at the desk with a pen. The Green ran back east to the Castle.
+"""
+[rooms.coastguard.exits]
+east = { to = "castle_gate", aliases = ["green", "castle", "path", "out"] }
+out = { to = "castle_gate", aliases = ["green", "castle"] }
+
+[rooms.high_street]
+name = "The High Street, Cowes"
+aliases = ["high street", "street"]
+description = """
+The narrow High Street, so narrow that the shop blinds nearly met over it, full of yachtsmen in white shoes and sailors in jerseys. On the north side a cycle agent's shop had a row of bicycles standing outside; on the south side was the door of the Anchorage Hotel. The Parade was to the west, and a passage led east down to the Fountain Quay.
+"""
+[rooms.high_street.exits]
+west = { to = "parade", aliases = ["parade"] }
+north = { to = "rolfe_shop", aliases = ["cycle agent's shop", "cycle shop", "shop", "rolfe's"] }
+south = { to = "anchorage_hall", aliases = ["anchorage hotel", "anchorage", "hotel", "door"] }
+east = { to = "fountain_quay", aliases = ["passage", "fountain quay", "quay"] }
+
+[rooms.rolfe_shop]
+name = "Rolfe's, Cycle Agent"
+aliases = ["rolfe's", "cycle shop", "shop"]
+description = """
+A narrow shop smelling of rubber and lamp oil, with machines for sale along one wall, a counter with a cash drawer, and a little round man in a leather apron behind it, pumping up a tyre. The street was to the south.
+"""
+[rooms.rolfe_shop.exits]
+south = { to = "high_street", aliases = ["street", "high street", "out"] }
+out = { to = "high_street", aliases = ["street", "high street"] }
+
+[rooms.anchorage_hall]
+name = "The Hall of the Anchorage Hotel"
+aliases = ["anchorage hotel", "anchorage", "hall"]
+description = """
+A narrow, prosperous hall with a barometer, a stuffed pike, and a hall porter's desk, behind which a stout man in a green coat with brass buttons stood guard. A stair went up to the bedrooms; a passage at the back led west into the yard; the street was to the north.
+"""
+details = [ { when = "flag:inquiry", text = "The porter had word from the police now; the stair was open to me." } ]
+[rooms.anchorage_hall.exits]
+north = { to = "high_street", aliases = ["street", "high street", "out"] }
+out = { to = "high_street", aliases = ["street", "high street"] }
+west = { to = "anchorage_yard", aliases = ["passage", "yard"] }
+up = { to = "kerslake_room", aliases = ["stair", "bedrooms", "kerslake's room", "his room", "mr kerslake's room"], when = "flag:inquiry", blocked = "The porter put himself in the way, very civil. \"Not upstairs, sir, I'm afraid, not without the gentleman's leave, or the police's.\"" }
+
+[rooms.anchorage_yard]
+name = "The Anchorage Yard"
+aliases = ["yard"]
+description = """
+A cobbled yard behind the hotel, with a pump and a stone trough, a row of blacked boots set out on a bench to dry, and a sharp-faced boy in a baize apron cleaning knives on a board. The hall was to the east.
+"""
+[rooms.anchorage_yard.exits]
+east = { to = "anchorage_hall", aliases = ["hall", "passage", "in"] }
+in = { to = "anchorage_hall", aliases = ["hall", "passage"] }
+
+[rooms.kerslake_room]
+name = "Mr Kerslake's Room"
+aliases = ["kerslake's room", "his room", "room"]
+description = """
+A good front bedroom over the High Street, with a brass bed, a wardrobe, and a washstand, and on the dressing-table a litter of yachting papers. The stair went down.
+"""
+[rooms.kerslake_room.exits]
+down = { to = "anchorage_hall", aliases = ["stair", "hall", "out"] }
+out = { to = "anchorage_hall", aliases = ["stair", "hall"] }
+
+[rooms.fountain_quay]
+name = "The Fountain Quay"
+aliases = ["fountain quay", "quay", "steamer pier"]
+description = """
+The Fountain Quay, where the Southampton steamers come in and the yachts' gigs lie three deep at the steps, waiting for their owners: a long pontoon, a ticket hut with a board of sailings, and the Solent beyond. A weather-beaten man in a peaked cap and a jersey lettered PETREL sat on a bollard by the steps, smoking. The passage led back west to the High Street.
+"""
+[rooms.fountain_quay.exits]
+west = { to = "high_street", aliases = ["passage", "high street", "street"] }
+
+# ---------------------------------------------------------------- items: our rooms
+
+[items.hotel_table]
+name = "table"
+aliases = ["breakfast table", "books", "holmes's books"]
+location = "hotel_room"
+scenery = true
+container = true
+surface = true
+description = "Our table, with Holmes's books holding down the map, and the breakfast things pushed to one end."
+details = [ { when = "loc:brigg_note:hotel_table", text = "Among the cups lay the note from Newport, a leaf torn from a pocket-book." } ]
+
+[items.brigg_note]
+name = "note"
+aliases = ["note from newport", "brigg's note", "leaf", "pencilled note", "pocket-book leaf"]
+location = "hotel_table"
+description = """
+In pencil, in a big, square, angry hand: "To Mr Sherlock Holmes, Cowes. Sir, they have took me up for Royle's store, and say I fired it with a slow match laid at dusk. I never went near Godsfield last night nor any night. I hear you are at Cowes for the Week. For God's sake come, or send. I am held at the police station, Newport. N. BRIGG, of Shields, inventor of the Brigg Rocket."
+"""
+clue = "brigg_note"
+take_text = "I took the note."
+on_examine = [ { effects = ["set:read_note"] } ]
+
+[items.ordnance_map]
+name = "Ordnance map"
+aliases = ["map", "the map", "ordnance map", "island", "dividers"]
+location = "hotel_room"
+scenery = true
+description = """
+The Ordnance map of the Isle of Wight, an inch to the mile, with Holmes's dividers lying on it. He had pricked out a few distances for me in pencil in the margin: "Cowes Parade to Godsfield, by the Newport road and the lane: 3 miles. Godsfield to Newport: 2½ miles. Godsfield to Shide: 3½ miles. Godsfield to the Ship and Launch, by the river path: 1 mile. Godsfield to the wildfowlers' huts on the Medina mud, by the river: 1½ miles. Godsfield to Ryde: 8 miles. Cowes to Yarmouth: 10 miles."
+"""
+clue = "map"
+
+[items.hotel_window]
+name = "window"
+aliases = ["bow window", "solent", "yachts", "water"]
+location = "hotel_room"
+scenery = true
+description = "The Solent glittering, and the Roads crowded with yachts at anchor, their brasswork winking; the great racing cutters, the steam yachts with their yellow funnels, the guardship grey and solid among them."
+
+# ---------------------------------------------------------------- items: the Parade
+
+[items.parade_solent]
+name = "Solent"
+aliases = ["rail", "sea wall", "anchorage", "yachts", "promenade", "puddles", "sea"]
+location = "parade"
+scenery = true
+description = "The anchorage crowded with yachts, and beyond them the green line of the mainland. Off the Parade a long barge lay moored, with men on it taking down the burnt-out frames of last night's set pieces."
+
+[items.rank]
+name = "flies"
+aliases = ["rank", "island flies", "fly", "kerb", "cabs", "carriages"]
+location = "parade"
+scenery = true
+description = "The island's flies: little one-horse carriages, open in fine weather, that do for cabs here. A fly will take me anywhere on the island, and to the station for the train. (FLY TO a place, or TAKE THE TRAIN TO it; MAP lists the places I know of.)"
+
+[items.medina_door]
+name = "hotel door"
+aliases = ["door", "medina hotel", "hotel"]
+location = "parade"
+scenery = true
+description = "The door of the Medina Hotel, where we had our rooms over the Parade."
+
+# ---------------------------------------------------------------- items: the Castle
+
+[items.guns]
+name = "starting guns"
+aliases = ["guns", "brass guns", "brass starting guns", "cannon", "cannons", "platform"]
+location = "castle_gate"
+scenery = true
+container = true
+surface = true
+description = "Twenty-one little brass guns in a row on the platform, polished like jewellery, that fire the starts for the races."
+details = [ { when = "loc:coin_guns:guns", text = "Under the carriage of the last gun lay a shilling, dropped, I suppose, by some yachtsman watching the fireworks." } ]
+
+[items.coin_guns]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "guns"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.flagstaff]
+name = "flagstaff"
+aliases = ["tall flagstaff", "white flagstaff", "staff", "lawn", "smooth lawn"]
+location = "castle_gate"
+scenery = true
+description = "The great white flagstaff, split from the gilt truck to the foot as a man splits kindling, its paint scorched off in a long black spiral, and a shallow furrow torn in the lawn where the stroke had gone to earth. Half England's yachtsmen had seen it happen, at the height of the storm."
+
+[items.half_models]
+name = "half-models"
+aliases = ["half models", "models", "yachts"]
+location = "castle_hall"
+scenery = true
+description = "The half-models of famous yachts on their boards, row upon row: America, Arrow, Britannia, a hundred more."
+
+[items.cloak_counter]
+name = "cloakroom counter"
+aliases = ["counter", "cloakroom", "cloak room"]
+location = "castle_hall"
+scenery = true
+description = "A mahogany counter with pegs behind it, and a door into the little boiler room where wet coats are dried."
+
+[items.card_tables]
+name = "green tables"
+aliases = ["tables", "chairs", "deep chairs", "long window", "window", "patience"]
+location = "card_room"
+scenery = true
+description = "Green tables, deep chairs, and a long window over the lawn, from which the card players had watched the flagstaff struck."
+
+# ---------------------------------------------------------------- items: the coastguard
+
+[items.long_glass]
+name = "long glass"
+aliases = ["glass", "telescope", "stand", "window"]
+location = "coastguard"
+scenery = true
+container = true
+surface = true
+description = "A long brass telescope on a stand at the window, trained on the Roads."
+details = [ { when = "loc:coin_cg:long_glass", text = "On the sill by its stand lay a shilling, left, Copping said with a grin, by a gentleman who had looked through the glass at a lady on a yacht, and gone off too pleased with himself to want his change." } ]
+
+[items.coin_cg]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "long_glass"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.barometer]
+name = "barometer"
+aliases = ["glass on the wall"]
+location = "coastguard"
+scenery = true
+description = "A good aneroid barometer, the needle well up again after a deep dip in the night."
+
+[items.cg_log]
+name = "log"
+aliases = ["station's log", "log book", "logbook", "station log", "desk"]
+location = "coastguard"
+scenery = true
+description = """
+The station's log for Friday night, in a careful round hand:
+
+| 8:30.  Wind SW light. Glass falling. Heavy cloud building S and SW.
+| 9:00.  Fireworks commenced off the Parade.
+| 9:20.  Lightning inland S and SW, continual; thunder distant.
+| 9:48.  Rain commenced here, very heavy. Wind SW, strong squalls.
+| 9:50.  Fireworks stopped.
+| 10:20. Castle flagstaff struck by lightning; flash and report
+|        together. No one hurt.
+| 10:30. Rain ceased. Storm going away NE over Osborne.
+| 10:35. Fireworks recommenced. 11:00 finished.
+"""
+clue = "cg_log"
+
+# ---------------------------------------------------------------- items: the High Street, Rolfe's
+
+[items.bicycles_outside]
+name = "bicycles"
+aliases = ["row of bicycles", "machines"]
+location = "high_street"
+scenery = true
+description = "A row of bicycles for hire outside the cycle agent's, Humbers and Rovers, each with a brass number plate on the head: ROLFE, COWES."
+
+[items.shop_blinds]
+name = "shop blinds"
+aliases = ["blinds", "yachtsmen", "sailors", "white shoes", "jerseys"]
+location = "high_street"
+scenery = true
+description = "Striped blinds over the shop windows, and under them all the yachting world of England in white shoes, sailors' jerseys, and straw hats."
+
+[items.rolfe_machines]
+name = "machines for sale"
+aliases = ["machines", "bicycles", "wall", "humbers", "rovers"]
+location = "rolfe_shop"
+scenery = true
+description = "New machines for sale, very shining, with their prices on cards."
+
+[items.rolfe_counter]
+name = "counter"
+aliases = ["cash drawer", "drawer", "tyre"]
+location = "rolfe_shop"
+scenery = true
+container = true
+surface = true
+description = "A worn counter with a cash drawer, a tin of rubber solution, and a jar of tyre valves."
+details = [
+  { when = "loc:coin_rolfe:rolfe_counter", text = "A shilling lay by the jar of valves, the change, Rolfe said, of a gentleman who never came back for it; I was welcome." },
+  { when = "flag:rolfe_book", text = "Rolfe's hire book lay open on it, where he had put it down for me." },
+]
+
+[items.coin_rolfe]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "rolfe_counter"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.hire_book]
+name = "hire book"
+aliases = ["book", "rolfe's book", "hire-book"]
+location = "rolfe_shop"
+scenery = true
+description = "Rolfe's hire book, kept under the counter."
+details = [ { when = "flag:rolfe_book", text = """
+Rolfe's hire book for the Week, in his own laborious hand:
+
+| Fri.  3 p.m.  No. 14 (Humber, 28 in., Dunlop tyres, gaiter on back
+|               tyre). Mr L. Kerslake, Anchorage Hotel. For the week.
+|               Clips, lamp.
+| Sat.  7 a.m.  No. 14 brought back by the Anchorage boots. Gentleman
+|               done with it. One clip short.
+|       7:30    No. 14 out to Mr Pym, Gloster Hotel, for the day.
+|               Back by 5.
+""" } ]
+on_examine = [ { when = "flag:rolfe_book", effects = ["clue:rolfe_book"] } ]
+
+# ---------------------------------------------------------------- items: the Anchorage
+
+[items.porter_desk]
+name = "hall porter's desk"
+aliases = ["desk", "porter's desk", "barometer", "stuffed pike", "pike"]
+location = "anchorage_hall"
+scenery = true
+description = "The hall porter's desk, with the keys on their board behind it and a stuffed pike in a glass case above, glaring."
+
+[items.yard_trough]
+name = "trough"
+aliases = ["pump", "stone trough", "cobbles"]
+location = "anchorage_yard"
+scenery = true
+container = true
+surface = true
+description = "A stone trough under the yard pump. A rim of pale yellow sediment had dried along the bottom of it, as if something very muddy had been washed in it, and the water changed since."
+details = [ { when = "loc:coin_trough:yard_trough", text = "A shilling glinted in the yellow sediment at the bottom." } ]
+
+[items.coin_trough]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "yard_trough"
+coin = true
+description = "A shilling, a little yellow with dried clay."
+take_text = "I fished the shilling out of the trough."
+
+[items.boots_bench]
+name = "boots"
+aliases = ["bench", "blacked boots", "knives", "board", "knife board"]
+location = "anchorage_yard"
+scenery = true
+description = "Rows of gentlemen's boots and shoes, blacked and set out to dry, and the boy's knife board."
+
+[items.wardrobe]
+name = "wardrobe"
+aliases = ["brass bed", "bed", "washstand"]
+location = "kerslake_room"
+scenery = true
+container = true
+description = "A mahogany wardrobe, with his evening clothes hung up in it, brushed and pressed, and his yachting things."
+details = [ { when = "loc:dress_shoes:wardrobe", text = "On the floor of it stood a pair of patent-leather evening shoes, put away apart from the others." } ]
+
+[items.dress_shoes]
+name = "evening shoes"
+aliases = ["shoes", "patent-leather shoes", "patent leather shoes", "dress shoes", "pumps"]
+location = "wardrobe"
+description = "A pair of patent-leather evening shoes, rubbed clean on top but damp still inside; and in the welts, where the cloth had not reached, a crust of pale yellow clay, such as nobody picks up between a Cowes hotel and the Castle."
+clue = "dress_shoes"
+take_text = "I took the shoes."
+
+[items.dressing_table]
+name = "dressing-table"
+aliases = ["dressing table", "yachting papers", "papers", "litter"]
+location = "kerslake_room"
+scenery = true
+container = true
+surface = true
+description = "A litter of yachting papers, race cards, a cigar case, and an ivory paper-knife."
+details = [ { when = "loc:tide_table:dressing_table", text = "Among the race cards lay a little printed tide table for the Solent." } ]
+
+[items.tide_table]
+name = "tide table"
+aliases = ["tide-table", "tides", "printed tide table"]
+location = "dressing_table"
+description = "A printed tide table for the Solent ports for August, Portsmouth, Ryde, Cowes, Yarmouth, Lymington, with the times of high and low water. In the Yarmouth column, Saturday the 8th, the evening high water, 5:40, had been ringed in pencil."
+clue = "tide_table"
+take_text = "I took the tide table."
+
+# ---------------------------------------------------------------- items: the Fountain Quay
+
+[items.sailings_board]
+name = "board of sailings"
+aliases = ["board", "sailings", "ticket hut", "hut", "pontoon"]
+location = "fountain_quay"
+scenery = true
+description = "The board of sailings at the ticket hut: SOUTHAMPTON, 8:00 A.M., 10:30, 1:15, 3:30, 6:00 P.M."
+
+[items.gigs]
+name = "gigs"
+aliases = ["yachts' gigs", "steps", "boats", "solent"]
+location = "fountain_quay"
+scenery = true
+container = true
+surface = true
+description = "The gigs and jolly-boats of the yachts lying three deep at the steps, their crews in their yacht's jerseys yarning on the thwarts."
+details = [ { when = "loc:coin_quay:gigs", text = "On the top step, where the owners step down, lay a shilling." } ]
+
+[items.coin_quay]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "gigs"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+# ---------------------------------------------------------------- people: Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+article = ""
+location = "hotel_room"
+confidant = true
+description = "Holmes, long and lean in a grey suit, his knees drawn up in the window-seat and his pipe going, looking at the yachts as though they had personally offended him."
+unknown_topic = '''"I have nothing to tell you of that, Watson, that you will not find better out there."'''
+unknown_show = '''Holmes glanced at it. "Interesting, perhaps. But what does it tell you, Watson?"'''
+unknown_tell = '''Holmes shook his head slowly. "No, Watson. Not that. Look again at what you have, and think."'''
+
+[[characters.holmes.greeting]]
+when = "!flag:read_note"
+text = '''"There is a note for us on the table, Watson, from the police cells at Newport. Read it."'''
+
+[[characters.holmes.greeting]]
+when = ["flag:read_note", "!clue:holmes_time", "!flag:inquiry", "!flag:accused_right", "!flag:nudged"]
+text = '''"Lightning, Watson," said Holmes. "The whole island says it was lightning, and Baskin says it was a slow match, and Brigg says it was neither. Go and look. Godsfield first, I should think, and Newport, where they hold our correspondent; and the Castle, where half England sat out the storm. I shall stay here with the map; it is cooler. Tell me what you see. And when you can TELL me at what minute that store went up, the true minute, and not the one the island has agreed on, we shall have something to take to the superintendent."'''
+
+[[characters.holmes.greeting]]
+when = ["clue:holmes_time", "!flag:inquiry", "!flag:nudged", "!flag:accused_right"]
+text = '''"My letter to Baskin, Watson. Newport, the police station. He will not move until he has read it."'''
+
+[[characters.holmes.greeting]]
+when = ["flag:inquiry", "!flag:nudged", "!flag:accused_right"]
+text = '''"Baskin has opened his mind a crack, Watson, and given you his name to use. Use it. The Castle, the man's hotel. A man who was in two places at once last night must have travelled between them."'''
+
+[[characters.holmes.topics.note]]
+aliases = ["note", "brigg's note", "brigg", "mr brigg", "the note"]
+when = "flag:read_note"
+text = '''"An angry man, and a frightened one, and perhaps an honest one: those are not the same thing, Watson. He says he never went near Godsfield. Somebody in Newport says otherwise, or they would not hold him. Go to Newport and ask; FLY TO NEWPORT, or take the train."'''
+
+[[characters.holmes.topics.lightning]]
+aliases = ["lightning", "the lightning", "storm", "the storm", "thunder", "accident", "the explosion", "explosion", "store", "the store", "royle", "godsfield"]
+text = '''"Powder stores are struck by lightning, Watson; it is why the Explosives Act wants them away from houses. But a man may hide a good deal in a thunderstorm. Go out to Godsfield and look at the ground: FLY TO GODSFIELD from the Parade. The ground does not agree with anybody; it simply records."'''
+
+[[characters.holmes.topics.map]]
+aliases = ["map", "the map", "ordnance map", "distances", "the island"]
+text = '''"I have pricked you out a few distances in the margin, Watson. An island is a small place, and a man on it can be in only so many places in an hour. When somebody tells you where he was, look at the map."'''
+
+[[characters.holmes.topics.shide]]
+aliases = ["shide", "the pendulum", "pendulum", "observatory", "the observatory", "mildmay", "milne", "professor milne", "seismograph", "instrument"]
+when = "flag:heard_shide"
+text = '''"Professor Milne's horizontal pendulum! I have read his papers. It feels the earth tremble in Japan, Watson, and records it on a strip of photographic paper, with the hours marked. And the island is very small, and Shide is very near. Go and see what it felt last night. FLY TO SHIDE, or take the train from Newport."'''
+
+[[characters.holmes.topics.kerslake]]
+aliases = ["kerslake", "mr kerslake", "the partner", "partner", "royle and kerslake"]
+when = "met:kerslake"
+text = '''"The partner, who drove out to Godsfield at midnight and took charge, and who heard the lightning strike at twenty past ten. A useful man, Watson, in an emergency. Everybody will tell you so."'''
+
+[[characters.holmes.topics.widow]]
+aliases = ["mrs royle", "the widow", "widow", "honoria royle", "wife"]
+when = "met:honoria"
+text = '''"A young wife, an old husband, a lonely house. The island will have its theory, Watson. Don't take it from the island."'''
+
+[[characters.holmes.tells.time]]
+aliases = ["9 41", "941", "9 41 pm", "at 9 41", "nine forty one", "nine forty-one", "19 minutes to 10", "nineteen minutes to ten", "19 to 10", "nineteen to ten"]
+when = "clue:record"
+text = '''Holmes took his pipe out of his mouth. "Nineteen minutes to ten," said he softly. "Not twenty past. Show me." I gave him my copy of the record and told him how I had read it, mark by mark; and he went over it as a banker goes over a ledger, with one long finger, and said nothing until he had done.
+
+"The pendulum is deaf to thunder, and it never heard the twenty-past-ten clap that split the flagstaff; but at 9:41 it felt one blow, a single one, among the gusts, where Mildmay's own boots made two little taps and went away. That was the store, Watson. Not the lightning that struck the Castle forty minutes later; not a slow match that took an hour and a half to burn. 9:41, in the rain at Godsfield. Now everybody's account of last night must be held up against that minute, and some of them will not bear it." He scribbled a note and folded it. "Take this to Baskin at Newport. He is not a fool, only an islander; he will see it."'''
+effects = ["give:holmes_letter", "clue:holmes_time"]
+
+[[characters.holmes.tells.time_words]]
+keywords = ["nineteen", "ten"]
+when = "clue:record"
+text = '''Holmes took his pipe out of his mouth. "Nineteen minutes to ten," said he softly. "Not twenty past. Show me." I gave him my copy of the record and told him how I had read it, mark by mark; and he went over it as a banker goes over a ledger, with one long finger, and said nothing until he had done.
+
+"The pendulum is deaf to thunder, and it never heard the twenty-past-ten clap that split the flagstaff; but at 9:41 it felt one blow, a single one, among the gusts, where Mildmay's own boots made two little taps and went away. That was the store, Watson. Not the lightning that struck the Castle forty minutes later; not a slow match that took an hour and a half to burn. 9:41, in the rain at Godsfield. Now everybody's account of last night must be held up against that minute, and some of them will not bear it." He scribbled a note and folded it. "Take this to Baskin at Newport. He is not a fool, only an islander; he will see it."'''
+effects = ["give:holmes_letter", "clue:holmes_time"]
+
+[items.holmes_letter]
+name = "Holmes's letter"
+aliases = ["letter", "note to baskin", "holmes's note", "folded note"]
+location = "nowhere"
+description = "Holmes's note to Superintendent Baskin, folded small, addressed in his neat hand."
+take_text = "I took Holmes's letter."
+
+# ---------------------------------------------------------------- people: the Parade
+
+[characters.doble]
+name = "Mr Doble"
+aliases = ["doble", "mr doble", "pyrotechnist", "fireworks man", "firework man", "man in a bowler"]
+location = "parade"
+description = "Mr Peregrine Doble, pyrotechnist, of Doble & Sons, Battersea: a small, burnt, eyebrowless man in a bowler hat, with a notebook in his fist and a voice made for shouting over rockets."
+presence = "Mr Doble, the pyrotechnist, a small eyebrowless man in a bowler hat, stood at the rail shouting at the men on the fireworks barge."
+unknown_topic = '''"Couldn't tell you, sir," said Doble. "I was looking up, mostly."'''
+unknown_show = '''Doble looked at it and shook his head. "Not one of mine, sir."'''
+
+[[characters.doble.greeting]]
+text = '''"Doble, sir, of Doble and Sons, that did the fireworks: the set pieces, the bombardment, the lot. Ruined, half of it, by the rain. If you want last night, sir, I've got it all in my book to the minute, for I keep a firing log same as a gunner; and if you want to know about Royle's powder store, God rest him, well, I can tell you about powder, if anybody can."'''
+
+[[characters.doble.topics.night]]
+aliases = ["last night", "night", "the fireworks", "fireworks", "the book", "his book", "firing log", "log", "the rain", "rain"]
+text = '''He opened his notebook on the rail. "Commenced 9:00 to the minute, sir, with a salvo of twelve maroons. Rockets; then the Prince of Wales's feathers, 9:08; then the shells. Rain come on us like a bucket at 9:48, and at 9:50 I stopped, and we got the tarpaulins over the frames, and sat under 'em. Recommenced 10:35, after the storm was gone over; finale 11:00. And at twenty past ten, sir, sitting under a tarpaulin on that barge, I saw the Castle flagstaff struck, and I'll not forget it. Flash and bang together, like a gun in your ear."'''
+effects = ["clue:doble_log"]
+
+[[characters.doble.topics.powder]]
+aliases = ["powder", "powder store", "royle's powder store", "the store", "store", "royle", "lightning", "explosion", "slow match", "a slow match", "match"]
+text = '''"A store gets struck, sir, now and again, for all the conductors in the world. But a slow match, now: that's what they say Brigg did, isn't it? A slow match laid at dusk to go off at twenty past ten?" He sniffed. "There's no slow match made that you'd trust an hour and a half, sir, not in a wet night. It burns fast when it's dry and goes out when it's wet. If I wanted a store to go up at a set time, I'd stand by it with a fusee. And Royle's fuse, the Bickford, burns a foot in thirty seconds or so; you'd want a hundred and eighty feet of it, coiled like a hose."'''
+effects = ["clue:doble_fuse"]
+
+[characters.saunt]
+name = "Saunt"
+aliases = ["saunt", "fly driver", "flyman", "driver", "old man", "fly-driver"]
+location = "parade"
+description = "Saunt, a fly driver at the rank: an old brown island man in a white hat, with a whip as old as himself."
+presence = "Saunt, an old fly driver in a white hat, sat on his box at the head of the rank."
+unknown_topic = '''"Don't know about that, sir," said Saunt.'''
+unknown_show = '''Saunt looked at it with his head on one side. "No, sir."'''
+
+[[characters.saunt.greeting]]
+text = '''"Fly, sir? Saunt's the name, and I've drove this rank forty year. Anywhere you like on the island. Terrible night it was last night, sir, terrible: I was out in the worst of it with a fare, and I'm not dry yet. Ask me about my fares, if you like; I'm not proud."'''
+
+[[characters.saunt.topics.fares]]
+aliases = ["fares", "my fares", "his fares", "last night", "night", "the fare", "a fare", "fare", "the worst of it"]
+text = '''"Fireworks night, sir, everybody walks; I sat here like a stone till ten past nine. Then a lady came off the Parade in a hurry, in the middle of the feathers, and said Godsfield, quick as you can. Mrs Royle, it was, God help her, that's now a widow. I had her at her own door, all along the Newport road and down that yellow lane, at half past nine by my watch, just as the first of the rain came. And then I come back to Cowes in the whole of it, and got here at ten, drowned."'''
+effects = ["clue:saunt"]
+
+# ---------------------------------------------------------------- people: the Castle
+
+[characters.ancrum]
+name = "Major Ancrum"
+aliases = ["ancrum", "major ancrum", "major", "desmond ancrum"]
+location = "castle_gate"
+description = "Major Desmond Ancrum, late of the 66th, my old comrade of Maiwand: red-faced, white-whiskered, in a blue blazer and a yachting cap, as kind a man as ever lived and as bad a witness, Holmes would have said, as ever stood in a box."
+presence = "Major Ancrum stood on the lawn looking up at the flagstaff with his hands behind him."
+unknown_topic = '''"Don't know a thing about it, my dear fellow," said Ancrum.'''
+unknown_show = '''Ancrum peered at it. "No idea, Watson. Ought I to have?"'''
+
+[[characters.ancrum.greeting]]
+text = '''"Watson! My dear fellow. Look at that." He nodded at the flagstaff. "Twenty past ten last night, bang, in the middle of the storm, and half the Squadron at the windows. And poor Royle blown to Kingdom Come out at Godsfield, by the same storm, they say. Kerslake's partner, you know; Kerslake was here with us at the time. Ask me about last night, if you like; I'll tell you all I can, which ain't much. Ask me about Kerslake. Go in, go in; you're my guest; the hall's to the north."'''
+
+[[characters.ancrum.topics.night]]
+aliases = ["last night", "night", "the storm", "storm", "the flagstaff", "flagstaff", "the lightning", "lightning", "twenty past ten"]
+text = '''"Dined, you know, and came down to see the fireworks; then the rain came on, about ten to ten, and we all crowded in. Kerslake was in the card room: he'd been there since before the storm, I fancy, though I couldn't swear to it, for I was out on the lawn till the rain drove me in. Then at twenty past ten, the flagstaff: flash and crack together, like a gun in your ear, and every glass in the house jumped. Kerslake was at the window. 'There,' he says, 'and another, far off, inland.' I didn't hear another myself; I was deaf as a post for a minute. And it was Godsfield, it turned out." He shook his head. "Young Mildmay at Shide, the professor's young man, who dined here on Wednesday, says his pendulum feels a train a mile off. I wonder what it made of last night."'''
+effects = ["clue:ancrum_night", "set:heard_shide"]
+
+[[characters.ancrum.topics.kerslake]]
+aliases = ["kerslake", "mr kerslake", "lancelot kerslake", "the partner", "partner", "petrel", "his yacht"]
+text = '''"Kerslake? Clever fellow; runs a pretty cutter, the Petrel; races her hard and pays for it, they say, in more ways than one. Put the money into Royle's rocket, years ago, when nobody else would, and keeps the books for 'em. He's out at Godsfield now, I believe, looking after the widow and the police. Took charge last night, drove out at midnight. Very decent of him."'''
+effects = ["clue:ancrum_kerslake"]
+
+[characters.rumbold]
+name = "Rumbold"
+aliases = ["rumbold", "attendant", "cloakroom attendant", "grey-haired attendant"]
+location = "castle_hall"
+description = "Rumbold, the cloakroom attendant: grey, upright, close-shaven, with the face of a man who has kept members' secrets for thirty years and means to keep them for thirty more."
+presence = "Rumbold, the grey-haired cloakroom attendant, stood behind his counter."
+unknown_topic = '''"I couldn't say, sir," said Rumbold.'''
+unknown_show = '''Rumbold looked at it without expression. "No, sir."'''
+
+[[characters.rumbold.greeting]]
+when = "!flag:inquiry"
+text = '''"Good morning, sir; the Major's guest, I think. I'm sorry, sir, but I can't speak of members' or their guests' comings and goings, not to anybody, without the Secretary's leave or the police's. It's the rule of the house. I can tell you about the storm, sir, in a general way, if you like."'''
+
+[[characters.rumbold.greeting]]
+when = "flag:inquiry"
+text = '''"The superintendent's sent word, sir, that I'm to answer you as I would him. Very well, sir. Ask me what you like: about the storm, about last night's coats."'''
+
+[[characters.rumbold.topics.storm]]
+aliases = ["the storm", "storm", "rain", "the rain", "in a general way", "last night", "night"]
+text = '''"The rain came on at ten to ten, sir, and after that every gentleman that came in from the lawn or the Parade came in wet, and I had the boiler room full of coats. Before that, sir, nobody was wet, for it was a dry evening."'''
+effects = ["clue:rumbold_storm"]
+
+[[characters.rumbold.topics.coats]]
+aliases = ["coats", "the coats", "last night's coats", "wet coats", "kerslake", "mr kerslake", "his coat", "kerslake's coat", "the coat", "coat", "comings and goings"]
+when = "flag:inquiry"
+text = '''"Mr Kerslake, sir? He came in at the door at five past ten, sir, by the hall clock, wet through, his hat and his overcoat streaming, and his trousers soaked to the knee, as if he'd walked through long grass. I took the coat to dry at the boiler, and he went straight through to the card room. When I hung it up, this fell out of the pocket, sir, and I put it in the lost-property drawer, meaning to give it him; but if the police want it, sir, the police had better have it." He put into my hand a little steel trouser-clip.'''
+effects = ["clue:rumbold_coat", "give:clip"]
+
+[[characters.rumbold.topics.coats]]
+aliases = ["coats", "the coats", "last night's coats", "wet coats", "kerslake", "mr kerslake", "his coat", "kerslake's coat", "the coat", "coat", "comings and goings"]
+when = "!flag:inquiry"
+text = '''"I'm sorry, sir. Not about any particular gentleman, not without the police's leave. About the storm in general, sir, I'll tell you anything."'''
+
+[items.clip]
+name = "trouser-clip"
+aliases = ["clip", "trouser clip", "steel clip", "bicycle clip", "cycling clip"]
+location = "nowhere"
+description = "A spring clip of bright steel, such as cyclists put round the ankle to keep the trouser out of the chain. Stamped on it: ROLFE COWES."
+clue = "clip"
+take_text = "I took the clip."
+
+[characters.garside]
+name = "Captain Garside"
+aliases = ["garside", "captain garside", "captain", "lean man", "brown man"]
+location = "card_room"
+description = "Captain Garside, R.N., retired: lean, brown, white-moustached, in a blue reefer, who looked at me over his patience with the steady pale eyes of a man used to looking at weather."
+presence = "Captain Garside sat at a green table playing patience."
+unknown_topic = '''"Not my affair," said Garside, and put a red seven on a black eight.'''
+unknown_show = '''Garside glanced at it. "No."'''
+
+[[characters.garside.greeting]]
+text = '''"Ancrum's doctor, are you? Garside. Sit down if you like, but don't talk while I'm getting the kings out. I was here all last night, if that's what you want to ask; I don't care for fireworks. I saw who came and went. Ask me about the card room, if you must; or the weather, which is the only thing on this island worth talking about."'''
+
+[[characters.garside.topics.room]]
+aliases = ["the card room", "card room", "last night", "night", "who came and went", "came and went", "kerslake", "mr kerslake"]
+text = '''"Played whist from nine till the rain, and picquet after. Kerslake? Came in through that arch at ten past ten, or near it: after the rain began, I know, for he was damp about the hair and his cuffs were wet, and he called for a brandy and soda as though he needed it. Told the table he'd been in the reading room since half past nine. I'd been in the reading room myself till nine, and I passed it at a quarter to ten, and it was empty. But I'm not a policeman, and a man may sit where he pleases. Then the flagstaff, at twenty past: he was at the window, saying there was another strike, inland. There wasn't. I was at the next window, and I heard only the one."'''
+effects = ["clue:garside"]
+
+[[characters.garside.topics.weather]]
+aliases = ["weather", "the weather", "thunder", "lightning", "the storm", "storm", "five seconds to the mile", "counting"]
+text = '''"Thunder? You count from the flash, doctor, as any gunner does: five seconds to the mile, near enough. The flagstaff was nought; it was on top of us. The lightning earlier, inland, before the rain, I counted fifteen and twenty: three and four miles off, coming up from the south-west."'''
+effects = ["clue:five_seconds"]
+
+# ---------------------------------------------------------------- people: the coastguard
+
+[characters.copping]
+name = "Copping"
+aliases = ["copping", "chief boatman", "chief boatman copping", "coastguard", "coastguardsman", "thickset man"]
+location = "coastguard"
+description = "Chief Boatman Copping of the Coastguard: thick, slow, and bearded, in a blue jersey, with an old man-o'-war's man's habit of writing down everything that happens."
+presence = "Chief Boatman Copping sat at the desk under the window, writing up the log."
+unknown_topic = '''"Can't say, sir," said Copping.'''
+unknown_show = '''Copping turned it over in his big fingers. "No, sir."'''
+
+[[characters.copping.greeting]]
+text = '''"Copping, sir, chief boatman. Everything that happened last night that a man could see from this window is in my log, sir, on the desk, and you're welcome to it. Ask me about the trial, too, if you're about poor Mr Royle's business: Monday's rocket trial, that was to have been here."'''
+
+[[characters.copping.topics.trial]]
+aliases = ["the trial", "trial", "monday's rocket trial", "rocket trial", "rockets", "brigg", "mr brigg", "royle", "mr royle"]
+text = '''"Board of Trade trial, sir, Monday, off this point: Mr Royle's rocket apparatus against Mr Brigg's, for the contract for the coast. Six rounds each, at a wreck-mark out on the bank. There was words over it Thursday, here in this room, when they came to look at the range. Mr Brigg said he'd see Mr Royle's rockets in hell before Monday. Hot-tempered, these North-country men. I told the police so this morning, when they asked; I'd have been bound to."'''
+effects = ["clue:copping_trial"]
+
+[[characters.copping.topics.log]]
+aliases = ["log", "the log", "my log", "last night", "night", "storm", "the storm", "weather"]
+text = '''"It's all in the log, sir, to the minute, by the station clock, which I set by the gun at Portsmouth every day. Rain came here at 9:48; the flagstaff was struck at 10:20; rain stopped at 10:30. Mr Mildmay from the professor's at Shide comes down most weeks to compare our times and the barometer with his: he has an instrument up there that feels the earth shake, and he likes to know when the guardship fires her guns, so he may tell which marks are which."'''
+effects = ["set:heard_shide", "clue:copping_shide"]
+
+# ---------------------------------------------------------------- people: Rolfe
+
+[characters.rolfe]
+name = "Rolfe"
+aliases = ["rolfe", "mr rolfe", "cycle agent", "little round man", "round man"]
+location = "rolfe_shop"
+description = "Rolfe, cycle agent and repairer: a little round man in a leather apron, with black thumbs and an air of being much put upon by the Week."
+presence = "Rolfe, the cycle agent, was pumping up a tyre behind his counter."
+unknown_topic = '''"Couldn't tell you, sir," said Rolfe.'''
+unknown_show = '''Rolfe looked at it and shook his head. "Not mine, sir."'''
+
+[[characters.rolfe.greeting]]
+text = '''"Morning, sir. Machines for sale or for hire, by the day or the week; I've nothing to hire today, sir, they're all out, it's the Week. If you want to know about hire, sir, ask; but I'll not tell you who's got which machine, for the gentlemen don't like it, unless it's to do with one of my machines that's been damaged or lost."'''
+
+[[characters.rolfe.topics.hire]]
+aliases = ["hire", "hiring", "machines", "who has which machine", "my machines", "the gentlemen", "kerslake", "mr kerslake", "no 14", "number 14", "14"]
+text = '''"Five shillings the day, a guinea the week, sir, lamp and clips found. But I don't give out gentlemen's names, sir, any more than a tailor does. If you've anything of mine that's gone astray, now, show me, and I'll tell you whose it was."'''
+
+[[characters.rolfe.shows.clip]]
+text = '''Rolfe took it and turned it to the light. "That's one of mine, sir: my clips, my stamp. Every machine goes out with a pair." He reached under the counter and brought up his hire book, licked his thumb, and turned the pages. "Here we are, sir, if it's the pair I'm thinking of: there's only one machine come back this week with a clip short. There. You can read it yourself."'''
+effects = ["set:rolfe_book"]
+
+[[characters.rolfe.shows.police_note]]
+text = '''Rolfe read the superintendent's note twice and put on a grave face. "Police, is it? Very well, sir." He brought up his hire book from under the counter and opened it before me. "There, sir. Read what you like."'''
+effects = ["set:rolfe_book"]
+
+# ---------------------------------------------------------------- people: the Anchorage
+
+[characters.mumford]
+name = "Mumford"
+aliases = ["mumford", "hall porter", "porter", "stout man"]
+location = "anchorage_hall"
+description = "Mumford, hall porter of the Anchorage: a stout, solemn man in a green coat with brass buttons, who knew every gentleman's hours and told none of them."
+presence = "Mumford, the hall porter, stood behind his desk."
+unknown_topic = '''"I couldn't say, sir," said Mumford.'''
+unknown_show = '''Mumford regarded it. "No, sir."'''
+
+[[characters.mumford.greeting]]
+when = "!flag:inquiry"
+text = '''"Good morning, sir. If you're asking for a gentleman, sir, I'll send up your card. If you're asking about one, sir, I'm afraid I can't say anything about the gentlemen staying in the house; except about last night, sir, which everybody's asking about, and that I can tell you, the hotel's part of it."'''
+
+[[characters.mumford.greeting]]
+when = "flag:inquiry"
+text = '''"The police have sent word, sir. Mr Kerslake's room is on the first floor, sir, the front; you may go up. And I'll tell you what I can about last night, sir, or about Mr Kerslake."'''
+
+[[characters.mumford.topics.night]]
+aliases = ["last night", "night", "the hotel's part of it", "the hotel", "kerslake", "mr kerslake", "the gentleman", "the gentlemen"]
+text = '''"The house was empty by nine, sir: everybody out for the fireworks. Mr Kerslake went out at a quarter past nine, in his evening things and his overcoat, and said to me he was walking up to the Castle. It was a dry night then. I didn't see him come in; I went off at ten and the night porter had the door, and he says Mr Kerslake came in after midnight, from Godsfield, in a fly. Shocking business, sir."'''
+effects = ["clue:mumford"]
+
+[characters.tull]
+name = "Dickon"
+aliases = ["dickon", "dickon tull", "tull", "boots", "the boots", "boy", "sharp-faced boy"]
+location = "anchorage_yard"
+description = "Dickon Tull, the boots: a sharp-faced boy of fourteen with black hands and a baize apron, who knew which of the gentlemen tipped and which did not."
+presence = "Dickon, the boots, was cleaning knives at his board."
+unknown_topic = '''"Dunno, sir," said Dickon.'''
+unknown_show = '''Dickon looked at it with interest. "Dunno, sir."'''
+
+[[characters.tull.greeting]]
+text = '''"Morning, sir. Dickon, sir, the boots. I do the boots and the knives, and the gentlemen's bicycles if they want 'em cleaned, and errands. Anything you want done, sir?"'''
+
+[[characters.tull.topics.bicycle]]
+aliases = ["bicycles", "the gentlemen's bicycles", "bicycle", "the bicycle", "a bicycle", "machine", "the machine", "kerslake's bicycle", "kerslake", "mr kerslake", "no 14", "cleaned", "errands"]
+text = '''"Only the one this week, sir: Mr Kerslake's, that he hired of Rolfe's. Six o'clock this morning he comes down himself, which he never does, and says, 'Dickon, wash that machine in the yard, and take it back to Rolfe's, I'm done with it,' and gives me a shilling. It was stood in the corner of the yard there, sir, by the gate, where it hadn't been at nine o'clock last night, for I was in the yard then; and it was all over mud, yellow mud, like mustard, thick in the mudguards and the chain. There's none of that in Cowes, sir. I had to change the trough twice. Then I took it back to Rolfe's at seven."'''
+effects = ["clue:tull"]
+
+# ---------------------------------------------------------------- people: the Fountain Quay
+
+[characters.ellery]
+name = "Captain Ellery"
+aliases = ["ellery", "captain ellery", "skipper", "weather-beaten man", "petrel", "man in a jersey"]
+location = "fountain_quay"
+description = "Captain Ellery, skipper of the cutter Petrel: a weather-beaten Itchen Ferry man in a peaked cap and a jersey with PETREL across the chest, who sat on his bollard as though it had been made for him."
+unknown_topic = '''"Couldn't say, sir," said Ellery, and spat neatly into the harbour.'''
+unknown_show = '''Ellery looked at it and shook his head. "No, sir."'''
+
+[[characters.ellery.greeting]]
+text = '''"Ellery, sir, skipper of the Petrel, Mr Kerslake's cutter: that one there, with the black topsides." He pointed with his pipe. "Waiting for my owner, sir, for orders. You'll be asking about Monday, I suppose, like the rest; there's no racing here Monday, the Week's done. Ask me about the Petrel, if you like."'''
+
+[[characters.ellery.topics.petrel]]
+aliases = ["the petrel", "petrel", "the yacht", "yacht", "cutter", "monday", "orders", "my owner", "owner", "kerslake", "mr kerslake"]
+text = '''"Fifty-ton cutter, sir, Fife-built, and the fastest thing in her class, when she's let. Mr Kerslake come down to the steps at eight this morning and give me my orders: take her round to Yarmouth on the tide this afternoon, and lie there, and be ready for him Saturday evening. There's racing at Yarmouth Monday, the town regatta. Not much of a regatta for a boat like her, sir; but it's the owner's money."'''
+effects = ["clue:ellery"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.brigg_note]
+part = "cowes"
+text = "Brigg's note from the Newport cells: the police say he fired Royle's store with a slow match laid at dusk; he swears he never went near Godsfield last night."
+
+[clues.map]
+part = "cowes"
+text = "Holmes's distances from the Ordnance map: Cowes Parade to Godsfield 3 miles; Godsfield to Newport 2½; to Shide 3½; to the Ship and Launch by the river path 1; to the wildfowlers' huts on the Medina mud 1½; to Ryde 8. Cowes to Yarmouth 10."
+
+[clues.cg_log]
+part = "cowes"
+text = "Coastguard log, Friday: lightning inland S and SW from 9:20; rain began at Cowes 9:48; fireworks stopped 9:50; the Castle flagstaff struck at 10:20, flash and report together; rain ceased 10:30."
+
+[clues.doble_log]
+part = "cowes"
+text = "Doble's firing log: fireworks began 9:00; the feathers 9:08; rain at 9:48, stopped 9:50; recommenced 10:35, finale 11:00. He saw the flagstaff struck at 10:20, flash and bang together."
+
+[clues.doble_fuse]
+part = "cowes"
+text = "Doble: no slow match can be trusted for an hour and a half on a wet night. Bickford fuse burns about a foot in thirty seconds."
+
+[clues.saunt]
+part = "cowes"
+text = "Saunt, the fly driver: he took Mrs Royle from the Parade at ten past nine, during the feathers, and set her down at the Godsfield door at 9:30, as the first rain came."
+
+[clues.ancrum_night]
+part = "cowes"
+text = "Major Ancrum: the rain came about ten to ten. He thinks Kerslake was in the card room 'since before the storm', but can't swear to it. At 10:20, at the window, Kerslake said there was another strike, 'far off, inland'. Ancrum heard only the one."
+
+[clues.ancrum_kerslake]
+part = "cowes"
+text = "Major Ancrum: Kerslake races his cutter Petrel hard and 'pays for it'; he put the money into Royle's rocket and keeps the partnership's books."
+
+[clues.copping_trial]
+part = "cowes"
+text = "Copping: Monday's Board of Trade trial was Royle's rockets against Brigg's. On Thursday Brigg said he'd see Royle's rockets 'in hell before Monday'."
+
+[clues.copping_shide]
+part = "cowes"
+text = "Copping: Mr Mildmay, from Professor Milne's at Shide, compares times with the coastguard; his instrument feels the earth shake."
+
+[clues.rumbold_storm]
+part = "cowes"
+text = "Rumbold, the Castle cloakroom: the rain came at ten to ten; before that nobody came in wet."
+
+[clues.rumbold_coat]
+part = "cowes"
+text = "Rumbold: Kerslake came in at the Castle door at 10:05 by the hall clock, wet through, trousers soaked to the knee. A trouser-clip fell from his coat pocket."
+
+[clues.clip]
+part = "cowes"
+text = "The trouser-clip from Kerslake's coat: a cyclist's, stamped ROLFE COWES."
+
+[clues.garside]
+part = "cowes"
+text = "Captain Garside: Kerslake came into the card room about 10:10, after the rain began, damp, and called for brandy; he said he'd been in the reading room since 9:30, but Garside passed it at 9:45 and it was empty. At 10:20 Kerslake spoke of another strike inland; Garside heard only the one."
+
+[clues.five_seconds]
+part = "cowes"
+text = "Garside's gunner's rule: count from the flash to the report, five seconds to the mile."
+
+[clues.rolfe_book]
+part = "cowes"
+text = "Rolfe's hire book: No. 14 (Humber, 28-inch wheels, a gaiter on the back tyre) hired by Mr L. Kerslake, Anchorage Hotel, Friday 3 p.m.; brought back Saturday 7 a.m. by the Anchorage boots; out again at 7:30 a.m. for the day."
+
+[clues.mumford]
+part = "cowes"
+text = "Mumford, Anchorage hall porter: Kerslake went out at 9:15, in evening dress and an overcoat, saying he would walk up to the Castle. It was dry then."
+
+[clues.tull]
+part = "cowes"
+text = "Dickon, the Anchorage boots: at six this morning Kerslake had him wash bicycle No. 14, which had not been in the yard at nine last night, thick with yellow mud ('none of that in Cowes'), and take it back to Rolfe's."
+
+[clues.dress_shoes]
+part = "cowes"
+text = "Kerslake's patent-leather evening shoes, in his wardrobe: damp inside, yellow clay in the welts."
+
+[clues.tide_table]
+part = "cowes"
+text = "A tide table in Kerslake's room, with Yarmouth's evening high water on Saturday the 8th, 5:40, ringed in pencil."
+
+[clues.ellery]
+part = "cowes"
+text = "Captain Ellery of the Petrel: at eight this morning Kerslake ordered him to take the cutter round to Yarmouth this afternoon and be ready for him on Saturday evening."
+
+[clues.holmes_time]
+part = "cowes"
+text = "I told Holmes: the store went up at 9:41, by the Shide pendulum, not at 10:20. He gave me a letter for Superintendent Baskin."

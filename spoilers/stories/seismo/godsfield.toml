@@ -1,0 +1,720 @@
+# ====================================================================================
+# GODSFIELD: the lane, the house, the pit and the store, Tapp's cottage, the river
+# path, the Ship and Launch, the wildfowlers' huts
+# ====================================================================================
+
+# ---------------------------------------------------------------- rooms
+
+[rooms.godsfield_lane]
+name = "Godsfield Lane"
+aliases = ["godsfield lane", "lane", "finger-post"]
+description = """
+A narrow lane of yellow clay between high hedges, running down from a finger-post on the Newport road towards the chimneys of Godsfield, churned in the middle by last night's wheels and hoofs. Along the grass verge, where the clay was firmest, ran a single narrow tyre track. Halfway down, the hedge on the left had a gap in it. A labourer was slashing at the hedge with a hook. The lane went on south to the gate of the house.
+"""
+[rooms.godsfield_lane.exits]
+south = { to = "godsfield_gate", aliases = ["gate", "house", "godsfield", "down the lane"] }
+
+[rooms.godsfield_gate]
+name = "The Gate of Godsfield"
+aliases = ["gate", "godsfield gate"]
+description = """
+A plain grey stone house of the last century, its windows on the lane side shattered and boarded, standing among elms in wet fields. The front door was to the south. A cart track went off west round the garden wall to the pit where Mr Royle had his works; a footpath went east across the field towards the river. The lane ran back north to the finger-post.
+"""
+[rooms.godsfield_gate.exits]
+north = { to = "godsfield_lane", aliases = ["lane", "finger-post"] }
+south = { to = "g_hall", aliases = ["door", "front door", "house", "in"] }
+in = { to = "g_hall", aliases = ["door", "front door", "house"] }
+west = { to = "pit_edge", aliases = ["cart track", "track", "pit", "works"] }
+east = { to = "river_path", aliases = ["footpath", "path", "river", "field"] }
+
+[rooms.g_hall]
+name = "The Hall at Godsfield"
+aliases = ["hall"]
+description = """
+A stone-flagged hall, dark with the boarded windows, smelling still of smoke from the night. The study door was to the west; the drawing room was to the east; a stair went up; a passage at the back led south to the kitchen. The front door was to the north.
+"""
+details = [
+  { when = "!flag:inquiry", text = "The study door was shut and locked." },
+  { when = "flag:inquiry", text = "A constable stood by the study door, which was open now, by the superintendent's order." },
+]
+[rooms.g_hall.exits]
+north = { to = "godsfield_gate", aliases = ["front door", "door", "out"] }
+out = { to = "godsfield_gate", aliases = ["front door", "door"] }
+west = { to = "g_study", aliases = ["study", "study door"], when = "flag:inquiry", blocked = "The study door was locked. Mr Kerslake had the key, I learned, until the solicitor should come." }
+east = { to = "g_drawing", aliases = ["drawing room", "drawing-room"] }
+up = { to = "g_landing", aliases = ["stair", "stairs", "landing", "upstairs"] }
+south = { to = "g_kitchen", aliases = ["kitchen", "passage"] }
+
+[rooms.g_study]
+name = "Mr Royle's Study"
+aliases = ["study"]
+description = """
+An inventor's study: plans pinned to every wall, a model of a rocket apparatus on a side table, a copying press in the corner, and a big roll-top desk, open, with the firm's papers in it. The hall was to the east.
+"""
+[rooms.g_study.exits]
+east = { to = "g_hall", aliases = ["hall", "out"] }
+out = { to = "g_hall", aliases = ["hall"] }
+
+[rooms.g_drawing]
+name = "The Drawing Room"
+aliases = ["drawing room", "drawing-room"]
+description = """
+A long, low drawing room, its lane-side windows boarded and the lamps lit at noon, with a cold hearth and a sofa drawn up to it. On the sofa sat a young woman in grey with a handkerchief crushed in her hand; standing at the mantel was a tall, well-groomed man of forty in a dark yachting suit. The hall was to the west.
+"""
+[rooms.g_drawing.exits]
+west = { to = "g_hall", aliases = ["hall", "out"] }
+out = { to = "g_hall", aliases = ["hall"] }
+
+[rooms.g_landing]
+name = "The Landing"
+aliases = ["landing"]
+description = """
+A wide landing at the top of the stair, with the bedroom doors shut round it and a tall window at the end looking north up the lane, the only window on that side the blast had spared. A trunk stood by the window, corded and labelled. The stair went down.
+"""
+[rooms.g_landing.exits]
+down = { to = "g_hall", aliases = ["stair", "stairs", "hall"] }
+
+[rooms.g_kitchen]
+name = "The Kitchen"
+aliases = ["kitchen"]
+description = """
+A big flagged kitchen with a range, a dresser full of glass and china, and a scrubbed table at which an old woman in a cap sat very upright with a slate and pencil before her. The passage led north to the hall.
+"""
+[rooms.g_kitchen.exits]
+north = { to = "g_hall", aliases = ["hall", "passage", "out"] }
+out = { to = "g_hall", aliases = ["hall", "passage"] }
+
+[rooms.pit_edge]
+name = "The Edge of the Pit"
+aliases = ["edge of the pit", "pit edge", "works"]
+description = """
+The cart track ended at the lip of an old gravel pit. At the edge stood the trial stand, an open-fronted shed with a pent roof, where six long rockets lay on their iron troughs, aimed at the sky; between it and the lip the bank was trodden bare, with footprints in the dust. Below, in the pit, was what was left of the store. A cottage stood among bushes to the west. The cart track went back east to the house, and a ramp went down into the pit.
+"""
+[rooms.pit_edge.exits]
+east = { to = "godsfield_gate", aliases = ["cart track", "track", "house", "gate"] }
+down = { to = "pit_floor", aliases = ["ramp", "pit", "store", "ruins"] }
+west = { to = "tapp_cottage", aliases = ["cottage"] }
+
+[rooms.pit_floor]
+name = "The Gravel Pit"
+aliases = ["gravel pit", "pit", "ruins", "store"]
+description = """
+The floor of the old pit, where the store had stood: a ragged crater in the gravel, ringed with broken brick and charred beams, and a stump of the back wall still standing with a lightning conductor fixed to it. The pit's side above the crater was scorched black, and at its foot a dark stain on the gravel showed where Mr Royle had been found. A young constable stood guard with his thumbs in his belt. The ramp went up.
+"""
+[rooms.pit_floor.exits]
+up = { to = "pit_edge", aliases = ["ramp", "edge", "out"] }
+
+[rooms.tapp_cottage]
+name = "Tapp's Cottage"
+aliases = ["cottage", "tapp's cottage"]
+description = """
+A two-roomed brick cottage, very neat, with a print of the Queen over the fire, a gunner's sword on two nails, and a pair of heavy boots drying on the fender. A grizzled, square man with a bombardier's moustache sat in his shirt-sleeves by the fire, staring at nothing. The bushes and the pit were to the east.
+"""
+[rooms.tapp_cottage.exits]
+east = { to = "pit_edge", aliases = ["pit", "out", "bushes"] }
+out = { to = "pit_edge", aliases = ["pit", "bushes"] }
+
+[rooms.river_path]
+name = "The River Path"
+aliases = ["river path", "path", "footpath"]
+description = """
+A footpath across a wet field and down through a copse to the Medina, where the tide was out and the mud flats shone grey and wide under the sun. An inn sign showed among the trees downstream to the east; to the north, far out along the edge of the mud, stood a huddle of tarred wildfowlers' huts. The path went back west up to Godsfield.
+"""
+[rooms.river_path.exits]
+west = { to = "godsfield_gate", aliases = ["godsfield", "house", "field", "gate"] }
+east = { to = "ship_launch", aliases = ["inn", "ship and launch", "the ship and launch", "inn sign"] }
+north = { to = "merriott_hut", aliases = ["huts", "wildfowlers' huts", "hut", "mud"] }
+
+[rooms.ship_launch]
+name = "The Ship and Launch"
+aliases = ["ship and launch", "inn", "bar"]
+description = """
+A low riverside inn, all smoke-browned beams and sanded floor, with a bar, a settle by the fire, and a window over the river. A fat landlord in a striped waistcoat was polishing glasses behind the bar. The path was to the west.
+"""
+[rooms.ship_launch.exits]
+west = { to = "river_path", aliases = ["path", "out", "river path"] }
+out = { to = "river_path", aliases = ["path", "river path"] }
+
+[rooms.merriott_hut]
+name = "The Wildfowlers' Huts"
+aliases = ["wildfowlers' huts", "huts", "hut"]
+description = """
+Three or four tarred huts on the hard at the edge of the mud, with nets drying and a long gunning punt drawn up on the shingle, its great gun lashed in the bows like a small cannon. A wiry, weathered man in a fisherman's smock sat at the door of the end hut, mending a net; inside the door, half under a sack, was a little powder keg. The path went back south.
+"""
+[rooms.merriott_hut.exits]
+south = { to = "river_path", aliases = ["path", "river path"] }
+
+# ---------------------------------------------------------------- items: the lane
+
+[items.tyre_track]
+name = "tyre track"
+aliases = ["track", "tyre", "single narrow tyre track", "verge", "grass verge", "ruts", "rut", "wheel track"]
+location = "godsfield_lane"
+scenery = true
+description = "A bicycle's track, one narrow line, for the back wheel follows the front: it came out of the gap in the hedge and ran north along the verge towards the finger-post and the road to Cowes. Its edges were sharp and clean, not beaten down by rain, so it was made after the rain had stopped beating here; and every seven feet or a little more, evenly as a clock ticks, the track showed a short blurred swelling, where something on the tyre, a patch or a lacing, had printed with every turn of the wheel."
+clue = "tyre_track"
+
+[items.lane_middle]
+name = "wheel ruts"
+aliases = ["middle", "hoofs", "wheels", "clay", "yellow clay", "lane"]
+location = "godsfield_lane"
+scenery = true
+description = "The middle of the lane, churned by the fly that brought Mr Kerslake out at midnight, and the police trap, and the doctor's gig: yellow clay, sticky as glue, that clings to everything it touches."
+
+[items.hedge_gap]
+name = "gap in the hedge"
+aliases = ["gap", "hedge gap", "hedge", "nettles", "high hedges", "hedges"]
+location = "godsfield_lane"
+scenery = true
+container = true
+description = "A gap in the hedge, where a field gate had once been. The grass in it was pressed flat in a long narrow shape, as if something had been laid there, leaned against the bank; from it the tyre track ran out into the lane."
+details = [ { when = "loc:rammer:hedge_gap", text = "In the nettles at the foot of the bank lay a short iron bar with a heavy round head." } ]
+
+[items.rammer]
+name = "iron rammer"
+aliases = ["rammer", "iron bar", "bar", "short iron bar", "rocket rammer"]
+location = "hedge_gap"
+withhold = true
+description = "A short iron rammer, a foot and a half long, with a round flat head an inch and a half across, such as is used to ram composition into a rocket case. On the edge of the head, where the rain had not reached under the nettles, was a dull brown smear, and two or three grey hairs stuck in it."
+clue = "rammer"
+take_text = "I wrapped the rammer in my handkerchief and took it."
+
+[items.finger_post]
+name = "finger-post"
+aliases = ["finger post", "post", "newport road", "road", "chimneys"]
+location = "godsfield_lane"
+scenery = true
+description = "A white finger-post where the lane leaves the Newport road: GODSFIELD one way, COWES 2½ the other."
+
+# ---------------------------------------------------------------- items: the house
+
+[items.house_front]
+name = "house"
+aliases = ["grey stone house", "windows", "boarded windows", "elms", "fields", "garden wall"]
+location = "godsfield_gate"
+scenery = true
+description = "A plain, square, grey house among elms, every window on the north and west boarded where the blast had blown the glass in."
+
+[items.study_desk]
+name = "roll-top desk"
+aliases = ["desk", "big roll-top desk", "firm's papers", "papers"]
+location = "g_study"
+scenery = true
+container = true
+surface = true
+description = "Royle's roll-top desk, open, its pigeon-holes stuffed with the firm's papers."
+details = [ { when = ["loc:letter_book:study_desk", "loc:deed:study_desk", "loc:passbook:study_desk"], text = "On the flap lay the letter book, the partnership deed, and the bank pass-book, as if someone had been looking at them and been interrupted." } ]
+
+[items.letter_book]
+name = "letter book"
+aliases = ["letter-book", "copying book", "press copies"]
+location = "study_desk"
+scenery = true
+description = """
+Royle's letter book, in which the copying press takes a copy of every letter he writes. The last copy, of Friday morning, in violet ink gone pale:
+"Godsfield, 7th Aug. My dear Kerslake, I have this morning had the pass-book from the bank and gone through it with the firm's books. I will not write here what I found, but you know it. Come out to me tonight, on your way to the Castle; I shall be at the store till late, with the books open. If you can explain, I will hear you. If you cannot, I go to Tremlett in the morning to have the partnership dissolved and the accounts laid before him. B. ROYLE." """
+clue = "letter_book"
+
+[items.deed]
+name = "partnership deed"
+aliases = ["deed", "partnership", "articles", "articles of partnership"]
+location = "study_desk"
+scenery = true
+description = "The articles of partnership of Royle & Kerslake, 1889: Kerslake to find the capital and keep the books; Royle to invent. And clause eleven: \"On the death of either partner the patents and goodwill of the firm shall vest absolutely in the survivor, who shall pay to the estate of the deceased the value thereof as shown at the last annual balance.\" The last balance, of December, valued them at three hundred pounds."
+clue = "deed"
+
+[items.passbook]
+name = "pass-book"
+aliases = ["passbook", "bank pass-book", "bank book", "bank"]
+location = "study_desk"
+scenery = true
+description = "The firm's pass-book from the London and County Bank at Newport. Since March, cheque after cheque drawn on the firm's account in Kerslake's hand: to Fay's yard at Southampton for sails and a new mast, to a Bond Street jeweller, to two bookmakers, to cash; a little over two thousand pounds; and the balance on Friday thirty-one pounds four shillings."
+clue = "passbook"
+
+[items.study_plans]
+name = "plans"
+aliases = ["walls", "model", "rocket apparatus", "side table", "copying press", "press"]
+location = "g_study"
+scenery = true
+description = "Plans of rockets and of line-throwing apparatus, a working model of the Royle apparatus on its tripod, and the copying press, a squat iron thing with a wheel on top."
+
+[items.sofa]
+name = "sofa"
+aliases = ["hearth", "cold hearth", "lamps", "mantel", "mantelpiece"]
+location = "g_drawing"
+scenery = true
+description = "A worn sofa drawn up to the cold hearth, and the lamps lit at noon because the windows were boarded."
+
+[items.trunk]
+name = "trunk"
+aliases = ["corded trunk", "label", "trunk label"]
+location = "g_landing"
+scenery = true
+description = "A lady's trunk, new, corded ready for the road, with a luggage label tied to the handle in a woman's hand: \"Mrs Royle. Passenger. RYDE PIER, for Portsmouth. Saturday.\""
+clue = "trunk"
+on_examine = [ { effects = ["set:heard_ryde"] } ]
+
+[items.landing_window]
+name = "landing window"
+aliases = ["window", "tall window", "bedroom doors", "doors"]
+location = "g_landing"
+scenery = true
+description = "A tall window looking north, straight up the lane towards the finger-post and the road; from it, at night, a lamp in the lane would show like a star."
+
+[items.dresser]
+name = "dresser"
+aliases = ["glass", "china", "range", "scrubbed table", "table"]
+location = "g_kitchen"
+scenery = true
+description = "A tall dresser crowded with glasses and china. Three of the glasses on the top shelf were cracked across, and a jug lay broken on the floor beneath, swept into a corner."
+
+[items.slate]
+name = "slate"
+aliases = ["pencil", "slate and pencil"]
+location = "g_kitchen"
+scenery = true
+description = "A school slate and pencil, for Mrs Daintree is stone deaf, and those who would talk with her write. (TALK TO her and ASK her as usual: I wrote my questions on the slate.)"
+
+# ---------------------------------------------------------------- items: the pit
+
+[items.trial_stand]
+name = "trial stand"
+aliases = ["stand", "shed", "pent roof", "roof", "eaves", "troughs", "iron troughs"]
+location = "pit_edge"
+scenery = true
+description = "An open-fronted shed with a pent roof, built to keep the weather off the trial rockets on their iron troughs. Under the eaves the floor was dry dust."
+
+[items.trial_rockets]
+name = "rockets"
+aliases = ["six rockets", "long rockets", "trial rockets", "rocket", "vents"]
+location = "pit_edge"
+scenery = true
+description = "Six of Royle's great line-throwing rockets, painted red, each as long as a man with its stick, laid on their troughs for Monday's trial. The roof had kept the rain off them; yet when I tipped the first, water ran out of the vent at its tail, and so with the second, and with all six. Somebody had poured water down every one of them, carefully, and the composition inside was a wet paste. No rocket of them would fly on Monday; and no rocket of them would ever explode."
+clue = "damp_rockets"
+
+[items.prints]
+name = "footprints"
+aliases = ["prints", "boot prints", "bank", "trodden bank", "dust", "lip"]
+location = "pit_edge"
+scenery = true
+description = "In the dry dust under the eaves of the stand, sharp as if cut with a knife, the prints of big square-toed boots with a double row of nails round the sole. The same prints went out across the bank towards the lane; but outside the shelter of the roof they were pitted all over and blurred by heavy rain, so they were made before the rain came here, not after."
+clue = "prints"
+
+[items.crater]
+name = "crater"
+aliases = ["ruins", "brick", "broken brick", "beams", "charred beams", "store", "the store"]
+location = "pit_floor"
+scenery = true
+description = "A ragged hole in the gravel, ringed with broken brick, charred beams, and the twisted hoops of a powder barrel. Nothing was left of the store but the stump of its back wall."
+
+[items.conductor]
+name = "lightning conductor"
+aliases = ["conductor", "stump", "back wall", "wall", "copper", "copper tape", "rod"]
+location = "pit_floor"
+scenery = true
+description = "A lightning conductor, a copper tape run up the brick from a rod driven in the gravel, still fixed to the stump of the back wall. I have seen a conductor that has carried a stroke: it is fused and beaded at the joints, and blackened, and the brick round it cracked. This one was bright copper from top to bottom, its joints clean, its fixings sound. Whatever fired the store, nothing had come down this conductor."
+clue = "conductor"
+
+[items.stain]
+name = "dark stain"
+aliases = ["stain", "pit's side", "pit side", "scorched side", "gravel", "where mr royle had been found"]
+location = "pit_floor"
+scenery = true
+container = true
+description = "The side of the pit, scorched black above the crater; and at its foot, thirty feet from the store, the gravel stained where they had found Mr Royle, flung there by the blast."
+details = [ { when = "loc:coin_pit:stain", text = "Something glinted in the gravel by the stain: a shilling, I saw, fallen from a pocket in the night's confusion." } ]
+
+[items.coin_pit]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "stain"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.tapp_boots]
+name = "boots"
+aliases = ["heavy boots", "fender", "pair of boots", "tapp's boots"]
+location = "tapp_cottage"
+scenery = true
+description = "A pair of heavy boots drying on the fender, caked to the ankle not with the yellow clay of the lane but with a fine blue-grey mud, the mud of the Medina flats at low water."
+clue = "tapp_boots"
+
+[items.tapp_things]
+name = "print of the Queen"
+aliases = ["print", "queen", "sword", "gunner's sword", "fire", "nails"]
+location = "tapp_cottage"
+scenery = true
+container = true
+surface = true
+description = "A coloured print of the Queen over the fire, and under it a gunner's sword on two nails, polished bright: Tapp's, from the Royal Artillery."
+details = [ { when = "loc:coin_tapp:tapp_things", text = "On the mantel under the print lay a shilling." } ]
+
+[items.coin_tapp]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "tapp_things"
+coin = true
+description = "A shilling."
+take_text = "\"Take it, sir,\" said Tapp, without looking round. \"Take it. It's no good to me.\" I took the shilling."
+
+# ---------------------------------------------------------------- items: the river
+
+[items.mud]
+name = "mud flats"
+aliases = ["mud", "flats", "medina", "river", "copse", "field", "tide"]
+location = "river_path"
+scenery = true
+description = "The Medina at low water: a narrow channel winding between wide flats of blue-grey mud, with the gulls on them."
+
+[items.inn_bar]
+name = "bar"
+aliases = ["settle", "fire", "window", "beams", "sanded floor", "glasses"]
+location = "ship_launch"
+scenery = true
+description = "A bar of scrubbed oak, a high-backed settle by the fire, and a window over the river."
+
+[items.punt]
+name = "gunning punt"
+aliases = ["punt", "gun", "great gun", "punt gun", "nets", "shingle", "huts"]
+location = "merriott_hut"
+scenery = true
+description = "A long, flat, grey-painted gunning punt, and in its bows, lashed on a breeching rope, a gun like a small cannon, eight feet in the barrel, that fires a pound of shot at a skein of geese. A gun like that eats powder."
+
+[items.keg]
+name = "powder keg"
+aliases = ["keg", "little keg", "powder", "end hut", "door"]
+location = "merriott_hut"
+scenery = true
+description = "Inside the door of the end hut, half hidden under a sack, a little powder keg, new, with a stencil on the head that nobody had troubled to scrape off: R & K. GODSFIELD."
+clue = "keg"
+
+# ---------------------------------------------------------------- people
+
+[characters.shotter]
+name = "Shotter"
+aliases = ["shotter", "absalom shotter", "labourer", "hedger", "man with a hook"]
+location = "godsfield_lane"
+description = "Absalom Shotter, a big slow labourer in a smock and leather gaiters, slashing the hedge with a hook and looking at the world from under his eyebrows."
+presence = "Shotter, a big labourer, was slashing at the hedge with his hook."
+unknown_topic = '''"Dunno nothing about that," said Shotter.'''
+unknown_show = '''Shotter looked at it slowly. "Ah," he said, and nothing more.'''
+
+[[characters.shotter.greeting]]
+text = '''"Shotter. I work for the farm over there." He jerked his head. "I'm the one as told the police about that North-country chap. You'll want to know about last night, I s'pose. Everybody does."'''
+
+[[characters.shotter.topics.night]]
+aliases = ["last night", "night", "north-country chap", "north country chap", "brigg", "mr brigg", "the police", "what he told the police"]
+text = '''"I was coming home up this lane at five-and-twenty to nine, last of the light, and there he was, in that gap there, a big chap in a pilot coat, with a can in his hand: the one that's been about the coastguard all week with his rockets. 'Evening,' I says. He never answered; he went off over the bank towards the pit like a hare. So I told the police this morning. I went on home to my supper and my bed; I never heard nothing after, only the thunder."'''
+effects = ["clue:shotter"]
+
+[characters.kerslake]
+name = "Mr Kerslake"
+aliases = ["kerslake", "mr kerslake", "lancelot kerslake", "partner", "the partner", "tall man", "well-groomed man", "man at the mantel"]
+location = "g_drawing"
+description = "Mr Lancelot Kerslake: tall, well-groomed, handsome in a hard way, about forty, in a dark yachting suit, with a sailor's tan and a gambler's steady grey eyes. He wore a black band on his sleeve already."
+unknown_topic = '''"I'm afraid I can't help you there, Doctor," said Kerslake pleasantly.'''
+unknown_show = '''Kerslake glanced at it without much interest. "I don't know it, Doctor."'''
+
+[[characters.kerslake.greeting]]
+text = '''He came forward and shook my hand. "Lancelot Kerslake. I was Royle's partner. You're Dr Watson; Major Ancrum told me Holmes was at Cowes. Kind of him to take an interest; but there's no mystery here, Doctor, God knows, only a tragedy. The lightning struck the store at twenty past ten; I heard it. And Brigg, I suppose, will hang for nothing, or for spite. Ask me about last night if you must, or about Royle, or the business, or Brigg; I've locked the study, if you're wondering, and I'll tell you why. But I'd rather you didn't trouble Mrs Royle more than you need."'''
+
+[[characters.kerslake.topics.night]]
+aliases = ["last night", "night", "what he heard", "what i heard", "the lightning", "lightning", "twenty past ten", "the castle"]
+text = '''"I walked up from the Anchorage at a quarter past nine, along the Parade, and was in the Castle by half past: the reading room, and then the card room. At twenty past ten the flagstaff was struck; you'll have seen it. And a moment after it, I heard another, a great dull crash far off, inland, to the south. I said so at the time; ask anybody. At a quarter past eleven a man came in from the Parade to say Godsfield store had gone up; I took a fly and drove out, and found what I found."'''
+effects = ["clue:k_account"]
+
+[[characters.kerslake.topics.royle]]
+aliases = ["royle", "mr royle", "benedict royle", "benedict", "the store", "store", "powder"]
+text = '''"Royle? The best man with a rocket in England, and the worst with a powder barrel. He worked in that store at night with a lamp, against all the rules, and wouldn't have the conductor looked at from one year's end to the next. I told him a hundred times. Well."'''
+effects = ["clue:k_royle"]
+
+[[characters.kerslake.topics.business]]
+aliases = ["the business", "business", "the firm", "firm", "partnership", "the partnership", "royle and kerslake", "money", "the trial", "trial", "patents"]
+text = '''"Royle and Kerslake. I found the money, seven years ago, when the Board of Trade wouldn't look at him, and he did the inventing. Monday's trial was to have made us; the coast contract, every station in the kingdom. Now?" He spread his hands. "I'll carry it on, for her sake, if I can. The patents are the firm's."'''
+effects = ["clue:k_business"]
+
+[[characters.kerslake.topics.brigg]]
+aliases = ["brigg", "mr brigg", "slow match", "a slow match"]
+text = '''"Brigg threatened him on Thursday before the coastguard, and was seen at the gate at dusk with a can in his hand. He's a rocket-maker; he knows slow match as well as Royle did. I don't say he meant to kill him. I dare say he meant only to spoil the trial. But there it is."'''
+
+[[characters.kerslake.topics.study]]
+aliases = ["study", "the study", "study door", "key", "the key", "papers", "the firm's papers"]
+text = '''"I've locked it, Doctor, until Tremlett, the solicitor, comes from Newport. The firm's papers are in there, and the police have been tramping all over the house since midnight. You'll understand."'''
+
+[[characters.kerslake.topics.bicycle]]
+aliases = ["bicycle", "the bicycle", "a bicycle", "machine", "rolfe", "rolfe's", "no 14", "hired", "the clip", "clip"]
+when = "clue:clip|clue:rolfe_book|clue:tull|clue:tyre_track"
+text = '''"A bicycle? Yes, I hired a machine from Rolfe's for the Week; everybody does. I rode out here on it on Thursday to see Royle. Last night?" He smiled. "One doesn't bicycle to the Castle in evening dress, Doctor. I walked."'''
+effects = ["clue:k_bicycle"]
+
+[characters.honoria]
+name = "Mrs Royle"
+aliases = ["mrs royle", "honoria", "honoria royle", "widow", "the widow", "young woman", "woman in grey", "wife"]
+location = "g_drawing"
+description = "Mrs Honoria Royle: thirty, perhaps, and pretty in a pale, tired way, in a grey dress that was not yet mourning, with a crushed handkerchief in her hand and her eyes very bright and dry."
+presence = "Mrs Royle sat on the sofa with a handkerchief crushed in her hand."
+unknown_topic = '''Mrs Royle shook her head. "I don't know, Doctor. I don't know anything about it."'''
+unknown_show = '''Mrs Royle looked at it and turned away. "No."'''
+
+[[characters.honoria.greeting]]
+text = '''"Doctor Watson. I am Honoria Royle." Her voice was quite steady. "Lancelot has told me who you are. I'm afraid I can tell you very little. I was in Cowes last night, at the fireworks, and when I came home it was all over. Ask me about last night if you must, or about my husband. I will try."'''
+
+[[characters.honoria.topics.night]]
+aliases = ["last night", "night", "the fireworks", "fireworks", "when she came home", "coming home", "the evening", "evening"]
+when = ["!clue:saunt", "!clue:daintree"]
+text = '''"I went in with the servants to see the fireworks, and stayed on the Parade through the rain, under the hotel porch, and came home at half past ten in the last fly. It was all over by then; Tapp had come up to the house, and they would not let me go down to the pit." Her eyes went to Kerslake and away. "That is all."'''
+effects = ["clue:honoria_lie"]
+
+[[characters.honoria.topics.night]]
+aliases = ["last night", "night", "the fireworks", "fireworks", "when she came home", "coming home", "the evening", "evening", "saunt", "the fly", "the fly driver", "half past nine"]
+when = "clue:saunt|clue:daintree"
+text = '''I told her, as gently as I could, that she had been seen at home before ever the storm came. She looked at me for a long moment, and then the steadiness went out of her all at once, and she put her hands over her face.
+
+"Yes. Yes, I came home at half past nine. I had a headache, I said. I came home to pack." She took her hands down. "I was on the stair with my arms full when it went: at about twenty minutes to ten, I think, a flash at the end of the landing and a crash that shook the house, and the window in the hall fell in. I thought the house was struck. And then, a minute after, when I could stand, I looked out of the landing window up the lane, and there was a light going away up it towards the road, fast, a little bright light low down, much too fast for a man on foot. I thought it was someone running for help. It went out of sight at the finger-post. And then the rain had stopped, and I saw the glare in the pit, and I sat down on the stair, and I could not move until Tapp came."'''
+effects = ["clue:honoria_truth"]
+
+[[characters.honoria.topics.husband]]
+aliases = ["my husband", "husband", "mr royle", "royle", "benedict"]
+text = '''"He was a good man, Doctor, and a kind one, and he cared for nothing in the world but his rockets and the poor drowned sailors they were to save. He was twenty-eight years older than I. He worked in that store every night till midnight. I was very lonely." She stopped. "I should not have said that."'''
+effects = ["clue:honoria_husband"]
+
+[[characters.honoria.topics.trunk]]
+aliases = ["the trunk", "trunk", "ryde pier", "ryde", "portsmouth", "the label", "packing", "pack"]
+when = "clue:trunk"
+text = '''She went white, and then red, and looked at Kerslake, who looked at the fire.
+
+"You have seen it. Very well. I meant to leave my husband today, Doctor. Mr Frere, Adrian Frere, the painter, who is staying at Ryde, on the Esplanade, was to meet me at Ryde pier at noon and take me away. Benedict would never have divorced me; he did not believe in it. I came home last night to pack while the house was empty." She lifted her chin. "Adrian was at Ryde all evening; he wired to me last night from Ryde; it came this morning. You may ask him. I have nothing else to be ashamed of, and I am not ashamed of that."'''
+effects = ["clue:honoria_frere", "set:heard_ryde"]
+
+[characters.daintree]
+name = "Mrs Daintree"
+aliases = ["mrs daintree", "daintree", "old woman", "housekeeper", "woman in a cap"]
+location = "g_kitchen"
+description = "Mrs Daintree, the housekeeper: a very old woman in a starched cap, upright as a ramrod, stone deaf, who watched my lips and read the slate with hard bright eyes."
+presence = "Mrs Daintree sat at the kitchen table with her slate."
+unknown_topic = '''Mrs Daintree read the slate and shook her head. "Can't tell you, sir."'''
+unknown_show = '''Mrs Daintree looked at it hard, and shook her head.'''
+
+[[characters.daintree.greeting]]
+text = '''She looked at me sharply. "You'll have to write it, sir. I've heard nothing these twenty years, not even last night's thunder, that they say shook the whole island. Write what you want. If it's last night, I'll tell you what I felt."'''
+
+[[characters.daintree.topics.night]]
+aliases = ["last night", "night", "what she felt", "what i felt", "the thunder", "thunder", "the mistress", "mrs royle"]
+text = '''I wrote LAST NIGHT on the slate.
+
+"I was alone in the house, the girls all gone to the fireworks; I was sat here with my knitting. The mistress came home early, in a fly, about half past nine; I saw the lamps on the ceiling. She went straight up. Then a bit after, I don't know how long, ten minutes maybe, I was going through the hall with her hot water, and the whole floor jumped under my feet like a horse kicking, and the glasses on the dresser rang, and the hall window came in. And there was the mistress on the stair, with her arms full of frocks, and her mouth open. I can't tell you the time, sir; the kitchen clock's been stopped since Easter."'''
+effects = ["clue:daintree"]
+
+[characters.cheke]
+name = "PC Cheke"
+aliases = ["cheke", "pc cheke", "constable", "young constable", "policeman"]
+location = "pit_floor"
+description = "PC Cheke of the Isle of Wight Constabulary: very young, very pink, very proud of his helmet."
+presence = "PC Cheke stood guard over the ruins with his thumbs in his belt."
+unknown_topic = '''"Couldn't say, sir," said Cheke.'''
+unknown_show = '''Cheke looked at it importantly. "I'll mention it to the superintendent, sir."'''
+
+[[characters.cheke.greeting]]
+text = '''"Morning, sir. Cheke, sir, Isle of Wight Constabulary. I'm to keep everybody off, sir, but the superintendent said if Mr Holmes's friend came I wasn't to be awkward. You'll want to know what we found, sir, I expect."'''
+
+[[characters.cheke.topics.found]]
+aliases = ["what we found", "what they found", "found", "the body", "body", "royle", "mr royle", "the store", "store"]
+text = '''"Tapp the foreman found him, sir, at a quarter past ten, and ran up to the house. Mr Royle was lying there, sir, by that stain, thrown clear: thirty feet. Dr Stannard looked at him by lantern light and said the blast killed him, and he's gone to the mortuary at Newport. The store was a powder store, sir, licensed; powder and rocket stuff and fuse. Mr Kerslake told the superintendent he heard the lightning strike it at twenty past ten. But the superintendent says it's that Brigg, with a slow match laid at dusk: Shotter saw him at the gate. He's in the cells at Newport now, sir."'''
+effects = ["clue:cheke"]
+
+[characters.tapp]
+name = "Tapp"
+aliases = ["tapp", "bartle tapp", "foreman", "grizzled man", "square man", "bombardier"]
+location = "tapp_cottage"
+description = "Bartle Tapp, Royle's foreman: a square, grizzled man of fifty-five with a bombardier's moustache and the burnt, flecked hands of a man who has handled powder all his life."
+presence = "Tapp sat by the fire in his shirt-sleeves."
+unknown_topic = '''"Couldn't tell you, sir," said Tapp heavily.'''
+unknown_show = '''Tapp looked at it dully. "No, sir."'''
+
+[[characters.tapp.greeting]]
+text = '''He got up when I came in, from habit, and sat down again. "Tapp, sir. Foreman to Mr Royle eleven years, and in the Garrison Artillery twenty-one before that. I found him. You'll want to know about the store, I dare say, or about last night, or the trial rockets. Ask away."'''
+
+[[characters.tapp.topics.store]]
+aliases = ["the store", "store", "powder", "the powder", "fuse", "the conductor", "conductor", "lightning"]
+text = '''"Licensed store, sir, by the Act: brick, double doors, copper tape conductor down the back wall, tested by the inspector in May and passed. Two hundredweight of powder in barrels, the rocket composition in tins, and a box of Bickford fuse. Mr Royle filled his rockets in there of an evening, with a safety lamp; he was careful, sir, whatever they're saying; there was a filling bench, and his tools on it, rammers and drifts and mallets, every one in its place. I'd have trusted him with a candle in a powder barrel. That's what I can't make out."'''
+effects = ["clue:tapp_store"]
+
+[[characters.tapp.topics.night]]
+aliases = ["last night", "night", "found him", "finding him", "the shutters", "shutters"]
+text = '''"I was at the Ship and Launch, sir, down the river path, till half past nine. Then I saw the storm coming up dark from the south-west and thought of the store's shutters, that I'd left back, and come up the river path to see to them; and the rain caught me, and I got in under the hedge in the copse till the worst was over. I saw the flash: red, sir, low down, not like lightning, and I counted, as an old gunner does: I got to eight before the crack came. When the rain eased I came on, and got to the pit at a quarter past ten, and saw it burning, and him." He stopped. "I ran up to the house."'''
+effects = ["clue:tapp_night"]
+
+[[characters.tapp.topics.rockets]]
+aliases = ["the trial rockets", "trial rockets", "rockets", "the rockets", "monday", "the trial"]
+text = '''"Six of them, sir, on the stand, filled and ready for Monday. Mr Royle did them himself, Thursday and Friday. If you want to see them, they're on the stand at the top of the pit; nobody's touched them since."'''
+
+[[characters.tapp.topics.merriott]]
+aliases = ["merriott", "zeb merriott", "the wildfowler", "the punt-gunner", "the huts", "the keg", "keg", "powder for merriott", "selling powder", "the mud", "your boots", "boots"]
+when = "clue:keg|clue:merriott|clue:tapp_boots"
+text = '''He looked at the boots on the fender for a long time, and then at me.
+
+"You've been down to the huts. All right, sir. All right. I've been letting Zeb Merriott have a few pound of the firm's powder for his big gun, now and then, for a few shillings, these two years: out of the bottom of the barrels, where Mr Royle never weighed. Last night I took him ten pound in a bag, down the river path from the Ship, and was settling with him in his hut when it went. That's where I was, sir, on the mud, a mile and a half off, when I counted eight. Not under any hedge. I never went near the store till after. I'd have told the police, only it'd have been the end of me." He put his face in his hands. "It's the end of me anyway."'''
+effects = ["clue:tapp_truth"]
+
+[[characters.tapp.shows.rammer]]
+text = '''Tapp took it from me and turned it in his burnt hands, and his face changed.
+
+"That's one of Mr Royle's rammers, sir: the inch-and-a-half, off the filling bench in the store. I'd know it anywhere; I made the handle. It was on the bench at six o'clock last night, in its place, when I came away." He looked up. "Where did you get it? It never come out of that store by the blast; there's thirty yards of bank and the house wall between."'''
+effects = ["clue:rammer_bench"]
+
+[characters.dyer]
+name = "Dyer"
+aliases = ["dyer", "landlord", "fat landlord", "mr dyer"]
+location = "ship_launch"
+description = "Dyer, the landlord of the Ship and Launch: fat, slow, and observant, in a striped waistcoat, polishing a glass that was already clean."
+presence = "Dyer, the landlord, polished glasses behind the bar."
+unknown_topic = '''"Couldn't say, sir," said Dyer.'''
+unknown_show = '''Dyer held it up to the window. "No, sir."'''
+
+[[characters.dyer.greeting]]
+text = '''"Morning, sir. Dyer. You'll be about last night up at Godsfield; everybody is. I can tell you about last night's company, sir, for I had the whole of it under my eye; I always have."'''
+
+[[characters.dyer.topics.night]]
+aliases = ["last night's company", "company", "last night", "night", "brigg", "mr brigg", "tapp", "north-country gentleman"]
+text = '''"Tapp was in from eight, sir, with his pint, as he is most nights, and went out at half past nine, saying the storm was coming and he'd go and see to the store shutters. And the North-country gentleman, the rocket gentleman, came in at twenty past nine, quiet, dry as a bone, and sat in that settle by the fire, and drank three whiskies, and never stirred out of it till half past ten, when the rain stopped. I remember, for he jumped like a shot rabbit at every clap of thunder, and sat with his back to the window. Then he paid and went off up the river towards Newport."'''
+effects = ["clue:dyer"]
+
+[characters.merriott]
+name = "Merriott"
+aliases = ["merriott", "zeb merriott", "zeb", "wildfowler", "punt-gunner", "wiry man", "weathered man"]
+location = "merriott_hut"
+description = "Zeb Merriott, wildfowler and punt-gunner: wiry, weathered, and watchful, in a fisherman's smock, with the long patient eyes of a man who waits for geese."
+presence = "Merriott sat at the door of the end hut, mending a net."
+unknown_topic = '''"Couldn't say," said Merriott.'''
+unknown_show = '''Merriott looked at it and back at his net. "No."'''
+
+[[characters.merriott.greeting]]
+text = '''"Merriott. I shoot the mud, winters, and fish it, summers. If you're the police you're welcome, for I've nothing to hide; and if you're not, you're welcome too. Was there something about last night?"'''
+
+[[characters.merriott.topics.night]]
+aliases = ["last night", "night", "the flash", "flash"]
+when = "!clue:keg"
+text = '''"In my bed by nine, mister, like a Christian, and slept through the lot."'''
+
+[[characters.merriott.topics.night]]
+aliases = ["last night", "night", "the flash", "flash", "the keg", "keg", "powder", "tapp", "the powder keg", "r and k"]
+when = "clue:keg"
+text = '''He saw where my eyes had gone, to the keg under the sack inside the door, and swore softly.
+
+"All right. I'll not get Bartle Tapp hanged for a few pound of powder. He come down the river path last night at twenty to ten, near enough, with ten pound in a bag, as he's done before, and we was in the hut settling up, with the rain beating on the roof, when there come a flash over Godsfield way, red, low, through the door, and Bartle counts, as he always does, and the crack came on eight. 'That's no thunder,' he says, 'that's powder,' and he was off up the path in the rain like a madman. That's the truth."'''
+effects = ["clue:merriott"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.tyre_track]
+part = "godsfield"
+text = "Godsfield lane: a single bicycle track along the verge from the gap in the hedge towards the finger-post and the Cowes road, sharp-edged, made after the rain stopped beating there; every seven feet or a little more, a blur where something on the tyre printed."
+
+[clues.rammer]
+part = "godsfield"
+text = "In the hedge gap, where something like a bicycle had leaned, an iron rammer with a round head an inch and a half across, a brown smear and grey hairs on it."
+
+[clues.rammer_bench]
+part = "godsfield"
+text = "Tapp knows the rammer: Royle's own, from the filling bench inside the store, in its place at six last night. The blast could not have thrown it into the lane: there are thirty yards of bank and the house wall between."
+
+[clues.trunk]
+part = "godsfield"
+text = "On the Godsfield landing, a lady's trunk, corded and labelled: Mrs Royle, passenger, Ryde Pier for Portsmouth, Saturday."
+
+[clues.letter_book]
+part = "godsfield"
+text = "Royle's letter book, Friday 7th, to Kerslake: he has seen the bank pass-book and 'you know what I found'; come tonight on your way to the Castle, 'I shall be at the store till late'; if Kerslake cannot explain, Royle goes to Tremlett the solicitor in the morning to dissolve the partnership."
+
+[clues.deed]
+part = "godsfield"
+text = "The partnership deed, clause eleven: on a partner's death the patents vest in the survivor, who pays the estate their value at the last balance (£300). Monday's trial would have made them worth far more."
+
+[clues.passbook]
+part = "godsfield"
+text = "The firm's pass-book: since March over £2,000 drawn in Kerslake's hand for his yacht, a jeweller, bookmakers, and cash; balance on Friday £31 4s."
+
+[clues.damp_rockets]
+part = "godsfield"
+text = "The six trial rockets on their roofed stand have had water poured down their vents: soaked, they would neither fly nor explode."
+
+[clues.prints]
+part = "godsfield"
+text = "Big square-toed nailed boot prints at the trial stand: sharp under the eaves, rain-pitted outside, so made before the rain reached Godsfield."
+
+[clues.conductor]
+part = "godsfield"
+text = "The store's lightning conductor is bright and sound, joints clean, no sign of a stroke: nothing came down it."
+
+[clues.tapp_boots]
+part = "godsfield"
+text = "Tapp's boots on his fender are caked with blue-grey Medina mud, not the yellow clay of the lane."
+
+[clues.keg]
+part = "godsfield"
+text = "In Merriott's hut on the mud, a new powder keg stencilled R & K. GODSFIELD."
+
+[clues.shotter]
+part = "godsfield"
+text = "Shotter: at 8:35, last of the light, he saw Brigg in the gap in the lane hedge with a can, and Brigg ran off over the bank towards the pit. Shotter went home to bed."
+
+[clues.k_account]
+part = "godsfield"
+text = "Kerslake's account: walked from the Anchorage at 9:15, in the Castle by 9:30 (reading room, then card room). At 10:20, the flagstaff, and a moment after 'a great dull crash far off, inland'. Drove out to Godsfield after 11:15."
+
+[clues.k_royle]
+part = "godsfield"
+text = "Kerslake: Royle worked in the store at night with a lamp and never had the conductor looked at."
+
+[clues.k_business]
+part = "godsfield"
+text = "Kerslake: he found the money for Royle & Kerslake; Monday's trial was to have made them; 'the patents are the firm's'."
+
+[clues.k_bicycle]
+part = "godsfield"
+text = "Kerslake: yes, he hired a bicycle from Rolfe's for the Week and rode it to Godsfield on Thursday; last night he walked to the Castle, 'one doesn't bicycle in evening dress'."
+
+[clues.honoria_lie]
+part = "godsfield"
+text = "Mrs Royle says she stayed in Cowes through the rain and came home at 10:30 in the last fly."
+
+[clues.honoria_truth]
+part = "godsfield"
+text = "Mrs Royle, told she was seen at home: she came home at 9:30 to pack. At about twenty to ten, on the stair, a flash and a crash shook the house. A minute later from the landing window she saw a small bright light low down going fast up the lane to the road, too fast for a man on foot; it went out of sight at the finger-post."
+
+[clues.honoria_husband]
+part = "godsfield"
+text = "Mrs Royle: her husband, twenty-eight years older, cared only for his rockets and worked in the store every night till midnight. She was very lonely."
+
+[clues.honoria_frere]
+part = "godsfield"
+text = "Mrs Royle meant to leave her husband today with Adrian Frere, a painter staying on the Esplanade at Ryde, by the noon boat from Ryde pier. She says he wired to her from Ryde last night."
+
+[clues.daintree]
+part = "godsfield"
+text = "Mrs Daintree (deaf): Mrs Royle came home by fly about 9:30 and went up. Some ten minutes later the floor jumped and the glasses rang, and Mrs Royle was on the stair with her arms full of frocks."
+
+[clues.cheke]
+part = "godsfield"
+text = "PC Cheke: Tapp found Royle at 10:15, thrown thirty feet. Dr Stannard said the blast killed him; the body is at the Newport mortuary. The police hold Brigg at Newport for a slow match laid at dusk."
+
+[clues.tapp_store]
+part = "godsfield"
+text = "Tapp: the store's conductor was tested by the inspector in May. Royle filled rockets there by a safety lamp, carefully, his tools (rammers, drifts, mallets) in their places on the filling bench."
+
+[clues.tapp_night]
+part = "godsfield"
+text = "Tapp's first account: he left the Ship and Launch at 9:30 to see to the store shutters, sheltered from the rain under a hedge in the copse, saw a red flash and counted eight to the crack, and reached the pit at 10:15."
+
+[clues.tapp_truth]
+part = "godsfield"
+text = "Tapp owns he has been selling the firm's powder to Merriott; at the moment of the flash he was in Merriott's hut on the mud, a mile and a half off, not under a hedge."
+
+[clues.dyer]
+part = "godsfield"
+text = "Dyer, the Ship and Launch: Tapp left at 9:30. Brigg came in at 9:20, dry, and sat by the fire till 10:30."
+
+[clues.merriott]
+part = "godsfield"
+text = "Merriott: Tapp came to his hut about twenty to ten with ten pounds of powder; they were settling up when the red flash came over Godsfield and Tapp counted eight to the crack."

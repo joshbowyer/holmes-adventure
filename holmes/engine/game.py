@@ -45,7 +45,7 @@ UNTIMED = {"notebook", "hint", "help", "save", "quit", "inventory", "exits", "ac
            "problems", "problem", "keys", "train", "place", "unplace", "map"}
 
 CAB_WORDS = {"cab", "hansom", "growler", "four-wheeler", "a", "the", "to", "back", "by",
-             "in", "please", "us", "me"}
+             "in", "please", "us", "me", "fly", "train", "rail", "railway"}
 
 # Typed alone (spaces and case ignored), grants one hint coin. Not listed in HELP.
 CHEAT_WORD = "persianslipper"

@@ -1,0 +1,202 @@
+# ================================================================ the reckoning (hint)
+
+[[hints]]
+id = "reckoning"
+ready = true
+when = "!flag:accused_right"
+texts = [
+  "\"The pendulum says 9:41, Watson, and the man who says 10:20 was not where he says at 9:41. A wet coat at five past ten; a clip from a hired bicycle; a track in the lane that prints every seven feet; a rammer that walked out of the store before it blew up.\"",
+  "\"Everyone else has a witness for 9:41: Brigg in the Ship, Tapp on the mud, Mrs Royle on her stair, Frere at the Ryde post office. And the man who keeps the books had a letter that morning telling him the books were found out, and a deed that gives the survivor the patents.\"",
+]
+
+# ================================================================ the accusation
+
+[final]
+type = "accuse"
+intro = "I went over it all to Holmes, from the beginning, in order, as he likes it: who, and when, and how, and how he came and went, and what each of the others had been hiding, and why."
+good = "solved"
+default_wrong = "wrong_tale"
+
+# A right accusation is not the end: the superintendent wants the machine itself; the
+# bicycle in the Newport yard starts the chase (race.toml).
+[[final.lead_in]]
+when = "flag:accused_right"
+text = """
+"Every word of it, Watson, and I said so before," said Holmes. "Now the machine, and then the man."
+"""
+
+[[final.lead_in]]
+when = "!flag:accused_right"
+text = """
+Holmes heard me out with his eyes shut and his fingertips together, and when I had done he opened them.
+
+"Every word of it, Watson. You have it, and you have it in order. But a jury is not you and me. Baskin will want the thing itself, the machine he rode out on and back, with the lane on it, before he will lay a hand on a gentleman who dines at the Castle. Rolfe's No. 14 has been out on hire all day; it comes back to Rolfe's at five. I have wired Baskin to have his constable take it from Rolfe's the moment it is in, and wheel it up to the police station yard at Newport. I shall go to Newport myself, to Baskin. Meet me there, and look at that bicycle, Watson; you know what you are looking for."
+"""
+effects = ["set:accused_right", "move:holmes:police_station", "move:cheke:police_yard"]
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Benedict Royle?"
+options = [
+  { id = "accident", label = "Nobody: the lightning struck the store while he was at work in it" },
+  { id = "brigg", label = "Mr Brigg, his rival, who threatened him and was seen at the gate", when = "met:brigg" },
+  { id = "kerslake", label = "Mr Kerslake, his partner, who found the money and kept the books", when = "met:kerslake" },
+  { id = "honoria", label = "Mrs Royle, his wife, who came home early and meant to leave him", when = "met:honoria" },
+  { id = "frere", label = "Mr Frere, the painter, who meant to take his wife away from him", when = "met:frere" },
+  { id = "tapp", label = "Tapp, his foreman, who was out alone in the storm without a witness", when = "met:tapp" },
+]
+
+[[final.questions]]
+id = "when"
+prompt = "When did the store go up?"
+options = [
+  { id = "t1020", label = "At 10:20, with the stroke of lightning that split the flagstaff" },
+  { id = "t941", label = "At 9:41, in the rain at Godsfield, before the storm reached Cowes", when = "clue:record" },
+  { id = "t1007", label = "At 10:07, by the stroke on the pendulum after the rain at Shide", when = "clue:record" },
+  { id = "t1031", label = "At 10:31, when the shock came as the late special passed Shide", when = "clue:record|clue:croucher" },
+]
+
+[[final.questions]]
+id = "death"
+prompt = "How did Royle die?"
+options = [
+  { id = "blast", label = "Killed by the blast, at work alone in the store with his lamp" },
+  { id = "struck", label = "Struck down from behind with his own rammer, then the store fired", when = "clue:body" },
+  { id = "fall", label = "Flung thirty feet by the blast and killed against the pit side", when = "clue:cheke|clue:stannard" },
+  { id = "fumes", label = "Choked by the fumes of burning composition before it blew up", when = "clue:tapp_store" },
+]
+
+[[final.questions]]
+id = "route"
+prompt = "How did the murderer come to the store, and go?"
+options = [
+  { id = "path", label = "On foot along the river path from the inn, and back the same way" },
+  { id = "bicycle", label = "On a hired bicycle down the lane, and back to Cowes in the rain", when = "clue:tyre_track|clue:clip|clue:tull" },
+  { id = "fly", label = "In Saunt's fly by the Newport road, and back again by the same", when = "clue:saunt" },
+  { id = "match", label = "He never came near it: a slow match did the work while he sat", when = "clue:baskin_brigg|clue:brigg_note" },
+]
+
+[[final.questions]]
+id = "brigg"
+prompt = "What was Mr Brigg doing at Godsfield at dusk?"
+options = [
+  { id = "nothing", label = "Nothing: Shotter saw some other big man in the dusk, not him" },
+  { id = "match", label = "Laying a slow match into the store, to fire it in the storm", when = "clue:shotter|clue:baskin_brigg" },
+  { id = "damp", label = "Pouring water down Royle's six trial rockets, to spoil Monday", when = "clue:damp_rockets|clue:brigg_truth" },
+  { id = "spy", label = "Copying Royle's rocket plans through the window of his study", when = "met:brigg" },
+]
+
+[[final.questions]]
+id = "honoria"
+prompt = "What was Mrs Royle hiding?"
+options = [
+  { id = "nothing", label = "Nothing but her grief, which she would not show to a stranger" },
+  { id = "elope", label = "That she came home early to pack, to leave him for Mr Frere", when = "clue:honoria_frere|clue:frere_plans|clue:trunk" },
+  { id = "quarrel", label = "That she went down to the store and quarrelled with him there", when = "clue:saunt|clue:daintree" },
+  { id = "money", label = "That she knew of the firm's money troubles and told nobody", when = "met:honoria" },
+]
+
+[[final.questions]]
+id = "tapp"
+prompt = "What was Tapp hiding?"
+options = [
+  { id = "shutters", label = "Nothing: he sheltered under a hedge on his way to the shutters" },
+  { id = "powder", label = "That he sold the firm's powder to Merriott, out on the mud", when = "clue:keg|clue:tapp_boots|clue:merriott" },
+  { id = "drink", label = "That he was drunk at the Ship and Launch, and never went at all", when = "clue:dyer" },
+  { id = "conductor", label = "That he never had the store's conductor tested, as he swore", when = "clue:tapp_store|clue:conductor" },
+]
+
+[[final.questions]]
+id = "motive"
+prompt = "Why was Royle killed?"
+options = [
+  { id = "trial", label = "To win Monday's Board of Trade contract for a rival rocket" },
+  { id = "money", label = "To hide the firm's money he had spent, and take the patents", when = "clue:letter_book|clue:passbook|clue:deed" },
+  { id = "love", label = "To be free to marry, since Royle would never grant a divorce", when = "clue:honoria_frere|clue:frere_plans" },
+  { id = "spite", label = "Out of spite, for hot words spoken at the coastguard Thursday", when = "clue:copping_trial" },
+]
+
+[final.solution]
+who = "kerslake"
+when = "t941"
+death = "struck"
+route = "bicycle"
+brigg = "damp"
+honoria = "elope"
+tapp = "powder"
+motive = "money"
+
+[[final.wrong]]
+answers = { who = "accident" }
+ending = "accident"
+
+[[final.wrong]]
+answers = { who = "brigg" }
+ending = "brigg_taken"
+
+[[final.wrong]]
+answers = { who = "honoria" }
+ending = "widow_taken"
+
+[[final.wrong]]
+answers = { who = "frere" }
+ending = "painter_taken"
+
+[[final.wrong]]
+answers = { who = "tapp" }
+ending = "foreman_taken"
+
+# ================================================================ endings
+# Wrong endings say nothing of who it really was: play may resume after them.
+
+[endings.solved]
+title = "The Pendulum's Witness"
+text = """
+Lancelot Kerslake was tried at the Winchester Assizes in November, and the jury were out for less than an hour. Mr Mildmay gave his evidence with the record of the night of the 7th pinned on a board before them, and explained the pendulum so clearly that the judge, at the end of it, asked whether the instrument might be brought into court; it could not, being fastened to the island. Rolfe brought his hire book and his No. 14; Rumbold brought his clip; Dickon Tull, in a clean collar, told the court about the yellow mud, and was the hero of Cowes for a twelvemonth.
+
+Kerslake said nothing at his trial, from beginning to end. He had meant, it came out, to sail for Cherbourg that evening, and was to have been in France by morning.
+
+Nahum Brigg was let out of the cells at Newport that Saturday night, and went home to Shields a humbler man. He withdrew his rocket from the trial, and wrote to the Board of Trade to say that Royle's was the better, which was handsomer than anybody had expected of him; the Royle apparatus went to every station on the coast, and has saved, I am told, some hundreds of lives. Tapp was dismissed, but nobody prosecuted him. Mrs Royle and Mr Frere were married quietly at Southsea a year later.
+
+"I have often said, Watson," Holmes remarked, as the boat took us across to Portsmouth on the Monday, "that the world is full of obvious things which nobody by any chance ever observes. Here was a thing that observed for us: a little light on a strip of paper in a cellar under the chalk, that never in its life heard a clap of thunder, and so could not be deceived by one. I should like to have such a witness in every case." He looked back at the island, low and green in the sunshine. "Though I confess I should not care to be cross-examined by it."
+"""
+
+[endings.wrong_tale]
+title = "Not the Whole of It"
+text = """
+Holmes heard me out, and shook his head.
+
+"The right man, perhaps, Watson," said he, "but not the right story. Some part of it will not stand up in court, and a clever counsel will push on that part until the whole of it falls." And so it would have done; for when we tried to make the pieces hang together for Baskin, one of them would not, and he would not move on a gentleman of the Castle without all of them. By morning the cutter Petrel had sailed from Yarmouth, and her owner with her.
+"""
+
+[endings.accident]
+title = "An Act of God"
+text = """
+The inquest sat at Newport on the Monday, and Kerslake gave his evidence of the twenty-past-ten stroke very well, and the jury found that Benedict Royle had met his death by misadventure, the store having been struck by lightning. Brigg was released for want of evidence, and went home to Shields under a cloud that never lifted. The coroner said a few kind words about the dangers of inventing.
+
+Holmes was silent all the way back to London. "Lightning does not lay a rammer in the nettles, Watson," he said at last, at Waterloo, "nor fail to mark a copper conductor. Something on that island knew the hour, and we never asked it."
+"""
+
+[endings.brigg_taken]
+title = "The North-Country Man"
+text = """
+Nahum Brigg was committed for trial at Winchester, on the evidence of Shotter and the coastguard, and I gave my own evidence against him with a heavy heart. He was defended by a clever young man from London who made a great deal of the slow match that nobody had found and the hour that nobody could fix, and the jury acquitted him; but he never sold another rocket, and the true story of that night was never told.
+"""
+
+[endings.widow_taken]
+title = "The Widow"
+text = """
+Mrs Royle was taken to Newport that evening, and charged; and the island, which had its theory from the first, was satisfied. But there was nothing against her but an early fly and a packed trunk; she could no more have struck down a heavy man and fired a powder store than flown; and the magistrates discharged her within the week, a ruined woman. Whoever had been in the store that night, the case against them was never made.
+"""
+
+[endings.painter_taken]
+title = "The Painter"
+text = """
+Adrian Frere was arrested at Ryde and brought to Newport in handcuffs, and the newspapers had their romance: the young painter, the old inventor, the lonely wife. But the Ryde post office had him at its counter at the very hour that mattered, eight miles off; the case fell to pieces at the first hearing; and the truth of the night at Godsfield went with it.
+"""
+
+[endings.foreman_taken]
+title = "The Foreman"
+text = """
+Bartle Tapp was taken up and charged, and confessed at once, weeping, to selling his master's powder, and to nothing else. Merriott swore to where he had been when the flash came, and the magistrates believed him. Tapp went to prison for the powder, and the store at Godsfield went into the books as one of those things that are never explained.
+"""

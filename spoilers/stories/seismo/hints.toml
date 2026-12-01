@@ -1,0 +1,279 @@
+# ================================================================ hints (in order)
+# Each step's `done` takes any route to its point; vague tiers name no single find.
+
+[[hints]]
+id = "note"
+done = "clue:brigg_note"
+texts = [ "\"There is a note on the table, Watson, from Newport.\"" ]
+[[hints.parts]]
+done = "clue:brigg_note"
+text = "EXAMINE THE TABLE, TAKE THE NOTE, and EXAMINE it."
+
+[[hints]]
+id = "lane"
+done = ["clue:tyre_track", "clue:rammer", "clue:shotter"]
+texts = [ "\"Go and look at the ground at Godsfield, Watson. Ground records; it does not argue.\"" ]
+[[hints.parts]]
+done = "clue:tyre_track"
+text = "FLY TO GODSFIELD, and in the lane EXAMINE THE TYRE TRACK."
+[[hints.parts]]
+done = "clue:rammer"
+text = "In Godsfield lane, EXAMINE THE GAP in the hedge, TAKE THE RAMMER, and EXAMINE it."
+[[hints.parts]]
+done = "clue:shotter"
+text = "In Godsfield lane, TALK TO SHOTTER and ASK HIM ABOUT LAST NIGHT."
+
+[[hints]]
+id = "house"
+done = ["clue:k_account", "clue:honoria_lie|clue:honoria_truth", "clue:daintree", "clue:trunk"]
+texts = [ "\"Everybody at Godsfield has an account of last night, Watson. Collect them all; then see which of them fit.\"" ]
+[[hints.parts]]
+done = "clue:k_account"
+text = "At Godsfield, go SOUTH to the gate, IN, EAST to the drawing room; TALK TO KERSLAKE and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:honoria_lie|clue:honoria_truth"
+text = "In the Godsfield drawing room, TALK TO MRS ROYLE and ASK HER ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:daintree"
+text = "In the Godsfield hall go SOUTH to the kitchen, TALK TO MRS DAINTREE, and ASK HER ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:trunk"
+text = "In the Godsfield hall go UP to the landing and EXAMINE THE TRUNK."
+
+[[hints]]
+id = "pit"
+done = ["clue:damp_rockets", "clue:prints", "clue:conductor", "clue:cheke"]
+texts = [ "\"The works, Watson: what is left of the store, and what is beside it.\"" ]
+[[hints.parts]]
+done = "clue:damp_rockets"
+text = "From the Godsfield gate go WEST to the edge of the pit and EXAMINE THE ROCKETS."
+[[hints.parts]]
+done = "clue:prints"
+text = "At the edge of the pit, EXAMINE THE FOOTPRINTS."
+[[hints.parts]]
+done = "clue:conductor"
+text = "Go DOWN into the pit and EXAMINE THE LIGHTNING CONDUCTOR."
+[[hints.parts]]
+done = "clue:cheke"
+text = "In the pit, TALK TO CHEKE and ASK HIM ABOUT WHAT WE FOUND."
+
+[[hints]]
+id = "body"
+done = "clue:body"
+texts = [ "\"Stannard looked at him by lantern light, Watson. You are a surgeon; look by daylight.\"" ]
+[[hints.parts]]
+done = "clue:body"
+text = "FLY TO NEWPORT, go EAST to the mortuary, and EXAMINE THE SHEET."
+
+[[hints]]
+id = "tapp"
+done = ["clue:tapp_night", "clue:tapp_boots"]
+texts = [ "\"The foreman found him, Watson. Where had the foreman been?\"" ]
+[[hints.parts]]
+done = "clue:tapp_night"
+text = "From the edge of the pit go WEST to the cottage, TALK TO TAPP, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:tapp_boots"
+text = "In Tapp's cottage, EXAMINE THE BOOTS."
+
+[[hints]]
+id = "rammer_id"
+when = "clue:rammer"
+done = "clue:rammer_bench"
+texts = [ "\"Whose is that rammer, Watson, and where did it live?\"" ]
+[[hints.parts]]
+done = "clue:rammer_bench"
+text = "SHOW THE RAMMER TO TAPP."
+
+[[hints]]
+id = "river"
+done = ["clue:dyer", "clue:keg|clue:merriott"]
+texts = [ "\"There is an inn on the river, Watson, and people who live on the mud. They see who goes by.\"" ]
+[[hints.parts]]
+done = "clue:dyer"
+text = "From the Godsfield gate go EAST along the river path, EAST into the inn, TALK TO DYER, and ASK HIM ABOUT LAST NIGHT'S COMPANY."
+[[hints.parts]]
+done = "clue:keg|clue:merriott"
+text = "From the river path go NORTH to the huts and EXAMINE THE POWDER KEG."
+
+[[hints]]
+id = "merriott"
+when = "clue:keg"
+done = "clue:merriott|clue:tapp_truth"
+texts = [ "\"The wildfowler knows more than he said, Watson, and you know now why he did not say it.\"" ]
+[[hints.parts]]
+done = "clue:merriott|clue:tapp_truth"
+text = "At the huts, ASK MERRIOTT ABOUT LAST NIGHT again."
+
+[[hints]]
+id = "tapp_truth"
+when = "clue:keg|clue:merriott|clue:tapp_boots"
+done = "clue:tapp_truth"
+texts = [ "\"Tapp's mud is not the lane's mud, Watson. Ask him where he got it.\"" ]
+[[hints.parts]]
+done = "clue:tapp_truth"
+text = "In Tapp's cottage, ASK TAPP ABOUT THE BOOTS."
+
+[[hints]]
+id = "newport"
+done = ["clue:baskin_brigg", "clue:brigg_lie|clue:brigg_truth"]
+texts = [ "\"Brigg wrote to us from Newport, Watson. Go and hear him, and hear the man who holds him.\"" ]
+[[hints.parts]]
+done = "clue:baskin_brigg"
+text = "FLY TO NEWPORT, go NORTH to the police station, TALK TO BASKIN, and ASK HIM ABOUT BRIGG."
+[[hints.parts]]
+done = "clue:brigg_lie|clue:brigg_truth"
+text = "In the police station go DOWN to the cells, TALK TO BRIGG, and ASK HIM ABOUT LAST NIGHT."
+
+[[hints]]
+id = "brigg_truth"
+when = "clue:damp_rockets|clue:prints"
+done = "clue:brigg_truth"
+texts = [ "\"Brigg says he never went near Godsfield, Watson. The trial stand says otherwise.\"" ]
+[[hints.parts]]
+done = "clue:brigg_truth"
+text = "In the cells at Newport, ASK BRIGG ABOUT THE TRIAL ROCKETS."
+
+[[hints]]
+id = "castle"
+done = ["clue:ancrum_night", "clue:garside", "clue:cg_log"]
+texts = [ "\"Half England sat out the storm at the Castle, Watson, and the coastguard wrote down the rest.\"" ]
+[[hints.parts]]
+done = "clue:ancrum_night"
+text = "On the Parade go WEST to the Castle, TALK TO ANCRUM, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:garside"
+text = "At the Castle go NORTH into the hall, WEST into the card room, TALK TO GARSIDE, and ASK HIM ABOUT THE CARD ROOM."
+[[hints.parts]]
+done = "clue:cg_log"
+text = "From the Castle go WEST to the coastguard station and EXAMINE THE LOG."
+
+[[hints]]
+id = "saunt"
+done = "clue:saunt"
+texts = [ "\"On fireworks night, Watson, everybody walks. So the flymen will remember anybody who did not.\"" ]
+[[hints.parts]]
+done = "clue:saunt"
+text = "On the Parade, TALK TO SAUNT and ASK HIM ABOUT HIS FARES."
+
+[[hints]]
+id = "honoria_truth"
+when = "clue:saunt|clue:daintree"
+done = "clue:honoria_truth"
+texts = [ "\"Mrs Royle was not where she says she was, Watson. Tell her you know it.\"" ]
+[[hints.parts]]
+done = "clue:honoria_truth"
+text = "In the Godsfield drawing room, ASK MRS ROYLE ABOUT LAST NIGHT again."
+
+[[hints]]
+id = "honoria_frere"
+when = "clue:trunk"
+done = "clue:honoria_frere|clue:frere_plans"
+texts = [ "\"A packed trunk is a question, Watson. Ask it.\"" ]
+[[hints.parts]]
+done = "clue:honoria_frere|clue:frere_plans"
+text = "In the Godsfield drawing room, ASK MRS ROYLE ABOUT THE TRUNK."
+
+[[hints]]
+id = "ryde"
+when = "flag:heard_ryde"
+done = ["clue:frere_plans", "clue:frere_night|clue:lacey"]
+texts = [ "\"There is a man at Ryde with an interest in Godsfield, Watson. Where was he last night?\"" ]
+[[hints.parts]]
+done = "clue:frere_plans"
+text = "FLY TO RYDE, go SOUTH to the painter's rooms, TALK TO FRERE, and ASK HIM ABOUT HONORIA."
+[[hints.parts]]
+done = "clue:frere_night|clue:lacey"
+text = "At Ryde, ASK FRERE ABOUT LAST NIGHT, or go WEST to the post office, TALK TO MISS LACEY, and ASK HER ABOUT LAST NIGHT'S BUSINESS."
+
+[[hints]]
+id = "shide"
+when = "flag:heard_shide"
+done = ["clue:record", "clue:mildmay_instrument", "clue:mildmay_log|clue:mildmay_talk", "clue:timetable|clue:croucher"]
+texts = [ "\"Something at Shide felt last night that no man on the island did, Watson.\"" ]
+[[hints.parts]]
+done = "clue:record"
+text = "FLY TO SHIDE, go EAST through the gate, NORTH into the study, and EXAMINE THE RECORD."
+[[hints.parts]]
+done = "clue:mildmay_instrument"
+text = "In the study at Shide, TALK TO MILDMAY and ASK HIM ABOUT THE INSTRUMENT."
+[[hints.parts]]
+done = "clue:mildmay_log|clue:mildmay_talk"
+text = "In the study at Shide, EXAMINE THE LEDGER."
+[[hints.parts]]
+done = "clue:timetable|clue:croucher"
+text = "At Shide station, EXAMINE THE TIMETABLE, TALK TO CROUCHER, and ASK HIM ABOUT LAST NIGHT'S TRAINS."
+
+[[hints]]
+id = "the_minute"
+when = "clue:record"
+done = "clue:holmes_time"
+texts = [
+  "\"Every mark on that paper has a cause, Watson. Mildmay told you how each kind of cause writes; the timetable, the porter, and the ledger will tell you which marks are which. One mark is left.\"",
+]
+[[hints.parts]]
+done = "clue:holmes_time"
+text = "Back at the Medina Hotel, TELL HOLMES 9:41."
+
+[[hints]]
+id = "baskin"
+when = "clue:holmes_time"
+done = "flag:inquiry"
+texts = [ "\"Baskin is waiting for my letter, Watson.\"" ]
+[[hints.parts]]
+done = "flag:inquiry"
+text = "FLY TO NEWPORT, go NORTH, and SHOW HOLMES'S LETTER TO BASKIN."
+
+[[hints]]
+id = "castle_coat"
+when = "flag:inquiry"
+done = "clue:rumbold_coat"
+texts = [ "\"The Castle's servants will talk now, Watson.\"" ]
+[[hints.parts]]
+done = "clue:rumbold_coat"
+text = "At the Castle go NORTH, TALK TO RUMBOLD, and ASK HIM ABOUT LAST NIGHT'S COATS."
+
+[[hints]]
+id = "clip"
+when = "clue:clip"
+done = "clue:rolfe_book"
+texts = [ "\"A clip stamped with a shop's name, Watson. Ask the shop.\"" ]
+[[hints.parts]]
+done = "clue:rolfe_book"
+text = "In the High Street go NORTH into Rolfe's, SHOW THE CLIP TO ROLFE, and EXAMINE THE HIRE BOOK."
+
+[[hints]]
+id = "boots"
+when = "clue:rolfe_book|clue:tyre_track|clue:clip"
+done = "clue:tull"
+texts = [ "\"A hired bicycle has to be somewhere at night, Watson, and somebody has to clean it.\"" ]
+[[hints.parts]]
+done = "clue:tull"
+text = "In the High Street go SOUTH into the Anchorage, WEST into the yard, TALK TO DICKON, and ASK HIM ABOUT THE BICYCLES."
+
+[[hints]]
+id = "study"
+when = "flag:inquiry"
+done = ["clue:letter_book", "clue:deed", "clue:passbook"]
+texts = [ "\"The study at Godsfield is open now, Watson.\"" ]
+[[hints.parts]]
+done = "clue:letter_book"
+text = "In the Godsfield hall go WEST into the study and EXAMINE THE LETTER BOOK."
+[[hints.parts]]
+done = "clue:deed"
+text = "In the Godsfield study, EXAMINE THE DEED."
+[[hints.parts]]
+done = "clue:passbook"
+text = "In the Godsfield study, EXAMINE THE PASS-BOOK."
+
+[[hints]]
+id = "kroom"
+when = "flag:inquiry"
+done = ["clue:dress_shoes", "clue:tide_table"]
+texts = [ "\"A man's room says what his tongue will not, Watson.\"" ]
+[[hints.parts]]
+done = "clue:dress_shoes"
+text = "In the Anchorage hall go UP to Kerslake's room, EXAMINE THE WARDROBE, TAKE THE EVENING SHOES, and EXAMINE them."
+[[hints.parts]]
+done = "clue:tide_table"
+text = "In Kerslake's room, EXAMINE THE DRESSING-TABLE, TAKE THE TIDE TABLE, and EXAMINE it."

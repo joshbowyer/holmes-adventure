@@ -1,0 +1,459 @@
+# ====================================================================================
+# NEWPORT (the square, the police station, the cells, the mortuary) and SHIDE (the
+# station, Shide Hill House, the pendulum house, Mildmay's study)
+# ====================================================================================
+
+# ---------------------------------------------------------------- rooms: Newport
+
+[rooms.newport_square]
+name = "St James's Square, Newport"
+aliases = ["st james's square", "square", "newport"]
+description = """
+The little square at the heart of Newport, the island's market town, with a stone monument in the middle and carriers' carts waiting round it, and a rank of flies. On the north side stood the police station, a plain brick building with a blue lamp; a lane at the east corner ran down to the infirmary and its mortuary.
+"""
+details = [ { when = "flag:accused_right", text = "Rolfe's hire machine, I knew, was to be in the police station yard, behind the station." } ]
+[rooms.newport_square.exits]
+north = { to = "police_station", aliases = ["police station", "station", "blue lamp", "police"] }
+east = { to = "mortuary", aliases = ["lane", "infirmary", "mortuary"] }
+
+[rooms.police_station]
+name = "The Police Station, Newport"
+aliases = ["police station", "station", "office"]
+description = """
+A bare office with a high desk, a map of the island on the wall, a rack of oilskin capes, and a stout grey-whiskered officer in a frogged tunic writing at a table. A door at the back led down to the cells; another, to the west, gave on the station yard. The square was to the south.
+"""
+[rooms.police_station.exits]
+south = { to = "newport_square", aliases = ["square", "out", "street"] }
+out = { to = "newport_square", aliases = ["square", "street"] }
+down = { to = "cells", aliases = ["cells", "door", "back door"] }
+west = { to = "police_yard", aliases = ["yard", "station yard"] }
+
+[rooms.cells]
+name = "The Cells"
+aliases = ["cells", "cell"]
+description = """
+A whitewashed passage of three cells with iron doors, one of them open and a big, bearded, red-faced man in a pilot coat sitting on the plank bed inside with his boots planted wide, glaring at the wall. The stair went up to the office.
+"""
+[rooms.cells.exits]
+up = { to = "police_station", aliases = ["stair", "office", "out"] }
+
+[rooms.police_yard]
+name = "The Station Yard"
+aliases = ["yard", "station yard"]
+description = """
+A small cobbled yard behind the police station, with a pump, the superintendent's trap under a lean-to, and a coach-house. The office was to the east.
+"""
+details = [ { when = ["flag:accused_right", "!flag:race"], text = "A bicycle stood against the wall of the coach-house, a policeman's cape thrown over its saddle: Rolfe's No. 14, brought up by the constable from Cowes." } ]
+[rooms.police_yard.exits]
+east = { to = "police_station", aliases = ["office", "in"] }
+
+[rooms.mortuary]
+name = "The Mortuary"
+aliases = ["mortuary", "dead-house", "infirmary"]
+description = """
+A cold, limewashed room behind the infirmary, smelling of carbolic, with a stone table under a skylight on which something lay covered with a sheet. A tired young doctor in a frock coat stood by a sink, drying his hands. The lane led back west to the square.
+"""
+[rooms.mortuary.exits]
+west = { to = "newport_square", aliases = ["lane", "square", "out"] }
+out = { to = "newport_square", aliases = ["lane", "square"] }
+
+# ---------------------------------------------------------------- rooms: Shide
+
+[rooms.shide_station]
+name = "Shide Station"
+aliases = ["shide station", "shide", "halt", "platform"]
+description = """
+A little halt on the Sandown line, a single platform under the white chalk of Pan Down, with a wooden booking office, a timetable board, and an old porter sweeping. Across the line, behind a wall, the trees of Shide Hill House; a gate in the wall was to the east.
+"""
+[rooms.shide_station.exits]
+east = { to = "shide_garden", aliases = ["gate", "shide hill house", "house", "observatory"] }
+
+[rooms.shide_garden]
+name = "The Garden at Shide Hill House"
+aliases = ["garden", "shide hill house"]
+description = """
+A sloping garden under old trees, with the square white house at the top and, half sunk in the lawn below it, a little brick building with a slate roof and no windows, like an ice-house, which was the pendulum house. The house's garden door was to the north; the pendulum house's door was to the south; the station gate was to the west.
+"""
+[rooms.shide_garden.exits]
+west = { to = "shide_station", aliases = ["gate", "station"] }
+north = { to = "mildmay_study", aliases = ["house", "garden door", "door", "study"] }
+south = { to = "pendulum_house", aliases = ["pendulum house", "vault", "brick building"] }
+
+[rooms.pendulum_house]
+name = "The Pendulum House"
+aliases = ["pendulum house", "vault"]
+description = """
+A little brick vault, half underground, cool and dim, lit only by a red lamp. On a pier of brick sunk into the chalk stood the instrument; beside it, on a shelf, ticked a clock; high in the end wall was a small window, shuttered. The door was to the north.
+"""
+[rooms.pendulum_house.exits]
+north = { to = "shide_garden", aliases = ["door", "garden", "out"] }
+out = { to = "shide_garden", aliases = ["door", "garden"] }
+
+[rooms.mildmay_study]
+name = "The Study at Shide Hill House"
+aliases = ["study", "observatory study"]
+description = """
+A sunny study crowded with books in English and Japanese, seismograms pinned along the walls like washing, a long table under the window with the night's record spread out on it, and a ledger beside it. A fair young man in shirt-sleeves, with ink on his fingers and a magnifying glass in his eye, bent over the table. The garden door was to the south.
+"""
+[rooms.mildmay_study.exits]
+south = { to = "shide_garden", aliases = ["garden", "garden door", "door", "out"] }
+out = { to = "shide_garden", aliases = ["garden", "garden door", "door"] }
+
+# ---------------------------------------------------------------- items: Newport
+
+[items.monument]
+name = "monument"
+aliases = ["stone monument", "carriers' carts", "carts", "rank", "flies"]
+location = "newport_square"
+scenery = true
+description = "A stone monument to somebody the island remembers, carriers' carts from every village waiting round it, and a rank of flies, which with the trains will take me anywhere on the island. (FLY TO a place; MAP lists the places I know of.)"
+
+[items.island_map]
+name = "map of the island"
+aliases = ["map", "wall", "island", "desk", "high desk", "capes", "oilskin capes", "rack"]
+location = "police_station"
+scenery = true
+description = "The police map of the island, with its stations marked in red; and a rack of oilskin capes still wet from the night."
+
+[items.cell_doors]
+name = "iron doors"
+aliases = ["doors", "plank bed", "bed", "cell doors"]
+location = "cells"
+scenery = true
+description = "Iron doors with grilles, and inside each a plank bed and a bucket."
+
+[items.yard_things]
+name = "trap"
+aliases = ["pump", "lean-to", "coach-house", "coach house", "superintendent's trap"]
+location = "police_yard"
+scenery = true
+description = "The superintendent's trap under its lean-to, a pump, and a coach-house with its doors standing open."
+
+[items.bicycle]
+name = "bicycle"
+aliases = ["no 14", "number 14", "machine", "humber", "rolfe's machine", "tyre", "back tyre", "gaiter", "mudguard", "cape"]
+location = "police_yard"
+scenery = true
+description = "A Humber with 28-inch wheels, a brass plate on the head: ROLFE, COWES, No. 14."
+details = [ { when = "flag:accused_right", text = "I pulled off the cape and went over it as a surgeon goes over a patient. On the back tyre, near the valve, was a gaiter: a canvas sleeve laced over a weak place, standing up from the tread a quarter of an inch, which would print at every turn of the wheel; and a 28-inch wheel goes round in seven feet and four inches. And under the back mudguard, where Dickon's sponge had never reached, a crust of pale yellow clay, the clay of Godsfield lane, dry and cracked." } ]
+on_examine = [ { when = "flag:accused_right", effects = ["clue:bicycle"] } ]
+
+[items.sheet]
+name = "body"
+aliases = ["sheet", "stone table", "table", "royle", "mr royle", "benedict royle", "skylight"]
+location = "mortuary"
+scenery = true
+description = "Under the sheet lay what the blast had left of Benedict Royle, a grey-haired man of sixty, thick-set. I will not set down all I saw. The blast had done terrible things to the front of him, his face and chest and hands; but I noticed, as any surgeon would, that those dreadful wounds had scarcely bled at all. Then I turned his head. Behind the right ear was a round depressed fracture of the skull, an inch and a half across, as clean as if punched; and the blood from it had run down into his collar and dried there in the hair, under the scorching. He was dead, or dying, before the store went up; and somebody had struck him down from behind with a round-headed thing, very heavy, swung hard."
+clue = "body"
+
+[items.sink]
+name = "sink"
+aliases = ["carbolic"]
+location = "mortuary"
+scenery = true
+description = "A stone sink, a tap, and a bar of carbolic soap."
+
+# ---------------------------------------------------------------- items: Shide
+
+[items.timetable_board]
+name = "timetable board"
+aliases = ["timetable", "board", "booking office", "office"]
+location = "shide_station"
+scenery = true
+description = """
+The timetable board by the booking-office door. For trains passing Shide on a weekday evening:
+
+| Down (Newport to Sandown):  7:55 p.m.   9:15 p.m.
+| Up (Sandown to Newport):    8:40 p.m.   10:20 p.m. (Fridays in the
+|                             Week: Regatta Special)
+"""
+clue = "timetable"
+
+[items.pan_down]
+name = "chalk"
+aliases = ["white chalk", "pan down", "down", "wall", "trees", "line", "rails"]
+location = "shide_station"
+scenery = true
+description = "The white face of the chalk above the line, and over the wall across it the trees of Shide Hill House, where Professor Milne has his observatory."
+
+[items.garden_house]
+name = "white house"
+aliases = ["house", "square white house", "lawn", "old trees", "trees", "pendulum house", "brick building", "garden door"]
+location = "shide_garden"
+scenery = true
+container = true
+surface = true
+description = "Shide Hill House, square and white under its trees, and below it on the lawn the little windowless brick vault where the pendulum lives, sunk into the chalk."
+details = [ { when = "loc:coin_shide:garden_house", text = "On the stone step of the garden door lay a shilling." } ]
+
+[items.coin_shide]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "garden_house"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.instrument]
+name = "instrument"
+aliases = ["pendulum", "horizontal pendulum", "seismograph", "pier", "brick pier", "red lamp", "lamp", "drum", "boom"]
+location = "pendulum_house"
+scenery = true
+description = "Professor Milne's horizontal pendulum: a light boom, three feet long, slung almost level from a pillar on two fine wires, so that it swings as a gate swings on its hinges, very slowly, at the least tilt of the ground. Its far end carries a plate with a slit, over another slit in a fixed plate; a lamp shines through where the two cross, and the spot of light falls on a drum of bromide paper turned by clockwork. Wherever the ground moves, the spot moves, and the paper keeps it. The whole stands on a pier of brick sunk into the solid chalk."
+
+[items.vault_clock]
+name = "clock"
+aliases = ["shelf", "vault clock"]
+location = "pendulum_house"
+scenery = true
+description = "The instrument's clock, ticking on its shelf. Each hour, at the hour, an arm on it swings across the lamp and blots out the light for a minute, so that the line on the paper has a break in it at every hour, by which the record is timed."
+
+[items.vault_window]
+name = "small window"
+aliases = ["window", "shutter", "shuttered window", "end wall"]
+location = "pendulum_house"
+scenery = true
+description = "A small window high in the end wall, shuttered, with a ledge beneath it where water would stand if it were left open in rain."
+
+[items.record]
+name = "record"
+aliases = ["night's record", "the record", "strip", "seismogram", "paper", "bromide paper", "long table", "table", "trace"]
+location = "mildmay_study"
+scenery = true
+description = """
+Friday night's record, a strip of bromide paper a yard long, developed and fixed, with the line of light written on it in black. Mildmay had pencilled the hours along it by the clock's breaks, and I copied the part from nine o'clock to twenty to eleven, a character to a minute:
+
+|                                          |
+|               ::::            .  .  . || |.  .  .
+|  -------------====----------~~~~~~~~~~||~|~~~~~~~~
+|               ::::          '  '  '  '||'| '  '  '
+|                                          |
+| +    .    +    .    +    .    +    .    +    .
+| 9:00      9:10      9:20      9:30      9:40
+|
+|
+|  .  .  .         ||                      ::::
+| ~~~~~~~~~- ------||----------------------====-----
+|   '  '  '        ||                      ::::
+|
+| +    .    +    .    +    .    +    .    +    .
+| 9:50      10:00     10:10     10:20     10:30
+
+The breaks in the line at 9:00 and 10:00 are the clock's hours.
+"""
+clue = "record"
+
+[items.ledger]
+name = "ledger"
+aliases = ["log", "log book", "mildmay's log", "book", "observatory log"]
+location = "mildmay_study"
+scenery = true
+description = """
+The observatory's log for Friday the 7th, in Mildmay's hand, by the vault clock:
+
+| Noon.   Clock compared with P.O. signal: right.
+| 9:00.   Lamp trimmed; new paper on the drum at 8:55.
+| 9:38.   Into the vault: shut the window, rain beginning.
+| 10:07.  Into the vault: wiped the window ledge.
+| Storm over Shide about 9:30 to 10:00 by the garden.
+"""
+clue = "mildmay_log"
+
+[items.seismograms]
+name = "seismograms"
+aliases = ["walls", "books", "japanese books", "magnifying glass"]
+location = "mildmay_study"
+scenery = true
+description = "Old records pinned along the walls like washing, each labelled in pencil: \"Japan, great shock, 15 June\", \"Quarry blast, Freshwater, 4 March\", \"Guardship's salute, Spithead, Jubilee\", \"Gale, 11 Jan.\" The quarry blast is a single tall stroke; the gale a long ragged smear."
+
+# ---------------------------------------------------------------- people: Newport
+
+[characters.baskin]
+name = "Superintendent Baskin"
+aliases = ["baskin", "superintendent baskin", "superintendent", "officer", "grey-whiskered officer"]
+location = "police_station"
+confidant = true
+description = "Superintendent Baskin of the Isle of Wight Constabulary: stout, grey-whiskered, slow, and shrewder than he looked, an islander born, who had never been off it but twice."
+presence = "Superintendent Baskin sat writing at his table."
+unknown_topic = '''"I've nothing to say on that, Doctor," said Baskin.'''
+unknown_show = '''Baskin looked at it heavily. "And what am I to make of that, Doctor?"'''
+
+[[characters.baskin.greeting]]
+when = "!flag:inquiry"
+text = '''"Dr Watson? Baskin. I had word Mr Holmes was at Cowes, and Brigg's been shouting for him all morning. Well, Doctor, I'll tell you what I have, for it's no secret: ask me about Brigg, or about the case. But I'll tell you now, it's a plain one."'''
+
+[[characters.baskin.greeting]]
+when = "flag:inquiry"
+text = '''"Doctor. I've done what Mr Holmes asked. Brigg stays where he is till I'm satisfied, mind. Ask me about the case, if you like."'''
+
+[[characters.baskin.topics.brigg]]
+aliases = ["brigg", "mr brigg", "the prisoner", "prisoner"]
+text = '''"He threatened Royle before the coastguard on Thursday; he was seen at the Godsfield gate by Shotter at twenty-five to nine, with a can, and ran off towards the pit; and he swears he was never there. He was in the Ship and Launch from twenty past nine, Dyer says, so he wasn't by the store at twenty past ten. A rocket-maker, Doctor, knows his slow match. He laid it at dusk and went off and sat in the inn. You may go down and see him; the cells are below."'''
+effects = ["clue:baskin_brigg"]
+
+[[characters.baskin.topics.case]]
+aliases = ["the case", "case", "the store", "store", "slow match", "twenty past ten", "lightning", "royle", "kerslake", "mr kerslake"]
+text = '''"Mr Kerslake heard the store go at twenty past ten, Doctor, in the same breath as the flagstaff; half the Castle remembers him saying so. The store was struck by lightning, or it was fired by a slow match timed to go off in the storm; it comes to the same hour. Dr Stannard says the blast killed him; he's at the mortuary, down the lane, if you want to look. Show me something better and I'll listen. I'm not a fool, Doctor; I'm only an islander."'''
+effects = ["clue:baskin_case"]
+
+[[characters.baskin.shows.holmes_letter]]
+text = '''Baskin read Holmes's note through twice, slowly, his lips moving, and then he sat back and looked at me for a long time.
+
+"Nineteen minutes to ten, by the professor's machine," said he. "Not twenty past. And Brigg in the Ship at the one hour and at the other." He got up heavily. "Very well, Doctor. If that's right, then somebody's been telling me a fairy story, and I've been believing it. I'll send to Godsfield to have the study opened, Mr Kerslake or no Mr Kerslake; and I'll give you this, so that any man on the island who's been keeping his mouth shut for the sake of a gentleman will open it." He wrote a few lines on a half-sheet, signed it, and gave it me. "Show that wherever you like."'''
+effects = ["set:inquiry", "give:police_note", "remove:holmes_letter", "clue:baskin_reopen"]
+
+[items.police_note]
+name = "superintendent's note"
+aliases = ["note", "police note", "baskin's note", "half-sheet", "superintendent's note", "authority"]
+location = "nowhere"
+description = "\"The bearer, Dr Watson, is assisting me in the matter of the death of Mr Royle at Godsfield. Any person having knowledge of the matter is desired to answer his questions as they would mine. J. BASKIN, Supt., I.W.C.\""
+take_text = "I took the note."
+
+[characters.brigg]
+name = "Brigg"
+aliases = ["brigg", "mr brigg", "nahum brigg", "bearded man", "prisoner", "red-faced man"]
+location = "cells"
+description = "Nahum Brigg of Shields, inventor of the Brigg Rocket: a huge, bearded, red-faced Northumbrian of fifty in a pilot coat, with fists like hams and a pair of big square-toed boots with a double row of nails round the soles."
+presence = "Brigg sat on the plank bed in the open cell, glaring at the wall."
+unknown_topic = '''"I know nowt about that," said Brigg.'''
+unknown_show = '''Brigg glowered at it. "What's that to me?"'''
+
+[[characters.brigg.greeting]]
+text = '''He was on his feet as I came in. "You're from Holmes? Thank God for that. Nahum Brigg, of Shields. They say I blew up Royle's store with a slow match. I never did. I never went near Godsfield, last night nor any night, whatever that hedge-slasher says. Ask me about last night, if you like, or about Royle, or the trial; I've nowt to hide."'''
+
+[[characters.brigg.topics.night]]
+aliases = ["last night", "night", "godsfield", "the hedge-slasher", "shotter"]
+text = '''"I walked out from Newport after my tea, by the river, to look at the water, and I went into the Ship and Launch at twenty past nine and sat there till half past ten, in front of thirty folk. Ask Dyer. That hedge-slasher never saw me; he saw some other big chap in the dusk, and wanted his name in the paper."'''
+effects = ["clue:brigg_lie"]
+
+[[characters.brigg.topics.royle]]
+aliases = ["royle", "mr royle", "the trial", "trial", "thursday", "monday", "the threat", "rockets"]
+text = '''"Royle was a clever man and a pig-headed one, and his rocket's better than mine on a dry day; I'll say that now he's dead. Mine's better in a gale, and that's when ships go ashore. I said a hot word Thursday before the coastguard, aye. Hot words never killed anybody."'''
+
+[[characters.brigg.topics.rockets]]
+aliases = ["the trial rockets", "trial rockets", "the damp rockets", "damp rockets", "the water", "water", "the can", "can", "the stand", "stand", "your boots", "boots", "prints", "footprints"]
+when = "clue:damp_rockets|clue:prints"
+text = '''I told him what I had seen on the trial stand at Godsfield. He stared at me, and then he sat down on the plank bed, and all the bluster went out of him like air out of a bladder.
+
+"Aye," said he at last, very low. "Aye, that was me. I went out there at dusk with a can of water from the horse trough, and I poured it down every one of his six, so they'd misfire on Monday before the Board, and mine would have the contract. It was a dirty trick and I'm ashamed of it. But that's all I did, Doctor, as God's my witness: wet them, that never a one of them would burn. I was back on the path by five past nine, before ever a drop of rain fell, and in the Ship by twenty past. Would a man that meant to blow up a store spend half an hour making sure the rockets beside it would never burn?"'''
+effects = ["clue:brigg_truth"]
+
+[characters.stannard]
+name = "Dr Stannard"
+aliases = ["stannard", "dr stannard", "doctor", "young doctor", "police surgeon", "surgeon"]
+location = "mortuary"
+description = "Dr Stannard, the police surgeon: young, tired, and anxious, who had been out of his bed since eleven."
+presence = "Dr Stannard stood by the sink, drying his hands."
+unknown_topic = '''"I really couldn't say," said Stannard.'''
+unknown_show = '''Stannard looked at it and shook his head.'''
+
+[[characters.stannard.greeting]]
+text = '''"Dr Watson? Stannard; I'm the police surgeon. The superintendent said you might come. He's there, poor fellow, under the sheet. Ask me about the body, if you like; I'm afraid I can tell you very little."'''
+
+[[characters.stannard.topics.found]]
+aliases = ["what i found", "what he found", "found", "the body", "body", "royle", "cause of death", "the blast", "blast"]
+text = '''"I saw him by lantern light at the pit at midnight, in the rain, and here this morning. Killed by the blast, of course: the injuries to the front are frightful. I didn't think it necessary to look further; a man found beside an exploded powder store..." He stopped, and coloured. "You think I should have?"'''
+effects = ["clue:stannard"]
+
+# ---------------------------------------------------------------- people: Shide
+
+[characters.croucher]
+name = "Croucher"
+aliases = ["croucher", "porter", "old porter"]
+location = "shide_station"
+description = "Croucher, porter, booking clerk, and signalman of Shide halt in one: old, slow, and proud of his trains."
+presence = "Old Croucher, the porter, was sweeping the platform."
+unknown_topic = '''"Couldn't say, sir," said Croucher.'''
+unknown_show = '''Croucher peered at it. "No, sir."'''
+
+[[characters.croucher.greeting]]
+text = '''"Morning, sir. Croucher. If you want the professor's, sir, it's through that gate; Mr Mildmay's there, the professor's away in London. And if you want a train, sir, they're on the board; but if you want to know about last night's trains, sir, you'd better ask me, for the board don't know everything."'''
+
+[[characters.croucher.topics.trains]]
+aliases = ["last night's trains", "trains", "last night", "night", "the special", "special", "regatta special", "the board"]
+text = '''"The 9:15 down come through on the minute, sir, as she always does. But the Regatta Special, that's due through here up at 10:20, she was late: a tree come down on the line by Merstone in the storm, and they had to saw it off. She come through at 10:31 by my clock, which is right by Newport. Eleven minutes. First time she's been late this Week."'''
+effects = ["clue:croucher"]
+
+[characters.mildmay]
+name = "Mr Mildmay"
+aliases = ["mildmay", "mr mildmay", "austin mildmay", "fair young man", "young man", "assistant"]
+location = "mildmay_study"
+description = "Mr Austin Mildmay, Professor Milne's assistant: fair, eager, and twenty-five, with ink on his fingers and a watchmaker's glass screwed into one eye."
+presence = "Mr Mildmay bent over the record on the long table."
+unknown_topic = '''"I'm afraid that's not my line," said Mildmay.'''
+unknown_show = '''Mildmay looked at it with polite interest. "I don't know it, I'm afraid."'''
+
+[[characters.mildmay.greeting]]
+text = '''He unscrewed the glass from his eye. "Mildmay. Professor Milne is in London, at the Seismological Committee. You've come about Godsfield? I thought somebody would. I have been looking at last night's record all the morning. Ask me about the instrument, if you like, or last night's record, or my log; I'll tell you what each mark is, if I know it, and what kind of thing makes a mark at all. The record's on the table."'''
+
+[[characters.mildmay.topics.instrument]]
+aliases = ["the instrument", "instrument", "the pendulum", "pendulum", "marks", "what makes a mark", "what kind of thing makes a mark"]
+text = '''"It feels the ground tilt, by the least hair, and the spot of light writes it on the paper. A great earthquake on the other side of the world shows as a long slow swaying for an hour. Nearer things are sharper. A train going by on the line below, a quarter of a mile off, shows as a long even swelling for three or four minutes, coming and going. A gale on the hill makes the whole line ragged and fat while it lasts. A blast, a quarry blast, say, shows as one tall stroke, sudden, and done. And a man walking in the vault itself shows twice, small: once when he comes in and stands by the pier, and once a minute or so later when he goes out. Mere thunder, however loud, it never feels at all; the pendulum is deaf to the air. I have watched a whole summer's storms go over it without a mark."'''
+effects = ["clue:mildmay_instrument"]
+
+[[characters.mildmay.topics.record]]
+aliases = ["last night's record", "the record", "record", "last night", "night", "the marks", "the stroke", "stroke"]
+text = '''"There it is, on the table: from the drum I put on at five to nine last night, which I took off at nine this morning. The clock blots out the light for a minute at each hour; those are the breaks. Look at it yourself; I'd rather you read it than I told you what I think, for I've been looking at it so long I'm no longer sure I'm not seeing what I want to. The log beside it is everything I did last night."'''
+
+[[characters.mildmay.topics.log]]
+aliases = ["my log", "log", "the log", "ledger", "the ledger", "what he did", "vault", "the vault", "window"]
+text = '''"Everything I do is in the ledger, by the vault clock, which was right at noon by the post-office signal. I went into the vault twice last night: at 9:38, to shut the little window, for the rain was beginning to drive; and at 10:07, after the worst was over, to wipe up the ledge. And no one else went near it. The professor's household were all at the fireworks; I was alone."'''
+effects = ["clue:mildmay_talk"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.body]
+part = "newport"
+text = "Royle's body: the blast wounds scarcely bled; behind the right ear a round depressed fracture an inch and a half across, its blood dried in the hair under the scorching. He was struck down from behind with a heavy round-headed thing before the blast."
+
+[clues.bicycle]
+part = "newport"
+text = "Rolfe's No. 14: a laced gaiter on the back tyre that prints at every turn of a 28-inch wheel, seven feet four inches; yellow Godsfield clay crusted under the back mudguard."
+
+[clues.timetable]
+part = "newport"
+text = "Shide timetable: down trains pass at 7:55 and 9:15 p.m.; up trains at 8:40 and 10:20 p.m. (the Friday Regatta Special)."
+
+[clues.record]
+part = "newport"
+text = "The Shide record, 9:00 to 10:40 by the vault clock: breaks at 9:00 and 10:00 (the clock); a long even swelling 9:14 to 9:17; a ragged widening from 9:28 to 9:58; inside it, small strokes at 9:38 and 9:39 and a tall stroke at 9:41; small strokes at 10:07 and 10:08; a long even swelling 10:31 to 10:34. Nothing else."
+
+[clues.mildmay_log]
+part = "newport"
+text = "Mildmay's log, by the vault clock (right at noon): into the vault at 9:38 (shut the window) and 10:07 (wiped the ledge). Storm over Shide about 9:30 to 10:00."
+
+[clues.mildmay_instrument]
+part = "newport"
+text = "Mildmay: a passing train shows as a long even swelling for three or four minutes; a gale as a ragged, fat line; a blast as one tall sudden stroke; a man in the vault as two small strokes, coming and going, a minute or so apart. Thunder never shows at all."
+
+[clues.mildmay_talk]
+part = "newport"
+text = "Mildmay was alone at Shide and went into the vault twice: 9:38 and 10:07."
+
+[clues.croucher]
+part = "newport"
+text = "Croucher, Shide: the 9:15 down passed on time; the 10:20 up Regatta Special was late (a tree down at Merstone) and passed at 10:31."
+
+[clues.baskin_brigg]
+part = "newport"
+text = "Superintendent Baskin: Brigg was seen at the Godsfield gate at 8:35 and was in the Ship and Launch from 9:20, so the police say he laid a slow match at dusk to fire at 10:20."
+
+[clues.baskin_case]
+part = "newport"
+text = "Baskin: Kerslake heard the store go at 10:20 with the flagstaff; Dr Stannard says the blast killed Royle."
+
+[clues.baskin_reopen]
+part = "newport"
+text = "Baskin, shown Holmes's letter, reopened the matter: the Godsfield study is to be opened, and he gave me a note asking anyone on the island to answer my questions."
+
+[clues.brigg_lie]
+part = "newport"
+text = "Brigg says he walked by the river from Newport, never went near Godsfield, and was in the Ship and Launch from 9:20 to 10:30."
+
+[clues.brigg_truth]
+part = "newport"
+text = "Brigg owns he went to the Godsfield trial stand at dusk and poured water down Royle's six trial rockets so they would fail on Monday; he was back on the path by 9:05, before the rain, and in the Ship by 9:20."
+
+[clues.stannard]
+part = "newport"
+text = "Dr Stannard saw the body by lantern light and took the blast for the cause of death without looking further."

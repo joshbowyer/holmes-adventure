@@ -1,0 +1,123 @@
+# ====================================================================================
+# RYDE: the Esplanade, the post office, Frere's lodging
+# ====================================================================================
+
+[rooms.ryde_esplanade]
+name = "The Esplanade, Ryde"
+aliases = ["esplanade", "ryde"]
+description = """
+Ryde Esplanade in the afternoon glare: lodging houses with balconies, a band-stand, nursemaids, and the long, long pier running half a mile out over the sands to the Portsmouth boats. The post office stood on the corner to the west; a lodging house with a card in the window, PAINTER'S ROOMS, was to the south.
+"""
+[rooms.ryde_esplanade.exits]
+west = { to = "ryde_post", aliases = ["post office", "corner"] }
+south = { to = "frere_lodging", aliases = ["lodging house", "lodging", "painter's rooms", "frere's"] }
+
+[rooms.ryde_post]
+name = "The Post Office, Ryde"
+aliases = ["post office"]
+description = """
+A busy little post office with a brass-railed counter, the telegraph instrument clicking behind it, and a neat, sharp young woman in black sleeves at the telegraph window. The Esplanade was to the east.
+"""
+[rooms.ryde_post.exits]
+east = { to = "ryde_esplanade", aliases = ["esplanade", "out"] }
+out = { to = "ryde_esplanade", aliases = ["esplanade"] }
+
+[rooms.frere_lodging]
+name = "Mr Frere's Rooms"
+aliases = ["frere's rooms", "rooms", "lodging", "studio"]
+description = """
+A first-floor sitting room turned studio, its balcony windows wide on the sea: canvases of the Solent stacked against the walls, an easel, and a portmanteau strapped and ready by the door. A thin young man with a fair beard and haggard eyes stood at the window with his back to the room. The stair went down to the Esplanade.
+"""
+[rooms.frere_lodging.exits]
+down = { to = "ryde_esplanade", aliases = ["stair", "esplanade", "out"] }
+out = { to = "ryde_esplanade", aliases = ["stair", "esplanade"] }
+
+[items.ryde_pier]
+name = "pier"
+aliases = ["long pier", "the pier", "portsmouth boats", "sands", "band-stand", "bandstand", "nursemaids", "balconies", "lodging houses"]
+location = "ryde_esplanade"
+scenery = true
+container = true
+surface = true
+description = "The pier, half a mile of planks and iron over the sands, with the tramway along it and the Portsmouth boats at its head."
+details = [ { when = "loc:coin_ryde:ryde_pier", text = "On the bottom step of the pier lay a shilling." } ]
+
+[items.coin_ryde]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "ryde_pier"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.post_counter]
+name = "counter"
+aliases = ["brass-railed counter", "telegraph instrument", "instrument", "telegraph window", "window"]
+location = "ryde_post"
+scenery = true
+description = "A brass-railed counter, and behind it the telegraph instrument at its window, clicking."
+
+[items.canvases]
+name = "canvases"
+aliases = ["easel", "paintings", "pictures", "walls", "balcony", "balcony windows"]
+location = "frere_lodging"
+scenery = true
+description = "Canvases of the Solent in every weather: yachts racing, a storm over Spithead, the moon on the water. On the easel was a sketch, only begun, of a lightning-lit sea under a black sky, with the date pencilled in the corner: 7 Aug., from the window, 9:30."
+
+[items.portmanteau]
+name = "portmanteau"
+aliases = ["bag", "luggage"]
+location = "frere_lodging"
+scenery = true
+description = "A portmanteau strapped and labelled for Portsmouth Harbour, ready by the door since yesterday, I judged, by the dust on it."
+
+[characters.frere]
+name = "Mr Frere"
+aliases = ["frere", "mr frere", "adrian frere", "adrian", "thin young man", "painter", "young man"]
+location = "frere_lodging"
+description = "Mr Adrian Frere, marine painter: thin, fair-bearded, perhaps thirty, with a painter's stained fingers and the eyes of a man who has not slept."
+presence = "Mr Frere stood at the window with his back to the room."
+unknown_topic = '''"I don't know," said Frere wearily.'''
+unknown_show = '''Frere glanced at it and away. "No."'''
+
+[[characters.frere.greeting]]
+text = '''He turned. "Dr Watson? From Godsfield." His face worked. "Then you know. Yes, I am Adrian Frere. Is she... is Mrs Royle well? They wouldn't let me near the house this morning; I didn't dare go. Ask me what you like: about Honoria, about last night. I have nothing left to hide."'''
+
+[[characters.frere.topics.honoria]]
+aliases = ["honoria", "mrs royle", "her", "royle", "mr royle", "plans", "the plan", "the boat", "noon"]
+text = '''"I love her, Doctor. I have for a year, since I painted the house. Royle would never let her go, and she would not live with me in sin while he lived; so we were to go abroad together, today, by the noon boat, and he would have had to divorce her then, or not, as he liked. I would have married her the hour I could." He laughed horribly. "And now I can, and I would give my right hand to have him alive."'''
+effects = ["clue:frere_plans"]
+
+[[characters.frere.topics.night]]
+aliases = ["last night", "night", "the telegram", "telegram", "wire", "where he was", "the storm"]
+text = '''"I was here, painting the storm from that window, as it came across the Solent: you can see the sketch. At twenty to ten I ran across to the post office in the rain, before it closed, and wired to her: that everything was ready for the morning. Miss Lacey took it; ask her. Then I came back and sat here all night like a fool, watching the lightning over the island, and never dreamed."'''
+effects = ["clue:frere_night"]
+
+[characters.lacey]
+name = "Miss Lacey"
+aliases = ["lacey", "miss lacey", "young woman", "clerk", "telegraph clerk"]
+location = "ryde_post"
+description = "Miss Lacey, the telegraph clerk: neat, sharp, and twenty-two, in black sleeves, with a pencil behind her ear and a memory, as I found, like a ledger."
+presence = "Miss Lacey sat at the telegraph window."
+unknown_topic = '''"I couldn't tell you that, sir," said Miss Lacey.'''
+unknown_show = '''Miss Lacey looked at it and shook her head.'''
+
+[[characters.lacey.greeting]]
+text = '''"Good afternoon, sir. Telegram, sir? Forms on the slope. If it's about a telegram that's gone, sir, I can't tell you what was in it, not to anybody; but I can tell you about last night's business, who came in and when, for I keep my book."'''
+
+[[characters.lacey.topics.night]]
+aliases = ["last night's business", "business", "last night", "night", "who came in", "frere", "mr frere", "the painter", "a telegram that's gone", "telegrams"]
+text = '''She ran her pencil down her book. "Last night, sir? We keep open till ten in the season. The last one in was Mr Frere, the painter from the Esplanade, wet through, at 9:38: one for Godsfield, near Cowes. I remember, for there was a great flash of lightning over the island as he was paying, and he said, 'Somebody's catching it over there.' Then I closed."'''
+effects = ["clue:lacey"]
+
+[clues.frere_plans]
+part = "ryde"
+text = "Frere loves Mrs Royle; Royle would not divorce her, so they meant to go abroad together today by the noon boat from Ryde pier."
+
+[clues.frere_night]
+part = "ryde"
+text = "Frere says he was in his rooms at Ryde painting the storm, and ran across to the post office at twenty to ten to wire to Mrs Royle."
+
+[clues.lacey]
+part = "ryde"
+text = "Miss Lacey, Ryde post office: Mr Frere handed in a telegram for Godsfield at 9:38 last night, wet through. Ryde is eight miles from Godsfield."

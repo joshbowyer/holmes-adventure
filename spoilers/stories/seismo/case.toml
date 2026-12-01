@@ -1,0 +1,147 @@
+[case]
+id = "seismo"
+title = "The Shide Pendulum"
+year = 1896
+order = 210
+start = "hotel_room"
+verb_fail = { arrest = "I had no power to arrest anybody, and as yet no call to. That was for Superintendent Baskin, when the time came." }
+help = [
+  "| This case:      FLY TO <place> (or TAKE A FLY TO / TAKE THE TRAIN TO / GO TO it); MAP",
+  "|                 TELL <person> <what you have worked out>",
+  "|                 ARREST <person>, when the moment comes",
+]
+coin_name = "shilling"
+coin_plural = "shillings"
+hint_intro = "I gave Holmes a shilling. He spun it on the window-sill, caught it, and pocketed it."
+hint_none = "\"You have the facts, Watson,\" said Holmes, from behind his pipe. \"An island is a small place. Everything that happened on it last night left a mark somewhere.\""
+hint_broke = "I had no shilling about me. \"In Cowes, in the Week?\" said Holmes. \"They fall out of yachtsmen's pockets like leaves. Look down.\""
+intro = """
+In the first week of August of 1896, my friend Mr Sherlock Holmes having worn himself very thin over the affair of the Brixton chemist, I prevailed upon him to come with me to Cowes for the regatta, where my old comrade Major Ancrum had put me up as his guest at the Castle. Holmes cared nothing for yachts, and said so daily; but he liked the sea air, and the Ordnance map of the island, which he studied as other men study a novel.
+
+On the Friday night, the last of the Week, a thunderstorm came over the island in the middle of the fireworks and broke them up for an hour; and in the course of it, at the height of the storm, the lightning split the Castle flagstaff from top to bottom, before half the yachtsmen of England.
+
+It was in the morning that we heard the rest. At Godsfield, a lonely house between Cowes and Newport, Mr Benedict Royle, the inventor of the Royle life-saving rocket, had been killed in the night when his powder store blew up, struck, it was said, by the lightning. And at breakfast there came a note for Holmes, written in pencil on a leaf torn from a pocket-book, from the police cells at Newport.
+"""
+intro_note = "[This is a big case, and an open one, all over the Isle of Wight. From the Parade, or wherever a fly or a train is to be had, you may FLY TO any place you have heard of (or TAKE THE TRAIN TO it, or GO TO it); MAP lists them. NOTEBOOK shows your notes by place. Shillings found while exploring buy hints from Holmes with HINT.]"
+parts = [
+  { id = "cowes", title = "Cowes" },
+  { id = "godsfield", title = "Godsfield" },
+  { id = "newport", title = "Newport and Shide" },
+  { id = "ryde", title = "Ryde" },
+]
+
+[case.counters]
+left = 40
+
+[case.travel]
+from = ["parade", "godsfield_lane", "newport_square", "shide_station", "ryde_esplanade", "yarmouth_quay"]
+not_here = "There was no fly to be had indoors. I must go out first, where the flies wait."
+text = "I took a fly to {name}."
+effects = ["add:left:-15"]
+
+[case.travel.places.parade]
+name = "Cowes"
+aliases = ["cowes", "the parade", "parade", "west cowes", "the hotel", "medina hotel", "the medina hotel", "holmes", "the castle", "castle", "high street", "the high street", "rolfe's", "the anchorage", "anchorage", "fountain quay", "the quay", "coastguard", "the coastguard station"]
+text = "The fly took me down the long hill into Cowes, among the villas and the yachtsmen's lodgings, to the Parade."
+
+[case.travel.places.godsfield_lane]
+name = "Godsfield"
+aliases = ["godsfield", "royle's house", "mr royle's", "the pit", "the works", "the store", "the ship and launch", "the inn", "tapp's cottage"]
+text = "The fly took me along the Newport road, between hedges still dripping from the night, and set me down at a finger-post where a narrow lane of yellow clay ran off towards Godsfield."
+
+[case.travel.places.newport_square]
+name = "Newport"
+aliases = ["newport", "the police station", "police station", "the police", "the cells", "the superintendent", "the mortuary", "mortuary"]
+when = "flag:read_note"
+text = "The train ran up the Medina valley into Newport, the island's little capital, and I walked up from the station into the town."
+
+[case.travel.places.shide_station]
+name = "Shide"
+aliases = ["shide", "shide station", "the observatory", "observatory", "the pendulum", "pendulum", "shide hill house", "professor milne's", "milne's", "mildmay"]
+when = "flag:heard_shide"
+text = "The train took me by Newport and out on the Sandown line, a mile, no more, to the little halt at Shide under the chalk."
+
+[case.travel.places.ryde_esplanade]
+name = "Ryde"
+aliases = ["ryde", "the esplanade", "esplanade", "ryde pier", "frere", "mr frere"]
+when = "flag:heard_ryde|flag:race"
+text = "The train took me by Newport and the Central line, by Wootton and Ashey, across the island to Ryde, and I walked down to the Esplanade."
+effects = ["add:left:-10"]
+
+[test]
+walkthrough = [
+  # ---- the Medina Hotel
+  "examine table", "take note", "examine note", "examine map", "talk to holmes", "ask holmes about the note",
+  "ask holmes about the lightning", "ask holmes about the map", "go down",
+  # ---- Cowes
+  "talk to doble", "ask doble about last night", "ask doble about powder", "examine flies",
+  "go west", "examine guns", "take shilling", "examine flagstaff", "talk to ancrum", "ask ancrum about last night",
+  "ask ancrum about kerslake", "go north", "talk to rumbold", "ask rumbold about the storm", "go west", "talk to garside",
+  "ask garside about the card room", "ask garside about the weather", "go east", "go south",
+  "go west", "examine long glass", "take shilling", "examine log", "talk to copping", "ask copping about the trial",
+  "ask copping about the log", "go east", "go east",
+  "go east", "examine bicycles", "go north", "talk to rolfe", "ask rolfe about hire", "examine counter", "take shilling",
+  "go south", "go south", "talk to mumford", "ask mumford about last night", "go west", "examine trough", "take shilling",
+  "talk to dickon", "ask dickon about the bicycles", "go east", "go north",
+  "go east", "examine board", "examine gigs", "take shilling", "talk to ellery", "ask ellery about the petrel",
+  "go west", "go west",
+  # ---- Godsfield
+  "fly to godsfield", "examine tyre track", "examine gap", "take rammer", "examine rammer", "talk to shotter",
+  "ask shotter about last night", "examine finger-post", "go south", "go in", "go east",
+  "talk to kerslake", "ask kerslake about last night", "ask kerslake about royle", "ask kerslake about the business",
+  "ask kerslake about brigg", "ask kerslake about the study", "ask kerslake about the bicycle",
+  "talk to mrs royle", "ask mrs royle about last night", "ask mrs royle about her husband",
+  "go west", "go up", "examine trunk", "examine window", "go down", "go south", "talk to mrs daintree",
+  "ask daintree about last night", "examine dresser", "go north", "go east", "ask mrs royle about last night",
+  "ask mrs royle about the trunk", "go west", "go out",
+  "go west", "examine trial stand", "examine rockets", "examine footprints", "go down", "examine crater",
+  "examine conductor", "examine stain", "take shilling", "talk to cheke", "ask cheke about what we found", "go up",
+  "go west", "talk to tapp", "ask tapp about the store", "ask tapp about last night", "ask tapp about the trial rockets",
+  "examine boots", "examine print", "take shilling", "show rammer to tapp", "ask tapp about the boots", "go east",
+  "go east", "go east", "examine mud flats", "go east", "talk to dyer", "ask dyer about last night's company", "go west",
+  "go north", "examine punt", "examine keg", "talk to merriott", "ask merriott about last night", "go south",
+  "go west", "go north",
+  # ---- Newport
+  "fly to newport", "examine monument", "go north", "talk to baskin", "ask baskin about brigg", "ask baskin about the case",
+  "go down", "talk to brigg", "ask brigg about last night", "ask brigg about royle", "ask brigg about the trial rockets",
+  "go up", "go south", "go east", "talk to stannard", "ask stannard about the body", "examine sheet", "go west",
+  # ---- Shide
+  "fly to shide", "examine timetable", "talk to croucher", "ask croucher about last night's trains", "go east",
+  "examine white house", "take shilling", "go south", "examine instrument", "examine clock", "examine window",
+  "go north", "go north", "talk to mildmay", "ask mildmay about the instrument", "ask mildmay about the record",
+  "ask mildmay about the log", "examine record", "examine ledger", "examine seismograms", "go south", "go west",
+  # ---- the minute, and the superintendent
+  "fly to cowes", "go in", "tell holmes 9 41", "ask holmes about kerslake",
+  "ask holmes about mrs royle", "go down",
+  "fly to newport", "go north", "show letter to baskin", "go south",
+  # ---- the Castle, Rolfe's, the Anchorage
+  "fly to cowes", "talk to saunt", "ask saunt about his fares", "go west", "go north", "talk to rumbold",
+  "ask rumbold about last night's coats", "examine clip", "go south", "go east", "go east", "go north",
+  "show clip to rolfe", "examine hire book", "go south", "go south", "talk to mumford", "go up", "examine wardrobe",
+  "take evening shoes", "examine evening shoes", "examine dressing-table", "take tide table", "examine tide table",
+  "go down", "go north", "go west",
+  # ---- the study at Godsfield
+  "fly to godsfield", "go south", "go in", "go west", "examine desk", "examine letter book", "examine deed",
+  "examine pass-book", "examine plans", "go east", "go out", "go north",
+  # ---- Ryde
+  "fly to ryde", "examine pier", "take shilling", "go west", "talk to lacey", "ask lacey about last night's business",
+  "go east", "go south", "talk to frere", "ask frere about honoria", "ask frere about last night", "examine canvases",
+  "examine portmanteau", "go down",
+  # ---- the accusation
+  "accuse", "kerslake", "reached cowes", "rammer", "hired bicycle", "six trial rockets", "mr frere", "merriott",
+  "patents", "y",
+  # ---- the machine, and the chase
+  "fly to newport", "go north", "go west", "examine bicycle",
+  "go east", "go south", "fly to yarmouth", "go north", "talk to kerslake", "arrest kerslake",
+]
+wrong_path = [
+  "accuse", "lightning struck", "split the flagstaff", "lamp", "river path", "some other big man", "grief",
+  "shutters", "contract", "y", "",
+]
+
+[test.deadline]
+after = "examine bicycle"
+counter = "left"
+arrive = "yarmouth_pier"
+spare = 8
+late = ["go east", "go south", "fly to cowes", "fly to yarmouth", ""]

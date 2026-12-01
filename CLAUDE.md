@@ -754,7 +754,16 @@ Exploration premises:
     Victoria; none reachable for the chase before it starts), ended by ARREST.
     `[test.deadline]` checks the race; `follows_in` keeps the guide inside the house.
     Now 41 rooms, 24 people, 73 clues, 9 shillings.
-- Next step from here (2026-11-30): the technology
+- **The Seismograph built** (2026-12-01, first of the technology backlog): case id
+  `seismo`, "The Shide Pendulum", 1896, Isle of Wight, shillings: 39 rooms, 26 people,
+  68 clues, 9 shillings. Open across the island: Cowes (hotel, Parade, Castle,
+  coastguard, High Street, quay), a house and works between Cowes and Newport with a
+  river inn and wildfowlers' huts, Newport, Shide (Milne's observatory), and Ryde. The
+  record is drawn as a text strip, a character to a minute; working it out is a TELL to
+  Holmes that opens the next stage. Built to the chase-case order above. Island travel:
+  FLY TO / TAKE THE TRAIN TO / TRAIN TO (engine: "fly" is a CAB verb, and fly/train
+  phrases). Plan in `spoilers/stories/seismo/bible.md`. Not yet played.
+- Next step from here (2026-12-01): the user plays The Shide Pendulum. Then the technology
   backlog, bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.
