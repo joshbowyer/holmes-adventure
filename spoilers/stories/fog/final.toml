@@ -13,9 +13,8 @@ texts = [
 
 [final]
 type = "accuse"
-intro = "The Greenwich inspector, a slow, careful man with a notebook, sat at Mrs Hallam's work-table and licked his pencil. \"Mr Holmes says you'll give me the whole of it, Doctor,\" said he, \"and the prisoner says nothing. Take your time. Begin at the beginning.\""
-good = "solved_telegraph"
-good_when = [ { when = "flag:saved", ending = "solved" } ]
+intro = "Holmes had a telegraph form on his knee and a pencil in his hand. \"Give it me, Watson,\" said he, \"the whole of it, as you would give it to a jury; for whatever you tell me now goes down the wire to the police, and they will act on it to the letter.\""
+good = "solved"
 default_wrong = "wrong_tale"
 
 [[final.questions]]
@@ -47,7 +46,7 @@ id = "knew"
 prompt = "How did the murderer know which of the witnesses meant to take back their evidence?"
 options = [
   { id = "all", label = "He did not know; he meant to kill every witness on the list in turn" },
-  { id = "letters", label = "They wrote of their doubts to the Hon. Secretary, who opened every letter", when = "clue:circular|clue:lizzie_letters|clue:hallam_letter" },
+  { id = "letters", label = "They wrote of their doubts to the Hon. Secretary, who opened every letter", when = "clue:circular|clue:lizzie_letters" },
   { id = "reports", label = "He read Coyle's reports, left lying on Mr Marrable's table at Gray's Inn", when = "clue:coyle_reports" },
   { id = "followed", label = "He followed Coyle from door to door and saw whom he called upon", when = "met:coyle" },
 ]
@@ -57,7 +56,7 @@ id = "door"
 prompt = "How did he come to each of them without alarm?"
 options = [
   { id = "stealth", label = "By stealth, at night, through a back window or an unbolted door" },
-  { id = "appointment", label = "By appointment, at an hour fixed in his own letter, and was let in", when = "clue:setoffs|clue:lizzie_letters|clue:hallam_letter" },
+  { id = "appointment", label = "By appointment, at an hour fixed in his own letter, and was let in", when = "clue:setoffs|clue:lizzie_letters" },
   { id = "messenger", label = "As a messenger from Coyle, with word of Wednesday's meeting at Gray's Inn", when = "clue:coyle_note|clue:pocket_book" },
   { id = "policeman", label = "Dressed as a policeman, come to warn them against the inquiry agent", when = "clue:lestrade_coyle" },
 ]
@@ -69,7 +68,7 @@ options = [
   { id = "accident", label = "By accident, falling down her steep stair in the dark, as the jury found" },
   { id = "thrown", label = "Thrown down her stair, with the rope untied to look like a fall", when = "clue:brine_rope" },
   { id = "fright", label = "Of fright, at a second visit from the inquiry agent that same evening", when = "clue:coyle_reports|clue:pocket_book" },
-  { id = "despair", label = "By her own hand, ashamed of what she had sworn before the Examiner", when = "clue:lizzie_letters|clue:hallam_letter" },
+  { id = "despair", label = "By her own hand, ashamed of what she had sworn before the Examiner", when = "clue:lizzie_letters" },
 ]
 
 [[final.questions]]
@@ -87,7 +86,7 @@ id = "memoir"
 prompt = "What had the murderer been to the old witnesses before this month?"
 options = [
   { id = "stranger", label = "A stranger; not one of them had set eyes on him before that night" },
-  { id = "memoir", label = "The gentleman writing a book, to whom they told all they remembered", when = "clue:lizzie_letters|clue:percy_kitteridge|clue:hallam_memoir" },
+  { id = "memoir", label = "The gentleman writing a book, to whom they told all they remembered", when = "clue:lizzie_letters|clue:percy_kitteridge" },
   { id = "clerk", label = "A clerk of the Examiner's, who had taken down their depositions in October", when = "clue:deposition" },
   { id = "comrade", label = "A comrade from Natal, who had carried the wounded boy from the field", when = "clue:holmes_claim" },
 ]
@@ -128,31 +127,19 @@ ending = "dawe_taken"
 # ================================================================ endings
 
 [endings.solved]
-title = "The Secretary"
+title = "By Wire"
 text = """
-I gave it to the Greenwich inspector from the beginning, and Holmes sat by the fire with his eyes closed and corrected me twice; and when I had done, the inspector shut his notebook and looked at the little grey man by the door for a long time, as a man looks at something he has heard of and never expected to see.
+Holmes heard me out without a word, and then he was on his feet and out of the door before I had well finished, and I ran after him. He wrote his telegrams in the post office in Southampton Row with a pencil that broke twice: one to the police station at Greenwich, and one to Lestrade.
 
-It was all as I had said. Jasper Kitteridge had found Noah Haskett, a trooper of the same Natal corps, who had shared a tent for a year with Rupert Haverell and heard every story he had to tell, and who was something like him in size and colour. Kitteridge had gone round the old people of Haverell with his notebook, writing his memoir of the lost heir, and taken down everything they could remember; and Haskett had learned it, and come home, and remembered it back to them, and they had wept and sworn. The bonds had sold by the thousand. Kitteridge held a written promise of a fifth of the estate.
+At twenty-five past nine that night two constables of the R Division stood behind the curtain of Mrs Hallam's parlour in Croom's Hill, with a sergeant in the kitchen; and at half past, when the soft knock came, and a little grey gentleman in spectacles came in out of the fog and took off his gloves and opened his black bag, they took him with the thing in his hand. It was a life-preserver of whalebone and lead.
 
-Then Sir Aubrey's agent had begun to show the old people what they had sworn to; and one by one they had done exactly what the Committee's circular told them to do. They had written to the Hon. Secretary. And the Hon. Secretary, who had asked Mr Saltmarsh a fortnight before what became of a deposition when the deponent died, had answered each of them with an appointment, and kept the copy in his book.
+It was all as I had said. Jasper Kitteridge had found Noah Haskett, a trooper of the same Natal corps, who had shared a tent for a year with Rupert Haverell and heard every story he had to tell. Kitteridge had gone round the old people of Haverell with his notebook, writing his memoir of the lost heir, and taken down everything they could remember; and Haskett had learned it, and come home, and remembered it back to them, and they had wept and sworn. When Sir Aubrey's agent began to show them what they had sworn to, they did exactly what the Committee's circular told them: they wrote to the Hon. Secretary. And the Hon. Secretary, who had asked Mr Saltmarsh a fortnight before what became of a deposition when the deponent died, answered each of them with an appointment.
 
 They searched his lodging in Lamb's Conduit Street that night, and found in the grate the ashes of a great many papers, and under the hearthstone a bundle that he had not had the heart to burn: the boy's exercise books, a page of a tattooer's pattern book, and two glass negatives wrapped in a silk handkerchief.
 
-The Claimant broke down at the first examination, and wept, and swore that he had known nothing of it; and Kitteridge, who had said nothing to anybody since Greenwich, turned his head and said, in his mild, pleasant voice: "That is perfectly true. He knew nothing. He could never have kept it to himself." It was the only thing he ever said. Haskett got ten years for perjury, and Kitteridge was hanged at Newgate in the February. The Haverell Bonds were waste paper by Christmas, and I am afraid that a great many old ladies in their best bonnets never forgave Sherlock Holmes.
+He said nothing at his trial but one sentence, when the Claimant wept in the dock and swore he had known nothing of it: "That is perfectly true. He knew nothing. He could never have kept it to himself." Haskett got ten years for perjury, and Kitteridge was hanged in the February. The Haverell Bonds were waste paper by Christmas, and I am afraid that a great many old ladies in their best bonnets never forgave Sherlock Holmes.
 
-Coyle was released the next morning, and came round to Baker Street to say, at great length and in very strong language, what he thought of Lestrade; and Lestrade, to his credit, came round the morning after and said it himself, more shortly.
-
-Mrs Hallam sent me, at Christmas, a card with a line written on it in a boy's hand, copied out from the flyleaf of a prayer book. I have it still. I have never shown it to anyone; and it is not mine to put in these pages.
-"""
-
-[endings.solved_telegraph]
-title = "By Wire"
-text = """
-Holmes heard me out without a word, and then he was on his feet and out of the door before I had well finished, and I ran after him. He wrote two telegrams in the post office in Southampton Row with a pencil that broke twice: one to the police station at Greenwich, and one to Lestrade.
-
-At twenty-five past nine that night two constables of the R Division stood behind the curtain of Mrs Hallam's parlour in Croom's Hill, with a sergeant in the kitchen; and at half past, when the soft knock came, and a little grey gentleman in spectacles came in out of the fog and took off his gloves and opened his bag, they took him with the thing in his hand.
-
-The rest is as I have told it: Jasper Kitteridge had made the Claimant out of a Natal trooper and the memories of old people, and when the old people began to doubt, and wrote to the Hon. Secretary as his own circular told them, he answered each with an appointment, and went himself. He said nothing at his trial but one sentence, when the Claimant wept in the dock and swore he had known nothing: "That is perfectly true. He could never have kept it to himself." He was hanged in the February, and the Haverell Bonds were waste paper by Christmas.
+Coyle was released the next morning, and came round to Baker Street to say, at great length and in very strong language, what he thought of Lestrade; and Lestrade, to his credit, came round the morning after and said it himself, more shortly. And at Christmas Mrs Hallam, whom I had never met, sent us a card with a line written on it in a boy's hand, copied out from the flyleaf of a prayer book. I have it still; and it is not mine to put in these pages.
 
 Holmes said afterwards that he had never been so glad of the electric telegraph, and that he would not forgive himself for having needed it.
 """
@@ -213,12 +200,3 @@ Mr Dawe was arrested, with some satisfaction on Lestrade's part, for nobody like
 The man we wanted was not in the dock, nor ever was; and the depositions of the dead were read at the Haverell trial in January as they stood.
 """
 
-[endings.too_late]
-title = "Half Past Nine"
-text = """
-We came up Croom's Hill at a run, Holmes ahead of me, at twenty minutes to ten, and the door of the house with the lamp over its gate stood a little open on the fog.
-
-She was at the foot of her own stair, in the hall, and there was nothing whatever that I could do. The servant girl, who had been sent out to her sister's, came home at ten and found us there. Nobody had seen anyone come or go. On the work-table in the parlour lay an old prayer book, open, with the flyleaf torn out.
-
-Holmes stood in the parlour doorway for a long while without speaking. Then he said, very low, "We knew, Watson. We knew at half past eight." I have never heard him speak in that voice before or since.
-"""

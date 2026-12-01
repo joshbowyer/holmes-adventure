@@ -341,7 +341,12 @@ must never learn it outside the game.
     an obvious answer; let each part be roamed, and make the next target a deduction;
     **too many routes to one fact is as bad as one**: once the turn came, five people
     stated it outright; one or two routes, found, not handed over; and chains, not
-    single clues that each settle a point. Each part's greetings and topics for a
+    single clues that each settle a point.
+    **Then, at the user's wish (2026-11-30), the race was taken out of this case
+    entirely**: no clock, no Greenwich part; reading the set-offs now has Holmes ask
+    for the whole case to wire to the police, and the one good ending is the wire
+    ending the user got. The case now has 40 rooms, 30 people, 99 clues, 16 sixpences.
+    The race goes to the next case instead (see "Direction from here"). Each part's greetings and topics for a
     recurring person (Holmes, Lestrade) carry `when`s that exclude one another, since
     the parts' files merge their lists in file order.
     **The deadline must never be baked in** (user, 2026-11-30: "how far back do you
@@ -691,6 +696,15 @@ Exploration premises:
 ## Working with the user
 
 - They pay per token on other plans; this plan has no usage cost, so thoroughness is fine.
-- Next step from here (2026-11-30): the user plays the long London case, The November Fog (the Mint is played and finished). Then The Saleroom. Then the technology backlog. Census Night stays the finale (built last
+- **Direction from here** (user, 2026-11-30, after The November Fog):
+  - **Cases from now on are bigger than cases 1 to 19**, and **less linear, more
+    expansive, a little more "open world"**: places the player can roam and come back
+    to, several threads open at once, the next step worked out rather than handed over.
+  - **The next case has the race** that The November Fog was meant to have, built so
+    it cannot be skipped (an early right accusation leads into it, never around it;
+    hints say "ready" only after it). The engine already has `checkpoint`/`restore`,
+    `ending:`, `case.travel` and `[test.deadline]` for it.
+- Next step from here (2026-11-30): The Saleroom, built to the direction above, with
+  the race. Then the technology backlog. Census Night stays the finale (built last
   of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

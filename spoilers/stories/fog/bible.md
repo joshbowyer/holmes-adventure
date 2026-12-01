@@ -346,3 +346,12 @@ bare right middle finger is ink-stained. Good endings: `solved` (saved in person
 who (Kitteridge), why (depositions stand), knew (letters to the Hon. Sec.), door (by
 appointment), nurse (thrown, rope untied), claimant (not Rupert: ear, hand, red), memoir
 (the man writing the book). The office boy was renamed Ernie (Percy is in the Ice Wells).
+
+### Revision, 2026-11-30: the race removed
+
+At the user's wish (they solved it early by accusation and never met the race; they
+preferred that to a reworked race), part five is deleted: no Greenwich rooms, no clock,
+no capture scene, no Mrs Hallam on stage. Reading the set-offs now has Holmes ask for the
+whole case so that he can wire Greenwich and Lestrade (ACCUSE). The only good ending is
+"By Wire": the R Division constables take Kitteridge behind Mrs Hallam's curtain at half
+past nine. Answers no longer gate on Mrs Hallam's clues.

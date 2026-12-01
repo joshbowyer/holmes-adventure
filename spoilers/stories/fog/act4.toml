@@ -527,8 +527,8 @@ text = '''I held the copying book up to the glass over the mantelpiece, leaf by 
 
 And the last, the freshest, dated yesterday: "...Mrs Hallam ... the Secretary will call upon you at your house in Croom's Hill this Tuesday evening, the 17th, at half past nine o'clock, to hear your difficulty, which you will mention to nobody before ... J. Kitteridge, Hon. Sec."
 
-Holmes snatched out his watch. "Half past eight, Watson," he said, very quietly. "He left the hall at eight, and he has a train to catch at London Bridge, and he will be in Greenwich before us whatever we do. But he will not knock until half past nine. We have an hour, and the fog. Think how we are to spend it, and quickly."'''
-effects = ["clue:setoffs", "setn:left:60", "checkpoint"]
+Holmes snatched out his watch. "Half past eight," he said. "He left the hall at eight, with his Bradshaw ticked for Greenwich, and in this fog we should never be there before him; but the wire will. Give me the whole of it now, Watson, so that I can put it into one telegram for the Greenwich police and another for Lestrade, and no man can mistake it. Quickly, and all of it." (When you are ready, ACCUSE.)'''
+effects = ["clue:setoffs"]
 
 # ---------------------------------------------------------------- people
 
@@ -539,7 +539,7 @@ follows_when = "clue:holmes_next3"
 silent = true
 
 [[characters.holmes.greeting]]
-when = ["clue:holmes_next3", "visited:gray_square", "!clue:setoffs"]
+when = ["clue:holmes_next3", "visited:gray_square"]
 text = '''"Two names left, Watson, and the night coming on," said Holmes. "Marrable has the list. The Claimant speaks tonight at St Andrew's Hall, and every friend he has will be there. And there is the old nurse in Bermondsey, whom nobody has asked anything. But think as you go, Watson: Lestrade says Sir Aubrey's man killed these people to be rid of their evidence. Find out what each of these deaths has really done to the evidence. Ask me about the evidence when you have."'''
 
 [[characters.holmes.topics.evidence]]
@@ -696,7 +696,6 @@ when = "at:secretary_room"
 text = '''Mr Kitteridge rose from his desk, and bowed, and stood between me and his letter-copying press, without seeming to. "Dr Watson. Is there news? I must go to the meeting at half past seven; Mr Haverell likes me on the platform. If there is anything I can do for Mr Holmes, sir, anything at all... only the Committee's correspondence I cannot show anyone. You'll understand."'''
 
 [[characters.kitteridge.topics.correspondence]]
-when = "!flag:saved"
 aliases = ["the committee's correspondence", "correspondence", "the letters", "letters", "the press", "letter book", "copying book"]
 text = '''"Private, sir. Our witnesses write to us in confidence; some of them are very simple people, and frightened. I could not betray that, sir. Not to anyone."'''
 
