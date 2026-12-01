@@ -637,6 +637,14 @@ when = ["clue:picture_back", "clue:needle_test|clue:sill|clue:wynn_notes|clue:ve
 text = '''"Precisely, Watson. It is a forgery, and a very fine one, painted by a master of his trade from a good likeness. The paint under the varnish is not twenty years old, let alone two hundred. So the question is not how a man got through a foot of iron and a constable last night. Nobody did. The question is when, since the 4th of June, the true picture went out of this house and this one came in; and where it has been since. Lupin's card was not a confession, Watson. It was an invitation. I have told Lydgate to withdraw lot 87 from the sale; we shall have all the afternoon and evening to answer it."'''
 effects = ["clue:holmes_forgery"]
 
+[[characters.holmes.topics.delorme]]
+aliases = ["delorme", "m delorme", "ganimard", "inspector ganimard", "the frenchman", "frenchman", "the policeman", "the sûreté", "surete"]
+when = "clue:ganimard"
+text = '''Holmes listened, and his eyebrows went up. "Ganimard? Of the Sûreté, incognito, in a dealer's coat? It may be so. The Sûreté is a law to itself. But a policeman of Paris is a thing that Paris can be asked about, Watson; the telegraph office in Piccadilly is open all night, and the Préfecture answers its wires."'''
+
+[[characters.holmes.topics.delorme]]
+text = '''"The Frenchman upstairs? Lestrade is sure of him. I am sure of nothing yet. Find out what he is."'''
+
 [[characters.holmes.topics.coins]]
 aliases = ["shillings", "shilling", "coins", "hint", "hints", "help", "advice"]
 text = '''"A shilling a time today, Watson. HINT, when you want me."'''
