@@ -196,6 +196,28 @@ def validate(data: dict) -> list[str]:
             effects.append((f"case.travel.places.{rid}.effects", p.get("effects")))
             gotos_from_travel.append(rid)
 
+    # Playfair wires: each must read as its text with its keyword
+    pf = case.get("playfair")
+    if pf:
+        from holmes.puzzles import playfair as pfmod
+        wires = pf.get("wires", {})
+        if not wires:
+            errs.append("case.playfair: no wires")
+        for wid, w in wires.items():
+            for k in ("deal", "label", "groups", "text", "key"):
+                if not w.get(k):
+                    errs.append(f"case.playfair: wire {wid!r} has no {k}")
+            for d in pfmod.deals(w):
+                if d not in clues:
+                    errs.append(f"case.playfair: wire {wid!r} is dealt by unknown clue {d!r}")
+            if w.get("clue") and w["clue"] not in clues:
+                errs.append(f"case.playfair: wire {wid!r} notes unknown clue {w['clue']!r}")
+            if "X" in pfmod.letters(w.get("text", "")):
+                errs.append(f"case.playfair: wire {wid!r} text has an X, which readings drop")
+            if w.get("groups") and w.get("key") and w.get("text"):
+                if pfmod.letters(w["groups"]) != pfmod.encipher(w["text"], w["key"]):
+                    errs.append(f"case.playfair: wire {wid!r} is not its text in its key")
+
     # final puzzle
     final = data.get("final")
     if not final and case.get("draft"):
@@ -489,6 +511,8 @@ def validate(data: dict) -> list[str]:
     clues_given = {it["clue"] for it in items.values() if "clue" in it}
     clues_given |= {ch["clue"] for ch in chars.values() if "clue" in ch}
     clues_given |= clue_from_decoding
+    clues_given |= {w["clue"] for w in (case.get("playfair") or {}).get("wires", {}).values()
+                    if w.get("clue")}
     gotos: list[str] = list(gotos_from_travel)
     kinds_used = {split_term(e)[1] for _, effs in effects for e in as_list(effs)}
     if "restore" in kinds_used and "checkpoint" not in kinds_used:

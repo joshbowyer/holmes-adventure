@@ -386,7 +386,7 @@ id = "cab9"
 when = ["clue:ruts", "clue:tyre", "clue:register_book", "clue:waybill9"]
 done = "open:cab9"
 texts = [
-  "\"A cab with a cracked tyre stood by those railings, Watson, and one cab's register ran miles its driver says he sat still for. Lestrade asked you which cab, and how you know.\"",
+  "\"A cab with a cracked tyre stood by those railings, Watson, and one cab's register ran miles its driver says he sat still for. Put it to Lestrade.\"",
   "\"In the yard, SHOW THE WAYBILL OF NO. 9 TO LESTRADE.\"",
 ]
 

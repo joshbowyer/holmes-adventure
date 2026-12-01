@@ -16,7 +16,7 @@ from holmes.engine.parser import DIRECTIONS, Command, build_verb_map, parse
 PRONOUNS = {"him", "her", "them", "he", "she"}
 from holmes.engine.state import GameState
 from holmes.engine.story import Story, as_list
-from holmes.puzzles import cipher, compartments, cylinder, morse, shadows
+from holmes.puzzles import cipher, compartments, cylinder, morse, playfair, shadows
 from holmes.puzzles.seating import has_seating, seat, show_plan, unseat
 from holmes.puzzles.timeline import arrange, has_timeline, show_board
 
@@ -42,7 +42,8 @@ UNTIMED = {"notebook", "hint", "help", "save", "quit", "inventory", "exits", "ac
            "seating", "seat", "unseat",
            "tapes", "tape", "decode", "attribute", "codebook",
            "cylinders", "play", "source", "plates", "date",
-           "problems", "problem", "keys", "train", "place", "unplace", "map"}
+           "problems", "problem", "keys", "train", "place", "unplace", "map",
+           "wires", "square"}
 
 CAB_WORDS = {"cab", "hansom", "growler", "four-wheeler", "a", "the", "to", "back", "by",
              "in", "please", "us", "me", "fly", "train", "rail", "railway"}
@@ -567,6 +568,7 @@ class Game:
             cylinder.note_item_cylinder(self, t["clue"])
             shadows.note_item_plate(self, t["clue"])
             cipher.note_item_problem(self, t["clue"])
+            playfair.note_item_wire(self, t["clue"])
         self.run_all(t.get("on_examine"), f"examine:{tid}")
 
     def do_take(self, cmd: Command) -> None:
@@ -1107,6 +1109,11 @@ class Game:
             text += ("\n| Carriage:       TRAIN shows who sat in which compartment;"
                      "\n|                 PLACE <name> IN <number> puts a passenger there,"
                      "\n|                 UNPLACE <name> takes one out")
+        if playfair.has_playfair(self):
+            text += ("\n| Cipher wires:   WIRES lists the cipher telegrams you have found;"
+                     "\n|                 WIRES <letter> shows one, split into pairs"
+                     "\n|                 SQUARE <keyword> draws the square a keyword makes"
+                     "\n|                 DECODE <letter> AS <words> tries a reading")
         if cipher.has_cipher(self):
             text += ("\n| Problems:       PROBLEMS lists the chess problems you have found;"
                      "\n|                 PROBLEM <letter> draws one; KEYS lays out your keys"
@@ -1128,10 +1135,26 @@ class Game:
             morse.show_tapes(self, self._rest(cmd))
 
     def do_decode(self, cmd: Command) -> None:
-        if cipher.has_cipher(self):
+        if playfair.has_playfair(self):
+            playfair.decode(self, self._rest(cmd))
+        elif cipher.has_cipher(self):
             cipher.decode(self, self._rest(cmd))
         elif not self._no_tapes():
             morse.decode(self, self._rest(cmd))
+
+    def _no_wires(self) -> bool:
+        if playfair.has_playfair(self):
+            return False
+        self.fail("There are no cipher telegrams to be read in this case.")
+        return True
+
+    def do_wires(self, cmd: Command) -> None:
+        if not self._no_wires():
+            playfair.show_wires(self, self._rest(cmd))
+
+    def do_square(self, cmd: Command) -> None:
+        if not self._no_wires():
+            playfair.show_square(self, self._rest(cmd))
 
     def _no_carriage(self) -> bool:
         if compartments.has_compartments(self):

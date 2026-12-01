@@ -1,0 +1,692 @@
+# ====================================================================================
+# PIMLICO: 31 CAMBRIDGE STREET; THE MORTUARY, HORSEFERRY ROAD
+# ====================================================================================
+
+[rooms.cambridge_st]
+name = "Cambridge Street, Pimlico"
+aliases = ["cambridge street", "pimlico", "street"]
+description = """
+A long, pale, respectable street of stucco houses with pillared porches and area railings, every one like the next. No. 31 had its blinds down. A constable paced the pavement before it with his hands behind his back. The steps went up to the door, and the area steps down to the kitchen.
+"""
+[rooms.cambridge_st.exits]
+in = { to = "gedney_hall", aliases = ["no 31", "31", "door", "house", "steps", "porch"] }
+up = { to = "gedney_hall", aliases = ["steps", "front steps"] }
+down = { to = "gedney_kitchen", aliases = ["area", "area steps", "kitchen", "basement"] }
+
+[rooms.gedney_hall]
+name = "The Hall, 31 Cambridge Street"
+aliases = ["hall", "no 31", "31 cambridge street"]
+description = """
+A narrow hall with a strip of drugget, a hat-stand, and a smell of furniture polish and boiled mutton. A stout woman in black stood at the foot of the stair with her hands wrapped in her apron. The stair went up to the lodgers' rooms; a little stair went down to the kitchen; the street door was behind me.
+"""
+[rooms.gedney_hall.exits]
+out = { to = "cambridge_st", aliases = ["street", "door", "street door"] }
+up = { to = "hendy_room", aliases = ["stair", "stairs", "hendy's rooms", "upstairs", "first floor"] }
+down = { to = "gedney_kitchen", aliases = ["kitchen", "little stair", "basement"] }
+
+[rooms.hendy_room]
+name = "Mr Hendy's Sitting-Room"
+aliases = ["sitting room", "sitting-room", "hendy's room", "hendy's rooms"]
+description = """
+A plain, clean bachelor's sitting-room on the first floor, its curtains half drawn. A writing table stood by the window, with a reading lamp and a high-backed chair, and there was a dark stain on the carpet between the chair and the hearth. Against the wall was a little bureau, and beside it a bookcase; over the mantel hung a looking-glass. A door led north into the bedroom; the stair went down to the hall and on up to the second floor.
+"""
+details = [ { when = "loc:mackinnon:hendy_room", text = "A tall, sandy man in a check suit was writing in a notebook at the mantel." } ]
+[rooms.hendy_room.exits]
+down = { to = "gedney_hall", aliases = ["stair", "stairs", "hall", "downstairs"] }
+north = { to = "hendy_bedroom", aliases = ["bedroom", "door"] }
+up = { to = "pock_room", aliases = ["second floor", "upstairs", "pocklington", "mr pocklington's room"] }
+
+[rooms.hendy_bedroom]
+name = "Mr Hendy's Bedroom"
+aliases = ["bedroom"]
+description = """
+A narrow bedroom, the bed unslept in: a wardrobe, a washstand with a jug and basin, and a row of boots. The sitting-room was to the south.
+"""
+[rooms.hendy_bedroom.exits]
+south = { to = "hendy_room", aliases = ["sitting room", "sitting-room", "out", "door"] }
+out = { to = "hendy_room", aliases = ["sitting room"] }
+
+[rooms.pock_room]
+name = "Mr Pocklington's Room"
+aliases = ["pocklington's room", "second floor"]
+description = """
+A second-floor room given over to music: a cottage piano with its candle-brackets, stacks of music on every chair, and a violin case on the bed. A small, bald, anxious man in a velvet jacket was trying to look as though he had not been listening at the door. The stair went down.
+"""
+[rooms.pock_room.exits]
+down = { to = "hendy_room", aliases = ["stair", "stairs", "downstairs", "first floor"] }
+out = { to = "hendy_room", aliases = ["stair"] }
+
+[rooms.gedney_kitchen]
+name = "The Kitchen, 31 Cambridge Street"
+aliases = ["kitchen", "basement"]
+description = """
+A warm basement kitchen with a range, a dresser of blue plates, and a deal table where two cups stood unwashed. A grating in the ceiling looked up to the street door's step, and the area door stood at the foot of the area steps. A thin, frightened girl in a print dress was scouring a saucepan as though her life hung on it. The little stair went up to the hall.
+"""
+[rooms.gedney_kitchen.exits]
+up = { to = "gedney_hall", aliases = ["little stair", "stair", "hall"] }
+out = { to = "cambridge_st", aliases = ["area", "area door", "area steps", "street"] }
+
+[rooms.horseferry]
+name = "Horseferry Road"
+aliases = ["horseferry road", "street"]
+description = """
+Horseferry Road, broad and dusty, with the gasworks' smell coming up from the river. Behind the police court a little low brick building with frosted windows stood back from the road: the mortuary. Its door was to the south.
+"""
+[rooms.horseferry.exits]
+south = { to = "mortuary", aliases = ["mortuary", "the mortuary", "door", "in", "brick building"] }
+in = { to = "mortuary", aliases = ["mortuary"] }
+
+[rooms.mortuary]
+name = "The Mortuary"
+aliases = ["mortuary"]
+description = """
+A cold, whitewashed room smelling of carbolic, with a slate table under a skylight, and on it a body under a sheet. A shelf by the door held a dead man's clothes, folded. A young doctor in a long linen coat was writing at a high desk. The door was to the north.
+"""
+[rooms.mortuary.exits]
+north = { to = "horseferry", aliases = ["horseferry road", "road", "out", "door"] }
+out = { to = "horseferry", aliases = ["road"] }
+
+# ---------------------------------------------------------------- items: the street
+
+[items.no31]
+name = "No. 31"
+aliases = ["31", "house", "blinds", "porch", "porches", "steps", "area railings", "railings", "stucco", "houses"]
+location = "cambridge_st"
+scenery = true
+description = "No. 31, like all its neighbours but for its drawn blinds: a pillared porch, steps up to the door, and area steps down behind the railings to the kitchen."
+
+# ---------------------------------------------------------------- items: the hall
+
+[items.gedney_hatstand]
+name = "hat-stand"
+aliases = ["hat stand", "drugget", "strip of drugget"]
+location = "gedney_hall"
+scenery = true
+description = "A hat-stand with a lodger's ulster on it, and a strip of drugget worn to the threads by the door."
+
+# ---------------------------------------------------------------- items: Hendy's sitting-room
+
+[items.writing_table]
+name = "writing table"
+aliases = ["table", "writing-table", "window", "curtains"]
+location = "hendy_room"
+scenery = true
+container = true
+surface = true
+description = "Hendy's writing table by the window, where he had been sitting. A high-backed chair stood pushed back from it."
+details = [
+  { when = "loc:letter_p1:writing_table", text = "On the blotting-book lay a sheet of letter paper, written close: the letter the Inspector called a confession." },
+  { when = "loc:pad:writing_table", text = "Beside it lay a writing pad of the same paper, the top sheet blank." },
+  { when = "loc:blotter:writing_table", text = "Under the letter was his blotting-book." },
+  { when = "loc:pencil:writing_table", text = "A soft pencil lay in the tray." },
+]
+
+[items.letter_p1]
+name = "Hendy's letter"
+aliases = ["letter", "letter paper", "confession", "the confession", "page one", "page 1", "hendy's letter"]
+location = "writing_table"
+withhold = true
+description = """
+One sheet of letter paper, written close in a small, neat hand, and numbered at the top in the middle, as a careful man numbers his pages: "1".
+
+"31 Cambridge Street, S.W. Saturday night.
+Sir, I must tell you about the Cape telegrams, and I had rather write it than say it. For some weeks I have known that they were being read, and their news sold in the City before we gave it out. I can no longer be silent. I have not slept for thinking of it, and of what it has cost, and of the men in the room whom it puts under suspicion. I have tried to find out how it is done, and I believe now that I have found it out, and it grieves me more than I can say that it should be"
+
+There it ended, at the foot of the sheet, in the middle of a sentence. There was no second sheet anywhere on the table.
+"""
+clue = "letter_p1"
+take_text = "\"Take it, Doctor,\" said MacKinnon. \"Mr Holmes will want to see it, I dare say. It's plain enough.\" I took the letter."
+
+[items.pad]
+name = "writing pad"
+aliases = ["pad", "top sheet", "blank sheet", "writing-pad"]
+location = "writing_table"
+withhold = true
+description = "A pad of the same letter paper as the letter, with its top sheet blank. But when I turned it to the window, there were faint furrows across it, the ghost of writing pressed through from a sheet written on top of it; too faint to read as it lay. If the light fell slantwise across it, or a soft pencil were rubbed lightly over it, they might come up."
+take_text = "I took the writing pad."
+
+[items.blotter]
+name = "blotting-book"
+aliases = ["blotter", "blotting book", "blotting paper", "blotting-paper"]
+location = "writing_table"
+withhold = true
+description = "A blotting-book, its top sheet much used. Among the scrawls and smudges, plainer than the rest, a little ruled block of letters had taken in reverse, five boxes by five, as letters do on a blotter. It would want a glass to read it the right way round."
+take_text = "I took the blotting-book."
+
+[items.pencil]
+name = "pencil"
+aliases = ["soft pencil", "tray", "pen tray"]
+location = "writing_table"
+description = "A soft black pencil, a B, well sharpened."
+take_text = "I took the pencil."
+
+[items.reading_lamp]
+name = "reading lamp"
+aliases = ["lamp", "oil lamp", "wick", "chimney", "reservoir"]
+location = "hendy_room"
+scenery = true
+description = "A brass reading lamp with a green shade. I took off the chimney. The reservoir was nearly full of oil, and the wick was not burnt down or charred at the edge, as a lamp's is that has burnt itself out: it had been turned right down, by hand, until the flame went out. A lamp does not put itself out with a pint of oil in it, and a dead man does not turn down a wick."
+clue = "lamp"
+
+[items.hendy_chair]
+name = "high-backed chair"
+aliases = ["chair", "stain", "dark stain", "carpet", "hearth"]
+location = "hendy_room"
+scenery = true
+container = true
+surface = true
+description = "The high-backed chair, pushed back from the table, and between it and the hearth a dark stain on the carpet where he had lain."
+details = [ { when = "loc:cachou:hendy_chair", text = "Under the edge of the fender, where a foot might have kicked it, lay a little mauve lozenge." } ]
+
+[items.cachou]
+name = "violet cachou"
+aliases = ["cachou", "lozenge", "mauve lozenge", "sweet"]
+location = "hendy_chair"
+withhold = true
+description = "A little mauve lozenge, smelling strongly of violets: a cachou, such as men suck to sweeten the breath after a cigar or a glass, half-sucked and trodden on. There was no tin of them in the room, nor in Hendy's pockets."
+clue = "cachou"
+take_text = "I took the cachou, in an envelope."
+
+[items.bureau]
+name = "bureau"
+aliases = ["little bureau", "drawer", "long drawer", "pigeon-holes", "pigeon holes", "cartridges"]
+location = "hendy_room"
+scenery = true
+description = "A little walnut bureau. The pigeon-holes held nothing but paid bills and letters from Miss Allardyce, tied with tape. The long drawer below, where by the marks in the dust a revolver had lain in its case, held a cardboard box of cartridges with one gone, and a quire of squared paper, ruled in fives, every sheet of it blank. If Hendy had done his evening work on that paper, the work was gone."
+clue = "bureau"
+
+[items.bookcase]
+name = "bookcase"
+aliases = ["books", "acrostics", "military ciphers", "manual"]
+location = "hendy_room"
+scenery = true
+description = "A bookcase of a puzzle-maker: bound volumes of the Saturday Review's acrostics, a Pocket Book of Double Acrostics, a Lewis Carroll or two, and, dog-eared at Playfair's chapter, the War Office's own little manual of Military Ciphers."
+
+[items.looking_glass]
+name = "looking-glass"
+aliases = ["looking glass", "glass", "mirror", "mantel", "mantelpiece"]
+location = "hendy_room"
+scenery = true
+description = "A square looking-glass in a gilt frame over the mantelpiece."
+
+# ---------------------------------------------------------------- items: the bedroom
+
+[items.wardrobe]
+name = "wardrobe"
+aliases = ["volunteer uniform", "uniform", "holster", "boots", "row of boots"]
+location = "hendy_bedroom"
+scenery = true
+description = "In the wardrobe, among his suits, hung the grey uniform of the London Rifle Volunteers, with its belt and an empty revolver holster. A row of boots, well blacked, stood below."
+
+[items.washstand]
+name = "washstand"
+aliases = ["jug", "basin", "bed"]
+location = "hendy_bedroom"
+scenery = true
+container = true
+surface = true
+description = "A washstand with a jug and basin, and the bed beside it, its covers turned down by the landlady on Saturday and never got into."
+details = [ { when = "loc:coin_bed:washstand", text = "A sixpence lay in the soap-dish." } ]
+
+[items.coin_bed]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "washstand"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+# ---------------------------------------------------------------- items: Pocklington's room
+
+[items.piano]
+name = "piano"
+aliases = ["cottage piano", "candle-brackets"]
+location = "pock_room"
+scenery = true
+description = "A cottage piano with brass candle-brackets, its lid open on a Czerny study: Mr Pocklington taught the pianoforte, and the violin too, to the young ladies of Belgravia."
+
+[items.music]
+name = "music"
+aliases = ["stacks of music", "chairs", "sheet music"]
+location = "pock_room"
+scenery = true
+description = "Stacks of music on every chair: exercises, songs, and the parts of a string quartet."
+
+[items.violin_case]
+name = "violin case"
+aliases = ["violin", "case", "bed"]
+location = "pock_room"
+scenery = true
+description = "A violin case lying open on the bed, the fiddle in it, as though he had been about to play and had thought better of it."
+
+# ---------------------------------------------------------------- items: the kitchen
+
+[items.kitchen_door]
+name = "back of the door"
+aliases = ["muffler", "red and blue muffler", "kitchen door", "door", "peg"]
+location = "gedney_kitchen"
+scenery = true
+description = "On a peg on the back of the kitchen door hung a long knitted muffler, red and blue, such as a young man wears. It was not the sort of thing Mrs Gedney or her girl would wear, and Hendy and Mr Pocklington, I fancied, did not come down to the kitchen to hang their mufflers up."
+clue = "muffler"
+
+[items.deal_table]
+name = "deal table"
+aliases = ["table", "cups", "two cups"]
+location = "gedney_kitchen"
+scenery = true
+description = "A scrubbed deal table with two cups on it, unwashed since yesterday."
+
+[items.range]
+name = "range"
+aliases = ["grating", "ceiling", "area door"]
+location = "gedney_kitchen"
+scenery = true
+description = "A black-leaded range, and over it a grating in the ceiling, looking up at the step of the street door, through which every word on the doorstep would come down plain."
+
+[items.dresser]
+name = "dresser"
+aliases = ["blue plates", "plates"]
+location = "gedney_kitchen"
+scenery = true
+container = true
+surface = true
+description = "A dresser of blue willow plates."
+details = [ { when = "loc:coin_kitchen:dresser", text = "On the bottom shelf, behind a jug, lay a sixpence." } ]
+
+[items.coin_kitchen]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "dresser"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+# ---------------------------------------------------------------- items: the mortuary
+
+[items.mortuary_desk]
+name = "high desk"
+aliases = ["desk", "skylight"]
+location = "mortuary"
+scenery = true
+description = "A high desk with the surgeon's book on it, under a skylight of frosted glass."
+
+[items.body]
+name = "body"
+aliases = ["sheet", "slate table", "hendy", "dead man", "wound", "wrist", "wrists", "hands", "bruises"]
+location = "mortuary"
+scenery = true
+description = "Noel Hendy: a thin, clever face, younger in death than his thirty-four years. The wound was in the right temple, a contact wound, scorched and blackened; I had seen enough of them in Afghanistan to know it, and to know that a man may make it himself. But when I turned back the sheet from his right arm, there were four small round bruises on the inside of the wrist, fresh, and one on the outside, such as a strong hand leaves when it grips hard. A man does not grip his own wrist to steady his own pistol."
+clue = "wrists"
+
+[items.clothes]
+name = "clothes"
+aliases = ["shelf", "dead man's clothes", "folded clothes", "coat", "jacket"]
+location = "mortuary"
+scenery = true
+container = true
+surface = true
+description = "Hendy's clothes, folded on the shelf: a dark jacket and waistcoat, a shirt, and his watch and keys."
+details = [ { when = "loc:pocketbook:clothes", text = "On top of them lay his pocketbook." } ]
+
+[items.pocketbook]
+name = "pocketbook"
+aliases = ["pocket-book", "pocket book", "notebook", "hendy's pocketbook"]
+location = "clothes"
+withhold = true
+description = """
+Hendy's pocketbook, the last pages in his small neat hand.
+
+"Thurs. and Fri. L.D., the A.B.C., Newgate St., 6:15."
+"MALLARD. Wed. 2nd, 11:58 p.m. Sun. 6th, 12:20 a.m. Thurs. 10th, 11:50 p.m. All handed in at the West Strand."
+"All on the evening's news. Never the day's."
+"Col. W., Monday, 10 a.m. Bring all."
+"""
+clue = "pocketbook"
+on_examine = [ { effects = ["set:heard_abc", "set:heard_ws"] } ]
+take_text = "\"Take it,\" said Dr Twentyman. \"The Inspector's done with it.\" I took the pocketbook."
+
+# ---------------------------------------------------------------- actions
+
+[[actions]]
+id = "read_blotter"
+verb = ["use", "examine", "hold"]
+target = "blotter"
+with = "looking_glass"
+text = """
+I held the blotting-book up to the looking-glass, and the little reversed block came the right way round. It was a square of five rows of five letters, ruled in pencil; but it had taken only in part, the top of it blotted over by other writing and the rest too faint. The two bottom rows were clear, and one letter at the end of the row above:
+
+|        ?  ?  ?  ?  ?
+|        ?  ?  ?  ?  ?
+|        ?  ?  ?  ?  M
+|        N  P  Q  R  S
+|        T  U  W  Y  Z
+
+Hendy had been building a Playfair square.
+"""
+effects = ["clue:blotter_square"]
+
+[[actions]]
+id = "read_blotter_rev"
+verb = ["use", "examine", "hold"]
+target = "looking_glass"
+with = "blotter"
+text = """
+I held the blotting-book up to the looking-glass, and the little reversed block came the right way round: a square of five rows of five, ruled in pencil, which had taken only in part. The two bottom rows were clear, and one letter at the end of the row above:
+
+|        ?  ?  ?  ?  ?
+|        ?  ?  ?  ?  ?
+|        ?  ?  ?  ?  M
+|        N  P  Q  R  S
+|        T  U  W  Y  Z
+
+Hendy had been building a Playfair square.
+"""
+effects = ["clue:blotter_square"]
+
+[[actions]]
+id = "pad_lamp"
+verb = ["use", "examine", "hold"]
+target = "pad"
+with = ["reading_lamp", "pencil"]
+text = """
+I drew the curtains, lit the lamp, and held the pad low and slantwise to it, and then, to make sure, rubbed the soft pencil very lightly across the sheet. The furrows came up pale in the grey: the ghost of the second page, the words that had pressed through. Much of it was too faint to read, but enough came:
+
+"2 ... by wires handed in at night at the West Strand office, in Playfair's cipher, to a registered address in the City, MALLARD ... Miss Dimmock of the Central Office has been good enough to copy them for me as they passed through ... always on the evening's news, never the day's ... the keyword I have very nearly got, from the end of the square ... one whom I have counted my friend ... I shall bring you all of it on Monday at ten, and I beg you to deal with him as gently as you can, for ..."
+
+Where the name should have been, the pencil had gone light, or the pen had: there was nothing but a smear. I had page two, or the bones of it; and whoever had taken page two from this table had left page one to speak for itself.
+"""
+effects = ["clue:pad_indent", "set:heard_ws", "set:heard_abc"]
+
+[[actions]]
+id = "pad_lamp_rev"
+verb = ["use", "rub", "hold"]
+target = ["reading_lamp", "pencil"]
+with = "pad"
+text = """
+I drew the curtains, lit the lamp, and held the pad low and slantwise to it, and rubbed the soft pencil very lightly across the sheet. The furrows came up pale in the grey: the ghost of the second page.
+
+"2 ... by wires handed in at night at the West Strand office, in Playfair's cipher, to a registered address in the City, MALLARD ... Miss Dimmock of the Central Office has been good enough to copy them for me as they passed through ... always on the evening's news, never the day's ... the keyword I have very nearly got, from the end of the square ... one whom I have counted my friend ... I shall bring you all of it on Monday at ten, and I beg you to deal with him as gently as you can, for ..."
+
+Where the name should have been, there was nothing but a smear.
+"""
+effects = ["clue:pad_indent", "set:heard_ws", "set:heard_abc"]
+
+[[actions]]
+id = "rub_pad"
+verb = ["rub"]
+target = "pad"
+text = """
+I rubbed the soft pencil very lightly across the sheet, and the furrows came up pale in the grey: the ghost of the second page.
+
+"2 ... by wires handed in at night at the West Strand office, in Playfair's cipher, to a registered address in the City, MALLARD ... Miss Dimmock of the Central Office has been good enough to copy them for me as they passed through ... always on the evening's news, never the day's ... the keyword I have very nearly got, from the end of the square ... one whom I have counted my friend ... I shall bring you all of it on Monday at ten, and I beg you to deal with him as gently as you can, for ..."
+
+Where the name should have been, there was nothing but a smear.
+"""
+effects = ["clue:pad_indent", "set:heard_ws", "set:heard_abc"]
+
+# ---------------------------------------------------------------- PC Blewitt
+
+[characters.blewitt]
+name = "PC Blewitt"
+aliases = ["blewitt", "pc blewitt", "constable", "policeman"]
+location = "cambridge_st"
+description = "PC Blewitt of B Division: large, slow, and red, with a moustache like a yard broom."
+presence = "PC Blewitt paced the pavement before No. 31."
+unknown_topic = '''"Couldn't say, sir," said Blewitt.'''
+unknown_show = '''Blewitt looked at it. "No, sir."'''
+
+[[characters.blewitt.greeting]]
+text = '''"Morning, sir. Blewitt, sir; this is my beat, nights, and I'm keeping the door for the Inspector. You'll want Saturday night, I dare say. I've told the Inspector, but he didn't think much of it, it being a suicide."'''
+
+[[characters.blewitt.topics.saturday]]
+aliases = ["saturday night", "saturday", "night", "my beat", "what he told the inspector", "the inspector"]
+text = '''He took out his notebook. "Quarter to twelve, sir, a gentleman came down the steps of a house about here, I couldn't say which, it being under the trees, and walked off quick towards Warwick Way and Victoria. Light grey overcoat; youngish, by his walk; I only saw his back. Then at ten to twelve, sir, a hansom pulls up at No. 31 here, and a stout gentleman in a fur-collared coat gets down and stands looking at the house, which was all dark, and goes up two steps and comes down again, and gets back in and drives off towards the river. I thought he'd got the wrong house. I took the cab's number, sir, from habit: 7144."'''
+effects = ["clue:blewitt"]
+
+# ---------------------------------------------------------------- Mrs Gedney
+
+[characters.gedney]
+name = "Mrs Gedney"
+aliases = ["gedney", "mrs gedney", "landlady", "stout woman", "woman in black"]
+location = "gedney_hall"
+description = "Mrs Gedney, the landlady: stout, red-eyed, and respectable to the bone, in black that she had put on, I thought, for her lodger."
+presence = "Mrs Gedney stood at the foot of the stair."
+unknown_topic = '''"I couldn't tell you, sir," said Mrs Gedney.'''
+unknown_show = '''Mrs Gedney looked at it and shook her head.'''
+
+[[characters.gedney.greeting]]
+text = '''"Oh, sir. You'll be from Mr Holmes; the Inspector said. Seven years he was with me, Mr Hendy, and never a cross word nor a late shilling. Ask me about him, sir, or about Saturday night, God forgive me for dozing through it."'''
+
+[[characters.gedney.topics.saturday]]
+aliases = ["saturday night", "saturday", "night", "sleeping through it", "the bang", "the shot"]
+text = '''"He came in at six, sir, and had his supper, and at nine a gentleman called, a newspaper gentleman, Mr Maclure, of the Morning Clarion, here's his card, and Mr Hendy had him up. They had words; I heard Mr Hendy shout, 'I'll not be bought, sir!' as plain as I hear you, and the gentleman came down very red and went off at twenty past nine. Then I sat in my back parlour with my mending, and I'm ashamed to say I nodded over it; I never heard the bell nor anything. At twenty to twelve by my clock a bang woke me, like a door slamming in the street, and I thought nothing of it, and went up the back stair to my bed. In the morning at eight I took up his hot water, and the room was all dark, the curtains drawn and the lamp out, and him on the carpet." She wiped her eyes. "His lamp always burnt till one or after, any night of the week. I never thought, sir. I never thought."'''
+effects = ["clue:gedney", "set:heard_clarion"]
+
+[[characters.gedney.topics.hendy]]
+aliases = ["mr hendy", "hendy", "him", "seven years", "noel hendy"]
+text = '''"A quiet, clever gentleman, sir, always at his puzzles, and these last weeks at them every night at that table, letters in squares, till all hours, and kept 'em locked in his bureau. Engaged to Miss Allardyce, of Porchester Terrace, Bayswater, a very nice young lady; though I fancy that was off, sir, for she sent back his letter on Friday unopened, and he sat with it in his hand an hour."'''
+effects = ["clue:gedney_hendy", "set:heard_winifred"]
+
+[[characters.gedney.topics.kezia]]
+aliases = ["kezia", "the girl", "your girl", "maid", "the maid"]
+text = '''"Kezia? My girl, sir. In bed by ten, she says, Saturday, and slept like the dead, same as I nearly did."'''
+
+# ---------------------------------------------------------------- Kezia
+
+[characters.kezia]
+name = "Kezia"
+aliases = ["kezia", "girl", "maid", "thin girl", "frightened girl"]
+location = "gedney_kitchen"
+description = "Kezia, Mrs Gedney's maid-of-all-work: seventeen, thin, freckled, red-handed, and frightened half out of her wits."
+presence = "Kezia, the maid, was scouring a saucepan at the sink."
+unknown_topic = '''"I don't know, sir," whispered Kezia.'''
+unknown_show = '''Kezia looked at it and shook her head.'''
+
+[[characters.kezia.greeting]]
+text = '''She bobbed, and dropped the saucepan. "Yes, sir? Oh, sir, is it about Saturday? I was in bed, sir, by ten."'''
+
+[[characters.kezia.topics.saturday]]
+aliases = ["saturday", "saturday night", "bed", "in bed by ten", "night"]
+when = "!clue:kezia"
+text = '''"In bed by ten, sir, and slept right through, sir, honest." She did not look at me.'''
+
+[[characters.kezia.topics.saturday]]
+aliases = ["saturday", "saturday night", "bed", "in bed by ten", "night"]
+when = "clue:kezia"
+text = '''"I've told you, sir. Joby was here till half past eleven, and he heard it all, not me; I was at the range."'''
+
+[[characters.kezia.topics.muffler]]
+aliases = ["muffler", "the muffler", "red and blue muffler", "the door", "peg", "two cups", "cups", "the cups"]
+when = "clue:muffler"
+text = '''She went scarlet, and then white, and sat down on the coal box and put her apron over her head. "It's Joby's, sir. Joby Cattermole, that's a messenger at the War Office, in Mr Hendy's own room. We're walking out, sir. He was here Saturday, from nine till half past eleven, in this kitchen, with missus in her parlour thinking I was abed, and he went out by the area. Oh, don't tell missus, sir; she'll turn me off without a character, and he'll lose his place."'''
+effects = ["clue:kezia"]
+
+# ---------------------------------------------------------------- Mr Pocklington
+
+[characters.pocklington]
+name = "Mr Pocklington"
+aliases = ["pocklington", "mr pocklington", "ivo pocklington", "bald man", "music teacher", "small man"]
+location = "pock_room"
+description = "Mr Ivo Pocklington, teacher of the pianoforte and violin: small, bald, damp-handed, and greatly upset."
+presence = "Mr Pocklington stood by his piano."
+unknown_topic = '''"I really couldn't say," said Mr Pocklington.'''
+unknown_show = '''Mr Pocklington peered at it. "I'm afraid not."'''
+
+[[characters.pocklington.greeting]]
+text = '''"Dr Watson? Pocklington; I have the second floor. Dreadful, dreadful. I was out on Saturday, at St James's Hall, at the Richter concert, and I have been thinking ever since that if I had come home sooner... Ask me about Saturday, by all means, or about Hendy. We often talked on the stair."'''
+
+[[characters.pocklington.topics.saturday]]
+aliases = ["saturday", "saturday night", "the concert", "home sooner", "when he came home"]
+text = '''"I came in at five minutes to twelve, by the church clock, with my latchkey; the house was dark and quiet. I passed his door on my way up, and there was no light under it, and I remember thinking, how odd: Hendy always read till one. For seven years I've seen his light under that door whenever I came in, whatever the hour. I thought he must be ill, and nearly knocked. I wish to God I had."'''
+effects = ["clue:pocklington"]
+
+[[characters.pocklington.topics.hendy]]
+aliases = ["hendy", "mr hendy", "noel hendy", "the stair", "talked on the stair"]
+text = '''"The kindest man. He worried about everybody's troubles but his own. Only last week he was troubled about a friend of his at the office: a clever fellow, he said, in money trouble, and he was afraid of what a man in that case might be tempted to do. I said, 'You can't save a man from himself, Hendy.' And he said, 'No; but I can try to save something else.' I didn't understand him."'''
+effects = ["clue:pocklington_hendy"]
+
+# ---------------------------------------------------------------- Inspector MacKinnon
+
+[characters.mackinnon]
+name = "Inspector MacKinnon"
+aliases = ["mackinnon", "inspector mackinnon", "inspector", "sandy man", "tall man"]
+location = "hendy_room"
+confidant = true
+description = "Inspector MacKinnon of Scotland Yard: tall, sandy, young for his rank, and quick, with a Highland voice and a very good opinion of his own judgment, not wholly undeserved."
+presence = [ { when = "loc:mackinnon:hendy_room", text = "Inspector MacKinnon stood writing at the mantel." }, { when = "loc:mackinnon:fawsley_room", text = "Inspector MacKinnon stood at the window with his hands in his pockets." } ]
+unknown_topic = '''"I've nothing on that, Doctor," said MacKinnon.'''
+unknown_show = '''MacKinnon looked at it. "And what does Mr Holmes make of that?"'''
+
+[[characters.mackinnon.greeting]]
+when = "!flag:search_ok"
+text = '''"Dr Watson. Mr Holmes sends you to see me make a fool of myself, I suppose. You'll be disappointed. Ask me about the case; it's a sad one but a plain one. Or about the letter, or the revolver."'''
+
+[[characters.mackinnon.greeting]]
+when = "flag:search_ok"
+text = '''"Well, Doctor, you've turned my suicide upside down, and I'm obliged to you, I suppose. Here's the room, and nothing touched. Look your fill."'''
+
+[[characters.mackinnon.topics.case]]
+aliases = ["the case", "case", "a plain one", "suicide"]
+text = '''"Mrs Gedney heard the shot at twenty to twelve on Saturday night and took it for a door slamming. She found him at eight, on the carpet, with his own revolver in his right hand and one chamber fired. The door was shut but not locked, the window fastened. On the table, a letter in his own hand to his chief, owning that the Cape telegrams have been read. He'd been found out, or thought he would be, and he took the coward's way, poor devil. I've seen it before, Doctor."'''
+effects = ["clue:mackinnon_case"]
+
+[[characters.mackinnon.topics.letter]]
+aliases = ["the letter", "letter", "the confession", "confession"]
+text = '''"On the table. Read it, and take it to Mr Holmes if you like. It's in his hand; his Colonel swears to that, and so do his love-letters in the bureau."'''
+
+[[characters.mackinnon.topics.revolver]]
+aliases = ["the revolver", "revolver", "the pistol", "pistol", "webley", "gun"]
+text = '''"His own: a Webley, from his Volunteer days. Kept in its case in the long drawer of the bureau, the landlady says, with the cartridges. I have it at the Yard. Fired close against his temple; you'll see the scorching at the mortuary."'''
+effects = ["clue:revolver"]
+
+[[characters.mackinnon.topics.fawsley]]
+aliases = ["fawsley", "mr fawsley", "cyprian fawsley", "his rooms", "search", "torrington square", "fawsley's rooms", "the wires", "mallard", "murder"]
+when = ["clue:read_e", "clue:nunn_book", "clue:varden|clue:abell_sender|clue:hosegood|clue:joby_truth", "!flag:search_ok"]
+text = '''I gave it him from the beginning, all of it, as I had it: the wires to MALLARD, read in Playfair's cipher; the leak that went on on Sunday night with Hendy a day dead; the book in the War Office hall, and who was in the building on the nights that mattered; and the rest. MacKinnon heard me out without a word, and when I had done he shut his notebook. "I'll want a warrant to search, and I'll have it in the hour," said he. "Torrington Square, you say. Come along, Doctor."'''
+effects = ["set:search_ok", "move:mackinnon:fawsley_room", "clue:mackinnon_turned"]
+
+[[characters.mackinnon.topics.fawsley]]
+when = "flag:search_ok"
+text = '''"I've his room open in Torrington Square, Doctor. Come and look."'''
+
+[[characters.mackinnon.topics.fawsley]]
+text = '''"Murder? On what, Doctor? I'll want more than a guess before I turn over a clerk's lodgings."'''
+
+[[characters.mackinnon.shows.pad]]
+when = ["clue:read_e", "clue:nunn_book", "clue:varden|clue:abell_sender|clue:hosegood|clue:joby_truth", "!flag:search_ok"]
+text = '''I gave it him from the beginning, all of it, as I had it: the wires to MALLARD, read in Playfair's cipher; the leak that went on on Sunday night with Hendy a day dead; the book in the War Office hall, and who was in the building on the nights that mattered; and the rest. MacKinnon heard me out without a word, and when I had done he shut his notebook. "I'll want a warrant to search, and I'll have it in the hour," said he. "Torrington Square, you say. Come along, Doctor."'''
+effects = ["set:search_ok", "move:mackinnon:fawsley_room", "clue:mackinnon_turned"]
+
+[[characters.mackinnon.shows.pad]]
+text = '''MacKinnon held the pad to the light and frowned at the furrows. "A second page. Aye, I see it. It doesn't say who, Doctor."'''
+
+# ---------------------------------------------------------------- Dr Twentyman
+
+[characters.twentyman]
+name = "Dr Twentyman"
+aliases = ["twentyman", "dr twentyman", "doctor", "young doctor", "police surgeon", "surgeon"]
+location = "mortuary"
+description = "Dr Twentyman, the divisional police surgeon: young, tired, and civil, with ink on his cuff."
+presence = "Dr Twentyman was writing at the high desk."
+unknown_topic = '''"I really couldn't say," said Twentyman.'''
+unknown_show = '''Twentyman looked at it. "Not my department, I'm afraid."'''
+
+[[characters.twentyman.greeting]]
+text = '''"Dr Watson? Twentyman, police surgeon. He's there; look as you please. Ask me about the wound, if you like, or the time of death. His things are on the shelf."'''
+
+[[characters.twentyman.topics.wound]]
+aliases = ["the wound", "wound", "suicide", "contact wound", "temple"]
+text = '''"A contact wound in the right temple: the muzzle pressed to the skin, the scorching and the blackening all about it. As plain a suicide as I've seen, Watson; it's the commonest place in the world for a right-handed man."'''
+effects = ["clue:twentyman"]
+
+[[characters.twentyman.topics.time]]
+aliases = ["the time of death", "time of death", "time", "when he died"]
+text = '''"Between eleven and one, by the stiffness, when I saw him at nine yesterday. The landlady's bang at twenty to twelve will do very well."'''
+
+[[characters.twentyman.topics.bruises]]
+aliases = ["the bruises", "bruises", "the wrist", "wrist", "his wrist", "grip"]
+when = "clue:wrists"
+text = '''He came and looked, and was silent, and went red. "I saw them," he said. "I put them down to the fall, or his own left hand clutching in the spasm. They're not, are they? That's a hand's grip, from in front, and a strong one." He wrote something in his book. "I'll say so at the inquest, Watson."'''
+effects = ["clue:twentyman_bruises"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.letter_p1]
+part = "pimlico"
+text = "Hendy's 'confession' is page 1 of a letter to his chief, numbered '1' at the top: the telegrams have been read and sold, he can no longer be silent, he has found out how, and 'it grieves me more than I can say that it should be' (the sheet ends). There is no page 2."
+
+[clues.pad_indent]
+part = "pimlico"
+text = "The ghost of page 2 on the pad: the news went by wires handed in at night at the West Strand office, in Playfair's cipher, to MALLARD, a registered address in the City; Miss Dimmock of the Central Office copied them for Hendy; always the evening's news, never the day's; Hendy had nearly got the keyword 'from the end of the square'; the sender is 'one whom I have counted my friend'; he would bring it all on Monday at ten. The name is a smear."
+
+[clues.blotter_square]
+part = "pimlico"
+text = "Hendy's blotter, read in the glass: his Playfair square, bottom rows clear: (row 3) ? ? ? ? M; (row 4) N P Q R S; (row 5) T U W Y Z."
+
+[clues.lamp]
+part = "pimlico"
+text = "Hendy's lamp was not burnt out: nearly full of oil, the wick turned right down by hand. Someone put it out after he died."
+
+[clues.cachou]
+part = "pimlico"
+text = "A half-sucked violet cachou, trodden, by the fender in Hendy's room. Hendy had no cachous."
+
+[clues.bureau]
+part = "pimlico"
+text = "Hendy's bureau drawer: the revolver's place empty, a box of cartridges with one gone, and a quire of squared paper ruled in fives, all blank. Whatever he worked on at night is gone."
+
+[clues.wrists]
+part = "pimlico"
+text = "Four small round bruises inside Hendy's right wrist and one outside, fresh: a strong hand gripped it. A man does not grip his own wrist to hold his own pistol."
+
+[clues.pocketbook]
+part = "pimlico"
+text = "Hendy's pocketbook: 'Thurs. and Fri. L.D., the A.B.C., Newgate St., 6:15.' 'MALLARD. Wed. 2nd, 11:58 p.m. Sun. 6th, 12:20 a.m. Thurs. 10th, 11:50 p.m. All handed in at the West Strand.' 'All on the evening's news. Never the day's.' 'Col. W., Monday, 10 a.m. Bring all.'"
+
+[clues.blewitt]
+part = "pimlico"
+text = "PC Blewitt: at 11:45 on Saturday a youngish man in a light grey overcoat came down some steps near No. 31 and walked off fast towards Victoria. At 11:50 a stout man in a fur-collared coat got down from hansom 7144 at No. 31, looked at the dark house, went up two steps, came down, and drove off."
+
+[clues.gedney]
+part = "pimlico"
+text = "Mrs Gedney: Mr Maclure of the Morning Clarion called on Hendy at nine on Saturday; Hendy shouted 'I'll not be bought, sir!'; Maclure left at 9:20. She dozed over her mending, heard no bell, and was woken by a bang at 11:40 by her clock. At eight she found the room dark, curtains drawn, lamp out, though Hendy's lamp always burnt till one."
+
+[clues.gedney_hendy]
+part = "pimlico"
+text = "Mrs Gedney: these last weeks Hendy worked every night at letters in squares, and locked them in his bureau. Miss Allardyce of Porchester Terrace sent back his letter unopened on Friday."
+
+[clues.muffler]
+part = "pimlico"
+text = "A young man's red-and-blue knitted muffler on the back of Mrs Gedney's kitchen door, and two cups unwashed on the table. Through the grating over the range, every word on the front doorstep comes down plain."
+
+[clues.kezia]
+part = "pimlico"
+text = "Kezia: the muffler is Joby Cattermole's, the War Office messenger; he was in the kitchen with her from nine till 11:30 on Saturday, unknown to Mrs Gedney, and left by the area."
+
+[clues.pocklington]
+part = "pimlico"
+text = "Mr Pocklington came in at 11:55 on Saturday and saw no light under Hendy's door, though Hendy always read till one."
+
+[clues.pocklington_hendy]
+part = "pimlico"
+text = "Mr Pocklington: last week Hendy was troubled about a friend at the office, 'a clever fellow, in money trouble', and what he might be tempted to do."
+
+[clues.mackinnon_case]
+part = "pimlico"
+text = "MacKinnon: Hendy found with his own revolver in his right hand, one chamber fired; door shut but not locked, window fastened; the shot at 11:40; the letter in his hand. Suicide."
+
+[clues.revolver]
+part = "pimlico"
+text = "The revolver was Hendy's own Webley, from the Volunteers, kept in its case in the bureau drawer."
+
+[clues.twentyman]
+part = "pimlico"
+text = "Dr Twentyman: a contact wound in the right temple; death between eleven and one."
+
+[clues.twentyman_bruises]
+part = "pimlico"
+text = "Dr Twentyman owns the wrist bruises are a strong hand's grip from in front, and will say so at the inquest."
+
+[clues.mackinnon_turned]
+part = "pimlico"
+text = "Inspector MacKinnon, given the whole of it, has taken a warrant to search Fawsley's rooms in Torrington Square."

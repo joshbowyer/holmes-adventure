@@ -1,0 +1,246 @@
+# ====================================================================================
+# BAKER STREET, PALL MALL, THE DIOGENES CLUB
+# ====================================================================================
+
+[rooms.bs_room]
+name = "Our Sitting-Room, Baker Street"
+aliases = ["sitting room", "sitting-room", "our rooms", "221b"]
+description = """
+Our old sitting-room in the morning sun, with the breakfast table pushed aside to make room for Holmes's foolscap, and Holmes himself in his chair by the window, in yesterday's clothes, his knees drawn up and his pipe going. On the breakfast table, among the cups, lay Mycroft's papers. The stair went down to the street.
+"""
+[rooms.bs_room.exits]
+down = { to = "bs_street", aliases = ["stairs", "stair", "street", "out", "baker street"] }
+out = { to = "bs_street", aliases = ["street"] }
+
+[rooms.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "street"]
+description = """
+Baker Street in the May sunshine, all hansoms and errand boys and the smell of the water-carts on the warm road. A cab could be had at the kerb for any part of London. Our door was behind me.
+"""
+[rooms.bs_street.exits]
+in = { to = "bs_room", aliases = ["door", "221b", "our rooms", "home", "up"] }
+up = { to = "bs_room", aliases = ["stairs", "stair"] }
+
+[rooms.pall_mall]
+name = "Pall Mall"
+aliases = ["pall mall", "street"]
+description = """
+Pall Mall, with the clubs on either hand like so many grey stone sentries. On the south side the War Office sprawled behind its long, grimy front, a rambling old palace of a place grown far too small for the war, with messengers running in and out of its door. Across the way the Diogenes Club kept its blinds half drawn against the world. Cabs went by in a stream.
+"""
+[rooms.pall_mall.exits]
+south = { to = "wo_hall", aliases = ["war office", "the war office", "door", "cumberland house"] }
+north = { to = "diogenes", aliases = ["diogenes", "diogenes club", "the diogenes club", "club"] }
+
+[rooms.diogenes]
+name = "The Strangers' Room, the Diogenes Club"
+aliases = ["strangers' room", "strangers room", "diogenes club", "diogenes"]
+description = """
+The Strangers' Room of the Diogenes Club, the one room in that silent house where a man may speak: a small, comfortable, dusty room with a bow window on Pall Mall and two deep leather chairs. Mycroft Holmes filled one of them. The door gave on Pall Mall.
+"""
+[rooms.diogenes.exits]
+south = { to = "pall_mall", aliases = ["pall mall", "street", "out", "door"] }
+out = { to = "pall_mall", aliases = ["pall mall", "street"] }
+
+# ---------------------------------------------------------------- items
+
+[items.breakfast_table]
+name = "breakfast table"
+aliases = ["table", "cups", "foolscap", "papers", "mycroft's papers"]
+location = "bs_room"
+scenery = true
+container = true
+surface = true
+description = "The breakfast table, the cups pushed together at one end and the rest given over to Holmes's foolscap and the papers Mycroft had left with him."
+details = [
+  { when = "loc:kaffir_list:breakfast_table", text = "Uppermost lay a list of figures in a clerk's hand, headed KAFFIR MARKET." },
+  { when = "loc:coin_bs:breakfast_table", text = "A sixpence had rolled under the edge of the toast-rack." },
+]
+
+[items.kaffir_list]
+name = "Kaffir list"
+aliases = ["kaffir market", "list", "list of figures", "figures", "market list"]
+location = "breakfast_table"
+description = """
+A list in a Treasury clerk's hand, made up for Mycroft from the Stock Exchange's own records: on what morning the Kaffir market (the shares of the South African mines and land companies) rose, and when the War Office posted the news that should have sent it up.
+
+| Market rose                  | Buying began        | War Office posted the news
+| Thursday 3 May               | at the opening, 10  | 3 May, noon: Lord Roberts marches
+| Monday 7 May                 | at the opening, 10  | 7 May, noon: the Vet River crossed
+| Friday 11 May                | at the opening, 10  | 11 May, noon: Kroonstad by Saturday
+
+Underneath, in Mycroft's small precise hand: "Somebody buys at ten o'clock on what we tell the world at noon. The same buyer each time, they say in the Kaffir Circus. Who tells him?"
+"""
+clue = "kaffir_list"
+take_text = "I took the Kaffir list."
+
+[items.coin_bs]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "breakfast_table"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.bs_window]
+name = "window"
+aliases = ["chair", "pipe", "holmes's chair"]
+location = "bs_room"
+scenery = true
+description = "Holmes's chair by the window, and Holmes in it, his pipe going and his eyes half shut."
+
+[items.kerb]
+name = "kerb"
+aliases = ["hansoms", "cab", "cabs", "errand boys", "water-carts", "road"]
+location = "bs_street"
+scenery = true
+description = "The kerb, with a hansom always at it for the lifting of a finger."
+
+[items.wo_front]
+name = "War Office"
+aliases = ["front", "long grimy front", "palace", "messengers", "door", "the war office"]
+location = "pall_mall"
+scenery = true
+description = "The War Office: three or four old houses run together behind a stucco front gone the colour of a London pigeon, with its door on Pall Mall and messengers in and out of it as fast as bees."
+
+[items.clubs]
+name = "clubs"
+aliases = ["diogenes club", "blinds", "grey stone", "the clubs", "stream", "cabs"]
+location = "pall_mall"
+scenery = true
+description = "The great clubs of Pall Mall, grey and grand; and among them, smaller and blinder than any, the Diogenes."
+
+[items.strangers_chairs]
+name = "leather chairs"
+aliases = ["chairs", "chair", "bow window", "window", "leather chair"]
+location = "diogenes"
+scenery = true
+description = "Two deep leather chairs, one of them entirely full of Mycroft Holmes, and a bow window on Pall Mall."
+
+# ---------------------------------------------------------------- Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes", "sherlock"]
+location = "bs_room"
+confidant = true
+description = "Sherlock Holmes, in yesterday's clothes, unshaven, with the bright eyes of a man who has not slept and has not missed it."
+presence = "Holmes sat in his chair by the window, smoking."
+unknown_topic = '''"I have no data on that, Watson," said Holmes. "Go and get some."'''
+unknown_show = '''Holmes glanced at it. "Interesting, Watson; but tell me what you make of it, and where it came from, and then show it to the people it concerns."'''
+
+[[characters.holmes.greeting]]
+text = '''"Ah, Watson. Mycroft has given us a pretty problem, and I have been all night over the half of it that can be done in an armchair. The other half is yours. Ask me about the case, if you want it set out; or about Playfair's cipher, which is what the War Office uses and what you will want before the day is out; or about the Kaffir market, which is where this began; or about sixpences, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "hendy", "noel hendy", "mr hendy"]
+text = '''"Noel Hendy, thirty-four, senior of the three cipher clerks at the War Office, was found at eight yesterday morning in his sitting-room at 31 Cambridge Street, Pimlico, shot through the right temple, with his own revolver in his hand and a letter to his chief on the table which, says the Inspector, is a confession. MacKinnon has the case; he is in Pimlico still, packing it up. The body is at the mortuary in Horseferry Road. His colleagues, Mr Fawsley and Mr Orrell, and his chief, Colonel Wyvill, are at the War Office in Pall Mall, and Mycroft is at the Diogenes across the street. Find out first, Watson, whether he shot himself. Everything turns on it."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.playfair]]
+aliases = ["playfair's cipher", "playfair", "playfair cipher", "the cipher", "cipher", "ciphers", "squares", "square", "keyword"]
+text = '''He drew a square of twenty-five little boxes on the back of an envelope. "Playfair's, Watson: Wheatstone invented it and Lord Playfair made it fashionable, and our army has used it in the field these many years, for it needs nothing but a pencil. You choose a keyword, and write its letters into the square, each once, row by row; then the rest of the alphabet after them, in order, I and J sharing a box. You cut your message into pairs of letters, putting an X between a doubled letter and at the end, and you change each pair by the square: two letters in one row become the letters to the right of them; two in one column become the letters below them; two at the corners of a box become the letters at its other corners, each keeping to its own row. To read it, the same backwards. The War Office changes its keyword every week. A private man who wires in it, and plenty of merchants do, need never change his at all." He tossed the envelope aside. "SQUARE, with a word after it, will draw you any square you like, and save you the drudgery."'''
+effects = ["clue:holmes_playfair"]
+
+[[characters.holmes.topics.market]]
+aliases = ["the kaffir market", "kaffir market", "kaffirs", "the market", "market", "throgmorton street", "the kaffir circus", "kaffir circus"]
+text = '''"The shares of the South African mines, Watson, which the City calls Kaffirs and buys in the street outside the Stock Exchange, in a mob called the Kaffir Circus. Every inch Lord Roberts goes towards Pretoria puts a shilling on them. Look at the list on the table: three times this month somebody has bought at ten in the morning on news the War Office gave out at noon. Somebody in Throgmorton Street knows. And somebody in Pall Mall tells him."'''
+effects = ["clue:holmes_market"]
+
+[[characters.holmes.topics.coins]]
+aliases = ["sixpences", "sixpence", "coins", "coin", "hint", "hints", "help", "advice", "my opinion", "your opinion"]
+text = '''"Sixpence a time, Watson. HINT, when you want me."'''
+
+# ---------------------------------------------------------------- Mycroft
+
+[characters.mycroft]
+name = "Mycroft Holmes"
+aliases = ["mycroft", "mycroft holmes", "mr holmes", "fat man", "big man"]
+location = "diogenes"
+confidant = true
+description = "Mycroft Holmes, larger than ever, with his brother's grey eyes looking out of a heavy face, and the air of a man who would rather not have had to cross the road."
+presence = "Mycroft Holmes sat in a leather chair by the bow window, his hands folded on his waistcoat."
+unknown_topic = '''"I know nothing about that, Doctor," said Mycroft, "and I seldom say so."'''
+unknown_show = '''Mycroft looked at it without moving his head. "Sherlock will make more of that than I should."'''
+
+[[characters.mycroft.greeting]]
+text = '''"Dr Watson. Sherlock sent you, I suppose, since he will not come himself. Sit down. Ask me about the leak, which is what the Secretary of State lies awake over; or about Hendy, or the cipher room and the men in it; or about authority, if you need doors opened. I can open most doors in Whitehall."'''
+
+[[characters.mycroft.topics.leak]]
+aliases = ["the leak", "leak", "the case", "case", "the telegrams", "telegrams", "cape telegrams", "the cape telegrams"]
+text = '''"Lord Roberts's telegrams come up the cable from the Cape to the Eastern Telegraph Company, and from them, in cipher, to the War Office, where the cipher room reads them and enters them in the Colonel's book. The keyword is changed every Monday, and nobody outside that room has it; so nobody has been reading our cipher, Doctor. Somebody has been reading our book. Since the end of April the City has had each piece of good news two hours before the newspapers, and the Secretary of State wishes to know who sells it. Hendy's letter tells him. I should like to be quite sure it tells him the truth."'''
+effects = ["clue:mycroft_leak"]
+
+[[characters.mycroft.topics.hendy]]
+aliases = ["hendy", "noel hendy", "mr hendy", "the dead man", "his file"]
+text = '''"His file is very dull, which in a cipher clerk is a recommendation. Thirty-four; nine years in the room; senior these three; sober; solved the acrostic in the Saturday Review every week and sent it in under a false name. Engaged to a Miss Allardyce, of Porchester Terrace, Bayswater. Not a penny of debt that anyone can find. A man who confesses to selling his country's secrets for money, Doctor, generally has some use for the money."'''
+effects = ["clue:hendy_file", "set:heard_winifred"]
+
+[[characters.mycroft.topics.room]]
+aliases = ["the cipher room", "cipher room", "the men in it", "men", "colleagues", "fawsley", "mr fawsley", "orrell", "mr orrell", "colonel wyvill", "wyvill", "the colonel"]
+text = '''"Colonel Wyvill has the room: an old Engineer officer, honest, very proud of it, and very anxious that it should be Hendy. Under him, besides Hendy, two clerks. Cyprian Fawsley: clever, quick, popular; something of a sporting man, I am told. Basil Orrell: slower, older, a little too fond of his glass, but never at his work that anyone has seen. And a messenger, Cattermole, who carries the papers. Two of them by day, one in the evening, turn and turn about; the rota is on their wall."'''
+effects = ["clue:mycroft_room"]
+
+[[characters.mycroft.topics.authority]]
+aliases = ["authority", "doors", "doors opened", "a letter", "letter", "my letter", "your letter", "st martin's le grand", "the post office", "post office"]
+when = "!has:mycroft_letter"
+text = '''He drew a sheet of the club's paper towards him and wrote half a dozen lines on it without hurrying, signed it, blotted it, and held it out. "There. Any servant of the Crown who reads that will help you, or explain himself to me. The Post Office is a servant of the Crown, Doctor, whatever it thinks."'''
+effects = ["give:mycroft_letter", "clue:mycroft_letter"]
+
+[[characters.mycroft.topics.authority]]
+when = "has:mycroft_letter"
+text = '''"You have my letter, Doctor. Show it where it is needed."'''
+
+[[characters.mycroft.topics.mallard]]
+aliases = ["mallard", "mallard london", "the registered address", "registered address", "telegraphic address", "the address"]
+when = "clue:pad_indent|clue:pocketbook|clue:copies_cto|clue:forms_ws|clue:bellamy_market"
+text = '''"MALLARD? A registered telegraphic address." He rang, and a servant came, and went, and came again in five minutes with a slip of paper. "The Post Office keeps a register of them. MALLARD LONDON is Mr Edgar Mallalieu, of Throgmorton Street, dealer in South African shares." He laid the slip down. "The buyer of the Kaffir Circus, I should think. Well, well."'''
+effects = ["clue:mallard_traced"]
+
+[[characters.mycroft.topics.mallard]]
+text = '''"A bird, Doctor, so far as I know."'''
+
+[items.mycroft_letter]
+name = "Mycroft's letter"
+aliases = ["letter", "mycroft's letter", "authority", "sheet", "club paper"]
+location = "nowhere"
+description = "Half a dozen lines on the Diogenes Club's paper, in Mycroft's small precise hand: Dr Watson acts for the Secretary of State in a matter of the public service, and every officer of the Crown, the Post Office included, is desired to give him every assistance. It is signed, simply, M. Holmes."
+take_text = "I took Mycroft's letter."
+
+# ---------------------------------------------------------------- clues
+
+[clues.kaffir_list]
+part = "baker"
+text = "Mycroft's Kaffir list: the market rose at the opening, ten o'clock, on Thursday 3 May, Monday 7 May, and Friday 11 May, each time ahead of the War Office's noon news (Roberts marches; the Vet River crossed; Kroonstad by Saturday). The same buyer each time, they say in the Kaffir Circus."
+
+[clues.holmes_case]
+part = "baker"
+text = "Holmes: Noel Hendy, senior cipher clerk, found shot in his rooms at 31 Cambridge Street, Pimlico, on Sunday morning, revolver in hand, with a 'confession' on the table. Inspector MacKinnon in Pimlico; the body at the Horseferry Road mortuary; Fawsley, Orrell, and Colonel Wyvill at the War Office."
+
+[clues.holmes_playfair]
+part = "baker"
+text = "Playfair's cipher: the keyword's letters go into a five-by-five square, each once, then the rest of the alphabet in order (I and J together). Pairs of letters: same row, take the letters to the right (to read: to the left); same column, below (to read: above); otherwise the other corners of their box. An X between doubled letters and at the end. SQUARE <word> draws a square."
+
+[clues.holmes_market]
+part = "baker"
+text = "Holmes: someone in Throgmorton Street buys Kaffirs at ten on the news the War Office gives out at noon; someone in Pall Mall tells him."
+
+[clues.mycroft_leak]
+part = "baker"
+text = "Mycroft: the War Office keyword changes every Monday and nobody outside the cipher room has it. Nobody has been reading the cipher; somebody has been reading the Colonel's book of deciphered telegrams."
+
+[clues.hendy_file]
+part = "baker"
+text = "Mycroft: Hendy was sober, a solver of acrostics, engaged to Miss Allardyce of Porchester Terrace, Bayswater, and had no debts that anyone can find."
+
+[clues.mycroft_room]
+part = "baker"
+text = "Mycroft: Colonel Wyvill keeps the cipher room; besides Hendy, two clerks: Cyprian Fawsley, clever and a sporting man; Basil Orrell, older and fond of his glass. Cattermole is the messenger. Two clerks by day and one in the evening, by a rota on the wall."
+
+[clues.mycroft_letter]
+part = "baker"
+text = "Mycroft gave me a letter of authority: every officer of the Crown, the Post Office included, is to give me every assistance."
+
+[clues.mallard_traced]
+part = "baker"
+text = "MALLARD LONDON is the registered telegraphic address of Mr Edgar Mallalieu, of Throgmorton Street, dealer in South African shares."

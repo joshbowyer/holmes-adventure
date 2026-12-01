@@ -338,7 +338,7 @@ must never learn it outside the game.
 
 | Story (working title) | Year | Hook and cipher |
 |---|---|---|
-| The Playfair Telegrams | 1900 | A War Office cipher clerk dead; Boer War telegrams to and from the Cape have been read. Playfair (digraphs from a 5×5 keyword square, really used in that war): recover the keyword from fragments, then decode by hand |
+| The Playfair Telegrams (built) | 1900 | A War Office cipher clerk dead; Boer War telegrams to and from the Cape have been read. Playfair (digraphs from a 5×5 keyword square, really used in that war): recover the keyword from fragments, then decode by hand |
 | The Language of Flowers | 1896 | A florist's book shows anonymous weekly bouquets to a Kensington house; after the last, a woman there is dead. Floriography: flower, colour, number and order make a sentence; the period's handbooks disagree, and that is part of the puzzle |
 
   Not chosen: The Score (musical notes), The Cable Code, The Piano Roll, The Sampler.
@@ -832,8 +832,23 @@ Exploration premises:
   Watson has married again and moved to Queen Anne Street by January 1903 (*The
   Blanched Soldier*); Holmes retires to the Sussex Downs in late 1903 or 1904, and
   later cases (*The Lion's Mane*, 1907) are his alone, narrated by him.
-- Next step from here (2026-12-01): The Shide Pendulum is played and finished; the user
-  chooses the next case from the ten listed above (the eight 1890s/1900s hooks and the
-  two cipher cases), bigger and more open, per the direction above. Census Night stays the
+- **The Playfair Telegrams built** (2026-12-01, chosen by the user from the ten above):
+  case id `playfair`, 1900, London, sixpences: 33 rooms, 25 people, 87 clues,
+  10 sixpences. The user's choices: **no chase** (the accusation ends it, after two chase
+  cases in a row); **the keyword is the puzzle**, then a few short wires decoded by hand;
+  **about the Saleroom's size**. Open across London from the start (Baker Street, Pall
+  Mall, Pimlico, the mortuary, Throgmorton Street), more places as they are named. New
+  engine: `case.playfair` = {wires {wid: {deal (clue or list of clues), label, groups,
+  text, key (validator only), clue}}}; WIRES lists (WIRES <letter> shows pairs), SQUARE
+  <keyword> draws any square (a tool that never says if the keyword is right), DECODE
+  <letter> AS <words> checks a reading (J as I, the X's dropped; only once that wire's
+  square has been drawn, so a reading guessed from the news is no use; a miss says only
+  whether the letter count fits). The validator checks every wire enciphers to its groups
+  with its key, and that no text has an X. Plan in `spoilers/stories/playfair/bible.md`.
+  HINT says "ready" at about 87% of the walkthrough. A fresh reviewer's pass was applied
+  before play. Not yet played.
+- Next step from here (2026-12-01): the user plays The Playfair Telegrams. Then the next
+  case from the nine left above (the eight 1890s/1900s hooks and The Language of
+  Flowers), bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.

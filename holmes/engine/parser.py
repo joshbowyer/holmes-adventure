@@ -61,6 +61,8 @@ BUILTIN_VERBS = {
     "problems": ["problems", "diagrams"],
     "problem": ["problem", "diagram"],
     "keys": ["keys"],
+    "wires": ["wires", "cables", "ciphers"],
+    "square": ["square"],
     "train": ["train", "carriage", "compartments"],
     "place": ["place"],
     "unplace": ["unplace"],

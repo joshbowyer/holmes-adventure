@@ -1,0 +1,487 @@
+# ====================================================================================
+# THE WAR OFFICE, PALL MALL
+# ====================================================================================
+
+[rooms.wo_hall]
+name = "The Hall, the War Office"
+aliases = ["hall", "war office", "entrance hall"]
+description = """
+A high, shabby hall of chipped marble, cold even in May, with messengers coming and going on the stair and a smell of ink and coal-smoke. By the door sat a commissionaire at a desk, with a big ledger before him and an umbrella-stand at his elbow. The stair went up; Pall Mall was outside.
+"""
+[rooms.wo_hall.exits]
+north = { to = "pall_mall", aliases = ["pall mall", "street", "out", "door"] }
+out = { to = "pall_mall", aliases = ["pall mall", "street"] }
+up = { to = "wo_corridor", aliases = ["stair", "stairs", "upstairs", "first floor"] }
+
+[rooms.wo_corridor]
+name = "A Corridor, the War Office"
+aliases = ["corridor", "first floor", "landing"]
+description = """
+A long, dim, crooked corridor of the first floor, where three old houses had been knocked into one and never forgiven it, so that the floor went up a step here and down two there. A door to the east was lettered CIPHER ROOM, NO ADMITTANCE; a door to the west, COLONEL WYVILL. The stair went down to the hall.
+"""
+[rooms.wo_corridor.exits]
+east = { to = "cipher_room", aliases = ["cipher room", "the cipher room"] }
+west = { to = "colonel_room", aliases = ["colonel wyvill", "colonel's room", "colonel"] }
+down = { to = "wo_hall", aliases = ["stair", "stairs", "hall", "downstairs"] }
+
+[rooms.cipher_room]
+name = "The Cipher Room"
+aliases = ["cipher room"]
+description = """
+A long room with two tall windows on the garden behind, and three desks in a row under them, each with its green-shaded lamp: the first a bare desk, with a band of black crape laid across it; at the second desk a fair, well-dressed young man; and at the third desk a heavier, older one with a red face. By the door, at a little table of his own, a messenger in his brass-buttoned coat. On the wall hung the duty rota, and a safe stood in the corner. The corridor was to the west.
+"""
+[rooms.cipher_room.exits]
+west = { to = "wo_corridor", aliases = ["corridor", "out", "door"] }
+out = { to = "wo_corridor", aliases = ["corridor"] }
+
+[rooms.colonel_room]
+name = "Colonel Wyvill's Room"
+aliases = ["colonel's room", "colonel wyvill's room"]
+description = """
+A square, bare, soldierly room: a big table with a map of the Orange Free State pinned to it under glass, little flags on pins marking Lord Roberts's march, and against the wall a tall press with its doors standing open. A grey-whiskered officer in a frock coat stood at the table with his hands behind him. The corridor was to the east.
+"""
+[rooms.colonel_room.exits]
+east = { to = "wo_corridor", aliases = ["corridor", "out", "door"] }
+out = { to = "wo_corridor", aliases = ["corridor"] }
+
+# ---------------------------------------------------------------- items: the hall
+
+[items.nunn_desk]
+name = "commissionaire's desk"
+aliases = ["desk", "ledger", "big ledger", "book", "after-hours book", "after hours book", "nunn's book", "the book"]
+location = "wo_hall"
+scenery = true
+description = """
+The after-hours book: every person who came in or went out after six in the evening, written up by the commissionaire or the night porter. I ran my finger down the last fortnight.
+
+| Date          | Name                              | In     | Out    | Remarks
+| Wed 2 May     | Night messenger                   |        | 10:20  | to Col. Wyvill's house, Kensington
+| Wed 2 May     | Mr Fawsley, cipher room           |        | 11:31  | end of evening duty
+| Thu 3 May     | Major Ingleby, Intelligence       | 8:40   | 10:05  |
+| Sat 5 May     | Night messenger                   |        | 9:35   | to Col. Wyvill's house
+| Sat 5 May     | Mr Fawsley, cipher room           |        | 11:33  | end of evening duty
+| Tue 8 May     | Major Ingleby, Intelligence       | 9:15   | 11:50  |
+| Thu 10 May    | Night messenger                   |        | 8:50   | to Col. Wyvill's house
+| Thu 10 May    | Mr Fawsley, cipher room           | 10:15  | 11:35  | had left his keys
+| Thu 10 May    | Mr Orrell, cipher room            |        | 11:31  | end of evening duty
+| Fri 11 May    | Mr Orrell, cipher room            |        | 11:30  | end of evening duty
+| Sat 12 May    | Mr Orrell, cipher room            |        | 11:38  | end of evening duty
+| Sun 13 May    | Night messenger                   |        | 7:40   | to Col. Wyvill's house
+| Sun 13 May    | Mr Fawsley, cipher room           | 9:30   | 11:32  | to see Mr Orrell
+| Sun 13 May    | Mr Orrell, cipher room            |        | 11:34  | end of evening duty
+
+Only the evening clerk's going was set down; the day clerks went at half past four, before the book began.
+"""
+clue = "nunn_book"
+
+[items.umbrella_stand]
+name = "umbrella-stand"
+aliases = ["umbrella stand", "stand", "umbrellas"]
+location = "wo_hall"
+scenery = true
+container = true
+description = "A brass umbrella-stand full of the umbrellas of the War Office, which never rains on anybody."
+details = [ { when = "loc:coin_wo:umbrella_stand", text = "In the drip-tray at the bottom lay a sixpence." } ]
+
+[items.coin_wo]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "umbrella_stand"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.wo_stair]
+name = "stair"
+aliases = ["marble", "chipped marble", "messengers"]
+location = "wo_hall"
+scenery = true
+description = "A broad stair of chipped marble, worn into hollows by a century of messengers."
+
+[items.corridor_doors]
+name = "doors"
+aliases = ["floor", "step", "corridor"]
+location = "wo_corridor"
+scenery = true
+description = "Two doors facing each other across the corridor: CIPHER ROOM, NO ADMITTANCE to the east, and COLONEL WYVILL to the west."
+
+# ---------------------------------------------------------------- items: the cipher room
+
+[items.rota]
+name = "duty rota"
+aliases = ["rota", "duty", "wall"]
+location = "cipher_room"
+scenery = true
+description = """
+The duty rota of the cipher room, in the Colonel's square hand:
+
+| Week beginning     | Day duty (9:30 to 4:30)       | Evening duty (4:30 to 11:30)
+| Monday 23 April    | Mr Orrell, Mr Fawsley         | Mr Hendy
+| Monday 30 April    | Mr Hendy, Mr Orrell           | Mr Fawsley
+| Monday 7 May       | Mr Hendy, Mr Fawsley          | Mr Orrell
+| Monday 14 May      | Mr Fawsley, Mr Orrell         | Mr Hendy (struck through)
+
+A note at the foot: "The evening clerk reads whatever comes after half past four. Telegrams after half past eleven wait for the morning."
+"""
+clue = "rota"
+
+[items.hendy_desk]
+name = "bare desk"
+aliases = ["hendy's desk", "first desk", "crape", "black crape", "band of crape"]
+location = "cipher_room"
+scenery = true
+description = "Hendy's desk, cleared to the wood, with a band of black crape laid across it by his colleagues. Somebody had emptied the drawers already; they held nothing but a few pencils and a dictionary."
+
+[items.fawsley_desk]
+name = "fair man's desk"
+aliases = ["fawsley's desk", "second desk", "sporting life", "sporting paper", "paper", "tin", "cachous"]
+location = "cipher_room"
+scenery = true
+description = "Fawsley's desk, very neat, with his pens laid in a row; a little tin of violet cachous; and, folded small under the blotter where the Colonel would not see it, a copy of the Sporting Life of some weeks back, open at the City and Suburban Handicap. One name among the runners had been ringed in pencil, with £40 written beside it: Foxglove."
+clue = "sporting_life"
+
+[items.orrell_desk]
+name = "red-faced man's desk"
+aliases = ["orrell's desk", "third desk", "drawer", "flask"]
+location = "cipher_room"
+scenery = true
+description = "Orrell's desk, untidy with papers, with a little tin of violet cachous among them; and in the half-open drawer, behind the blotting paper, a flat silver flask with a little whisky in it."
+clue = "orrell_flask"
+
+[items.safe]
+name = "safe"
+aliases = ["cipher safe", "corner", "keyword book"]
+location = "cipher_room"
+scenery = true
+description = "A squat green safe, locked, where the week's keyword is kept. It was changed every Monday, the clerks told me, and none of us outside the room had ever seen it."
+
+[items.cipher_windows]
+name = "windows"
+aliases = ["tall windows", "garden", "lamps", "green-shaded lamps", "desks", "little table"]
+location = "cipher_room"
+scenery = true
+container = true
+surface = true
+description = "Two tall windows on a sooty garden, and three desks beneath them, each with its green-shaded lamp for the evening work."
+details = [ { when = "loc:coin_cipher:cipher_windows", text = "On the sill of the nearer window lay a sixpence." } ]
+
+[items.coin_cipher]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "cipher_windows"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+# ---------------------------------------------------------------- items: the Colonel's room
+
+[items.press]
+name = "press"
+aliases = ["tall press", "cape book", "the cape book", "book", "colonel's book", "doors"]
+location = "colonel_room"
+scenery = true
+description = """
+The Colonel's press, its doors standing open, and on its middle shelf the Cape book: every telegram from South Africa, entered in plain English as it was read, with the clerk who read it and the hour the news was given out. I copied the last fortnight's entries of weight.
+
+| Received             | From                    | Gist                                          | Read by     | Given out
+| Wed 2 May, 9:40 pm   | Lord Roberts            | Army marches north from Bloemfontein to-morrow | Mr Fawsley  | 3 May, noon
+| Fri 4 May, 11:20 am  | Sir Redvers Buller       | Natal quiet; no change                        | Mr Hendy    | 4 May, 4:00 pm
+| Sat 5 May, 8:50 pm   | Lord Roberts            | Vet River crossed; enemy falling back         | Mr Fawsley  | 7 May, noon
+| Tue 8 May, 3:10 pm   | Lord Roberts            | Halting to bring up supplies                  | Mr Hendy    | 9 May, noon
+| Thu 10 May, 8:15 pm  | Lord Roberts            | Expects to enter Kroonstad on Saturday        | Mr Orrell   | 11 May, noon
+| Sat 12 May, 1:40 pm  | Lord Roberts            | Kroonstad occupied                            | Mr Fawsley  | 12 May, 6:00 pm
+| Sun 13 May, 7:00 pm  | Col. Mahon, by Roberts  | Relief column within forty miles of Mafeking  | Mr Orrell   | 14 May, noon
+
+The book stood open on the shelf whenever the room was at work.
+"""
+clue = "cape_book"
+
+[items.colonel_map]
+name = "map"
+aliases = ["table", "big table", "flags", "pins", "orange free state", "glass"]
+location = "colonel_room"
+scenery = true
+description = "A map of the Orange Free State under glass, with Lord Roberts's march pricked across it in little flags, from Bloemfontein up the railway to Kroonstad."
+
+# ---------------------------------------------------------------- Sergeant Nunn
+
+[characters.nunn]
+name = "Sergeant Nunn"
+aliases = ["nunn", "sergeant nunn", "sergeant", "commissionaire", "porter"]
+location = "wo_hall"
+description = "Sergeant Nunn of the Corps of Commissionaires: a straight old soldier with a row of medals on his breast and one sleeve pinned up empty."
+presence = "Sergeant Nunn, the commissionaire, sat at his desk by the door."
+unknown_topic = '''"Can't say, sir," said Nunn.'''
+unknown_show = '''Nunn looked at it squarely. "No, sir."'''
+
+[[characters.nunn.greeting]]
+text = '''"Morning, sir. Sergeant Nunn, commissionaire. Bad business upstairs. Ask me about the book, sir, if it's comings and goings after six you want; or about any gentleman of the cipher room. I've seen 'em all in and out these four years."'''
+
+[[characters.nunn.topics.book]]
+aliases = ["the book", "book", "comings and goings", "after six", "ledger", "after-hours book"]
+text = '''"Every soul that comes in or goes out after six goes in that book, sir, by me or the night man, with the time by that clock over the door, which is right by the Horse Guards. It's on my desk; read what you like."'''
+
+[[characters.nunn.topics.hendy]]
+aliases = ["hendy", "mr hendy", "noel hendy", "saturday"]
+text = '''"Mr Hendy went at half past four Saturday, sir, with Mr Fawsley, the two of 'em, day duty. Cheerful as I ever saw him. 'Monday, Sergeant,' says he, going out, 'Monday,' as though it was Christmas. I never thought he meant anything by it."'''
+effects = ["clue:nunn_hendy"]
+
+[[characters.nunn.topics.gentlemen]]
+aliases = ["any gentleman of the cipher room", "any gentleman", "gentleman", "gentlemen", "the cipher room", "fawsley", "mr fawsley", "orrell", "mr orrell", "cattermole", "where they live", "addresses"]
+text = '''"Mr Fawsley lodges at No. 18, Torrington Square, Bloomsbury, sir; we send round to him there when he's wanted. A sociable gentleman: often in of an evening when he's off, to keep whoever's on company. Mr Orrell's over Kennington way. Cattermole, the messenger, lives with his mother in Lambeth, and does his courting in Pimlico, the others say."'''
+effects = ["clue:nunn_gentlemen", "set:heard_torrington"]
+
+# ---------------------------------------------------------------- Cyprian Fawsley
+
+[characters.fawsley]
+name = "Mr Fawsley"
+aliases = ["fawsley", "mr fawsley", "cyprian fawsley", "cyprian", "fair man", "young man", "well-dressed young man"]
+location = "cipher_room"
+description = "Mr Cyprian Fawsley: thirty, fair, with a little fair moustache and a pleasant, quick, anxious face, very well dressed for a clerk, with a black band on his sleeve for his friend. As I came near him there was a faint scent of violets about him, like a lady's handkerchief: a cachou, I supposed."
+clue = "fawsley_violets"
+presence = "Mr Fawsley sat at his desk under the window."
+unknown_topic = '''"I'm afraid I don't know, Doctor," said Fawsley, with his quick smile.'''
+unknown_show = '''Fawsley looked at it with polite interest. "I don't know it, Doctor."'''
+
+[[characters.fawsley.greeting]]
+text = '''He jumped up. "Dr Watson? Holmes's Watson? Then they're not letting it rest. I'm glad. Fawsley; I sat beside Noel four years. Ask me anything you like: about poor Noel, about Saturday, about the work. I'll help you all I can, though God knows it's plain enough."'''
+
+[[characters.fawsley.topics.hendy]]
+aliases = ["noel", "poor noel", "hendy", "mr hendy", "noel hendy", "him"]
+text = '''He lowered his voice. "I didn't like to say it to the police, Doctor, with him dead. But he'd been strange for weeks. Off into the City in his dinner hour; I saw him myself in Throgmorton Street one day last week, and he pretended he hadn't seen me. And he asked me to lend him a fiver, a fortnight ago, which he'd never done in four years. I thought it was some woman. Well, it wasn't."'''
+effects = ["clue:fawsley_hendy"]
+
+[[characters.fawsley.topics.saturday]]
+aliases = ["saturday", "saturday night", "last saturday", "where he was", "where i was"]
+text = '''"Day duty with Noel till half past four; we went down the stairs together. Then I dined at Pagani's, alone, and walked home to my lodgings in Torrington Square, and was in by nine and in bed by ten. My landlady will tell you. The first I heard was the Colonel's messenger yesterday noon."'''
+effects = ["clue:fawsley_saturday", "set:heard_torrington"]
+
+[[characters.fawsley.topics.work]]
+aliases = ["the work", "work", "the rota", "rota", "duty", "evenings", "the evening", "the cape book", "cape book"]
+text = '''"Two of us by day and one in the evening, turn and turn about, as the rota says. The evening man reads whatever comes in till half past eleven and writes it into the Cape book in the Colonel's press. I had the evenings the week before last; Orrell had them last week. Noel liked his days; he was senior."'''
+effects = ["clue:fawsley_work"]
+
+[[characters.fawsley.topics.turf]]
+aliases = ["the turf", "turf", "horses", "racing", "foxglove", "the city and suburban", "city and suburban", "the sporting life", "sporting life", "betting", "£40"]
+text = '''He laughed and coloured. "You've seen my Sporting Life. I'm a mug on the turf, Doctor, I own it. Foxglove was to make my fortune in the City and Suburban, and ran like a cow. We all have our vices; mine's cheaper than most men's."'''
+effects = ["clue:fawsley_turf"]
+
+[[characters.fawsley.topics.cachous]]
+aliases = ["cachous", "cachou", "violets", "violet cachous", "tin"]
+text = '''"A vice of mine, Doctor; I get through a tin a day. My landlady says I smell like a milliner's."'''
+
+[[characters.fawsley.topics.desk]]
+aliases = ["hendy's desk", "his desk", "the bare desk", "bare desk", "drawers", "the crape", "crape"]
+text = '''"The Colonel asked me to clear it this morning, for his people. There was nothing in it but pencils and his dictionary. We put the crape on it, Orrell and I."'''
+
+# ---------------------------------------------------------------- Basil Orrell
+
+[characters.orrell]
+name = "Mr Orrell"
+aliases = ["orrell", "mr orrell", "basil orrell", "basil", "red-faced man", "older man", "heavier man"]
+location = "cipher_room"
+description = "Mr Basil Orrell: fifty, heavy, slow, and red in the face, with a drinker's veined nose and a careful, honest eye. He smelt of whisky, and over it, not quite hiding it, of violets: a cachou."
+presence = "Mr Orrell sat at the third desk."
+unknown_topic = '''"Don't know, Doctor," said Orrell shortly.'''
+unknown_show = '''Orrell looked at it. "No."'''
+
+[[characters.orrell.greeting]]
+text = '''He looked up without getting up. "Orrell. You'll want Saturday, I suppose, since I'm the one that was here. Ask me that, or about Hendy, or about the work, and be quick about it; we're two men short of three."'''
+
+[[characters.orrell.topics.saturday]]
+aliases = ["saturday", "saturday night", "where he was", "evening duty"]
+text = '''"Evening duty till half past eleven. There was a long one from Natal at eleven, and I finished it and went at twenty to twelve, or near it; Nunn's book will say. Walked to Westminster Bridge and took the tram to Kennington. Alone. I live alone."'''
+effects = ["clue:orrell_saturday"]
+
+[[characters.orrell.topics.hendy]]
+aliases = ["hendy", "mr hendy", "noel hendy", "noel"]
+text = '''"A decent man and a good clerk, and he no more sold the news than I did. These last two weeks he'd sit on after his time with a pencil, making squares, letters in squares. Acrostics, he said. And a week ago he asked me, out of nothing, whether anyone in the City had ever asked me for the news. I said no, and it's true, and he looked at me as if he believed it."'''
+effects = ["clue:orrell_hendy"]
+
+[[characters.orrell.topics.work]]
+aliases = ["the work", "work", "rota", "the rota", "the book", "cape book", "the cape book", "two men short"]
+text = '''"The evening man reads what comes after half past four and writes it in the Cape book, in the Colonel's press, which stands open while we're working. Anybody in the room can read it, and anybody that drops in. Fawsley drops in of an evening when he's off, to keep me company, he says. He's a lonely sort in his lodgings."'''
+effects = ["clue:orrell_work"]
+
+[[characters.orrell.topics.fawsley]]
+aliases = ["fawsley", "mr fawsley", "cyprian fawsley", "keep me company", "drops in"]
+text = '''"Clever chap. Talks of nothing but horses: Foxglove, Foxglove, all April, till I put ten shillings on the brute to have some peace, and it ran nowhere. He's in deep with Swaffer, the turf accountant, over Hosegood's in the Haymarket, deeper than a clerk ought to be. That's his affair."'''
+effects = ["clue:orrell_fawsley", "set:heard_haymarket"]
+
+[[characters.orrell.topics.flask]]
+aliases = ["flask", "the flask", "whisky", "drink", "his glass", "the drawer"]
+when = "clue:orrell_flask"
+text = '''He went redder still, and shut the drawer with his knee. "A nip against the night, Doctor. Eleven years at the key and never a word wrong for it. Tell the Colonel if you like."'''
+effects = ["clue:orrell_drink"]
+
+# ---------------------------------------------------------------- Joby Cattermole
+
+[characters.joby]
+name = "Cattermole"
+aliases = ["cattermole", "joby", "joby cattermole", "messenger", "the messenger"]
+location = "cipher_room"
+description = "Joby Cattermole, the messenger of the cipher room: twenty, long-legged, with red ears and a brass-buttoned coat, who sat at his little table by the door as though he would like to be under it."
+presence = "Cattermole, the messenger, sat at his little table by the door."
+unknown_topic = '''"Couldn't say, sir," said Cattermole.'''
+unknown_show = '''Cattermole looked at it. "No, sir."'''
+
+[[characters.joby.greeting]]
+text = '''He stood up. "Cattermole, sir, messenger. Ask me about the papers, sir, how they go about; or Mr Hendy; or Saturday, if you're asking everybody."'''
+
+[[characters.joby.topics.papers]]
+aliases = ["the papers", "papers", "how they go about", "copies", "the colonel's house", "night messenger"]
+text = '''"Whatever's read, sir, the clerk writes into the Cape book, and I take a fair copy in to the Colonel. If it's of weight and after hours, the night messenger takes a copy round to the Colonel's house in Kensington, wherever he is, dining or abed. So the Colonel sees everything, sir, as soon as anybody."'''
+effects = ["clue:joby_papers"]
+
+[[characters.joby.topics.hendy]]
+aliases = ["hendy", "mr hendy", "noel hendy"]
+text = '''"He was always good to me, sir. Saturday afternoon he gave me a note to take round to the Colonel on Monday first thing, he said, and then he took it back again and said he'd bring it himself, with something else. He was whistling."'''
+effects = ["clue:joby_hendy"]
+
+[[characters.joby.topics.saturday]]
+aliases = ["saturday", "saturday night", "where he was", "pimlico", "courting"]
+when = "!clue:kezia"
+text = '''His ears went redder. "Home with my mother in Lambeth, sir, all the evening."'''
+effects = ["clue:joby_lie"]
+
+[[characters.joby.topics.saturday]]
+aliases = ["saturday", "saturday night", "where he was", "pimlico", "courting", "kezia", "the kitchen", "the muffler", "muffler", "cambridge street"]
+when = "clue:kezia"
+text = '''He looked at the door, and then at me, and swallowed. "She told you. Well. I was in Mrs Gedney's kitchen, sir, with Kezia, from nine till half past eleven; I'd be sacked and she'd lose her place if it came out. I never went upstairs. But I'll tell you this, sir, and I've been sick over it since: at twenty past eleven, by the kitchen clock, the street bell went, and Mr Hendy came down himself and let somebody in. We heard it plain through the area grating, the door's right over the kitchen. A gentleman's voice, light, laughing, and he says, 'Noel, old man, you've got it all wrong,' and Mr Hendy says, 'Have I? Come up,' and they went up. I couldn't tell you whose voice; it was all through the bars. At half past eleven I went out by the area, and there was nobody about. Twenty past eleven, sir. And they say he shot himself at twenty to twelve."'''
+effects = ["clue:joby_truth"]
+
+# ---------------------------------------------------------------- Colonel Wyvill
+
+[characters.wyvill]
+name = "Colonel Wyvill"
+aliases = ["wyvill", "colonel wyvill", "colonel", "the colonel", "officer", "grey-whiskered officer"]
+location = "colonel_room"
+description = "Colonel Wyvill, late Royal Engineers: sixty, grey-whiskered, stiff as a ramrod, with the look of an honest man who has been made a fool of and knows it."
+presence = "Colonel Wyvill stood at his map table."
+unknown_topic = '''"I've nothing to say to that, Doctor," said the Colonel.'''
+unknown_show = '''The Colonel looked at it, and away. "I don't know it."'''
+
+[[characters.wyvill.greeting]]
+text = '''"Dr Watson. I know why you're here, and I'll be plain with you, sir: Hendy wrote that letter, and Hendy shot himself, and the less said about either the better for the service. But Mycroft Holmes has the Secretary's ear, so ask me what you must: about Hendy, or the Cape book, which is in that press, or how the copies go."'''
+
+[[characters.wyvill.topics.hendy]]
+aliases = ["hendy", "mr hendy", "noel hendy", "the letter", "his letter"]
+text = '''"The best clerk I ever had. I'd have trusted him with my life. Well, I was wrong, and there's an end of it. The letter's in his hand, Doctor; I'd know it anywhere."'''
+effects = ["clue:wyvill_hendy"]
+
+[[characters.wyvill.topics.book]]
+aliases = ["the cape book", "cape book", "the book", "book", "the press", "press"]
+text = '''"Every telegram from the Cape, as it's read, goes into that book in plain English, with the clerk who read it and the hour we gave it out. The press stands open while the room's at work; it's no use locking up from the men who wrote it. Look if you must."'''
+
+[[characters.wyvill.topics.copies]]
+aliases = ["copies", "how the copies go", "the copies", "your house", "kensington", "night messenger"]
+text = '''He stiffened. "Anything of weight that comes after hours goes round to my house in Kensington by the night messenger, wherever I am. Of course I read it; that's what it's for. If you are suggesting, sir, that I sell my country's news to the gamblers in Throgmorton Street..." He stopped. "You may tell Mycroft Holmes I was at home every one of those nights, with my wife, and in bed by eleven."'''
+effects = ["clue:wyvill_copies"]
+
+[[characters.wyvill.topics.monday]]
+aliases = ["monday", "this morning", "ten o'clock", "at ten", "the appointment", "appointment", "thursday", "the proof", "proof", "bring all", "col w"]
+when = "clue:pocketbook|clue:pad_indent|clue:joby_hendy"
+text = '''The Colonel was silent for a long moment, looking at his little flags. Then he said heavily: "He came to me on Thursday at five. He said the Cape telegrams were being read before we gave them out, that he'd known it some weeks, and that he'd bring me the proof on Monday at ten. He wouldn't say whom he suspected; not until he was sure, he said. I told him not to be a fool. I told him the cipher was safe, and the room was safe, and he was overworked." He turned round. "And on Saturday night he shot himself, with a letter on the table that said the telegrams had been read. What was I to think, Doctor, but that he'd come to me Thursday to confess, and lost his nerve? I've told no one. I'm not proud of Thursday."'''
+effects = ["clue:wyvill_thursday"]
+
+[[characters.wyvill.shows.pocketbook]]
+text = '''The Colonel read the last page, and was silent for a long moment, looking at his little flags. Then he said heavily: "He came to me on Thursday at five. He said the Cape telegrams were being read before we gave them out, that he'd known it some weeks, and that he'd bring me the proof on Monday at ten. He wouldn't say whom he suspected; not until he was sure, he said. I told him not to be a fool. I told him the cipher was safe, and the room was safe, and he was overworked." He turned round. "And on Saturday night he shot himself, with a letter on the table that said the telegrams had been read. What was I to think, Doctor, but that he'd come to me Thursday to confess, and lost his nerve? I've told no one. I'm not proud of Thursday."'''
+effects = ["clue:wyvill_thursday"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.nunn_book]
+part = "wo"
+text = "Nunn's after-hours book: Fawsley out at 11:31 (2 May) and 11:33 (5 May), his evening weeks. On 10 May Fawsley came back at 10:15 ('left his keys') and went at 11:35; Orrell went at 11:31. On 13 May Fawsley came in at 9:30 'to see Mr Orrell' and went at 11:32; Orrell at 11:34. On Saturday 12 May Orrell went at 11:38. The night messenger took copies to the Colonel's house on 2, 5, 10, and 13 May."
+
+[clues.rota]
+part = "wo"
+text = "The rota: week of 30 April, evening duty Mr Fawsley (Hendy and Orrell by day); week of 7 May, evening duty Mr Orrell (Hendy and Fawsley by day). Evening duty 4:30 to 11:30."
+
+[clues.cape_book]
+part = "wo"
+text = "The Cape book: Roberts marches (Wed 2 May, 9:40 pm, read by Fawsley); Vet River crossed (Sat 5 May, 8:50 pm, Fawsley); Kroonstad expected (Thu 10 May, 8:15 pm, Orrell); Mahon near Mafeking (Sun 13 May, 7:00 pm, Orrell, given out today at noon). Telegrams Hendy read by day (4 May, 8 May) and the day's Kroonstad news were never bought ahead. The book stands open while the room works."
+
+[clues.sporting_life]
+part = "wo"
+text = "In Fawsley's desk, a Sporting Life open at the City and Suburban, with one horse ringed in pencil and '£40' beside it: Foxglove. A tin of violet cachous on the desk."
+
+[clues.orrell_flask]
+part = "wo"
+text = "A silver flask of whisky in Orrell's desk drawer, and a tin of violet cachous on the desk."
+
+[clues.fawsley_violets]
+part = "wo"
+text = "Fawsley smells of violets: violet cachous."
+
+[clues.nunn_hendy]
+part = "wo"
+text = "Nunn: Hendy left at 4:30 on Saturday with Fawsley, cheerful, saying 'Monday, Sergeant, Monday.'"
+
+[clues.nunn_gentlemen]
+part = "wo"
+text = "Nunn: Fawsley lodges in Torrington Square, Bloomsbury, and often comes in of an evening when off duty, to keep the evening man company. Orrell lives at Kennington. Cattermole lives in Lambeth and 'does his courting in Pimlico'."
+
+[clues.fawsley_hendy]
+part = "wo"
+text = "Fawsley says Hendy had been strange for weeks: went into the City in his dinner hour (Fawsley saw him in Throgmorton Street) and asked to borrow five pounds."
+
+[clues.fawsley_saturday]
+part = "wo"
+text = "Fawsley says that on Saturday he left with Hendy at 4:30, dined alone at Pagani's, and was home in Torrington Square by nine and in bed by ten; his landlady will say so."
+
+[clues.fawsley_work]
+part = "wo"
+text = "Fawsley: the evening man reads whatever comes till 11:30 and writes it into the Cape book. Fawsley had the evenings the week before last, Orrell last week."
+
+[clues.fawsley_turf]
+part = "wo"
+text = "Fawsley owns he is 'a mug on the turf': Foxglove was to have made his fortune in the City and Suburban and ran nowhere."
+
+[clues.orrell_saturday]
+part = "wo"
+text = "Orrell: on Saturday he finished a long telegram and left the War Office at about twenty to twelve, then walked to Westminster Bridge and took the tram to Kennington, alone."
+
+[clues.orrell_hendy]
+part = "wo"
+text = "Orrell: for two weeks Hendy sat on after hours making squares of letters; a week ago he asked Orrell whether anyone in the City had ever asked him for the news."
+
+[clues.orrell_work]
+part = "wo"
+text = "Orrell: anyone in the room, or who drops in, can read the Cape book. Fawsley drops in of an evening when off duty."
+
+[clues.orrell_fawsley]
+part = "wo"
+text = "Orrell: Fawsley talked of nothing but Foxglove all April (Orrell put ten shillings on it); Fawsley is 'in deep' with Swaffer, the turf accountant over Hosegood's in the Haymarket."
+
+[clues.orrell_drink]
+part = "wo"
+text = "Orrell owns the flask: 'a nip against the night'."
+
+[clues.joby_papers]
+part = "wo"
+text = "Cattermole: every telegram read goes into the Cape book; anything of weight after hours goes by the night messenger to the Colonel's house in Kensington."
+
+[clues.joby_hendy]
+part = "wo"
+text = "Cattermole: on Saturday afternoon Hendy gave him a note for the Colonel for Monday, then took it back, saying he would bring it himself with something else."
+
+[clues.joby_lie]
+part = "wo"
+text = "Cattermole says he spent Saturday evening at home with his mother in Lambeth."
+
+[clues.joby_truth]
+part = "wo"
+text = "Cattermole was in Mrs Gedney's kitchen with Kezia from nine till 11:30 on Saturday. At 11:20 the street bell rang and Hendy came down and let in a gentleman, who said, laughing, 'Noel, old man, you've got it all wrong'; Hendy said 'Have I? Come up.' Cattermole could not tell whose voice. He left by the area at 11:30 and saw nobody."
+
+[clues.wyvill_hendy]
+part = "wo"
+text = "Colonel Wyvill: the letter is in Hendy's hand."
+
+[clues.wyvill_copies]
+part = "wo"
+text = "Colonel Wyvill: after-hours telegrams of weight go to his house in Kensington; he says he was at home every one of those nights, in bed by eleven."
+
+[clues.wyvill_thursday]
+part = "wo"
+text = "Colonel Wyvill: on Thursday at five Hendy told him the Cape telegrams were being read and he would bring proof on Monday at ten, but would not say whom he suspected. The Colonel told him he was overworked, and has told no one since."

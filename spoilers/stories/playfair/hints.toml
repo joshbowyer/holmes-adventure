@@ -1,0 +1,324 @@
+# Hints in order; the reckoning step (ready) is in final.toml.
+
+[[hints]]
+id = "start"
+done = "clue:holmes_case"
+texts = [ "\"Sit down, Watson, and let me give you the case.\"" ]
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "TALK TO HOLMES, and ASK HIM ABOUT THE CASE."
+
+[[hints]]
+id = "mycroft"
+done = ["clue:mycroft_leak", "clue:mycroft_room", "clue:hendy_file", "clue:mycroft_letter"]
+texts = [ "\"Mycroft knows the War Office as a spider knows its web, Watson, and he can open doors you cannot.\"" ]
+[[hints.parts]]
+done = "clue:mycroft_leak"
+text = "CAB TO PALL MALL, go NORTH into the Diogenes Club, TALK TO MYCROFT, and ASK HIM ABOUT THE LEAK."
+[[hints.parts]]
+done = "clue:hendy_file"
+text = "ASK MYCROFT ABOUT HENDY."
+[[hints.parts]]
+done = "clue:mycroft_room"
+text = "ASK MYCROFT ABOUT THE CIPHER ROOM."
+[[hints.parts]]
+done = "clue:mycroft_letter"
+text = "ASK MYCROFT ABOUT AUTHORITY: he will give you a letter."
+
+[[hints]]
+id = "room"
+done = ["clue:mackinnon_case", "clue:letter_p1", "clue:lamp", "clue:bureau", "clue:cachou"]
+texts = [ "\"Go and look at the room, Watson, before MacKinnon tidies it into a verdict.\"" ]
+[[hints.parts]]
+done = "clue:mackinnon_case"
+text = "CAB TO PIMLICO, GO IN and UP, TALK TO MACKINNON, and ASK HIM ABOUT THE CASE."
+[[hints.parts]]
+done = "clue:letter_p1"
+text = "In Hendy's sitting-room, EXAMINE THE WRITING TABLE, and EXAMINE THE LETTER."
+[[hints.parts]]
+done = "clue:lamp"
+text = "In Hendy's sitting-room, EXAMINE THE LAMP."
+[[hints.parts]]
+done = "clue:bureau"
+text = "In Hendy's sitting-room, EXAMINE THE BUREAU."
+[[hints.parts]]
+done = "clue:cachou"
+text = "In Hendy's sitting-room, EXAMINE THE CHAIR, and TAKE THE CACHOU."
+
+[[hints]]
+id = "pad"
+when = "clue:letter_p1"
+done = "clue:pad_indent|clue:fragment"
+texts = [
+  "\"A careful man numbers his pages, Watson. Where is the second? And what lay under it while he wrote?\"",
+  "\"The pad under the letter, Watson. Writing goes through.\"",
+]
+[[hints.parts]]
+done = "clue:pad_indent|clue:fragment"
+text = "In Hendy's sitting-room, TAKE THE PENCIL and RUB THE PAD WITH THE PENCIL (or EXAMINE THE PAD WITH THE LAMP)."
+
+[[hints]]
+id = "blotter"
+when = "clue:letter_p1"
+done = "clue:blotter_square"
+texts = [ "\"A blotter is a looking-glass's poor relation, Watson. It remembers everything backwards.\"" ]
+[[hints.parts]]
+done = "clue:blotter_square"
+text = "In Hendy's sitting-room, EXAMINE THE BLOTTING-BOOK IN THE LOOKING-GLASS."
+
+[[hints]]
+id = "house"
+done = ["clue:gedney", "clue:gedney_hendy", "clue:pocklington", "clue:blewitt"]
+texts = [ "\"Somebody in that house, or that street, heard or saw something, Watson. They always do.\"" ]
+[[hints.parts]]
+done = "clue:blewitt"
+text = "In Cambridge Street, TALK TO BLEWITT, and ASK HIM ABOUT SATURDAY NIGHT."
+[[hints.parts]]
+done = "clue:gedney"
+text = "In the hall of No. 31, TALK TO MRS GEDNEY, and ASK HER ABOUT SATURDAY NIGHT."
+[[hints.parts]]
+done = "clue:gedney_hendy"
+text = "ASK MRS GEDNEY ABOUT MR HENDY."
+[[hints.parts]]
+done = "clue:pocklington"
+text = "From Hendy's sitting-room go UP, TALK TO POCKLINGTON, and ASK HIM ABOUT SATURDAY."
+
+[[hints]]
+id = "kitchen"
+done = ["clue:muffler", "clue:kezia"]
+texts = [ "\"Mrs Gedney sleeps soundly, Watson. Did everyone in that house?\"" ]
+[[hints.parts]]
+done = "clue:muffler"
+text = "In Mrs Gedney's kitchen (DOWN from the hall), EXAMINE THE DOOR."
+[[hints.parts]]
+done = "clue:kezia"
+text = "In the kitchen, TALK TO KEZIA, and ASK HER ABOUT THE MUFFLER."
+
+[[hints]]
+id = "mortuary"
+done = ["clue:wrists", "clue:pocketbook"]
+texts = [ "\"You are a surgeon, Watson; Twentyman is a police surgeon. Look at him yourself.\"" ]
+[[hints.parts]]
+done = "clue:wrists"
+text = "CAB TO THE MORTUARY, go SOUTH, and EXAMINE THE BODY."
+[[hints.parts]]
+done = "clue:pocketbook"
+text = "In the mortuary, EXAMINE THE CLOTHES, TAKE THE POCKETBOOK, and EXAMINE it."
+
+[[hints]]
+id = "war_office"
+done = ["clue:nunn_book", "clue:rota", "clue:cape_book"]
+texts = [
+  "\"The War Office keeps books of everything, Watson, and reads none of them. Read them for it.\"",
+]
+[[hints.parts]]
+done = "clue:nunn_book"
+text = "CAB TO PALL MALL, go SOUTH into the War Office, and EXAMINE THE DESK in the hall."
+[[hints.parts]]
+done = "clue:rota"
+text = "In the War Office go UP and EAST into the cipher room, and EXAMINE THE ROTA."
+[[hints.parts]]
+done = "clue:cape_book"
+text = "In the War Office go UP and WEST into the Colonel's room, and EXAMINE THE PRESS."
+
+[[hints]]
+id = "clerks"
+done = ["clue:fawsley_saturday", "clue:orrell_saturday", "clue:orrell_fawsley", "clue:sporting_life", "clue:nunn_gentlemen"]
+texts = [ "\"Two clerks sit in that room still, Watson, and a messenger. Hear them all, and look at their desks.\"" ]
+[[hints.parts]]
+done = "clue:fawsley_saturday"
+text = "In the cipher room, TALK TO FAWSLEY, and ASK HIM ABOUT SATURDAY."
+[[hints.parts]]
+done = "clue:orrell_saturday"
+text = "In the cipher room, TALK TO ORRELL, and ASK HIM ABOUT SATURDAY."
+[[hints.parts]]
+done = "clue:orrell_fawsley"
+text = "ASK ORRELL ABOUT FAWSLEY."
+[[hints.parts]]
+done = "clue:sporting_life"
+text = "In the cipher room, EXAMINE FAWSLEY'S DESK."
+[[hints.parts]]
+done = "clue:nunn_gentlemen"
+text = "In the War Office hall, TALK TO NUNN, and ASK HIM ABOUT ANY GENTLEMAN OF THE CIPHER ROOM."
+
+[[hints]]
+id = "colonel"
+when = "clue:pocketbook|clue:joby_hendy|clue:nunn_hendy"
+done = "clue:wyvill_thursday"
+texts = [ "\"Hendy had an appointment on Monday, Watson. With whom? And did that man know what it was about?\"" ]
+[[hints.parts]]
+done = "clue:wyvill_thursday"
+text = "In the Colonel's room, TALK TO THE COLONEL, and ASK HIM ABOUT MONDAY."
+
+[[hints]]
+id = "dimmock"
+when = "flag:heard_abc"
+done = ["clue:dimmock", "clue:copies_cto"]
+texts = [ "\"Somebody copied those wires for Hendy, Watson, at the risk of her place. Find her where she takes her tea.\"" ]
+[[hints.parts]]
+done = "clue:dimmock"
+text = "CAB TO NEWGATE STREET, go SOUTH into the A.B.C., TALK TO MISS DIMMOCK, and ASK HER ABOUT MR HENDY."
+[[hints.parts]]
+done = "clue:copies_cto"
+text = "EXAMINE MISS DIMMOCK'S COPIES."
+
+[[hints]]
+id = "west_strand"
+when = "flag:heard_ws"
+done = ["clue:forms_ws", "clue:abell_sender"]
+texts = [ "\"The West Strand office keeps every form a man writes, Watson. It will show them to the Crown.\"" ]
+[[hints.parts]]
+done = "clue:forms_ws"
+text = "CAB TO THE WEST STRAND, go NORTH, and SHOW MYCROFT'S LETTER TO ABELL (ask Mycroft about authority if you have no letter). Then EXAMINE THE COPIES OF THE FORMS."
+[[hints.parts]]
+done = "clue:abell_sender"
+text = "At the West Strand office, ASK ABELL ABOUT THE SENDER."
+
+[[hints]]
+id = "keyword"
+when = ["clue:blotter_square", "clue:copies_cto|clue:forms_ws"]
+done = "clue:read_a|clue:read_b|clue:read_c|clue:read_d|clue:read_e"
+texts = [
+  "\"Hendy's square ends in the alphabet, Watson, running on after the keyword. Which letters are missing from the end of it?\"",
+  "\"From N to Z his square has every letter but O, V and X. Those three are in the keyword, and nothing else from that end of the alphabet; nor M, which you can see. Which word in this case has an O, a V and an X?\"",
+]
+[[hints.parts]]
+done = "clue:read_a|clue:read_b|clue:read_c|clue:read_d|clue:read_e"
+text = "The keyword is FOXGLOVE. SQUARE FOXGLOVE, then read each wire by it (WIRES A shows the first in pairs) and DECODE it."
+
+[[hints]]
+id = "read"
+when = "clue:read_a|clue:read_b|clue:read_c|clue:read_d|clue:read_e"
+done = ["clue:read_a", "clue:read_b", "clue:read_c", "clue:read_d|clue:read_e"]
+texts = [ "\"You have the key, Watson. Read them all; the dates matter as much as the words.\"" ]
+[[hints.parts]]
+done = "clue:read_a"
+text = "DECODE the wire of 2 May AS ROBERTS MARCHES TOMORROW."
+[[hints.parts]]
+done = "clue:read_b"
+text = "DECODE the wire of 6 May AS VET RIVER CROSSED BOERS FALLING BACK."
+[[hints.parts]]
+done = "clue:read_c"
+text = "DECODE the wire of 10 May AS KROONSTAD SATURDAY BUY."
+[[hints.parts]]
+done = "clue:read_d|clue:read_e"
+text = "DECODE the wire to Lambert AS PAYMENT THURSDAY USUAL PLACE, or the wire of 13 May AS MAHON NEAR MAFEKING BUY ON MONDAY."
+
+[[hints]]
+id = "after_death"
+when = "flag:heard_ws"
+done = "clue:read_e|clue:bellamy_monday"
+texts = [ "\"If Hendy was the man who sold the news, Watson, then the news stopped on Saturday night. Did it?\"" ]
+[[hints.parts]]
+done = "clue:read_e|clue:bellamy_monday"
+text = "CAB TO THROGMORTON STREET, TALK TO BELLAMY, and ASK HIM ABOUT THIS MORNING."
+
+[[hints]]
+id = "city"
+done = ["clue:bellamy_market", "clue:mallalieu_denial"]
+texts = [ "\"Somebody in Throgmorton Street buys at ten on the news of noon, Watson. Go and see who.\"" ]
+[[hints.parts]]
+done = "clue:bellamy_market"
+text = "CAB TO THROGMORTON STREET, TALK TO BELLAMY, and ASK HIM ABOUT THE MARKET."
+[[hints.parts]]
+done = "clue:mallalieu_denial"
+text = "In Throgmorton Street go NORTH, then NORTH again, TALK TO MALLALIEU, and ASK HIM ABOUT THE MARKET."
+
+[[hints]]
+id = "lambert"
+when = "clue:read_a|clue:read_b|clue:read_c|clue:read_d|clue:read_e|clue:hosegood"
+done = ["clue:mall_lambert", "clue:ruggles"]
+texts = [ "\"Mallalieu cannot deny a cipher you have read, Watson. Ask him who wires to him, and how he pays.\"" ]
+[[hints.parts]]
+done = "clue:mall_lambert"
+text = "In Mallalieu's room, ASK MALLALIEU ABOUT LAMBERT."
+[[hints.parts]]
+done = "clue:ruggles"
+text = "In Mallalieu's outer office, ASK RUGGLES ABOUT THE ERRANDS."
+
+[[hints]]
+id = "mall_night"
+when = ["clue:blewitt", "met:mallalieu"]
+done = "clue:mall_night"
+texts = [ "\"A stout man in a fur-collared coat, Watson, in a hansom at ten to twelve. Who wears a fur collar in May?\"" ]
+[[hints.parts]]
+done = "clue:mall_night"
+text = "In Mallalieu's room, ASK MALLALIEU ABOUT SATURDAY."
+
+[[hints]]
+id = "haymarket"
+when = "flag:heard_haymarket"
+done = ["clue:hosegood", "clue:swaffer", "clue:ledger"]
+texts = [ "\"The Haymarket, Watson: a tobacconist who takes in letters, and a turf accountant who takes in everything else.\"" ]
+[[hints.parts]]
+done = "clue:hosegood"
+text = "CAB TO THE HAYMARKET, go WEST into Hosegood's, TALK TO HOSEGOOD, and ASK HIM ABOUT LAMBERT."
+[[hints.parts]]
+done = "clue:swaffer"
+text = "From the Haymarket go UP to Swaffer's, TALK TO SWAFFER, and ASK HIM ABOUT HIS GENTLEMEN."
+[[hints.parts]]
+done = "clue:ledger"
+text = "In Swaffer's office, EXAMINE THE LEDGER."
+
+[[hints]]
+id = "joby"
+when = "clue:kezia"
+done = "clue:joby_truth"
+texts = [ "\"The messenger was in that kitchen, Watson, under the street door. He heard something.\"" ]
+[[hints.parts]]
+done = "clue:joby_truth"
+text = "In the cipher room, TALK TO CATTERMOLE, and ASK HIM ABOUT SATURDAY."
+
+[[hints]]
+id = "maclure"
+when = "flag:heard_clarion"
+done = ["clue:maclure_hendy", "clue:maclure_alibi"]
+texts = [ "\"A journalist was in that room at nine, Watson, and went out red in the face.\"" ]
+[[hints.parts]]
+done = "clue:maclure_hendy"
+text = "CAB TO FLEET STREET, go SOUTH, TALK TO MACLURE, and ASK HIM ABOUT HENDY."
+[[hints.parts]]
+done = "clue:maclure_alibi"
+text = "ASK MACLURE ABOUT SATURDAY."
+
+[[hints]]
+id = "winifred"
+when = "flag:heard_winifred"
+done = ["clue:winifred_thursday", "clue:winifred_noel"]
+texts = [ "\"He was engaged, Watson. A woman who breaks an engagement two days before a man dies has something to tell you.\"" ]
+[[hints.parts]]
+done = "clue:winifred_thursday"
+text = "CAB TO BAYSWATER, go EAST, TALK TO MISS ALLARDYCE, and ASK HER ABOUT THURSDAY."
+[[hints.parts]]
+done = "clue:winifred_noel"
+text = "ASK MISS ALLARDYCE ABOUT NOEL."
+
+[[hints]]
+id = "varden"
+when = "flag:heard_torrington"
+done = "clue:varden"
+texts = [ "\"Every man in this case says where he was on Saturday night, Watson. Who can say whether he was?\"" ]
+[[hints.parts]]
+done = "clue:varden"
+text = "CAB TO TORRINGTON SQUARE, go WEST, TALK TO MRS VARDEN, and ASK HER ABOUT SATURDAY."
+
+[[hints]]
+id = "search"
+when = ["clue:read_e", "clue:nunn_book", "clue:varden|clue:abell_sender|clue:hosegood|clue:joby_truth"]
+done = "flag:search_ok"
+texts = [ "\"You have enough now to make MacKinnon look at it again, Watson. Give it him whole.\"" ]
+[[hints.parts]]
+done = "flag:search_ok"
+text = "In Hendy's sitting-room, ASK MACKINNON ABOUT FAWSLEY (or SHOW HIM THE PAD)."
+
+[[hints]]
+id = "fawsley_room"
+when = "flag:search_ok"
+done = ["clue:fragment", "clue:grey_coat"]
+texts = [ "\"MacKinnon has the room open, Watson. Look at the grate first; men are always in a hurry with a grate.\"" ]
+[[hints.parts]]
+done = "clue:fragment"
+text = "In Torrington Square go WEST and UP, EXAMINE THE GRATE, and EXAMINE THE CHARRED CORNER."
+[[hints.parts]]
+done = "clue:grey_coat"
+text = "In that room, EXAMINE THE GREY OVERCOAT."

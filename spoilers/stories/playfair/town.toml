@@ -1,0 +1,577 @@
+# ====================================================================================
+# ABOUT LONDON: THE WEST STRAND OFFICE; THE HAYMARKET; FLEET STREET; BAYSWATER;
+# TORRINGTON SQUARE
+# ====================================================================================
+
+[rooms.strand]
+name = "The West Strand"
+aliases = ["west strand", "strand", "street"]
+description = """
+The west end of the Strand, by Charing Cross, loud with omnibuses. On the corner stood the West Strand telegraph office, which never shuts its doors, day or night, so that a man may wire from it at three in the morning if he likes. Its door was to the north.
+"""
+[rooms.strand.exits]
+north = { to = "ws_office", aliases = ["telegraph office", "office", "west strand office", "door", "in"] }
+in = { to = "ws_office", aliases = ["office"] }
+
+[rooms.ws_office]
+name = "The West Strand Telegraph Office"
+aliases = ["telegraph office", "west strand office", "office"]
+description = """
+A long public office with a brass-railed counter, the slope where the forms are written, and the instruments chattering behind a partition. A grey, careful clerk with a pen behind his ear stood at the counter. The Strand was outside.
+"""
+[rooms.ws_office.exits]
+south = { to = "strand", aliases = ["strand", "street", "out", "door"] }
+out = { to = "strand", aliases = ["strand", "street"] }
+
+[rooms.haymarket]
+name = "The Haymarket"
+aliases = ["haymarket", "street"]
+description = """
+The Haymarket in the noon sun: cab horses, theatre bills, and sporting gentlemen in light overcoats. At No. 41, a narrow tobacconist's with a wooden Highlander at its door and a card in its window, LETTERS TAKEN IN, lay to the west; beside it a second door, with a brass plate, opened on a stair.
+"""
+[rooms.haymarket.exits]
+west = { to = "hosegood_shop", aliases = ["tobacconist's", "tobacconist", "hosegood's", "no 41", "41", "shop"] }
+up = { to = "swaffer_office", aliases = ["stair", "second door", "brass plate", "swaffer's", "swaffer", "first floor"] }
+
+[rooms.hosegood_shop]
+name = "Hosegood's, Tobacconist"
+aliases = ["tobacconist's", "hosegood's", "shop"]
+description = """
+A narrow, brown, fragrant shop of tobacco jars, pipes in racks, and boxes of cigars, with a glass case of sweets and cachous on the counter, and behind it a pigeon-holed rack of letters waiting to be called for. A little old man in a velvet cap stood behind the counter. The Haymarket was outside.
+"""
+[rooms.hosegood_shop.exits]
+east = { to = "haymarket", aliases = ["haymarket", "street", "out", "door"] }
+out = { to = "haymarket", aliases = ["street"] }
+
+[rooms.swaffer_office]
+name = "Mr Swaffer's Office"
+aliases = ["swaffer's office", "office", "first floor"]
+description = """
+A first-floor office over the tobacconist's, hung with sporting prints and racing calendars, with a big ledger open on a stand-up desk, and a speaking-tube to the street door. A large, jovial, shrewd man in a loud waistcoat stood at the desk. The stair went down.
+"""
+[rooms.swaffer_office.exits]
+down = { to = "haymarket", aliases = ["stair", "stairs", "haymarket", "street", "out"] }
+out = { to = "haymarket", aliases = ["street"] }
+
+[rooms.fleet_street]
+name = "Fleet Street"
+aliases = ["fleet street", "street"]
+description = """
+Fleet Street, with its gilt-lettered newspaper offices, its newsboys, and its everlasting smell of printer's ink and hot paper. The offices of the Morning Clarion were on the south side, up a steep stair from a door with a gilt sign.
+"""
+[rooms.fleet_street.exits]
+south = { to = "clarion_office", aliases = ["morning clarion", "clarion", "door", "stair", "in", "offices"] }
+in = { to = "clarion_office", aliases = ["clarion"] }
+
+[rooms.clarion_office]
+name = "The Morning Clarion"
+aliases = ["clarion", "morning clarion", "office"]
+description = """
+A sub-editors' room at the top of the stair, all paste-pots, spikes, and proofs, with the presses thudding somewhere underneath. A lean, untidy Scotsman with ink to the elbows sat at the end of a long table. The stair went down to the street.
+"""
+[rooms.clarion_office.exits]
+north = { to = "fleet_street", aliases = ["stair", "street", "fleet street", "out", "down"] }
+out = { to = "fleet_street", aliases = ["street"] }
+
+[rooms.porchester]
+name = "Porchester Terrace"
+aliases = ["porchester terrace", "bayswater", "street"]
+description = """
+Porchester Terrace, two long rows of cream stucco running north from the Park, very quiet and very respectable, with window boxes of red geraniums. The Allardyces' door was to the east.
+"""
+[rooms.porchester.exits]
+east = { to = "allardyce_room", aliases = ["door", "house", "allardyces'", "in"] }
+in = { to = "allardyce_room", aliases = ["house"] }
+
+[rooms.allardyce_room]
+name = "Mrs Allardyce's Drawing-Room"
+aliases = ["drawing room", "drawing-room"]
+description = """
+A light, pretty drawing-room, all chintz and photographs and a canary in the window. A girl in lavender with a white, set face sat very straight on the sofa, and a plump anxious lady in plum-coloured silk hovered beside her. The door gave on the terrace.
+"""
+[rooms.allardyce_room.exits]
+west = { to = "porchester", aliases = ["terrace", "street", "out", "door"] }
+out = { to = "porchester", aliases = ["terrace"] }
+
+[rooms.torrington]
+name = "Torrington Square"
+aliases = ["torrington square", "bloomsbury", "square"]
+description = """
+Torrington Square, a long thin backwater of lodging houses behind the British Museum, with a strip of railed garden down the middle. No. 18, where the commissionaire said Mr Fawsley lodged, had its door to the west.
+"""
+[rooms.torrington.exits]
+west = { to = "varden_hall", aliases = ["no 18", "18", "door", "house", "in"] }
+in = { to = "varden_hall", aliases = ["house"] }
+
+[rooms.varden_hall]
+name = "The Hall, 18 Torrington Square"
+aliases = ["hall", "no 18"]
+description = """
+A lodging-house hall smelling of linoleum and cold mutton, with a front parlour door half open. A thin woman with her face tied up in a red flannel stood in it. The stair went up to the lodgers' floors; the square was outside.
+"""
+details = [ { when = "flag:search_ok", text = "A constable stood at the foot of the stair, and I heard Inspector MacKinnon's voice above." } ]
+[rooms.varden_hall.exits]
+out = { to = "torrington", aliases = ["square", "street", "door"] }
+east = { to = "torrington", aliases = ["square", "street"] }
+up = { to = "fawsley_room", aliases = ["stair", "stairs", "fawsley's room", "fawsley's rooms", "upstairs"], when = "flag:search_ok", blocked = "Mrs Varden put herself at the foot of the stair, face-ache and all. \"Mr Fawsley's rooms are his own, sir, and he's at his office.\"" }
+
+[rooms.fawsley_room]
+name = "Mr Fawsley's Room"
+aliases = ["fawsley's room", "fawsley's rooms"]
+description = """
+A comfortable first-floor front, better furnished than a clerk's should be: a good carpet, a dressing table with silver-backed brushes, a row of sporting prints, and a grate full of burnt paper. A light grey overcoat hung on the back of the door. The stair went down.
+"""
+[rooms.fawsley_room.exits]
+down = { to = "varden_hall", aliases = ["stair", "stairs", "hall", "downstairs"] }
+out = { to = "varden_hall", aliases = ["stair"] }
+
+# ---------------------------------------------------------------- items: the West Strand
+
+[items.ws_counter]
+name = "counter"
+aliases = ["brass-railed counter", "slope", "blank forms", "instruments", "partition"]
+location = "ws_office"
+scenery = true
+container = true
+surface = true
+description = "A brass-railed counter, a slope of blank forms and ink-wells, and the instruments chattering behind their partition."
+details = [ { when = "loc:coin_ws:ws_counter", text = "A sixpence lay in the groove of the slope where somebody's change had rolled." } ]
+
+[items.coin_ws]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "ws_counter"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.ws_forms]
+name = "copied forms"
+aliases = ["forms", "copied forms", "copies of the forms", "west strand forms", "my copies"]
+location = "nowhere"
+withhold = true
+description = "My copies of four telegram forms handed in at the West Strand office, every one in the same block capitals, signed J. LAMBERT, giving as his address the Grand Hotel, Charing Cross, and every one to MALLARD, LONDON, in groups of five letters: Wednesday 2 May at 11:58 p.m., Sunday 6 May at 12:20 a.m., Thursday 10 May at 11:50 p.m., and Sunday 13 May at 11:52 p.m., the night after Hendy died."
+clue = "forms_ws"
+take_text = "I took my copied forms."
+
+# ---------------------------------------------------------------- items: the Haymarket
+
+[items.highlander]
+name = "wooden Highlander"
+aliases = ["highlander", "card", "letters taken in", "brass plate", "second door", "theatre bills", "cab horses"]
+location = "haymarket"
+scenery = true
+description = "A wooden Highlander taking snuff at the tobacconist's door, a card in the window, LETTERS TAKEN IN, and on the next door a brass plate: MOSS SWAFFER, TURF ACCOUNTANT. FIRST FLOOR."
+
+[items.hosegood_counter]
+name = "counter"
+aliases = ["glass case", "sweets", "cachous", "jars", "tobacco jars", "pipes", "cigars", "rack", "letter rack", "pigeon-holes", "cards", "names", "lambert", "mr lambert"]
+location = "hosegood_shop"
+scenery = true
+container = true
+surface = true
+description = "A counter with a glass case of sweets on it, cachous among them in little mauve tins, and behind it the rack of letters waiting to be called for, each pigeon-hole with a name on a card: Capt. Blythe, Mr Ormonde, Mme Zelie, Mr Lambert, Mr Vavasour."
+details = [ { when = "loc:coin_hose:hosegood_counter", text = "A sixpence lay on the counter's brass edge, forgotten by somebody's change." } ]
+
+[items.coin_hose]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "hosegood_counter"
+coin = true
+description = "A sixpence."
+take_text = "\"Keep it, sir,\" said Mr Hosegood. \"It's been there since Saturday.\" I took the sixpence."
+
+[items.ledger]
+name = "ledger"
+aliases = ["big ledger", "book", "stand-up desk", "desk", "accounts"]
+location = "swaffer_office"
+scenery = true
+description = """
+Mr Swaffer's ledger, open at the City and Suburban, run at Epsom on Wednesday 25 April, and the accounts that followed it. He turned it round for me with a fat finger.
+
+| Client            | Horse            | Stake  | Result | Account
+| Mr Fawsley        | Foxglove         | £40    | lost   | owed £300 after the meeting
+| Mr Orrell         | Foxglove         | 10s    | lost   | settled
+| Capt. Saxby       | Galloper         | £10    | lost   | settled
+| Mr Kesteven       | Hollyhock        | £5     | won    | paid out
+| Mr Treherne       | Havelock         | £20    | lost   | owing
+| Mr Fawsley        | (paid on account, Friday 11 May, Bank of England notes) | £200 | | £100 due Monday 14 May
+"""
+clue = "ledger"
+
+[items.prints]
+name = "sporting prints"
+aliases = ["prints", "racing calendars", "calendars", "speaking-tube", "speaking tube"]
+location = "swaffer_office"
+scenery = true
+description = "Sporting prints of Derby winners, and racing calendars, and a speaking-tube to the street door."
+
+# ---------------------------------------------------------------- items: Fleet Street
+
+[items.newsboys]
+name = "newsboys"
+aliases = ["offices", "gilt sign", "sign", "newspaper offices"]
+location = "fleet_street"
+scenery = true
+container = true
+description = "Newsboys bawling the noon editions: THE WAR: MAFEKING; and the gilt names of the papers on every door."
+details = [ { when = "loc:coin_fleet:newsboys", text = "A sixpence lay in the gutter at the newsboys' feet." } ]
+
+[items.coin_fleet]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "newsboys"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.long_table]
+name = "long table"
+aliases = ["table", "paste-pots", "spikes", "proofs", "presses", "night book"]
+location = "clarion_office"
+scenery = true
+description = "A long table of paste-pots and spikes, and at its end the overseer's night book, which the printers sign as each page goes down: Saturday's, I saw, had Maclure's initials against every page from 10:15 to 1:50."
+
+# ---------------------------------------------------------------- items: Bayswater
+
+[items.allardyce_things]
+name = "photographs"
+aliases = ["chintz", "canary", "sofa", "photograph"]
+location = "allardyce_room"
+scenery = true
+description = "Chintz, a canary, and photographs in silver frames; among them one of a thin, clever-looking young man, turned face down."
+
+# ---------------------------------------------------------------- items: Torrington Square
+
+[items.terrace_boxes]
+name = "window boxes"
+aliases = ["geraniums", "red geraniums", "stucco", "rows"]
+location = "porchester"
+scenery = true
+description = "Window boxes of red geraniums along the whole cream row, every one as like the next as a regiment."
+
+[items.square_garden]
+name = "railed garden"
+aliases = ["garden", "strip of garden", "lodging houses", "british museum"]
+location = "torrington"
+scenery = true
+description = "A long thin strip of railed garden, sooty laurels and a plane tree, with the backs of the British Museum looming over the roofs beyond."
+
+[items.varden_parlour]
+name = "front parlour"
+aliases = ["parlour", "parlour door", "clock"]
+location = "varden_hall"
+scenery = true
+description = "Mrs Varden's front parlour, its door half open on the hall, with a marble clock on the mantel that she had set, she told me, by the Museum's."
+
+[items.grate]
+name = "grate"
+aliases = ["burnt paper", "ashes", "fireplace"]
+location = "fawsley_room"
+scenery = true
+container = true
+description = "The grate was full of burnt paper: the black, curled ash of a good many sheets, burnt carefully, one at a time, and stirred."
+details = [ { when = "loc:fragment:grate", text = "At the very back, where the fire had not reached, a charred corner of letter paper had survived." } ]
+
+[items.fragment]
+name = "charred corner"
+aliases = ["corner", "charred corner", "fragment", "letter paper"]
+location = "grate"
+withhold = true
+description = """
+The top corner of a sheet of letter paper, the same paper as Hendy's, burnt away along two sides. At the top, in the middle, in Hendy's small neat hand, a page number: "2". Below it, on what was left of three lines:
+
+"...by wires handed in at night at the West..."
+"...a registered address in the City, MALL..."
+"...it is Cypr..."
+"""
+clue = "fragment"
+take_text = "I took the charred corner, very carefully, between two sheets of paper."
+
+[items.dressing_table]
+name = "dressing table"
+aliases = ["brushes", "silver-backed brushes", "tin", "cachous", "sporting prints", "prints", "carpet"]
+location = "fawsley_room"
+scenery = true
+description = "Silver-backed brushes, a half-empty tin of violet cachous, a heap of racing papers, and a sheaf of unpaid bills from his tailor, his bootmaker, and his wine merchant."
+clue = "fawsley_tin"
+
+[items.grey_coat]
+name = "grey overcoat"
+aliases = ["overcoat", "coat", "light grey overcoat", "door", "back of the door"]
+location = "fawsley_room"
+scenery = true
+description = "A light grey overcoat of good cloth. The right cuff had been sponged, and not well: there was still a brownish stain at the edge of it. In the right-hand pocket was a box of matches from the Grand Hotel, Charing Cross."
+clue = "grey_coat"
+
+# ---------------------------------------------------------------- Mr Abell
+
+[characters.abell]
+name = "Mr Abell"
+aliases = ["abell", "mr abell", "clerk", "grey clerk", "careful clerk", "counter clerk"]
+location = "ws_office"
+description = "Mr Abell, the West Strand office's senior counter clerk on the night turn, kept on into the morning by a sick colleague: grey, careful, and correct, with a pen behind his ear and a memory he was proud of."
+presence = "Mr Abell stood at the counter."
+unknown_topic = '''"I'm not able to say, sir," said Abell.'''
+unknown_show = '''Abell looked at it over his spectacles. "No, sir."'''
+
+[[characters.abell.greeting]]
+text = '''"Good morning, sir. If it's a telegram to send, the forms are on the slope. If it's about telegrams that have been sent, sir, I'm afraid they're private, under the Act. I do the nights here as a rule; I'm only on this morning because the day man is poorly."'''
+
+[[characters.abell.topics.forms]]
+aliases = ["telegrams that have been sent", "the forms", "forms", "telegrams", "sent", "mallard", "the act", "nights"]
+when = "!clue:forms_ws"
+text = '''"I can't show the public another person's telegram, sir, not if he was the Prince of Wales. They're private, under the Act. It's more than my place is worth."'''
+
+[[characters.abell.topics.forms]]
+when = "clue:forms_ws"
+text = '''"You have them, sir, all four. I hope they do what's wanted."'''
+
+[[characters.abell.shows.mycroft_letter]]
+when = "!clue:forms_ws"
+text = '''Abell read the letter through twice, and his face changed; he went away behind the partition, and came back in ten minutes with a bundle of forms. "That's different, sir. Here's every one to MALLARD handed in at this office this month, all from the same gentleman. You may copy them; the forms themselves must stay." He watched me copy them, his lips moving.'''
+effects = ["give:ws_forms"]
+
+[[characters.abell.shows.mycroft_letter]]
+when = "clue:forms_ws"
+text = '''"I've seen it, sir, and you have the copies."'''
+
+[[characters.abell.topics.sender]]
+aliases = ["the sender", "sender", "lambert", "j lambert", "mr lambert", "who sent them", "the gentleman"]
+when = "clue:forms_ws"
+text = '''"I took every one of them myself, sir, on the night turn; I remember him, for a gentleman doesn't often wire in cipher at midnight. Youngish, sir, under thirty-five, I'd say, though I never saw much of his face under his hat; a light grey overcoat; and he'd a smell of violets about him, cachous, sir, very strong, as though he'd been at the brandy and didn't want it known. Quick and civil, paid in silver, never waited for his change. He came in last on Sunday night, at eight minutes to twelve. Funny world, sir."'''
+effects = ["clue:abell_sender"]
+
+[[characters.abell.topics.sender]]
+text = '''"I couldn't say anything about any sender, sir. Private, under the Act."'''
+
+# ---------------------------------------------------------------- Mr Hosegood
+
+[characters.hosegood]
+name = "Mr Hosegood"
+aliases = ["hosegood", "mr hosegood", "tobacconist", "old man", "little old man"]
+location = "hosegood_shop"
+description = "Mr Hosegood, tobacconist: little, old, and bright-eyed, in a velvet cap, who had taken in letters for the gentlemen of the Haymarket for forty years and seen everything twice."
+presence = "Mr Hosegood stood behind his counter."
+unknown_topic = '''"Couldn't say, sir," said Hosegood.'''
+unknown_show = '''Hosegood peered at it. "No, sir."'''
+
+[[characters.hosegood.greeting]]
+text = '''"Morning, sir. Tobacco, cigars, cachous? Or is it letters taken in? A penny a letter, sir, and no questions asked; ask me about letters if that's your line."'''
+
+[[characters.hosegood.topics.letters]]
+aliases = ["letters", "letters taken in", "the rack", "rack", "discretion", "names"]
+text = '''"Half a dozen gentlemen use me, sir: actors, gentlemen with wives, gentlemen with creditors. Their names on the pigeon-holes are not always the names their mothers gave them, and I don't ask."'''
+
+[[characters.hosegood.topics.lambert]]
+aliases = ["lambert", "j lambert", "mr lambert", "envelope", "the envelope", "thursday", "thursdays"]
+when = "clue:copies_cto|clue:forms_ws|clue:mall_lambert|clue:ruggles"
+text = '''"Mr Lambert? You know the name, then. Since the beginning of May, sir. A City clerk, a pale lad, brings an envelope for him on a Thursday, a fat one; and now and then there's a telegram for him. Mr Lambert calls for it the same evening or the next, about seven. A youngish gentleman, very pleasant, with his hat well down; and every time he buys a tin of violet cachous, a shilling tin. He eats 'em like a schoolgirl, sir. He was in last Thursday, the same as ever, and took his envelope and his cachous."'''
+effects = ["clue:hosegood"]
+
+# ---------------------------------------------------------------- Moss Swaffer
+
+[characters.swaffer]
+name = "Mr Swaffer"
+aliases = ["swaffer", "mr swaffer", "moss swaffer", "moss", "turf accountant", "large man", "jovial man"]
+location = "swaffer_office"
+description = "Mr Moss Swaffer, turf accountant: large, jovial, and shrewd, in a waistcoat like a flower-bed, with a voice that had shouted the odds at Epsom for thirty years."
+presence = "Mr Swaffer stood at his ledger."
+unknown_topic = '''"Couldn't tell you, Doctor," said Swaffer.'''
+unknown_show = '''Swaffer looked at it. "Not a betting matter."'''
+
+[[characters.swaffer.greeting]]
+text = '''"Morning, sir, morning! Swaffer, turf accountant; credit to gentlemen only. You're not a punter, by your boots; you're a doctor. Well, if it's about one of my gentlemen, sir, I'm a sporting man and a straight one: ask me about my gentlemen, or the City and Suburban, and the ledger's on the desk."'''
+
+[[characters.swaffer.topics.gentlemen]]
+aliases = ["my gentlemen", "gentlemen", "fawsley", "mr fawsley", "orrell", "mr orrell", "clients", "accounts", "the war office"]
+text = '''"Two gentlemen of the War Office on my books, sir. Mr Orrell has a ten-shilling account and pays like the Bank. Mr Fawsley, now: a nice young gentleman, and a plunger. He had forty pound on Foxglove in the City and Suburban, on top of what he owed, and Foxglove ran like a cart-horse, and at the settling he owed me three hundred pound. I told him, Mr Fawsley, I'll have it by the middle of May or I'll have it from your Colonel. And on Friday last he walks in and pays me two hundred in Bank of England notes, cool as you please, and says the rest Monday, which is today, sir, and I've not seen him yet."'''
+effects = ["clue:swaffer"]
+
+[[characters.swaffer.topics.foxglove]]
+aliases = ["the city and suburban", "city and suburban", "foxglove", "the race", "epsom"]
+text = '''"The City and Suburban, sir, at Epsom, Wednesday the 25th of April. Foxglove was a six-year-old they'd been saying great things of all winter, and half London was on him. Last but two. I made a book on it I'll not forget, and some of my gentlemen won't either."'''
+effects = ["clue:swaffer_race"]
+
+# ---------------------------------------------------------------- Ewart Maclure
+
+[characters.maclure]
+name = "Mr Maclure"
+aliases = ["maclure", "mr maclure", "ewart maclure", "scotsman", "lean scotsman", "journalist"]
+location = "clarion_office"
+description = "Mr Ewart Maclure of the Morning Clarion: lean, untidy, and fierce, with ink to his elbows, a Glasgow voice, and a pro-Boer badge in his lapel that most men in London that month would have knocked him down for."
+presence = "Mr Maclure sat at the end of the long table, writing."
+unknown_topic = '''"I've nothing to say to that," said Maclure.'''
+unknown_show = '''Maclure glanced at it. "No."'''
+
+[[characters.maclure.greeting]]
+text = '''"Holmes's man? I know what you've come for. Yes, I called on Hendy on Saturday night, and yes, he threw me out, and no, I didn't shoot him for it. Ask me about Hendy, or about Saturday, or about the leak, which my paper has been trying to print for a month."'''
+
+[[characters.maclure.topics.hendy]]
+aliases = ["hendy", "mr hendy", "noel hendy", "threw me out", "saturday evening"]
+text = '''"The whole City knew somebody in the War Office was selling the news. If the War Office can't keep its own secrets, the public has a right to know it. I found out the names of the cipher clerks, and Hendy was senior, and I called on him at nine on Saturday and offered him fifty pounds for the story. He went white, and then red, and said, 'I'll not be bought, sir,' and showed me the door. I was out of the house by twenty past nine. An honest man, damn him."'''
+effects = ["clue:maclure_hendy"]
+
+[[characters.maclure.topics.saturday]]
+aliases = ["saturday", "saturday night", "where he was", "the night book", "the paper"]
+text = '''"From a quarter past ten till two in the morning I was here, putting the paper to bed, with forty printers and the overseer at my elbow. The overseer's night book is on the table; every page has my initials against it."'''
+effects = ["clue:maclure_alibi"]
+
+[[characters.maclure.topics.leak]]
+aliases = ["the leak", "leak", "the story", "story"]
+text = '''"My guess was the Colonel's household. Everything of weight goes round to his house in Kensington at night, by a messenger; and a house has servants, and servants have friends. I couldn't prove it. I'll tell you this, though: I'd never have printed a word that told the Boers anything. Only that the War Office is a sieve."'''
+effects = ["clue:maclure_leak"]
+
+# ---------------------------------------------------------------- Miss Allardyce, Mrs Allardyce
+
+[characters.winifred]
+name = "Miss Allardyce"
+aliases = ["miss allardyce", "winifred", "winifred allardyce", "girl in lavender", "fiancee", "fiancée"]
+location = "allardyce_room"
+description = "Miss Winifred Allardyce: twenty-three, fair, pale, and very straight-backed, with eyes that had been crying and a mouth that would not."
+presence = "Miss Allardyce sat very straight on the sofa."
+unknown_topic = '''"I don't know," said Miss Allardyce.'''
+unknown_show = '''Miss Allardyce looked at it and away. "No."'''
+
+[[characters.winifred.greeting]]
+text = '''"Dr Watson. Mamma says you've come about Noel." Her voice was quite steady. "I broke our engagement on Thursday. I sent his letter back on Friday unopened. And on Saturday night he... Ask me about Thursday, if you must; or about Noel; or about Saturday night, which I suppose the police will want."'''
+
+[[characters.winifred.topics.thursday]]
+aliases = ["thursday", "the engagement", "engagement", "broke our engagement", "his letter"]
+text = '''"I was in the City with Mamma, at the dressmaker's in Cheapside, and I walked down Newgate Street, and I saw him through the window of a tea shop with a girl, a girl from the telegraph office by her look, sitting close with their heads together, and he was holding her hand. Or papers. I don't know now. I went home and wrote to him. I never let him explain."'''
+effects = ["clue:winifred_thursday", "set:heard_abc"]
+
+[[characters.winifred.topics.noel]]
+aliases = ["noel", "mr hendy", "hendy", "noel hendy"]
+text = '''"He'd been worried for weeks, and wouldn't tell me why. Only once, a fortnight ago, he said there was a friend of his at the office in a bad way: clever, and charming, and deep in debt. He was afraid for him. He said, 'When it's over, Win, I'll tell you everything.'" She looked at the turned-down photograph. "It's over."'''
+effects = ["clue:winifred_noel"]
+
+[[characters.winifred.topics.saturday]]
+aliases = ["saturday night", "saturday", "the police", "night"]
+text = '''"Mamma and I were at the Cardews' dance in Lancaster Gate from ten until after two. I danced every dance. I wanted him to hear of it."'''
+effects = ["clue:winifred_saturday"]
+
+[[characters.winifred.topics.dimmock]]
+aliases = ["miss dimmock", "dimmock", "the girl", "the telegraph girl", "a girl", "papers", "the telegraph office"]
+when = "clue:dimmock"
+text = '''I told her who the girl at the A.B.C. was, and what she had been doing for him, and why. She heard me to the end without moving. Then she put her face in her hands, and Mrs Allardyce took her in her arms, and I let myself out.'''
+effects = ["clue:winifred_truth"]
+
+[characters.mrs_allardyce]
+name = "Mrs Allardyce"
+aliases = ["mrs allardyce", "mamma", "plump lady", "lady in plum", "mother"]
+location = "allardyce_room"
+description = "Mrs Allardyce: plump, kind, flustered, and in plum-coloured silk, who did not know whether to be sorry for her daughter or glad."
+presence = "Mrs Allardyce hovered beside her daughter."
+unknown_topic = '''"Oh, I couldn't say, Doctor," said Mrs Allardyce.'''
+unknown_show = '''Mrs Allardyce looked at it helplessly. "I'm sure I don't know."'''
+
+[[characters.mrs_allardyce.greeting]]
+text = '''"Oh, Doctor, poor Winnie. We were at the Cardews' dance, on Saturday, you know, the two of us, and all the time... Ask me about the dance, if you like; anything to help."'''
+
+[[characters.mrs_allardyce.topics.dance]]
+aliases = ["the dance", "dance", "the cardews", "cardews' dance", "saturday"]
+text = '''"At the Cardews', in Lancaster Gate, from ten o'clock till half past two, and Winnie never sat out once, and the Cardews' footman put us into our carriage. Fifty people saw her."'''
+effects = ["clue:allardyce_dance"]
+
+# ---------------------------------------------------------------- Mrs Varden
+
+[characters.varden]
+name = "Mrs Varden"
+aliases = ["varden", "mrs varden", "landlady", "thin woman", "woman"]
+location = "varden_hall"
+description = "Mrs Varden, Fawsley's landlady: thin, sharp, and in pain, with her face tied up in red flannel for the toothache."
+presence = "Mrs Varden stood in her parlour door with her face tied up."
+unknown_topic = '''"Don't know," said Mrs Varden through her flannel.'''
+unknown_show = '''Mrs Varden squinted at it. "No."'''
+
+[[characters.varden.greeting]]
+text = '''"If you want Mr Fawsley, he's at his office. If it's rooms, I'm full. If it's anything else, ask, and be quick; I've had the toothache since Saturday and not slept a wink. Ask me about Mr Fawsley, or Saturday, for all I care."'''
+
+[[characters.varden.topics.fawsley]]
+aliases = ["mr fawsley", "fawsley", "cyprian fawsley", "his office", "lodger"]
+text = '''"A very gentlemanly young man, and pays when he remembers, which is less than it was. Racing papers all over his room, and bills. But civil. Always civil. And he smells like a scent shop, with those cachous of his."'''
+effects = ["clue:varden_fawsley"]
+
+[[characters.varden.topics.saturday]]
+aliases = ["saturday", "saturday night", "the toothache", "toothache", "not slept"]
+text = '''"Saturday night the tooth came on, and I sat up in my parlour there with a hot brick to my face, with the door ajar. Mr Fawsley told me Sunday he'd come in at nine and gone to bed; well, he may have come in at nine, but I heard his key in the street door and his step on the stair at twenty past twelve, by my clock, which I'd set by the Museum's that morning, and I thought, that's late for a man who's in bed by ten. I didn't say so. It's not my business when my lodgers come in."'''
+effects = ["clue:varden"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.forms_ws]
+part = "town"
+text = "The West Strand forms: four wires to MALLARD, LONDON, in block capitals, signed J. LAMBERT, Grand Hotel, Charing Cross: 2 May 11:58 p.m., 6 May 12:20 a.m., 10 May 11:50 p.m., and Sunday 13 May 11:52 p.m., the night after Hendy died. (WIRES lists them.)"
+
+[clues.abell_sender]
+part = "town"
+text = "Abell took every 'Lambert' wire himself: a youngish man, under thirty-five, in a light grey overcoat, smelling strongly of violet cachous, 'as though he'd been at the brandy'. The last was on Sunday night at 11:52."
+
+[clues.hosegood]
+part = "town"
+text = "Hosegood: since the beginning of May a City clerk leaves a fat envelope on Thursdays for 'Mr Lambert', who calls that evening or the next, about seven: youngish, hat well down, and buys a shilling tin of violet cachous every time. He called last Thursday."
+
+[clues.ledger]
+part = "town"
+text = "Swaffer's ledger, the City and Suburban (25 April): Mr Fawsley £40 on Foxglove, lost, owing £300 after the meeting; Mr Orrell 10s on Foxglove; other clients on Galloper, Hollyhock, and Havelock. Fawsley paid £200 in Bank of England notes on Friday 11 May; £100 due today."
+
+[clues.swaffer]
+part = "town"
+text = "Swaffer: Fawsley, 'a plunger', owed £300 after Foxglove; on Friday he paid £200 in Bank of England notes and promised the rest today. Orrell has a small account and pays."
+
+[clues.swaffer_race]
+part = "town"
+text = "Swaffer: the City and Suburban was run at Epsom on Wednesday 25 April; Foxglove, a six-year-old, came in last but two."
+
+[clues.maclure_hendy]
+part = "town"
+text = "Maclure called on Hendy at nine on Saturday, offering fifty pounds for the story of the leak; Hendy said 'I'll not be bought' and showed him out by 9:20."
+
+[clues.maclure_alibi]
+part = "town"
+text = "Maclure was at the Morning Clarion putting the paper to bed from 10:15 till two; the overseer's night book has his initials against every page from 10:15 to 1:50."
+
+[clues.maclure_leak]
+part = "town"
+text = "Maclure suspected the Colonel's household, since copies go to Kensington by night; he never proved it."
+
+[clues.winifred_thursday]
+part = "town"
+text = "Miss Allardyce broke her engagement on Thursday after seeing Hendy in the A.B.C. in Newgate Street with a girl from the telegraph office, their heads together over papers."
+
+[clues.winifred_noel]
+part = "town"
+text = "Miss Allardyce: a fortnight ago Hendy was afraid for a friend at the office, 'clever, and charming, and deep in debt'."
+
+[clues.winifred_saturday]
+part = "town"
+text = "Miss Allardyce and her mother were at the Cardews' dance in Lancaster Gate from ten until after two on Saturday."
+
+[clues.winifred_truth]
+part = "town"
+text = "I told Miss Allardyce who the girl at the A.B.C. was and what she had been doing for Hendy."
+
+[clues.allardyce_dance]
+part = "town"
+text = "Mrs Allardyce: at the Cardews' dance from ten till half past two; fifty people saw her daughter there."
+
+[clues.varden_fawsley]
+part = "town"
+text = "Mrs Varden: Fawsley pays late, has racing papers and bills all over his room, and smells of cachous."
+
+[clues.varden]
+part = "town"
+text = "Mrs Varden sat up with toothache on Saturday night and heard Fawsley's key in the street door at 12:20 by her clock, though he told her he was in by nine."
+
+[clues.fragment]
+part = "town"
+text = "In Fawsley's grate, a charred corner of Hendy's letter paper, numbered '2' in Hendy's hand: '...by wires handed in at night at the West...', '...a registered address in the City, MALL...', '...it is Cypr...'."
+
+[clues.fawsley_tin]
+part = "town"
+text = "On Fawsley's dressing table: a half-empty tin of violet cachous, racing papers, and unpaid bills."
+
+[clues.grey_coat]
+part = "town"
+text = "Fawsley's light grey overcoat: a brownish stain at the edge of the right cuff, badly sponged; in the right-hand pocket a box of matches from the Grand Hotel, Charing Cross (the address 'Lambert' gives on the forms)."

@@ -1,0 +1,242 @@
+[case]
+id = "playfair"
+title = "The Playfair Telegrams"
+year = 1900
+order = 220
+start = "bs_room"
+help = [
+  "| This case:      HOLD or EXAMINE <thing> TO/IN/WITH <thing> (a glass, a lamp)",
+  "|                 RUB <thing> WITH <thing>",
+]
+coin_name = "sixpence"
+coin_plural = "sixpences"
+hint_intro = "I laid a sixpence on the arm of Holmes's chair. He turned it over with one long finger, and pocketed it without looking at it."
+hint_none = "\"You have the facts, Watson,\" said Holmes. \"Set them in order, as a clerk sets his groups of five, and read them.\""
+hint_broke = "I had no sixpence about me. \"In London, Watson?\" said Holmes. \"Clerks drop them on every stair in Whitehall. Look down.\""
+intro = """
+It was on the morning of Monday, the 14th of May, 1900, four days before the news from Mafeking set London dancing in the streets, that I came down to breakfast and found Sherlock Holmes still in yesterday's clothes, among a litter of foolscap, with the look of a man who has sat up all night over a problem and enjoyed every minute of it.
+
+"Mycroft was here last night, Watson," said he. "Here, in this room, on a Sunday, at ten o'clock; I do not think he has climbed a stair in Baker Street since the Bruce-Partington business. A cipher clerk at the War Office, one Noel Hendy, was found yesterday morning in his rooms in Pimlico, shot through the head, with his own revolver in his hand and a letter on his table confessing that the telegrams from the Cape have been read. And so they have: for a month the Kaffir market in Throgmorton Street has known what Lord Roberts was doing before the War Office told the newspapers. The police are satisfied. The War Office is delighted. Mycroft is neither, and nor, I find, am I."
+"""
+intro_note = "[This is a big case, and an open one: there is much to look into, in many parts of London, in any order you like. From the street you may CAB TO any place you have heard of (or GO TO it); MAP lists them. NOTEBOOK shows your notes by place. Sixpences found while exploring buy hints from Holmes with HINT. Cipher telegrams you find are listed by WIRES; SQUARE draws the square a keyword makes.]"
+parts = [
+  { id = "baker", title = "Baker Street and Pall Mall" },
+  { id = "wo", title = "The War Office" },
+  { id = "pimlico", title = "Pimlico" },
+  { id = "city", title = "The City" },
+  { id = "town", title = "About London" },
+]
+
+[verbs]
+hold = ["hold", "tilt", "slant"]
+rub = ["rub", "shade", "scribble"]
+
+# ================================================================ the cipher wires
+
+[case.playfair.wires.a]
+deal = ["copies_cto", "forms_ws"]
+label = "To MALLARD LONDON. Handed in at the West Strand office, Wednesday 2 May, 11:58 p.m."
+groups = "PGCAN YZSBQ EMCPU FHLQG PGXA"
+text = "Roberts marches tomorrow"
+key = "FOXGLOVE"
+clue = "read_a"
+
+[case.playfair.wires.b]
+deal = ["copies_cto", "forms_ws"]
+label = "To MALLARD LONDON. Handed in at the West Strand office, Sunday 6 May, 12:20 a.m."
+groups = "EAYND ABPBS LPPCK VEHSN XVFGX MRFCB BM"
+text = "Vet River crossed Boers falling back"
+key = "FOXGLOVE"
+clue = "read_b"
+
+[case.playfair.wires.c]
+deal = ["copies_cto", "forms_ws"]
+label = "To MALLARD LONDON. Handed in at the West Strand office, Thursday 10 May, 11:50 p.m."
+groups = "RYXGF PNZVI QCUWN KBWEY WG"
+text = "Kroonstad Saturday buy"
+key = "FOXGLOVE"
+clue = "read_c"
+
+[case.playfair.wires.d]
+deal = "copies_cto"
+label = "To LAMBERT, CARE OF HOSEGOOD, 41 HAYMARKET. Handed in at Throgmorton Street, Wednesday 9 May, 10:05 a.m."
+groups = "QEZKV PWFUD YPNMB WZPWE OSXCV A"
+text = "Payment Thursday usual place"
+key = "FOXGLOVE"
+clue = "read_d"
+
+[case.playfair.wires.e]
+deal = "forms_ws"
+label = "To MALLARD LONDON. Handed in at the West Strand office, Sunday 13 May, 11:52 p.m."
+groups = "ICPEQ FPVBQ ICOVM KRFEY UGSDF PIVWG"
+text = "Mahon near Mafeking buy on Monday"
+key = "FOXGLOVE"
+clue = "read_e"
+
+# ================================================================ travel
+
+[case.travel]
+from = ["bs_street", "pall_mall", "cambridge_st", "horseferry", "newgate_street", "throgmorton", "strand", "haymarket", "fleet_street", "porchester", "torrington"]
+not_here = "There was no cab to be had indoors. We must go out into the street first."
+text = "I took a hansom to {name}."
+
+[case.travel.places.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "home", "221b", "our rooms", "holmes"]
+text = "I took a hansom back to Baker Street through the bright May morning."
+
+[case.travel.places.pall_mall]
+name = "Pall Mall"
+aliases = ["pall mall", "the war office", "war office", "the diogenes club", "diogenes club", "diogenes", "mycroft", "cumberland house"]
+text = "I drove down to Pall Mall, where the War Office sprawls behind its long grimy front, and the Diogenes Club keeps its blinds half drawn against the world."
+
+[case.travel.places.cambridge_st]
+name = "Cambridge Street, Pimlico"
+aliases = ["pimlico", "cambridge street", "hendy's rooms", "hendy's lodgings", "his lodgings", "no 31", "31 cambridge street", "mrs gedney's"]
+text = "I drove down past Victoria into the long pale streets of Pimlico, all stucco and area railings, and stopped in Cambridge Street."
+
+[case.travel.places.horseferry]
+name = "the mortuary, Horseferry Road"
+aliases = ["the mortuary", "mortuary", "horseferry road", "dr twentyman", "the police surgeon"]
+text = "I drove to the mortuary in Horseferry Road, a little brick building behind the Westminster police court."
+
+[case.travel.places.newgate_street]
+name = "Newgate Street"
+aliases = ["newgate street", "the a b c", "the abc", "a b c", "abc", "tea shop", "the tea shop", "st martin's le grand", "the central telegraph office", "central telegraph office", "the cto", "cto"]
+when = "flag:heard_abc"
+text = "I drove into the City by Holborn and Newgate Street, where the great grey Central Telegraph Office stands over against the General Post Office at St Martin's le Grand."
+
+[case.travel.places.throgmorton]
+name = "Throgmorton Street"
+aliases = ["throgmorton street", "the city", "city", "the kaffir circus", "kaffir circus", "the stock exchange", "stock exchange", "mallalieu's", "mallard", "mr mallalieu"]
+text = "I drove into the City, and left the cab where Throgmorton Street grows too narrow and too crowded for anything on wheels."
+
+[case.travel.places.strand]
+name = "the West Strand"
+aliases = ["the west strand", "west strand", "the west strand office", "west strand office", "the telegraph office", "telegraph office", "the strand", "strand"]
+when = "flag:heard_ws"
+text = "I drove to the West Strand, where the telegraph office by Charing Cross keeps its doors open day and night."
+
+[case.travel.places.haymarket]
+name = "the Haymarket"
+aliases = ["the haymarket", "haymarket", "41 haymarket", "hosegood's", "hosegood", "the tobacconist", "tobacconist", "swaffer's", "swaffer", "the turf accountant"]
+when = "flag:heard_haymarket"
+text = "I drove to the Haymarket, which by day is all cab horses and theatre bills and sporting gentlemen in light overcoats."
+
+[case.travel.places.fleet_street]
+name = "Fleet Street"
+aliases = ["fleet street", "the morning clarion", "morning clarion", "the clarion", "clarion", "maclure"]
+when = "flag:heard_clarion"
+text = "I drove east along the Strand into Fleet Street, between the newspaper offices with their great gilt names."
+
+[case.travel.places.porchester]
+name = "Porchester Terrace, Bayswater"
+aliases = ["porchester terrace", "bayswater", "miss allardyce", "the allardyces", "allardyce", "winifred"]
+when = "flag:heard_winifred"
+text = "I drove up through the Park to Bayswater, where Porchester Terrace runs north from the gardens in two long rows of cream stucco."
+
+[case.travel.places.torrington]
+name = "Torrington Square, Bloomsbury"
+aliases = ["torrington square", "bloomsbury", "fawsley's lodgings", "fawsley's rooms", "mrs varden's", "varden"]
+when = "flag:heard_torrington"
+text = "I drove up to Bloomsbury, to Torrington Square, a quiet backwater of lodging houses behind the British Museum."
+
+# ================================================================ clues: the wires read
+
+[clues.read_a]
+part = "city"
+text = "Wire of Wednesday 2 May, 11:58 p.m., to MALLARD, read with FOXGLOVE: ROBERTS MARCHES TOMORROW. (The Cape book: received 9:40 p.m., read by Mr Fawsley, given out next day at noon.)"
+
+[clues.read_b]
+part = "city"
+text = "Wire of Sunday 6 May, 12:20 a.m., to MALLARD, read with FOXGLOVE: VET RIVER CROSSED BOERS FALLING BACK. (The Cape book: received Saturday 8:50 p.m., read by Mr Fawsley, given out Monday at noon.)"
+
+[clues.read_c]
+part = "city"
+text = "Wire of Thursday 10 May, 11:50 p.m., to MALLARD, read with FOXGLOVE: KROONSTAD SATURDAY BUY. (The Cape book: received 8:15 p.m., read by Mr Orrell, given out next day at noon.)"
+
+[clues.read_d]
+part = "city"
+text = "Wire of Wednesday 9 May from Throgmorton Street to Lambert, care of Hosegood, read with FOXGLOVE: PAYMENT THURSDAY USUAL PLACE."
+
+[clues.read_e]
+part = "city"
+text = "Wire of Sunday 13 May, 11:52 p.m., to MALLARD, read with FOXGLOVE: MAHON NEAR MAFEKING BUY ON MONDAY. Hendy had been dead a day. (The Cape book: received 7:00 p.m., read by Mr Orrell, given out today at noon.) Whoever was selling the news, it was not Hendy."
+
+# ================================================================ tests
+
+[test]
+walkthrough = [
+  # ---- Baker Street
+  "examine breakfast table", "take kaffir list", "examine kaffir list", "take sixpence", "talk to holmes",
+  "ask holmes about the case", "ask holmes about playfair's cipher", "ask holmes about the kaffir market", "go down",
+  # ---- Pall Mall: Mycroft, the War Office
+  "cab to pall mall", "go north", "talk to mycroft", "ask mycroft about the leak", "ask mycroft about hendy",
+  "ask mycroft about the cipher room", "ask mycroft about authority", "go south",
+  "go south", "talk to nunn", "ask nunn about the book", "examine desk", "ask nunn about hendy",
+  "ask nunn about any gentleman", "examine umbrella-stand", "take sixpence",
+  "go up", "go east", "examine rota", "examine bare desk", "examine windows", "take sixpence",
+  "talk to fawsley", "ask fawsley about noel", "ask fawsley about saturday", "ask fawsley about the work",
+  "examine fawsley", "examine second desk", "ask fawsley about the sporting life",
+  "talk to orrell", "ask orrell about saturday", "ask orrell about hendy", "ask orrell about the work",
+  "ask orrell about fawsley", "examine third desk", "ask orrell about the flask",
+  "talk to cattermole", "ask cattermole about the papers", "ask cattermole about mr hendy", "ask cattermole about saturday",
+  "go west", "go west", "talk to colonel", "ask colonel about hendy", "ask colonel about the cape book", "examine press",
+  "ask colonel about the copies", "go east", "go down", "go out",
+  # ---- Pimlico
+  "cab to pimlico", "talk to blewitt", "ask blewitt about saturday night", "examine no 31", "go in",
+  "talk to mrs gedney", "ask mrs gedney about saturday night", "ask mrs gedney about mr hendy",
+  "go up", "talk to mackinnon", "ask mackinnon about the case", "ask mackinnon about the letter", "ask mackinnon about the revolver",
+  "examine writing table", "take confession", "examine confession", "take pad", "examine pad", "take blotting-book",
+  "examine blotting-book", "take pencil", "examine lamp", "rub pad with pencil", "examine blotting-book in looking-glass",
+  "examine bureau", "examine bookcase", "examine chair", "take cachou", "examine cachou",
+  "go north", "examine wardrobe", "examine washstand", "take sixpence", "go south",
+  "go up", "talk to pocklington", "ask pocklington about saturday", "ask pocklington about hendy", "go down",
+  "go down", "go down", "examine door", "examine deal table", "examine dresser", "take sixpence",
+  "talk to kezia", "ask kezia about saturday", "ask kezia about the muffler", "go up", "go out",
+  # ---- the mortuary
+  "cab to the mortuary", "go south", "talk to twentyman", "ask twentyman about the wound", "ask twentyman about the time of death",
+  "examine body", "ask twentyman about the bruises", "examine clothes", "take pocketbook", "examine pocketbook", "go north",
+  # ---- Pall Mall again: Mycroft on MALLARD, Cattermole's truth
+  "cab to pall mall", "go north", "ask mycroft about mallard", "go south",
+  "go south", "go up", "go east", "ask cattermole about saturday", "go west", "go west", "show pocketbook to colonel", "go east", "go down", "go out",
+  # ---- the A.B.C.
+  "cab to newgate street", "go south", "talk to florrie", "ask florrie about thursday", "talk to miss dimmock",
+  "ask miss dimmock about mr hendy", "examine copies", "examine tables", "take sixpence", "go north",
+  # ---- the keyword and the wires
+  "square foxglove", "wires a", "decode a as roberts marches tomorrow", "decode b as vet river crossed boers falling back",
+  "decode c as kroonstad saturday buy", "decode d as payment thursday usual place",
+  # ---- Throgmorton Street
+  "cab to throgmorton street", "talk to bellamy", "ask bellamy about the market", "ask bellamy about this morning",
+  "examine crowd", "take sixpence", "examine brass plate", "go north", "talk to ruggles", "ask ruggles about the errands",
+  "go north", "talk to mallalieu", "ask mallalieu about the market", "ask mallalieu about his correspondents", "examine warning note",
+  "ask mallalieu about saturday", "go south", "go down",
+  # ---- the Haymarket
+  "cab to the haymarket", "go west", "talk to hosegood", "ask hosegood about letters", "examine counter", "take sixpence",
+  "ask hosegood about lambert", "go east", "go up", "talk to swaffer", "ask swaffer about my gentlemen",
+  "ask swaffer about the city and suburban", "examine ledger", "go down",
+  # ---- the West Strand
+  "cab to the west strand", "go north", "talk to abell", "ask abell about the forms", "show mycroft's letter to abell",
+  "examine forms", "ask abell about the gentleman", "examine counter", "take sixpence", "go south",
+  "decode e as mahon near mafeking buy on monday",
+  # ---- Fleet Street
+  "cab to fleet street", "examine newsboys", "take sixpence", "go south", "talk to maclure", "ask maclure about hendy",
+  "ask maclure about saturday", "ask maclure about the leak", "examine long table", "go north",
+  # ---- Bayswater
+  "cab to bayswater", "go east", "talk to miss allardyce", "ask miss allardyce about thursday", "ask miss allardyce about noel",
+  "ask miss allardyce about saturday night", "ask miss allardyce about miss dimmock", "talk to mrs allardyce",
+  "ask mrs allardyce about the dance", "go west",
+  # ---- Torrington Square
+  "cab to torrington square", "go west", "talk to mrs varden", "ask mrs varden about mr fawsley", "ask mrs varden about saturday",
+  "go out",
+  # ---- MacKinnon, the search
+  "cab to pimlico", "go in", "go up", "ask mackinnon about fawsley", "go down", "go out",
+  "cab to torrington square", "go west", "go up", "examine grate", "take charred corner", "examine charred corner",
+  "examine dressing table", "examine grey overcoat", "go down", "go out",
+  # ---- the reckoning
+  "cab to baker street", "go in", "hint", "y",
+  "accuse", "fawsley", "fawsley", "page one", "forced", "playfair", "silence", "courting", "name him", "y",
+]
+wrong_path = [
+  "accuse", "shot himself", "letter seemed", "confession", "his own hand", "talk in the clubs", "hampstead", "lambeth", "shame", "y", "",
+]

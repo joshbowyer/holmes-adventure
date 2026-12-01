@@ -1,0 +1,317 @@
+# ====================================================================================
+# THE CITY: NEWGATE STREET AND THE A.B.C.; THROGMORTON STREET AND MALLALIEU'S
+# ====================================================================================
+
+[rooms.newgate_street]
+name = "Newgate Street"
+aliases = ["newgate street", "street", "st martin's le grand"]
+description = """
+Newgate Street, where it runs into St Martin's le Grand: on the one hand the great grey bulk of the Central Telegraph Office, humming like a hive, with telegraph girls in plain dark stuff going in and out at its side door; on the other the plate-glass front of an A.B.C. tea shop, its door to the south.
+"""
+[rooms.newgate_street.exits]
+south = { to = "abc_shop", aliases = ["a b c", "abc", "the a b c", "tea shop", "shop", "door"] }
+in = { to = "abc_shop", aliases = ["tea shop", "abc"] }
+central = { blocked = "The side door of the Central Telegraph Office was for the staff, and a porter in a peaked cap stood in it to say so. Whoever I wanted from there, I should do better to wait for them where they took their tea.", aliases = ["central telegraph office", "telegraph office", "cto", "side door", "post office"] }
+
+[rooms.abc_shop]
+name = "The A.B.C., Newgate Street"
+aliases = ["a b c", "abc", "tea shop"]
+description = """
+A long white tea shop of marble-topped tables and bentwood chairs, steamy and loud, full of clerks and telegraph girls at their tea. At a table by the window sat a young woman in a plain dark stuff gown, alone, with an untouched bun before her; a waitress in a white cap went among the tables with a tray. The street was to the north.
+"""
+[rooms.abc_shop.exits]
+north = { to = "newgate_street", aliases = ["street", "newgate street", "out", "door"] }
+out = { to = "newgate_street", aliases = ["street"] }
+
+[rooms.throgmorton]
+name = "Throgmorton Street"
+aliases = ["throgmorton street", "street", "kaffir circus", "the kaffir circus"]
+description = """
+Throgmorton Street, so narrow and so packed with silk hats that a man could hardly see the pavement: the Kaffir Circus, where the mining shares that the Stock Exchange will not hold indoors are bought and sold in the open street, at the top of every voice. A dapper little man with a flower in his coat had his back against the Exchange railings. Up a court to the north, a brass plate on a doorway said MALLALIEU, FIRST FLOOR.
+"""
+[rooms.throgmorton.exits]
+north = { to = "mall_outer", aliases = ["court", "mallalieu's", "mallalieu", "doorway", "first floor", "office"] }
+
+[rooms.mall_outer]
+name = "Mr Mallalieu's Outer Office"
+aliases = ["outer office", "office"]
+description = """
+An outer office of the City sort: a mahogany counter, a tape machine chattering under a glass bell, a telegram rack, and a pale clerk on a high stool. A door with frosted glass, lettered PRIVATE, was to the north; the stair went down to the court.
+"""
+[rooms.mall_outer.exits]
+north = { to = "mall_inner", aliases = ["private", "door", "inner office", "mallalieu's room"] }
+down = { to = "throgmorton", aliases = ["stair", "stairs", "court", "street", "out"] }
+out = { to = "throgmorton", aliases = ["street"] }
+
+[rooms.mall_inner]
+name = "Mr Mallalieu's Room"
+aliases = ["mallalieu's room", "inner office", "private office"]
+description = """
+A hot, rich room of Turkey carpet and red leather, with a great desk and a cigar box on it the size of a portmanteau, and on the wall a map of South Africa with the Rand coloured in gold. A stout, glossy man with a black beard and diamond studs sat behind the desk. The outer office was to the south.
+"""
+[rooms.mall_inner.exits]
+south = { to = "mall_outer", aliases = ["outer office", "out", "door"] }
+out = { to = "mall_outer", aliases = ["outer office"] }
+
+# ---------------------------------------------------------------- items
+
+[items.cto]
+name = "Central Telegraph Office"
+aliases = ["central telegraph office", "telegraph office", "cto", "girls", "side door", "bulk", "hive"]
+location = "newgate_street"
+scenery = true
+description = "The Central Telegraph Office: every telegram in the kingdom, they say, goes through its galleries on the way to somewhere else, and a thousand clerks and girls sit there at their instruments, day and night."
+
+[items.abc_tables]
+name = "tables"
+aliases = ["marble-topped tables", "chairs", "bentwood chairs", "clerks", "telegraph girls", "window", "bun"]
+location = "abc_shop"
+scenery = true
+container = true
+surface = true
+description = "Marble-topped tables, wet with tea rings, and the clerks and telegraph girls of St Martin's le Grand bent over their buns."
+details = [ { when = "loc:coin_abc:abc_tables", text = "On an empty table by the door somebody had left a sixpence under a saucer." } ]
+
+[items.coin_abc]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "abc_tables"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.circus]
+name = "crowd"
+aliases = ["silk hats", "kaffir circus", "railings", "exchange railings", "the exchange", "pavement"]
+location = "throgmorton"
+scenery = true
+container = true
+description = "A roaring crowd of silk hats, buying and selling Rand Mines and Chartereds and Bechuanaland Exploration at the top of their lungs, with one eye on the telegraph boys."
+details = [ { when = "loc:coin_circus:circus", text = "In the gutter by the railings, under the feet of the crowd, a sixpence glinted." } ]
+
+[items.coin_circus]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "circus"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.brass_plate_m]
+name = "brass plate"
+aliases = ["plate", "court", "doorway"]
+location = "throgmorton"
+scenery = true
+description = "MALLALIEU. FIRST FLOOR. And under it, smaller: Telegraphic Address, MALLARD, LONDON."
+
+[items.tape_machine]
+name = "tape machine"
+aliases = ["tape", "glass bell", "counter", "telegram rack", "rack", "stool"]
+location = "mall_outer"
+scenery = true
+description = "The tape machine ticked out the prices under its glass bell. The telegram rack held a sheaf of this morning's wires, all from brokers."
+
+[items.mall_desk]
+name = "great desk"
+aliases = ["desk", "cigar box", "map", "map of south africa", "rand", "turkey carpet"]
+location = "mall_inner"
+scenery = true
+description = "A desk you could have driven a dog-cart across, a cigar box to match, and a map of South Africa on the wall with the gold of the Rand painted in gold."
+
+# ---------------------------------------------------------------- Miss Dimmock
+
+[characters.dimmock]
+name = "Miss Dimmock"
+aliases = ["dimmock", "miss dimmock", "lettice dimmock", "lettice", "young woman", "telegraph girl", "l d"]
+location = "abc_shop"
+description = "Miss Lettice Dimmock, telegraphist of the Central Telegraph Office: twenty-four, small, neat, and quick, in a plain dark gown, with ink-stained fingers and grave grey eyes."
+presence = "Miss Dimmock sat alone at a table by the window."
+unknown_topic = '''"I couldn't say," said Miss Dimmock.'''
+unknown_show = '''Miss Dimmock looked at it and shook her head.'''
+
+[[characters.dimmock.greeting]]
+text = '''She looked up quickly. "Were you looking for me? I'm Miss Dimmock, if you were. Is it..." She stopped, and began again. "Is it about Mr Hendy? He was to send me word on Saturday, and he never did. I've been sitting here every tea-time since."'''
+
+[[characters.dimmock.topics.hendy]]
+aliases = ["mr hendy", "hendy", "noel hendy", "him", "word", "saturday"]
+when = "!clue:dimmock"
+text = '''I told her, as gently as I could. She did not cry; she sat quite still, and the bun went on lying on its plate. Then she opened her bag.
+
+"He came to me three weeks ago," she said, "through a girl I know at his office's post room. He said the War Office news was being sent out by somebody, in cipher, to an address in the City, and he couldn't get at the telegrams, and I could: every telegram in London goes through our galleries. So I watched for MALLARD, and when one went through on my instrument, or my friends', I copied it on a flimsy and gave it him here, at a quarter past six; the last on Friday. It's against the Act. I'd lose my place, and worse. I kept copies of my own, in case." She put four flimsies into my hand. "He said they were reading his country's news to sell it. That's all I know. I never knew who. He didn't either, he said; not for certain." She looked at the window. "He said on Friday he very nearly had it."'''
+effects = ["clue:dimmock", "give:cto_copies"]
+
+[[characters.dimmock.topics.hendy]]
+when = "clue:dimmock"
+text = '''"I've given you everything I had, Doctor. Find whoever it was."'''
+
+[items.cto_copies]
+name = "Miss Dimmock's copies"
+aliases = ["copies", "flimsies", "flimsy", "miss dimmock's copies", "cto copies", "wires", "telegrams"]
+location = "nowhere"
+withhold = true
+description = "Four flimsy sheets in a telegraphist's round hand, each the copy of a wire as it passed through the Central Office: three to MALLARD, LONDON, handed in at the West Strand office late at night, and one the other way, from Throgmorton Street to J. Lambert, care of Hosegood, 41 Haymarket. All in groups of five letters."
+clue = "copies_cto"
+on_examine = [ { effects = ["set:heard_ws", "set:heard_haymarket"] } ]
+take_text = "I took Miss Dimmock's copies."
+
+# ---------------------------------------------------------------- Florrie
+
+[characters.florrie]
+name = "Florrie"
+aliases = ["florrie", "waitress", "white cap"]
+location = "abc_shop"
+description = "Florrie, a waitress of the A.B.C.: plump, quick, and observant, with a tray that never spilt."
+presence = "Florrie, the waitress, went between the tables."
+unknown_topic = '''"Couldn't say, I'm sure," said Florrie.'''
+unknown_show = '''Florrie looked at it over her tray. "No."'''
+
+[[characters.florrie.greeting]]
+text = '''"Tea, sir? Bun? You'll be wanting the young lady by the window, I expect; they all do, but she's not for them. Or is it Thursday? There was a to-do Thursday."'''
+
+[[characters.florrie.topics.thursday]]
+aliases = ["thursday", "a to-do", "to-do", "the young lady", "her gentleman", "hendy"]
+text = '''"Her gentleman come in at a quarter past six, Thursday, same as always, a thin clever-looking gentleman, and they sat with their heads together over some papers, close. And a young lady in lavender, a real lady, comes and looks in at the window, and sees them, and goes as white as my apron, and goes off up the street with her handkerchief to her mouth. He never saw her. I could have told him; but it's not my place."'''
+effects = ["clue:florrie"]
+
+# ---------------------------------------------------------------- Dandy Bellamy
+
+[characters.bellamy]
+name = "Mr Bellamy"
+aliases = ["bellamy", "mr bellamy", "dandy bellamy", "dandy", "jobber", "dapper little man", "little man"]
+location = "throgmorton"
+description = "Mr 'Dandy' Bellamy, jobber in Kaffirs: small, dapper, sharp as a needle, with a gardenia in his coat and a voice gone to a croak with shouting."
+presence = "Dandy Bellamy leaned against the Exchange railings, watching the crowd."
+unknown_topic = '''"Ask me another, Doctor," croaked Bellamy.'''
+unknown_show = '''Bellamy squinted at it. "Not my market."'''
+
+[[characters.bellamy.greeting]]
+text = '''"Doctor! You don't look like a buyer; you look like a question. Bellamy; they call me Dandy. Ask me about the market, if you want to know who knows what; or about this morning, which was a rum go."'''
+
+[[characters.bellamy.topics.market]]
+aliases = ["the market", "market", "who knows what", "kaffirs", "the buyer", "buyer"]
+text = '''"There's one man in the Circus who's always first, Doctor, and always right: Mallalieu, up the court there. The street calls him MALLARD, from his telegraphic address. Three times since the end of April he's been in at ten in the morning, buying like a madman, on news the War Office didn't give out till noon. We've all noticed it. Nobody likes to say so; we'd like to know how he does it ourselves."'''
+effects = ["clue:bellamy_market"]
+
+[[characters.bellamy.topics.morning]]
+aliases = ["this morning", "morning", "a rum go", "rum go", "today", "mafeking"]
+text = '''"At ten this morning Mallalieu bought every Bechuanaland and Mafeking share he could lay his fat hands on, and there's not a word of news in London: not a whisper, Doctor. And the War Office posts at noon. You mark me: there'll be news of Mafeking on the board at twelve, and he knew it last night." He spat neatly. "Somebody's still telling him."'''
+effects = ["clue:bellamy_monday"]
+
+# ---------------------------------------------------------------- Alf Ruggles
+
+[characters.ruggles]
+name = "Ruggles"
+aliases = ["ruggles", "alf ruggles", "alf", "clerk", "pale clerk"]
+location = "mall_outer"
+description = "Alf Ruggles, Mr Mallalieu's clerk: pale, pimpled, and loyal to his wages."
+presence = "Ruggles, the clerk, sat on his high stool."
+unknown_topic = '''"Couldn't say, sir," said Ruggles.'''
+unknown_show = '''Ruggles looked at it. "No, sir."'''
+
+[[characters.ruggles.greeting]]
+text = '''"Good morning, sir. Mr Mallalieu's in, sir, through there; you may go in. Or if it's me you want, sir, I'm only the clerk: I keep the books and run the errands."'''
+
+[[characters.ruggles.topics.errands]]
+aliases = ["the errands", "errands", "run the errands", "thursdays", "thursday", "envelope", "the envelope", "hosegood's", "lambert", "payment"]
+when = "clue:read_d|clue:hosegood|clue:mall_lambert"
+text = '''He looked at the frosted door, and lowered his voice. "Thursdays, sir, I take an envelope to Hosegood's, the tobacconist in the Haymarket, for a Mr Lambert. Sealed. Heavy, like notes. I give it to Mr Hosegood and come away; I've never seen Mr Lambert in my life, nor heard of him but on the envelope. Last Thursday the same."'''
+effects = ["clue:ruggles", "set:heard_haymarket"]
+
+[[characters.ruggles.topics.errands]]
+text = '''"I run my master's errands, sir, and hold my tongue about 'em. That's what he pays me for."'''
+
+[[characters.ruggles.topics.books]]
+aliases = ["the books", "books", "keep the books"]
+text = '''"Mr Mallalieu's books, sir, are Mr Mallalieu's business."'''
+
+# ---------------------------------------------------------------- Edgar Mallalieu
+
+[characters.mallalieu]
+name = "Mr Mallalieu"
+aliases = ["mallalieu", "mr mallalieu", "edgar mallalieu", "mallard", "stout man", "glossy man", "black beard"]
+location = "mall_inner"
+description = "Mr Edgar Mallalieu: stout, glossy, black-bearded, with diamond studs, and the small, hot, clever eyes of a man who has never in his life done anything for nothing."
+presence = "Mr Mallalieu sat behind his great desk with a cigar, a fur-collared coat over the back of his chair."
+unknown_topic = '''"I don't know what you're talking about, Doctor," said Mallalieu.'''
+unknown_show = '''Mallalieu glanced at it. "Never seen it."'''
+
+[[characters.mallalieu.greeting]]
+text = '''He did not get up. "A doctor, Ruggles says, from Baker Street. I'm not ill. Mallalieu. Sit down if you like. Ask me about the market, or my business, or my Saturday, if it's the police who want to know; I've nothing to hide that a gentleman need hide."'''
+
+[[characters.mallalieu.topics.market]]
+aliases = ["the market", "market", "my business", "business", "kaffirs", "buying", "this morning", "ten o'clock"]
+text = '''"I read the war like a book, Doctor. I've a head for it, and correspondents everywhere, like any man in the Street. When Roberts is ready to move, I can feel it, as a farmer feels rain. I bought this morning because Mafeking's due, and that's all I'll say to a man without a warrant."'''
+effects = ["clue:mallalieu_denial"]
+
+[[characters.mallalieu.topics.lambert]]
+aliases = ["lambert", "j lambert", "mr lambert", "hosegood's", "hosegood", "the haymarket", "the envelope", "payment", "your correspondent", "correspondent", "correspondents", "your correspondents", "my correspondents", "the wires", "wires", "the cipher", "playfair"]
+when = "clue:read_a|clue:read_b|clue:read_c|clue:read_d|clue:read_e|clue:ruggles|clue:hosegood"
+text = '''He looked at me for a long moment, and then he laughed, not pleasantly, and put down his cigar. "So you've read 'em. Very well. There's no law against buying news, Doctor, and no law that I know of against a man wiring me in cipher; merchants do it every day. Yes: a correspondent who calls himself Lambert. He wrote to me at the end of April, in printed capitals, and offered me the war two hours early for a hundred pounds a wire; he sent me the key-word of his cipher on a card, and I learnt it and burnt the card. I pay him in notes at a tobacconist's in the Haymarket. I've never set eyes on him, and I never asked; a man doesn't look a gift horse in the mouth." He opened a drawer and tossed a half-sheet on the desk. "And on Saturday this came by the first post. Take it; it's no use to me."'''
+effects = ["clue:mall_lambert", "give:warning_note", "set:heard_haymarket"]
+
+[[characters.mallalieu.topics.saturday]]
+aliases = ["saturday", "my saturday", "saturday night", "cambridge street", "pimlico", "the hansom", "hansom", "7144", "fur coat", "fur-collared coat"]
+when = "clue:blewitt"
+text = '''He went a dark red above the beard, and was quiet for a while. "The cab's number. You people. Very well: I went to Pimlico. Saturday's note said a clerk of the cipher room called H. suspected; I'd heard the clerk's name was Hendy, and where he lived, from a man at my club who knows the War Office. I thought I'd make him an offer: two hundred pounds to go on suspecting quietly. I got there at ten to twelve, and the house was black as your hat, not a light in it, and I stood on the steps like a fool and thought better of it, and went home to Hampstead. I never saw him. I never knew he was dead till I read it this morning, and I'll swear to that in any court in England."'''
+effects = ["clue:mall_night"]
+
+[[characters.mallalieu.topics.saturday]]
+text = '''"At home in Hampstead, Doctor, by eleven, like a Christian."'''
+
+[items.fur_coat]
+name = "fur-collared coat"
+aliases = ["coat", "fur coat", "fur collar", "chair"]
+location = "mall_inner"
+scenery = true
+description = "A heavy overcoat with a deep collar of sealskin, a great deal too warm for May: the coat of a man who drives home late."
+
+[items.warning_note]
+name = "warning note"
+aliases = ["note", "half-sheet", "half sheet", "warning", "block capitals"]
+location = "nowhere"
+withhold = true
+description = "A half-sheet of common notepaper, in pencilled block capitals: H. OF THE CIPHER ROOM SUSPECTS. SIT TIGHT. L. It was postmarked London W.C., Friday, 11 May, 6:45 p.m."
+clue = "warning_note"
+take_text = "I took the note."
+
+# ---------------------------------------------------------------- clues
+
+[clues.copies_cto]
+part = "city"
+text = "Miss Dimmock's copies: three wires to MALLARD, LONDON, handed in at the West Strand late at night (2 May, 6 May, 10 May), and one from Throgmorton Street to J. Lambert, care of Hosegood, 41 Haymarket (9 May). All in Playfair's cipher. (WIRES lists them.)"
+
+[clues.dimmock]
+part = "city"
+text = "Miss Dimmock, telegraphist at the Central Telegraph Office: three weeks ago Hendy asked her to watch for wires to MALLARD; she copied them for him at the A.B.C. at 6:15. Hendy did not know the sender for certain; on Friday he said he very nearly had it."
+
+[clues.florrie]
+part = "city"
+text = "Florrie, at the A.B.C.: on Thursday at 6:15 Hendy sat with Miss Dimmock over papers, and a young lady in lavender looked in at the window, saw them, and went off in tears."
+
+[clues.bellamy_market]
+part = "city"
+text = "Bellamy: Mallalieu, 'MALLARD' from his telegraphic address, has three times since the end of April bought at ten on news the War Office gave out at noon."
+
+[clues.bellamy_monday]
+part = "city"
+text = "Bellamy: at ten this morning, Monday, Mallalieu bought every Mafeking share he could get, with no news yet in London. Somebody told him last night."
+
+[clues.ruggles]
+part = "city"
+text = "Ruggles: every Thursday he takes a sealed envelope, heavy like notes, to Hosegood's, the tobacconist in the Haymarket, for a 'Mr Lambert' he has never seen."
+
+[clues.mallalieu_denial]
+part = "city"
+text = "Mallalieu says he buys on his own judgement: he 'reads the war like a book'."
+
+[clues.mall_lambert]
+part = "city"
+text = "Mallalieu owns that 'Lambert' wrote to him in April in printed capitals, offering the war's news two hours early at a hundred pounds a wire, sent him the keyword on a card (burnt), and is paid in notes at Hosegood's in the Haymarket. He has never seen him."
+
+[clues.warning_note]
+part = "city"
+text = "The note Mallalieu had by Saturday's first post: 'H. OF THE CIPHER ROOM SUSPECTS. SIT TIGHT. L.' In pencilled capitals, posted London W.C., Friday 11 May, 6:45 p.m."
+
+[clues.mall_night]
+part = "city"
+text = "Mallalieu owns he drove to Cambridge Street at 11:50 on Saturday to offer Hendy two hundred pounds for his silence, found the house dark, and drove home to Hampstead without knocking."

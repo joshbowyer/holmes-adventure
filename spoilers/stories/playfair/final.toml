@@ -1,0 +1,207 @@
+# ================================================================ the reckoning (hint)
+
+[[hints]]
+id = "reckoning"
+ready = true
+texts = [
+  "\"Who could know the news before the wires were sent, Watson, and who could be at the West Strand when they were? The rota, the Cape book, and the porter's book will tell you, wire by wire. Then ask whose ruin the keyword is, and who smells of violets.\"",
+  "\"The leak went on when Hendy was a day dead. A friend called at twenty past eleven; a man in a grey coat walked off towards Victoria at a quarter to twelve; a lodger in Bloomsbury came home at twenty past twelve. And a corner of page two did not burn.\"",
+]
+
+# ================================================================ the accusation
+
+[final]
+type = "accuse"
+intro = "I laid it all before Holmes in our sitting-room, from the beginning: who killed Noel Hendy, and who sold the news, and how; what the letter was, and how the suicide was made; how the news went to the City; what the others had been doing that night; and why he died."
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Noel Hendy?"
+options = [
+  { id = "suicide", label = "Nobody: he shot himself, as the letter and the revolver say" },
+  { id = "fawsley", label = "Mr Fawsley, the clerk at the second desk in the cipher room", when = ["clue:read_a|clue:read_b|clue:read_c|clue:read_d|clue:read_e|clue:fragment", "clue:varden|clue:fragment|clue:grey_coat"] },
+  { id = "orrell", label = "Mr Orrell, the evening clerk, who drinks at his desk", when = "clue:orrell_flask|clue:read_c|clue:read_e" },
+  { id = "mallalieu", label = "Mr Mallalieu, the buyer, who came to his door that night", when = "clue:blewitt|clue:mall_night" },
+  { id = "maclure", label = "Mr Maclure, the journalist he showed out of his rooms", when = "clue:gedney|clue:maclure_hendy" },
+  { id = "joby", label = "Cattermole, the messenger, who was in the house that night", when = "clue:kezia|clue:joby_truth" },
+  { id = "winifred", label = "Miss Allardyce, who saw him with another girl on Thursday", when = "clue:winifred_thursday|clue:florrie" },
+  { id = "wyvill", label = "Colonel Wyvill, his chief, who wished it all buried quietly", when = "clue:wyvill_thursday" },
+]
+
+[[final.questions]]
+id = "leak"
+prompt = "Who sold the news of the Cape telegrams?"
+options = [
+  { id = "hendy", label = "Hendy himself, as his letter seemed to own to his chief" },
+  { id = "fawsley", label = "Mr Fawsley, the sporting clerk, who read the first two himself", when = ["clue:read_a|clue:read_b|clue:read_c|clue:read_d|clue:read_e", "clue:sporting_life|clue:swaffer|clue:ledger|clue:orrell_fawsley|clue:fawsley_turf"] },
+  { id = "orrell", label = "Mr Orrell, who read the Kroonstad and Mafeking news himself", when = "clue:read_c|clue:read_e" },
+  { id = "wyvill", label = "The Colonel's household, from the copies sent home at night", when = "clue:wyvill_copies|clue:joby_papers|clue:maclure_leak" },
+  { id = "joby", label = "Cattermole, the messenger, who carried every copy about", when = "clue:joby_papers" },
+]
+
+[[final.questions]]
+id = "letter"
+prompt = "What was the letter on Hendy's table?"
+options = [
+  { id = "confession", label = "A confession, written to his chief before he shot himself" },
+  { id = "page", label = "Page one of a report to his chief; page two, naming the man, taken", when = "clue:letter_p1" },
+  { id = "forgery", label = "A forgery in a copy of his hand, laid there to look like his", when = "clue:letter_p1" },
+  { id = "draft", label = "An old draft of a letter that he had thrown away, left out", when = "clue:letter_p1" },
+]
+
+[[final.questions]]
+id = "how"
+prompt = "How did Hendy die?"
+options = [
+  { id = "self", label = "By his own hand, the revolver held to his own temple" },
+  { id = "forced", label = "His own revolver forced to his temple; the lamp put out after", when = "clue:wrists" },
+  { id = "stair", label = "Shot from the doorway, and the revolver put in his hand after", when = "clue:revolver|clue:mackinnon_case" },
+  { id = "drugged", label = "Drugged in his supper, and shot as he slept in his chair", when = "clue:gedney" },
+]
+
+[[final.questions]]
+id = "channel"
+prompt = "How did the news reach the City?"
+options = [
+  { id = "gossip", label = "By talk in the clubs, as such news always gets about town" },
+  { id = "wires", label = "In Playfair wires at night from the West Strand to MALLARD", when = "clue:copies_cto|clue:forms_ws|clue:pad_indent" },
+  { id = "cto", label = "Through a telegraph girl at the Central Office, from Hendy", when = "clue:dimmock|clue:florrie|clue:winifred_thursday" },
+  { id = "tobacconist", label = "In letters left for 'Lambert' at a Haymarket tobacconist's", when = "clue:hosegood|clue:ruggles" },
+  { id = "kensington", label = "From the copies that went to the Colonel's house at night", when = "clue:wyvill_copies|clue:joby_papers|clue:maclure_leak" },
+]
+
+[[final.questions]]
+id = "mallalieu"
+prompt = "What was Mr Mallalieu doing on Saturday night?"
+options = [
+  { id = "home", label = "Nothing: at home in Hampstead by eleven, as he first said" },
+  { id = "silence", label = "Coming to buy Hendy's silence, and finding the house dark", when = "clue:blewitt" },
+  { id = "kill", label = "Coming back to make sure the shot had done its work", when = "clue:blewitt" },
+  { id = "meet", label = "Coming to meet his informant there, by appointment", when = "clue:blewitt" },
+]
+
+[[final.questions]]
+id = "joby"
+prompt = "What was Cattermole, the messenger, hiding?"
+options = [
+  { id = "nothing", label = "Nothing: he was at home in Lambeth with his mother" },
+  { id = "courting", label = "That he was courting the maid in the Gedneys' kitchen", when = "clue:muffler|clue:kezia|clue:nunn_gentlemen" },
+  { id = "gossip", label = "That he sold War Office gossip to the Clarion's man", when = "met:maclure" },
+  { id = "copies", label = "That he read the copies he carried to the Colonel", when = "clue:joby_papers" },
+]
+
+[[final.questions]]
+id = "motive"
+prompt = "Why was Hendy killed?"
+options = [
+  { id = "shame", label = "He was not: the shame of being found out killed him" },
+  { id = "name", label = "He had found the seller, and meant to name him on Monday", when = "clue:pad_indent|clue:fragment|clue:wyvill_thursday" },
+  { id = "jealousy", label = "Jealousy, over the girl from the Central Telegraph Office", when = "clue:winifred_thursday|clue:florrie" },
+  { id = "bribe", label = "He would not take money for his silence, and was silenced", when = "clue:maclure_hendy|clue:mall_night" },
+  { id = "debt", label = "Over money: he had borrowed what he could not pay back", when = "clue:fawsley_hendy" },
+]
+
+[final.solution]
+who = "fawsley"
+leak = "fawsley"
+letter = "page"
+how = "forced"
+channel = "wires"
+mallalieu = "silence"
+joby = "courting"
+motive = "name"
+
+[[final.wrong]]
+answers = { who = "suicide" }
+ending = "the_verdict"
+
+[[final.wrong]]
+answers = { who = "orrell" }
+ending = "orrell_taken"
+
+[[final.wrong]]
+answers = { who = "mallalieu" }
+ending = "mallalieu_taken"
+
+[[final.wrong]]
+answers = { who = "maclure" }
+ending = "maclure_taken"
+
+[[final.wrong]]
+answers = { who = "joby" }
+ending = "joby_taken"
+
+[[final.wrong]]
+answers = { who = "winifred" }
+ending = "winifred_taken"
+
+[[final.wrong]]
+answers = { who = "wyvill" }
+ending = "wyvill_taken"
+
+# ================================================================ endings
+# Wrong endings say nothing of who it really was: play may resume after them.
+
+[endings.solved]
+title = "The Keyword"
+text = """
+Inspector MacKinnon arrested Cyprian Fawsley at his desk in the cipher room at a quarter to five that afternoon, as the newsboys in Pall Mall were crying the first rumour of Mafeking; and I am told that when the Inspector laid the charred corner of page two on the blotter before him, he looked at it for a long while, and then said only, "He was going to ask them to be gentle with me. Did you know that?" He was tried at the Old Bailey in July. Joby Cattermole gave his evidence in a new collar, very red in the ears, and Mrs Varden in a new bonnet, without her flannel; and the jury, which had sat through three days of Playfair's cipher explained by an officer of Engineers with a blackboard, were out for forty minutes.
+
+Edgar Mallalieu was charged under the Official Secrets Act for buying what he should not have bought; he was fined, and struck off, and went to live at Boulogne. Colonel Wyvill retired in the autumn, at his own request. Basil Orrell had the cipher room after him, and, I hear, a cup of cocoa in the evenings instead of his flask. Miss Dimmock kept her place, Mycroft having written a letter to St Martin's le Grand that nobody there has ever been allowed to read; and Kezia kept hers, and married her messenger at St Gabriel's, Warwick Square, in the spring.
+
+Miss Allardyce sent a wreath to Brompton Cemetery with a card on it that she did not sign. I saw her there once, in the autumn, standing by the stone a long time.
+
+"A keyword, Watson," said Holmes, on the evening of the 18th, while all London went mad in the streets outside our windows over Mafeking, "is the one thing in a cipher that the man who chooses it cannot help choosing out of his own heart. Hendy knew that. He had the alphabet's tail and was very nearly at the head of it. What a pity he did not live to find that it was his friend's ruin he was spelling." He listened for a while to the bells and the bands and the cheering, and then he reached for his violin. "Well. They will have it in the papers to-morrow. And they will not have it a moment before."
+"""
+
+[endings.wrong_tale]
+title = "Not the Whole of It"
+text = """
+Holmes heard me out, and shook his head slowly.
+
+"The right man, it may be, Watson," said he, "but not the right story. One part of it will not stand in the box, and a clever counsel will lean on that part until the rest comes down with it." And so it would have done. MacKinnon would not move on a War Office clerk with a single piece of it unexplained, and while we argued, the inquest found that Noel Hendy had taken his own life while of unsound mind, and the papers said that the traitor had paid for his treason. The Kaffir market went on rising at ten in the morning all that summer.
+"""
+
+[endings.the_verdict]
+title = "While of Unsound Mind"
+text = """
+The inquest sat at Westminster on the Wednesday, and Dr Twentyman gave his evidence of the contact wound very clearly, and Inspector MacKinnon read the letter, and Colonel Wyvill swore to the hand; and the jury found that Noel Hendy had taken his own life while of unsound mind, being in fear of the discovery of his crimes. The War Office was relieved, and said so. On the Thursday the news of Mafeking was known in Throgmorton Street at ten in the morning, two hours before it was given out, and on the Saturday the news of something else; and Mycroft came round to Baker Street that evening, and sat in my chair, and said nothing to either of us for a long time.
+"""
+
+[endings.orrell_taken]
+title = "The Evening Clerk"
+text = """
+Basil Orrell was taken from his desk on the strength of his evening duty, his flask, and his ten shillings on a horse, and kept at Bow Street a week. But Sergeant Nunn's book had him going out of the War Office door at 11:38 that Saturday night, and no cab in London will put a man into a Pimlico sitting-room two minutes later; the magistrate discharged him with a few words that the newspapers enjoyed, and the War Office, which had suspended him, never quite unsuspended him. Whoever had stood in Hendy's room at twenty to twelve was never troubled at all.
+"""
+
+[endings.mallalieu_taken]
+title = "The Buyer"
+text = """
+Edgar Mallalieu was arrested at his desk with his diamond studs on, and the City enjoyed it very much. But he had never set eyes on Hendy, and could prove where he had been and when, and that the house was dark when he came to it; and a cab-driver swore that he had sat in the cab with his hand on the door for a minute together and never gone in. The charge of murder was withdrawn at the first hearing. He was fined for the news he had bought, and paid it out of the profits, and the man who had sold it to him was never named.
+"""
+
+[endings.maclure_taken]
+title = "The Pro-Boer"
+text = """
+Ewart Maclure was arrested in Fleet Street, to the delight of every patriot in London, and his paper's windows were broken the same night. But forty printers and an overseer's night book had him at the Clarion from a quarter past ten until two; the case against him did not survive its first morning in court; and the Clarion printed the story of his arrest at greater length than any story it had ever printed, and made a great deal of money out of it. The War Office did not.
+"""
+
+[endings.joby_taken]
+title = "The Messenger"
+text = """
+Joby Cattermole was taken up for being in the house that night, and told the truth at last, weeping, about the kitchen and the maid; and Kezia lost her place for it, and he lost his. But he had never been upstairs, and nobody could make him so, and he was let go at the end of a week, a ruined boy of twenty. The man whose voice he had heard on the doorstep at twenty past eleven was never found.
+"""
+
+[endings.winifred_taken]
+title = "The Fiancée"
+text = """
+I have never been so ashamed of anything as of the morning Miss Allardyce was asked to account for her Saturday night. Fifty people had seen her dance every dance at the Cardews' in Lancaster Gate from ten until two, and said so, indignantly, to the newspapers. She left London for Switzerland with her mother in June, and I do not think she ever came back. The inquest found that Noel Hendy had taken his own life.
+"""
+
+[endings.wyvill_taken]
+title = "The Colonel"
+text = """
+Mycroft heard me out, and asked me whether I was prepared to say that in front of the Secretary of State. I said that I was. Colonel Wyvill was suspended from his duties, and his house in Kensington turned upside down, and nothing found in it but a great many maps; his wife swore to his Saturday, and his cook, and a doctor who had been called to him at midnight for his gout. He was restored with an apology that satisfied nobody, least of all him, and the leak in Pall Mall went on as before.
+"""
