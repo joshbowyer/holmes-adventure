@@ -17,7 +17,11 @@ user's work account (via `GH_TOKEN`). Commits use the repo-local personal email;
 The user wants to *play* these mysteries, so Claude designs every solution and the user
 must never learn it outside the game.
 
-- Never state culprits, twists, solutions, or the meaning of clues in chat. Talk about
+- Never state culprits, twists, solutions, or the meaning of clues in chat.
+  **This includes describing a fix by whom it concerns** (user, 2026-11-30: "the guide
+  gives himself away too readily" named the Saleroom's culprit). Say "some clues point
+  too hard", "one witness volunteers too much"; never name a character, role, or thing
+  as what the clues point at, nor which character a change is about. Talk about
   stories in terms of structure ("case 3's third clue chain is done"), not content.
 - Keep the private story bible (culprit, motive, true timeline, clue graph) in `spoilers/`.
   The user agrees not to open that folder or the story data files.
