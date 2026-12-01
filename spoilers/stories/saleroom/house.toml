@@ -640,7 +640,7 @@ effects = ["clue:holmes_forgery"]
 [[characters.holmes.topics.delorme]]
 aliases = ["delorme", "m delorme", "ganimard", "inspector ganimard", "the frenchman", "frenchman", "the policeman", "the sûreté", "surete"]
 when = "clue:ganimard"
-text = '''Holmes listened, and his eyebrows went up. "Ganimard? Of the Sûreté, incognito, in a dealer's coat? It may be so. The Sûreté is a law to itself. But a policeman of Paris is a thing that Paris can be asked about, Watson; the telegraph office in Piccadilly is open all night, and the Préfecture answers its wires."'''
+text = '''Holmes listened, and his eyebrows went up. "Ganimard? Of the Sûreté, incognito, in a dealer's coat? It may be so. The Sûreté is a law to itself. We shall see, Watson. Put the rest together first."'''
 
 [[characters.holmes.topics.delorme]]
 text = '''"The Frenchman upstairs? Lestrade is sure of him. I am sure of nothing yet. Find out what he is."'''

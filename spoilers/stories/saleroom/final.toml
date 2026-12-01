@@ -3,10 +3,10 @@
 [[hints]]
 id = "reckoning"
 ready = true
-when = "flag:caught"
+when = "!flag:accused_right"
 texts = [
   "\"The picture was true at Glazebrook's on the afternoon of the 14th, with its old tacks; it came home on the 15th with French wire nails, and the cab never stopped. So it changed in the workroom that night. Who was alone there, Watson, and where else have you seen his hand?\"",
-  "\"Fournier stayed late with the key, and never came back for his wages; his lodging's grate held the old stretcher's tacks. He had a new-moon scar on his left hand, and so had M. Delorme; and Ganimard never left Paris. The trunk went to Victoria; the cards were sport.\"",
+  "\"Fournier stayed late with the key, and never came back for his wages; his lodging's grate held the old stretcher's tacks. He had a new-moon scar on his left hand, and so had M. Delorme; and Ganimard never left Paris. The trunk went to a cloak room; the cards were sport.\"",
 ]
 
 # ================================================================ the accusation
@@ -17,22 +17,22 @@ intro = "\"Well, Watson?\" said Holmes. \"From the beginning, and in order, so t
 good = "solved"
 default_wrong = "wrong_tale"
 
-# A right accusation during the race only remembers it; one before the race starts it.
+# A right accusation is not the end: Holmes wants Paris's word on the police card, and
+# the reply starts the chase (race.toml). A second right accusation only repeats that.
 [[final.lead_in]]
-when = ["flag:race", "!flag:caught"]
+when = "flag:accused_right"
 text = """
-"Every word of it, Watson," said Holmes. "And he is on his way to France with it while we stand here. After him!"
+"Every word of it, Watson, and I said so before," said Holmes. "Now the proof of it: the wire, and then the man."
+"""
+
+[[final.lead_in]]
+when = "!flag:accused_right"
+text = """
+Holmes heard me out without a word, his fingertips together and his eyes half shut, and when I had done he nodded slowly.
+
+"Every word of it, Watson," said he. "I could not have put it better, and I am not sure I could have put it so well. But you have left one thing hanging, and a jury would hang on it too. Our man has a police card, with the Préfecture's stamp on it, and the name of an inspector of the Sûreté whom nobody in London has ever seen. Until Paris tells us what it knows of its own man, his card is worth more in a court than your word and mine together. The post office in Piccadilly keeps its telegraph counter open all night. Wire the Préfecture, Watson, and have the answer sent to King Street; and then we shall see."
 """
 effects = ["set:accused_right"]
-
-[[final.lead_in]]
-when = "!flag:caught"
-text = """
-Holmes heard me out without a word, and when I had done he was already on his feet.
-
-"Every word of it, Watson," said he. "And he knows that we know, or he will within the hour; he is not the man to wait for us to come round. Lydgate's man has just come from the Charing Cross Hotel: M. Delorme paid his bill an hour ago and went off without his luggage, and left a card for me with the porter: 'With my compliments to Mr Sherlock Holmes. A.L.' He has the picture, Watson, and he means to be out of England tonight. It is a quarter past eight. Which way?"
-"""
-effects = ["set:accused_right", "set:race", "setn:left:30", "move:delorme:nowhere", "move:lupin:newhaven_platform", "checkpoint"]
 
 [[final.questions]]
 id = "who"
@@ -85,7 +85,7 @@ prompt = "Where was the true Vermeer all day?"
 options = [
   { id = "strongroom", label = "In the strongroom all along, hidden behind the other pictures in the racks" },
   { id = "grate", label = "Burned in the grate of the Pimlico lodging, with its old stretcher", when = "clue:ashby_grate" },
-  { id = "trunk", label = "Rolled in a trunk in the cloak room at Victoria, labelled for Newhaven", when = "clue:gillam_trunk|clue:cloak_room" },
+  { id = "trunk", label = "Rolled in a trunk in a station cloak room, ready for the boat train", when = "clue:gillam_trunk|clue:ticket_stub|clue:cloak_room" },
   { id = "case", label = "In the American's packing case at the Savoy, stencilled oil painting", when = "clue:hobbema_case" },
   { id = "copy", label = "On the restorer's big easel, under a cloth, waiting to be copied", when = "clue:copies" },
 ]
@@ -206,7 +206,7 @@ Lord Easterbrook broke down, and confessed with tears to selling his Hobbema beh
 [endings.too_late]
 title = "The Boat Train"
 text = """
-We came through the barrier at Victoria as the guard's whistle went, and ran the length of the platform beside the moving train; and in the corner of a first-class compartment a young clergyman looked up from his breviary, and saw us, and smiled, and raised two fingers to the brim of his soft hat. Then the train was gone into the dark, and the Vermeer with it.
+We came through the barrier on the Chatham side of Victoria as the guard's whistle went, and ran the length of the platform beside the moving train; and in the corner of a first-class compartment a young clergyman looked up from his breviary, and saw us, and smiled, and raised two fingers to the brim of his soft hat. Then the train was gone into the dark, and the Vermeer with it.
 
-There was a telegram for Holmes at Baker Street the next morning, handed in at Dieppe at 3:30 a.m.: "THANKS FOR A CHARMING DAY. THE SEA IS CALM. A.L."
+There was a telegram for Holmes at Baker Street the next morning, handed in at Calais at 1:10 a.m.: "THANKS FOR A CHARMING DAY. THE SEA IS CALM. A.L."
 """

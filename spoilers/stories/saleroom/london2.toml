@@ -52,7 +52,7 @@ out = { to = "savoy_court", aliases = ["forecourt"] }
 name = "Charing Cross"
 aliases = ["charing cross", "forecourt", "station"]
 description = """
-The forecourt of Charing Cross, with the station's roof beyond and the great hotel above it, and the copy of the old Eleanor Cross standing in the middle of the cabs. The boat-train board said: CONTINENTAL MAIL, DOVER AND CALAIS, 8:15 P.M. The hotel doors were to the east.
+The forecourt of Charing Cross, with the station's roof beyond and the great hotel above it, and the copy of the old Eleanor Cross standing in the middle of the cabs. The boat-train board said: CONTINENTAL MAIL, DOVER AND CALAIS, 8:50 P.M. The hotel doors were to the east.
 """
 [rooms.cc_forecourt.exits]
 east = { to = "cc_hall", aliases = ["hotel", "hotel doors", "doors", "in"] }
@@ -168,7 +168,7 @@ name = "Eleanor Cross"
 aliases = ["cross", "board", "boat-train board", "cabs", "station roof"]
 location = "cc_forecourt"
 scenery = true
-description = "The tall Gothic cross in the forecourt, among the cabs; and on the station front, the board of the night's boat train: CONTINENTAL MAIL, DOVER AND CALAIS, 8:15 P.M."
+description = "The tall Gothic cross in the forecourt, among the cabs; and on the station front, the board of the night's boat train: CONTINENTAL MAIL, DOVER AND CALAIS, 8:50 P.M."
 
 [items.letter_rack]
 name = "letter rack"
@@ -232,6 +232,8 @@ name = "grate"
 aliases = ["small grate", "ashes"]
 location = "ashby_room"
 scenery = true
+container = true
+details = [ { when = "loc:ticket_stub:ashby_grate", text = "And at the back of the grate lay a scrap of pasteboard that the fire had curled up and not quite finished." } ]
 description = "A small grate full of ashes. Somebody had had a fire in June, and a hot one: there were the charred ends of sticks of wood in it, hard and dark-grained, and when I raked them with the poker I turned up among them a dozen little square-headed iron tacks, rusty and old, the heads blackened by the fire."
 clue = "ashby_grate"
 
@@ -245,7 +247,6 @@ surface = true
 description = "A deal table under the window, scrubbed clean."
 details = [
   { when = "loc:pointes:ashby_table", text = "On it, forgotten or not worth taking, a little paper packet." },
-  { when = "loc:newhaven_bill:ashby_table", text = "And a printed bill, folded small." },
 ]
 
 [items.pointes]
@@ -256,13 +257,13 @@ description = "A little paper packet printed in French, \"POINTES DE PARIS, 15 m
 clue = "pointes"
 take_text = "I took the packet of nails."
 
-[items.newhaven_bill]
-name = "printed bill"
-aliases = ["bill", "timetable", "newhaven bill"]
-location = "ashby_table"
-description = "A printed bill of the London, Brighton and South Coast Railway: \"PARIS BY NEWHAVEN AND DIEPPE. THE SHORTEST AND CHEAPEST ROUTE. NIGHT SERVICE: Victoria dep. 8:45 p.m.; Newhaven Harbour dep. 10:45 p.m.; Dieppe arr. 3:15 a.m.; Paris (St Lazare) arr. 7:15 a.m.\" The 8:45 was underlined in pencil."
-clue = "newhaven_bill"
-take_text = "I took the bill."
+[items.ticket_stub]
+name = "scrap of pasteboard"
+aliases = ["scrap", "pasteboard", "ticket", "ticket stub", "half ticket", "scorched ticket"]
+location = "ashby_grate"
+description = "Half of a railway cloak-room ticket, scorched brown, the rest burnt away. What was left read: \"...TORIA. L.C. & D.R. CLOAK ROOM. No. 41...\" and, on the back, in pencil, \"...to be called for, 8 p.m.\""
+clue = "ticket_stub"
+take_text = "I picked the scrap out of the ashes with my fingertips."
 
 [items.wardrobe]
 name = "wardrobe"
@@ -319,13 +320,13 @@ text = '''"Good morning, sir. M. Delorme, No. 214? He is out, sir, since breakfa
 
 [[characters.pilbeam.topics.gentleman]]
 aliases = ["the gentleman", "gentleman", "delorme", "m delorme", "no 214", "214"]
-text = '''"A quiet gentleman, sir. Since Wednesday. Goes out early, comes in late, and watches the boat train go every night at a quarter past eight, from the barrier, sir, every night, like a man meeting somebody who doesn't come. And telegrams, sir: two a day, from Paris. I couldn't say more."'''
+text = '''"A quiet gentleman, sir. Since Wednesday. Goes out early, comes in late, and watches the boat train go every night at ten minutes to nine, from the barrier, sir, every night, like a man meeting somebody who doesn't come. And telegrams, sir: two a day, from Paris. I couldn't say more."'''
 effects = ["clue:pilbeam"]
 
 [[characters.delorme.topics.ganimard]]
 aliases = ["ganimard", "inspector ganimard", "the prefecture", "prefecture", "the telegrams", "telegrams", "police", "the surete"]
 when = "clue:envelope|clue:pilbeam"
-text = '''Delorme looked at me a long time with his heavy eyes, and then he sighed and took a card-case out of his breast pocket, and showed me, behind the dealer's cards, another card. "Ganimard, monsieur. Inspector, of the Sûreté. I have hunted that young man for a year. He is in London; I am sure of it. He has taken your Vermeer, or he will. And when he goes home, he will go by Calais, as he always goes, by the mail at a quarter past eight; and Ganimard will be at the barrier, as he has been every night. Say nothing to your inspector. He would only put a constable beside me with a helmet. Ask Paris, if you doubt me; the telegraph office in Piccadilly never shuts. They will tell you Ganimard is away on his business." He had pulled off his left glove to open the card-case, and as he drew it on again I saw on the back of his hand a little pale mark, curved like a paring of fingernail.'''
+text = '''Delorme looked at me a long time with his heavy eyes, and then he sighed and took a card-case out of his breast pocket, and showed me, behind the dealer's cards, another card. "Ganimard, monsieur. Inspector, of the Sûreté. I have hunted that young man for a year. He is in London; I am sure of it. He has taken your Vermeer, or he will. And when he goes home, he will go by Calais, as he always goes, by the mail at ten minutes to nine; and Ganimard will be at the barrier, as he has been every night. Say nothing to your inspector. He would only put a constable beside me with a helmet. Ask Paris, if you doubt me; they will tell you Ganimard is away on his business." He had pulled off his left glove to open the card-case, and as he drew it on again I saw on the back of his hand a little pale mark, curved like a paring of fingernail.'''
 effects = ["clue:ganimard", "clue:delorme_scar"]
 
 [characters.treadgold]
@@ -397,7 +398,7 @@ effects = ["clue:gillam_ashby"]
 
 [[characters.gillam.topics.trunk]]
 aliases = ["his trunk", "trunk", "luggage", "this morning", "gone"]
-text = '''"Went at six this morning, by the carrier, before he did. To Victoria station, cloak room, to be called for, labelled for the boat. He's off to France tonight, he says, on a holiday. I hope he enjoys it, I'm sure."'''
+text = '''"Went at six this morning, by the carrier, before he did. To a cloak room at one of the stations, to be called for; I didn't ask which. He's off to France tonight, he says, on a holiday. I hope he enjoys it, I'm sure."'''
 effects = ["clue:gillam_trunk"]
 
 # ---------------------------------------------------------------- clues
@@ -420,7 +421,7 @@ text = "Mr Pettengill bought the Easterbrook Hobbema privately from Lord Easterb
 
 [clues.pilbeam]
 part = "london"
-text = "Pilbeam, hall porter, Charing Cross Hotel: Delorme (No. 214, since Wednesday) watches the Dover and Calais boat train leave every night at 8:15 from the barrier, 'like a man meeting somebody who doesn't come'; two telegrams a day from Paris."
+text = "Pilbeam, hall porter, Charing Cross Hotel: Delorme (No. 214, since Wednesday) watches the Dover and Calais boat train leave every night at 8:50 from the barrier, 'like a man meeting somebody who doesn't come'; two telegrams a day from Paris."
 
 [clues.delorme_scar]
 part = "london"
@@ -432,7 +433,7 @@ text = "In the Charing Cross Hotel letter rack, for No. 214: a telegram addresse
 
 [clues.ganimard]
 part = "london"
-text = "Delorme is Inspector Ganimard of the Sûreté, hunting Lupin for a year. He is sure Lupin is in London and will go home 'by Calais, as he always goes', by the 8:15 mail from Charing Cross, where Ganimard waits at the barrier every night."
+text = "Delorme is Inspector Ganimard of the Sûreté, hunting Lupin for a year. He is sure Lupin is in London and will go home 'by Calais, as he always goes', by the 8:50 mail from Charing Cross, where Ganimard waits at the barrier every night."
 
 [clues.pedestals]
 part = "london"
@@ -464,7 +465,7 @@ text = "Mrs Gillam, landlady, 31 Cambridge Street, Pimlico: Mr Fournier, a young
 
 [clues.gillam_trunk]
 part = "london"
-text = "Mrs Gillam: Fournier's trunk went at six this morning by the carrier to the cloak room at Victoria, to be called for, labelled for the boat. He said he was off to France tonight on holiday."
+text = "Mrs Gillam: Fournier's trunk went at six this morning by the carrier to a station cloak room, to be called for; she did not ask which. He said he was off to France tonight on holiday."
 
 [clues.ashby_grate]
 part = "london"
@@ -474,9 +475,9 @@ text = "In the grate of Fournier's room: the charred ends of hard, dark-grained 
 part = "london"
 text = "On Fournier's table: a French paper packet, 'Pointes de Paris, 15 mm.', half full of round-headed wire nails, the same as those in the back of the picture in the strongroom."
 
-[clues.newhaven_bill]
+[clues.ticket_stub]
 part = "london"
-text = "On Fournier's table: the LB&SCR bill for Paris by Newhaven and Dieppe, night service: Victoria 8:45 p.m., Newhaven 10:45, Dieppe 3:15 a.m., Paris 7:15 a.m. The 8:45 underlined."
+text = "In the grate of Fournier's room, half a scorched railway cloak-room ticket: '...TORIA. L.C. & D.R. CLOAK ROOM. No. 41...'; on the back, in pencil, '...to be called for, 8 p.m.'"
 
 # ---------------------------------------------------------------- hints
 
@@ -537,7 +538,7 @@ text = "When you have heard Treadgold, ask Lord Easterbrook ABOUT THE OVERMANTEL
 [[hints]]
 id = "lodging"
 when = "clue:glaze_wages"
-done = ["clue:gillam_ashby", "clue:gillam_trunk", "clue:ashby_grate", "clue:pointes", "clue:newhaven_bill"]
+done = ["clue:gillam_ashby", "clue:gillam_trunk", "clue:ashby_grate", "clue:pointes", "clue:ticket_stub"]
 texts = [ "\"The French gilder who worked late lodged in Pimlico, Watson. Go and see.\"" ]
 [[hints.parts]]
 done = "clue:gillam_ashby"
@@ -552,5 +553,5 @@ text = "Go UP to his room and EXAMINE THE GRATE."
 done = "clue:pointes"
 text = "EXAMINE THE DEAL TABLE, TAKE THE PAPER PACKET, and EXAMINE it."
 [[hints.parts]]
-done = "clue:newhaven_bill"
-text = "From the table, TAKE THE PRINTED BILL and EXAMINE it."
+done = "clue:ticket_stub"
+text = "In the grate, TAKE THE SCRAP OF PASTEBOARD and EXAMINE it."

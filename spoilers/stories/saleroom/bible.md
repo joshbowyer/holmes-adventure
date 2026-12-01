@@ -239,3 +239,24 @@ only once Treadgold or the copy is known; Wynn can be confronted; Lydgate admits
 trouble. The "gilder" question became "access" (how he came to be alone with it). The
 day book has the picture back at 3:55. Victoria can be visited before the race (the
 cloak-room clerk refuses), but the platform is shut until it.
+
+### Ending rebuilt, 2026-11-30 (after the user played it)
+The order is now: **nudge, accusation, wire, chase, arrest.**
+- **Nudge** (race.toml, state-based): once holmes_forgery, met Delorme, glaze_book,
+  pedley, toft_fournier, fournier_hand, delorme_scar, gillam_trunk|ticket_stub,
+  easter_hobbema|pettengill_hobbema and picture_back|pointes are all in hand, Holmes finds
+  Watson and points him to ACCUSE. The "ready" hint holds only before the accusation.
+- **A right accusation** (final.lead_in) sets accused_right: Holmes wants Paris's word on
+  the "Ganimard" card. Only now does the telegraph office appear on the map.
+- **The wire** (needs accused_right); the reply reaches Noakes ten timed moves later.
+  Reading it starts the chase at 8:15 with a checkpoint: three Calais boat trains,
+  Cannon Street 8:40, **Victoria (Chatham side, L.C.&D.R.) 8:45**, Charing Cross 8:50.
+  Cannon Street and Victoria are on the map only in the chase; the Pimlico walk to
+  Victoria is gone. Any wrong station first is too late (a ride is 15 minutes).
+- **The quiet pointer**: no Newhaven bill now. In Fournier's grate is half a scorched
+  cloak-room ticket, "...TORIA. L.C. & D.R. CLOAK ROOM. No. 41...". Mrs Gillam says only
+  "a cloak room at one of the stations". (Charing Cross is S.E.R.; Cannon Street is
+  S.E.R.; only Victoria's Chatham side is L.C.&D.R.)
+- **ARREST** catches him (solve:solved); TALK is banter. The too-late ending's wire is
+  from Calais.
+- Ashby's hand stays as the misdirection the user liked.

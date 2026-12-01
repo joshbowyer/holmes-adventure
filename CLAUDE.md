@@ -714,12 +714,28 @@ Exploration premises:
     it cannot be skipped (an early right accusation leads into it, never around it;
     hints say "ready" only after it). The engine already has `checkpoint`/`restore`,
     `ending:`, `case.travel` and `[test.deadline]` for it.
+  - **How a chase case ends** (user, 2026-11-30, after playing The Saleroom: accusing
+    after the chase "made the accuse pointless", and TALK caught the man so ARREST was
+    never used). The order is:
+    1. When the player has found what the right answers need, Holmes comes to Watson
+       unasked (a state-based `every_turn`, not `once`), asks if he has put it together,
+       and points to ACCUSE. A player may accuse sooner.
+    2. A right accusation (`final.lead_in`) is not the end: Holmes agrees but names one
+       thing still unproved, and the step that proves it (a wire, a search) opens only
+       now. A wrong one plays its bad ending as usual.
+    3. The proof starts the chase, with a `checkpoint`.
+    4. The chase is a real choice of where to go (three stations, say), told to the
+       player when it starts; the right one is deducible from a quiet find made earlier
+       that never names it outright. **No place the chase needs is on the map or
+       reachable before the chase starts**, so it cannot be scouted or rushed.
+    5. TALK to the quarry gives banter only; **ARREST** (or the case's verb) catches him
+       and closes the case with `solve:`, since the accusation is already made.
 - **The Saleroom's villain is Arsène Lupin** (user, 2026-11-30: "a little more fun,
   even if it's already been done"). Leblanc's work is public domain; Leblanc's own
   Herlock Sholmès stories and Frogwares' *Sherlock Holmes versus Arsène Lupin* (2007)
   have done the pairing, so don't follow their plots. The user knows Lupin is behind
   the swap; **who he is among the people met is the mystery, not to be learned until
-  near the very end**, and **learning it starts the race** (he is getting the real
+  near the very end**, and **naming him leads to the race** (he is getting the real
   painting away). **He slips out of custody in the conclusion**, as Lupin always does.
   In 1895 he is young, early in his career (Leblanc's first story is 1905).
   - **Built 2026-11-30, then recast the same day** (I let slip who it was; the user
@@ -731,12 +747,14 @@ Exploration premises:
     house in King Street, and across London the restorer (Fitzroy Square), the framers
     (Long Acre), the St James's Street rank, Vine Street station, the agency (Soho),
     the Savoy, the Charing Cross Hotel, Belgrave Square, and Pimlico (gated on finds).
-    The race starts at the unmasking, or at a right accusation made first
-    (`final.lead_in`), and cannot be skipped; catching him closes the case
-    (`solve:ENDING`), or asks for ACCUSE if it was not yet made. A `ready` hint step's
-    `when` holds the "ready" notice back until after the race. `[test.deadline]`
-    checks the race; `follows_in` keeps the guide inside the house. Not yet played.
-- Next step from here (2026-11-30): the user plays The Saleroom. Then the technology
+    Played and finished 2026-11-30; the user liked the misdirection but not the
+    ending's order, so it was rebuilt to the chase-case order above: Holmes's nudge,
+    the accusation, then the wire to Paris as proof (the telegraph office appears only
+    then), then a chase to one of three stations (Cannon Street, Charing Cross,
+    Victoria; none reachable for the chase before it starts), ended by ARREST.
+    `[test.deadline]` checks the race; `follows_in` keeps the guide inside the house.
+    Now 41 rooms, 24 people, 73 clues, 9 shillings.
+- Next step from here (2026-11-30): the technology
   backlog, bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.

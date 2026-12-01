@@ -32,7 +32,7 @@ left = 30
 wire = 0
 
 [case.travel]
-from = ["bs_street", "king_street", "st_james_rank", "fitzroy_square", "long_acre", "vine_street", "greek_street", "savoy_court", "cc_forecourt", "belgrave_square", "cambridge_street", "victoria_concourse", "piccadilly"]
+from = ["bs_street", "king_street", "st_james_rank", "fitzroy_square", "long_acre", "vine_street", "greek_street", "savoy_court", "cc_forecourt", "belgrave_square", "cambridge_street", "victoria_concourse", "cannon_street", "piccadilly"]
 not_here = "There was no cab to be had indoors. We must go out into the street first."
 text = "We took a hansom to {name}."
 effects = ["add:left:-15"]
@@ -91,15 +91,15 @@ walkthrough = [
   "cab to king street", "go east", "talk to pedley", "ask pedley about lydgate's work", "go west",
   "go in", "go north", "ask delorme about ganimard", "go south", "go out",
   "cab to soho", "go west", "talk to mrs burrows", "show agency letter to mrs burrows", "go down",
-  "cab to the telegraph office", "go north", "wire forms", "go south",
   "cab to pimlico", "go west", "talk to mrs gillam", "ask gillam about mr fournier", "ask gillam about his trunk", "go up",
-  "examine grate", "examine deal table", "take paper packet", "examine paper packet", "take printed bill",
-  "examine printed bill", "go down", "go east",
-  "cab to king street", "go in", "examine porter's desk", "take wire", "examine wire",
-  # ---- the race
-  "go out", "cab to victoria", "examine cloak room", "go north", "talk to clergyman",
-  # ---- the accusation
+  "examine grate", "examine deal table", "take paper packet", "examine paper packet", "take scrap of pasteboard",
+  "examine scrap of pasteboard", "go down", "go east",
+  # ---- the accusation, the wire, the chase
   "accuse", "delorme", "workroom", "never stopped", "journeyman", "cloak room", "sport", "creditors", "y",
+  "cab to the telegraph office", "go north", "wire forms", "go south",
+  "cab to king street", "go east", "go west", "go in", "go north", "go south", "go down", "go up", "go out",
+  "go in", "talk to noakes", "examine wire",
+  "go out", "cab to victoria", "examine cloak room", "go north", "talk to clergyman", "arrest clergyman",
 ]
 wrong_path = [
   "accuse", "nobody", "night before", "nothing fixes", "strongroom keys", "strongroom all along", "frighten", "debts", "y", "",

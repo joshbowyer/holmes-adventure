@@ -1,14 +1,20 @@
 # ====================================================================================
-# THE WIRE, THE UNMASKING, AND THE RACE
+# THE NUDGE, THE ACCUSATION, THE WIRE, AND THE CHASE (user's order, 2026-11-30)
 #
-# The wire: from the Piccadilly telegraph office, once there are grounds. The reply
-# waits ten turns (counter `wire`), then lies with Noakes on the porter's desk in King
-# Street. Reading it starts the race, as does a right accusation made first.
-# The clock: counter `left`, minutes until the Newhaven boat train leaves Victoria at
-# 8:45, set to 30 at the start (8:15) and the checkpoint taken. Every timed command costs
-# a minute; every cab ride 15 more.
-#   Right: from King Street, CAB TO VICTORIA (-16), NORTH to the platform (-1): 12 spare.
-#   Wrong: Charing Cross first, then Victoria: too late.
+# 1. When everything the right answers rest on has been found, Holmes comes and asks
+#    whether Watson has it (the nudge), and points him to ACCUSE.
+# 2. A right accusation (final.lead_in) sets accused_right: Holmes wants one thing
+#    more, Paris's word on the Frenchman's police card. Only then does the telegraph
+#    office appear on the map.
+# 3. The reply comes to the porter at King Street ten timed moves after the wire.
+#    Reading it starts the chase.
+# 4. The chase: three boat trains for Calais within the hour (Cannon Street 8:40,
+#    Victoria 8:45, Charing Cross 8:50). Only stations visited in the chase appear on
+#    the map, and only then. The clock is `left`, minutes until the Victoria train goes:
+#    30 at the start (8:15), with the checkpoint. A cab ride costs 15, a move 1.
+#    Right: CAB TO VICTORIA, NORTH to the platform, ARREST him: about 12 spare.
+#    Any other station first: too late.
+# 5. ARREST catches him and closes the case (the accusation is already made).
 # ====================================================================================
 
 [verbs]
@@ -18,16 +24,43 @@ wire = ["wire", "telegraph", "send"]
 [case.travel.places.piccadilly]
 name = "the telegraph office"
 aliases = ["telegraph office", "the telegraph office", "post office", "the post office", "piccadilly", "telegraph"]
-when = "clue:ganimard"
+when = "flag:accused_right"
 text = "We drove the short way to the post office in Piccadilly, where the telegraph counter never closes."
 
 [case.travel.places.victoria_concourse]
 name = "Victoria"
-aliases = ["victoria", "victoria station", "the station", "newhaven", "the newhaven boat train", "boat train", "brighton side"]
-when = "flag:race|clue:gillam_trunk|clue:newhaven_bill"
+aliases = ["victoria", "victoria station", "the station", "chatham side", "l c and d r", "lcdr"]
+when = "flag:race"
 text = "Along Piccadilly and down Grosvenor Place we went at a gallop, the cabman standing up and lashing, Holmes beside me with his watch in his hand."
 
-# ---------------------------------------------------------------- the telegraph office
+[case.travel.places.cannon_street]
+name = "Cannon Street"
+aliases = ["cannon street", "cannon street station"]
+when = "flag:race"
+text = "East we went, along the Strand and Fleet Street and up Ludgate Hill and round St Paul's, to Cannon Street, the horse foaming."
+
+# Charing Cross is already a place (the hotel); in the chase it is a station too.
+
+# ---------------------------------------------------------------- 1. the nudge
+
+[[case.every_turn]]
+when = ["clue:holmes_forgery", "met:delorme", "clue:glaze_book", "clue:pedley", "clue:toft_fournier", "clue:fournier_hand", "clue:delorme_scar", "clue:gillam_trunk|clue:ticket_stub", "clue:easter_hobbema|clue:pettengill_hobbema", "clue:picture_back|clue:pointes", "!flag:nudged", "!flag:accused_right"]
+text = """
+It was then that Holmes found me, as he has a way of finding me, with his hands in his pockets and that look on his face which I knew.
+
+"Well, Watson?" said he. "You have been all over London since breakfast, and you have the look of a man who has been carrying something heavy. Have you put it together? Then say it, all of it, as you would to a jury. ACCUSE, when you are ready; I shall be glad to hear it."
+"""
+effects = ["set:nudged"]
+
+[[characters.holmes.greeting]]
+when = ["flag:nudged", "!flag:accused_right"]
+text = '''"Well, Watson? Have you put it together? Say it, all of it, when you are ready. ACCUSE."'''
+
+[[characters.holmes.greeting]]
+when = ["flag:accused_right", "!clue:wire_reply"]
+text = '''"Paris, Watson. Until the Préfecture tells us what it knows of its own inspector, a jury will take his card over our word. The telegraph office in Piccadilly; and then the porter at King Street for the answer."'''
+
+# ---------------------------------------------------------------- 2-3. the telegraph office and the wire
 
 [rooms.piccadilly]
 name = "Piccadilly"
@@ -67,26 +100,18 @@ description = "A long counter of brass grilles, with clerks behind them and the 
 id = "send_wire"
 verb = ["wire", "use"]
 target = ["forms", "telegram"]
-when = ["clue:ganimard", "clue:fournier_hand", "clue:delorme_scar", "!flag:wired"]
+when = ["flag:accused_right", "!flag:wired"]
 text = """
 I took a form and wrote, in my plainest hand, to the Préfecture de Police in Paris: "IS INSPECTOR GANIMARD OF SURETE IN LONDON STOP DESCRIBE HIM STOP REPLY HOLMES CARE LYDGATE KING STREET ST JAMES LONDON." The clerk counted the words, and took my money, and the instrument began to chatter. It would be an hour, he said, perhaps more, on a Saturday; and the reply would be sent round to Lydgate & Pomfret's in King Street, and delivered to the porter there.
 """
 effects = ["set:wired", "setn:wire:10", "clue:wired"]
 
 [[actions]]
-id = "send_wire_no"
-verb = ["wire", "use"]
-target = "forms"
-when = "!flag:wired"
-text = "I took a form, and held the pen over it, and put it down again. To wire the police of Paris about anybody, I should want better grounds than I had yet."
-
-[[actions]]
 id = "sent_already"
 verb = ["wire", "use"]
-target = "forms"
+target = ["forms", "telegram"]
+when = "flag:wired"
 text = "I had sent my wire already. The reply would go to King Street, to the porter."
-
-# ---------------------------------------------------------------- the reply
 
 [[case.every_turn]]
 when = ["flag:wired", "ge:wire:1"]
@@ -106,21 +131,21 @@ aliases = ["reply", "the reply", "paris wire", "wire from paris"]
 location = "nowhere"
 description = "\"HOLMES CARE LYDGATE KING STREET LONDON. INSPECTOR GANIMARD HAS NOT LEFT PARIS STOP IN HIS BUREAU THIS DAY STOP AGED FIFTY STOP NO SCAR STOP WHO ENQUIRES = PREFECTURE DE POLICE.\""
 clue = "wire_reply"
-take_text = "I took the wire from Noakes's desk."
+take_text = "I took the wire from the porter's desk."
 
 [[characters.noakes.greeting]]
 when = "loc:reply:porter_desk"
 text = '''"A wire for Mr Holmes, sir, care of the firm, from Paris. Here it is, sir." He handed it to me.'''
 effects = ["give:reply"]
 
-# ---------------------------------------------------------------- the start of the race
+# ---------------------------------------------------------------- 4. the chase
 
 [[case.every_turn]]
-when = ["clue:wire_reply|flag:accused_right", "!flag:race"]
+when = ["clue:wire_reply", "flag:accused_right", "!flag:race"]
 text = """
-It was then that Holmes found me, as he has a way of finding me, with a card in his hand.
+It was then that Holmes found me, with a card in his hand.
 
-"Watson! Lydgate's man has just come from the Charing Cross Hotel: M. Delorme paid his bill an hour ago and went off without his luggage, and left this for me with the porter." It was one of Lupin's cards. On the back was written: "With my compliments to Mr Sherlock Holmes, and my love to Inspector Ganimard, who is in Paris. A.L." Holmes laughed, short and angry. "He has the picture, Watson, and he means to be out of England tonight; and he told us himself, very kindly, that he would go by Calais. It is a quarter past eight. Which way?"
+"Watson! Lydgate's man has just come from the Charing Cross Hotel: M. Delorme paid his bill an hour ago and went off without his luggage, and left this for me with the porter." It was one of Lupin's cards. On the back was written: "With my compliments to Mr Sherlock Holmes, and my love to Inspector Ganimard, who is in Paris. A.L." Holmes laughed, short and angry. "He has the picture, and he means to be in France by morning. It is a quarter past eight. There are three boat trains for Calais within the hour, Watson, by two railways and three stations: Cannon Street at twenty to nine, Victoria at a quarter to, and Charing Cross at ten to. We can be at one of them in time; not at two. Which?"
 """
 effects = ["set:race", "setn:left:30", "move:delorme:nowhere", "move:lupin:newhaven_platform", "checkpoint"]
 
@@ -135,59 +160,55 @@ effects = ["ending:too_late", "restore"]
 
 [[case.status]]
 when = ["flag:race", "!flag:caught"]
-text = "[The Newhaven boat train leaves Victoria at 8:45: {left} minutes from now.]"
+text = "[The Victoria boat train leaves at 8:45: {left} minutes from now.]"
 
-# ---------------------------------------------------------------- Victoria
+[rooms.cannon_street]
+name = "Cannon Street Station"
+aliases = ["cannon street", "station"]
+description = """
+Cannon Street station, under its great arched roof between the two towers, with the Calais boat train at the platform and porters running.
+"""
+on_enter = [
+  { when = ["flag:race", "!flag:caught"], text = "We ran the length of the train, Holmes on one side and I on the other, looking into every compartment. There was no clergyman, no grey-whiskered Frenchman, no young man with a mark on his hand; and the guard swore that no trunk for Fournier had come into his van." },
+]
+
+[rooms.cc_forecourt]
+on_enter = [
+  { when = ["flag:race", "!flag:caught"], text = "We ran in through the booking hall and down the length of the Calais mail, looking into every compartment. Nothing; and no trunk for Fournier in the van. M. Delorme's chair by the barrier was empty." },
+]
 
 [rooms.victoria_concourse]
 name = "Victoria Station"
 aliases = ["victoria", "victoria station", "concourse"]
 description = """
-The Brighton side of Victoria, under its great dirty roof: crowds, porters, the smell of steam and oranges, and the bookstall all lit up. A departures board hung over the barriers, and by them stood the cloak room. The Newhaven platform was to the north, through the barrier.
+The Chatham side of Victoria, under its great dirty roof: crowds, porters, the smell of steam and oranges, and the bookstall all lit up. A departures board hung over the barriers, and by them stood the cloak room. The boat-train platform was to the north, through the barrier.
 """
 [rooms.victoria_concourse.exits]
-north = { to = "newhaven_platform", aliases = ["newhaven platform", "platform", "barrier", "the barrier"], when = "flag:race", blocked = "The Newhaven platform was empty; the boat train would not be made up until the evening." }
+north = { to = "newhaven_platform", aliases = ["platform", "boat-train platform", "boat train platform", "barrier", "the barrier"] }
 
 [rooms.newhaven_platform]
-name = "The Newhaven Platform"
-aliases = ["newhaven platform", "platform"]
+name = "The Boat-Train Platform"
+aliases = ["boat-train platform", "platform"]
 description = """
-The long platform of the Newhaven boat train, with the engine breathing at its head, the luggage van being loaded, and porters slamming doors along it. In the corner seat of a first-class compartment, alone, a clergyman sat reading. The concourse was to the south.
+The long platform of the Dover and Calais boat train, with the engine breathing at its head, the luggage van being loaded, and porters slamming doors along it. In the corner seat of a first-class compartment, alone, a clergyman sat reading. The concourse was to the south.
 """
 [rooms.newhaven_platform.exits]
 south = { to = "victoria_concourse", aliases = ["concourse", "barrier", "out"] }
-
-[rooms.pimlico_walk]
-name = "Buckingham Palace Road"
-aliases = ["buckingham palace road", "road"]
-description = """
-We ran the length of Buckingham Palace Road, past the long blank wall of the station, dodging cabs. Victoria's Brighton side was to the north.
-"""
-on_enter = [ { effects = ["add:left:-3"] } ]
-[rooms.pimlico_walk.exits]
-north = { to = "victoria_concourse", aliases = ["victoria", "station"] }
-
-[rooms.cambridge_street.exits]
-north = { to = "pimlico_walk", aliases = ["victoria", "to victoria", "on foot"] }
 
 [items.departures]
 name = "departures board"
 aliases = ["board", "departures", "barriers"]
 location = "victoria_concourse"
 scenery = true
-description = "The board over the barriers: NEWHAVEN, FOR DIEPPE AND PARIS: 8:45 P.M. Platform 2. The hands of the great clock above it stood at more than I liked."
+description = "The board over the barriers: DOVER AND CALAIS, FOR PARIS: 8:45 P.M. The hands of the great clock above it stood at more than I liked."
 
 [items.cloak_room]
 name = "cloak room"
 aliases = ["cloak-room", "left luggage", "luggage"]
 location = "victoria_concourse"
 scenery = true
-description = "The cloak room, where luggage waits to be called for."
-details = [
-  { when = "!flag:race", text = "The clerk would not show his book, nor open any trunk, without the ticket or a magistrate's warrant; but he owned there was a trunk in the name of Fournier, come by carrier this morning, labelled for the Newhaven boat, to be called for tonight." },
-  { when = "flag:race", text = "The clerk, when Holmes asked, turned up his book at once: \"Trunk, A. Fournier, in at 7:10 a.m. by carrier, labelled Newhaven; called for at 8:05 p.m. by a clergyman with the ticket, who had it put in the van of the 8:45.\"" },
-]
-on_examine = [ { when = "flag:race", effects = ["clue:cloak_room"] } ]
+description = "The cloak room. The clerk, when Holmes asked, turned up his book at once: \"Trunk, A. Fournier, ticket No. 4117, in at 7:10 a.m. by carrier, labelled Calais; called for at 8:05 p.m. by a clergyman with the ticket, who had it put in the van of the 8:45.\""
+clue = "cloak_room"
 
 [items.bookstall]
 name = "bookstall"
@@ -201,9 +222,9 @@ name = "train"
 aliases = ["boat train", "engine", "compartment", "first-class compartment", "doors", "luggage van", "van"]
 location = "newhaven_platform"
 scenery = true
-description = "The Newhaven boat train, with the porters slamming doors along it and a trunk going up into the van. In the corner of one first-class compartment, the clergyman."
+description = "The Dover and Calais boat train, with the porters slamming doors along it and a trunk going up into the van. In the corner of one first-class compartment, the clergyman."
 
-# ---------------------------------------------------------------- Lupin
+# ---------------------------------------------------------------- 5. Lupin
 
 [characters.lupin]
 name = "the clergyman"
@@ -216,37 +237,19 @@ unknown_topic = '''The clergyman only smiled.'''
 unknown_show = '''The clergyman glanced at it and smiled.'''
 
 [[characters.lupin.greeting]]
-text = '''The clergyman looked up from his breviary.'''
+text = '''The clergyman looked up as I put my hand on the door, and smiled; and the grizzled Frenchman of the saleroom was gone from his face, and his voice, and his shoulders, as a coat is gone when a man takes it off. He was a young man, not more than one or two and twenty, with merry eyes. "Doctor Watson," said he, without the least alarm. "And Mr Holmes! I had hoped one of the other stations would keep you a little longer. Do sit down; we have four minutes." (ARREST him, or he will be in France by morning.)'''
 
 [[actions]]
-id = "capture_accused"
-verb = ["arrest", "talk"]
+id = "capture"
+verb = ["arrest"]
 target = "lupin"
-when = ["flag:race", "!flag:caught", "flag:accused_right"]
+when = ["flag:race", "!flag:caught"]
 text = """
-The clergyman looked up as I put my hand on the door, and smiled; and the grizzled Frenchman of the saleroom was gone from his face, and his voice, and his shoulders, as a coat is gone when a man takes it off. He was a young man, not more than one or two and twenty, with merry eyes.
-
-"Doctor Watson," said he, without the least alarm. "And Mr Holmes! I had hoped Calais would keep you a little longer." Holmes had the guard open the van before he had done speaking, and the porters bring down a trunk labelled for Newhaven; and in it, under a parson's shirts, rolled face outward round a cardboard tube, was the Letter at the Window, its colours glowing in the gaslight like a window into another day.
+I had him by the wrist before he could rise, and Holmes had him by the other, and the breviary went on the floor. He did not struggle. "Ah," said he, quite pleasantly, "that was rude, Doctor; but I deserved it." Holmes had the guard open the van, and the porters bring down a trunk labelled for Calais; and in it, under a parson's shirts, rolled face outward round a cardboard tube, was the Letter at the Window, its colours glowing in the gaslight like a window into another day.
 
 "I make you my compliments, Mr Holmes," said Arsène Lupin, and held out his wrists for the constable Holmes had whistled up. "It was a charming day. We must do it again."
 """
 effects = ["set:caught", "clue:caught", "solve:solved"]
-
-[[actions]]
-id = "capture"
-verb = ["arrest", "talk"]
-target = "lupin"
-when = ["flag:race", "!flag:caught"]
-text = """
-The clergyman looked up as I put my hand on the door, and smiled; and the grizzled Frenchman of the saleroom was gone from his face, and his voice, and his shoulders, as a coat is gone when a man takes it off. He was a young man, not more than one or two and twenty, with merry eyes.
-
-"Doctor Watson," said he, without the least alarm. "And Mr Holmes! I had hoped Calais would keep you a little longer." Holmes had the guard open the van before he had done speaking, and the porters bring down a trunk labelled for Newhaven; and in it, under a parson's shirts, rolled face outward round a cardboard tube, was the Letter at the Window, its colours glowing in the gaslight like a window into another day.
-
-"I make you my compliments, Mr Holmes," said Arsène Lupin, and held out his wrists for the constable Holmes had whistled up. "It was a charming day. We must do it again."
-
-"Now, Watson," said Holmes, when the train had gone without him, "the inspector from Vine Street will be here in five minutes, and he will want the whole of it from the beginning, in order, so that it hangs together. ACCUSE, when you are ready."
-"""
-effects = ["set:caught", "clue:caught"]
 
 [[characters.holmes.presence]]
 when = "flag:race"
@@ -257,17 +260,13 @@ follows_when = "flag:race"
 
 [[characters.holmes.greeting]]
 when = ["flag:race", "!flag:caught"]
-text = '''"Which way, Watson? He means to be in France by morning, and he took good care to tell us how. Think, and quickly."'''
-
-[[characters.holmes.greeting]]
-when = "flag:caught"
-text = '''"Now, Watson, the whole of it, in order. ACCUSE, when you are ready."'''
+text = '''"Which, Watson? Three boat trains, two railways, three stations. Think, and quickly."'''
 
 # ---------------------------------------------------------------- clues
 
 [clues.wired]
 part = "london"
-text = "I wired the Préfecture de Police in Paris from Piccadilly: is Inspector Ganimard in London? Describe him. Reply to Holmes, care of Lydgate's, King Street."
+text = "I wired the Préfecture de Police in Paris from Piccadilly: is Inspector Ganimard in London? Describe him. The reply will go to the porter at Lydgate's, King Street."
 
 [clues.wire_reply]
 part = "london"
@@ -275,24 +274,22 @@ text = "The Préfecture's reply: Inspector Ganimard has not left Paris; he was i
 
 [clues.cloak_room]
 part = "london"
-text = "Victoria cloak room: A. Fournier's trunk, in at 7:10 a.m. by carrier, labelled Newhaven, was called for at 8:05 p.m. by a clergyman with the ticket, and put in the van of the 8:45."
+text = "Victoria cloak room (the Chatham side): A. Fournier's trunk, ticket No. 4117, in at 7:10 a.m. by carrier, labelled Calais, was called for at 8:05 p.m. by a clergyman and put in the van of the 8:45."
 
 [clues.caught]
 part = "london"
-text = "On the Newhaven boat train at Victoria: the clergyman, with the new-moon scar on his left hand, was Arsène Lupin. In his trunk in the van, rolled round a tube: the true Vermeer."
+text = "On the boat train at Victoria: the clergyman, with the new-moon scar on his left hand, was Arsène Lupin. In his trunk in the van, rolled round a tube: the true Vermeer."
 
 # ---------------------------------------------------------------- hints
 
 [[hints]]
 id = "wire"
-when = ["clue:ganimard", "clue:fournier_hand", "clue:delorme_scar"]
+when = "flag:accused_right"
 done = "flag:wired"
-texts = [
-  "\"A policeman of Paris, by his own account, Watson. Paris can be asked about its own policemen.\"",
-]
+texts = [ "\"Paris can be asked about its own policemen, Watson.\"" ]
 [[hints.parts]]
 done = "flag:wired"
-text = "CAB TO THE TELEGRAPH OFFICE, go IN, and WIRE PARIS (or WIRE THE PREFECTURE) to ask about Ganimard."
+text = "CAB TO THE TELEGRAPH OFFICE, go IN, and WIRE PARIS (or WIRE THE PREFECTURE)."
 
 [[hints]]
 id = "reply"
@@ -301,15 +298,15 @@ done = "clue:wire_reply"
 texts = [ "\"The reply will be waiting with the porter at King Street, Watson.\"" ]
 [[hints.parts]]
 done = "clue:wire_reply"
-text = "At King Street, go IN; TAKE THE WIRE from the porter's desk and EXAMINE it."
+text = "At King Street, go IN, TALK TO the porter (NOAKES), and EXAMINE THE WIRE."
 
 [[hints]]
 id = "race"
 when = ["flag:race", "!flag:caught"]
 done = "flag:caught"
 texts = [
-  "\"A man who means to be in France by morning has three roads, Watson: Calais, Newhaven, and Flushing. Which did he prepare?\"",
+  "\"Three stations, Watson. Where did his trunk go this morning? You may have seen half an answer in a grate.\"",
 ]
 [[hints.parts]]
 done = "flag:caught"
-text = "CAB TO VICTORIA at once, go NORTH to the Newhaven platform, and TALK TO THE CLERGYMAN (or ARREST THE CLERGYMAN)."
+text = "CAB TO VICTORIA at once, go NORTH to the platform, and ARREST THE CLERGYMAN."
