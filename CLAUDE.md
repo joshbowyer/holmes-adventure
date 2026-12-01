@@ -811,7 +811,10 @@ Exploration premises:
   linearity pass was applied before play (2026-12-01). In play (2026-12-01): ASK ABOUT
   THE PETREL failed because "petrel" was also the skipper's name (the engine now tries
   the words as a topic first); six people announced what would open them up (rewritten,
-  and the rule above added).
+  and the rule above added); one answer choice was gated on a find that hinted at its
+  thread without supporting it, so HINT said "ready" while the find that does support
+  it was still to make (now gated on that find). **Gate a right answer on what
+  supports it, not on its first faint hint**: `ready` trusts those gates.
 - **The rest of the technology backlog is set aside** (user, 2026-12-01: "not really
   feeling the other tech plots"). Next, explore **the 1900s, up to 1903** (user,
   2026-12-01: the timeline now runs through 1903, Holmes and Watson's last years

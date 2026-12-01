@@ -101,7 +101,7 @@ id = "tapp"
 prompt = "What was Tapp hiding?"
 options = [
   { id = "shutters", label = "Nothing: he sheltered under a hedge on his way to the shutters" },
-  { id = "powder", label = "That he sold the firm's powder to Merriott, out on the mud", when = "clue:keg|clue:tapp_boots|clue:merriott" },
+  { id = "powder", label = "That he sold the firm's powder to Merriott, out on the mud", when = "clue:keg|clue:merriott|clue:tapp_truth" },
   { id = "drink", label = "That he was drunk at the Ship and Launch, and never went at all", when = "clue:dyer" },
   { id = "conductor", label = "That he never had the store's conductor tested, as he swore", when = "clue:tapp_store|clue:conductor" },
 ]
@@ -114,7 +114,7 @@ options = [
   { id = "money", label = "To hide the firm's money he had spent, and take the patents", when = "clue:letter_book|clue:passbook|clue:deed" },
   { id = "love", label = "To be free to marry, since Royle would never grant a divorce", when = "clue:honoria_frere|clue:frere_plans" },
   { id = "spite", label = "Out of spite, for hot words spoken at the coastguard Thursday", when = "clue:copping_trial" },
-  { id = "short", label = "To stop him finding the store's powder short in the barrels", when = "clue:keg|clue:tapp_boots|clue:merriott" },
+  { id = "short", label = "To stop him finding the store's powder short in the barrels", when = "clue:keg|clue:merriott|clue:tapp_truth" },
 ]
 
 [final.solution]
