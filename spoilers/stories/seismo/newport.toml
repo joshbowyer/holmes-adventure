@@ -304,7 +304,7 @@ effects = ["set:inquiry", "give:police_note", "remove:holmes_letter", "clue:bask
 
 [[characters.baskin.shows.rammer]]
 when = "clue:body"
-text = '''Baskin turned the rammer over on his blotter, and heard me out about the wound behind the ear, and was silent a long while. "Struck down first, then," said he heavily. "So it's murder, Doctor, and no accident; I'll give you that. But Brigg was at that gate at dusk with time on his hands; it makes no odds to him. Give me a time I can stand on, a time that nobody can argue with, and then I'll look elsewhere."'''
+text = '''Baskin turned the rammer over on his blotter, and heard me out about the wound behind the ear, and was silent a long while. "Struck down first, then," said he heavily. "So it's murder, Doctor, and no accident; I'll give you that. But Brigg was at that gate at dusk with time on his hands; it makes no odds to him."'''
 effects = ["clue:baskin_murder"]
 
 [[characters.baskin.shows.rammer]]

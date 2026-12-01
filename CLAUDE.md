@@ -212,6 +212,18 @@ must never learn it outside the game.
   reply must NOT list which grounds are missing (user, 2026-11-29: "lets not make the
   inspector give us clues"); a general refusal ("more than a guess") is enough. If a
   player is stuck at a gate, look for a broken item or word first.
+- **No character announces they will matter later** (user, 2026-12-01, on the Shide
+  Pendulum: too many people said, in effect, "ask me about the thing once you've found
+  it, not without the police"; "we don't want characters to announce I WILL BE
+  IMPORTANT LATER, LOOK FOR THIS SPECIFIC CLUE"). People may be reticent ("I don't
+  speak of the gentlemen", a face that shuts), but no greeting, topic, refusal or
+  blocked exit may name what would open them: not the police's leave, not "show me
+  anything of mine gone astray", not "a time I can stand on". Nor may anyone advertise
+  knowledge they are holding back ("I saw who came and went", "I know who has which
+  machine"), and no record that only matters later should be offered or visible before
+  it is earned. The player meets the person, then later finds something and works out
+  for themself whom to take it to. The pointer lives in the find (a maker's stamp, a
+  police note that asks "any person" to answer), never in the witness.
 - **Never only two real suspects** (user, 2026-11-28, on the Margaret Ainsley): with two
   plausible culprits one piece of evidence settles it, which is too binary. Every case
   needs at least four or five people with a believable motive, opportunity and a hole in
@@ -624,8 +636,9 @@ Exploration premises:
     shown: **any figure the player must calculate with goes in the notebook**;
     finished 2026-11-29: "that was good". The user's snags were mostly their own, but
     two were real: the potman's SHOW trigger had nothing pointing to it (now he says
-    what would make him talk, and the whip works as well as the cuff-link): **a
-    reluctant witness should say, in some form, what it would take**; and the
+    what would make him talk, and the whip works as well as the cuff-link). That
+    lesson, "a reluctant witness should say what it would take", is **superseded** by
+    "No character announces they will matter later" (2026-12-01); and the
     proprietor was "the governor" without ever being named so).
     And `bullion` (deduction 8, The Bullion Van, 1887, 16 rooms, 15 people, 35 clues,
     8 shillings; a theft, not a murder; first `compartments` case: `final.compartments`
@@ -790,7 +803,10 @@ Exploration premises:
   Holmes that opens the next stage. Built to the chase-case order above. Island travel:
   FLY TO / TAKE THE TRAIN TO / TRAIN TO (engine: "fly" is a CAB verb, and fly/train
   phrases). Plan in `spoilers/stories/seismo/bible.md`. A fresh reviewer's subtlety and
-  linearity pass was applied before play (2026-12-01). Not yet played.
+  linearity pass was applied before play (2026-12-01). In play (2026-12-01): ASK ABOUT
+  THE PETREL failed because "petrel" was also the skipper's name (the engine now tries
+  the words as a topic first); six people announced what would open them up (rewritten,
+  and the rule above added).
 - **The rest of the technology backlog is set aside** (user, 2026-12-01: "not really
   feeling the other tech plots"). Next, explore **the 1900s, up to 1903** (user,
   2026-12-01: the timeline now runs through 1903, Holmes and Watson's last years

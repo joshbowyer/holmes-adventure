@@ -102,7 +102,7 @@ details = [ { when = "flag:k_room", text = "The porter had seen the superintende
 north = { to = "high_street", aliases = ["street", "high street", "out"] }
 out = { to = "high_street", aliases = ["street", "high street"] }
 west = { to = "anchorage_yard", aliases = ["passage", "yard"] }
-up = { to = "kerslake_room", aliases = ["stair", "bedrooms", "kerslake's room", "his room", "mr kerslake's room"], when = "flag:k_room", blocked = "The porter put himself in the way, very civil. \"Not upstairs, sir, I'm afraid, not without the gentleman's leave, or the police's.\"" }
+up = { to = "kerslake_room", aliases = ["stair", "bedrooms", "kerslake's room", "his room", "mr kerslake's room"], when = "flag:k_room", blocked = "The porter put himself in the way, very civil. \"Not upstairs, sir, I'm afraid. The gentlemen's rooms are private.\"" }
 
 [rooms.anchorage_yard]
 name = "The Anchorage Yard"
@@ -632,7 +632,7 @@ unknown_show = '''Rumbold looked at it without expression. "No, sir."'''
 
 [[characters.rumbold.greeting]]
 when = "!flag:inquiry"
-text = '''"Good morning, sir; the Major's guest, I think. I'm sorry, sir, but I can't speak of members' or their guests' comings and goings, not to anybody, without the Secretary's leave or the police's. It's the rule of the house. I can tell you about the storm, sir, in a general way, if you like."'''
+text = '''"Good morning, sir; the Major's guest, I think. Shocking business at Godsfield, sir. I can tell you about the storm, sir, in a general way, if you like; it was a night to remember."'''
 
 [[characters.rumbold.greeting]]
 when = "flag:inquiry"
@@ -652,7 +652,7 @@ effects = ["clue:rumbold_coat", "give:clip"]
 [[characters.rumbold.topics.coats]]
 aliases = ["coats", "the coats", "last night's coats", "wet coats", "kerslake", "mr kerslake", "his coat", "kerslake's coat", "the coat", "coat", "comings and goings"]
 when = "!flag:inquiry"
-text = '''"I'm sorry, sir. Not about any particular gentleman, not without the police's leave. About the storm in general, sir, I'll tell you anything."'''
+text = '''"I'm sorry, sir. I don't speak of the gentlemen; it's the rule of the house." His face told me nothing at all.'''
 
 [items.clip]
 name = "trouser-clip"
@@ -672,12 +672,12 @@ unknown_topic = '''"Not my affair," said Garside, and put a red seven on a black
 unknown_show = '''Garside glanced at it. "No."'''
 
 [[characters.garside.greeting]]
-text = '''"Ancrum's doctor, are you? Garside. Sit down if you like, but don't talk while I'm getting the kings out. I was here all last night, if that's what you want to ask; I don't care for fireworks. I saw who came and went. Ask me about the card room, if you must; or the weather, which is the only thing on this island worth talking about."'''
+text = '''"Ancrum's doctor, are you? Garside. Sit down if you like, but don't talk while I'm getting the kings out. I was here all last night, if that's what you want to ask; I don't care for fireworks. Ask me about the card room, if you must; or the weather, which is the only thing on this island worth talking about."'''
 
 [[characters.garside.topics.room]]
 aliases = ["the card room", "card room", "last night", "night", "who came and went", "came and went", "kerslake", "mr kerslake"]
 when = "!flag:inquiry"
-text = '''"Played whist from nine till the rain, and picquet after. People came in out of the wet in twos and threes, Kerslake among them, damp about the hair, calling for brandy and soda. Then the flagstaff, at twenty past: he was at the window, saying there was another strike, inland. There wasn't. I was at the next window, and I heard only the one. As for who sat where and when, Doctor, I don't gossip about the members' guests, not without a better reason than curiosity."'''
+text = '''"Played whist from nine till the rain, and picquet after. People came in out of the wet in twos and threes, Kerslake among them, damp about the hair, calling for brandy and soda. Then the flagstaff, at twenty past: he was at the window, saying there was another strike, inland. There wasn't. I was at the next window, and I heard only the one." He turned up a card. "That's all, Doctor. I don't gossip."'''
 effects = ["clue:garside"]
 
 [[characters.garside.topics.room]]
@@ -727,11 +727,15 @@ unknown_topic = '''"Couldn't tell you, sir," said Rolfe.'''
 unknown_show = '''Rolfe looked at it and shook his head. "Not mine, sir."'''
 
 [[characters.rolfe.greeting]]
-text = '''"Morning, sir. Machines for sale or for hire, by the day or the week; I've nothing to hire today, sir, they're all out, it's the Week. If you want to know about hire, sir, ask; but I'll not tell you who's got which machine, for the gentlemen don't like it, unless it's to do with one of my machines that's been damaged or lost."'''
+text = '''"Morning, sir. Machines for sale or for hire, by the day or the week; I've nothing to hire today, sir, they're all out, it's the Week. Come back Monday, if it's hire you're after."'''
 
 [[characters.rolfe.topics.hire]]
-aliases = ["hire", "hiring", "machines", "who has which machine", "my machines", "the gentlemen", "kerslake", "mr kerslake", "no 14", "number 14", "14"]
-text = '''"Five shillings the day, a guinea the week, sir, lamp and clips found. But I don't give out gentlemen's names, sir, any more than a tailor does. If you've anything of mine that's gone astray, now, show me, and I'll tell you whose it was."'''
+aliases = ["hire", "hiring", "machines", "my machines", "monday"]
+text = '''"Five shillings the day, a guinea the week, sir, lamp and clips found. Every one of 'em's out till the Week's done."'''
+
+[[characters.rolfe.topics.names]]
+aliases = ["who has which machine", "who hired", "the gentlemen", "kerslake", "mr kerslake", "no 14", "number 14", "14", "hirers"]
+text = '''"I don't give out gentlemen's names, sir, any more than a tailor does."'''
 
 [[characters.rolfe.shows.clip]]
 text = '''Rolfe took it and turned it to the light. "That's one of mine, sir: my clips, my stamp. Every machine goes out with a pair." He reached under the counter and brought up his hire book, licked his thumb, and turned the pages. "Here we are, sir, if it's the pair I'm thinking of: there's only one machine come back this week with a clip short. There. You can read it yourself."'''
@@ -754,16 +758,16 @@ unknown_show = '''Mumford regarded it. "No, sir."'''
 
 [[characters.mumford.greeting]]
 when = "!flag:inquiry"
-text = '''"Good morning, sir. If you're asking for a gentleman, sir, I'll send up your card. If you're asking about one, sir, I'm afraid I can't say anything about the gentlemen staying in the house; except about last night, sir, which everybody's asking about, and that I can tell you, the hotel's part of it."'''
+text = '''"Good morning, sir. If you're asking for a gentleman, sir, I'll send up your card. Last night, sir? Everybody's asking about last night; I can tell you the hotel's part of it."'''
 
 [[characters.mumford.greeting]]
 when = "flag:inquiry"
-text = '''"Good morning, sir. I'll tell you what I can about last night, sir, the hotel's part of it. As for the gentlemen and their rooms, sir, that's for the police: if you've the police's leave, sir, I'd want to see it."'''
+text = '''"Good morning, sir. If you're asking for a gentleman, sir, I'll send up your card. Last night, sir? I can tell you the hotel's part of it."'''
 
 [[characters.mumford.topics.night]]
 aliases = ["last night", "night", "the hotel's part of it", "the hotel", "kerslake", "mr kerslake", "the gentleman", "the gentlemen"]
 when = "!flag:k_room"
-text = '''"The house was empty by nine, sir: everybody out for the fireworks, and me here with the stuffed pike. Which gentleman went out when, sir, I can't say, not without the police's leave."'''
+text = '''"The house was empty by nine, sir: everybody out for the fireworks, and me here with the stuffed pike. As for which gentleman went out when, sir, I don't speak of the gentlemen."'''
 
 [[characters.mumford.topics.night]]
 aliases = ["last night", "night", "the hotel's part of it", "the hotel", "kerslake", "mr kerslake", "the gentleman", "the gentlemen"]
@@ -790,7 +794,7 @@ text = '''"Morning, sir. Dickon, sir, the boots. I do the boots and the knives, 
 [[characters.tull.topics.bicycle]]
 aliases = ["bicycles", "the gentlemen's bicycles", "bicycle", "the bicycle", "a bicycle", "machine", "the machine", "kerslake's bicycle", "kerslake", "mr kerslake", "no 14", "cleaned", "errands"]
 when = ["!flag:inquiry", "!clue:clip", "!clue:rolfe_book"]
-text = '''Dickon's face shut like a box. "I don't talk about the gentlemen's business, sir, nor their machines, nor their boots. I'd lose my place, and my shillings with it. If it was the police asking, now, that'd be different."'''
+text = '''Dickon's face shut like a box. "I don't talk about the gentlemen's business, sir, nor their machines, nor their boots. I'd lose my place, and my shillings with it."'''
 
 [[characters.tull.topics.bicycle]]
 aliases = ["bicycles", "the gentlemen's bicycles", "bicycle", "the bicycle", "a bicycle", "machine", "the machine", "kerslake's bicycle", "kerslake", "mr kerslake", "no 14", "cleaned", "errands"]
