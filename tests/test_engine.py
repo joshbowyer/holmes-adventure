@@ -602,6 +602,19 @@ class GameTests(unittest.TestCase):
         self.assertTrue(g.finished)
 
 
+class SaveMigrationTests(unittest.TestCase):
+    def test_fixed_scenery_follows_the_case_into_an_old_save(self):
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        state = GameState.new(Story(data))
+        state.locations["rope"] = "box"              # where an older version had it
+        Game(Story(data), ScriptedConsole([]), state=state, autosave=False)
+        self.assertEqual(state.loc("rope"), "c")
+        state.locations["key"] = "player"            # things the player moves are kept
+        Game(Story(data), ScriptedConsole([]), state=state, autosave=False)
+        self.assertEqual(state.loc("key"), "player")
+
+
 class HintProgressTests(unittest.TestCase):
     """Hints never sell what the player already has (user, 2026-11-30, on the Mint)."""
 

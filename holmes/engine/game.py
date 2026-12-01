@@ -71,11 +71,25 @@ class Game:
             for tid, t in list(story.items.items()) + list(story.characters.items()):
                 if tid not in state.locations:
                     state.locations[tid] = t.get("location", "nowhere")
+            # fixed scenery that nothing in the case ever moves stays where the case now
+            # puts it, so a fix to the case reaches a game in progress (user, 2026-11-30:
+            # a book moved out of an office was still in it in an old save)
+            moved = self._moved_things(story)
+            for tid, it in story.items.items():
+                if it.get("scenery") and not story.portable(tid) and tid not in moved:
+                    state.locations[tid] = it.get("location", "nowhere")
         self.autosave = autosave
         self.verb_map = build_verb_map(story.verbs)
         self.last: Command | None = None
         self.finished = False
         self.failed = False
+
+    @staticmethod
+    def _moved_things(story) -> set[str]:
+        """Every thing some effect in the case moves, gives, or removes."""
+        import json
+        text = json.dumps(story.data)
+        return set(re.findall(r'"(?:move|give|remove):([\w-]+)', text))
 
     # --- main loop -------------------------------------------------------------------
 
