@@ -206,10 +206,19 @@ description = "Black tin deed boxes, each painted with the name of a family. One
 
 [items.mo_press]
 name = "copying press"
-aliases = ["press", "letter book", "letter-book", "copy book", "out-letter book"]
+aliases = ["press", "stand"]
 location = "marrable_outer"
 scenery = true
-description = "A letter-copying press on its stand, and beside it the firm's letter book, in which every letter that leaves the office is copied on tissue before it goes. The clerk saw me looking, and turned it towards me with a little bow."
+description = "A letter-copying press on its stand, and beside it the firm's letter book, in which every letter that leaves the office is copied on tissue before it goes."
+
+# (user, 2026-11-30: the clerk turned the book towards Watson and the text never said what
+# was in it; a find must show the player what it shows Watson.)
+[items.mo_letterbook]
+name = "letter book"
+aliases = ["letter-book", "firm's letter book", "out-letter book", "copy book", "tissue copies"]
+location = "marrable_outer"
+scenery = true
+description = "The clerk turned the letter book towards me with a little bow, and I went through the copies for the last two months, leaf by leaf. Every letter the firm had sent on the Haverell matter was there in its order: to counsel in the Temple, to Sir Aubrey at his hotel, to the Examiner, to Mr Dawe on the other side about the trial, to Coyle at Field Court. There was not one to any of the old witnesses: none to Chelsea, none to Shadwell, none to Regent Street, none to Bermondsey or Greenwich. And the copies were in the clerk's round hand, or in Mr Marrable's own small upright one; none of them was signed by anyone who called himself a Secretary."
 clue = "marrable_letterbook"
 
 [items.high_desk]
@@ -762,7 +771,7 @@ text = "Marrable: he never wrote to the other side's witnesses; Coyle did everyt
 
 [clues.marrable_letterbook]
 part = "night"
-text = "Marrable's letter book, shown by his clerk: no letter to any of the witnesses."
+text = "Marrable's letter book, shown by his clerk: every letter on the Haverell matter (to counsel, Sir Aubrey, the Examiner, Dawe, Coyle), none to any of the old witnesses; none signed by a Secretary."
 
 [clues.aubrey_brother]
 part = "night"
