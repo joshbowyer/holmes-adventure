@@ -93,8 +93,7 @@ when = ["flag:wired", "ge:wire:1"]
 effects = ["add:wire:-1"]
 
 [[case.every_turn]]
-when = ["flag:wired", "eq:wire:0"]
-once = true
+when = ["flag:wired", "eq:wire:0", "loc:reply:nowhere", "!clue:wire_reply"]
 text = "It came to me that the reply from Paris should be in by now. I ought to ask the porter at King Street about the telegram."
 effects = ["move:reply:porter_desk"]
 
@@ -111,13 +110,13 @@ take_text = "I took the wire from Noakes's desk."
 
 [[characters.noakes.greeting]]
 when = "loc:reply:porter_desk"
-text = '''"A wire for Mr Holmes, sir, care of the firm, from Paris. It's on my desk."'''
+text = '''"A wire for Mr Holmes, sir, care of the firm, from Paris. Here it is, sir." He handed it to me.'''
+effects = ["give:reply"]
 
 # ---------------------------------------------------------------- the start of the race
 
 [[case.every_turn]]
 when = ["clue:wire_reply|flag:accused_right", "!flag:race"]
-once = true
 text = """
 It was then that Holmes found me, as he has a way of finding me, with a card in his hand.
 

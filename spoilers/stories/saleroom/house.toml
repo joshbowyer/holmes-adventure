@@ -765,6 +765,7 @@ unknown_topic = '''"I couldn't say, sir," said Noakes.'''
 unknown_show = '''Noakes looked at it gravely. "No, sir."'''
 
 [[characters.noakes.greeting]]
+when = "!loc:reply:porter_desk"
 text = '''"Good morning, sir. Mr Holmes has gone below. The partners are upstairs. If you wish to know who came in this morning, sir, it is all in my book; I can tell you about this morning."'''
 
 [[characters.noakes.topics.morning]]
