@@ -118,7 +118,7 @@ out = { to = "pit_edge", aliases = ["pit", "bushes"] }
 name = "The River Path"
 aliases = ["river path", "path", "footpath"]
 description = """
-A footpath across a wet field and down through a copse to the Medina, where the tide was out and the mud flats shone grey and wide under the sun. An inn sign showed among the trees downstream to the east; to the north, far out along the edge of the mud, stood a huddle of tarred wildfowlers' huts. The path went back west up to Godsfield.
+A footpath across a wet field and down through a copse to the Medina, where it ran along the top of the bank, firm and dry under foot, with the tide out below it and the mud flats shining grey and wide under the sun. Downstream to the east the path kept to the bank as far as an inn sign among the trees; to the north, far out along the edge of the mud, stood a huddle of tarred wildfowlers' huts, with no way to them but across the flats. The path went back west up to Godsfield.
 """
 [rooms.river_path.exits]
 west = { to = "godsfield_gate", aliases = ["godsfield", "house", "field", "gate"] }
@@ -129,7 +129,7 @@ north = { to = "merriott_hut", aliases = ["huts", "wildfowlers' huts", "hut", "m
 name = "The Ship and Launch"
 aliases = ["ship and launch", "inn", "bar"]
 description = """
-A low riverside inn, all smoke-browned beams and sanded floor, with a bar, a settle by the fire, and a window over the river. A fat landlord in a striped waistcoat was polishing glasses behind the bar. The path was to the west.
+A low riverside inn on a gravel hard at the end of the path, all smoke-browned beams and sanded floor, with a bar, a settle by the fire, and a window over the river. A fat landlord in a striped waistcoat was polishing glasses behind the bar. The path was to the west.
 """
 [rooms.ship_launch.exits]
 west = { to = "river_path", aliases = ["path", "out", "river path"] }
@@ -139,7 +139,7 @@ out = { to = "river_path", aliases = ["path", "river path"] }
 name = "The Wildfowlers' Huts"
 aliases = ["wildfowlers' huts", "huts", "hut"]
 description = """
-Three or four tarred huts on the hard at the edge of the mud, with nets drying and a long gunning punt drawn up on the shingle, its great gun lashed in the bows like a small cannon. A wiry, weathered man in a fisherman's smock sat at the door of the end hut, mending a net. The door of the end hut stood open behind him. The path went back south.
+I came to them across the flats, in blue-grey mud to the ankles: three or four tarred huts on a spit of shingle at the edge of the mud, with nets drying and a long gunning punt drawn up on the shingle, its great gun lashed in the bows like a small cannon. A wiry, weathered man in a fisherman's smock sat at the door of the end hut, mending a net. The door of the end hut stood open behind him. The path went back south.
 """
 [rooms.merriott_hut.exits]
 south = { to = "river_path", aliases = ["path", "river path"] }
@@ -365,7 +365,7 @@ name = "mud flats"
 aliases = ["mud", "flats", "medina", "river", "copse", "field", "tide"]
 location = "river_path"
 scenery = true
-description = "The Medina at low water: a narrow channel winding between wide flats of blue-grey mud, with the gulls on them."
+description = "The Medina at low water: a narrow channel winding between wide flats of blue-grey mud, with the gulls on them. The path kept to the bank above them; a man might walk it from end to end in his Sunday boots."
 
 [items.inn_bar]
 name = "bar"
