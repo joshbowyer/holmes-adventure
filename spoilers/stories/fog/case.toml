@@ -4,6 +4,10 @@ title = "The November Fog"
 year = 1885
 order = 190
 start = "sitting_room"
+help = [
+  "| This case:      COMPARE <thing> WITH <thing>",
+  "|                 HOLD <thing> TO <thing> (or EXAMINE <thing> IN <thing>)",
+]
 coin_name = "sixpence"
 coin_plural = "sixpences"
 hint_intro = "I gave Holmes a sixpence. He spun it on the nearest flat surface, watched it fall, and put it away."

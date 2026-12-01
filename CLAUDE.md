@@ -667,6 +667,8 @@ Exploration premises:
       the notebook, wrong conclusions, and hints bought.
     - `presence` may be [{when, text}] for someone who goes about with the player.
     - `surface = true` on a container: "On the table you see...".
+    - HELP lists a case's own verbs: `case.help` (lines written out with usage) or, by
+      default, the verb names. Give every new verb a `case.help` line (user, 2026-11-30).
     - `follows_when` on a person: while it holds, they go wherever the player goes.
       A `presence` entry with `silent = true` says nothing (Holmes at Watson's elbow).
     - EXAMINE <thing> IN/WITH <thing> tries the story's actions for the pair (reading

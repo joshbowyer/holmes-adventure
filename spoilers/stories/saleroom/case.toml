@@ -4,6 +4,11 @@ title = "The Saleroom"
 year = 1895
 order = 200
 start = "bs_room"
+help = [
+  "| This case:      COMPARE <thing> WITH <thing>, TEST <thing> [WITH <thing>]",
+  "|                 WIRE <place or person> from a telegraph office",
+  "|                 ARREST <person>, when the moment comes",
+]
 coin_name = "shilling"
 coin_plural = "shillings"
 hint_intro = "I gave Holmes a shilling. He looked at the Queen's head on it as a connoisseur looks at a picture, and pocketed it."

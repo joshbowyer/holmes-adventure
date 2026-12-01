@@ -1030,6 +1030,13 @@ class Game:
     def do_help(self, cmd: Command) -> None:
         parts = "; NOTEBOOK <part> for one part" if self.story.case.get("parts") else ""
         text = HELP.format(coin=self.story.coin_name(), parts=parts)
+        # this case's own verbs: written out in case.help, or else listed by name
+        own = self.story.case.get("help")
+        if own:
+            text += "\n" + "\n".join(own)
+        elif self.story.verbs:
+            names = [v.replace("_", " ").upper() for v in self.story.verbs]
+            text += "\n| This case:      " + ", ".join(names)
         if self.story.case.get("travel"):
             text += ("\n| Travelling:     CAB TO <place> (or GO TO <place>) from the street;"
                      "\n|                 MAP lists the places you know of in London")

@@ -1,4 +1,7 @@
 [case]
+help = [
+  "| This case:      TAKE CAB (or HAIL, BOARD a cab) where there is one",
+]
 id = "cylinder"
 title = "The Wax Cylinder Will"
 year = 1894
