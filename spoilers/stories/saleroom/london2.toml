@@ -143,7 +143,7 @@ name = "packing case"
 aliases = ["case", "long flat packing case", "crate", "oil painting"]
 location = "suite"
 scenery = true
-description = "A long, flat packing case of new deal, roped and stencilled for shipment: \"C. PETTENGILL, CHICAGO, ILL., U.S.A. OIL PAINTING. FRAGILE. WITH CARE. PER S.S. CAMPANIA, LIVERPOOL, 29TH JUNE.\" It was about four feet by three."
+description = "A long, flat packing case of new deal, roped and stencilled for shipment: \"C. PETTENGILL, CHICAGO, ILL., U.S.A. OIL PAINTING. FRAGILE. WITH CARE. PER S.S. CAMPANIA, LIVERPOOL, 29TH JUNE.\""
 clue = "hobbema_case"
 
 [items.suite_windows]
@@ -283,19 +283,24 @@ unknown_topic = '''"I guess I don't know anything about that, Doctor," said Pett
 unknown_show = '''Pettengill looked at it, and grinned. "No, sir."'''
 
 [[characters.pettengill.greeting]]
-text = '''"Dr Watson! Holmes's man? Sit down. Have a cigar. You've come about the Vermeer, I guess. I'm going to buy it this afternoon, Doctor, if I have to pay thirty thousand pounds for it; ask me anything you like about the Vermeer or the sale. I've got nothing to hide." He glanced, as he said it, at the packing case in the corner.'''
+text = '''"Dr Watson! Holmes's man? Sit down. Have a cigar. You've come about the Vermeer, I guess. I'm going to buy it this afternoon, Doctor, if I have to pay thirty thousand pounds for it; ask me anything you like about the Vermeer or the sale. I've seen it closer than most, and I've got nothing to hide." He glanced, as he said it, at the packing case in the corner.'''
 
 [[characters.pettengill.topics.vermeer]]
 aliases = ["the vermeer", "vermeer", "the sale", "sale", "thirty thousand pounds", "buy"]
 text = '''"I've wanted a Vermeer since I first saw one in the Hague. There's thirty in the world, maybe, and they're all in Dutch museums except two. I'll pay what it takes. I don't care what this Lupin fellow writes on his visiting cards; if it's on the easel at one o'clock, I'm bidding."'''
 effects = ["clue:pettengill_vermeer"]
 
+[[characters.pettengill.topics.hobbema]]
+when = ["!clue:treadgold", "!clue:copies", "!clue:easter_hobbema"]
+text = '''"That? A picture I bought, Doctor, and paid for. A private matter."'''
+
 [[characters.pettengill.topics.wynn]]
 aliases = ["mr wynn", "wynn", "the cataloguer", "cataloguer", "a private view", "early view", "fifty pounds"]
-text = '''He chewed his cigar. "Wynn? Well, I'll tell you, since you'll find out. I wanted a good long look at it before the view, by myself, with a glass, before the crowds. Young Wynn let me in on the 8th of June, an hour in the strongroom, and I gave him fifty pounds for his trouble. I guess that's not done, in London. It was the picture, Doctor. I'd swear to that before any court: the finest thing I ever saw."'''
+text = '''He chewed his cigar. "Wynn? You've been talking to the boy. Well, I'll tell you. I wanted a good long look at it before the view, by myself, with a glass, before the crowds. Young Wynn let me in on the 8th of June, an hour in the strongroom, and I gave him fifty pounds for his trouble. I guess that's not done, in London. It was the picture, Doctor. I'd swear to that before any court: the finest thing I ever saw."'''
 effects = ["clue:pettengill_wynn"]
 
 [[characters.pettengill.topics.hobbema]]
+when = "clue:treadgold|clue:copies|clue:easter_hobbema"
 aliases = ["the hobbema", "hobbema", "the case", "packing case", "case", "road with mill"]
 text = '''He looked at the case, and at me, and laughed, not very easily. "That's a private matter between me and his lordship, Doctor. I bought it in May, at a fair price, and paid cash, and it goes to Chicago on the 29th. If his lordship's creditors don't know about it, that's his lordship's business. It's got nothing to do with your Vermeer."'''
 effects = ["clue:pettengill_hobbema"]
@@ -320,8 +325,8 @@ effects = ["clue:pilbeam"]
 [[characters.delorme.topics.ganimard]]
 aliases = ["ganimard", "inspector ganimard", "the prefecture", "prefecture", "the telegrams", "telegrams", "police", "the surete"]
 when = "clue:envelope|clue:pilbeam"
-text = '''Delorme looked at me a long time with his heavy eyes, and then he sighed and took a card-case out of his breast pocket, and showed me, behind the dealer's cards, another card. "Ganimard, monsieur. Inspector, of the Sûreté. I have hunted that young man for a year. He is in London; I know it as I know my own hand. He has taken your Vermeer, or he will. And when he goes home, he will go by Calais, as he always goes, by the mail at a quarter past eight; and Ganimard will be at the barrier, as he has been every night. Say nothing to your inspector. He would only put a constable beside me with a helmet."'''
-effects = ["clue:ganimard"]
+text = '''Delorme looked at me a long time with his heavy eyes, and then he sighed and took a card-case out of his breast pocket, and showed me, behind the dealer's cards, another card. "Ganimard, monsieur. Inspector, of the Sûreté. I have hunted that young man for a year. He is in London; I am sure of it. He has taken your Vermeer, or he will. And when he goes home, he will go by Calais, as he always goes, by the mail at a quarter past eight; and Ganimard will be at the barrier, as he has been every night. Say nothing to your inspector. He would only put a constable beside me with a helmet. Ask Paris, if you doubt me; they will tell you Ganimard is away on his business." He had pulled off his left glove to open the card-case, and as he drew it on again I saw on the back of his hand a little pale mark, curved like a paring of fingernail.'''
+effects = ["clue:ganimard", "clue:delorme_scar"]
 
 [characters.treadgold]
 name = "Treadgold"
@@ -363,9 +368,15 @@ text = '''"My father left me eighty thousand pounds of debts and a house I can't
 effects = ["clue:easter_debts"]
 
 [[characters.easterbrook.topics.hobbema]]
+when = "clue:treadgold|clue:pettengill_hobbema"
 aliases = ["the hobbema", "hobbema", "the overmantel", "overmantel", "pale square", "the picture over the fireplace", "cleaned"]
 text = '''He went white, and then red. "It's being cleaned. At... at Brancaleone's." Then, as I said nothing: "Oh, very well! I sold it. In May, to the American, for cash, privately, because the creditors would have had every penny if it went to the sale, and I had to live. Brancaleone is painting me a copy to hang there, so that the trustees shan't notice. It's nothing to do with the Vermeer, I swear it. Nothing."'''
 effects = ["clue:easter_hobbema"]
+
+[[characters.easterbrook.topics.hobbema]]
+when = ["!clue:treadgold", "!clue:pettengill_hobbema"]
+aliases = ["the hobbema", "hobbema", "the overmantel", "overmantel", "pale square", "the picture over the fireplace", "cleaned"]
+text = '''"It's being cleaned," he said, too quickly. "At Brancaleone's. Is that all?"'''
 
 [characters.gillam]
 name = "Mrs Gillam"
@@ -381,19 +392,19 @@ text = '''"Mr Fournier? The French gentleman? First floor back. He's gone, as of
 
 [[characters.gillam.topics.ashby]]
 aliases = ["mr fournier", "fournier", "him", "lodger", "the french gentleman", "what it's worth"]
-text = '''"Six weeks he had the room. Paid in advance, gold. A very pleasant young gentleman, very quiet, very clean; I never had a cleaner. A gilder, he said, at a framer's in Long Acre, though since last Saturday fortnight he's not been to it, but out all hours, and in and out in all sorts of clothes, which I put down to the French. A fire in his grate in June, which I don't hold with. And always on about Dieppe, and how pretty it is, and the cliffs, and the boats."'''
+text = '''"Six weeks he had the room. Paid in advance, gold. A very pleasant young gentleman, very quiet, very clean; I never had a cleaner. A gilder, he said, at a framer's in Long Acre, though since Saturday week he's not been to it, but out all hours, and in and out in all sorts of clothes, which I put down to the French. A fire in his grate in June, which I don't hold with. And always on about Dieppe, and how pretty it is, and the cliffs, and the boats."'''
 effects = ["clue:gillam_ashby"]
 
 [[characters.gillam.topics.trunk]]
 aliases = ["his trunk", "trunk", "luggage", "this morning", "gone"]
-text = '''"Went at six this morning, by the carrier, before he did. To Victoria station, cloak room, to be called for, labelled for the Newhaven boat. He's off to France tonight, he says, on a holiday. I hope he enjoys it, I'm sure."'''
+text = '''"Went at six this morning, by the carrier, before he did. To Victoria station, cloak room, to be called for, labelled for the boat. He's off to France tonight, he says, on a holiday. I hope he enjoys it, I'm sure."'''
 effects = ["clue:gillam_trunk"]
 
 # ---------------------------------------------------------------- clues
 
 [clues.hobbema_case]
 part = "london"
-text = "In Pettengill's suite at the Savoy: a long flat packing case, about four feet by three, stencilled 'oil painting' for Chicago by the Campania from Liverpool on 29 June."
+text = "In Pettengill's suite at the Savoy: a long flat packing case stencilled 'oil painting' for Chicago by the Campania from Liverpool on 29 June."
 
 [clues.pettengill_vermeer]
 part = "london"
@@ -410,6 +421,10 @@ text = "Mr Pettengill bought the Easterbrook Hobbema privately from Lord Easterb
 [clues.pilbeam]
 part = "london"
 text = "Pilbeam, hall porter, Charing Cross Hotel: Delorme (No. 214, since Wednesday) watches the Dover and Calais boat train leave every night at 8:15 from the barrier, 'like a man meeting somebody who doesn't come'; two telegrams a day from Paris."
+
+[clues.delorme_scar]
+part = "london"
+text = "When M. Delorme pulled off his left glove to open his card-case, I saw on the back of his hand a little pale mark, curved like a paring of fingernail."
 
 [clues.envelope]
 part = "london"
@@ -445,11 +460,11 @@ text = "Lord Easterbrook admits he sold the Hobbema to Pettengill privately in M
 
 [clues.gillam_ashby]
 part = "london"
-text = "Mrs Gillam, landlady, 31 Cambridge Street, Pimlico: Mr Fournier, a young French gilder, had the room six weeks, paid in gold; since about the 15th not at work but out all hours, in all sorts of clothes; a fire in his grate in June; always on about Dieppe."
+text = "Mrs Gillam, landlady, 31 Cambridge Street, Pimlico: Mr Fournier, a young French gilder, had the room six weeks, paid in gold; since the 15th not at work but out all hours, in all sorts of clothes; a fire in his grate in June; always on about Dieppe."
 
 [clues.gillam_trunk]
 part = "london"
-text = "Mrs Gillam: Fournier's trunk went at six this morning by the carrier to the cloak room at Victoria, to be called for, labelled for the Newhaven boat. He said he was off to France tonight on holiday."
+text = "Mrs Gillam: Fournier's trunk went at six this morning by the carrier to the cloak room at Victoria, to be called for, labelled for the boat. He said he was off to France tonight on holiday."
 
 [clues.ashby_grate]
 part = "london"
@@ -478,7 +493,7 @@ done = "clue:hobbema_case"
 text = "In the suite, EXAMINE THE PACKING CASE."
 [[hints.parts]]
 done = "clue:pettengill_hobbema"
-text = "Ask Pettengill ABOUT THE CASE."
+text = "When you know what Lord Easterbrook sold, ask Pettengill ABOUT THE CASE."
 [[hints.parts]]
 done = "clue:pettengill_wynn"
 text = "Ask Pettengill ABOUT MR WYNN."
@@ -517,7 +532,7 @@ done = "clue:easter_debts"
 text = "Ask Lord Easterbrook ABOUT MY DEBTS."
 [[hints.parts]]
 done = "clue:easter_hobbema"
-text = "Ask Lord Easterbrook ABOUT THE HOBBEMA."
+text = "When you have heard Treadgold, ask Lord Easterbrook ABOUT THE OVERMANTEL."
 
 [[hints]]
 id = "lodging"

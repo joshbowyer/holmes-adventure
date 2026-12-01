@@ -49,9 +49,9 @@ walkthrough = [
   # ---- the house
   "examine door", "go in", "talk to noakes", "ask noakes about this morning", "examine porter's desk", "examine arrivals book",
   "go up", "talk to lydgate", "ask lydgate about the card", "ask lydgate about last night", "ask lydgate about the sale",
-  "ask lydgate about the references", "talk to pomfret", "ask pomfret about the keys", "examine desks", "examine insurance policy",
+  "ask lydgate about the references", "talk to pomfret", "ask pomfret about the keys", "examine desks", "examine insurance policy", "ask lydgate about the insurance",
   "ask lydgate about a guide", "talk to ashby", "ask ashby about his work", "ask ashby about the house",
-  "ask ashby about the lots' comings and goings",
+  "ask ashby about the lots' comings and goings", "ask ashby about his hand",
   "go down", "go north", "examine card", "examine catalogue table", "take catalogue", "examine catalogue", "examine chairs",
   "take shilling", "examine delorme", "talk to delorme", "ask delorme about the vermeer", "ask delorme about his trade",
   "go east", "examine ledge", "take shilling", "go west", "go south",
@@ -64,10 +64,10 @@ walkthrough = [
   "go south", "examine tins", "examine crate", "take shilling", "examine bench", "take needle", "go north", "go east",
   "go down", "go east", "use needle on picture", "compare notes with picture", "talk to holmes", "ask holmes about the picture",
   # ---- London, first part
-  "go west", "go up", "go out", "go east", "talk to pedley", "ask pedley about lydgate's work", "go west",
-  "cab to long acre", "go south", "talk to glazebrook", "ask glazebrook how they fit", "examine wages book", "examine frames",
+  "go west", "go up", "go out",
+  "cab to long acre", "go south", "talk to glazebrook", "ask glazebrook how they fit", "examine frames",
   "take shilling", "go south", "examine big book", "talk to toft", "ask toft about the young gentleman", "ask toft about the 14th",
-  "go north", "go north",
+  "ask toft about fournier", "go north", "examine wages book", "go north",
   "cab to fitzroy square", "go north", "talk to brancaleone", "ask brancaleone about the vermeer", "ask brancaleone about who came",
   "examine big easel", "examine pictures", "take shilling", "talk to lucia", "ask lucia about whatever people say", "go east",
   "examine press", "examine vermeer file", "go west", "go down",
@@ -83,7 +83,8 @@ walkthrough = [
   "examine overmantel", "examine desk", "take shilling", "talk to lord easterbrook", "ask easterbrook about the vermeer",
   "ask easterbrook about my debts", "ask easterbrook about the overmantel", "go south", "go west",
   # ---- the Frenchman, the agency, the wire, Pimlico
-  "cab to king street", "go in", "go north", "ask delorme about ganimard", "go south", "go out",
+  "cab to king street", "go east", "talk to pedley", "ask pedley about lydgate's work", "go west",
+  "go in", "go north", "ask delorme about ganimard", "go south", "go out",
   "cab to soho", "go west", "talk to mrs burrows", "show agency letter to mrs burrows", "go down",
   "cab to the telegraph office", "go north", "wire forms", "go south",
   "cab to pimlico", "go west", "talk to mrs gillam", "ask gillam about mr fournier", "ask gillam about his trunk", "go up",
@@ -93,10 +94,10 @@ walkthrough = [
   # ---- the race
   "go out", "cab to victoria", "examine cloak room", "go north", "talk to clergyman",
   # ---- the accusation
-  "accuse", "delorme", "workroom", "never stopped", "new-moon", "cloak room", "sport", "creditors", "y",
+  "accuse", "delorme", "workroom", "never stopped", "journeyman", "cloak room", "sport", "creditors", "y",
 ]
 wrong_path = [
-  "accuse", "nobody", "night before", "nothing fixes", "in want of work", "strongroom all along", "frighten", "debts", "y", "",
+  "accuse", "nobody", "night before", "nothing fixes", "strongroom keys", "strongroom all along", "frighten", "debts", "y", "",
 ]
 
 [test.deadline]

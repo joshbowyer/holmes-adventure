@@ -232,8 +232,9 @@ name = "wages book"
 aliases = ["book", "wages", "ledger"]
 location = "glaze_shop"
 scenery = true
-description = "Glazebrook's wages book, open on the counter: the men's names, their weeks, and their pay. Among the journeymen for June: \"Fournier, A. Gilder (French). 3 June to 15 June. Lodging, 31 Cambridge Street, Pimlico. First week, paid. Second week, 30s.: not called for.\""
-clue = "glaze_wages"
+description = "Glazebrook's wages book, open on the counter: the men's names, their weeks, their lodgings, and their pay, a page to a month."
+details = [ { when = "clue:toft_fournier", text = "I turned to June and found the journeyman Toft had spoken of: \"Fournier, A. Gilder (French). 3 June to 15 June. Lodging, 31 Cambridge Street, Pimlico. First week, paid. Second week, 30s.: not called for.\"" } ]
+on_examine = [ { when = "clue:toft_fournier", effects = ["clue:glaze_wages"] } ]
 
 [items.benches]
 name = "benches"
@@ -324,7 +325,7 @@ effects = ["clue:branc_story"]
 
 [[characters.brancaleone.topics.visitors]]
 aliases = ["who came to see me at work", "who came", "visitors", "who came to see him at work", "who came to see you at work", "at work"]
-text = '''"Mr Wynn came twice, to see how it went. The young clerk from Lydgate's came once, to ask when it would be ready. Nobody else, signore; I do not show my work to the world while it is on the easel."'''
+text = '''"Mr Wynn came twice, to see how it went. Nobody else, signore; I do not show my work to the world while it is on the easel."'''
 effects = ["clue:branc_ashby"]
 
 [[characters.brancaleone.shows.needle]]
@@ -382,9 +383,15 @@ text = '''"Brought it in a four-wheeler, the morning of the 14th, and waited whi
 effects = ["clue:toft"]
 
 [[characters.toft.topics.night]]
-aliases = ["the 14th", "14th", "that night", "the night", "the journeyman", "journeyman", "fournier", "who worked late", "late"]
-text = '''"Fitted it the afternoon of the 14th, and left it on my bench, framed, for the clerk to fetch next day. Fournier stayed on, that evening: our French journeyman, that fortnight, a gilder, and a good one. He'd a frame to finish gilding for a dealer, he said, and wanted the light from the gas; so I left him the key. In the morning the frame was done and the key was on the hook, and Fournier was gone, and never came back for his second week's money. Young chap, clean-shaven, quick, with clever hands. He'd a little white scar on the back of his left hand, like a new moon; I noticed it when he laid leaf."'''
+aliases = ["the 14th", "14th", "that night", "the night", "who worked late", "late"]
+text = '''"Fitted it the afternoon of the 14th, and left it on my bench, framed, for the clerk to fetch next day. Fournier stayed on, that evening: our French journeyman, that fortnight, a gilder, and a good one. He'd a frame to finish gilding for a dealer, he said, and wanted the light from the gas; so I left him the key. In the morning the frame was done and the key was on the hook, and Fournier was gone, and never came back for his second week's money."'''
 effects = ["clue:toft_fournier"]
+
+[[characters.toft.topics.fournier]]
+aliases = ["fournier", "the journeyman", "journeyman", "his hands", "what he looked like", "the gilder", "gilder"]
+when = "clue:toft_fournier"
+text = '''"Young chap, clean-shaven, quick, and talked little. A good gilder, with clever hands; there was a little white crescent of scar across the back of the left one, from a gilder's knife, he said, as a boy. That's all I know of him."'''
+effects = ["clue:fournier_hand"]
 
 [characters.pedley]
 name = "Pedley"
@@ -400,7 +407,7 @@ text = '''"Four-wheeler, guv'nor? I do Lydgate's work mostly: pictures in cases,
 
 [[characters.pedley.topics.work]]
 aliases = ["lydgate's work", "work", "pictures", "the 15th", "15th", "the 14th", "14th", "the vermeer", "glazebrook's", "long acre"]
-when = "clue:day_book"
+when = ["clue:day_book", "clue:glaze_book|clue:toft"]
 text = '''"The 14th and the 15th, guv'nor? Aye: the young clerk, Mr Ashby, and a picture in a flat case, to Long Acre and back. Coming back on the 15th he sat with the case across his knees the whole way, holding it like a baby, and we come straight down Long Acre and Coventry Street and Piccadilly to King Street, and never stopped once, for he was in a fidget to be back."'''
 effects = ["clue:pedley"]
 
@@ -467,7 +474,7 @@ aliases = ["particulars", "my clerks", "clerks", "ashby", "valentine ashby", "mr
 text = '''"I don't discuss my clerks with strangers, sir. Show me something with my name on it, and I'll tell you if it's mine."'''
 
 [[characters.burrows.shows.eng_letter]]
-text = '''Mrs Burrows read the letter through and nodded. "Mine, sir, and I'd write it again." She pulled open a drawer of her cabinet and laid a card on the counter. "Valentine Ashby: five-and-twenty, slim, dark, clean, quick at figures, and a very fair hand with a camera, which is why I sent him to Lydgate's. Six years on my books, sir, and never a complaint. His mother lives in Camberwell, and he sends her ten shillings a week. If you think there's anything wrong with my Mr Ashby, sir, you're mistaken, and you may tell Mr Lydgate I said so."'''
+text = '''Mrs Burrows read the letter through and nodded. "Mine, sir, and I'd write it again." She pulled open a drawer of her cabinet and laid a card on the counter. "Valentine Ashby: five-and-twenty, slim, dark, quick at figures, and a very fair hand with a camera, which is why I sent him to Lydgate's; he learned it in Paris. On my books since Easter, sir, and no complaint yet. If you think there's anything wrong with my Mr Ashby, sir, you're mistaken, and you may tell Mr Lydgate I said so."'''
 effects = ["clue:agency"]
 
 # ---------------------------------------------------------------- clues
@@ -482,7 +489,7 @@ text = "Brancaleone's photograph of the Vermeer after cleaning, dated 28 May: th
 
 [clues.branc_ashby]
 part = "london"
-text = "Brancaleone: while he had the Vermeer, Wynn came twice and Lydgate's clerk once, to ask when it would be ready; nobody else saw it."
+text = "Brancaleone: while he had the Vermeer, Wynn came twice to see how it went; nobody else saw it."
 
 [clues.copies]
 part = "london"
@@ -522,7 +529,11 @@ text = "PC Dunmore: the clerk came down first, a little before seven; then Pomfr
 
 [clues.toft_fournier]
 part = "london"
-text = "Toft: on the evening of 14 June, with the framed Vermeer left on his bench for collection next day, Fournier, a French journeyman gilder working a fortnight at Glazebrook's, stayed late alone with the key 'to finish a gilding'. Next morning he had gone, and never came back for his second week's wages. Young, clean-shaven, quick, clever hands; a little white scar on the back of his left hand, like a new moon."
+text = "Toft: on the evening of 14 June, with the framed Vermeer left on his bench for collection next day, Fournier, a French journeyman gilder working a fortnight at Glazebrook's, stayed late alone with the key 'to finish a gilding'. Next morning he had gone, and never came back for his second week's wages."
+
+[clues.fournier_hand]
+part = "london"
+text = "Toft on Fournier: young, clean-shaven, quick, quiet; a good gilder; a little white crescent of scar across the back of his left hand, from a gilder's knife as a boy, he said."
 
 [clues.glaze_wages]
 part = "london"
@@ -534,7 +545,7 @@ text = "PC Dunmore, shown the gin: Fludd brought it at three and he dozed an hou
 
 [clues.agency]
 part = "london"
-text = "Mrs Burrows, Burrows' Agency: the letter is hers. Her Valentine Ashby is twenty-five, slim, dark, quick at figures and handy with a camera; six years on her books without a complaint; he keeps his mother in Camberwell."
+text = "Mrs Burrows, Burrows' Agency: the letter is hers. Her Valentine Ashby is twenty-five, slim, dark, quick at figures, and handy with a camera, which he learned in Paris; on her books since Easter."
 
 # ---------------------------------------------------------------- hints
 
@@ -559,7 +570,7 @@ text = "In the studio, EXAMINE THE BIG EASEL."
 [[hints]]
 id = "framers"
 when = "clue:frame|clue:ashby_frame|clue:day_book"
-done = ["clue:glaze_book", "clue:glaze_fit", "clue:toft", "clue:toft_fournier", "clue:glaze_wages"]
+done = ["clue:glaze_book", "clue:glaze_fit", "clue:toft", "clue:toft_fournier", "clue:fournier_hand", "clue:glaze_wages"]
 texts = [ "\"The new frame came from Long Acre, Watson. Framers keep books, and remember how they fit.\"" ]
 [[hints.parts]]
 done = "clue:glaze_fit"
@@ -572,14 +583,14 @@ done = "clue:toft"
 text = "TALK TO TOFT and ASK HIM ABOUT THE YOUNG GENTLEMAN."
 [[hints.parts]]
 done = "clue:toft_fournier"
-text = "Ask Toft ABOUT THE 14TH."
+text = "Ask Toft ABOUT THE 14TH, and then ABOUT FOURNIER."
 [[hints.parts]]
 done = "clue:glaze_wages"
 text = "In the shop, EXAMINE THE WAGES BOOK."
 
 [[hints]]
 id = "cabman"
-when = "clue:day_book"
+when = ["clue:day_book", "clue:glaze_book|clue:toft"]
 done = "clue:pedley"
 texts = [ "\"The day book says a four-wheeler from the rank, Watson. Cabmen remember every fare that was any trouble.\"" ]
 [[hints.parts]]

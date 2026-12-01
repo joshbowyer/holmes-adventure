@@ -228,3 +228,14 @@ tacks at the fitting on the 14th, wire nails now, and the cab ride straight back
 Fournier (Delorme under another name, the same scar); where (his trunk at Victoria);
 cards (sport); seller (the Hobbema). Wrong endings say only that the picture was in France
 by morning.
+
+### Second review, 2026-11-30
+Delorme is gloved; the mark on his hand is seen only when he opens his card-case (the
+Ganimard bluff), worded unlike Toft's. Toft gives Fournier's hand only on a second
+question; the wages line shows only after Toft has named him. Ashby has a bandaged left
+hand (cut on a crate, he says) and two years in Paris, so the hand question has more
+than one candidate. Pedley needs the framers' times; Easterbrook and Pettengill confess
+only once Treadgold or the copy is known; Wynn can be confronted; Lydgate admits money
+trouble. The "gilder" question became "access" (how he came to be alone with it). The
+day book has the picture back at 3:55. Victoria can be visited before the race (the
+cloak-room clerk refuses), but the platform is shut until it.

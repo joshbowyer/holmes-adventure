@@ -30,7 +30,7 @@ when = "!flag:caught"
 text = """
 Holmes heard me out without a word, and when I had done he was already on his feet.
 
-"Every word of it, Watson," said he. "And he knows that we know, or he will within the hour; he is not the man to wait for us to come round. Lydgate's man has just come from the Charing Cross Hotel: M. Delorme paid his bill an hour ago and went off without his luggage, and left a card for me with the porter: 'With my compliments to Mr Sherlock Holmes, and my love to Inspector Ganimard, who is in Paris. A.L.' He has the picture, Watson, and he means to be out of England tonight; and he told us himself, very kindly, that he would go by Calais. It is a quarter past eight. Which way?"
+"Every word of it, Watson," said he. "And he knows that we know, or he will within the hour; he is not the man to wait for us to come round. Lydgate's man has just come from the Charing Cross Hotel: M. Delorme paid his bill an hour ago and went off without his luggage, and left a card for me with the porter: 'With my compliments to Mr Sherlock Holmes. A.L.' He has the picture, Watson, and he means to be out of England tonight. It is a quarter past eight. Which way?"
 """
 effects = ["set:accused_right", "set:race", "setn:left:30", "move:delorme:nowhere", "move:lupin:newhaven_platform", "checkpoint"]
 
@@ -63,20 +63,20 @@ options = [
 id = "proof"
 prompt = "What fixes the time of the swap?"
 options = [
-  { id = "nothing", label = "Nothing fixes it; the forgery might have gone in at any time at all" },
+  { id = "nothing", label = "Nothing fixes it: a good forgery hides its day, and this one is very good" },
   { id = "tacks", label = "Old tacks at the fitting on the 14th, wire nails now, and a cab that never stopped", when = ["clue:glaze_book", "clue:picture_back|clue:pointes", "clue:pedley"] },
-  { id = "plate", label = "The catalogue photograph of the 7th, which shows the forgery's smooth sill", when = "clue:vermeer_plate" },
-  { id = "varnish", label = "The restorer's new varnish, which is on the forgery and not the picture", when = "clue:branc_story" },
+  { id = "plate", label = "The plate of the 7th, the American's hour on the 8th, and the sill smooth since", when = "clue:vermeer_plate" },
+  { id = "varnish", label = "Brancaleone's new varnish on the forgery, his photograph, and Wynn's notes", when = "clue:branc_story" },
 ]
 
 [[final.questions]]
-id = "gilder"
-prompt = "Who was Fournier, the French journeyman at Glazebrook's?"
+id = "access"
+prompt = "How did he come to be alone with the picture?"
 options = [
-  { id = "journeyman", label = "A French gilder in want of work, and nothing more than that" },
-  { id = "delorme", label = "M. Delorme under another name, with the same new-moon scar", when = ["clue:toft_fournier", "clue:delorme_scar"] },
-  { id = "brancaleone", label = "Brancaleone's man, sent to copy the picture while it was framed", when = ["clue:toft_fournier", "clue:copies|clue:lucia_copies"] },
-  { id = "pettengill", label = "The American's agent, sent to look the picture over before the sale", when = ["clue:toft_fournier", "clue:pettengill_vermeer"] },
+  { id = "keys", label = "With copies of the strongroom keys, and the constable asleep at the door" },
+  { id = "gilder", label = "As a journeyman at the framers', left late in the workroom with the key", when = "clue:toft_fournier" },
+  { id = "escort", label = "As the clerk who took it to the framers and fetched it home again", when = "clue:day_book" },
+  { id = "viewer", label = "As a viewer at Friday's view, when the porters' backs were turned", when = "clue:fludd_card" },
 ]
 
 [[final.questions]]
@@ -114,7 +114,7 @@ options = [
 who = "delorme"
 when = "workroom"
 proof = "tacks"
-gilder = "delorme"
+access = "gilder"
 where = "trunk"
 cards = "sport"
 seller = "hobbema"

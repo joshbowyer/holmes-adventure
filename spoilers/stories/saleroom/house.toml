@@ -496,7 +496,7 @@ The yard's day book, every lot in and out, with the date and the hour and who we
 "14 May. 87, Vermeer, out to Sig. Brancaleone, Fitzroy Sq., for varnish. Escort Mr Wynn. Cab."
 "1 June. 87 in, from Sig. B. Escort Mr Wynn."
 "14 June. 87 out to Glazebrook's, Long Acre, for new frame. Escort Mr Ashby. Four-wheeler from the rank. Out 10:15."
-"15 June. 87 in from Glazebrook's, in new frame. Escort Mr Ashby. Four-wheeler. In 4:40."
+"15 June. 87 in from Glazebrook's, in new frame. Escort Mr Ashby. Four-wheeler. In 3:55."
 """
 clue = "day_book"
 
@@ -621,6 +621,12 @@ aliases = ["references", "the references", "papers", "their papers", "staff", "t
 text = '''"With pleasure, though I can't think what good they'll do you." He unlocked the safe and turned over a bundle. "We took on four this season: two porters, from the Commissionaires; a girl for the counting house, from her vicar; and our clerk, from Burrows' Agency in Greek Street, Soho, with this." He handed me a letter. "All in order, I assure you."'''
 effects = ["give:eng_letter"]
 
+[[characters.lydgate.topics.money]]
+aliases = ["money", "the overdraft", "overdraft", "the insurance", "insurance", "the policy", "policy", "the bank", "finished"]
+when = "clue:policy"
+text = '''He looked at the policy on his desk and coloured. "You've seen that. Very well. We are short, Doctor; we have been short since the Ashburnham sale fell through in the spring, and the bank knows it. The commission on the Vermeer would set us right. If it is stolen, the insurance pays the owner, not us; it would ruin us twice over. I did not take my own picture."'''
+effects = ["clue:lydgate_money"]
+
 [[characters.lydgate.topics.card]]
 aliases = ["the card", "card", "cards", "lupin", "the first card", "thursday"]
 text = '''"The first came by post on Thursday morning, addressed to the firm: one of his visiting cards, with this on the back: 'I shall come for the Vermeer before it is sold. A.L.' We laughed, I'm afraid; then we didn't. We sent to Vine Street for a constable on the strongroom door two nights, and Scotland Yard sent Inspector Lestrade for today. And this morning, when the porters took the baize off the empty easel in the saleroom, Fludd found the second card under it. The picture, in the strongroom, had not been touched. Or so it seems."'''
@@ -664,7 +670,7 @@ aliases = ["ashby", "mr ashby", "valentine ashby", "clerk", "young man", "guide"
 location = "partners_room"
 follows_when = "flag:guide"
 follows_in = ["front_hall", "saleroom", "east_gallery", "partners_room", "catalogue_room", "roof_studio", "strong_passage", "strongroom", "watchman_room", "porters_yard", "packing_room"]
-description = "Mr Valentine Ashby, the firm's clerk for the season: a slim, dark, quick young man of five-and-twenty, very neat, with a pleasant open face and a pencil behind his ear, who seemed to know where everything in the house was kept."
+description = "Mr Valentine Ashby, the firm's clerk for the season: a slim, dark, quick young man of five-and-twenty, very neat, with a pleasant open face and a pencil behind his ear, who seemed to know where everything in the house was kept. His left hand was bound up in a handkerchief."
 presence = [
   { when = "!flag:guide", text = "A slim, dark young clerk stood by the window with a sheaf of papers." },
   { silent = true },
@@ -681,12 +687,17 @@ text = '''"At your service all day, Doctor," said Ashby. "Ask me anything about 
 
 [[characters.ashby.topics.himself]]
 aliases = ["my work", "work", "his work", "your work", "himself", "yourself", "myself", "ashby", "the clerk", "curious"]
-text = '''"Nothing very interesting, Doctor. I'm a clerk by trade; I come from an agency in Soho, Burrows', and Mr Lydgate took me on for the season three weeks ago. I came in early this morning to help with the lots, since we've all been at sixes and sevens with this Lupin business."'''
+text = '''"Nothing very interesting, Doctor. I'm a clerk by trade, though I was two years in Paris with a photographer before that; I come from an agency in Soho, Burrows', and Mr Lydgate took me on for the season three weeks ago. I came in early this morning to help with the lots, since we've all been at sixes and sevens with this Lupin business."'''
 effects = ["clue:ashby_self"]
 
 [[characters.ashby.topics.house]]
 aliases = ["the house", "house", "the rooms", "corners", "every corner"]
-text = '''"The saleroom's through the hall, sir, with the east gallery off it. Mr Wynn, our cataloguer, is upstairs past the partners' room, and the roof studio above that, where I make the photographs. Below there's the strongroom and old Fludd. The porters' yard is out at the back, and the packing room off it. And Mr Holmes's French friend is in the saleroom, admiring the Rubens."'''
+text = '''"The saleroom's through the hall, sir, with the east gallery off it. Mr Wynn, our cataloguer, is upstairs past the partners' room, and the roof studio above that, where I make the photographs. Below there's the strongroom and old Fludd. The porters' yard is out at the back, and the packing room off it. And there's a French gentleman in the saleroom, admiring the Rubens."'''
+
+[[characters.ashby.topics.hand]]
+aliases = ["your hand", "hand", "left hand", "handkerchief", "the handkerchief", "bandage"]
+text = '''"This? Cut it on a crate in the packing room on Thursday, sir, with a careless chisel. Moxey tied it up for me. It's nothing."'''
+effects = ["clue:ashby_hand"]
 
 [[characters.ashby.topics.photographs]]
 aliases = ["the photographs", "photographs", "the catalogue photographs", "photograph", "plates", "the plate", "camera"]
@@ -718,8 +729,7 @@ text = '''"Young Mr Ashby was first, sir, at a quarter to seven, very bright and
 name = "M. Delorme"
 aliases = ["delorme", "m delorme", "monsieur delorme", "frenchman", "the frenchman", "french gentleman", "dealer"]
 location = "saleroom"
-description = "M. Delorme, picture-dealer of the rue Laffitte, by his card: a thick-set, grizzled, heavy-moustached man of fifty in a frock coat too warm for June, who looked at the pictures without seeing them and at the people as though he were counting them. He stood with his hands clasped behind him, and on the back of the left was a little white scar, the shape of a new moon."
-clue = "delorme_scar"
+description = "M. Delorme, picture-dealer of the rue Laffitte, by his card: a thick-set, grizzled, heavy-moustached man of fifty in a frock coat too warm for June, who looked at the pictures without seeing them and at the people as though he were counting them. He wore grey kid gloves, buttoned, in spite of the heat."
 presence = "M. Delorme, a thick-set Frenchman in a frock coat, stood before the Rubens with his hands behind him."
 unknown_topic = '''"I know nothing of that, monsieur," said Delorme.'''
 unknown_show = '''Delorme looked at it, and then, longer, at me. "Non."'''
@@ -729,7 +739,7 @@ text = '''"Monsieur. Delorme, of the rue Laffitte; my card. I deal in pictures. 
 
 [[characters.delorme.topics.vermeer]]
 aliases = ["the vermeer", "vermeer", "the picture", "picture", "buy"]
-text = '''"A great picture, monsieur, if it is the picture. I saw it on the view on Thursday, before your inspector put it away underground. I looked a long time." He shrugged. "There are very good painters in Paris, monsieur, who are not Vermeer."'''
+text = '''"A great picture, monsieur, if it is the picture. I saw it on the view on Thursday, before they put it away underground. I looked a long time." He shrugged. "There are very good painters in Paris, monsieur, who are not Vermeer."'''
 effects = ["clue:delorme_vermeer"]
 
 [[characters.delorme.topics.himself]]
@@ -775,6 +785,11 @@ effects = ["clue:wynn_vermeer"]
 [[characters.wynn.topics.notes]]
 aliases = ["my notes", "notes", "your notes", "his notes", "catalogue notes"]
 text = '''"There, on the table; take them, by all means. Everything I saw on the 4th is in them."'''
+
+[[characters.wynn.topics.pettengill]]
+aliases = ["mr pettengill", "pettengill", "the american", "fifty pounds", "a private view", "the 8th"]
+when = "clue:pettengill_wynn"
+text = '''Wynn went scarlet. "He told you. Yes. Fifty pounds, for an hour with it alone on the 8th, with my glass and his. I shouldn't have. My mother is ill, and it was more than I earn in a quarter. But it was the picture, Doctor. I'd stake my life it was the picture, on the 8th."'''
 
 [characters.fludd]
 name = "Fludd"
@@ -837,9 +852,9 @@ text = "Mr Lydgate: lot 87 at one o'clock, expected to make £20,000 or more; Mr
 part = "house"
 text = "Mr Lydgate lends us Mr Valentine Ashby, the firm's clerk for the season, as our guide: he photographed the lots for the catalogue."
 
-[clues.delorme_scar]
+[clues.lydgate_money]
 part = "house"
-text = "M. Delorme: grizzled, heavy-moustached, fifty, in a frock coat; on the back of his left hand, a little white scar shaped like a new moon."
+text = "Lydgate admits the firm is short of money since a sale fell through in the spring; the commission on the Vermeer would set it right; the insurance would pay the owner, not the firm."
 
 [clues.policy]
 part = "house"
@@ -852,6 +867,10 @@ text = "Mr Pomfret: the strongroom has two locks and two keys, his and Lydgate's
 [clues.ashby_self]
 part = "house"
 text = "Mr Ashby: a clerk from Burrows' agency in Greek Street, Soho, taken on for the season three weeks ago. Came in early this morning to help with the lots."
+
+[clues.ashby_hand]
+part = "house"
+text = "Ashby's left hand is bound up in a handkerchief: cut on a crate in the packing room on Thursday, he says, and tied up by Moxey."
 
 [clues.ashby_photographs]
 part = "house"
@@ -899,7 +918,7 @@ text = "The second card, on the easel in the saleroom: Arsène Lupin's, of thin 
 
 [clues.fludd_night]
 part = "house"
-text = "Fludd, watchman: rounds every hour, nine to six; the constable, Dunmore, always at the strongroom door, awake; every door locked and barred. Nobody came in. (He would not look at his cupboard.)"
+text = "Fludd, watchman: rounds every hour, nine to six; the constable, Dunmore, always at the strongroom door, awake; every door locked and barred. Nobody came in."
 
 [clues.fludd_card]
 part = "house"
@@ -923,7 +942,7 @@ text = "Ashby's negative of the Vermeer, 7 June: the pin-hole with its forked cr
 
 [clues.day_book]
 part = "house"
-text = "The yard's day book, lot 87: 14 May out to Brancaleone (escort Wynn); 1 June back (Wynn). 14 June out to Glazebrook's for a new frame, escort Ashby, four-wheeler from the rank, out 10:15. 15 June back in the new frame, escort Ashby, four-wheeler, in 4:40."
+text = "The yard's day book, lot 87: 14 May out to Brancaleone (escort Wynn); 1 June back (Wynn). 14 June out to Glazebrook's for a new frame, escort Ashby, four-wheeler from the rank, out 10:15. 15 June back in the new frame, escort Ashby, four-wheeler, in 3:55."
 
 [clues.moxey]
 part = "house"
@@ -943,7 +962,7 @@ text = "Compared with Wynn's notes of 4 June, the picture has everything he note
 
 [clues.holmes_forgery]
 part = "house"
-text = "Holmes: it is a forgery, painted from a good photograph and catalogue. Nobody came through the iron door last night. The question is when, since 4 June, the true picture went out and this came in, and where it has been since. The card was an invitation."
+text = "Holmes: it is a forgery, painted from a good likeness. Nobody came through the iron door last night. The question is when, since 4 June, the true picture went out and this came in, and where it has been since. The card was an invitation."
 
 # ---------------------------------------------------------------- hints
 

@@ -24,7 +24,7 @@ text = "We drove the short way to the post office in Piccadilly, where the teleg
 [case.travel.places.victoria_concourse]
 name = "Victoria"
 aliases = ["victoria", "victoria station", "the station", "newhaven", "the newhaven boat train", "boat train", "brighton side"]
-when = "flag:race"
+when = "flag:race|clue:gillam_trunk|clue:newhaven_bill"
 text = "Along Piccadilly and down Grosvenor Place we went at a gallop, the cabman standing up and lashing, Holmes beside me with his watch in his hand."
 
 # ---------------------------------------------------------------- the telegraph office
@@ -51,7 +51,7 @@ out = { to = "piccadilly", aliases = ["street", "piccadilly"] }
 
 [items.forms]
 name = "telegraph forms"
-aliases = ["forms", "form", "telegraph form", "rack", "desk", "sloping desk"]
+aliases = ["forms", "form", "telegraph form", "rack", "desk", "sloping desk", "paris", "the prefecture", "prefecture", "préfecture", "the préfecture", "police of paris", "ganimard"]
 location = "post_office"
 scenery = true
 description = "A rack of buff telegraph forms on a sloping desk, and a pen on a chain. Paris, the notice said, was a shilling and a penny for the first twelve words."
@@ -66,8 +66,8 @@ description = "A long counter of brass grilles, with clerks behind them and the 
 [[actions]]
 id = "send_wire"
 verb = ["wire", "use"]
-target = "forms"
-when = ["clue:ganimard", "clue:toft_fournier", "clue:delorme_scar", "!flag:wired"]
+target = ["forms", "telegram"]
+when = ["clue:ganimard", "clue:fournier_hand", "clue:delorme_scar", "!flag:wired"]
 text = """
 I took a form and wrote, in my plainest hand, to the Préfecture de Police in Paris: "IS INSPECTOR GANIMARD OF SURETE IN LONDON STOP DESCRIBE HIM STOP REPLY HOLMES CARE LYDGATE KING STREET ST JAMES LONDON." The clerk counted the words, and took my money, and the instrument began to chatter. It would be an hour, he said, perhaps more, on a Saturday; the reply would go to King Street.
 """
@@ -146,7 +146,7 @@ description = """
 The Brighton side of Victoria, under its great dirty roof: crowds, porters, the smell of steam and oranges, and the bookstall all lit up. A departures board hung over the barriers, and by them stood the cloak room. The Newhaven platform was to the north, through the barrier.
 """
 [rooms.victoria_concourse.exits]
-north = { to = "newhaven_platform", aliases = ["newhaven platform", "platform", "barrier", "the barrier"] }
+north = { to = "newhaven_platform", aliases = ["newhaven platform", "platform", "barrier", "the barrier"], when = "flag:race", blocked = "The Newhaven platform was empty; the boat train would not be made up until the evening." }
 
 [rooms.newhaven_platform]
 name = "The Newhaven Platform"
@@ -168,7 +168,7 @@ on_enter = [ { effects = ["add:left:-3"] } ]
 north = { to = "victoria_concourse", aliases = ["victoria", "station"] }
 
 [rooms.cambridge_street.exits]
-north = { to = "pimlico_walk", aliases = ["victoria", "to victoria", "on foot"], when = "flag:race", blocked = "Victoria station was five minutes' walk to the north, but I had no business there yet." }
+north = { to = "pimlico_walk", aliases = ["victoria", "to victoria", "on foot"] }
 
 [items.departures]
 name = "departures board"
@@ -182,8 +182,12 @@ name = "cloak room"
 aliases = ["cloak-room", "left luggage", "luggage"]
 location = "victoria_concourse"
 scenery = true
-description = "The cloak room. The clerk, when Holmes asked, turned up his book at once: \"Trunk, A. Fournier, in at 7:10 a.m. by carrier, labelled Newhaven; called for at 8:05 p.m. by a clergyman with the ticket, who had it put in the van of the 8:45.\""
-clue = "cloak_room"
+description = "The cloak room, where luggage waits to be called for."
+details = [
+  { when = "!flag:race", text = "The clerk would not show his book, nor open any trunk, without the ticket or a magistrate's warrant; but he owned there was a trunk in the name of Fournier, come by carrier this morning, labelled for the Newhaven boat, to be called for tonight." },
+  { when = "flag:race", text = "The clerk, when Holmes asked, turned up his book at once: \"Trunk, A. Fournier, in at 7:10 a.m. by carrier, labelled Newhaven; called for at 8:05 p.m. by a clergyman with the ticket, who had it put in the van of the 8:45.\"" },
+]
+on_examine = [ { when = "flag:race", effects = ["clue:cloak_room"] } ]
 
 [items.bookstall]
 name = "bookstall"
@@ -281,14 +285,14 @@ text = "On the Newhaven boat train at Victoria: the clergyman, with the new-moon
 
 [[hints]]
 id = "wire"
-when = ["clue:ganimard", "clue:toft_fournier", "clue:delorme_scar"]
+when = ["clue:ganimard", "clue:fournier_hand", "clue:delorme_scar"]
 done = "flag:wired"
 texts = [
-  "\"Two men with the same little scar, Watson, and one of them a policeman of Paris, by his own account. Paris can be asked.\"",
+  "\"A policeman of Paris, by his own account, Watson. Paris can be asked about its own policemen.\"",
 ]
 [[hints.parts]]
 done = "flag:wired"
-text = "CAB TO THE TELEGRAPH OFFICE, go IN, and WIRE THE FORMS to ask the Préfecture about Ganimard."
+text = "CAB TO THE TELEGRAPH OFFICE, go IN, and WIRE PARIS (or WIRE THE PREFECTURE) to ask about Ganimard."
 
 [[hints]]
 id = "reply"
@@ -304,7 +308,7 @@ id = "race"
 when = ["flag:race", "!flag:caught"]
 done = "flag:caught"
 texts = [
-  "\"He told us Calais, Watson, with great care. Then it is not Calais. His trunk went from Pimlico this morning; Pimlico is five minutes from Victoria.\"",
+  "\"A man who means to be in France by morning has three roads, Watson: Calais, Newhaven, and Flushing. Which did he prepare?\"",
 ]
 [[hints.parts]]
 done = "flag:caught"
