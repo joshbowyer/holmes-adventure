@@ -713,6 +713,15 @@ Exploration premises:
   the swap; **who he is among the people met is the mystery, not to be learned until
   near the very end**, and **learning it starts the race** (he is getting the real
   painting away). **He slips out of custody in the conclusion**, as Lupin always does.
-  In 1895 he is young, early in his career (Leblanc's first story is 1905). Then the technology backlog. Census Night stays the finale (built last
+  In 1895 he is young, early in his career (Leblanc's first story is 1905).
+  - **In progress** (started 2026-11-30): case id `saleroom`, a draft. The whole plan
+    is in `spoilers/stories/saleroom/bible.md` (private). Built so far: Baker Street
+    and the auction house in King Street (15 rooms, 10 people, 32 clues, 4 shillings),
+    with a walkthrough. Still to build: the places across London (restorer, framers,
+    agency, hotels, the seller's house, the police station, a lodging), the unmasking,
+    the race, the accusation, and the endings. Engine for it: `final.lead_in` (a right
+    accusation before the climax leads into it, not around it) and `solve:ENDING`
+    (the climax closes the case); a `ready` hint step's `when` holds back the "ready"
+    notice until after the climax. Then the technology backlog. Census Night stays the finale (built last
   of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.

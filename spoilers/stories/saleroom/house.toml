@@ -1,0 +1,1079 @@
+# ====================================================================================
+# BAKER STREET, AND LYDGATE & POMFRET'S, KING STREET, ST JAMES'S
+# ====================================================================================
+
+[verbs]
+compare = ["compare"]
+
+# ---------------------------------------------------------------- rooms: Baker Street
+
+[rooms.bs_room]
+name = "Our Sitting Room, 221B"
+aliases = ["sitting room", "221b"]
+description = """
+Our sitting room with the windows open on a hot June morning and the noise of Baker Street coming up through them. The breakfast table stood by the window. The stairs went down to the street.
+"""
+[rooms.bs_room.exits]
+down = { to = "bs_street", aliases = ["stairs", "street", "out"] }
+out = { to = "bs_street", aliases = ["street"] }
+
+[rooms.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "street"]
+description = """
+Baker Street in the sunshine, with the water-cart going by and a hansom waiting at the kerb. Our door was behind us.
+"""
+[rooms.bs_street.exits]
+up = { to = "bs_room", aliases = ["door", "221b", "stairs", "in"] }
+in = { to = "bs_room", aliases = ["door"] }
+
+# ---------------------------------------------------------------- rooms: the house
+
+[rooms.king_street]
+name = "King Street, St James's"
+aliases = ["king street", "street"]
+description = """
+King Street, St James's: a short street of clubs, picture-dealers, and hotels, quiet on a Saturday morning, with the sun on the pavement. Before me rose the long stone front of Lydgate & Pomfret's great rooms, with a pillared door and their name in gold above it, and bills on either side announcing the Easterbrook sale at one o'clock. St James's Street, with its cab rank, lay to the east.
+"""
+on_enter = [
+  { once = true, text = "Holmes went in at the door before me like a hound let off the leash.", effects = ["move:holmes:strongroom"] },
+]
+[rooms.king_street.exits]
+in = { to = "front_hall", aliases = ["door", "pillared door", "lydgate and pomfret's", "rooms"] }
+north = { to = "front_hall", aliases = ["door", "pillared door"] }
+east = { to = "st_james_rank", aliases = ["st james's street", "cab rank", "rank"] }
+
+[rooms.st_james_rank]
+name = "The Rank, St James's Street"
+aliases = ["st james's street", "cab rank", "rank"]
+description = """
+The cab rank at the top of St James's Street, under the windows of the clubs: a line of hansoms and two old four-wheelers, their horses dozing in the heat. King Street was to the west.
+"""
+[rooms.st_james_rank.exits]
+west = { to = "king_street", aliases = ["king street"] }
+
+[rooms.front_hall]
+name = "The Front Hall"
+aliases = ["front hall", "hall"]
+description = """
+A lofty hall, cool after the street, paved in black and white marble, with a porter's desk by the door and a broad stair going up to the partners' rooms. Double doors to the north stood open on the great saleroom; a door to the west led out to the porters' yard; and a narrow stair went down to the strongroom.
+"""
+[rooms.front_hall.exits]
+out = { to = "king_street", aliases = ["street", "king street", "door"] }
+south = { to = "king_street", aliases = ["street", "king street", "door"] }
+north = { to = "saleroom", aliases = ["saleroom", "great saleroom", "double doors"] }
+up = { to = "partners_room", aliases = ["broad stair", "stair", "partners' rooms", "partners' room"] }
+west = { to = "porters_yard", aliases = ["porters' yard", "yard"] }
+down = { to = "strong_passage", aliases = ["narrow stair", "strongroom", "basement"] }
+
+[rooms.saleroom]
+name = "The Great Saleroom"
+aliases = ["great saleroom", "saleroom"]
+description = """
+The great saleroom: a long, top-lit hall hung frame to frame with pictures, with a mahogany rostrum at the far end, an empty easel draped in green baize beside it, and rows of gilt chairs set out for the afternoon. A catalogue table stood by the door. An archway to the east led into the east gallery; the front hall was to the south.
+"""
+[rooms.saleroom.exits]
+south = { to = "front_hall", aliases = ["hall", "front hall", "out"] }
+east = { to = "east_gallery", aliases = ["east gallery", "archway", "gallery"] }
+
+[rooms.east_gallery]
+name = "The East Gallery"
+aliases = ["east gallery", "gallery"]
+description = """
+A smaller gallery off the saleroom, hung with the lesser lots of the Easterbrook sale: Dutch pictures of cows and windmills and fish on plates, very brown, above a polished ledge that ran the length of the wall. The saleroom was to the west.
+"""
+[rooms.east_gallery.exits]
+west = { to = "saleroom", aliases = ["saleroom", "archway", "out"] }
+
+[rooms.partners_room]
+name = "The Partners' Room"
+aliases = ["partners' room", "partners room"]
+description = """
+The partners' room on the first floor: two great desks face to face, a Turkey carpet, a safe in the corner, and windows over King Street. A door to the east led to the cataloguer's room, and a little stair at the back went up to the roof. The broad stair went down to the hall.
+"""
+[rooms.partners_room.exits]
+down = { to = "front_hall", aliases = ["broad stair", "stair", "hall"] }
+east = { to = "catalogue_room", aliases = ["cataloguer's room", "door"] }
+up = { to = "roof_studio", aliases = ["little stair", "roof", "studio", "roof studio"] }
+
+[rooms.catalogue_room]
+name = "The Cataloguer's Room"
+aliases = ["cataloguer's room"]
+description = """
+A narrow room lined with books of reference, with a table under the window covered in proofs, magnifying glasses, and a mess of papers. A pale, thin, scholarly young man sat at it, looking as though he had not slept. The partners' room was to the west.
+"""
+[rooms.catalogue_room.exits]
+west = { to = "partners_room", aliases = ["partners' room", "out"] }
+
+[rooms.roof_studio]
+name = "The Roof Studio"
+aliases = ["roof studio", "studio"]
+description = """
+A glazed room on the leads, blazing with June light, where the lots are photographed for the catalogue: a big camera on a stand, a posing easel, and along one wall a plate rack of glass negatives in grooves. The little stair went down.
+"""
+on_enter = [
+  { once = true, when = "flag:guide", text = "Ashby put his portfolio into my hands while he cleared the posing easel for us, and I held it a moment. It was stiffer and heavier than I would have thought a bundle of proofs could be, and gave off a faint smell of oil and varnish, like everything else in that house. Then he took it back with a smile and a word of thanks, and tucked it under his arm again.", effects = ["clue:portfolio"] },
+]
+[rooms.roof_studio.exits]
+down = { to = "partners_room", aliases = ["little stair", "stair", "out"] }
+
+[rooms.strong_passage]
+name = "The Strongroom Passage"
+aliases = ["strongroom passage", "passage", "basement"]
+description = """
+A whitewashed basement passage lit by gas, cool and dry. To the east was the strongroom's iron door, standing open; to the south, a little room where the night watchman sat. The narrow stair went up to the hall.
+"""
+[rooms.strong_passage.exits]
+up = { to = "front_hall", aliases = ["narrow stair", "stair", "hall"] }
+east = { to = "strongroom", aliases = ["strongroom", "iron door"] }
+south = { to = "watchman_room", aliases = ["watchman's room", "little room"] }
+
+[rooms.strongroom]
+name = "The Strongroom"
+aliases = ["strongroom"]
+description = """
+A vaulted brick strongroom behind a door of iron a foot thick, racked with pictures in their frames, face to the wall. In the middle, alone on an easel under a gas lamp, stood the Vermeer in a new carved frame, and at its foot, where it had been found, lay a visiting card. The passage was to the west.
+"""
+[rooms.strongroom.exits]
+west = { to = "strong_passage", aliases = ["passage", "iron door", "out"] }
+out = { to = "strong_passage", aliases = ["passage"] }
+
+[rooms.watchman_room]
+name = "The Watchman's Room"
+aliases = ["watchman's room"]
+description = """
+A little room off the passage with a chair, a table, a lantern, a clock, and a cupboard. An old man in a watchman's greatcoat sat in the chair with his hands on his knees. The passage was to the north.
+"""
+[rooms.watchman_room.exits]
+north = { to = "strong_passage", aliases = ["passage", "out"] }
+out = { to = "strong_passage", aliases = ["passage"] }
+
+[rooms.porters_yard]
+name = "The Porters' Yard"
+aliases = ["porters' yard", "yard"]
+description = """
+A cobbled yard behind the house, where the vans come in from Bury Street: a big double gate, a van with its shafts down, and a glass-fronted office by the house door, where a burly foreman in a green baize apron was writing in a book. A door to the south led to the packing room; the hall was to the east.
+"""
+[rooms.porters_yard.exits]
+east = { to = "front_hall", aliases = ["hall", "house door", "front hall"] }
+south = { to = "packing_room", aliases = ["packing room"] }
+
+[rooms.packing_room]
+name = "The Packing Room"
+aliases = ["packing room"]
+description = """
+A long shed smelling of straw and sawdust and new deal, with crates on trestles, a carpenter's bench, and on a shelf over the bench a row of tins. The yard was to the north.
+"""
+[rooms.packing_room.exits]
+north = { to = "porters_yard", aliases = ["yard", "out"] }
+out = { to = "porters_yard", aliases = ["yard"] }
+
+# ---------------------------------------------------------------- items: Baker Street
+
+[items.bs_table]
+name = "breakfast table"
+aliases = ["table", "window"]
+location = "bs_room"
+scenery = true
+container = true
+surface = true
+description = "The breakfast table, with Holmes's coffee going cold."
+details = [ { when = "loc:telegram:bs_table", text = "Among the cups lay the telegram." } ]
+
+[items.telegram]
+name = "telegram"
+aliases = ["wire"]
+location = "bs_table"
+description = "\"LUPIN CARD FOUND IN STRONGROOM THIS MORNING PICTURE APPARENTLY UNTOUCHED BEG YOU COME AT ONCE LYDGATE.\" Handed in at Piccadilly at 7:31 a.m."
+clue = "telegram"
+take_text = "I took the telegram."
+
+[items.bs_cab]
+name = "hansom"
+aliases = ["cab", "water-cart", "kerb"]
+location = "bs_street"
+scenery = true
+description = "A hansom from the rank. From the street a cab will take us anywhere we have business. (CAB TO a place, or GO TO it; MAP lists the places you know of.)"
+
+# ---------------------------------------------------------------- items: King Street and the rank
+
+[items.ks_front]
+name = "door"
+aliases = ["pillared door", "front", "stone front", "bills", "name", "lydgate and pomfret's"]
+location = "king_street"
+scenery = true
+description = "A pillared door under the name of LYDGATE & POMFRET in gold. The bills on either side: SATURDAY 22nd JUNE AT ONE O'CLOCK PRECISELY. THE EASTERBROOK COLLECTION OF PICTURES BY OLD MASTERS, INCLUDING THE CELEBRATED WORK OF JOHANNES VERMEER OF DELFT, THE LETTER AT THE WINDOW."
+
+[items.rank_cabs]
+name = "cabs"
+aliases = ["hansoms", "four-wheelers", "horses", "clubs"]
+location = "st_james_rank"
+scenery = true
+description = "Hansoms, and two old four-wheelers, the kind that carry luggage and parcels, with their drivers asleep inside them."
+
+# ---------------------------------------------------------------- items: the hall
+
+[items.porter_desk]
+name = "porter's desk"
+aliases = ["desk"]
+location = "front_hall"
+scenery = true
+container = true
+surface = true
+description = "The hall porter's desk, with a pen and an inkstand."
+details = [ { when = "loc:arrivals_book:porter_desk", text = "On it lay the arrivals book, in which every soul who comes in is entered." } ]
+
+[items.arrivals_book]
+name = "arrivals book"
+aliases = ["book", "arrivals"]
+location = "porter_desk"
+scenery = true
+description = """
+The hall porter's book for this morning, Saturday, in his careful hand: "6:45, Mr Ashby. 6:55, Mr Pomfret. 7:00, Moxey and four porters (by the yard). 7:20, Mr Lydgate. 7:40, Mr Wynn. 8:10, Inspector Lestrade and two constables. 8:30, M. Delorme (to view)." And at the foot of yesterday's page: "Night: PC Dunmore, C Division, on the strongroom door, 9:00 p.m. till 7:00 a.m. Fludd, watchman."
+"""
+clue = "arrivals"
+
+[items.stair]
+name = "broad stair"
+aliases = ["stair", "marble", "black and white marble"]
+location = "front_hall"
+scenery = true
+description = "A broad stair of white stone with a brass rail, going up to the partners' rooms."
+
+# ---------------------------------------------------------------- items: the saleroom
+
+[items.rostrum]
+name = "rostrum"
+aliases = ["mahogany rostrum"]
+location = "saleroom"
+scenery = true
+description = "The auctioneer's rostrum, of mahogany, with an ivory hammer lying on it."
+
+[items.empty_easel]
+name = "easel"
+aliases = ["empty easel", "green baize", "baize"]
+location = "saleroom"
+scenery = true
+description = "An easel draped in green baize, beside the rostrum, waiting for lot 87 at one o'clock. It would come up from the strongroom at the last minute, with a constable on either side of it."
+
+[items.chairs]
+name = "chairs"
+aliases = ["gilt chairs", "rows of chairs", "rows"]
+location = "saleroom"
+scenery = true
+container = true
+surface = true
+description = "Rows of little gilt chairs, two hundred of them, for the afternoon."
+details = [ { when = "loc:coin_chairs:chairs", text = "On the seat of one in the front row, left from yesterday's view, lay a shilling." } ]
+
+[items.coin_chairs]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "chairs"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.saleroom_pictures]
+name = "pictures"
+aliases = ["walls", "lots", "frames", "top-lit hall"]
+location = "saleroom"
+scenery = true
+description = "The Easterbrook pictures, frame to frame: Italian saints, Dutch interiors, a Rubens sketch, a pair of Canalettos. There was a gap on the line, at the place of honour, where the Vermeer had hung for the view."
+
+[items.catalogue_table]
+name = "catalogue table"
+aliases = ["table"]
+location = "saleroom"
+scenery = true
+container = true
+surface = true
+description = "A table by the door, piled with the sale catalogues at half a crown."
+details = [ { when = "loc:catalogue:catalogue_table", text = "One lay open on top." } ]
+
+[items.catalogue]
+name = "catalogue"
+aliases = ["sale catalogue", "lot 87"]
+location = "catalogue_table"
+description = """
+The catalogue of the Easterbrook sale, with a photogravure plate of the Vermeer as its frontispiece, very fine: "LOT 87. JOHANNES VERMEER, of Delft (1632-1675). THE LETTER AT THE WINDOW. A young woman in a yellow jacket, standing at a leaded window, reads a letter; on the table before her a Turkey carpet, a blue-and-white dish of fruit; on the wall a map of the Seventeen Provinces. On canvas, 18 in. by 15 1/4 in. In a carved and gilt frame. From the collection of the late Earl of Easterbrook, bought by his grandfather at Amsterdam in 1822." Below, in small type: "Photograph by Mr V. Ashby."
+"""
+clue = "catalogue"
+take_text = "I took a catalogue."
+
+[items.eg_pictures]
+name = "pictures"
+aliases = ["cows", "windmills", "fish", "dutch pictures", "lesser lots"]
+location = "east_gallery"
+scenery = true
+description = "Brown Dutch pictures of cows and windmills and fish on plates."
+
+[items.eg_ledge]
+name = "ledge"
+aliases = ["polished ledge"]
+location = "east_gallery"
+scenery = true
+container = true
+surface = true
+description = "A polished wooden ledge along the wall under the pictures, for viewers to lean their catalogues on."
+details = [ { when = "loc:coin_gallery:eg_ledge", text = "Somebody had left a shilling on it." } ]
+
+[items.coin_gallery]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "eg_ledge"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+# ---------------------------------------------------------------- items: upstairs
+
+[items.desks]
+name = "desks"
+aliases = ["great desks", "desk", "turkey carpet", "safe", "windows"]
+location = "partners_room"
+scenery = true
+container = true
+description = "Two great partners' desks, face to face, and a safe in the corner."
+details = [ { when = "loc:policy:desks", text = "On Mr Lydgate's desk lay an insurance policy, open." } ]
+
+[items.policy]
+name = "insurance policy"
+aliases = ["policy", "insurance"]
+location = "desks"
+scenery = true
+description = "A policy of the Phoenix office, insuring the Vermeer while in Messrs Lydgate & Pomfret's keeping for £25,000, taken out on the 1st of June; and pinned to it a letter from a bank in Lombard Street about Messrs Lydgate & Pomfret's overdraft, which I did not read further than the first line."
+clue = "policy"
+
+[items.reference_books]
+name = "books of reference"
+aliases = ["books", "table", "proofs", "magnifying glasses", "papers"]
+location = "catalogue_room"
+scenery = true
+container = true
+surface = true
+description = "Books of reference on every wall, and a table drifted deep in catalogue proofs and papers, with three magnifying glasses in it like fish in a pond."
+details = [ { when = "loc:wynn_notes:reference_books", text = "On top lay a bundle of Mr Wynn's notes, with the Vermeer's lot number on the first sheet." } ]
+
+[items.wynn_notes]
+name = "notes"
+article = "some"
+aliases = ["wynn's notes", "catalogue notes", "bundle of notes", "my notes"]
+location = "reference_books"
+description = """
+Mr Wynn's notes for lot 87, made when he examined the picture for the catalogue, in a small precise hand: "4 June. Vermeer. Canvas, relined? No: original, on its old oak stretcher, held by the old square iron tacks, rusty. Varnish new (Brancaleone, May). Condition very good. Small losses: a pin-hole in the paint of the window-sill, lower left, about an inch from the edge, with a forked crack running from it like a little Y. A retouch in the carpet. Signature on the map, faint."
+"""
+clue = "wynn_notes"
+take_text = "Mr Wynn nodded, and I took his notes."
+
+[items.camera]
+name = "camera"
+aliases = ["big camera", "posing easel", "easel"]
+location = "roof_studio"
+scenery = true
+description = "A big camera on a stand, and a posing easel for the pictures, in the full glare of the glass roof."
+
+[items.plate_rack]
+name = "plate rack"
+aliases = ["rack", "negatives", "glass negatives", "grooves"]
+location = "roof_studio"
+scenery = true
+description = "A rack of glass negatives in grooves, one for each lot of the sale, each in a paper sleeve labelled in a neat round hand with the lot and the date."
+details = [ { text = "The Vermeer plate's sleeve was labelled: \"87. Vermeer. 7 June.\"" } ]
+
+[items.vermeer_plate]
+name = "Vermeer plate"
+aliases = ["plate", "lot 87 plate", "negative", "sleeve", "lot 87"]
+location = "roof_studio"
+scenery = true
+description = "I held the negative up to the glass roof. It was a fine sharp plate, made on the 7th of June, and everything in the picture was there in reverse, black for white: the girl, the letter, the window, the sill. And in the sill, near the lower left corner, plain as a scratch on a slate, was a pin-point with a little forked crack running from it, like a Y."
+clue = "vermeer_plate"
+
+# ---------------------------------------------------------------- items: below
+
+[items.iron_door]
+name = "iron door"
+aliases = ["door", "strongroom door"]
+location = "strong_passage"
+scenery = true
+description = "An iron door a foot thick, with two locks, standing open now."
+
+[items.racks]
+name = "racks"
+aliases = ["pictures", "frames", "brick", "vault"]
+location = "strongroom"
+scenery = true
+description = "Racks of framed pictures, face to the wall, waiting to go up to the saleroom in their turn."
+
+[items.picture]
+name = "picture"
+aliases = ["vermeer", "the vermeer", "painting", "the letter at the window", "letter at the window", "girl", "window-sill", "sill", "easel", "lot 87"]
+location = "strongroom"
+scenery = true
+description = "The Letter at the Window: a girl in a yellow jacket at a leaded window, reading a letter, with the light falling across her and across the carpet on the table and the map on the wall. I am no judge of pictures, but I stood and looked at it a long while; it seemed to hold its breath. I looked last at the window-sill, lower left, for no reason but that the sun lay on it so warmly. It was smooth, and whole, and perfect."
+clue = "picture_front"
+
+[items.picture_back]
+name = "back of the picture"
+aliases = ["back", "stretcher", "nails", "tacks", "canvas", "reverse"]
+location = "strongroom"
+scenery = true
+description = "Holmes turned the picture on its easel for me. The canvas was old, brown, and brittle at the edges. But the stretcher it was strained on was new deal, pale and clean, and the canvas was held to it, all round, by little bright round-headed wire nails, of the kind the French call pointes, not one of them rusty."
+clue = "picture_back"
+
+[items.frame]
+name = "frame"
+aliases = ["new frame", "carved frame", "rebate", "label"]
+location = "strongroom"
+scenery = true
+description = "A new carved and gilt frame, very handsome. On the back, a printed label: \"GLAZEBROOK & SON, CARVERS AND GILDERS, LONG ACRE. Fitted 14th June 1895.\" In the rebate, where the picture lies, were the marks of two fittings: one set of neat holes, filled with gilder's wax, and another, rougher, beside them."
+clue = "frame"
+
+[items.card]
+name = "card"
+aliases = ["visiting card", "calling card", "lupin's card"]
+location = "strongroom"
+scenery = true
+description = "A gentleman's visiting card, of the thin glazed kind they make in Paris, propped against the foot of the easel where it had been found. On the face, engraved: ARSÈNE LUPIN. On the back, in ink, in a small, quick, slanting hand: \"Too late, gentlemen. A.L.\""
+clue = "card2"
+
+[items.watch_table]
+name = "table"
+aliases = ["chair", "lantern", "clock"]
+location = "watchman_room"
+scenery = true
+description = "A deal table with a lantern and a clock on it, and a hard chair."
+
+[items.cupboard]
+name = "cupboard"
+aliases = ["little cupboard"]
+location = "watchman_room"
+scenery = true
+container = true
+description = "A cupboard with Fludd's tea things in it, a tin of biscuits, and, behind the biscuits, a bottle of gin two-thirds empty and two glasses."
+clue = "bottle"
+details = [ { when = "loc:coin_cupboard:cupboard", text = "In a saucer among the tea things lay a shilling." } ]
+
+[items.coin_cupboard]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "cupboard"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.yard_gate]
+name = "double gate"
+aliases = ["gate", "van", "shafts", "bury street"]
+location = "porters_yard"
+scenery = true
+description = "A double gate on to Bury Street, and a pantechnicon van inside it with its shafts down."
+
+[items.yard_office]
+name = "office"
+aliases = ["glass-fronted office", "glass office"]
+location = "porters_yard"
+scenery = true
+container = true
+surface = true
+description = "The foreman's little glass-fronted office."
+details = [ { when = "loc:day_book:yard_office", text = "On the sill inside lay the day book, in which every lot that goes in or out of the yard is entered." } ]
+
+[items.day_book]
+name = "day book"
+aliases = ["book", "yard book"]
+location = "yard_office"
+scenery = true
+description = """
+The yard's day book, every lot in and out, with the date and the hour and who went with it. I ran my finger down the entries for lot 87:
+"14 May. 87, Vermeer, out to Sig. Brancaleone, Fitzroy Sq., for varnish. Escort Mr Wynn. Cab."
+"1 June. 87 in, from Sig. B. Escort Mr Wynn."
+"14 June. 87 out to Glazebrook's, Long Acre, for new frame. Escort Mr Ashby. Four-wheeler from the rank. Out 10:15."
+"15 June. 87 in from Glazebrook's, in new frame. Escort Mr Ashby. Four-wheeler. In 4:40."
+"""
+clue = "day_book"
+
+[items.packing_crates]
+name = "crate"
+aliases = ["crates", "trestles", "straw", "sawdust"]
+location = "packing_room"
+scenery = true
+container = true
+description = "Crates on trestles, half packed with straw, for pictures that would go away after the sale."
+details = [ { when = "loc:coin_crate:packing_crates", text = "In the straw of the nearest crate, a shilling had been dropped." } ]
+
+[items.coin_crate]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "packing_crates"
+coin = true
+description = "A shilling, with straw on it."
+take_text = "I took the shilling."
+
+[items.bench]
+name = "carpenter's bench"
+aliases = ["bench", "carpenter's bench"]
+location = "packing_room"
+scenery = true
+container = true
+surface = true
+description = "A carpenter's bench, with a vice, a tack hammer, and a pincushion stuck full of packing needles."
+details = [ { when = "loc:needle:bench", text = "One long steel packing needle lay loose by the vice." } ]
+
+[items.needle]
+name = "needle"
+aliases = ["packing needle", "steel needle", "long needle"]
+location = "bench"
+description = "A long steel packing needle, very sharp."
+take_text = "I took the needle."
+
+[items.tins]
+name = "tins"
+aliases = ["row of tins", "tin", "shelf"]
+location = "packing_room"
+scenery = true
+description = "A row of tins on the shelf, labelled: cut tacks, half-inch; cut tacks, three-quarter; brads; screws; picture-rings. I looked into each. Every tack in the place was a square-cut iron tack of the old English kind; there was not a round wire nail in the shed."
+clue = "tins"
+
+# ---------------------------------------------------------------- actions
+
+[[actions]]
+id = "needle_test"
+verb = ["use", "examine"]
+target = "needle"
+with = "picture"
+text = "I chose a dark corner of the background, where it could do no harm, and touched the point of the needle very gently to one of the fine cracks in the paint. In an old picture the paint is as hard as enamel; the point skates on it. This was not hard. The point went into the varnish over the crack as into a cake of soap, and when I drew it out there was a tiny bead of something soft on it, smelling of spirit and linseed."
+effects = ["clue:needle_test"]
+
+[[actions]]
+id = "compare_notes"
+verb = ["compare", "use"]
+target = "wynn_notes"
+with = "picture"
+text = "I held Mr Wynn's notes up beside the picture and went over it, point by point. The new varnish: yes. The retouch in the carpet: yes, or something very like it. The signature on the map: yes, faint. And the window-sill, lower left, an inch from the edge, where on the 4th of June there had been a pin-hole with a forked crack running from it like a Y: nothing. The paint there was as smooth as cream."
+effects = ["clue:sill"]
+
+[[actions]]
+id = "compare_notes_rev"
+verb = ["compare"]
+target = "picture"
+with = "wynn_notes"
+text = "I went over the picture with Mr Wynn's notes in my hand. Everything he had noted was there, except the pin-hole and the forked crack in the window-sill, lower left, which were not there at all."
+effects = ["clue:sill"]
+
+# ---------------------------------------------------------------- people
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "bs_room"
+confidant = true
+description = "Sherlock Holmes, a year back from the dead and as brown and lean as a hawk, with the look he wore when a puzzle had been sent him by somebody who thought it could not be solved."
+presence = [
+  { when = "at:bs_room", text = "Holmes stood at the window with the telegram's envelope in his hand." },
+  { when = "at:strongroom", text = "Holmes stood before the easel with his hands behind him, looking at the picture as he had never looked at a picture in his life." },
+]
+unknown_topic = '''"I have nothing to say to that yet, Watson," said Holmes.'''
+unknown_show = '''Holmes glanced at it. "Yes. Where did it come from, and what does it say to you?"'''
+
+[[characters.holmes.greeting]]
+when = "at:bs_room"
+text = '''"Lupin, Watson! He writes beforehand, like a gentleman, to say what he will take; and then he takes it. Read the wire, and come. And sixpence will not buy my opinion today, in St James's; it will cost you a shilling."'''
+
+[[characters.holmes.greeting]]
+when = "at:strongroom"
+text = '''"There it stands, Watson, behind a foot of iron and a constable, untouched, and his card at its feet. Either it has not been stolen, or it has. Look at the picture, front and back, and at the frame, and at the card. And when you have satisfied yourself whether it is the picture, ask me about the picture."'''
+
+[[characters.holmes.topics.picture]]
+aliases = ["the picture", "picture", "the vermeer", "vermeer", "is it the picture", "forgery"]
+when = ["clue:picture_back", "clue:needle_test|clue:sill"]
+text = '''"Precisely, Watson. It is a forgery, and a very fine one, painted by a master of his trade from a good photograph and a good catalogue. The paint under the varnish is not twenty years old, let alone two hundred. So the question is not how a man got through a foot of iron and a constable last night. Nobody did. The question is when, since the 4th of June, the true picture went out of this house and this one came in; and where it has been since. Lupin's card was not a confession, Watson. It was an invitation."'''
+effects = ["clue:holmes_forgery"]
+
+[[characters.holmes.topics.picture]]
+text = '''"Look at it first, Watson, front and back, and test it if you can. Then ask me."'''
+
+[[characters.holmes.topics.coins]]
+aliases = ["shillings", "shilling", "coins", "hint", "hints", "help", "advice"]
+text = '''"A shilling a time today, Watson. HINT, when you want me."'''
+
+[characters.lydgate]
+name = "Mr Lydgate"
+aliases = ["lydgate", "mr lydgate", "rowland lydgate", "senior partner", "auctioneer"]
+location = "partners_room"
+description = "Mr Rowland Lydgate, senior partner: a big, handsome, silver-haired man with the voice of a bishop and the hands of a conjuror, who had sold half the great pictures in England, and looked this morning as though he had not slept."
+presence = "Mr Lydgate stood at his desk."
+unknown_topic = '''"I'm afraid I can't help you there," said Lydgate.'''
+unknown_show = '''Lydgate looked at it and shook his head.'''
+
+[[characters.lydgate.greeting]]
+text = '''"Dr Watson! Thank heaven. Mr Holmes is below, I suppose, with the picture. Ask me what you like: about the card, about last night, about the sale. And you'll want a guide, I think; the house is a rabbit-warren. Ask me for one."'''
+
+[[characters.lydgate.topics.card]]
+aliases = ["the card", "card", "cards", "lupin", "the first card", "thursday"]
+text = '''"The first came by post on Thursday morning, addressed to the firm: one of his visiting cards, with this on the back: 'I shall come for the Vermeer before it is sold. A.L.' We laughed, I'm afraid; then we didn't. We sent to Vine Street for a constable on the strongroom door two nights, and Scotland Yard sent Inspector Lestrade for today. And this morning, when the strongroom was opened, Fludd found the second card on the easel. The picture had not been touched. Or so it seems."'''
+effects = ["clue:lydgate_card"]
+
+[[characters.lydgate.topics.night]]
+aliases = ["last night", "night", "the night", "the strongroom", "strongroom"]
+text = '''"Mr Pomfret and I locked the strongroom at six last night, with the Vermeer on its easel inside; we each keep one of the two keys. A constable from Vine Street sat on a chair at the door from nine till seven, and Fludd went his rounds every hour. At seven this morning Mr Pomfret opened up for the porters to bring the lots up, and the card was on the easel. That's all."'''
+effects = ["clue:lydgate_night"]
+
+[[characters.lydgate.topics.sale]]
+aliases = ["the sale", "sale", "one o'clock", "the vermeer", "vermeer", "the price"]
+text = '''"Lot 87, at one o'clock. We expect twenty thousand pounds, Doctor, and very likely more: there's an American, Mr Pettengill, at the Savoy, who has said he'll have it at any price; and there's a Frenchman viewing below who has said nothing at all. Lord Easterbrook needs every penny of it. If that picture is not what it should be, this firm is finished."'''
+effects = ["clue:lydgate_sale"]
+
+[[characters.lydgate.topics.guide]]
+aliases = ["a guide", "guide", "one", "a clerk", "help", "the house", "rabbit-warren"]
+text = '''"Ashby! There, Doctor: Mr Valentine Ashby, our clerk for the season, the best I've ever had. He knows every lot and every corner of the house; he photographed the pictures for the catalogue himself. He'll go with you and Mr Holmes wherever you like, today. Ashby, look after Dr Watson."'''
+effects = ["set:guide", "clue:lydgate_ashby"]
+
+[characters.pomfret]
+name = "Mr Pomfret"
+aliases = ["pomfret", "mr pomfret", "giles pomfret", "junior partner"]
+location = "partners_room"
+description = "Mr Giles Pomfret, junior partner: small, dry, and bald, the firm's man of business, who keeps the accounts and the keys and dislikes publicity of every kind."
+presence = "Mr Pomfret sat at his desk, rubbing his eyes."
+unknown_topic = '''"I can't say," said Pomfret.'''
+unknown_show = '''Pomfret glanced at it. "No."'''
+
+[[characters.pomfret.greeting]]
+text = '''"Pomfret. You'll want the keys, I suppose, everybody does. Ask me about the keys."'''
+
+[[characters.pomfret.topics.keys]]
+aliases = ["the keys", "keys", "key", "this morning", "seven"]
+text = '''"Two keys to the strongroom, both locks needing both. Mine has not left my watch-chain since I locked up at six. Lydgate's neither, he says. At seven this morning I opened up for Moxey and his porters to start bringing the lots up; Fludd was there, and Ashby, who'd come in early to help, as he does. It was Fludd found the card, five minutes after."'''
+effects = ["clue:pomfret_keys"]
+
+[characters.ashby]
+name = "Mr Ashby"
+aliases = ["ashby", "mr ashby", "valentine ashby", "clerk", "young man", "guide"]
+location = "partners_room"
+follows_when = "flag:guide"
+description = "Mr Valentine Ashby, the firm's clerk for the season: a slim, dark, quick young man of five-and-twenty, very neat, with a pleasant open face, merry eyes, and a portfolio of catalogue proofs under his arm, which he never seemed to put down."
+presence = [
+  { when = "!flag:guide", text = "A slim, dark young clerk stood by the window with a portfolio under his arm." },
+  { silent = true },
+]
+unknown_topic = '''"I'm afraid I don't know, Doctor," said Ashby, with a rueful smile.'''
+unknown_show = '''Ashby looked at it with bright interest. "I'm afraid I can't help you there, Doctor."'''
+
+[[characters.ashby.greeting]]
+when = "!flag:guide"
+text = '''The young man smiled and bowed. "Ashby, sir. If you want anything in the house, I'm your man."'''
+
+[[characters.ashby.greeting]]
+text = '''"At your service all day, Doctor," said Ashby. "Ask me anything about the house, or about my work, if you're curious; I've nothing to hide but my handwriting. I took the catalogue photographs, so I can tell you about those too. And I took the picture to the framers for its new frame, and back, if that's any use."'''
+
+[[characters.ashby.topics.himself]]
+aliases = ["my work", "work", "his work", "your work", "himself", "yourself", "myself", "ashby", "the clerk", "curious"]
+text = '''"Nothing very interesting, Doctor. I'm a clerk by trade; I come from an agency in Soho, Burrows', and Mr Lydgate took me on for the season three weeks ago. I came in early this morning to help with the lots, since we've all been at sixes and sevens with this Lupin business. Thrilling, isn't it? I'd give a month's wages to see him."'''
+effects = ["clue:ashby_self"]
+
+[[characters.ashby.topics.house]]
+aliases = ["the house", "house", "the rooms", "corners", "every corner"]
+text = '''"The saleroom's through the hall, sir, with the east gallery off it. Mr Wynn, our cataloguer, is upstairs past the partners' room, and the roof studio above that, where I make the photographs. Below there's the strongroom and old Fludd. The porters' yard is out at the back, and the packing room off it. And Mr Holmes's French friend is in the saleroom, admiring the Rubens."'''
+
+[[characters.ashby.topics.photographs]]
+aliases = ["the photographs", "photographs", "the catalogue photographs", "photograph", "plates", "the plate", "camera"]
+text = '''"Every lot, sir, on the 7th of June, up in the roof studio, in the morning light. The Vermeer's was the best plate I ever made, though I say it; Mr Lydgate had it made into a photogravure for the catalogue. The negative's in the rack up there, if you'd like to see it."'''
+effects = ["clue:ashby_photographs"]
+
+[[characters.ashby.topics.frame]]
+aliases = ["the frame", "frame", "the framers", "framers", "glazebrook's", "glazebrook", "long acre", "the trip", "took the picture"]
+text = '''"Oh yes, sir. Mr Lydgate thought the old frame shabby, so it went to Glazebrook's in Long Acre on the 14th for a new one, and I went with it in a four-wheeler, there and back. It never left my sight, sir, except while their man fitted it; and I brought it back the next afternoon with my own hands and put it in the strongroom myself."'''
+effects = ["clue:ashby_frame"]
+
+[characters.noakes]
+name = "Noakes"
+aliases = ["noakes", "hall porter", "porter"]
+location = "front_hall"
+description = "Noakes, the hall porter: a tall old man in a frogged coat, with a white moustache and the manner of a butler at a ducal funeral."
+presence = "Noakes, the hall porter, stood at his desk."
+unknown_topic = '''"I couldn't say, sir," said Noakes.'''
+unknown_show = '''Noakes looked at it gravely. "No, sir."'''
+
+[[characters.noakes.greeting]]
+text = '''"Good morning, sir. Mr Holmes has gone below. The partners are upstairs. If you wish to know who came in this morning, sir, it is all in my book; I can tell you about this morning."'''
+
+[[characters.noakes.topics.morning]]
+aliases = ["this morning", "morning", "who came in", "my book", "the book"]
+text = '''"Young Mr Ashby was first, sir, at a quarter to seven, very bright and early, as he has been all the week. Mr Pomfret next, then Moxey and his men by the yard. The French gentleman came at half past eight to view, and is in the saleroom. It is all in the book, sir, on my desk."'''
+
+[characters.delorme]
+name = "M. Delorme"
+aliases = ["delorme", "m delorme", "monsieur delorme", "frenchman", "the frenchman", "french gentleman", "dealer"]
+location = "saleroom"
+description = "M. Delorme, picture-dealer of the rue Laffitte, by his card: a thick-set, grizzled, heavy-moustached man of fifty in a frock coat too warm for June, who looked at the pictures without seeing them and at the people as though he were counting them."
+presence = "M. Delorme, a thick-set Frenchman in a frock coat, stood before the Rubens with his hands behind him."
+unknown_topic = '''"I know nothing of that, monsieur," said Delorme.'''
+unknown_show = '''Delorme looked at it, and then, longer, at me. "Non."'''
+
+[[characters.delorme.greeting]]
+text = '''"Monsieur. Delorme, of the rue Laffitte; my card. I deal in pictures. I come to see the Vermeer, like all the world, and perhaps to buy, if it goes cheap, which it will not. You wish to ask me about the Vermeer? About my trade? Ask."'''
+
+[[characters.delorme.topics.vermeer]]
+aliases = ["the vermeer", "vermeer", "the picture", "picture", "buy"]
+text = '''"A great picture, monsieur, if it is the picture. I saw it on the view on Thursday, before your inspector put it away underground. I looked a long time." He shrugged. "There are very good painters in Paris, monsieur, who are not Vermeer."'''
+effects = ["clue:delorme_vermeer"]
+
+[[characters.delorme.topics.himself]]
+aliases = ["my trade", "trade", "his trade", "himself", "yourself", "myself", "rue laffitte", "your card", "card", "dealer"]
+text = '''"I am a dealer. I have a little gallery in the rue Laffitte. I am at the Charing Cross Hotel. I came on Wednesday." He looked at me with his heavy eyes. "And I am not Arsène Lupin, monsieur, if that is what you wish to know. Your inspector has asked me already, three times."'''
+effects = ["clue:delorme_self"]
+
+[characters.lestrade]
+name = "Inspector Lestrade"
+aliases = ["lestrade", "inspector lestrade", "inspector", "police"]
+location = "strong_passage"
+confidant = true
+description = "Lestrade of the Yard, sallow and sharp-faced, a little greyer than when I had seen him last, and very sure of himself."
+presence = "Lestrade stood by the iron door with his hands in his pockets."
+unknown_topic = '''"Nothing on that, Doctor," said Lestrade.'''
+unknown_show = '''Lestrade glanced at it. "Hm. Noted."'''
+
+[[characters.lestrade.greeting]]
+text = '''"Morning, Doctor. A fine fuss about a picture that's sitting there as safe as the Bank. I'll tell you what I think, if you like: it's the Frenchman upstairs."'''
+
+[[characters.lestrade.topics.frenchman]]
+aliases = ["the frenchman", "frenchman", "what i think", "what you think", "delorme", "upstairs"]
+text = '''"Delorme, he calls himself: a dealer of the rue Laffitte, come over on Wednesday, the day before the first card, and viewing the Vermeer on Thursday, the day it came. He was at the view half the afternoon. I've had him watched. Lupin's a Frenchman; this fellow's a Frenchman; there you are. When he tries for it, I'll have him."'''
+effects = ["clue:lestrade_frenchman"]
+
+[characters.wynn]
+name = "Mr Wynn"
+aliases = ["wynn", "mr wynn", "oswin wynn", "cataloguer", "scholarly young man", "pale young man"]
+location = "catalogue_room"
+description = "Mr Oswin Wynn, the cataloguer: a pale, thin, short-sighted young scholar with ink on his cuffs, who knew more about Dutch pictures than anyone in London and looked as if he wished he knew less."
+presence = "Mr Wynn sat at his table among the proofs."
+unknown_topic = '''"I'm afraid I don't know," said Wynn.'''
+unknown_show = '''Wynn peered at it through a magnifying glass. "I couldn't say."'''
+
+[[characters.wynn.greeting]]
+text = '''"Dr Watson? Then Mr Holmes has seen it. Is it... is it the Vermeer? I examined it for the catalogue on the 4th; you may ask me about the Vermeer, or look at my notes, if they're any use. I've been through them twice this morning."'''
+
+[[characters.wynn.topics.vermeer]]
+aliases = ["the vermeer", "vermeer", "the picture", "picture", "the 4th", "examined"]
+text = '''"I examined it here on the 4th of June, after it came back from Brancaleone's with its new varnish: a whole morning, with a glass, every inch, for the catalogue. A noble picture. I've never seen a finer Vermeer, and there are only thirty or so in the world. I wrote down everything, every crack and every retouch, as one must for a catalogue. Then it went to the roof for its photograph, and to the framers, and down to the strongroom; and I haven't looked at it close since."'''
+effects = ["clue:wynn_vermeer"]
+
+[[characters.wynn.topics.notes]]
+aliases = ["my notes", "notes", "your notes", "his notes", "catalogue notes"]
+text = '''"There, on the table; take them, by all means. Everything I saw on the 4th is in them."'''
+
+[characters.fludd]
+name = "Fludd"
+aliases = ["fludd", "watchman", "old man", "night watchman"]
+location = "watchman_room"
+description = "Fludd, the night watchman: an old soldier with a grey beard and a red nose and a row of medal ribbons on his greatcoat, sitting very upright because he had been told to wait."
+presence = "Old Fludd sat upright in his chair."
+unknown_topic = '''"I couldn't rightly say, sir," said Fludd.'''
+unknown_show = '''Fludd looked at it and shook his head.'''
+
+[[characters.fludd.greeting]]
+text = '''"I'm to wait, sir, the Inspector says. I'll tell you about last night, sir, as I've told him, and about the card, which I found. There's nothing else."'''
+
+[[characters.fludd.topics.night]]
+aliases = ["last night", "night", "rounds", "the constable", "constable", "dunmore"]
+text = '''"Rounds every hour, sir, nine to six, all over the house, and every time I passed the strongroom the constable was on his chair at the door, Dunmore, a big young fellow from Vine Street, wide awake. Nobody come in, sir. Nobody could; the doors was all locked and barred, and I tried every one of 'em every hour. I'd swear to it." He did not look at the cupboard.'''
+effects = ["clue:fludd_night"]
+
+[[characters.fludd.topics.card]]
+aliases = ["the card", "card", "found", "this morning", "seven"]
+text = '''"Mr Pomfret opened up at seven, sir, and Moxey's men started carrying lots out, and young Mr Ashby helping, and I went in to see all was right, and there it was, sir, on the easel at the foot of the picture, where it hadn't been at six o'clock last night when they locked up, for I saw them lock up. Five past seven, sir. Gave me a turn."'''
+effects = ["clue:fludd_card"]
+
+[characters.moxey]
+name = "Moxey"
+aliases = ["moxey", "foreman", "burly foreman"]
+location = "porters_yard"
+description = "Moxey, foreman of the porters: a burly, slow, honest man in a green baize apron, with a pencil behind his ear and forearms like a smith's."
+presence = "Moxey, the foreman, wrote in his office."
+unknown_topic = '''"Couldn't tell you, sir," said Moxey.'''
+unknown_show = '''Moxey looked at it. "Not ours, sir."'''
+
+[[characters.moxey.greeting]]
+text = '''"Morning, sir. Everything in and out of this house goes through my yard, sir, and into my day book, every lot, every time, and who went with it. Ask me about the day book, if you like."'''
+
+[[characters.moxey.topics.day_book]]
+aliases = ["the day book", "day book", "book", "in and out", "who went with it"]
+text = '''"Every lot that leaves the house goes with somebody from the house, sir, and it's written down. The Vermeer's been out twice since it came: once to the Italian gentleman's for its varnish, with Mr Wynn, and once to Glazebrook's for its frame, with Mr Ashby. There, in the book, sir. And we hang our pictures with cut tacks here, always: the old English way. You'll find no wire in my shop."'''
+effects = ["clue:moxey"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.telegram]
+part = "house"
+text = "Lydgate's wire, Saturday 22 June, 7:31 a.m.: a Lupin card found in the strongroom this morning; the picture apparently untouched."
+
+[clues.lydgate_card]
+part = "house"
+text = "Mr Lydgate: a first Lupin card came by post on Thursday: 'I shall come for the Vermeer before it is sold. A.L.' A Vine Street constable guarded the strongroom door two nights; Lestrade came for today. The second card was found on the easel this morning."
+
+[clues.lydgate_night]
+part = "house"
+text = "Mr Lydgate: he and Pomfret locked the strongroom at six last night, each holding one of its two keys. A constable at the door from nine till seven; Fludd's rounds every hour. Pomfret opened it at seven this morning; the card was on the easel."
+
+[clues.lydgate_sale]
+part = "house"
+text = "Mr Lydgate: lot 87 at one o'clock, expected to make £20,000 or more; Mr Pettengill, an American at the Savoy, will have it at any price; a Frenchman viewing says nothing. Lord Easterbrook needs every penny; if the picture is wrong, the firm is finished."
+
+[clues.lydgate_ashby]
+part = "house"
+text = "Mr Lydgate lends us Mr Valentine Ashby, the firm's clerk for the season, as our guide: he photographed the lots for the catalogue."
+
+[clues.policy]
+part = "house"
+text = "On Lydgate's desk: the Vermeer insured for £25,000 while in the firm's keeping (Phoenix office, from 1 June), and a bank's letter about the firm's overdraft."
+
+[clues.pomfret_keys]
+part = "house"
+text = "Mr Pomfret: the strongroom has two locks and two keys, his and Lydgate's, both needed. He opened it at seven for Moxey's porters to bring lots up; Fludd and Ashby (in early to help) were there. Fludd found the card five minutes after."
+
+[clues.ashby_self]
+part = "house"
+text = "Mr Ashby: a clerk from Burrows' agency in Soho, taken on for the season three weeks ago. Came in early this morning to help with the lots."
+
+[clues.ashby_photographs]
+part = "house"
+text = "Mr Ashby photographed every lot on 7 June in the roof studio; his Vermeer plate made the catalogue's photogravure. The negative is in the rack."
+
+[clues.ashby_frame]
+part = "house"
+text = "Mr Ashby took the Vermeer to Glazebrook's in Long Acre on 14 June for a new frame, in a four-wheeler, and brought it back on the 15th himself: 'it never left my sight, except while their man fitted it'."
+
+[clues.portfolio]
+part = "house"
+text = "Ashby's portfolio of catalogue proofs, which he never puts down: stiffer and heavier than proofs should be, with a faint smell of oil and varnish."
+
+[clues.arrivals]
+part = "house"
+text = "The hall porter's book, Saturday: Ashby 6:45, Pomfret 6:55, Moxey and porters 7:00, Lydgate 7:20, Wynn 7:40, Lestrade 8:10, Delorme 8:30. Friday night: PC Dunmore, C Division, on the strongroom door 9 p.m. to 7 a.m.; Fludd, watchman."
+
+[clues.catalogue]
+part = "house"
+text = "The sale catalogue: lot 87, Vermeer, The Letter at the Window, on canvas, 18 in. by 15 1/4 in.; from the late Earl of Easterbrook, bought at Amsterdam in 1822. Frontispiece photogravure 'by Mr V. Ashby'."
+
+[clues.delorme_vermeer]
+part = "house"
+text = "M. Delorme saw the Vermeer at the view on Thursday: 'a great picture, if it is the picture... There are very good painters in Paris who are not Vermeer.'"
+
+[clues.delorme_self]
+part = "house"
+text = "M. Delorme: a dealer of the rue Laffitte, at the Charing Cross Hotel, came on Wednesday; says he is not Lupin, and Lestrade has asked him three times."
+
+[clues.lestrade_frenchman]
+part = "house"
+text = "Lestrade suspects Delorme: arrived Wednesday, the day before the first card; viewed the Vermeer on Thursday half the afternoon; a Frenchman, like Lupin. Lestrade has him watched."
+
+[clues.picture_front]
+part = "house"
+text = "The picture in the strongroom: perfect to the eye. The window-sill, lower left, is smooth and whole."
+
+[clues.picture_back]
+part = "house"
+text = "The back of the picture: old canvas, but on a new deal stretcher, held all round by bright round-headed wire nails (French 'pointes'), none rusty."
+
+[clues.frame]
+part = "house"
+text = "The new frame: Glazebrook & Son, Long Acre, 'fitted 14th June 1895'. In the rebate, the marks of two fittings: one set of neat holes filled with wax, another rougher."
+
+[clues.card2]
+part = "house"
+text = "The second card: Arsène Lupin's, of thin glazed Paris card; on the back, in a small, quick, slanting hand: 'Too late, gentlemen. A.L.'"
+
+[clues.fludd_night]
+part = "house"
+text = "Fludd, watchman: rounds every hour, nine to six; the constable, Dunmore, always at the strongroom door, awake; every door locked and barred. Nobody came in. (He would not look at his cupboard.)"
+
+[clues.fludd_card]
+part = "house"
+text = "Fludd: at seven Pomfret opened up and the porters, with Ashby helping, began carrying lots out; Fludd went in at five past and found the card on the easel. It was not there at six last night."
+
+[clues.bottle]
+part = "house"
+text = "In Fludd's cupboard, behind the biscuits: a gin bottle two-thirds empty and two glasses."
+
+[clues.wynn_vermeer]
+part = "house"
+text = "Mr Wynn examined the Vermeer for the catalogue on 4 June, after it came back from Brancaleone's, and wrote down every crack and retouch; then it went to the roof for its photograph and to the framers. He has not looked at it close since."
+
+[clues.wynn_notes]
+part = "house"
+text = "Mr Wynn's notes, 4 June: original canvas on its old oak stretcher, held by old square iron tacks, rusty; new varnish (Brancaleone, May); a pin-hole in the paint of the window-sill, lower left, about an inch from the edge, with a forked crack running from it like a Y; a retouch in the carpet; signature on the map, faint."
+
+[clues.vermeer_plate]
+part = "house"
+text = "Ashby's negative of the Vermeer, 7 June: the pin-hole with its forked crack is there in the window-sill, lower left."
+
+[clues.day_book]
+part = "house"
+text = "The yard's day book, lot 87: 14 May out to Brancaleone (escort Wynn); 1 June back (Wynn). 14 June out to Glazebrook's for a new frame, escort Ashby, four-wheeler from the rank, out 10:15. 15 June back in the new frame, escort Ashby, four-wheeler, in 4:40."
+
+[clues.moxey]
+part = "house"
+text = "Moxey, foreman: every lot goes out with somebody from the house, and is written down. The house hangs its pictures with cut tacks, always; no wire in his shop."
+
+[clues.tins]
+part = "house"
+text = "The packing room's tins: cut tacks, brads, screws, picture-rings; every tack a square-cut iron one. Not a round wire nail in the place."
+
+[clues.needle_test]
+part = "house"
+text = "The needle test: in an old picture the paint is as hard as enamel; on this one the point sank into the varnish over a crack as into soap, and came out with a soft bead smelling of spirit and linseed. The 'old' crackle is new."
+
+[clues.sill]
+part = "house"
+text = "Compared with Wynn's notes of 4 June, the picture has everything he noted, except the pin-hole and the forked crack in the window-sill, lower left. That paint is smooth."
+
+[clues.holmes_forgery]
+part = "house"
+text = "Holmes: it is a forgery, painted from a good photograph and catalogue. Nobody came through the iron door last night. The question is when, since 4 June, the true picture went out and this came in, and where it has been since. The card was an invitation."
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "start"
+done = "visited:strongroom"
+texts = [ "\"King Street, Watson, and the strongroom.\"" ]
+[[hints.parts]]
+done = "visited:strongroom"
+text = "Go DOWN to the street and CAB TO KING STREET; go IN, then DOWN to the passage and EAST into the strongroom."
+
+[[hints]]
+id = "partners"
+when = "visited:front_hall"
+done = ["clue:lydgate_card", "clue:lydgate_night", "clue:lydgate_sale", "clue:lydgate_ashby", "clue:pomfret_keys"]
+texts = [ "\"The partners are upstairs, Watson, wringing their hands. Let them wring them at you.\"" ]
+[[hints.parts]]
+done = "clue:lydgate_card"
+text = "Go UP from the hall, TALK TO LYDGATE, and ASK HIM ABOUT THE CARD."
+[[hints.parts]]
+done = "clue:lydgate_night"
+text = "Ask Lydgate ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:lydgate_sale"
+text = "Ask Lydgate ABOUT THE SALE."
+[[hints.parts]]
+done = "clue:lydgate_ashby"
+text = "Ask Lydgate ABOUT A GUIDE."
+[[hints.parts]]
+done = "clue:pomfret_keys"
+text = "TALK TO POMFRET and ASK HIM ABOUT THE KEYS."
+
+[[hints]]
+id = "picture"
+when = "visited:strongroom"
+done = ["clue:picture_front", "clue:picture_back", "clue:frame", "clue:card2"]
+texts = [ "\"Look at the picture, Watson, and then do what nobody in this house has done this morning: look at the back of it.\"" ]
+[[hints.parts]]
+done = "clue:picture_front"
+text = "In the strongroom, EXAMINE THE PICTURE."
+[[hints.parts]]
+done = "clue:picture_back"
+text = "EXAMINE THE BACK of the picture."
+[[hints.parts]]
+done = "clue:frame"
+text = "EXAMINE THE FRAME."
+[[hints.parts]]
+done = "clue:card2"
+text = "EXAMINE THE CARD."
+
+[[hints]]
+id = "tests"
+when = "clue:picture_back"
+done = "clue:needle_test|clue:sill"
+texts = [
+  "\"An old picture's paint is as hard as glass, Watson; a new one's is not. And somebody in this house wrote down every crack in it on the 4th of June.\"",
+]
+[[hints.parts]]
+done = "clue:needle_test|clue:sill"
+text = "Take Mr Wynn's notes (the cataloguer's room, EAST of the partners' room) and COMPARE THE NOTES WITH THE PICTURE; or take a needle from the packing room (SOUTH of the porters' yard) and USE THE NEEDLE ON THE PICTURE."
+
+[[hints]]
+id = "forgery"
+when = "clue:needle_test|clue:sill"
+done = "clue:holmes_forgery"
+texts = [ "\"Now ask me about the picture, Watson.\"" ]
+
+[[hints]]
+id = "below"
+when = "visited:strong_passage"
+done = ["clue:lestrade_frenchman", "clue:fludd_night", "clue:fludd_card", "clue:bottle"]
+texts = [ "\"The night, Watson: the man who watched it, and the policeman who thinks he knows who did it.\"" ]
+[[hints.parts]]
+done = "clue:lestrade_frenchman"
+text = "In the strongroom passage, TALK TO LESTRADE and ASK HIM ABOUT THE FRENCHMAN."
+[[hints.parts]]
+done = "clue:fludd_night"
+text = "Go SOUTH into the watchman's room, TALK TO FLUDD, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:fludd_card"
+text = "Ask Fludd ABOUT THE CARD."
+[[hints.parts]]
+done = "clue:bottle"
+text = "In the watchman's room, EXAMINE THE CUPBOARD."
+
+[[hints]]
+id = "upstairs"
+when = "visited:partners_room"
+done = ["clue:wynn_vermeer", "clue:wynn_notes", "clue:vermeer_plate", "clue:ashby_photographs"]
+texts = [ "\"The picture was looked at very hard twice this month, Watson: by the man who catalogued it and the man who photographed it.\"" ]
+[[hints.parts]]
+done = "clue:wynn_vermeer"
+text = "EAST of the partners' room, TALK TO WYNN and ASK HIM ABOUT THE VERMEER."
+[[hints.parts]]
+done = "clue:wynn_notes"
+text = "In the cataloguer's room, EXAMINE THE TABLE, TAKE THE NOTES, and EXAMINE them."
+[[hints.parts]]
+done = "clue:ashby_photographs"
+text = "ASK ASHBY ABOUT THE PHOTOGRAPHS."
+[[hints.parts]]
+done = "clue:vermeer_plate"
+text = "Go UP from the partners' room to the roof studio, EXAMINE THE PLATE RACK, and EXAMINE THE VERMEER PLATE."
+
+[[hints]]
+id = "yard"
+when = "visited:front_hall"
+done = ["clue:day_book", "clue:moxey", "clue:tins"]
+texts = [ "\"Pictures go in and out of a house like this, Watson, and somebody writes it down.\"" ]
+[[hints.parts]]
+done = "clue:moxey"
+text = "WEST of the hall, in the porters' yard, TALK TO MOXEY and ASK HIM ABOUT THE DAY BOOK."
+[[hints.parts]]
+done = "clue:day_book"
+text = "EXAMINE THE OFFICE, then EXAMINE THE DAY BOOK."
+[[hints.parts]]
+done = "clue:tins"
+text = "SOUTH of the yard, in the packing room, EXAMINE THE TINS."
+
+[[hints]]
+id = "hall_saleroom"
+when = "visited:front_hall"
+done = ["clue:arrivals", "clue:catalogue", "clue:delorme_vermeer", "clue:delorme_self"]
+texts = [ "\"The hall porter writes down everybody, Watson; and there is a Frenchman in the saleroom.\"" ]
+[[hints.parts]]
+done = "clue:arrivals"
+text = "In the front hall, EXAMINE THE PORTER'S DESK and EXAMINE THE ARRIVALS BOOK."
+[[hints.parts]]
+done = "clue:catalogue"
+text = "NORTH of the hall, in the saleroom, EXAMINE THE CATALOGUE TABLE, TAKE THE CATALOGUE, and EXAMINE it."
+[[hints.parts]]
+done = "clue:delorme_vermeer"
+text = "In the saleroom, TALK TO DELORME and ASK HIM ABOUT THE VERMEER."
+[[hints.parts]]
+done = "clue:delorme_self"
+text = "Ask Delorme ABOUT HIS TRADE."
+
+[[hints]]
+id = "ashby"
+when = "flag:guide"
+done = ["clue:ashby_self", "clue:ashby_frame"]
+texts = [ "\"Your guide knows the house, Watson. Hear him on it, and on himself.\"" ]
+[[hints.parts]]
+done = "clue:ashby_self"
+text = "ASK ASHBY ABOUT HIS WORK."
+[[hints.parts]]
+done = "clue:ashby_frame"
+text = "ASK ASHBY ABOUT THE FRAME."

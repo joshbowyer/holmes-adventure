@@ -1,0 +1,137 @@
+[case]
+id = "saleroom"
+title = "The Saleroom"
+year = 1895
+order = 200
+draft = true
+start = "bs_room"
+coin_name = "shilling"
+coin_plural = "shillings"
+hint_intro = "I gave Holmes a shilling. He looked at the Queen's head on it as a connoisseur looks at a picture, and pocketed it."
+hint_none = "\"You have the facts, Watson,\" said Holmes. \"Now look at them as a picture-dealer looks at a picture: for what is wrong with it.\""
+hint_broke = "I had no shilling about me. \"In St James's, Watson?\" said Holmes. \"The pavements are paved with them. Look down.\""
+intro = """
+It was on a hot, bright Saturday morning in June of 1895, the twenty-second of the month, that the telegram came; and I record the date because it was the only day in all my years with Sherlock Holmes on which I ever saw him outwitted, and enjoy it.
+
+The wire was from Messrs Lydgate & Pomfret, the auctioneers of King Street, St James's, who were to sell that afternoon, at one o'clock, the famous Easterbrook Vermeer. It said: "LUPIN CARD FOUND IN STRONGROOM THIS MORNING PICTURE APPARENTLY UNTOUCHED BEG YOU COME AT ONCE LYDGATE."
+
+"Lupin," said Holmes, and threw down his napkin. "The young Frenchman the Paris papers have been so excited about all the spring. Well, Watson! Let us see whether he is as clever as the Paris papers think."
+"""
+intro_note = "[This is a big case, and an open one: there is much to look into, in many parts of London, in any order you like. From the street you may CAB TO any place you have heard of (or GO TO it); MAP lists them. NOTEBOOK shows your notes by place. Shillings found while exploring buy hints from Holmes with HINT.]"
+parts = [
+  { id = "house", title = "King Street" },
+]
+
+[case.travel]
+from = ["bs_street", "king_street", "st_james_rank"]
+not_here = "There was no cab to be had indoors. We must go out into the street first."
+text = "We took a hansom to {name}."
+
+[case.travel.places.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "home", "221b", "our rooms"]
+text = "We took a hansom back to Baker Street through the bright, hot, dusty streets."
+
+[case.travel.places.king_street]
+name = "King Street"
+aliases = ["king street", "lydgate and pomfret's", "lydgate & pomfret's", "the auctioneers", "the saleroom", "saleroom", "st james's", "the auction house"]
+text = "We drove down through Mayfair to St James's in the June sunshine, and drew up in King Street before a long stone front with a pillared door and the name of Lydgate & Pomfret in gold over it."
+
+[test]
+walkthrough = [
+  # ---- Baker Street
+  "examine breakfast table",
+  "take telegram",
+  "examine telegram",
+  "talk to holmes",
+  "go down",
+  "cab to king street",
+  # ---- the house
+  "examine door",
+  "go in",
+  "talk to noakes",
+  "ask noakes about this morning",
+  "examine porter's desk",
+  "examine arrivals book",
+  "go up",
+  "talk to lydgate",
+  "ask lydgate about the card",
+  "ask lydgate about last night",
+  "ask lydgate about the sale",
+  "talk to pomfret",
+  "ask pomfret about the keys",
+  "examine desks",
+  "examine insurance policy",
+  "ask lydgate about a guide",
+  "talk to ashby",
+  "ask ashby about his work",
+  "ask ashby about the house",
+  "go down",
+  "go north",
+  "examine catalogue table",
+  "take catalogue",
+  "examine catalogue",
+  "examine chairs",
+  "take shilling",
+  "talk to delorme",
+  "ask delorme about the vermeer",
+  "ask delorme about his trade",
+  "go east",
+  "examine ledge",
+  "take shilling",
+  "go west",
+  "go south",
+  "go down",
+  "talk to lestrade",
+  "ask lestrade about the frenchman",
+  "go east",
+  "talk to holmes",
+  "examine card",
+  "examine picture",
+  "examine back",
+  "examine frame",
+  "go west",
+  "go south",
+  "talk to fludd",
+  "ask fludd about last night",
+  "ask fludd about the card",
+  "examine cupboard",
+  "take shilling",
+  "go north",
+  "go up",
+  "go up",
+  "go east",
+  "talk to wynn",
+  "ask wynn about the vermeer",
+  "ask wynn about my notes",
+  "examine table",
+  "take notes",
+  "examine notes",
+  "go west",
+  "go up",
+  "examine plate rack",
+  "examine vermeer plate",
+  "ask ashby about the photographs",
+  "go down",
+  "go down",
+  "go west",
+  "talk to moxey",
+  "ask moxey about the day book",
+  "examine office",
+  "examine day book",
+  "ask ashby about the frame",
+  "go south",
+  "examine tins",
+  "examine crate",
+  "take shilling",
+  "examine bench",
+  "take needle",
+  "go north",
+  "go east",
+  "go down",
+  "go east",
+  "use needle on picture",
+  "compare notes with picture",
+  "talk to holmes",
+  "ask holmes about the picture",
+]
