@@ -822,6 +822,8 @@ Exploration premises:
   ("huts", "hut") reach the same item. OPEN on such a door gives the same reason
   (unless a story action or an openable item answers first). Every case was swept
   for this on 2026-12-01.
+  Finished 2026-12-01: "that was good"; several people stayed suspect until a couple
+  of pieces of evidence were put together.
 - **The rest of the technology backlog is set aside** (user, 2026-12-01: "not really
   feeling the other tech plots"). Next, explore **the 1900s, up to 1903** (user,
   2026-12-01: the timeline now runs through 1903, Holmes and Watson's last years
@@ -830,7 +832,8 @@ Exploration premises:
   Watson has married again and moved to Queen Anne Street by January 1903 (*The
   Blanched Soldier*); Holmes retires to the Sussex Downs in late 1903 or 1904, and
   later cases (*The Lion's Mane*, 1907) are his alone, narrated by him.
-- Next step from here (2026-12-01): the user plays The Shide Pendulum. Then cases of the
-  1900s, bigger and more open, per the direction above. Census Night stays the
+- Next step from here (2026-12-01): The Shide Pendulum is played and finished; the user
+  chooses the next case from the ten listed above (the eight 1890s/1900s hooks and the
+  two cipher cases), bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.
