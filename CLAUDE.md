@@ -667,6 +667,10 @@ Exploration premises:
       the notebook, wrong conclusions, and hints bought.
     - `presence` may be [{when, text}] for someone who goes about with the player.
     - `surface = true` on a container: "On the table you see...".
+    - **Don't hang a step the case depends on on `once = true` in `every_turn`**: its
+      key is its place in the list, which an edit shifts, so a save made before the edit
+      can think it has fired (user, 2026-11-30: the Saleroom's reply never came). Give
+      such events a `when` that is false once they have done their work instead.
     - HELP lists a case's own verbs: `case.help` (lines written out with usage) or, by
       default, the verb names. Give every new verb a `case.help` line (user, 2026-11-30).
     - `follows_when` on a person: while it holds, they go wherever the player goes.
