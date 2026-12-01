@@ -3,7 +3,6 @@ id = "saleroom"
 title = "The Saleroom"
 year = 1895
 order = 200
-draft = true
 start = "bs_room"
 coin_name = "shilling"
 coin_plural = "shillings"
@@ -23,10 +22,14 @@ parts = [
   { id = "london", title = "London" },
 ]
 
+[case.counters]
+left = 30
+
 [case.travel]
-from = ["bs_street", "king_street", "st_james_rank", "fitzroy_square", "long_acre", "vine_street", "greek_street", "savoy_court", "cc_forecourt", "belgrave_square", "cambridge_street"]
+from = ["bs_street", "king_street", "st_james_rank", "fitzroy_square", "long_acre", "vine_street", "greek_street", "savoy_court", "cc_forecourt", "belgrave_square", "cambridge_street", "victoria_concourse"]
 not_here = "There was no cab to be had indoors. We must go out into the street first."
 text = "We took a hansom to {name}."
+effects = ["add:left:-15"]
 
 [case.travel.places.bs_street]
 name = "Baker Street"
@@ -243,4 +246,30 @@ walkthrough = [
   "go west",
   "talk to mrs burrows",
   "show agency letter to mrs burrows",
+  # ---- the race
+  "go down",
+  "cab to victoria",
+  "examine cloak room",
+  "go north",
+  "talk to clergyman",
+  # ---- the accusation
+  "accuse",
+  "ashby",
+  "stop in pimlico",
+  "square tacks",
+  "portfolio",
+  "sport",
+  "ganimard",
+  "creditors",
+  "y",
 ]
+wrong_path = [
+  "accuse", "nobody", "night before", "nothing fixes", "strongroom all along", "frighten", "rue laffitte", "debts", "y", "",
+]
+
+[test.deadline]
+after = "show agency letter to mrs burrows"
+counter = "left"
+arrive = "newhaven_platform"
+spare = 8
+late = ["go down", "cab to charing cross", "cab to victoria", ""]

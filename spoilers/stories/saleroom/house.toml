@@ -587,7 +587,7 @@ text = '''"There it stands, Watson, behind a foot of iron and a constable, untou
 [[characters.holmes.topics.picture]]
 aliases = ["the picture", "picture", "the vermeer", "vermeer", "is it the picture", "forgery"]
 when = ["clue:picture_back", "clue:needle_test|clue:sill"]
-text = '''"Precisely, Watson. It is a forgery, and a very fine one, painted by a master of his trade from a good photograph and a good catalogue. The paint under the varnish is not twenty years old, let alone two hundred. So the question is not how a man got through a foot of iron and a constable last night. Nobody did. The question is when, since the 4th of June, the true picture went out of this house and this one came in; and where it has been since. Lupin's card was not a confession, Watson. It was an invitation."'''
+text = '''"Precisely, Watson. It is a forgery, and a very fine one, painted by a master of his trade from a good photograph and a good catalogue. The paint under the varnish is not twenty years old, let alone two hundred. So the question is not how a man got through a foot of iron and a constable last night. Nobody did. The question is when, since the 4th of June, the true picture went out of this house and this one came in; and where it has been since. Lupin's card was not a confession, Watson. It was an invitation. I have told Lydgate to withdraw lot 87 from the sale; we shall have all the afternoon and evening to answer it."'''
 effects = ["clue:holmes_forgery"]
 
 [[characters.holmes.topics.picture]]

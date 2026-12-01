@@ -1,0 +1,205 @@
+# ====================================================================================
+# THE UNMASKING AND THE RACE
+#
+# The race starts when the agency exposes the false Ashby, or when a right accusation is
+# made first (final.lead_in sets accused_right). The clock: counter `left`, minutes until
+# the Newhaven boat train leaves Victoria at 8:45, set to 30 at the start (8:15) and the
+# checkpoint taken. Every timed command costs a minute; every cab ride 15 more.
+#   Right: CAB TO VICTORIA (-16), NORTH to the platform (-1), find the clergyman: 13 spare.
+#   Via Pimlico (to learn the way): about 6 spare, on foot from Pimlico to Victoria.
+#   Wrong: Charing Cross (where Ganimard waits) then Victoria: too late.
+# ====================================================================================
+
+[verbs]
+arrest = ["arrest", "seize", "collar", "grab", "unmask"]
+
+[case.travel.places.victoria_concourse]
+name = "Victoria"
+aliases = ["victoria", "victoria station", "the station", "newhaven", "the newhaven boat train", "boat train", "brighton side"]
+when = "flag:race|clue:newhaven_bill|clue:gillam_trunk"
+text = "Down Regent Street, along Piccadilly and down Grosvenor Place we went at a gallop, the cabman standing up and lashing, Holmes beside me with his watch in his hand."
+
+# ---------------------------------------------------------------- the start of the race
+
+[[case.every_turn]]
+when = ["clue:agency|flag:accused_right", "!flag:race"]
+once = true
+text = """
+It was then that Holmes found me, as he has a way of finding me, by a hansom pulled up at the kerb beside me and his voice from inside it.
+
+"Ashby has gone, Watson," said he, as I fell in beside him. "He went out of King Street half an hour ago, with his portfolio under his arm, saying he would fetch me a cab, and he did not come back; and Lydgate, going down to the strongroom, found a third card on the easel. 'With my compliments to Dr Watson, who held the Vermeer in his own hands this morning and never knew it. A.L.'" He laughed, short and angry. "The portfolio, Watson! It is a quarter past eight, and he means to be out of England tonight. Which way?"
+"""
+effects = ["set:race", "setn:left:30", "move:ashby:nowhere", "move:delorme:cc_forecourt", "checkpoint"]
+
+[[case.every_turn]]
+when = ["flag:race", "!flag:caught"]
+effects = ["add:left:-1"]
+
+[[case.every_turn]]
+when = ["flag:race", "!flag:caught", "lt:left:1"]
+text = "Somewhere a clock struck the three-quarters after eight."
+effects = ["ending:too_late", "restore"]
+
+[[case.status]]
+when = ["flag:race", "!flag:caught"]
+text = "[The Newhaven boat train leaves Victoria at 8:45: {left} minutes from now.]"
+
+# ---------------------------------------------------------------- rooms
+
+[rooms.victoria_concourse]
+name = "Victoria Station"
+aliases = ["victoria", "victoria station", "concourse"]
+description = """
+The Brighton side of Victoria, under its great dirty roof: crowds, porters, the smell of steam and oranges, and the bookstall all lit up. A departures board hung over the barriers, and by them stood the cloak room. The Newhaven platform was to the north, through the barrier.
+"""
+[rooms.victoria_concourse.exits]
+north = { to = "newhaven_platform", aliases = ["newhaven platform", "platform", "barrier", "the barrier"] }
+
+[rooms.newhaven_platform]
+name = "The Newhaven Platform"
+aliases = ["newhaven platform", "platform"]
+description = """
+The long platform of the Newhaven boat train, with the engine breathing at its head and porters slamming doors along it. In the corner seat of a first-class compartment, alone, a clergyman sat reading, with a flat portfolio on the rack above his head. The concourse was to the south.
+"""
+[rooms.newhaven_platform.exits]
+south = { to = "victoria_concourse", aliases = ["concourse", "barrier", "out"] }
+
+[rooms.pimlico_walk]
+name = "Buckingham Palace Road"
+aliases = ["buckingham palace road", "road"]
+description = """
+We ran the length of Buckingham Palace Road, past the long blank wall of the station, dodging cabs. Victoria's Brighton side was to the north.
+"""
+on_enter = [ { effects = ["add:left:-3"] } ]
+[rooms.pimlico_walk.exits]
+north = { to = "victoria_concourse", aliases = ["victoria", "station"] }
+
+[rooms.cambridge_street.exits]
+north = { to = "pimlico_walk", aliases = ["victoria", "to victoria", "on foot"] }
+
+# ---------------------------------------------------------------- items
+
+[items.departures]
+name = "departures board"
+aliases = ["board", "departures", "barriers"]
+location = "victoria_concourse"
+scenery = true
+description = "The board over the barriers: NEWHAVEN, FOR DIEPPE AND PARIS: 8:45 P.M. Platform 2. The hands of the great clock above it stood at more than I liked."
+
+[items.cloak_room]
+name = "cloak room"
+aliases = ["cloak-room", "left luggage", "luggage"]
+location = "victoria_concourse"
+scenery = true
+description = "The cloak room. The clerk, when Holmes asked, turned up his book at once: \"Trunk, V. Ashby, in at 7:10 a.m. by carrier, labelled Newhaven; called for at 8:05 p.m. by a clergyman with the ticket, who had it put in the van of the 8:45.\""
+clue = "cloak_room"
+
+[items.bookstall]
+name = "bookstall"
+aliases = ["crowds", "porters", "roof", "oranges"]
+location = "victoria_concourse"
+scenery = true
+description = "W. H. Smith's bookstall, all lit up, and the crowds going past it to the trains."
+
+[items.train]
+name = "train"
+aliases = ["boat train", "engine", "compartment", "first-class compartment", "doors"]
+location = "newhaven_platform"
+scenery = true
+description = "The Newhaven boat train, with the porters going along it slamming doors. In the corner of one first-class compartment, the clergyman."
+
+[items.portfolio]
+name = "portfolio"
+aliases = ["flat portfolio", "rack", "folder"]
+location = "newhaven_platform"
+scenery = true
+description = "A flat portfolio of black leather on the rack over the clergyman's head. I had held it in my hands that morning."
+
+# ---------------------------------------------------------------- people
+
+[characters.lupin]
+name = "the clergyman"
+aliases = ["clergyman", "the clergyman", "parson", "curate", "lupin", "arsene lupin"]
+article = ""
+location = "nowhere"
+description = "A young clergyman with grey whiskers and a soft hat, reading his breviary in the corner seat, very peaceful. The whiskers were good, and the hat, and the stoop. But he turned a page with a slim brown hand that I had watched all day turn the pages of a catalogue."
+presence = "The clergyman read his breviary in the corner of the compartment."
+unknown_topic = '''The clergyman only smiled.'''
+unknown_show = '''The clergyman glanced at it and smiled.'''
+
+[[characters.lupin.greeting]]
+text = '''The clergyman looked up from his breviary.'''
+
+[[case.every_turn]]
+when = ["flag:race", "!flag:caught"]
+once = true
+effects = ["move:lupin:newhaven_platform"]
+
+# The capture: talking to him, arresting him, or taking the portfolio.
+[[actions]]
+id = "capture_accused"
+verb = ["arrest", "talk", "take"]
+target = ["lupin", "portfolio"]
+when = ["flag:race", "!flag:caught", "flag:accused_right"]
+text = """
+The clergyman looked up as I put my hand on the door, and smiled; and it was Ashby's smile, in a parson's face.
+
+"Doctor Watson," said he, in Ashby's pleasant voice, without the least alarm. "And Mr Holmes! I had hoped Inspector Ganimard would keep you at Charing Cross a little longer; he is so very reliable." Holmes had the portfolio down from the rack before he had done speaking, and opened it on the seat: and under a dozen sheets of catalogue proofs, rolled face outward round a cardboard tube, was the Letter at the Window, its colours glowing in the gaslight of the compartment like a window into another day.
+
+"I make you my compliments, Mr Holmes," said Arsène Lupin, and held out his wrists for the constable Holmes had whistled up. "It was a charming day. We must do it again."
+"""
+effects = ["set:caught", "clue:caught", "solve:solved"]
+
+[[actions]]
+id = "capture"
+verb = ["arrest", "talk", "take"]
+target = ["lupin", "portfolio"]
+when = ["flag:race", "!flag:caught"]
+text = """
+The clergyman looked up as I put my hand on the door, and smiled; and it was Ashby's smile, in a parson's face.
+
+"Doctor Watson," said he, in Ashby's pleasant voice, without the least alarm. "And Mr Holmes! I had hoped Inspector Ganimard would keep you at Charing Cross a little longer; he is so very reliable." Holmes had the portfolio down from the rack before he had done speaking, and opened it on the seat: and under a dozen sheets of catalogue proofs, rolled face outward round a cardboard tube, was the Letter at the Window, its colours glowing in the gaslight of the compartment like a window into another day.
+
+"I make you my compliments, Mr Holmes," said Arsène Lupin, and held out his wrists for the constable Holmes had whistled up. "It was a charming day. We must do it again."
+
+"Now, Watson," said Holmes, when the train had gone without him, "the inspector from Vine Street will be here in five minutes, and he will want the whole of it from the beginning, in order, so that it hangs together. ACCUSE, when you are ready."
+"""
+effects = ["set:caught", "clue:caught"]
+
+[[characters.holmes.presence]]
+when = "flag:race"
+silent = true
+
+[characters.holmes]
+follows_when = "flag:race"
+
+[[characters.holmes.greeting]]
+when = ["flag:race", "!flag:caught"]
+text = '''"Which way, Watson? He means to be in France by morning. Think, and quickly."'''
+
+[[characters.holmes.greeting]]
+when = "flag:caught"
+text = '''"Now, Watson, the whole of it, in order. ACCUSE, when you are ready."'''
+
+# ---------------------------------------------------------------- clues
+
+[clues.cloak_room]
+part = "london"
+text = "Victoria cloak room: V. Ashby's trunk, in at 7:10 a.m. by carrier, labelled Newhaven, was called for at 8:05 p.m. by a clergyman with the ticket, and put in the van of the 8:45."
+
+[clues.caught]
+part = "london"
+text = "On the Newhaven boat train at Victoria: the clergyman was Ashby, and Ashby was Arsène Lupin. In his portfolio, under the proofs, rolled round a cardboard tube: the true Vermeer."
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "race"
+when = ["flag:race", "!flag:caught"]
+done = "flag:caught"
+texts = [
+  "\"He lodged in Pimlico, five minutes from Victoria, Watson, and his landlady heard him talk of Dieppe. Ganimard watches Calais; Lupin knows it.\"",
+]
+[[hints.parts]]
+done = "flag:caught"
+text = "CAB TO VICTORIA at once, go NORTH to the Newhaven platform, and TALK TO THE CLERGYMAN (or ARREST THE CLERGYMAN)."

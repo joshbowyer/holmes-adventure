@@ -156,3 +156,20 @@ Cross, Holborn Viaduct.
 ## Twist ledger
 
 Recorded in spoilers/twists.md: the guide is the thief.
+
+## As built (2026-11-30)
+
+Built as planned, with these choices made in the writing:
+- The race starts at Mrs Burrows exposing the letter (the agency clue) or at a right
+  accusation made first; the start event takes the checkpoint with `left` = 30 (8:15).
+  Right route: cab to Victoria and the platform, about 11 minutes spare. Via Pimlico on
+  foot (Buckingham Palace Road), about 6. Charing Cross first: too late.
+- Lupin waits in the corner of a first-class compartment as a clergyman; TALK TO, ARREST,
+  or TAKE THE PORTFOLIO catches him. If the accusation was already right, the case closes
+  there (`solve:solved`); otherwise Holmes asks for it.
+- Holmes withdraws lot 87 from the sale once the forgery is proved.
+- Accusation: who (Ashby), when (15 June, the stop in Pimlico), proof (square tacks at
+  Glazebrook's vs wire nails), where (the portfolio), cards (sport; the theft a week
+  old), Delorme (Ganimard), Easterbrook (the Hobbema sold privately).
+- Ending: Lupin escapes the four-wheeler at Grosvenor Place in Dunmore's helmet and cape;
+  the National Gallery buys the Vermeer; a card for Holmes.
