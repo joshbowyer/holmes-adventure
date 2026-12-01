@@ -608,6 +608,10 @@ when = "at:bs_room"
 text = '''"Lupin, Watson! He writes beforehand, like a gentleman, to say what he will take; and then he takes it. Read the wire, and come. And sixpence will not buy my opinion today, in St James's; it will cost you a shilling."'''
 
 [[characters.holmes.greeting]]
+when = ["at:strongroom", "clue:holmes_forgery", "!flag:race"]
+text = '''"Well, Watson? We know what it is; now we want when, and where, and who. Somewhere between the 4th of June and this morning the true picture went out of this house and this one came in. Go and find out where it has been, and who has been near it, all over London if need be. I shall stay with the picture; it may yet tell me something. Bring me what you find."'''
+
+[[characters.holmes.greeting]]
 when = "at:strongroom"
 text = '''"There it stands, Watson, behind a foot of iron and a constable, untouched; and his card was found this morning on the empty easel upstairs. Either it has not been stolen, or it has. Look at the picture, front and back, and at the frame; and at the card, upstairs. And when you have satisfied yourself whether it is the picture, ask me about the picture."'''
 
