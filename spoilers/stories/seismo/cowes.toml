@@ -802,7 +802,7 @@ effects = ["clue:tull"]
 
 [characters.ellery]
 name = "Captain Ellery"
-aliases = ["ellery", "captain ellery", "skipper", "weather-beaten man", "petrel", "man in a jersey"]
+aliases = ["ellery", "captain ellery", "skipper", "weather-beaten man", "man in a jersey"]
 location = "fountain_quay"
 description = "Captain Ellery, skipper of the cutter Petrel: a weather-beaten Itchen Ferry man in a peaked cap and a jersey with PETREL across the chest, who sat on his bollard as though it had been made for him."
 unknown_topic = '''"Couldn't say, sir," said Ellery, and spat neatly into the harbour.'''

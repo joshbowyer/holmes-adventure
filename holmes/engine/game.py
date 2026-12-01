@@ -715,6 +715,10 @@ class Game:
             who, topic = "", cmd.obj2 or cmd.obj
             if not cmd.obj2 and cmd.obj:
                 words = cmd.obj.split()
+                if len(words) > 1 and words[0] in PRONOUNS:
+                    # "ask him the petrel": the pronoun names the person
+                    who, topic = words[0], " ".join(w for w in words[1:] if w != "about")
+                    words = []
                 for i in range(len(words), 0, -1):
                     if len(self.match(" ".join(words[:i]), self._people_here())) == 1:
                         who = " ".join(words[:i])
@@ -722,6 +726,10 @@ class Game:
                                 ("about", "what", "whether", "if", "how", "he", "she",
                                  "they", "did", "was", "were", "is", "for", "on", "of")]
                         topic = " ".join(rest)
+                        if not topic:
+                            # The words may name a topic as well as the person (a skipper
+                            # known by his ship): try shorter names, then no name at all.
+                            who, topic = self._ask_split(words, i) or (who, "")
                         if not topic:
                             found = self.match(who, self._people_here())[0]
                             self.fail(f"Ask {self.story.characters[found]['name']} about "
@@ -796,6 +804,22 @@ class Game:
             if not (w == "*" and out and out[-1] == "*"):
                 out.append(w)
         return " ".join(out)
+
+    def _ask_split(self, words: list[str], i: int) -> tuple[str, str] | None:
+        """For ASK with no "about" whose words all went to naming a person: find a
+        shorter name (or none) that leaves a topic that person knows."""
+        people = self._people_here()
+        for j in range(i - 1, -1, -1):
+            rest = " ".join(words[j:])
+            if j:
+                found = self.match(" ".join(words[:j]), people)
+                if len(found) != 1:
+                    continue
+                if self._topic_key(self.story.characters[found[0]], rest):
+                    return " ".join(words[:j]), rest
+            elif any(self._topic_key(self.story.characters[p], rest) for p in people):
+                return "", rest   # nobody named: the one person here, else "Ask whom?"
+        return None
 
     def _topic_key(self, ch: dict, topic: str) -> str | None:
         topic = topic.strip().lower()

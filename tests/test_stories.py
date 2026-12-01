@@ -413,6 +413,21 @@ class StoryTests(unittest.TestCase):
         g.handle("ask tidcombe about what tidcombe found")
         self.assertIn("fireman_story", g.state.clues)
 
+    def test_ask_topic_that_is_also_a_name(self):
+        # A topic word that is also one of the speaker's names must still reach the topic.
+        from holmes.engine.story import Story
+        from holmes.engine.text import ScriptedConsole
+        d = [d for d in build.source_dirs() if d.name == "seismo"][0]
+        data = build.load_source(d)
+        data = {k: v for k, v in data.items() if k != "test"}
+        data["characters"]["ellery"]["aliases"].append("petrel")
+        for line in ("ask about the petrel", "ask ellery petrel", "ask him petrel",
+                     "ask him about the petrel"):
+            g = Game(Story(data), ScriptedConsole([]), autosave=False)
+            g.state.room = "fountain_quay"
+            g.handle(line)
+            self.assertIn("ellery", g.state.clues, line)
+
     def test_tell_needs_the_exact_answer(self):
         from holmes.engine.story import Story
         from holmes.engine.text import ScriptedConsole
