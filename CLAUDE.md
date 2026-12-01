@@ -705,6 +705,14 @@ Exploration premises:
     hints say "ready" only after it). The engine already has `checkpoint`/`restore`,
     `ending:`, `case.travel` and `[test.deadline]` for it.
 - Next step from here (2026-11-30): The Saleroom, built to the direction above, with
-  the race. Then the technology backlog. Census Night stays the finale (built last
+  the race.
+- **The Saleroom's villain is Arsène Lupin** (user, 2026-11-30: "a little more fun,
+  even if it's already been done"). Leblanc's work is public domain; Leblanc's own
+  Herlock Sholmès stories and Frogwares' *Sherlock Holmes versus Arsène Lupin* (2007)
+  have done the pairing, so don't follow their plots. The user knows Lupin is behind
+  the swap; **who he is among the people met is the mystery, not to be learned until
+  near the very end**, and **learning it starts the race** (he is getting the real
+  painting away). **He slips out of custody in the conclusion**, as Lupin always does.
+  In 1895 he is young, early in his career (Leblanc's first story is 1905). Then the technology backlog. Census Night stays the finale (built last
   of the main cases); Letters from
   Sussex (the Wiggins unlockable) is put off further, at the user's wish.
