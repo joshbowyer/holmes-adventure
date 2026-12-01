@@ -634,7 +634,7 @@ effects = ["clue:lydgate_night"]
 
 [[characters.lydgate.topics.sale]]
 aliases = ["the sale", "sale", "one o'clock", "the vermeer", "vermeer", "the price"]
-text = '''"Lot 87, at one o'clock. We expect twenty thousand pounds, Doctor, and very likely more: there's an American, Mr Pettengill, at the Savoy, who has said he'll have it at any price; and there's a Frenchman viewing below who has said nothing at all. Lord Easterbrook needs every penny of it. If that picture is not what it should be, this firm is finished."'''
+text = '''"Lot 87, at one o'clock. We expect twenty thousand pounds, Doctor, and very likely more: there's an American, Mr Pettengill, at the Savoy, who has said he'll have it at any price; and there's a Frenchman viewing below who has said nothing at all. Lord Easterbrook, sitting in his house in Belgrave Square biting his nails, needs every penny of it. If that picture is not what it should be, this firm is finished."'''
 effects = ["clue:lydgate_sale"]
 
 [[characters.lydgate.topics.guide]]
@@ -831,7 +831,7 @@ text = "Mr Lydgate: he and Pomfret locked the strongroom at six last night, each
 
 [clues.lydgate_sale]
 part = "house"
-text = "Mr Lydgate: lot 87 at one o'clock, expected to make £20,000 or more; Mr Pettengill, an American at the Savoy, will have it at any price; a Frenchman viewing says nothing. Lord Easterbrook needs every penny; if the picture is wrong, the firm is finished."
+text = "Mr Lydgate: lot 87 at one o'clock, expected to make £20,000 or more; Mr Pettengill, an American at the Savoy, will have it at any price; a Frenchman viewing says nothing. Lord Easterbrook (Belgrave Square) needs every penny; if the picture is wrong, the firm is finished."
 
 [clues.lydgate_ashby]
 part = "house"

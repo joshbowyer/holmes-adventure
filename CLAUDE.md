@@ -717,10 +717,11 @@ Exploration premises:
   - **In progress** (started 2026-11-30): case id `saleroom`, a draft. The whole plan
     is in `spoilers/stories/saleroom/bible.md` (private). Built so far: Baker Street,
     the auction house in King Street, the restorer (Fitzroy Square), the framers (Long
-    Acre), the St James's Street rank, Vine Street station, and the agency (Soho): 26
-    rooms, 18 people, 45 clues, 8 shillings, with a walkthrough. Still to build: the
-    two hotels (the American, the Frenchman), the seller's house, the Pimlico lodging,
-    the unmasking, the race, the accusation, and the endings. `follows_in` (rooms a
+    Acre), the St James's Street rank, Vine Street station, the agency (Soho), the
+    Savoy, the Charing Cross Hotel, Belgrave Square, and the Pimlico lodging: 36 rooms,
+    23 people, 63 clues, 10 shillings, with a walkthrough. Still to build: the
+    unmasking, the race (Victoria, Charing Cross, Holborn Viaduct), the accusation,
+    and the endings. `follows_in` (rooms a
     follower keeps to) keeps the guide inside the house. Engine for it: `final.lead_in` (a right
     accusation before the climax leads into it, not around it) and `solve:ENDING`
     (the climax closes the case); a `ready` hint step's `when` holds back the "ready"

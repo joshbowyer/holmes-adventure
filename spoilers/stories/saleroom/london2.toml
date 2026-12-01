@@ -1,0 +1,541 @@
+# ====================================================================================
+# LONDON, SECOND PART: the Savoy, the Charing Cross Hotel, Belgrave Square, Pimlico
+# ====================================================================================
+
+[case.travel.places.savoy_court]
+name = "the Savoy"
+aliases = ["savoy", "the savoy", "savoy hotel", "pettengill", "mr pettengill", "the american"]
+when = "clue:lydgate_sale"
+text = "We drove along the Strand to the Savoy, the newest and grandest hotel in London, all electric light and American voices."
+
+[case.travel.places.cc_forecourt]
+name = "Charing Cross"
+aliases = ["charing cross", "charing cross hotel", "the charing cross hotel", "delorme's hotel", "delorme"]
+when = "clue:delorme_self"
+text = "We drove down to Charing Cross, where the great hotel stands over the station like a cliff, and the boat trains go out to Dover."
+
+[case.travel.places.belgrave_square]
+name = "Belgrave Square"
+aliases = ["belgrave square", "easterbrook house", "lord easterbrook's", "lord easterbrook", "easterbrook"]
+when = "clue:lydgate_sale"
+text = "We drove out by Hyde Park Corner to Belgrave Square, where the great white houses stand round their garden like a row of iced cakes."
+
+[case.travel.places.cambridge_street]
+name = "Pimlico"
+aliases = ["pimlico", "cambridge street", "31 cambridge street", "no 31", "no 31 cambridge street"]
+when = "clue:pedley"
+text = "We drove down to Pimlico, through long, flat, cream-coloured streets of lodging houses, five minutes' walk from Victoria station."
+
+# ---------------------------------------------------------------- rooms
+
+[rooms.savoy_court]
+name = "The Savoy"
+aliases = ["savoy", "the savoy", "court", "forecourt"]
+description = """
+The forecourt of the Savoy, off the Strand: electric lamps burning in broad daylight, a doorman in a uniform like a field-marshal's, and luggage labelled for Chicago and New York going in on trolleys. The hotel's doors were to the south.
+"""
+[rooms.savoy_court.exits]
+south = { to = "suite", aliases = ["doors", "hotel", "in", "suite", "pettengill's suite"] }
+in = { to = "suite", aliases = ["doors", "hotel"] }
+
+[rooms.suite]
+name = "Mr Pettengill's Suite"
+aliases = ["suite", "pettengill's suite"]
+description = """
+A great gilded sitting room on the river side of the Savoy, with tall windows on the Embankment gardens, a cigar smoke you could lean on, and in one corner a long flat packing case, stencilled and roped. A big man in a white waistcoat sat by the window with a cigar. The forecourt was to the north.
+"""
+[rooms.suite.exits]
+north = { to = "savoy_court", aliases = ["forecourt", "out", "doors"] }
+out = { to = "savoy_court", aliases = ["forecourt"] }
+
+[rooms.cc_forecourt]
+name = "Charing Cross"
+aliases = ["charing cross", "forecourt", "station"]
+description = """
+The forecourt of Charing Cross, with the station's roof beyond and the great hotel above it, and the copy of the old Eleanor Cross standing in the middle of the cabs. The boat-train board said: CONTINENTAL MAIL, DOVER AND CALAIS, 8:15 P.M. The hotel doors were to the east.
+"""
+[rooms.cc_forecourt.exits]
+east = { to = "cc_hall", aliases = ["hotel", "hotel doors", "doors", "in"] }
+in = { to = "cc_hall", aliases = ["hotel"] }
+
+[rooms.cc_hall]
+name = "The Hall of the Charing Cross Hotel"
+aliases = ["hotel hall", "hall"]
+description = """
+The hotel's great hall, cool and echoing, with a porter's lodge, a letter rack of pigeon-holes behind it, and a stream of travellers going through to the boat trains. A stately hall porter stood in the lodge. The forecourt was to the west.
+"""
+[rooms.cc_hall.exits]
+west = { to = "cc_forecourt", aliases = ["forecourt", "out"] }
+out = { to = "cc_forecourt", aliases = ["forecourt"] }
+
+[rooms.belgrave_square]
+name = "Belgrave Square"
+aliases = ["belgrave square", "square"]
+description = """
+Belgrave Square: great white houses round a railed garden, very still in the heat, with the blinds down. One door had a hatchment over it still, black and lozenge-shaped, for the late Earl. The door was to the east.
+"""
+[rooms.belgrave_square.exits]
+east = { to = "easter_hall", aliases = ["door", "easterbrook house", "house", "in"] }
+in = { to = "easter_hall", aliases = ["door", "house"] }
+
+[rooms.easter_hall]
+name = "The Hall, Easterbrook House"
+aliases = ["hall", "easterbrook house"]
+description = """
+A great cold marble hall with a staircase going up in two arms, a pair of empty pedestals where statues had stood, and a butler with a face like a closed door. A door to the north led to the library; the square was to the west.
+"""
+[rooms.easter_hall.exits]
+west = { to = "belgrave_square", aliases = ["square", "out"] }
+out = { to = "belgrave_square", aliases = ["square"] }
+north = { to = "library", aliases = ["library", "door"] }
+
+[rooms.library]
+name = "The Library"
+aliases = ["library"]
+description = """
+A tall library with the shutters half closed, smelling of leather and cigars, with a fireplace and a great empty overmantel, a desk heaped with papers, and a young man in mourning walking up and down the carpet. The hall was to the south.
+"""
+[rooms.library.exits]
+south = { to = "easter_hall", aliases = ["hall", "out"] }
+out = { to = "easter_hall", aliases = ["hall"] }
+
+[rooms.cambridge_street]
+name = "Cambridge Street, Pimlico"
+aliases = ["cambridge street", "pimlico", "street"]
+description = """
+Cambridge Street, Pimlico: a long street of flat-fronted, cream-painted lodging houses, all alike, with cards in the windows. No. 31 was like the rest. Its door was to the west.
+"""
+[rooms.cambridge_street.exits]
+west = { to = "lodging_hall", aliases = ["no 31", "31", "door", "in"] }
+in = { to = "lodging_hall", aliases = ["no 31", "door"] }
+
+[rooms.lodging_hall]
+name = "The Hall of No. 31"
+aliases = ["hall"]
+description = """
+A narrow hall smelling of soap and coal smoke, with a hat-stand and a stair. A little sharp-nosed landlady in a cap was polishing the hat-stand as though it had offended her. The stair went up to the lodgers' rooms; the street was to the east.
+"""
+[rooms.lodging_hall.exits]
+east = { to = "cambridge_street", aliases = ["street", "out"] }
+out = { to = "cambridge_street", aliases = ["street"] }
+up = { to = "ashby_room", aliases = ["stair", "first floor", "his room", "ashby's room"] }
+
+[rooms.ashby_room]
+name = "Mr Ashby's Room"
+aliases = ["ashby's room", "room", "first floor back"]
+description = """
+A first-floor back room, very bare and very clean: a bed stripped to the mattress, a wardrobe with its door open on nothing, a deal table under the window, and a small grate with ashes in it. Whoever had lived there had gone, and taken almost everything. The stair went down.
+"""
+[rooms.ashby_room.exits]
+down = { to = "lodging_hall", aliases = ["stair", "hall", "out"] }
+
+# ---------------------------------------------------------------- items
+
+[items.savoy_doorman]
+name = "doorman"
+aliases = ["field-marshal", "luggage", "trolleys", "electric lamps"]
+location = "savoy_court"
+scenery = true
+description = "A doorman in plum and gold, and luggage for Chicago."
+
+[items.packing_case]
+name = "packing case"
+aliases = ["case", "long flat packing case", "crate", "the hobbema", "hobbema"]
+location = "suite"
+scenery = true
+description = "A long, flat packing case of new deal, roped and stencilled for shipment: \"C. PETTENGILL, CHICAGO, ILL., U.S.A. FRAGILE. WITH CARE. PER S.S. CAMPANIA, LIVERPOOL, 29TH JUNE.\" And on a luggage label tied to the rope, in a careless hand: \"Hobbema. Road with mill.\""
+clue = "hobbema_case"
+
+[items.suite_windows]
+name = "windows"
+aliases = ["tall windows", "embankment gardens", "river", "cigar smoke"]
+location = "suite"
+scenery = true
+container = true
+description = "Tall windows on the river and the Embankment gardens, the window-seats piled with American newspapers."
+details = [ { when = "loc:coin_savoy:suite_windows", text = "On the window-seat, under the Chicago Tribune, lay a shilling." } ]
+
+[items.coin_savoy]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "suite_windows"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.eleanor_cross]
+name = "Eleanor Cross"
+aliases = ["cross", "board", "boat-train board", "cabs", "station roof"]
+location = "cc_forecourt"
+scenery = true
+description = "The tall Gothic cross in the forecourt, among the cabs; and on the station front, the board of the night's boat train: CONTINENTAL MAIL, DOVER AND CALAIS, 8:15 P.M."
+
+[items.letter_rack]
+name = "letter rack"
+aliases = ["rack", "pigeon-holes", "lodge"]
+location = "cc_hall"
+scenery = true
+container = true
+description = "A rack of pigeon-holes for the guests' letters, behind the porter's lodge."
+details = [ { when = "loc:envelope:letter_rack", text = "In the pigeon-hole for No. 214 stood a telegram envelope, waiting for its owner." } ]
+
+[items.envelope]
+name = "telegram envelope"
+aliases = ["envelope", "telegram", "ganimard", "inspector ganimard"]
+location = "letter_rack"
+scenery = true
+description = "A buff telegram envelope in the pigeon-hole for No. 214, addressed, as the porter could not help my seeing, \"Ganimard, care of Delorme, Charing Cross Hotel, London\"; and under the address, in the foreign telegraph clerk's hand, the words \"Préfecture de Police, Paris\"."
+clue = "envelope"
+
+[items.pedestals]
+name = "pedestals"
+aliases = ["empty pedestals", "staircase", "marble"]
+location = "easter_hall"
+scenery = true
+description = "A pair of marble pedestals with nothing on them, and the marks on the floor where two statues had stood."
+clue = "pedestals"
+
+[items.overmantel]
+name = "overmantel"
+aliases = ["great empty overmantel", "fireplace", "chimney-piece", "pale square", "wall"]
+location = "library"
+scenery = true
+description = "Over the fireplace, a great carved overmantel made to hold a picture, with nothing in it; and on the silk of the wall inside it, a square a little paler than the rest, where a picture of about four feet by three had hung for a hundred years."
+clue = "overmantel"
+
+[items.lib_desk]
+name = "desk"
+aliases = ["papers", "heaped desk"]
+location = "library"
+scenery = true
+container = true
+description = "A desk heaped with papers: bills, lawyers' letters, and, on top, a list of the Easterbrook sale lots with figures pencilled against them, adding up to a great deal."
+details = [ { when = "loc:coin_library:lib_desk", text = "Among the bills lay a shilling, as though it had been counted and found wanting." } ]
+
+[items.coin_library]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "lib_desk"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.hat_stand]
+name = "hat-stand"
+aliases = ["hat stand", "stand"]
+location = "lodging_hall"
+scenery = true
+description = "A hat-stand, very highly polished."
+
+[items.ashby_grate]
+name = "grate"
+aliases = ["small grate", "ashes"]
+location = "ashby_room"
+scenery = true
+description = "A small grate full of ashes. Somebody had had a fire in June, and a hot one: there were the charred ends of sticks of wood in it, hard and dark-grained, and when I raked them with the poker I turned up among them a dozen little square-headed iron tacks, rusty and old, the heads blackened by the fire."
+clue = "ashby_grate"
+
+[items.ashby_table]
+name = "deal table"
+aliases = ["table", "window"]
+location = "ashby_room"
+scenery = true
+container = true
+surface = true
+description = "A deal table under the window, scrubbed clean."
+details = [
+  { when = "loc:pointes:ashby_table", text = "On it, forgotten or not worth taking, a little paper packet." },
+  { when = "loc:newhaven_bill:ashby_table", text = "And a printed bill, folded small." },
+]
+
+[items.pointes]
+name = "paper packet"
+aliases = ["packet", "nails", "wire nails", "pointes"]
+location = "ashby_table"
+description = "A little paper packet printed in French, \"POINTES DE PARIS, 15 mm.\", half full of bright, round-headed wire nails, exactly like those in the back of the picture in the strongroom."
+clue = "pointes"
+take_text = "I took the packet of nails."
+
+[items.newhaven_bill]
+name = "printed bill"
+aliases = ["bill", "timetable", "newhaven bill"]
+location = "ashby_table"
+description = "A printed bill of the London, Brighton and South Coast Railway: \"PARIS BY NEWHAVEN AND DIEPPE. THE SHORTEST AND CHEAPEST ROUTE. NIGHT SERVICE: Victoria dep. 8:45 p.m.; Newhaven Harbour dep. 10:45 p.m.; Dieppe arr. 3:15 a.m.; Paris (St Lazare) arr. 7:15 a.m.\" The 8:45 was underlined in pencil."
+clue = "newhaven_bill"
+take_text = "I took the bill."
+
+[items.wardrobe]
+name = "wardrobe"
+aliases = ["bed", "mattress"]
+location = "ashby_room"
+scenery = true
+description = "An empty wardrobe and a stripped bed. He had travelled light, or had sent his things on."
+
+# ---------------------------------------------------------------- people
+
+[characters.pettengill]
+name = "Mr Pettengill"
+aliases = ["pettengill", "mr pettengill", "cyrus pettengill", "american", "the american", "big man"]
+location = "suite"
+description = "Mr Cyrus Pettengill of Chicago: big, pink, and shrewd, in a white waistcoat across which a gold chain ran like a railway, who had made a great fortune out of pigs and meant to spend some of it on Old Masters before he died."
+presence = "Mr Pettengill sat by the window with a cigar."
+unknown_topic = '''"I guess I don't know anything about that, Doctor," said Pettengill.'''
+unknown_show = '''Pettengill looked at it, and grinned. "No, sir."'''
+
+[[characters.pettengill.greeting]]
+text = '''"Dr Watson! Holmes's man? Sit down. Have a cigar. You've come about the Vermeer, I guess. I'm going to buy it this afternoon, Doctor, if I have to pay thirty thousand pounds for it; ask me anything you like about the Vermeer or the sale. I've got nothing to hide." He glanced, as he said it, at the packing case in the corner.'''
+
+[[characters.pettengill.topics.vermeer]]
+aliases = ["the vermeer", "vermeer", "the sale", "sale", "thirty thousand pounds", "buy"]
+text = '''"I've wanted a Vermeer since I first saw one in the Hague. There's thirty in the world, maybe, and they're all in Dutch museums except two. I'll pay what it takes. I don't care what this Lupin fellow writes on his visiting cards; if it's on the easel at one o'clock, I'm bidding."'''
+effects = ["clue:pettengill_vermeer"]
+
+[[characters.pettengill.topics.wynn]]
+aliases = ["mr wynn", "wynn", "the cataloguer", "cataloguer", "a private view", "early view", "fifty pounds"]
+text = '''He chewed his cigar. "Wynn? Well, I'll tell you, since you'll find out. I wanted a good long look at it before the view, by myself, with a glass, before the crowds. Young Wynn let me in on the 8th of June, an hour in the strongroom, and I gave him fifty pounds for his trouble. I guess that's not done, in London. It was the picture, Doctor. I'd swear to that before any court: the finest thing I ever saw."'''
+effects = ["clue:pettengill_wynn"]
+
+[[characters.pettengill.topics.hobbema]]
+aliases = ["the hobbema", "hobbema", "the case", "packing case", "case", "road with mill"]
+text = '''He looked at the case, and at me, and laughed, not very easily. "That's a private matter between me and his lordship, Doctor. I bought it in May, at a fair price, and paid cash, and it goes to Chicago on the 29th. If his lordship's creditors don't know about it, that's his lordship's business. It's got nothing to do with your Vermeer."'''
+effects = ["clue:pettengill_hobbema"]
+
+[characters.pilbeam]
+name = "Pilbeam"
+aliases = ["pilbeam", "hall porter", "porter", "stately hall porter"]
+location = "cc_hall"
+description = "Pilbeam, hall porter of the Charing Cross Hotel: stately, whiskered, and omniscient, who saw half of Europe go through his hall to the boat trains and forgot none of it."
+presence = "Pilbeam, the hall porter, stood in his lodge."
+unknown_topic = '''"I couldn't say, sir," said Pilbeam.'''
+unknown_show = '''Pilbeam regarded it. "No, sir."'''
+
+[[characters.pilbeam.greeting]]
+text = '''"Good morning, sir. M. Delorme, No. 214? He is out, sir, since breakfast. If you wish to ask about the gentleman, sir, I may say what anyone may see; no more."'''
+
+[[characters.pilbeam.topics.gentleman]]
+aliases = ["the gentleman", "gentleman", "delorme", "m delorme", "no 214", "214"]
+text = '''"A quiet gentleman, sir. Since Wednesday. Goes out early, comes in late, and watches the boat train go every night at a quarter past eight, from the barrier, sir, every night, like a man meeting somebody who doesn't come. And telegrams, sir: two a day, from Paris. I couldn't say more."'''
+effects = ["clue:pilbeam"]
+
+[[characters.delorme.topics.ganimard]]
+aliases = ["ganimard", "inspector ganimard", "the prefecture", "prefecture", "the telegrams", "telegrams", "police", "the surete"]
+when = "clue:envelope|clue:pilbeam"
+text = '''Delorme looked at me a long time with his heavy eyes, and then he sighed and took a card-case out of his breast pocket, and showed me, behind the dealer's cards, another card. "Ganimard, monsieur. Inspector, of the Sûreté. I have hunted that young man for a year. He is in London; I know it as I know my own hand. He has taken your Vermeer, or he will. And when he goes home, he will go by Calais, as he always goes, by the mail at a quarter past eight; and Ganimard will be at the barrier, as he has been every night. Say nothing to your inspector. He would only put a constable beside me with a helmet."'''
+effects = ["clue:ganimard"]
+
+[characters.treadgold]
+name = "Treadgold"
+aliases = ["treadgold", "butler"]
+location = "easter_hall"
+description = "Treadgold, the Easterbrook butler: tall, grey, and impassive, a servant of the old Earl's, with a face like a closed door and eyes that had seen the statues go."
+presence = "Treadgold, the butler, stood in the hall."
+unknown_topic = '''"I could not say, sir," said Treadgold.'''
+unknown_show = '''Treadgold looked at it without expression. "No, sir."'''
+
+[[characters.treadgold.greeting]]
+text = '''"His lordship is in the library, sir, and will see you. If you wish to know about the house, sir, I have been in it forty years."'''
+
+[[characters.treadgold.topics.house]]
+aliases = ["the house", "house", "forty years", "the statues", "statues", "the pictures"]
+text = '''"The statues went in March, sir, to a dealer. The Hobbema over the library chimney-piece went in May, sir, one evening, in a cab, with his lordship. His lordship said it had gone to be cleaned. I have heard of no cleaner, sir, who works at nine o'clock at night." He did not move a muscle. "I served the late Earl forty years, sir."'''
+effects = ["clue:treadgold"]
+
+[characters.easterbrook]
+name = "Lord Easterbrook"
+aliases = ["easterbrook", "lord easterbrook", "his lordship", "young man", "young man in mourning"]
+location = "library"
+description = "Lord Easterbrook: a thin, fair, nervous young man of six-and-twenty in deep mourning, with bitten nails and a handsome, weak face, who had inherited a great name and a greater pile of debts."
+presence = "Lord Easterbrook walked up and down the carpet."
+unknown_topic = '''"I don't know anything about that," said Lord Easterbrook sharply.'''
+unknown_show = '''Lord Easterbrook glanced at it and away. "No."'''
+
+[[characters.easterbrook.greeting]]
+text = '''"Holmes's man, are you? Well? Is my Vermeer stolen or isn't it? Ask me about the Vermeer if you must; ask me about my debts, everybody else does. I have nothing to say about anything else."'''
+
+[[characters.easterbrook.topics.vermeer]]
+aliases = ["the vermeer", "vermeer", "my vermeer", "stolen"]
+text = '''"My great-great-grandfather bought it at Amsterdam for eighty guineas. It hung in the long gallery at Easterbrook for seventy years, and I sent it to Lydgate's in May, and I have not seen it since; I couldn't bear to. If it's stolen, I'm ruined. That's all I know."'''
+effects = ["clue:easter_vermeer"]
+
+[[characters.easterbrook.topics.debts]]
+aliases = ["my debts", "debts", "creditors", "money"]
+text = '''"My father left me eighty thousand pounds of debts and a house I can't heat. The creditors have a charge on the collection; every penny of the sale goes to them, through the trustees, and not a penny of it comes to me." He bit his nail. "There. Now you know why I care whether it's stolen."'''
+effects = ["clue:easter_debts"]
+
+[[characters.easterbrook.topics.hobbema]]
+aliases = ["the hobbema", "hobbema", "the overmantel", "overmantel", "pale square", "the picture over the fireplace", "cleaned"]
+text = '''He went white, and then red. "It's being cleaned. At... at Brancaleone's." Then, as I said nothing: "Oh, very well! I sold it. In May, to the American, for cash, privately, because the creditors would have had every penny if it went to the sale, and I had to live. Brancaleone is painting me a copy to hang there, so that the trustees shan't notice. It's nothing to do with the Vermeer, I swear it. Nothing."'''
+effects = ["clue:easter_hobbema"]
+
+[characters.gillam]
+name = "Mrs Gillam"
+aliases = ["gillam", "mrs gillam", "landlady", "sharp-nosed landlady"]
+location = "lodging_hall"
+description = "Mrs Gillam, landlady of No. 31: little, sharp-nosed, and clean as a new pin, with a duster in her hand and an opinion of every lodger she had ever had."
+presence = "Mrs Gillam polished her hat-stand."
+unknown_topic = '''"I'm sure I couldn't say," said Mrs Gillam.'''
+unknown_show = '''Mrs Gillam sniffed at it. "No."'''
+
+[[characters.gillam.greeting]]
+text = '''"Mr Ashby? First floor back. He's gone, as of this morning; paid up to the end of the month, and very handsome. You can go up; there's nothing in it. I can tell you about Mr Ashby, if you like, for what it's worth. And his trunk."'''
+
+[[characters.gillam.topics.ashby]]
+aliases = ["mr ashby", "ashby", "him", "lodger", "what it's worth"]
+text = '''"Six weeks he's had the room. Paid in advance, gold. A very pleasant young gentleman, very quiet, very clean; I never had a cleaner. Out all day at his office, and out half the night too, and a fire in his grate in June, which I don't hold with. Talks French in his sleep, I've heard him through the wall; and always on about Dieppe, and how pretty it is, and the cliffs, and the boats. I said to my sister, that's no Englishman, whatever his name is."'''
+effects = ["clue:gillam_ashby"]
+
+[[characters.gillam.topics.trunk]]
+aliases = ["his trunk", "trunk", "luggage", "this morning", "gone"]
+text = '''"Went at six this morning, by the carrier, before he did. To Victoria station, cloak room, to be called for, labelled for the Newhaven boat. He's off to France tonight, he says, on a holiday. I hope he enjoys it, I'm sure."'''
+effects = ["clue:gillam_trunk"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.hobbema_case]
+part = "london"
+text = "In Pettengill's suite at the Savoy: a long flat packing case stencilled for Chicago by the Campania from Liverpool on 29 June, labelled 'Hobbema. Road with mill.'"
+
+[clues.pettengill_vermeer]
+part = "london"
+text = "Mr Pettengill will buy the Vermeer this afternoon at any price; he does not care about Lupin's cards."
+
+[clues.pettengill_wynn]
+part = "london"
+text = "Mr Pettengill: Wynn let him have an hour alone with the Vermeer in the strongroom on 8 June, with a glass, for £50. 'It was the picture.'"
+
+[clues.pettengill_hobbema]
+part = "london"
+text = "Mr Pettengill bought the Easterbrook Hobbema privately from Lord Easterbrook in May for cash; it goes to Chicago on the 29th. 'If his lordship's creditors don't know, that's his lordship's business.'"
+
+[clues.pilbeam]
+part = "london"
+text = "Pilbeam, hall porter, Charing Cross Hotel: Delorme (No. 214, since Wednesday) watches the Dover and Calais boat train leave every night at 8:15 from the barrier, 'like a man meeting somebody who doesn't come'; two telegrams a day from Paris."
+
+[clues.envelope]
+part = "london"
+text = "In the Charing Cross Hotel letter rack, for No. 214: a telegram addressed 'Ganimard, care of Delorme', from the Préfecture de Police, Paris."
+
+[clues.ganimard]
+part = "london"
+text = "Delorme is Inspector Ganimard of the Sûreté, hunting Lupin for a year. He is sure Lupin is in London and will go home 'by Calais, as he always goes', by the 8:15 mail from Charing Cross, where Ganimard waits at the barrier every night."
+
+[clues.pedestals]
+part = "london"
+text = "Easterbrook House: two empty pedestals in the hall where statues stood."
+
+[clues.overmantel]
+part = "london"
+text = "In the Easterbrook library, the overmantel over the fireplace is empty: a paler square on the wall where a picture of about four feet by three hung for a century."
+
+[clues.treadgold]
+part = "london"
+text = "Treadgold, the Easterbrook butler: the statues went in March to a dealer; the Hobbema over the library chimney-piece went in May, one evening at nine, in a cab with his lordship, 'to be cleaned'."
+
+[clues.easter_vermeer]
+part = "london"
+text = "Lord Easterbrook sent the Vermeer to Lydgate's in May and has not seen it since."
+
+[clues.easter_debts]
+part = "london"
+text = "Lord Easterbrook: £80,000 of his father's debts; the creditors have a charge on the collection, and every penny of the sale goes to them through the trustees."
+
+[clues.easter_hobbema]
+part = "london"
+text = "Lord Easterbrook admits he sold the Hobbema to Pettengill privately in May, for cash, behind his creditors' backs, and Brancaleone is painting a copy to hang in its place. 'Nothing to do with the Vermeer.'"
+
+[clues.gillam_ashby]
+part = "london"
+text = "Mrs Gillam, landlady, 31 Cambridge Street, Pimlico: Ashby had the room six weeks, paid in gold; out all day and half the night; a fire in his grate in June; talks French in his sleep; always on about Dieppe. 'That's no Englishman.'"
+
+[clues.gillam_trunk]
+part = "london"
+text = "Mrs Gillam: Ashby's trunk went at six this morning by the carrier to the cloak room at Victoria, to be called for, labelled for the Newhaven boat. He said he was off to France tonight on holiday."
+
+[clues.ashby_grate]
+part = "london"
+text = "In the grate of Ashby's room: the charred ends of hard, dark-grained sticks (oak), and among the ashes a dozen little old square-headed iron tacks, rusty."
+
+[clues.pointes]
+part = "london"
+text = "On Ashby's table: a French paper packet, 'Pointes de Paris, 15 mm.', half full of round-headed wire nails, the same as those in the back of the picture in the strongroom."
+
+[clues.newhaven_bill]
+part = "london"
+text = "On Ashby's table: the LB&SCR bill for Paris by Newhaven and Dieppe, night service: Victoria 8:45 p.m., Newhaven 10:45, Dieppe 3:15 a.m., Paris 7:15 a.m. The 8:45 underlined."
+
+# ---------------------------------------------------------------- hints
+
+[[hints]]
+id = "american"
+when = "clue:lydgate_sale"
+done = ["clue:pettengill_vermeer", "clue:hobbema_case", "clue:pettengill_wynn", "clue:pettengill_hobbema"]
+texts = [ "\"The American means to buy, Watson, and Americans do not like to wait for anything.\"" ]
+[[hints.parts]]
+done = "clue:pettengill_vermeer"
+text = "CAB TO THE SAVOY, go SOUTH into the suite, TALK TO PETTENGILL, and ASK HIM ABOUT THE VERMEER."
+[[hints.parts]]
+done = "clue:hobbema_case"
+text = "In the suite, EXAMINE THE PACKING CASE."
+[[hints.parts]]
+done = "clue:pettengill_hobbema"
+text = "Ask Pettengill ABOUT THE HOBBEMA."
+[[hints.parts]]
+done = "clue:pettengill_wynn"
+text = "Ask Pettengill ABOUT MR WYNN."
+
+[[hints]]
+id = "frenchman"
+when = "clue:delorme_self"
+done = ["clue:pilbeam", "clue:envelope", "clue:ganimard"]
+texts = [ "\"The Frenchman lives at Charing Cross, Watson. Hotel porters see a great deal.\"" ]
+[[hints.parts]]
+done = "clue:pilbeam"
+text = "CAB TO CHARING CROSS, go EAST into the hotel, TALK TO PILBEAM, and ASK HIM ABOUT THE GENTLEMAN."
+[[hints.parts]]
+done = "clue:envelope"
+text = "In the hotel hall, EXAMINE THE LETTER RACK and EXAMINE THE TELEGRAM ENVELOPE."
+[[hints.parts]]
+done = "clue:ganimard"
+text = "Back in the saleroom at King Street, ASK DELORME ABOUT GANIMARD."
+
+[[hints]]
+id = "seller"
+when = "clue:lydgate_sale"
+done = ["clue:easter_vermeer", "clue:easter_debts", "clue:overmantel", "clue:treadgold", "clue:easter_hobbema"]
+texts = [ "\"The seller is in Belgrave Square, Watson, biting his nails. Great houses tell you what they have lost.\"" ]
+[[hints.parts]]
+done = "clue:treadgold"
+text = "CAB TO BELGRAVE SQUARE, go EAST into the hall, TALK TO TREADGOLD, and ASK HIM ABOUT THE HOUSE."
+[[hints.parts]]
+done = "clue:overmantel"
+text = "Go NORTH into the library and EXAMINE THE OVERMANTEL."
+[[hints.parts]]
+done = "clue:easter_vermeer"
+text = "TALK TO LORD EASTERBROOK and ASK HIM ABOUT THE VERMEER."
+[[hints.parts]]
+done = "clue:easter_debts"
+text = "Ask Lord Easterbrook ABOUT MY DEBTS."
+[[hints.parts]]
+done = "clue:easter_hobbema"
+text = "Ask Lord Easterbrook ABOUT THE HOBBEMA."
+
+[[hints]]
+id = "lodging"
+when = "clue:pedley"
+done = ["clue:gillam_ashby", "clue:gillam_trunk", "clue:ashby_grate", "clue:pointes", "clue:newhaven_bill"]
+texts = [ "\"Ashby stopped twenty minutes in Pimlico with the picture, Watson. Go and see where.\"" ]
+[[hints.parts]]
+done = "clue:gillam_ashby"
+text = "CAB TO PIMLICO, go WEST into No. 31, TALK TO MRS GILLAM, and ASK HER ABOUT MR ASHBY."
+[[hints.parts]]
+done = "clue:gillam_trunk"
+text = "Ask Mrs Gillam ABOUT HIS TRUNK."
+[[hints.parts]]
+done = "clue:ashby_grate"
+text = "Go UP to his room and EXAMINE THE GRATE."
+[[hints.parts]]
+done = "clue:pointes"
+text = "EXAMINE THE DEAL TABLE, TAKE THE PAPER PACKET, and EXAMINE it."
+[[hints.parts]]
+done = "clue:newhaven_bill"
+text = "From the table, TAKE THE PRINTED BILL and EXAMINE it."
