@@ -143,6 +143,7 @@ I came to them across the flats, in blue-grey mud to the ankles: three or four t
 """
 [rooms.merriott_hut.exits]
 south = { to = "river_path", aliases = ["path", "river path"] }
+in = { blocked = "Merriott sat square in the doorway and did not shift for me; but the door stood open, and from where I stood I could see into the hut well enough.", aliases = ["hut", "end hut", "door", "doorway", "inside"] }
 
 # ---------------------------------------------------------------- items: the lane
 
@@ -376,14 +377,14 @@ description = "A bar of scrubbed oak, a high-backed settle by the fire, and a wi
 
 [items.punt]
 name = "gunning punt"
-aliases = ["punt", "gun", "great gun", "punt gun", "nets", "shingle", "huts"]
+aliases = ["punt", "gun", "great gun", "punt gun", "nets", "shingle", "spit of shingle"]
 location = "merriott_hut"
 scenery = true
 description = "A long, flat, grey-painted gunning punt, and in its bows, lashed on a breeching rope, a gun like a small cannon, eight feet in the barrel, that fires a pound of shot at a skein of geese. A gun like that eats powder."
 
 [items.end_hut]
 name = "end hut"
-aliases = ["hut", "open door", "the door", "inside"]
+aliases = ["hut", "huts", "tarred huts", "wildfowlers' huts", "wildfowlers huts", "door", "open door", "the door", "inside", "merriott's hut"]
 location = "merriott_hut"
 scenery = true
 description = "Inside the open door of the end hut: nets, a lantern, a pair of mud-pattens, a gun-case, and, half under a sack, a little powder keg."
