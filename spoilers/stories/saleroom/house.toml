@@ -4,6 +4,7 @@
 
 [verbs]
 compare = ["compare"]
+test = ["test", "try", "probe"]
 
 # ---------------------------------------------------------------- rooms: Baker Street
 
@@ -546,7 +547,7 @@ clue = "tins"
 
 [[actions]]
 id = "needle_test"
-verb = ["use", "examine"]
+verb = ["use", "examine", "test"]
 target = "needle"
 with = "picture"
 text = "I chose a dark corner of the background, where it could do no harm, and touched the point of the needle very gently to one of the fine cracks in the paint. In an old picture the paint is as hard as enamel; the point skates on it. This was not hard. The point went into the varnish over the crack as into a cake of soap, and when I drew it out there was a tiny bead of something soft on it, smelling of spirit and linseed."
@@ -554,11 +555,33 @@ effects = ["clue:needle_test"]
 
 [[actions]]
 id = "compare_notes"
-verb = ["compare", "use"]
+verb = ["compare", "use", "test"]
 target = "wynn_notes"
 with = "picture"
 text = "I held Mr Wynn's notes up beside the picture and went over it, point by point. The new varnish: yes. The retouch in the carpet: yes, or something very like it. The signature on the map: yes, faint. And the window-sill, lower left, an inch from the edge, where on the 4th of June there had been a pin-hole with a forked crack running from it like a Y: nothing. The paint there was as smooth as cream."
 effects = ["clue:sill"]
+
+[[actions]]
+id = "test_with_needle"
+verb = ["test", "examine", "use"]
+target = "picture"
+with = "needle"
+text = "I chose a dark corner of the background, where it could do no harm, and touched the point of the needle very gently to one of the fine cracks in the paint. In an old picture the paint is as hard as enamel; the point skates on it. This was not hard. The point went into the varnish over the crack as into a cake of soap, and when I drew it out there was a tiny bead of something soft on it, smelling of spirit and linseed."
+effects = ["clue:needle_test"]
+
+[[actions]]
+id = "test_with_notes"
+verb = ["test", "compare"]
+target = "picture"
+with = "wynn_notes"
+text = "I held Mr Wynn's notes up beside the picture and went over it, point by point. The new varnish: yes. The retouch in the carpet: yes, or something very like it. The signature on the map: yes, faint. And the window-sill, lower left, an inch from the edge, where on the 4th of June there had been a pin-hole with a forked crack running from it like a Y: nothing. The paint there was as smooth as cream."
+effects = ["clue:sill"]
+
+[[actions]]
+id = "test_picture_bare"
+verb = ["test"]
+target = "picture"
+text = "With what? Old paint is as hard as enamel, and a sharp point skates on it; a packing needle would tell. Or I might hold the picture against somebody's record of it, made before this week."
 
 [[actions]]
 id = "compare_notes_rev"
@@ -592,13 +615,26 @@ when = "at:strongroom"
 text = '''"There it stands, Watson, behind a foot of iron and a constable, untouched; and his card was found this morning on the empty easel upstairs. Either it has not been stolen, or it has. Look at the picture, front and back, and at the frame; and at the card, upstairs. And when you have satisfied yourself whether it is the picture, ask me about the picture."'''
 
 [[characters.holmes.topics.picture]]
-aliases = ["the picture", "picture", "the vermeer", "vermeer", "is it the picture", "forgery"]
-when = ["clue:picture_back", "clue:needle_test|clue:sill"]
+aliases = ["the picture", "picture", "the vermeer", "vermeer", "is it the picture", "forgery", "a forgery", "fake", "the nails", "nails", "the sill", "sill", "pin-hole", "pin hole", "pin prick", "the flaw"]
+when = ["clue:picture_back", "clue:needle_test|clue:sill|clue:wynn_notes|clue:vermeer_plate|clue:branc_photo"]
 text = '''"Precisely, Watson. It is a forgery, and a very fine one, painted by a master of his trade from a good likeness. The paint under the varnish is not twenty years old, let alone two hundred. So the question is not how a man got through a foot of iron and a constable last night. Nobody did. The question is when, since the 4th of June, the true picture went out of this house and this one came in; and where it has been since. Lupin's card was not a confession, Watson. It was an invitation. I have told Lydgate to withdraw lot 87 from the sale; we shall have all the afternoon and evening to answer it."'''
 effects = ["clue:holmes_forgery"]
 
 [[characters.holmes.topics.picture]]
-text = '''"Look at it first, Watson, front and back, and test it if you can. Then ask me."'''
+text = '''"Look at it first, Watson, front and back; then tell me what you make of it. If you want a second opinion, find somebody who looked at it hard before this week, or try the paint with a point: old paint is as hard as glass."'''
+
+[[characters.holmes.tells.forgery]]
+aliases = ["forgery", "a forgery", "it is a forgery", "it's a forgery", "fake", "a fake", "it's a fake", "it is a fake", "a copy", "taken", "swapped", "stolen"]
+keywords = ["forgery"]
+when = ["clue:picture_back", "clue:needle_test|clue:sill|clue:wynn_notes|clue:vermeer_plate|clue:branc_photo"]
+text = '''"Precisely, Watson. It is a forgery, and a very fine one, painted by a master of his trade from a good likeness. The paint under the varnish is not twenty years old, let alone two hundred. So the question is not how a man got through a foot of iron and a constable last night. Nobody did. The question is when, since the 4th of June, the true picture went out of this house and this one came in; and where it has been since. Lupin's card was not a confession, Watson. It was an invitation. I have told Lydgate to withdraw lot 87 from the sale; we shall have all the afternoon and evening to answer it."'''
+effects = ["clue:holmes_forgery"]
+
+[[characters.holmes.tells.fake]]
+keywords = ["fake"]
+when = ["clue:picture_back", "clue:needle_test|clue:sill|clue:wynn_notes|clue:vermeer_plate|clue:branc_photo"]
+text = '''"Precisely, Watson. It is a forgery, and a very fine one, painted by a master of his trade from a good likeness. The paint under the varnish is not twenty years old, let alone two hundred. So the question is not how a man got through a foot of iron and a constable last night. Nobody did. The question is when, since the 4th of June, the true picture went out of this house and this one came in; and where it has been since. Lupin's card was not a confession, Watson. It was an invitation. I have told Lydgate to withdraw lot 87 from the sale; we shall have all the afternoon and evening to answer it."'''
+effects = ["clue:holmes_forgery"]
 
 [[characters.holmes.topics.coins]]
 aliases = ["shillings", "shilling", "coins", "hint", "hints", "help", "advice"]
