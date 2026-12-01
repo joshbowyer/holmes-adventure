@@ -299,7 +299,7 @@ text = "CAB TO THE TELEGRAPH OFFICE, go IN, and WIRE PARIS (or WIRE THE PREFECTU
 id = "reply"
 when = ["flag:wired", "eq:wire:0"]
 done = "clue:wire_reply"
-texts = [ "\"The reply will be waiting with Noakes at King Street, Watson.\"" ]
+texts = [ "\"The reply will be waiting with the porter at King Street, Watson.\"" ]
 [[hints.parts]]
 done = "clue:wire_reply"
 text = "At King Street, go IN; TAKE THE WIRE from the porter's desk and EXAMINE it."
