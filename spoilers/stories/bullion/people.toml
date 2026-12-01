@@ -40,7 +40,7 @@ unknown_topic = '''"Can't say, Doctor," said Mowbray.'''
 unknown_show = '''Mowbray looked at it. "I'll note it."'''
 
 [[characters.mowbray.greeting]]
-text = '''"Dr Watson. I've held your carriage, the guard and the messenger, and wired up the line. Ask me about the case if you like. And I'll say this: I'll not have any gentleman's luggage turned out on this platform without I've good reason to think it holds the gold, or what took it."'''
+text = '''"Dr Watson. I've held your carriage, the guard and the messenger, and wired up the line. Ask me about the case if you like."'''
 
 [[characters.mowbray.topics.case]]
 aliases = ["the case", "case", "passengers", "held"]

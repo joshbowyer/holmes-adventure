@@ -467,11 +467,11 @@ unknown_topic = '''"That's not a thing I'd know, sir," said Mrs Burrows.'''
 unknown_show = '''Mrs Burrows glanced at it. "Nothing to do with me, sir."'''
 
 [[characters.burrows.greeting]]
-text = '''"Good morning, sir. If it's a clerk you want, I have several. If it's particulars of one of my clerks you want, I don't give them to strangers who walk in off the street, sir, not for the asking. If you've a letter with my name on it, about one of mine, show it me, and we'll see."'''
+text = '''"Good morning, sir. If it's a clerk you want, I have several. If it's particulars of one of my clerks you want, I don't give them to strangers who walk in off the street, sir, not for the asking."'''
 
 [[characters.burrows.topics.clerks]]
 aliases = ["particulars", "my clerks", "clerks", "ashby", "valentine ashby", "mr ashby", "one of mine"]
-text = '''"I don't discuss my clerks with strangers, sir. Show me something with my name on it, and I'll tell you if it's mine."'''
+text = '''"I don't discuss my clerks with strangers, sir."'''
 
 [[characters.burrows.shows.eng_letter]]
 text = '''Mrs Burrows read the letter through and nodded. "Mine, sir, and I'd write it again." She pulled open a drawer of her cabinet and laid a card on the counter. "Valentine Ashby: five-and-twenty, slim, dark, quick at figures, and a very fair hand with a camera, which is why I sent him to Lydgate's; he learned it in Paris. On my books since Easter, sir, and no complaint yet. If you think there's anything wrong with my Mr Ashby, sir, you're mistaken, and you may tell Mr Lydgate I said so."'''

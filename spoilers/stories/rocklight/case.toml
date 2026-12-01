@@ -420,7 +420,7 @@ id = "magazine"
 when = ["clue:body", "clue:lantern_blood", "clue:leather_pink"]
 done = "open:magazine_door"
 texts = [
-  "\"You can show Daubeny that this was no drunken fall, Watson, and he asked for a reason to open his magazine.\"",
+  "\"You can show Daubeny that this was no drunken fall, Watson, and the magazine is his to open.\"",
   "\"On the rock top, ASK DAUBENY ABOUT THE MAGAZINE (or SHOW him the rammer).\"",
 ]
 

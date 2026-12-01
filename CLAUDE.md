@@ -223,7 +223,12 @@ must never learn it outside the game.
   machine"), and no record that only matters later should be offered or visible before
   it is earned. The player meets the person, then later finds something and works out
   for themself whom to take it to. The pointer lives in the find (a maker's stamp, a
-  police note that asks "any person" to answer), never in the witness.
+  police note that asks "any person" to answer), never in the witness. The police too:
+  an inspector's greeting does not announce what he won't search, and his refusal is
+  general ("not on a fancy"), never a list of grounds. Every case was swept for this
+  on 2026-12-01 (greetings, refusals, blocked exits, item text and hints). Where a gate
+  had opened only by ASKing about the thing announced, it now opens by telling the
+  police what was worked out (the Chess Column's locker: ASK GREGSON ABOUT THE GAS).
 - **Never only two real suspects** (user, 2026-11-28, on the Margaret Ainsley): with two
   plausible culprits one piece of evidence settles it, which is too binary. Every case
   needs at least four or five people with a believable motive, opportunity and a hole in

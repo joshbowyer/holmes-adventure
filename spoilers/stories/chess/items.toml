@@ -303,7 +303,7 @@ openable = true
 open_text = "Mouncey unlocked Pardew's locker for me with the Inspector's card in his hand."
 description = "A tall cupboard of members' lockers, each with its own lock and a card with the member's name. One said L. PARDEW."
 details = [
-  { when = "!open:lockers", text = "Mouncey had the keys on his chain, and he would no more open a dead member's locker without the police than he would open his own heart." },
+  { when = "!open:lockers", text = "Mouncey had the keys on his chain, and an eye on me." },
   { when = ["open:lockers", "loc:chess_set:lockers"], text = "Inside Pardew's locker was a box chess set." },
 ]
 

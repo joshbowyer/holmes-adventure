@@ -157,7 +157,7 @@ id = "padlock"
 verb = ["open", "force", "use"]
 target = "coal_box"
 when = "!flag:search_ok"
-text = "The padlock held, and I did not try it further. It was the owners' property, and the case was Lestrade's; if any lock on this quay was to be forced, Lestrade must order it, and I should have to give him better grounds than a guess."
+text = "The padlock held, and I did not try it further. It was the owners' property, and not mine to force."
 
 [[actions]]
 id = "lift_body"

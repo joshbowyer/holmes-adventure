@@ -64,7 +64,7 @@ unknown_topic = '''"Can't help you there, Doctor," said Lestrade.'''
 unknown_show = '''Lestrade looked at it. "Well? What of it?"'''
 
 [[characters.lestrade.greeting]]
-text = '''"Dr Watson. Come to see Mr Holmes make a mystery out of a street robbery? Ask me about the case, then, and the surgeon. And you'll see I've the four trial cabs roped off in the coach-house, for form's sake; nobody touches them till I say so, and I'll not say so on a fancy."'''
+text = '''"Dr Watson. Come to see Mr Holmes make a mystery out of a street robbery? Ask me about the case, then, and the surgeon. The four trial cabs are roped off in the coach-house, for form's sake."'''
 
 [[characters.lestrade.topics.case]]
 aliases = ["the case", "case", "robbery", "street robbery"]
@@ -87,7 +87,7 @@ when = "open:cab9"
 text = '''"No. 9 is open to you, Doctor. Go and look."'''
 
 [[characters.lestrade.topics.cabs]]
-text = '''"Turn out the cabs? Which one, and why? Show me one of them was at Hanover Gate last night, and how you know, and I'll have it opened up for you."'''
+text = '''"Turn out the cabs? Which one, and why? Not on a fancy, Doctor."'''
 
 [[characters.lestrade.shows.waybill9]]
 when = ["clue:ruts", "clue:tyre", "clue:register_book", "!open:cab9"]
@@ -351,7 +351,7 @@ text = '''"Lofty. Potman." He leaned on his barrel. "If it's last night, I never
 
 [[characters.lofty.topics.night]]
 aliases = ["last night", "night", "back door", "tapsell", "walt"]
-text = '''"Walt Tapsell? In his corner, I s'pose. His corner's by the back door, there; but I'm out here with the barrels, and I never see nothing." He did not look at me. "Walt's a regular. I don't carry tales on regulars, not to the police. Not unless you could show me he done that poor gentleman a harm; Mr Brayne was always civil to me."'''
+text = '''"Walt Tapsell? In his corner, I s'pose. His corner's by the back door, there; but I'm out here with the barrels, and I never see nothing." He did not look at me. "Walt's a regular. I don't carry tales on regulars, not to the police."'''
 effects = ["clue:lofty_story"]
 
 [[characters.lofty.shows.cufflink]]

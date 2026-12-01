@@ -693,7 +693,7 @@ text = "Mr Kitteridge stood at his desk, by the letter-copying press."
 
 [[characters.kitteridge.greeting]]
 when = "at:secretary_room"
-text = '''Mr Kitteridge rose from his desk, and bowed, and stood between me and his letter-copying press, without seeming to. "Dr Watson. Is there news? I must go to the meeting at half past seven; Mr Haverell likes me on the platform. If there is anything I can do for Mr Holmes, sir, anything at all... only the Committee's correspondence I cannot show anyone. You'll understand."'''
+text = '''Mr Kitteridge rose from his desk, and bowed, and stood between me and his letter-copying press, without seeming to. "Dr Watson. Is there news? I must go to the meeting at half past seven; Mr Haverell likes me on the platform. If there is anything I can do for Mr Holmes, sir, anything at all."'''
 
 [[characters.kitteridge.topics.correspondence]]
 aliases = ["the committee's correspondence", "correspondence", "the letters", "letters", "the press", "letter book", "copying book"]

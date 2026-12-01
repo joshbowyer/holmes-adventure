@@ -138,7 +138,7 @@ id = "locker_shut"
 verb = ["open", "force", "use"]
 target = "fosse_locker"
 when = "!open:fosse_locker"
-text = "It was padlocked, and the old man had the key and was watching me. If anybody's locker was to be broken open in this building it was for Patterson to order it."
+text = "It was padlocked, and the old man had the key and was watching me."
 
 [verbs]
 force = ["force", "prise", "break"]
@@ -271,7 +271,7 @@ id = "locker"
 when = ["clue:surgeon", "clue:blood_bulwark", "clue:sand_marks"]
 done = "open:fosse_locker"
 texts = [
-  "\"You can show Patterson that nobody on the platform did this, Watson. He said he would open every locker in the building if you could.\"",
+  "\"You can show Patterson that nobody on the platform did this, Watson. The lockers are his to open.\"",
   "\"Carry the marlinspike to the platform and SHOW THE MARLINSPIKE TO PATTERSON (or ASK HIM ABOUT THE LOCKERS).\"",
 ]
 

@@ -306,7 +306,7 @@ id = "search"
 when = ["clue:door6", "clue:footboard_marks", "clue:dibden_story", "clue:harland_story", "clue:celia_admits"]
 done = "open:sample_case"
 texts = [
-  "\"You know now who was in every compartment but one through that tunnel, Watson, and which compartment the walk to the van began from. Mowbray asked you for exactly that.\"",
+  "\"You know now who was in every compartment but one through that tunnel, Watson, and which compartment the walk to the van began from. Put it to Mowbray.\"",
   "\"At the rear of the train, SHOW THE CIGAR BAND TO MOWBRAY (or ASK HIM ABOUT THE LUGGAGE).\"",
 ]
 

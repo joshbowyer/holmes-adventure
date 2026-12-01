@@ -67,7 +67,7 @@ when = "flag:search_ok"
 text = '''"I've broken every lock on the quay for you, Doctor. What more do you want?"'''
 
 [[characters.lestrade.topics.padlock]]
-text = '''"Break open the owners' property? On what grounds, Doctor? I have my man. Show me that anybody came aboard that ship last night other than past the watchman, and show me who could have got into the yard after ten to do it, and I'll have every lock on this quay off. Not before."'''
+text = '''"Break open the owners' property? On what grounds, Doctor? I have my man. I'll want more than a guess before I break a lock on this quay."'''
 
 # ================================================================ Laverty
 

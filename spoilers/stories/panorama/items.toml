@@ -198,7 +198,7 @@ openable = true
 open_text = "The constable broke the padlock on Patterson's order, and the door swung open."
 description = "The gasman's tin locker, with his name painted on it."
 details = [
-  { when = "!open:fosse_locker", text = "It was padlocked, and the old man had the key. Patterson would have to order it opened; I could not." },
+  { when = "!open:fosse_locker", text = "It was padlocked, and the old man had the key." },
   { when = "open:fosse_locker", text = "Its padlock hung broken." },
 ]
 

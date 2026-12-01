@@ -72,7 +72,7 @@ details = [
 ]
 [rooms.gilchrist_room.exits]
 down = { to = "landing", aliases = ["landing", "stairs", "out"] }
-west = { to = "gilchrist_bedroom", aliases = ["bedroom", "door", "gilchrist's bedroom"], when = "flag:search_ok", blocked = "The bedroom door was locked, and Mr Gilchrist had the key in his pocket. Nobody would be turning over his rooms on my word: that was for Gregson, and Gregson would want grounds." }
+west = { to = "gilchrist_bedroom", aliases = ["bedroom", "door", "gilchrist's bedroom"], when = "flag:search_ok", blocked = "The bedroom door was locked, and Mr Gilchrist had the key in his pocket. Nobody would be turning over his rooms on my word." }
 
 [rooms.gilchrist_bedroom]
 name = "Mr Gilchrist's Bedroom"

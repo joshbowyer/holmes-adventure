@@ -40,7 +40,7 @@ unknown_topic = '''"Couldn't tell you, Doctor," said Gregson.'''
 unknown_show = '''Gregson looked at it. "I'll make a note of it."'''
 
 [[characters.gregson.greeting]]
-text = '''"Dr Watson. It's an accident, and Mr Holmes knows it, and he'll find a murder in it to spite me. Ask me what you like: the case, the doctor, the house and its doors, the visitors he had on Saturday night. But I'll not have Pardew's locker at Simpson's opened on an accident, nor anybody's rooms turned over on a fancy. Grounds, Doctor. Give me grounds."'''
+text = '''"Dr Watson. It's an accident, and Mr Holmes knows it, and he'll find a murder in it to spite me. Ask me what you like: the case, the doctor, the house and its doors, the visitors he had on Saturday night."'''
 
 [[characters.gregson.topics.case]]
 aliases = ["the case", "case", "accident", "pardew", "mr pardew"]
@@ -73,7 +73,20 @@ when = "open:lockers"
 text = '''"Mouncey has my card. The locker's yours, Doctor."'''
 
 [[characters.gregson.topics.locker]]
-text = '''"His locker at the Divan? It's his own property and his own business, and he died of an accident. Show me it wasn't, and I'll have it open."'''
+text = '''"His locker at the Divan? It's his own property and his own business, and he died of an accident."'''
+
+[[characters.gregson.topics.gas]]
+aliases = ["the gas", "gas", "the meter", "meter", "the tap", "tap", "gas tap", "the kitchen gas", "kitchen gas", "murder", "how he died", "gas goes out", "the pressure"]
+when = ["clue:kitchen_gas", "clue:meter", "clue:gas_tap", "!open:lockers"]
+text = '''I told him: the tap open because the gas had been burning; the kitchen gas gone out at twenty to twelve and coming back a quarter of an hour later; the meter in the cellar, with its cock that puts out every light in the house at a turn and fills every open tap at the next. Gregson's self-satisfaction went out of his face by degrees, like the gas. "Somebody in this house turned it off and on again," he said slowly. "And left him to it. That's murder, Doctor." He wrote on a card and gave it to a constable. "That goes to Mouncey at the Divan, the attendant there, by cab, now. By the time you get there, Doctor, the locker will be open."'''
+effects = ["set:locker_ok", "open:lockers", "clue:murder"]
+
+[[characters.gregson.topics.gas]]
+when = "open:lockers"
+text = '''"Murder, Doctor; I've said so, and I'll say it to the coroner. Mouncey has my card for the locker."'''
+
+[[characters.gregson.topics.gas]]
+text = '''"Gas goes out, Doctor. Pressure drops, a draught; it happens every winter in London. He was asleep."'''
 
 [[characters.gregson.topics.search]]
 aliases = ["search", "rooms", "anybody's rooms", "gilchrist's rooms", "gilchrist's bedroom", "turned over", "warrant", "a fancy", "gilchrist", "mr gilchrist", "his rooms", "his bedroom", "bedroom", "stakes", "the stakes", "studies", "the studies", "the study"]
@@ -86,7 +99,7 @@ when = "flag:search_ok"
 text = '''"His bedroom's open. My sergeant's there."'''
 
 [[characters.gregson.topics.search]]
-text = '''"Search a gentleman's rooms? Whose, and why? I want a motive I can say out loud, and a reason to think it was somebody inside this house. Not a feeling, Doctor."'''
+text = '''"Search a gentleman's rooms? Whose, and why? Not on a feeling, Doctor."'''
 
 [[characters.gregson.shows.proof]]
 when = ["clue:murder", "clue:stakeholder", "clue:c1_read|clue:c2_read", "clue:pc_tread", "!flag:search_ok"]
@@ -98,7 +111,7 @@ when = "flag:search_ok"
 text = '''"I've seen it, Doctor, and his bedroom's open. Go on up."'''
 
 [[characters.gregson.shows.proof]]
-text = '''"It says what you say it says, Doctor, I'll grant you that. But before I turn over a gentleman's rooms I want three things: that it was murder; a motive I can say out loud, and whose it is; and a reason to think it was somebody already inside this house. Not a feeling."'''
+text = '''"It says what you say it says, Doctor, I'll grant you that. But it's not enough to turn over a gentleman's rooms on."'''
 
 [[characters.gregson.shows.card_c]]
 when = ["clue:murder", "clue:stakeholder", "clue:c1_read|clue:c2_read", "clue:pc_tread", "!flag:search_ok"]
@@ -110,7 +123,7 @@ when = "flag:search_ok"
 text = '''"I've seen it, Doctor, and his bedroom's open. Go on up."'''
 
 [[characters.gregson.shows.card_c]]
-text = '''"It says what you say it says, Doctor, I'll grant you that. But before I turn over a gentleman's rooms I want three things: that it was murder; a motive I can say out loud, and whose it is; and a reason to think it was somebody already inside this house. Not a feeling."'''
+text = '''"It says what you say it says, Doctor, I'll grant you that. But it's not enough to turn over a gentleman's rooms on."'''
 
 # ================================================================ Mrs Prothero
 
@@ -238,7 +251,7 @@ when = "open:lockers"
 text = '''"Mr Pardew's friend, sir? Mouncey, sir, at your service. The Inspector's sent his card round; Mr Pardew's locker's open for you, there. You'll want Saturday too, I dare say, when he was last in; or the match, which is put off."'''
 
 [[characters.mouncey.greeting]]
-text = '''"Mr Pardew's friend, sir? Mouncey, sir, at your service. Ah. Thirty years he come here. You'll want Saturday, I dare say, when he was last in; or the match, which is put off; or his locker, which I'll not open without the police, sir, begging your pardon."'''
+text = '''"Mr Pardew's friend, sir? Mouncey, sir, at your service. Ah. Thirty years he come here. You'll want Saturday, I dare say, when he was last in; or the match, which is put off."'''
 
 [[characters.mouncey.topics.saturday]]
 aliases = ["saturday", "last in", "when he was last in", "saturday afternoon", "row", "quarrel"]
@@ -265,7 +278,7 @@ when = "open:lockers"
 text = '''"The Inspector's sent his card, sir. It's open for you."'''
 
 [[characters.mouncey.topics.locker]]
-text = '''"Not without the police, sir. A dead gentleman's locker. More than my place is worth."'''
+text = '''"A dead gentleman's locker, sir? More than my place is worth."'''
 
 # ================================================================ Reisz
 

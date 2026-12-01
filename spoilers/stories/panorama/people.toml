@@ -40,7 +40,7 @@ unknown_topic = '''"I have nothing on that, Doctor," said Patterson.'''
 unknown_show = '''Patterson looked at it, and wrote something down. "Noted."'''
 
 [[characters.patterson.greeting]]
-text = '''"Dr Watson. I have the case, and the body as the surgeon gave it me, and the guests and where they stood. I'll tell you all of it. I've a fancy for the lecturer; you'll see why. I'll not go breaking open anybody's lockers or boxes, though, till I've something better than a fancy."'''
+text = '''"Dr Watson. I have the case, and the body as the surgeon gave it me, and the guests and where they stood. I'll tell you all of it. I've a fancy for the lecturer; you'll see why."'''
 
 [[characters.patterson.topics.case]]
 aliases = ["the case", "case", "the night", "last night", "saturday"]
@@ -68,7 +68,7 @@ when = "open:fosse_locker"
 text = '''"The gasman's locker is open, Doctor."'''
 
 [[characters.patterson.topics.locker]]
-text = '''"Break open the staff's lockers? On what? The man died on the platform, among people who wanted him dead. Show me he was killed by somebody who wasn't on it, and I'll open every locker in the building."'''
+text = '''"Break open the staff's lockers? On what? The man died on the platform, among people who wanted him dead. Not on a fancy, Doctor."'''
 
 [[characters.patterson.shows.spike]]
 when = ["clue:surgeon", "clue:blood_bulwark", "clue:sand_marks", "!open:fosse_locker"]

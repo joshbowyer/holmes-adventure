@@ -40,7 +40,7 @@ unknown_topic = '''"Can't say, Doctor," said Daubeny.'''
 unknown_show = '''Daubeny looked at it. "Noted."'''
 
 [[characters.daubeny.greeting]]
-text = '''"Doctor. A bad business, and a plain one, to my mind. Ask me how they found him, if you like, or what we saw of the light from the station on Sunday night. And I'll tell you now: that magazine stays locked, and those casks go back to the depot sealed, unless somebody gives me a reason. I'm the Crown on this rock till the police come."'''
+text = '''"Doctor. A bad business, and a plain one, to my mind. Ask me how they found him, if you like, or what we saw of the light from the station on Sunday night. I'm the Crown on this rock till the police come."'''
 
 [[characters.daubeny.topics.found]]
 aliases = ["how they found him", "found him", "found", "the body", "the case", "case", "griffiths"]
@@ -63,7 +63,7 @@ when = "open:magazine_door"
 text = '''"It's open, Doctor. I've the keys."'''
 
 [[characters.daubeny.topics.magazine]]
-text = '''"The fog-signal magazine? Gun-cotton, Doctor; Trinity House property. It's opened on two keys and a reason. Show me that this was more than a drunken keeper and a high rail, and I'll open it."'''
+text = '''"The fog-signal magazine? Gun-cotton, Doctor; Trinity House property. It's opened on two keys, and not on a whim."'''
 
 [[characters.daubeny.topics.casks]]
 aliases = ["those casks", "casks", "cask", "the casks", "returns", "empties", "heavy cask"]
@@ -76,7 +76,7 @@ when = "open:heavy_cask"
 text = '''"Pugh's broached it on my order, Doctor."'''
 
 [[characters.daubeny.topics.casks]]
-text = '''"Returns for the depot, sealed. I'll not have Trinity House casks broached on a whim, Doctor. Give me a reason."'''
+text = '''"Returns for the depot, sealed. I'll not have Trinity House casks broached on a whim, Doctor."'''
 
 [[characters.daubeny.shows.rammer]]
 when = ["clue:body", "!open:magazine_door"]
@@ -92,7 +92,7 @@ text = '''He read Griffiths's note twice. "Thirty-eight, and to be reported at t
 effects = ["open:heavy_cask", "clue:cask_order"]
 
 [[characters.daubeny.shows.store_book]]
-text = '''Daubeny glanced at it. "The magazine book. Count the racks, Doctor, if you want it to mean anything."'''
+text = '''Daubeny glanced at it. "The magazine book. What of it, Doctor?"'''
 
 # ================================================================ Pugh
 

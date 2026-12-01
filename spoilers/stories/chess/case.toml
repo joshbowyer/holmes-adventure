@@ -183,7 +183,7 @@ id = "locker_shut"
 verb = ["open", "force", "use"]
 target = "lockers"
 when = "!open:lockers"
-text = "Mouncey watched me like a terrier. Nobody was opening a dead member's locker in his Divan without the police, and Gregson had told me what he wanted first: grounds."
+text = "Mouncey watched me like a terrier. Nobody was opening a dead member's locker in his Divan on my word."
 
 # ================================================================ hints
 
@@ -306,8 +306,8 @@ id = "murder"
 when = ["clue:kitchen_gas", "clue:meter", "clue:gas_tap"]
 done = "open:lockers"
 texts = [
-  "\"You can show Gregson how a man dies of gas in a shut room without anyone touching his tap, Watson. He asked you for grounds.\"",
-  "\"In the hall, ASK GREGSON ABOUT THE LOCKER.\"",
+  "\"You can show Gregson how a man dies of gas in a shut room without anyone touching his tap, Watson. Tell him so.\"",
+  "\"In the hall, ASK GREGSON ABOUT THE GAS.\"",
 ]
 
 [[hints]]
@@ -501,7 +501,7 @@ id = "search"
 when = ["clue:murder", "clue:c1_read|clue:c2_read", "clue:stakeholder", "clue:pc_tread"]
 done = "flag:search_ok"
 texts = [
-  "\"You have a motive you can say out loud, Watson, and a step on the back stairs. Gregson asked for both. Show him what you read.\"",
+  "\"You have a motive you can say out loud, Watson, and a step on the back stairs. Show Gregson what you read.\"",
   "\"Take the proof of No. 406 (or the card from the black king) to the hall and SHOW PROOF TO GREGSON.\"",
 ]
 
@@ -832,7 +832,7 @@ walkthrough = [
   "examine dresser", "take sixpence", "examine parlour",
   "n", "examine meter", "examine coal", "take sixpence", "s",
   "s", "examine dustbin", "take armlet", "examine armlet", "examine kitchen door", "n",
-  "show armlet to hetty", "up", "ask gregson about the locker",
+  "show armlet to hetty", "up", "ask gregson about the gas",
   "s", "show armlet to constable",
   "s", "s", "talk to attendant", "ask attendant about saturday", "ask attendant about the card",
   "ask attendant about the match", "ask attendant about his locker", "examine files",

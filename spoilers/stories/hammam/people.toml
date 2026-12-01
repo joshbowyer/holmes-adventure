@@ -40,7 +40,7 @@ unknown_topic = '''"I've nothing on that, Doctor," said Lanner.'''
 unknown_show = '''Lanner looked at it and grunted. "Noted."'''
 
 [[characters.lanner.greeting]]
-text = '''"Dr Watson. Glad to see you, sir, and Mr Holmes. I'll give you the case as I have it, and the body as the surgeon gives it, and the gentlemen; I've kept every one of them in his sheet. And I've told the laundress she's not to wash so much as a handkerchief till I say, though I'm hanged if I know yet what I'm keeping it for."'''
+text = '''"Dr Watson. Glad to see you, sir, and Mr Holmes. I'll give you the case as I have it, and the body as the surgeon gives it, and the gentlemen; I've kept every one of them in his sheet."'''
 
 [[characters.lanner.topics.case]]
 aliases = ["the case", "case", "last night", "the night", "what happened"]
@@ -68,7 +68,7 @@ when = "open:hamper"
 text = '''"The hamper's open, Doctor. Mrs Haig won't like it."'''
 
 [[characters.lanner.topics.laundry]]
-text = '''"Turn over every soiled towel in a bath of this size, on a fancy? He fell, Doctor, as far as I can prove. Give me more than a fancy, and I'll have the hamper out on the floor."'''
+text = '''"Turn over every soiled towel in a bath of this size, on a fancy? He fell, Doctor, as far as I can prove."'''
 
 [[characters.lanner.shows.patten]]
 when = ["clue:surgeon", "clue:slab", "!open:hamper"]
@@ -212,7 +212,7 @@ text = '''"Toby Mullock. You'll have heard I threatened the old man; well, I did
 
 [[characters.mullock.topics.night]]
 aliases = ["last night", "night", "the night", "the hot room", "hot room"]
-text = '''"I was in the hot room from half past twelve, sweating the drink out of me, with my eyes shut. Then the Greek give me a shampoo. I saw nothing and I heard nothing." He looked at me sideways out of his little eyes. "I've been in front of the beaks before, Doctor. I've not been in them hot rooms with anybody but the old man and the ghosts, far as the police are concerned. You show me who else was in there with me, and maybe I'll remember something."'''
+text = '''"I was in the hot room from half past twelve, sweating the drink out of me, with my eyes shut. Then the Greek give me a shampoo. I saw nothing and I heard nothing." He looked at me sideways out of his little eyes. "I've been in front of the beaks before, Doctor. I know better than to see things."'''
 effects = ["clue:mullock_story"]
 
 [[characters.mullock.topics.hugo]]
@@ -373,12 +373,12 @@ unknown_topic = '''"Not my business, sir," said Mrs Haig.'''
 unknown_show = '''Mrs Haig looked at it. "No."'''
 
 [[characters.mrs_haig.greeting]]
-text = '''"Bessie Haig, sir. Laundry. If it's the hamper you're after, it's the Inspector says, not me."'''
+text = '''"Bessie Haig, sir. Laundry. Every towel in the house comes down to me."'''
 
 [[characters.mrs_haig.topics.hamper]]
 aliases = ["the hamper", "hamper", "linen", "towels", "the chute", "chute"]
 when = "!open:hamper"
-text = '''"All the night's towels come down that chute into that hamper, sir, and I wash 'em at six, and this morning I'm told I mustn't, and I'm to sit here. Inspector Lanner's orders. You get his word, and you can have the lot."'''
+text = '''"All the night's towels come down that chute into that hamper, sir, and I wash 'em at six, and this morning I'm told I mustn't, and I'm to sit here."'''
 
 [[characters.mrs_haig.topics.hamper]]
 text = '''"It's open, sir, on the Inspector's word. Help yourself; they're none of 'em sweet."'''

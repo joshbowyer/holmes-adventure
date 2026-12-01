@@ -532,7 +532,7 @@ walkthrough = [
   "e", "examine dressing-table", "take bundle of letters", "examine bundle of letters", "w", "down",
   "n", "show bundle of letters to lavery", "s",
   "s", "e", "show medicine bottle to pocock", "w", "examine prescription book", "e", "n",
-  "w", "ask forrester about the ladies' rooms",
+  "w",
   "hint", "y", "hint", "y",
   "accuse", "miss wylde", "heart tabloids", "saturday eleven", "three grains", "fifty pounds", "two unopened", "y", "thirty",
 ]

@@ -195,7 +195,7 @@ openable = true
 open_text = "The constable lifted the rope and threw back the apron of No. 9 for me."
 description = "Hansom No. 9, a heavy, rather old cab, its near-side wheel bound with an iron tyre that had a crack across it, mended with a clip. It smelt strongly of carbolic, as if it had been sluiced out."
 details = [
-  { when = "!open:cab9", text = "Lestrade had it roped and a constable on it, and the apron was strapped down. Nobody was to touch it without his word." },
+  { when = "!open:cab9", text = "Lestrade had it roped and a constable on it, and the apron was strapped down." },
   { when = "open:cab9", text = "Its apron was thrown back now. The register's little window in the floor read 41½." },
   { when = ["open:cab9", "loc:cufflink:cab9"], text = "Down in the crack between the floor and the foot of the seat, where the sluicing had not reached, something small and gold." },
   { when = ["open:cab9", "loc:whip:cab9"], text = "Tapsell's whip stood in its socket by the box." },

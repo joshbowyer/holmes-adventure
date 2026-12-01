@@ -193,7 +193,7 @@ id = "hamper_shut"
 verb = ["open", "force", "use", "unstrap"]
 target = "hamper"
 when = "!open:hamper"
-text = "Mrs Haig put a red hand flat on the lid. \"Not without the Inspector's word, sir.\""
+text = "Mrs Haig put a red hand flat on the lid. \"Not my towels, sir. I'm to sit here.\""
 
 [verbs]
 force = ["force", "prise", "break"]
@@ -443,7 +443,7 @@ id = "mullock"
 when = ["clue:slate", "clue:tilney_rounds|clue:pettifer_story", "clue:mullock_story", "clue:check19"]
 done = "clue:mullock_saw"
 texts = [
-  "\"Mullock sat in the hot room all through it, Watson, and told you what it would take to make him remember. You can show him who else was in there.\"",
+  "\"Mullock sat in the hot room all through it, Watson, and says he saw nothing. A man who knows better than to see things may change his mind when he knows what you know.\"",
   "\"In the cooling room, SHOW THE BRASS CHECK TO MULLOCK.\"",
 ]
 

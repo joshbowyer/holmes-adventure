@@ -51,7 +51,7 @@ unknown_show = '''Forrester looked at it. "Noted."'''
 unknown_tell = '''Forrester worked it through on his notebook, and shook his head. "That doesn't come out, Doctor."'''
 
 [[characters.forrester.greeting]]
-text = '''"Dr Watson. A plain case, I'm afraid, and a sad one. Ask me about the case, if you like, or the analyst; I've his report this morning. And I'll tell you now: I'll not have the ladies' rooms upstairs turned over without good cause."'''
+text = '''"Dr Watson. A plain case, I'm afraid, and a sad one. Ask me about the case, if you like, or the analyst; I've his report this morning."'''
 
 [[characters.forrester.topics.case]]
 aliases = ["the case", "case", "plain case"]
@@ -65,7 +65,7 @@ effects = ["clue:analyst"]
 
 [[characters.forrester.topics.rooms]]
 aliases = ["the ladies' rooms", "ladies' rooms", "rooms", "miss wylde's room", "her room", "search", "good cause", "upstairs"]
-text = '''"The ladies' rooms? In a house of mourning, on a guess? No, Doctor. If you've a name for me, put it to me plainly, and we'll see then what's to be searched."'''
+text = '''"The ladies' rooms? In a house of mourning, on a guess? No, Doctor."'''
 
 [[characters.forrester.shows.medicine_bottle]]
 text = '''Forrester looked at the bottle. "The analyst has had his sample. It's what you make of it I want, Doctor."'''
@@ -192,7 +192,7 @@ unknown_topic = '''"I can't help you there, sir," said Pocock.'''
 unknown_show = '''Pocock looked at it. "Not one of mine, sir."'''
 
 [[characters.pocock.greeting]]
-text = '''"Sir. A dreadful business for the trade. You'll want my poison book, I don't doubt, which is open to any officer of the law; and my stock. My prescription book is another matter, sir: that's between a doctor and his patient and me."'''
+text = '''"Sir. A dreadful business for the trade. You'll want my poison book, I don't doubt, which is open to any officer of the law; and my stock."'''
 
 [[characters.pocock.topics.stock]]
 aliases = ["my stock", "stock", "liquor strychninae", "stock bottle", "poison book"]
@@ -202,7 +202,7 @@ effects = ["clue:pocock_stock"]
 [[characters.pocock.topics.book]]
 aliases = ["my prescription book", "prescription book", "prescriptions", "another matter"]
 when = "!flag:rx_ok"
-text = '''"No, sir. Not without the doctor's leave, or a magistrate's. If it should turn out that what's in that poor gentleman's bottle didn't come from my poison book, sir, that's another thing; then I'd want my book looked at, to clear my shop."'''
+text = '''"My prescription book? No, sir. That's between a doctor and his patient and me."'''
 
 [[characters.pocock.topics.book]]
 when = "flag:rx_ok"

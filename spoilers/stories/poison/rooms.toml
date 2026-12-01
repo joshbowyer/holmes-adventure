@@ -86,7 +86,7 @@ details = [
 down = { to = "hall", aliases = ["stairs", "hall"] }
 north = { to = "sickroom", aliases = ["mr wylde's room", "sickroom", "his room"] }
 east = { to = "laura_room", aliases = ["mrs wylde's room", "her room"] }
-west = { aliases = ["miss wylde's room"], blocked = "Miss Wylde's door was shut, and Forrester's constable stood by it. Nobody was to go into the ladies' rooms without the Inspector's leave, and the Inspector would want a name first." }
+west = { aliases = ["miss wylde's room"], blocked = "Miss Wylde's door was shut, and Forrester's constable stood by it. Nobody was to go into the ladies' rooms." }
 
 [rooms.sickroom]
 name = "Mr Wylde's Room"
