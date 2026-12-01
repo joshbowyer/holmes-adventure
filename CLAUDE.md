@@ -330,7 +330,18 @@ must never learn it outside the game.
     105 clues, 16 sixpences. The clock is the counter `left` (minutes to the deadline),
     shown by STATUS. `[test.deadline]` {after, counter, arrive, spare, late} checks
     that the right route from the checkpoint arrives with time to spare and that a late
-    route goes back to the checkpoint. Not yet played. Each part's greetings and topics for a
+    route goes back to the checkpoint. Played and finished 2026-11-30, and it **missed
+    its point**: the user worked it out, accused before reading the set-offs, got the
+    telegraph ending, and never met the race ("this just played like a normal case").
+    Also "not as long and expansive as I had imagined, and not as hard". Lessons:
+    **a case's climax must not be skippable**: an early right accusation should lead
+    into it (Holmes agrees, then realises the man is on his way), never around it, and
+    hints must not announce "ready" before the climax has been played; **long means
+    expansive, not a corridor**: parts were short, linear scenes joined by a TELL with
+    an obvious answer; let each part be roamed, and make the next target a deduction;
+    **too many routes to one fact is as bad as one**: once the turn came, five people
+    stated it outright; one or two routes, found, not handed over; and chains, not
+    single clues that each settle a point. Each part's greetings and topics for a
     recurring person (Holmes, Lestrade) carry `when`s that exclude one another, since
     the parts' files merge their lists in file order.
     **The deadline must never be baked in** (user, 2026-11-30: "how far back do you
