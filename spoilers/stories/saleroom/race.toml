@@ -69,7 +69,7 @@ verb = ["wire", "use"]
 target = ["forms", "telegram"]
 when = ["clue:ganimard", "clue:fournier_hand", "clue:delorme_scar", "!flag:wired"]
 text = """
-I took a form and wrote, in my plainest hand, to the Préfecture de Police in Paris: "IS INSPECTOR GANIMARD OF SURETE IN LONDON STOP DESCRIBE HIM STOP REPLY HOLMES CARE LYDGATE KING STREET ST JAMES LONDON." The clerk counted the words, and took my money, and the instrument began to chatter. It would be an hour, he said, perhaps more, on a Saturday; and the reply would be sent round to Lydgate & Pomfret's, to be left with Noakes, the hall porter, for Mr Holmes.
+I took a form and wrote, in my plainest hand, to the Préfecture de Police in Paris: "IS INSPECTOR GANIMARD OF SURETE IN LONDON STOP DESCRIBE HIM STOP REPLY HOLMES CARE LYDGATE KING STREET ST JAMES LONDON." The clerk counted the words, and took my money, and the instrument began to chatter. It would be an hour, he said, perhaps more, on a Saturday; and the reply would be sent round to Lydgate & Pomfret's in King Street, and delivered to the porter there.
 """
 effects = ["set:wired", "setn:wire:10", "clue:wired"]
 
@@ -84,7 +84,7 @@ text = "I took a form, and held the pen over it, and put it down again. To wire 
 id = "sent_already"
 verb = ["wire", "use"]
 target = "forms"
-text = "I had sent my wire already. The reply would be left with Noakes, the hall porter at Lydgate & Pomfret's."
+text = "I had sent my wire already. The reply would go to King Street, to the porter."
 
 # ---------------------------------------------------------------- the reply
 
@@ -95,6 +95,7 @@ effects = ["add:wire:-1"]
 [[case.every_turn]]
 when = ["flag:wired", "eq:wire:0"]
 once = true
+text = "It came to me that the reply from Paris should be in by now. I ought to ask the porter at King Street about the telegram."
 effects = ["move:reply:porter_desk"]
 
 [rooms.front_hall]
@@ -132,14 +133,6 @@ effects = ["add:left:-1"]
 when = ["flag:race", "!flag:caught", "lt:left:1"]
 text = "Somewhere a clock struck the three-quarters after eight."
 effects = ["ending:too_late", "restore"]
-
-[[case.status]]
-when = ["flag:wired", "ge:wire:1"]
-text = "[The wire to Paris is on its way. The reply will be left with Noakes, the hall porter at Lydgate & Pomfret's, King Street.]"
-
-[[case.status]]
-when = ["flag:wired", "eq:wire:0", "!clue:wire_reply"]
-text = "[The reply from Paris is waiting with Noakes, the hall porter at Lydgate & Pomfret's, King Street.]"
 
 [[case.status]]
 when = ["flag:race", "!flag:caught"]
