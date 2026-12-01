@@ -32,7 +32,7 @@ Holmes heard me out with his eyes shut and his fingertips together, and when I h
 
 "Every word of it, Watson. You have it, and you have it in order. But a jury is not you and me. Baskin will want the thing itself, the machine he rode out on and back, with the lane on it, before he will lay a hand on a gentleman who dines at the Castle. Rolfe's No. 14 has been out on hire all day; it comes back to Rolfe's at five. I have wired Baskin to have his constable take it from Rolfe's the moment it is in, and wheel it up to the police station yard at Newport. I shall go to Newport myself, to Baskin. Meet me there, and look at that bicycle, Watson; you know what you are looking for."
 """
-effects = ["set:accused_right", "move:holmes:police_station", "move:cheke:police_yard"]
+effects = ["set:accused_right", "move:holmes:police_station", "move:cheke:police_yard", "move:bicycle:police_yard"]
 
 [[final.questions]]
 id = "who"
@@ -40,7 +40,7 @@ prompt = "Who killed Benedict Royle?"
 options = [
   { id = "accident", label = "Nobody: the lightning struck the store while he was at work in it" },
   { id = "brigg", label = "Mr Brigg, his rival, who threatened him and was seen at the gate", when = "met:brigg" },
-  { id = "kerslake", label = "Mr Kerslake, his partner, who found the money and kept the books", when = "met:kerslake" },
+  { id = "kerslake", label = "Mr Kerslake, his partner, who put up the money and kept the books", when = "met:kerslake" },
   { id = "honoria", label = "Mrs Royle, his wife, who came home early and meant to leave him", when = "met:honoria" },
   { id = "frere", label = "Mr Frere, the painter, who meant to take his wife away from him", when = "met:frere" },
   { id = "tapp", label = "Tapp, his foreman, who was out alone in the storm without a witness", when = "met:tapp" },
@@ -114,6 +114,7 @@ options = [
   { id = "money", label = "To hide the firm's money he had spent, and take the patents", when = "clue:letter_book|clue:passbook|clue:deed" },
   { id = "love", label = "To be free to marry, since Royle would never grant a divorce", when = "clue:honoria_frere|clue:frere_plans" },
   { id = "spite", label = "Out of spite, for hot words spoken at the coastguard Thursday", when = "clue:copping_trial" },
+  { id = "short", label = "To stop him finding the store's powder short in the barrels", when = "clue:keg|clue:tapp_boots|clue:merriott" },
 ]
 
 [final.solution]
@@ -166,7 +167,7 @@ title = "Not the Whole of It"
 text = """
 Holmes heard me out, and shook his head.
 
-"The right man, perhaps, Watson," said he, "but not the right story. Some part of it will not stand up in court, and a clever counsel will push on that part until the whole of it falls." And so it would have done; for when we tried to make the pieces hang together for Baskin, one of them would not, and he would not move on a gentleman of the Castle without all of them. By morning the cutter Petrel had sailed from Yarmouth, and her owner with her.
+"The right man, perhaps, Watson," said he, "but not the right story. Some part of it will not stand up in court, and a clever counsel will push on that part until the whole of it falls." And so it would have done; for when we tried to make the pieces hang together for Baskin, one of them would not, and he would not move on a gentleman of the Castle without all of them. By Monday the man we wanted was off the island, and he was never seen in England again.
 """
 
 [endings.accident]
@@ -174,7 +175,7 @@ title = "An Act of God"
 text = """
 The inquest sat at Newport on the Monday, and Kerslake gave his evidence of the twenty-past-ten stroke very well, and the jury found that Benedict Royle had met his death by misadventure, the store having been struck by lightning. Brigg was released for want of evidence, and went home to Shields under a cloud that never lifted. The coroner said a few kind words about the dangers of inventing.
 
-Holmes was silent all the way back to London. "Lightning does not lay a rammer in the nettles, Watson," he said at last, at Waterloo, "nor fail to mark a copper conductor. Something on that island knew the hour, and we never asked it."
+Holmes was silent all the way back to London. "We never asked the right witness, Watson," he said at last, at Waterloo, and would say no more.
 """
 
 [endings.brigg_taken]

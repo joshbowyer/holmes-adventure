@@ -762,8 +762,17 @@ Exploration premises:
   record is drawn as a text strip, a character to a minute; working it out is a TELL to
   Holmes that opens the next stage. Built to the chase-case order above. Island travel:
   FLY TO / TAKE THE TRAIN TO / TRAIN TO (engine: "fly" is a CAB verb, and fly/train
-  phrases). Plan in `spoilers/stories/seismo/bible.md`. Not yet played.
-- Next step from here (2026-12-01): the user plays The Shide Pendulum. Then the technology
-  backlog, bigger and more open, per the direction above. Census Night stays the
+  phrases). Plan in `spoilers/stories/seismo/bible.md`. A fresh reviewer's subtlety and
+  linearity pass was applied before play (2026-12-01). Not yet played.
+- **The rest of the technology backlog is set aside** (user, 2026-12-01: "not really
+  feeling the other tech plots"). Next, explore **the 1900s, up to 1903** (user,
+  2026-12-01: the timeline now runs through 1903, Holmes and Watson's last years
+  together before his retirement; nothing later for now).
+  Mind the canon: Holmes and Watson are together at Baker Street until about 1902;
+  Watson has married again and moved to Queen Anne Street by January 1903 (*The
+  Blanched Soldier*); Holmes retires to the Sussex Downs in late 1903 or 1904, and
+  later cases (*The Lion's Mane*, 1907) are his alone, narrated by him.
+- Next step from here (2026-12-01): the user plays The Shide Pendulum. Then cases of the
+  1900s, bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.

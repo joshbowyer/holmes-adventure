@@ -139,7 +139,7 @@ out = { to = "river_path", aliases = ["path", "river path"] }
 name = "The Wildfowlers' Huts"
 aliases = ["wildfowlers' huts", "huts", "hut"]
 description = """
-Three or four tarred huts on the hard at the edge of the mud, with nets drying and a long gunning punt drawn up on the shingle, its great gun lashed in the bows like a small cannon. A wiry, weathered man in a fisherman's smock sat at the door of the end hut, mending a net; inside the door, half under a sack, was a little powder keg. The path went back south.
+Three or four tarred huts on the hard at the edge of the mud, with nets drying and a long gunning punt drawn up on the shingle, its great gun lashed in the bows like a small cannon. A wiry, weathered man in a fisherman's smock sat at the door of the end hut, mending a net. The door of the end hut stood open behind him. The path went back south.
 """
 [rooms.merriott_hut.exits]
 south = { to = "river_path", aliases = ["path", "river path"] }
@@ -151,7 +151,7 @@ name = "tyre track"
 aliases = ["track", "tyre", "single narrow tyre track", "verge", "grass verge", "ruts", "rut", "wheel track"]
 location = "godsfield_lane"
 scenery = true
-description = "A bicycle's track, one narrow line, for the back wheel follows the front: it came out of the gap in the hedge and ran north along the verge towards the finger-post and the road to Cowes. Its edges were sharp and clean, not beaten down by rain, so it was made after the rain had stopped beating here; and every seven feet or a little more, evenly as a clock ticks, the track showed a short blurred swelling, where something on the tyre, a patch or a lacing, had printed with every turn of the wheel."
+description = "A bicycle's track, one narrow line, for the back wheel follows the front: it came out of the gap in the hedge and ran north along the verge towards the finger-post and the road to Cowes. Its edges were sharp and clean, not beaten down by rain; and every seven feet or a little more, evenly as a clock ticks, the track showed a short blurred swelling, where something on the tyre, a patch or a lacing, had printed with every turn of the wheel."
 clue = "tyre_track"
 
 [items.lane_middle]
@@ -289,7 +289,7 @@ name = "rockets"
 aliases = ["six rockets", "long rockets", "trial rockets", "rocket", "vents"]
 location = "pit_edge"
 scenery = true
-description = "Six of Royle's great line-throwing rockets, painted red, each as long as a man with its stick, laid on their troughs for Monday's trial. The roof had kept the rain off them; yet when I tipped the first, water ran out of the vent at its tail, and so with the second, and with all six. Somebody had poured water down every one of them, carefully, and the composition inside was a wet paste. No rocket of them would fly on Monday; and no rocket of them would ever explode."
+description = "Six of Royle's great line-throwing rockets, painted red, each as long as a man with its stick, laid on their troughs for Monday's trial. The roof had kept the rain off them; yet when I tipped the first, water ran out of the vent at its tail, and so with the second, and with all six. Somebody had poured water down every one of them, carefully, and the composition inside was a wet paste."
 clue = "damp_rockets"
 
 [items.prints]
@@ -297,7 +297,7 @@ name = "footprints"
 aliases = ["prints", "boot prints", "bank", "trodden bank", "dust", "lip"]
 location = "pit_edge"
 scenery = true
-description = "In the dry dust under the eaves of the stand, sharp as if cut with a knife, the prints of big square-toed boots with a double row of nails round the sole. The same prints went out across the bank towards the lane; but outside the shelter of the roof they were pitted all over and blurred by heavy rain, so they were made before the rain came here, not after."
+description = "In the dry dust under the eaves of the stand, sharp as if cut with a knife, the prints of big square-toed boots with a double row of nails round the sole. The same prints went out across the bank towards the lane; but outside the shelter of the roof they were pitted all over and blurred by heavy rain."
 clue = "prints"
 
 [items.crater]
@@ -312,7 +312,7 @@ name = "lightning conductor"
 aliases = ["conductor", "stump", "back wall", "wall", "copper", "copper tape", "rod"]
 location = "pit_floor"
 scenery = true
-description = "A lightning conductor, a copper tape run up the brick from a rod driven in the gravel, still fixed to the stump of the back wall. I have seen a conductor that has carried a stroke: it is fused and beaded at the joints, and blackened, and the brick round it cracked. This one was bright copper from top to bottom, its joints clean, its fixings sound. Whatever fired the store, nothing had come down this conductor."
+description = "A lightning conductor, a copper tape run up the brick from a rod driven in the gravel, still fixed to the stump of the back wall. I have seen a conductor that has carried a stroke: it is fused and beaded at the joints, and blackened, and the brick round it cracked. This one was bright copper from top to bottom, its joints clean, its fixings sound."
 clue = "conductor"
 
 [items.stain]
@@ -381,12 +381,19 @@ location = "merriott_hut"
 scenery = true
 description = "A long, flat, grey-painted gunning punt, and in its bows, lashed on a breeching rope, a gun like a small cannon, eight feet in the barrel, that fires a pound of shot at a skein of geese. A gun like that eats powder."
 
-[items.keg]
-name = "powder keg"
-aliases = ["keg", "little keg", "powder", "end hut", "door"]
+[items.end_hut]
+name = "end hut"
+aliases = ["hut", "open door", "the door", "inside"]
 location = "merriott_hut"
 scenery = true
-description = "Inside the door of the end hut, half hidden under a sack, a little powder keg, new, with a stencil on the head that nobody had troubled to scrape off: R & K. GODSFIELD."
+description = "Inside the open door of the end hut: nets, a lantern, a pair of mud-pattens, a gun-case, and, half under a sack, a little powder keg."
+
+[items.keg]
+name = "powder keg"
+aliases = ["keg", "little keg", "powder", "sack"]
+location = "merriott_hut"
+scenery = true
+description = "A little powder keg, new, with a stencil on the head that nobody had troubled to scrape off: R & K. GODSFIELD."
 clue = "keg"
 
 # ---------------------------------------------------------------- people
@@ -471,7 +478,7 @@ aliases = ["last night", "night", "the fireworks", "fireworks", "when she came h
 when = "clue:saunt|clue:daintree"
 text = '''I told her, as gently as I could, that she had been seen at home before ever the storm came. She looked at me for a long moment, and then the steadiness went out of her all at once, and she put her hands over her face.
 
-"Yes. Yes, I came home at half past nine. I had a headache, I said. I came home to pack." She took her hands down. "I was on the stair with my arms full when it went: at about twenty minutes to ten, I think, a flash at the end of the landing and a crash that shook the house, and the window in the hall fell in. I thought the house was struck. And then, a minute after, when I could stand, I looked out of the landing window up the lane, and there was a light going away up it towards the road, fast, a little bright light low down, much too fast for a man on foot. I thought it was someone running for help. It went out of sight at the finger-post. And then the rain had stopped, and I saw the glare in the pit, and I sat down on the stair, and I could not move until Tapp came."'''
+"Yes. Yes, I came home at half past nine. I had a headache, I said. I came home to pack." She took her hands down. "I was on the stair with my arms full when it went: at about twenty minutes to ten, I think, a flash at the end of the landing and a crash that shook the house, and the window in the hall fell in. I thought the house was struck. And then, a minute after, when I could stand, I looked out of the landing window up the lane, and there was a light going away up it towards the road, fast. I thought it was someone running for help. It went out of sight at the finger-post. And then the rain had stopped, and I saw the glare in the pit, and I sat down on the stair, and I could not move until Tapp came."'''
 effects = ["clue:honoria_truth"]
 
 [[characters.honoria.topics.husband]]
@@ -551,7 +558,7 @@ text = '''"Six of them, sir, on the stand, filled and ready for Monday. Mr Royle
 
 [[characters.tapp.topics.merriott]]
 aliases = ["merriott", "zeb merriott", "the wildfowler", "the punt-gunner", "the huts", "the keg", "keg", "powder for merriott", "selling powder", "the mud", "your boots", "boots"]
-when = "clue:keg|clue:merriott|clue:tapp_boots"
+when = "clue:keg|clue:merriott"
 text = '''He looked at the boots on the fender for a long time, and then at me.
 
 "You've been down to the huts. All right, sir. All right. I've been letting Zeb Merriott have a few pound of the firm's powder for his big gun, now and then, for a few shillings, these two years: out of the bottom of the barrels, where Mr Royle never weighed. Last night I took him ten pound in a bag, down the river path from the Ship, and was settling with him in his hut when it went. That's where I was, sir, on the mud, a mile and a half off, when I counted eight. Not under any hedge. I never went near the store till after. I'd have told the police, only it'd have been the end of me." He put his face in his hands. "It's the end of me anyway."'''
@@ -560,7 +567,7 @@ effects = ["clue:tapp_truth"]
 [[characters.tapp.shows.rammer]]
 text = '''Tapp took it from me and turned it in his burnt hands, and his face changed.
 
-"That's one of Mr Royle's rammers, sir: the inch-and-a-half, off the filling bench in the store. I'd know it anywhere; I made the handle. It was on the bench at six o'clock last night, in its place, when I came away." He looked up. "Where did you get it? It never come out of that store by the blast; there's thirty yards of bank and the house wall between."'''
+"That's one of Mr Royle's rammers, sir: the inch-and-a-half, off the filling bench in the store. I'd know it anywhere; I made the handle. It was on the bench at six o'clock last night, in its place, when I came away." He looked up. "Where did you get it?"'''
 effects = ["clue:rammer_bench"]
 
 [characters.dyer]
@@ -609,7 +616,7 @@ effects = ["clue:merriott"]
 
 [clues.tyre_track]
 part = "godsfield"
-text = "Godsfield lane: a single bicycle track along the verge from the gap in the hedge towards the finger-post and the Cowes road, sharp-edged, made after the rain stopped beating there; every seven feet or a little more, a blur where something on the tyre printed."
+text = "Godsfield lane: a single bicycle track along the verge from the gap in the hedge towards the finger-post and the Cowes road, sharp-edged, not beaten down by rain; every seven feet or a little more, a blur where something on the tyre printed."
 
 [clues.rammer]
 part = "godsfield"
@@ -617,7 +624,7 @@ text = "In the hedge gap, where something like a bicycle had leaned, an iron ram
 
 [clues.rammer_bench]
 part = "godsfield"
-text = "Tapp knows the rammer: Royle's own, from the filling bench inside the store, in its place at six last night. The blast could not have thrown it into the lane: there are thirty yards of bank and the house wall between."
+text = "Tapp knows the rammer: Royle's own, from the filling bench inside the store, in its place at six last night."
 
 [clues.trunk]
 part = "godsfield"
@@ -637,15 +644,15 @@ text = "The firm's pass-book: since March over £2,000 drawn in Kerslake's hand 
 
 [clues.damp_rockets]
 part = "godsfield"
-text = "The six trial rockets on their roofed stand have had water poured down their vents: soaked, they would neither fly nor explode."
+text = "The six trial rockets on their roofed stand have had water poured down their vents; the composition inside is a wet paste."
 
 [clues.prints]
 part = "godsfield"
-text = "Big square-toed nailed boot prints at the trial stand: sharp under the eaves, rain-pitted outside, so made before the rain reached Godsfield."
+text = "Big square-toed nailed boot prints at the trial stand: sharp under the eaves, rain-pitted outside."
 
 [clues.conductor]
 part = "godsfield"
-text = "The store's lightning conductor is bright and sound, joints clean, no sign of a stroke: nothing came down it."
+text = "The store's lightning conductor is bright copper, joints clean, brick sound round it; a conductor that has carried a stroke is fused and blackened."
 
 [clues.tapp_boots]
 part = "godsfield"
@@ -681,7 +688,7 @@ text = "Mrs Royle says she stayed in Cowes through the rain and came home at 10:
 
 [clues.honoria_truth]
 part = "godsfield"
-text = "Mrs Royle, told she was seen at home: she came home at 9:30 to pack. At about twenty to ten, on the stair, a flash and a crash shook the house. A minute later from the landing window she saw a small bright light low down going fast up the lane to the road, too fast for a man on foot; it went out of sight at the finger-post."
+text = "Mrs Royle, told she was seen at home: she came home at 9:30 to pack. At about twenty to ten, on the stair, a flash and a crash shook the house. A minute later from the landing window she saw a light going fast up the lane to the road; it went out of sight at the finger-post."
 
 [clues.honoria_husband]
 part = "godsfield"

@@ -159,3 +159,23 @@ how Kerslake came and went (by hired bicycle down the lane, and back to Cowes in
 rain), Brigg's errand (damped the trial rockets), Mrs Royle's secret (leaving with Frere),
 Tapp's secret (selling powder to Merriott), motive (the partnership money and the
 patents by survivorship).
+
+## Review pass, 2026-12-01 (fresh reviewer, before play)
+- Dickon (the bicycle wash), Mumford (Kerslake out at 9:15) and Garside's reading-room
+  line now need the police's leave (or the clip / hire book for Dickon); before that they
+  refuse, saying the police would change it. The trough no longer interprets.
+- Kerslake's room opens only on SHOW SUPERINTENDENT'S NOTE TO MUMFORD. Holmes's
+  inquiry greeting and his Kerslake topic no longer point.
+- Second route past the bottleneck: TELL BASKIN 9:41 (with the record) does what
+  Holmes's letter does. SHOW RAMMER TO BASKIN (with the body) gets "murder, then; give me
+  a time I can stand on" (clue baskin_murder). TELL HOLMES before the record: "can you
+  prove the minute?"; near misses (9:40, twenty to ten): "near is not proof".
+- No. 14 is `nowhere` until the right accusation moves it to the police yard.
+- Tapp confesses only once the keg (now inside the end hut, EXAMINE END HUT) or Merriott
+  is known. Mrs Royle's lamp is just "a light going away up the lane, fast".
+- Descriptions and clue texts no longer draw conclusions (track, prints, rockets,
+  conductor, Tapp on the rammer); the record's notebook entry lists the strokes without
+  their heights.
+- Answers: Kerslake "put up the money"; a wrong motive for Tapp's theft added. The
+  wrong_tale and accident endings no longer give away the race or the Shide step.
+- Ellery "this evening"; Frere only damp, the storm over the island behind Ryde.

@@ -90,7 +90,7 @@ effects = ["clue:frere_plans"]
 
 [[characters.frere.topics.night]]
 aliases = ["last night", "night", "the telegram", "telegram", "wire", "where he was", "the storm"]
-text = '''"I was here, painting the storm from that window, as it came across the Solent: you can see the sketch. At twenty to ten I ran across to the post office in the rain, before it closed, and wired to her: that everything was ready for the morning. Miss Lacey took it; ask her. Then I came back and sat here all night like a fool, watching the lightning over the island, and never dreamed."'''
+text = '''"I was here, painting the storm from that window, as it came up over the island behind the town: you can see the sketch. At twenty to ten I ran across to the post office, with the first drops falling, before it closed, and wired to her: that everything was ready for the morning. Miss Lacey took it; ask her. Then I came back and sat here all night like a fool, watching the lightning over the island, and never dreamed."'''
 effects = ["clue:frere_night"]
 
 [characters.lacey]
@@ -107,7 +107,7 @@ text = '''"Good afternoon, sir. Telegram, sir? Forms on the slope. If it's about
 
 [[characters.lacey.topics.night]]
 aliases = ["last night's business", "business", "last night", "night", "who came in", "frere", "mr frere", "the painter", "a telegram that's gone", "telegrams"]
-text = '''She ran her pencil down her book. "Last night, sir? We keep open till ten in the season. The last one in was Mr Frere, the painter from the Esplanade, wet through, at 9:38: one for Godsfield, near Cowes. I remember, for there was a great flash of lightning over the island as he was paying, and he said, 'Somebody's catching it over there.' Then I closed."'''
+text = '''She ran her pencil down her book. "Last night, sir? We keep open till ten in the season. The last one in was Mr Frere, the painter from the Esplanade, with the first drops of rain on his hat, at 9:38: one for Godsfield, near Cowes. I remember, for there was a great flash of lightning over the island as he was paying, and he said, 'Somebody's catching it over there.' Then I closed."'''
 effects = ["clue:lacey"]
 
 [clues.frere_plans]
@@ -120,4 +120,4 @@ text = "Frere says he was in his rooms at Ryde painting the storm, and ran acros
 
 [clues.lacey]
 part = "ryde"
-text = "Miss Lacey, Ryde post office: Mr Frere handed in a telegram for Godsfield at 9:38 last night, wet through. Ryde is eight miles from Godsfield."
+text = "Miss Lacey, Ryde post office: Mr Frere handed in a telegram for Godsfield at 9:38 last night. Ryde is eight miles from Godsfield."

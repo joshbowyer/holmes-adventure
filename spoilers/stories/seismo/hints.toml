@@ -94,7 +94,7 @@ done = "clue:dyer"
 text = "From the Godsfield gate go EAST along the river path, EAST into the inn, TALK TO DYER, and ASK HIM ABOUT LAST NIGHT'S COMPANY."
 [[hints.parts]]
 done = "clue:keg|clue:merriott"
-text = "From the river path go NORTH to the huts and EXAMINE THE POWDER KEG."
+text = "From the river path go NORTH to the huts, EXAMINE THE END HUT, and EXAMINE THE POWDER KEG."
 
 [[hints]]
 id = "merriott"
@@ -107,12 +107,12 @@ text = "At the huts, ASK MERRIOTT ABOUT LAST NIGHT again."
 
 [[hints]]
 id = "tapp_truth"
-when = "clue:keg|clue:merriott|clue:tapp_boots"
+when = "clue:keg|clue:merriott"
 done = "clue:tapp_truth"
 texts = [ "\"Tapp's mud is not the lane's mud, Watson. Ask him where he got it.\"" ]
 [[hints.parts]]
 done = "clue:tapp_truth"
-text = "In Tapp's cottage, ASK TAPP ABOUT THE BOOTS."
+text = "In Tapp's cottage, ASK TAPP ABOUT MERRIOTT."
 
 [[hints]]
 id = "newport"
@@ -207,7 +207,7 @@ text = "At Shide station, EXAMINE THE TIMETABLE, TALK TO CROUCHER, and ASK HIM A
 [[hints]]
 id = "the_minute"
 when = "clue:record"
-done = "clue:holmes_time"
+done = "clue:holmes_time|clue:baskin_reopen"
 texts = [
   "\"Every mark on that paper has a cause, Watson. Mildmay told you how each kind of cause writes; the timetable, the porter, and the ledger will tell you which marks are which. One mark is left.\"",
 ]
@@ -227,11 +227,14 @@ text = "FLY TO NEWPORT, go NORTH, and SHOW HOLMES'S LETTER TO BASKIN."
 [[hints]]
 id = "castle_coat"
 when = "flag:inquiry"
-done = "clue:rumbold_coat"
+done = ["clue:rumbold_coat", "clue:garside_room"]
 texts = [ "\"The Castle's servants will talk now, Watson.\"" ]
 [[hints.parts]]
 done = "clue:rumbold_coat"
 text = "At the Castle go NORTH, TALK TO RUMBOLD, and ASK HIM ABOUT LAST NIGHT'S COATS."
+[[hints.parts]]
+done = "clue:garside_room"
+text = "At the Castle go NORTH and WEST into the card room, and ASK GARSIDE ABOUT THE CARD ROOM again."
 
 [[hints]]
 id = "clip"
@@ -244,7 +247,7 @@ text = "In the High Street go NORTH into Rolfe's, SHOW THE CLIP TO ROLFE, and EX
 
 [[hints]]
 id = "boots"
-when = "clue:rolfe_book|clue:tyre_track|clue:clip"
+when = "clue:rolfe_book|clue:clip|flag:inquiry"
 done = "clue:tull"
 texts = [ "\"A hired bicycle has to be somewhere at night, Watson, and somebody has to clean it.\"" ]
 [[hints.parts]]
@@ -269,11 +272,14 @@ text = "In the Godsfield study, EXAMINE THE PASS-BOOK."
 [[hints]]
 id = "kroom"
 when = "flag:inquiry"
-done = ["clue:dress_shoes", "clue:tide_table"]
+done = ["clue:mumford", "clue:dress_shoes", "clue:tide_table"]
 texts = [ "\"A man's room says what his tongue will not, Watson.\"" ]
 [[hints.parts]]
+done = "clue:mumford"
+text = "In the High Street go SOUTH into the Anchorage, SHOW THE SUPERINTENDENT'S NOTE TO MUMFORD, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
 done = "clue:dress_shoes"
-text = "In the Anchorage hall go UP to Kerslake's room, EXAMINE THE WARDROBE, TAKE THE EVENING SHOES, and EXAMINE them."
+text = "In the Anchorage hall SHOW THE SUPERINTENDENT'S NOTE TO MUMFORD, go UP to Kerslake's room, EXAMINE THE WARDROBE, TAKE THE EVENING SHOES, and EXAMINE them."
 [[hints.parts]]
 done = "clue:tide_table"
 text = "In Kerslake's room, EXAMINE THE DRESSING-TABLE, TAKE THE TIDE TABLE, and EXAMINE it."

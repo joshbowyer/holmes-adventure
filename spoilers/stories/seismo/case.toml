@@ -97,14 +97,14 @@ walkthrough = [
   "go west", "examine trial stand", "examine rockets", "examine footprints", "go down", "examine crater",
   "examine conductor", "examine stain", "take shilling", "talk to cheke", "ask cheke about what we found", "go up",
   "go west", "talk to tapp", "ask tapp about the store", "ask tapp about last night", "ask tapp about the trial rockets",
-  "examine boots", "examine print", "take shilling", "show rammer to tapp", "ask tapp about the boots", "go east",
+  "examine boots", "examine print", "take shilling", "show rammer to tapp", "go east",
   "go east", "go east", "examine mud flats", "go east", "talk to dyer", "ask dyer about last night's company", "go west",
-  "go north", "examine punt", "examine keg", "talk to merriott", "ask merriott about last night", "go south",
-  "go west", "go north",
+  "go north", "examine punt", "examine end hut", "examine keg", "talk to merriott", "ask merriott about last night",
+  "go south", "go west", "go west", "go west", "ask tapp about merriott", "go east", "go east", "go north",
   # ---- Newport
   "fly to newport", "examine monument", "go north", "talk to baskin", "ask baskin about brigg", "ask baskin about the case",
   "go down", "talk to brigg", "ask brigg about last night", "ask brigg about royle", "ask brigg about the trial rockets",
-  "go up", "go south", "go east", "talk to stannard", "ask stannard about the body", "examine sheet", "go west",
+  "go up", "go south", "go east", "talk to stannard", "ask stannard about the body", "examine sheet", "go west", "go north", "show rammer to baskin", "go south",
   # ---- Shide
   "fly to shide", "examine timetable", "talk to croucher", "ask croucher about last night's trains", "go east",
   "examine white house", "take shilling", "go south", "examine instrument", "examine clock", "examine window",
@@ -116,8 +116,9 @@ walkthrough = [
   "fly to newport", "go north", "show letter to baskin", "go south",
   # ---- the Castle, Rolfe's, the Anchorage
   "fly to cowes", "talk to saunt", "ask saunt about his fares", "go west", "go north", "talk to rumbold",
-  "ask rumbold about last night's coats", "examine clip", "go south", "go east", "go east", "go north",
-  "show clip to rolfe", "examine hire book", "go south", "go south", "talk to mumford", "go up", "examine wardrobe",
+  "ask rumbold about last night's coats", "examine clip", "go west", "ask garside about the card room", "go east", "go south", "go east", "go east", "go north",
+  "show clip to rolfe", "examine hire book", "go south", "go south", "show superintendent's note to mumford",
+  "ask mumford about last night", "go west", "ask dickon about the bicycles", "go east", "go up", "examine wardrobe",
   "take evening shoes", "examine evening shoes", "examine dressing-table", "take tide table", "examine tide table",
   "go down", "go north", "go west",
   # ---- the study at Godsfield

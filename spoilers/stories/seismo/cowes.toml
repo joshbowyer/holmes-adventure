@@ -97,12 +97,12 @@ aliases = ["anchorage hotel", "anchorage", "hall"]
 description = """
 A narrow, prosperous hall with a barometer, a stuffed pike, and a hall porter's desk, behind which a stout man in a green coat with brass buttons stood guard. A stair went up to the bedrooms; a passage at the back led west into the yard; the street was to the north.
 """
-details = [ { when = "flag:inquiry", text = "The porter had word from the police now; the stair was open to me." } ]
+details = [ { when = "flag:k_room", text = "The porter had seen the superintendent's note; the stair was open to me." } ]
 [rooms.anchorage_hall.exits]
 north = { to = "high_street", aliases = ["street", "high street", "out"] }
 out = { to = "high_street", aliases = ["street", "high street"] }
 west = { to = "anchorage_yard", aliases = ["passage", "yard"] }
-up = { to = "kerslake_room", aliases = ["stair", "bedrooms", "kerslake's room", "his room", "mr kerslake's room"], when = "flag:inquiry", blocked = "The porter put himself in the way, very civil. \"Not upstairs, sir, I'm afraid, not without the gentleman's leave, or the police's.\"" }
+up = { to = "kerslake_room", aliases = ["stair", "bedrooms", "kerslake's room", "his room", "mr kerslake's room"], when = "flag:k_room", blocked = "The porter put himself in the way, very civil. \"Not upstairs, sir, I'm afraid, not without the gentleman's leave, or the police's.\"" }
 
 [rooms.anchorage_yard]
 name = "The Anchorage Yard"
@@ -370,15 +370,15 @@ location = "anchorage_yard"
 scenery = true
 container = true
 surface = true
-description = "A stone trough under the yard pump. A rim of pale yellow sediment had dried along the bottom of it, as if something very muddy had been washed in it, and the water changed since."
-details = [ { when = "loc:coin_trough:yard_trough", text = "A shilling glinted in the yellow sediment at the bottom." } ]
+description = "A stone trough under the yard pump. A rim of sediment had dried along the bottom of it."
+details = [ { when = "loc:coin_trough:yard_trough", text = "A shilling glinted in the sediment at the bottom." } ]
 
 [items.coin_trough]
 name = "shilling"
 aliases = ["coin", "silver coin"]
 location = "yard_trough"
 coin = true
-description = "A shilling, a little yellow with dried clay."
+description = "A shilling."
 take_text = "I fished the shilling out of the trough."
 
 [items.boots_bench]
@@ -477,7 +477,7 @@ text = '''"My letter to Baskin, Watson. Newport, the police station. He will not
 
 [[characters.holmes.greeting]]
 when = ["flag:inquiry", "!flag:nudged", "!flag:accused_right"]
-text = '''"Baskin has opened his mind a crack, Watson, and given you his name to use. Use it. The Castle, the man's hotel. A man who was in two places at once last night must have travelled between them."'''
+text = '''"Baskin has opened his mind a crack, Watson, and given you his name to use. Use it on those who have been keeping their mouths shut for the sake of somebody's good opinion."'''
 
 [[characters.holmes.topics.note]]
 aliases = ["note", "brigg's note", "brigg", "mr brigg", "the note"]
@@ -500,7 +500,7 @@ text = '''"Professor Milne's horizontal pendulum! I have read his papers. It fee
 [[characters.holmes.topics.kerslake]]
 aliases = ["kerslake", "mr kerslake", "the partner", "partner", "royle and kerslake"]
 when = "met:kerslake"
-text = '''"The partner, who drove out to Godsfield at midnight and took charge, and who heard the lightning strike at twenty past ten. A useful man, Watson, in an emergency. Everybody will tell you so."'''
+text = '''"The partner. He drove out to Godsfield at midnight and took charge, and he heard the strike at twenty past ten. Ask everybody what they heard, Watson, and when."'''
 
 [[characters.holmes.topics.widow]]
 aliases = ["mrs royle", "the widow", "widow", "honoria royle", "wife"]
@@ -509,7 +509,18 @@ text = '''"A young wife, an old husband, a lonely house. The island will have it
 
 [[characters.holmes.tells.time]]
 aliases = ["9 41", "941", "9 41 pm", "at 9 41", "nine forty one", "nine forty-one", "19 minutes to 10", "nineteen minutes to ten", "19 to 10", "nineteen to ten"]
-when = "clue:record"
+when = "flag:inquiry"
+text = '''"So Baskin tells me," said Holmes. "Quite right, Watson. Nineteen minutes to ten."'''
+effects = ["clue:holmes_time"]
+
+[[characters.holmes.tells.time]]
+aliases = ["9 41", "941", "9 41 pm", "at 9 41", "nine forty one", "nine forty-one", "19 minutes to 10", "nineteen minutes to ten", "19 to 10", "nineteen to ten"]
+when = "!clue:record"
+text = '''"Very likely, Watson," said Holmes. "But can you prove the minute? A jury will not take it from a guess, nor from a frightened witness. Find me a witness that cannot be mistaken."'''
+
+[[characters.holmes.tells.time]]
+aliases = ["9 41", "941", "9 41 pm", "at 9 41", "nine forty one", "nine forty-one", "19 minutes to 10", "nineteen minutes to ten", "19 to 10", "nineteen to ten"]
+when = ["clue:record", "!flag:inquiry"]
 text = '''Holmes took his pipe out of his mouth. "Nineteen minutes to ten," said he softly. "Not twenty past. Show me." I gave him my copy of the record and told him how I had read it, mark by mark; and he went over it as a banker goes over a ledger, with one long finger, and said nothing until he had done.
 
 "The pendulum is deaf to thunder, and it never heard the twenty-past-ten clap that split the flagstaff; but at 9:41 it felt one blow, a single one, among the gusts, where Mildmay's own boots made two little taps and went away. That was the store, Watson. Not the lightning that struck the Castle forty minutes later; not a slow match that took an hour and a half to burn. 9:41, in the rain at Godsfield. Now everybody's account of last night must be held up against that minute, and some of them will not bear it." He scribbled a note and folded it. "Take this to Baskin at Newport. He is not a fool, only an islander; he will see it."'''
@@ -517,11 +528,26 @@ effects = ["give:holmes_letter", "clue:holmes_time"]
 
 [[characters.holmes.tells.time_words]]
 keywords = ["nineteen", "ten"]
-when = "clue:record"
+when = "flag:inquiry"
+text = '''"So Baskin tells me," said Holmes. "Quite right, Watson. Nineteen minutes to ten."'''
+effects = ["clue:holmes_time"]
+
+[[characters.holmes.tells.time_words]]
+keywords = ["nineteen", "ten"]
+when = "!clue:record"
+text = '''"Very likely, Watson," said Holmes. "But can you prove the minute? A jury will not take it from a guess, nor from a frightened witness. Find me a witness that cannot be mistaken."'''
+
+[[characters.holmes.tells.time_words]]
+keywords = ["nineteen", "ten"]
+when = ["clue:record", "!flag:inquiry"]
 text = '''Holmes took his pipe out of his mouth. "Nineteen minutes to ten," said he softly. "Not twenty past. Show me." I gave him my copy of the record and told him how I had read it, mark by mark; and he went over it as a banker goes over a ledger, with one long finger, and said nothing until he had done.
 
 "The pendulum is deaf to thunder, and it never heard the twenty-past-ten clap that split the flagstaff; but at 9:41 it felt one blow, a single one, among the gusts, where Mildmay's own boots made two little taps and went away. That was the store, Watson. Not the lightning that struck the Castle forty minutes later; not a slow match that took an hour and a half to burn. 9:41, in the rain at Godsfield. Now everybody's account of last night must be held up against that minute, and some of them will not bear it." He scribbled a note and folded it. "Take this to Baskin at Newport. He is not a fool, only an islander; he will see it."'''
 effects = ["give:holmes_letter", "clue:holmes_time"]
+
+[[characters.holmes.tells.near]]
+aliases = ["9 40", "940", "twenty to ten", "20 to 10", "about twenty to ten", "about 9 40", "9 42", "9 39", "9 38", "about 9 41", "before the rain", "before ten"]
+text = '''"Near, Watson," said Holmes. "Near is not proof. A jury will want the minute, and a witness that cannot be mistaken."'''
 
 [items.holmes_letter]
 name = "Holmes's letter"
@@ -650,8 +676,15 @@ text = '''"Ancrum's doctor, are you? Garside. Sit down if you like, but don't ta
 
 [[characters.garside.topics.room]]
 aliases = ["the card room", "card room", "last night", "night", "who came and went", "came and went", "kerslake", "mr kerslake"]
-text = '''"Played whist from nine till the rain, and picquet after. Kerslake? Came in through that arch at ten past ten, or near it: after the rain began, I know, for he was damp about the hair and his cuffs were wet, and he called for a brandy and soda as though he needed it. Told the table he'd been in the reading room since half past nine. I'd been in the reading room myself till nine, and I passed it at a quarter to ten, and it was empty. But I'm not a policeman, and a man may sit where he pleases. Then the flagstaff, at twenty past: he was at the window, saying there was another strike, inland. There wasn't. I was at the next window, and I heard only the one."'''
+when = "!flag:inquiry"
+text = '''"Played whist from nine till the rain, and picquet after. People came in out of the wet in twos and threes, Kerslake among them, damp about the hair, calling for brandy and soda. Then the flagstaff, at twenty past: he was at the window, saying there was another strike, inland. There wasn't. I was at the next window, and I heard only the one. As for who sat where and when, Doctor, I don't gossip about the members' guests, not without a better reason than curiosity."'''
 effects = ["clue:garside"]
+
+[[characters.garside.topics.room]]
+aliases = ["the card room", "card room", "last night", "night", "who came and went", "came and went", "kerslake", "mr kerslake"]
+when = "flag:inquiry"
+text = '''"Played whist from nine till the rain, and picquet after. Baskin's note, is it? Very well; I'll tell you what I'd tell him. Kerslake came in through that arch at ten past ten, or near it: after the rain began, I know, for he was damp about the hair and his cuffs were wet, and he called for a brandy and soda as though he needed it. Told the table he'd been in the reading room since half past nine. I'd been in the reading room myself till nine, and I passed it at a quarter to ten, and it was empty. Then the flagstaff, and his other strike that nobody else heard."'''
+effects = ["clue:garside_room"]
 
 [[characters.garside.topics.weather]]
 aliases = ["weather", "the weather", "thunder", "lightning", "the storm", "storm", "five seconds to the mile", "counting"]
@@ -725,12 +758,22 @@ text = '''"Good morning, sir. If you're asking for a gentleman, sir, I'll send u
 
 [[characters.mumford.greeting]]
 when = "flag:inquiry"
-text = '''"The police have sent word, sir. Mr Kerslake's room is on the first floor, sir, the front; you may go up. And I'll tell you what I can about last night, sir, or about Mr Kerslake."'''
+text = '''"Good morning, sir. I'll tell you what I can about last night, sir, the hotel's part of it. As for the gentlemen and their rooms, sir, that's for the police: if you've the police's leave, sir, I'd want to see it."'''
 
 [[characters.mumford.topics.night]]
 aliases = ["last night", "night", "the hotel's part of it", "the hotel", "kerslake", "mr kerslake", "the gentleman", "the gentlemen"]
+when = "!flag:k_room"
+text = '''"The house was empty by nine, sir: everybody out for the fireworks, and me here with the stuffed pike. Which gentleman went out when, sir, I can't say, not without the police's leave."'''
+
+[[characters.mumford.topics.night]]
+aliases = ["last night", "night", "the hotel's part of it", "the hotel", "kerslake", "mr kerslake", "the gentleman", "the gentlemen"]
+when = "flag:k_room"
 text = '''"The house was empty by nine, sir: everybody out for the fireworks. Mr Kerslake went out at a quarter past nine, in his evening things and his overcoat, and said to me he was walking up to the Castle. It was a dry night then. I didn't see him come in; I went off at ten and the night porter had the door, and he says Mr Kerslake came in after midnight, from Godsfield, in a fly. Shocking business, sir."'''
 effects = ["clue:mumford"]
+
+[[characters.mumford.shows.police_note]]
+text = '''Mumford read the superintendent's note through, folded it, and gave it back. "Very good, sir. You'll be wanting the room of the gentleman that had to do with Godsfield, I suppose, sir: that's Mr Kerslake, first floor front; there's nobody else in the house that knew the place. The stair's there, sir. And if there's anything about last night you want of me, ask."'''
+effects = ["set:k_room"]
 
 [characters.tull]
 name = "Dickon"
@@ -746,6 +789,12 @@ text = '''"Morning, sir. Dickon, sir, the boots. I do the boots and the knives, 
 
 [[characters.tull.topics.bicycle]]
 aliases = ["bicycles", "the gentlemen's bicycles", "bicycle", "the bicycle", "a bicycle", "machine", "the machine", "kerslake's bicycle", "kerslake", "mr kerslake", "no 14", "cleaned", "errands"]
+when = ["!flag:inquiry", "!clue:clip", "!clue:rolfe_book"]
+text = '''Dickon's face shut like a box. "I don't talk about the gentlemen's business, sir, nor their machines, nor their boots. I'd lose my place, and my shillings with it. If it was the police asking, now, that'd be different."'''
+
+[[characters.tull.topics.bicycle]]
+aliases = ["bicycles", "the gentlemen's bicycles", "bicycle", "the bicycle", "a bicycle", "machine", "the machine", "kerslake's bicycle", "kerslake", "mr kerslake", "no 14", "cleaned", "errands"]
+when = "flag:inquiry|clue:clip|clue:rolfe_book"
 text = '''"Only the one this week, sir: Mr Kerslake's, that he hired of Rolfe's. Six o'clock this morning he comes down himself, which he never does, and says, 'Dickon, wash that machine in the yard, and take it back to Rolfe's, I'm done with it,' and gives me a shilling. It was stood in the corner of the yard there, sir, by the gate, where it hadn't been at nine o'clock last night, for I was in the yard then; and it was all over mud, yellow mud, like mustard, thick in the mudguards and the chain. There's none of that in Cowes, sir. I had to change the trough twice. Then I took it back to Rolfe's at seven."'''
 effects = ["clue:tull"]
 
@@ -764,7 +813,7 @@ text = '''"Ellery, sir, skipper of the Petrel, Mr Kerslake's cutter: that one th
 
 [[characters.ellery.topics.petrel]]
 aliases = ["the petrel", "petrel", "the yacht", "yacht", "cutter", "monday", "orders", "my owner", "owner", "kerslake", "mr kerslake"]
-text = '''"Fifty-ton cutter, sir, Fife-built, and the fastest thing in her class, when she's let. Mr Kerslake come down to the steps at eight this morning and give me my orders: take her round to Yarmouth on the tide this afternoon, and lie there, and be ready for him Saturday evening. There's racing at Yarmouth Monday, the town regatta. Not much of a regatta for a boat like her, sir; but it's the owner's money."'''
+text = '''"Fifty-ton cutter, sir, Fife-built, and the fastest thing in her class, when she's let. Mr Kerslake come down to the steps at eight this morning and give me my orders: take her round to Yarmouth on the tide this afternoon, and lie there, and be ready for him this evening. There's racing at Yarmouth Monday, the town regatta. Not much of a regatta for a boat like her, sir; but it's the owner's money."'''
 effects = ["clue:ellery"]
 
 # ---------------------------------------------------------------- clues
@@ -823,7 +872,11 @@ text = "The trouser-clip from Kerslake's coat: a cyclist's, stamped ROLFE COWES.
 
 [clues.garside]
 part = "cowes"
-text = "Captain Garside: Kerslake came into the card room about 10:10, after the rain began, damp, and called for brandy; he said he'd been in the reading room since 9:30, but Garside passed it at 9:45 and it was empty. At 10:20 Kerslake spoke of another strike inland; Garside heard only the one."
+text = "Captain Garside: people came into the card room out of the wet, Kerslake among them, damp. At 10:20 Kerslake spoke of another strike inland; Garside heard only the one."
+
+[clues.garside_room]
+part = "cowes"
+text = "Captain Garside (with Baskin's note): Kerslake came into the card room about 10:10, after the rain began, cuffs wet. He told the table he'd been in the reading room since 9:30; Garside passed it at 9:45 and it was empty."
 
 [clues.five_seconds]
 part = "cowes"
@@ -851,7 +904,7 @@ text = "A tide table in Kerslake's room, with Yarmouth's evening high water on S
 
 [clues.ellery]
 part = "cowes"
-text = "Captain Ellery of the Petrel: at eight this morning Kerslake ordered him to take the cutter round to Yarmouth this afternoon and be ready for him on Saturday evening."
+text = "Captain Ellery of the Petrel: at eight this morning Kerslake ordered him to take the cutter round to Yarmouth this afternoon and be ready for him this evening."
 
 [clues.holmes_time]
 part = "cowes"

@@ -132,7 +132,7 @@ description = "The superintendent's trap under its lean-to, a pump, and a coach-
 [items.bicycle]
 name = "bicycle"
 aliases = ["no 14", "number 14", "machine", "humber", "rolfe's machine", "tyre", "back tyre", "gaiter", "mudguard", "cape"]
-location = "police_yard"
+location = "nowhere"
 scenery = true
 description = "A Humber with 28-inch wheels, a brass plate on the head: ROLFE, COWES, No. 14."
 details = [ { when = "flag:accused_right", text = "I pulled off the cape and went over it as a surgeon goes over a patient. On the back tyre, near the valve, was a gaiter: a canvas sleeve laced over a weak place, standing up from the tread a quarter of an inch, which would print at every turn of the wheel; and a 28-inch wheel goes round in seven feet and four inches. And under the back mudguard, where Dickon's sponge had never reached, a crust of pale yellow clay, the clay of Godsfield lane, dry and cracked." } ]
@@ -302,6 +302,22 @@ text = '''Baskin read Holmes's note through twice, slowly, his lips moving, and 
 "Nineteen minutes to ten, by the professor's machine," said he. "Not twenty past. And Brigg in the Ship at the one hour and at the other." He got up heavily. "Very well, Doctor. If that's right, then somebody's been telling me a fairy story, and I've been believing it. I'll send to Godsfield to have the study opened, Mr Kerslake or no Mr Kerslake; and I'll give you this, so that any man on the island who's been keeping his mouth shut for the sake of a gentleman will open it." He wrote a few lines on a half-sheet, signed it, and gave it me. "Show that wherever you like."'''
 effects = ["set:inquiry", "give:police_note", "remove:holmes_letter", "clue:baskin_reopen"]
 
+[[characters.baskin.shows.rammer]]
+when = "clue:body"
+text = '''Baskin turned the rammer over on his blotter, and heard me out about the wound behind the ear, and was silent a long while. "Struck down first, then," said he heavily. "So it's murder, Doctor, and no accident; I'll give you that. But Brigg was at that gate at dusk with time on his hands; it makes no odds to him. Give me a time I can stand on, a time that nobody can argue with, and then I'll look elsewhere."'''
+effects = ["clue:baskin_murder"]
+
+[[characters.baskin.shows.rammer]]
+text = '''"A rocket-maker's rammer in a hedge," said Baskin. "Brigg's a rocket-maker, Doctor. What am I to make of it, without more?"'''
+
+[[characters.baskin.tells.time]]
+aliases = ["9 41", "941", "9 41 pm", "at 9 41", "nine forty one", "nine forty-one", "19 minutes to 10", "nineteen minutes to ten", "19 to 10", "nineteen to ten"]
+when = ["clue:record", "!flag:inquiry"]
+text = '''I put my copy of the Shide record on Baskin's blotter and went through it with him, mark by mark: the train, the wind, Mildmay's two visits, and the one blow among the gusts. He followed it with a thick finger, his lips moving.
+
+"Nineteen minutes to ten," said he at last. "Not twenty past. And Brigg in the Ship at the one hour and at the other." He sat back heavily. "Very well, Doctor. If that's right, then somebody's been telling me a fairy story, and I've been believing it. I'll send to Godsfield to have the study opened, Mr Kerslake or no Mr Kerslake; and I'll give you this, so that any man on the island who's been keeping his mouth shut for the sake of a gentleman will open it." He wrote a few lines on a half-sheet, signed it, and gave it me. "Show that wherever you like."'''
+effects = ["set:inquiry", "give:police_note", "clue:baskin_reopen"]
+
 [items.police_note]
 name = "superintendent's note"
 aliases = ["note", "police note", "baskin's note", "half-sheet", "superintendent's note", "authority"]
@@ -416,7 +432,7 @@ text = "Shide timetable: down trains pass at 7:55 and 9:15 p.m.; up trains at 8:
 
 [clues.record]
 part = "newport"
-text = "The Shide record, 9:00 to 10:40 by the vault clock: breaks at 9:00 and 10:00 (the clock); a long even swelling 9:14 to 9:17; a ragged widening from 9:28 to 9:58; inside it, small strokes at 9:38 and 9:39 and a tall stroke at 9:41; small strokes at 10:07 and 10:08; a long even swelling 10:31 to 10:34. Nothing else."
+text = "The Shide record, 9:00 to 10:40 by the vault clock: breaks at 9:00 and 10:00; a swelling 9:14 to 9:17; a ragged widening 9:28 to 9:58; strokes at 9:38, 9:39, 9:41, 10:07 and 10:08; a swelling 10:31 to 10:34. (The strokes are not all of a height: the record itself shows them.)"
 
 [clues.mildmay_log]
 part = "newport"
@@ -442,9 +458,13 @@ text = "Superintendent Baskin: Brigg was seen at the Godsfield gate at 8:35 and 
 part = "newport"
 text = "Baskin: Kerslake heard the store go at 10:20 with the flagstaff; Dr Stannard says the blast killed Royle."
 
+[clues.baskin_murder]
+part = "newport"
+text = "Baskin, shown the rammer and told of the wound: it is murder, then; but it makes no odds to Brigg. He wants a time nobody can argue with."
+
 [clues.baskin_reopen]
 part = "newport"
-text = "Baskin, shown Holmes's letter, reopened the matter: the Godsfield study is to be opened, and he gave me a note asking anyone on the island to answer my questions."
+text = "Baskin, shown the minute, reopened the matter: the Godsfield study is to be opened, and he gave me a note asking anyone on the island to answer my questions."
 
 [clues.brigg_lie]
 part = "newport"

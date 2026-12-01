@@ -25,7 +25,7 @@ effects = ["add:left:-10"]
 # ---------------------------------------------------------------- 1. the nudge
 
 [[case.every_turn]]
-when = ["clue:holmes_time", "clue:body", "clue:rumbold_coat", "clue:clip|clue:tull", "clue:damp_rockets|clue:brigg_truth", "clue:honoria_frere|clue:frere_plans", "clue:tapp_truth|clue:merriott", "clue:letter_book|clue:passbook|clue:deed", "!flag:nudged", "!flag:accused_right"]
+when = ["clue:holmes_time|clue:baskin_reopen", "clue:body", "clue:rumbold_coat", "clue:clip|clue:tull", "clue:damp_rockets|clue:brigg_truth", "clue:honoria_frere|clue:frere_plans", "clue:tapp_truth|clue:merriott", "clue:letter_book|clue:passbook|clue:deed", "!flag:nudged", "!flag:accused_right"]
 text = """
 A telegraph boy came running after me with a buff envelope. It was from Holmes, at the Medina: "WELL WATSON YOU HAVE BEEN ALL OVER THE ISLAND SINCE BREAKFAST HAVE YOU PUT IT TOGETHER THEN SAY IT ALL FROM THE BEGINNING WHEN YOU ARE READY ACCUSE HOLMES."
 """
