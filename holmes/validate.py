@@ -465,11 +465,12 @@ def validate(data: dict) -> list[str]:
         for k in ("good", "default_wrong"):
             if final.get(k) not in endings:
                 errs.append(f"final: {k} ending {final.get(k)!r} does not exist")
-        if final.get("lead_in"):
-            conds.append(("final lead_in.when", final["lead_in"].get("when")))
-            effects.append(("final lead_in.effects", final["lead_in"].get("effects")))
-            if not final["lead_in"].get("text"):
-                errs.append("final lead_in: needs a text")
+        leads = final.get("lead_in") or []
+        for i, lead in enumerate(leads if isinstance(leads, list) else [leads]):
+            conds.append((f"final lead_in[{i}].when", lead.get("when")))
+            effects.append((f"final lead_in[{i}].effects", lead.get("effects")))
+            if not lead.get("text"):
+                errs.append(f"final lead_in[{i}]: needs a text")
         for i, v in enumerate(final.get("good_when", [])):
             conds.append((f"final good_when[{i}]", v.get("when")))
             if v.get("ending") not in endings:

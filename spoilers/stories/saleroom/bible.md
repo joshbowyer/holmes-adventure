@@ -173,3 +173,58 @@ Built as planned, with these choices made in the writing:
   old), Delorme (Ganimard), Easterbrook (the Hobbema sold privately).
 - Ending: Lupin escapes the four-wheeler at Grosvenor Place in Dunmore's helmet and cape;
   the National Gallery buys the Vermeer; a card for Holmes.
+
+# RECAST, 2026-11-30 (supersedes the truth above where they differ)
+
+The user learned from a careless remark of mine that the guide was Lupin, and asked for
+a recast. **Lupin is now "M. Delorme"**, the Frenchman, who passes himself off, when
+found out, as **Inspector Ganimard of the Sûreté** (a double bluff: the obvious suspect,
+"cleared" in the middle of the game by his police card, his telegrams from the Préfecture,
+and his nightly watch at the Charing Cross barrier). **Ashby is an honest clerk**, kept as
+a red herring: he escorted the picture to the framers and back, and he guides us.
+
+**The swap, recast.** In June Lupin worked a fortnight (3 to 15 June) at Glazebrook's,
+Long Acre, as **"A. Fournier", a French journeyman gilder** (young, clean-shaven, quick
+clever hands, a little white **half-moon scar on the back of his left hand**). On 14 June
+Toft fitted the true picture into its new frame (workbook: old square tacks, the sill
+flaw) and left it in the workroom for collection next day; **Fournier stayed late "to finish
+a gilding", alone, with the key**, took the true canvas off its oak stretcher, put the
+forgery (on a new deal stretcher, with French wire nails) into the frame with rough screw
+holes of his own beside Glazebrook's waxed ones, and left. He never came back for his
+last week's wages. On the 15th Ashby collected the forgery in Pedley's four-wheeler and
+drove **straight** back to King Street, no stop (Pedley clears the cab ride).
+Glazebrook's **wages book** gives Fournier's lodging: **31 Cambridge Street, Pimlico**,
+where Mrs Gillam's French lodger (six weeks; a fire in June; talks of Dieppe) left the
+grate with the old oak stretcher's ashes and tacks, a packet of pointes, and the Newhaven
+bill; his trunk went to Victoria cloak room this morning, labelled Newhaven. **The true
+picture is in that trunk**, rolled.
+
+**Delorme** arrived at the Charing Cross Hotel on Wednesday 19 June as a grizzled dealer of
+fifty (disguise: grey hair, moustache, padding), with telegrams to "Ganimard, care of
+Delorme" sent by a confederate in Paris. His tell is the same **half-moon scar on the back
+of his left hand** (seen when Watson examines him; Toft describes it on Fournier). He
+viewed the Vermeer at the view on Thursday and Friday.
+
+**The cards.** Thursday's card by post. Saturday's card was found at 7:05 by Fludd **under
+the green baize of the empty easel in the saleroom**, put there by a viewer at Friday's
+view (the baize went on at six after the view; many viewers, Delorme among them). The
+picture itself was in the strongroom; nobody touched it at night. The cards are sport.
+
+**The unmasking.** The player wires the Préfecture from the Piccadilly telegraph office
+(needs: Delorme's Ganimard card, Toft's Fournier with the scar, and the scar seen on
+Delorme). The reply comes to King Street after ten turns, left with Noakes: "INSPECTOR
+GANIMARD HAS NOT LEFT PARIS". Reading it starts the race (or a right accusation first).
+Delorme has left his hotel; Ganimard's "Calais" was a blind; the boat train is the
+Newhaven at 8:45 from Victoria. Lupin, as a young clergyman, scar and all, in a first-
+class compartment; his trunk in the van.
+
+**Red herrings now:** Ashby (escort both ways; early arrivals; portfolio, now innocent and
+unremarkable), Brancaleone (copies), Easterbrook (the Hobbema), Pettengill (Wynn's £50),
+Wynn (the £50), Dunmore and Fludd (the gin; Dunmore denies the doze until shown the
+bottle), Lydgate (the insurance and the overdraft).
+
+**Accusation:** who (Delorme); when (14 June, overnight at Glazebrook's); proof (square
+tacks at the fitting on the 14th, wire nails now, and the cab ride straight back);
+Fournier (Delorme under another name, the same scar); where (his trunk at Victoria);
+cards (sport); seller (the Hobbema). Wrong endings say only that the picture was in France
+by morning.

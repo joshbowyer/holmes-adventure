@@ -74,7 +74,7 @@ in = { to = "glaze_shop", aliases = ["shop"] }
 name = "Glazebrook's Shop"
 aliases = ["shop", "glazebrook's shop"]
 description = """
-A long shop full of frames, new and old, gilt and black, hanging on every wall and stacked on the floor; a counter; and behind it an old man with gold leaf on his cuffs. A door at the back led south to the workroom; the street was to the north.
+A long shop full of frames, new and old, gilt and black, hanging on every wall and stacked on the floor; a counter with a wages book open on it; and behind the counter an old man with gold leaf on his cuffs. A door at the back led south to the workroom; the street was to the north.
 """
 [rooms.glaze_shop.exits]
 north = { to = "long_acre", aliases = ["street", "out"] }
@@ -212,7 +212,7 @@ description = "A camera on a tripod by the window, for the photographs."
 
 [items.frames_wall]
 name = "frames"
-aliases = ["walls", "gilt frames", "black frames", "counter"]
+aliases = ["walls", "gilt frames", "black frames"]
 location = "glaze_shop"
 scenery = true
 container = true
@@ -226,6 +226,14 @@ location = "frames_wall"
 coin = true
 description = "A shilling with gold leaf on its edge."
 take_text = "I took the shilling."
+
+[items.wages_book]
+name = "wages book"
+aliases = ["book", "wages", "ledger"]
+location = "glaze_shop"
+scenery = true
+description = "Glazebrook's wages book, open on the counter: the men's names, their weeks, and their pay. Among the journeymen for June: \"Fournier, A. Gilder (French). 3 June to 15 June. Lodging, 31 Cambridge Street, Pimlico. First week, paid. Second week, 30s.: not called for.\""
+clue = "glaze_wages"
 
 [items.benches]
 name = "benches"
@@ -293,7 +301,7 @@ description = "A cabinet of little drawers, in which, I supposed, every clerk on
 name = "agency letter"
 aliases = ["letter", "engagement letter", "ashby's letter", "burrows' letter"]
 location = "nowhere"
-description = "A letter on the printed paper of BURROWS' CLERICAL AGENCY, GREEK STREET, SOHO: \"Messrs Lydgate & Pomfret. Gentlemen, We have pleasure in sending you Mr Valentine Ashby, of whom we can speak in the highest terms, as clerk for your season, at two guineas a week. We are, Gentlemen, &c., J. Burrows.\""
+description = "A letter on the printed paper of BURROWS' CLERICAL AGENCY, GREEK STREET, SOHO: \"Messrs Lydgate & Pomfret. Gentlemen, We have pleasure in sending you Mr Valentine Ashby, of whom we can speak in the highest terms, as clerk for your season, at two guineas a week. We are, Gentlemen, &c., E. Burrows.\""
 
 # ---------------------------------------------------------------- people
 
@@ -316,7 +324,7 @@ effects = ["clue:branc_story"]
 
 [[characters.brancaleone.topics.visitors]]
 aliases = ["who came to see me at work", "who came", "visitors", "who came to see him at work", "who came to see you at work", "at work"]
-text = '''"Mr Wynn came twice, to see how it went. And the young clerk from Lydgate's, Mr Ashby, came once, on the 20th, to ask when it would be ready; and he stay a whole hour, watching me work, asking about my varnishes, how I make the old crackle stand up, what spirit I use. Very intelligent young man. Very interested. I like him."'''
+text = '''"Mr Wynn came twice, to see how it went. The young clerk from Lydgate's came once, to ask when it would be ready. Nobody else, signore; I do not show my work to the world while it is on the easel."'''
 effects = ["clue:branc_ashby"]
 
 [[characters.brancaleone.shows.needle]]
@@ -332,11 +340,11 @@ unknown_topic = '''Lucia only looked at me.'''
 unknown_show = '''Lucia glanced at it and went on grinding.'''
 
 [[characters.lucia.greeting]]
-text = '''"My father is a great restorer, signore. Whatever they say. If you want to know about the copies, ask him, not me."'''
+text = '''"My father is a great restorer, signore. Whatever people say."'''
 
 [[characters.lucia.topics.copies]]
-aliases = ["the copies", "copies", "copy", "the hobbema", "hobbema", "big easel"]
-text = '''She put down her muller. "He paints copies of what he cleans, sometimes, when he loves a picture. And some dealers buy them, and sell them as 'school of', and nobody is cheated who knows anything. That one is the Easterbrook Hobbema; he cleaned it last year. It is not a crime, signore. It is not the Vermeer."'''
+aliases = ["whatever people say", "what people say", "people", "the copies", "copies", "copy", "the hobbema", "hobbema", "big easel"]
+text = '''She put down her muller. "He paints copies of what he cleans, sometimes, when he loves a picture. And some dealers buy them, and sell them as 'school of', and nobody is cheated who knows anything. That one is the Easterbrook Hobbema; he cleaned it last year. It is not a crime, signore."'''
 effects = ["clue:lucia_copies"]
 
 [characters.glazebrook]
@@ -366,12 +374,17 @@ unknown_topic = '''"Couldn't say," said Toft.'''
 unknown_show = '''Toft looked at it and said nothing.'''
 
 [[characters.toft.greeting]]
-text = '''"I fitted it, sir. The 14th. It's in the book. Ask me about the young gentleman, if it's him you've come about; he never took his eyes off it."'''
+text = '''"I fitted it, sir. The 14th. It's in the book. Ask me about the 14th, if you like, or about the young gentleman that brought it."'''
 
 [[characters.toft.topics.young_gentleman]]
 aliases = ["the young gentleman", "young gentleman", "ashby", "mr ashby", "him", "the clerk"]
-text = '''"Came with it in a four-wheeler, the 14th, and sat by my bench the whole morning while I fitted it, asking how we did this and that, and talking about Paris, where he'd been, he said. Never took his eyes off it. Came back for it the next day, half past three, and carried it out to his cab himself, in its case. Pleasant young gentleman. Very handy with his hands, I noticed; he'd done carpentering, I'd say."'''
+text = '''"Brought it in a four-wheeler, the morning of the 14th, and waited while I had it out of the old frame and looked it over, and then went off about his business. Came back for it the next day, half past three, and took it out to his cab in its case. Civil young gentleman."'''
 effects = ["clue:toft"]
+
+[[characters.toft.topics.night]]
+aliases = ["the 14th", "14th", "that night", "the night", "the journeyman", "journeyman", "fournier", "who worked late", "late"]
+text = '''"Fitted it the afternoon of the 14th, and left it on my bench, framed, for the clerk to fetch next day. Fournier stayed on, that evening: our French journeyman, that fortnight, a gilder, and a good one. He'd a frame to finish gilding for a dealer, he said, and wanted the light from the gas; so I left him the key. In the morning the frame was done and the key was on the hook, and Fournier was gone, and never came back for his second week's money. Young chap, clean-shaven, quick, with clever hands. He'd a little white scar on the back of his left hand, like a new moon; I noticed it when he laid leaf."'''
+effects = ["clue:toft_fournier"]
 
 [characters.pedley]
 name = "Pedley"
@@ -388,7 +401,7 @@ text = '''"Four-wheeler, guv'nor? I do Lydgate's work mostly: pictures in cases,
 [[characters.pedley.topics.work]]
 aliases = ["lydgate's work", "work", "pictures", "the 15th", "15th", "the 14th", "14th", "the vermeer", "glazebrook's", "long acre"]
 when = "clue:day_book"
-text = '''"The 14th and the 15th, guv'nor? Aye: the young clerk, Mr Ashby, and a picture in a flat case, to Long Acre and back. Going back on the 15th, from Long Acre, he has me stop on the way in Cambridge Street, Pimlico, No. 31, for some papers he'd forgot, he says, and takes the case in with him, careful, and he's a good twenty minutes; then out again with the case and on to King Street. I mind it because I nearly got a summons for loitering."'''
+text = '''"The 14th and the 15th, guv'nor? Aye: the young clerk, Mr Ashby, and a picture in a flat case, to Long Acre and back. Coming back on the 15th he sat with the case across his knees the whole way, holding it like a baby, and we come straight down Long Acre and Coventry Street and Piccadilly to King Street, and never stopped once, for he was in a fidget to be back."'''
 effects = ["clue:pedley"]
 
 [[characters.pedley.topics.work]]
@@ -425,13 +438,17 @@ text = '''"Is it about last night, sir? I never left my chair, sir, not once. No
 
 [[characters.dunmore.topics.night]]
 aliases = ["last night", "night", "never left", "the chair", "chair", "the gin", "gin", "slept"]
-text = '''He went red. "I never left my chair, sir. That's the truth. Old Fludd brought me a drop of something at three, for the damp down there, and I'll own I dozed after, maybe an hour. But I was sat across the door, sir, on my chair, against it. Nobody could have got by me without walking over my legs, and nobody did, for I'd have woke. And the door was locked, both locks; I tried it at six."'''
+text = '''"I never left my chair, sir. That's the truth. I was sat across the door, on my chair, against it, wide awake, all night. Nobody could have got by me without walking over my legs, and nobody did. And the door was locked, both locks; I tried it at six."'''
 effects = ["clue:dunmore_night"]
 
 [[characters.dunmore.topics.morning]]
 aliases = ["this morning", "morning", "seven", "who came"]
-text = '''"Mr Ashby come down first, sir, a bit before seven, the young clerk, with his folder under his arm, and stood by me chatting very pleasant about policemen in France till Mr Pomfret come and opened up. Then the porters come in and started carrying, and Mr Ashby went in with them to help, and Fludd after, and then Fludd found the card. I come off at seven and went home."'''
+text = '''"The young clerk come down first, sir, a bit before seven, and passed the time of day, and then Mr Pomfret come and opened up, and the porters come in and started carrying lots upstairs. I come off at seven and went home. I heard after they'd found a card upstairs."'''
 effects = ["clue:dunmore_morning"]
+
+[[characters.dunmore.shows.gin]]
+text = '''Dunmore looked at the bottle and went scarlet to the ears. "All right, sir. Old Fludd brought it down at three, for the damp, and we had a drop, and I'll own I dozed after, an hour maybe, sat on my chair across the door. But I was against the door, sir. Nobody could have got by me without walking over my legs. And the locks were fast at six. You'll not tell the sergeant?"'''
+effects = ["clue:dunmore_doze"]
 
 [characters.burrows]
 name = "Mrs Burrows"
@@ -450,7 +467,7 @@ aliases = ["particulars", "my clerks", "clerks", "ashby", "valentine ashby", "mr
 text = '''"I don't discuss my clerks with strangers, sir. Show me something with my name on it, and I'll tell you if it's mine."'''
 
 [[characters.burrows.shows.eng_letter]]
-text = '''Mrs Burrows read the letter through twice, and her face set like a jelly in a cold larder. "That is my paper, sir, or near enough; the heading's set in the wrong type. And I never wrote it. My husband was Joseph Burrows, and he has been in Kensal Green these two years; I sign E. Burrows, and always have." She pulled open a drawer of her cabinet and laid a card on the counter. "Valentine Ashby: yes, he's one of mine. Forty-one years of age, tall, red-haired, freckled, a good bookkeeper and a teetotaller. And he is not at Lydgate & Pomfret's, sir. He's at Margate. He was taken for a fortnight's private engagement on the 10th, by a gentleman's letter with the money in it, to write up a hotel's books at Cliftonville; and here's his postcard to me from there, Thursday." She put down a picture postcard of the Margate jetty. "Whoever you've got in King Street, sir, it is not my Mr Ashby."'''
+text = '''Mrs Burrows read the letter through and nodded. "Mine, sir, and I'd write it again." She pulled open a drawer of her cabinet and laid a card on the counter. "Valentine Ashby: five-and-twenty, slim, dark, clean, quick at figures, and a very fair hand with a camera, which is why I sent him to Lydgate's. Six years on my books, sir, and never a complaint. His mother lives in Camberwell, and he sends her ten shillings a week. If you think there's anything wrong with my Mr Ashby, sir, you're mistaken, and you may tell Mr Lydgate I said so."'''
 effects = ["clue:agency"]
 
 # ---------------------------------------------------------------- clues
@@ -465,7 +482,7 @@ text = "Brancaleone's photograph of the Vermeer after cleaning, dated 28 May: th
 
 [clues.branc_ashby]
 part = "london"
-text = "Brancaleone: Ashby came on 20 May to ask when the Vermeer would be ready, and stayed an hour watching him work, asking about his varnishes, how to make old crackle stand up, and what spirit he used."
+text = "Brancaleone: while he had the Vermeer, Wynn came twice and Lydgate's clerk once, to ask when it would be ready; nobody else saw it."
 
 [clues.copies]
 part = "london"
@@ -473,7 +490,7 @@ text = "On Brancaleone's big easel, under a cloth: a new copy, all but finished,
 
 [clues.lucia_copies]
 part = "london"
-text = "Lucia Brancaleone: her father sometimes paints copies of pictures he cleans, and dealers sell them as 'school of'. The one on the easel is the Easterbrook Hobbema, cleaned last year. 'It is not the Vermeer.'"
+text = "Lucia Brancaleone: her father sometimes paints copies of pictures he cleans, and dealers sell them as 'school of'. The one on the easel is the Easterbrook Hobbema, cleaned last year."
 
 [clues.glaze_book]
 part = "london"
@@ -485,11 +502,11 @@ text = "Mr Glazebrook: his firm fits with four brass plates and screws and fills
 
 [clues.toft]
 part = "london"
-text = "Toft, Glazebrook's foreman: Ashby sat by his bench all the morning of the 14th while he fitted it, asking how things were done and talking of Paris; called for it on the 15th at 3:30 and carried it to his cab himself. 'Very handy with his hands; he'd done carpentering.'"
+text = "Toft, Glazebrook's foreman: Ashby brought the Vermeer on the morning of the 14th, waited while it was taken out of the old frame, and went; he called for it on the 15th at 3:30 and took it to his cab."
 
 [clues.pedley]
 part = "london"
-text = "Pedley, four-wheeler driver at the St James's Street rank: on 15 June, driving Ashby and the picture back from Long Acre, he was told to stop at 31 Cambridge Street, Pimlico, 'for some papers'; Ashby took the case in with him and was a good twenty minutes, then came out with it and went on to King Street."
+text = "Pedley, four-wheeler driver at the St James's Street rank: on 15 June he drove Ashby and the picture straight back from Long Acre to King Street; Ashby held the case on his knees the whole way, and they never stopped."
 
 [clues.oakshott]
 part = "london"
@@ -497,15 +514,27 @@ text = "Sergeant Oakshott, Vine Street: PC Dunmore, 214 C, was on the strongroom
 
 [clues.dunmore_night]
 part = "london"
-text = "PC Dunmore: never left his chair, which was set across the strongroom door; Fludd brought him a drop at three and he dozed an hour, but nobody could have passed without walking over his legs; both locks were fast when he tried them at six."
+text = "PC Dunmore: never left his chair, set across the strongroom door, and was wide awake all night (he says); nobody could have passed without walking over his legs; both locks were fast when he tried them at six."
 
 [clues.dunmore_morning]
 part = "london"
-text = "PC Dunmore: Ashby came down first, a little before seven, with his folder under his arm, and chatted by the door about French policemen until Pomfret opened up; then went in with the porters to help, and Fludd after; then Fludd found the card."
+text = "PC Dunmore: the clerk came down first, a little before seven; then Pomfret opened up and the porters began carrying lots upstairs. Dunmore went off at seven."
+
+[clues.toft_fournier]
+part = "london"
+text = "Toft: on the evening of 14 June, with the framed Vermeer left on his bench for collection next day, Fournier, a French journeyman gilder working a fortnight at Glazebrook's, stayed late alone with the key 'to finish a gilding'. Next morning he had gone, and never came back for his second week's wages. Young, clean-shaven, quick, clever hands; a little white scar on the back of his left hand, like a new moon."
+
+[clues.glaze_wages]
+part = "london"
+text = "Glazebrook's wages book: 'Fournier, A. Gilder (French). 3 June to 15 June. Lodging, 31 Cambridge Street, Pimlico. Second week, 30s.: not called for.'"
+
+[clues.dunmore_doze]
+part = "london"
+text = "PC Dunmore, shown the gin: Fludd brought it at three and he dozed an hour on his chair across the strongroom door; the locks were fast at six."
 
 [clues.agency]
 part = "london"
-text = "Mrs Burrows, Burrows' Agency: the letter Ashby brought is not hers: the heading's type is wrong, and it is signed 'J. Burrows', though her husband Joseph has been dead two years and she signs 'E. Burrows'. Her Valentine Ashby is forty-one, tall, red-haired, freckled, and a teetotaller, and has been at Margate since 10 June on a private engagement taken by letter, keeping a hotel's books at Cliftonville; his postcard came Thursday. The man in King Street is not her Mr Ashby."
+text = "Mrs Burrows, Burrows' Agency: the letter is hers. Her Valentine Ashby is twenty-five, slim, dark, quick at figures and handy with a camera; six years on her books without a complaint; he keeps his mother in Camberwell."
 
 # ---------------------------------------------------------------- hints
 
@@ -530,7 +559,7 @@ text = "In the studio, EXAMINE THE BIG EASEL."
 [[hints]]
 id = "framers"
 when = "clue:frame|clue:ashby_frame|clue:day_book"
-done = ["clue:glaze_book", "clue:glaze_fit", "clue:toft"]
+done = ["clue:glaze_book", "clue:glaze_fit", "clue:toft", "clue:toft_fournier", "clue:glaze_wages"]
 texts = [ "\"The new frame came from Long Acre, Watson. Framers keep books, and remember how they fit.\"" ]
 [[hints.parts]]
 done = "clue:glaze_fit"
@@ -541,12 +570,18 @@ text = "Go SOUTH into the workroom and EXAMINE THE BIG BOOK."
 [[hints.parts]]
 done = "clue:toft"
 text = "TALK TO TOFT and ASK HIM ABOUT THE YOUNG GENTLEMAN."
+[[hints.parts]]
+done = "clue:toft_fournier"
+text = "Ask Toft ABOUT THE 14TH."
+[[hints.parts]]
+done = "clue:glaze_wages"
+text = "In the shop, EXAMINE THE WAGES BOOK."
 
 [[hints]]
 id = "cabman"
 when = "clue:day_book"
 done = "clue:pedley"
-texts = [ "\"The day book says a four-wheeler from the rank, Watson. Cabmen remember stops; they are paid by them.\"" ]
+texts = [ "\"The day book says a four-wheeler from the rank, Watson. Cabmen remember every fare that was any trouble.\"" ]
 [[hints.parts]]
 done = "clue:pedley"
 text = "EAST of King Street, at the rank in St James's Street, TALK TO PEDLEY and ASK HIM ABOUT LYDGATE'S WORK."
@@ -554,7 +589,7 @@ text = "EAST of King Street, at the rank in St James's Street, TALK TO PEDLEY an
 [[hints]]
 id = "vine_street"
 when = "clue:arrivals|clue:fludd_night"
-done = ["clue:oakshott", "clue:dunmore_night", "clue:dunmore_morning"]
+done = ["clue:oakshott", "clue:dunmore_night", "clue:dunmore_morning", "clue:dunmore_doze"]
 texts = [ "\"A constable sat at that door all night, Watson. Hear him.\"" ]
 [[hints.parts]]
 done = "clue:oakshott"
@@ -565,15 +600,17 @@ text = "Go UP to the section house, TALK TO DUNMORE, and ASK HIM ABOUT LAST NIGH
 [[hints.parts]]
 done = "clue:dunmore_morning"
 text = "Ask Dunmore ABOUT THIS MORNING."
+[[hints.parts]]
+done = "clue:dunmore_doze"
+text = "Take the gin bottle from Fludd's cupboard and SHOW THE GIN BOTTLE TO DUNMORE."
 
 [[hints]]
 id = "agency"
-when = ["clue:day_book", "clue:toft|clue:glaze_book"]
+when = "clue:ashby_self"
 done = "clue:agency"
 texts = [
-  "\"Everyone in this business has a history, Watson, except the one man who has a letter instead.\"",
-  "\"Mr Lydgate keeps his clerk's agency letter in his safe. The agency is in Soho.\"",
+  "\"Every new face in that house came from somewhere, Watson. Find out where.\"",
 ]
 [[hints.parts]]
 done = "clue:agency"
-text = "At King Street, ASK LYDGATE ABOUT THE AGENCY LETTER; then CAB TO SOHO, go WEST up the stair, and SHOW THE AGENCY LETTER TO MRS BURROWS."
+text = "At King Street, ASK LYDGATE ABOUT THE REFERENCES; then CAB TO SOHO, go WEST up the stair, and SHOW THE AGENCY LETTER TO MRS BURROWS."

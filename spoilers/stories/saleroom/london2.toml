@@ -23,7 +23,7 @@ text = "We drove out by Hyde Park Corner to Belgrave Square, where the great whi
 [case.travel.places.cambridge_street]
 name = "Pimlico"
 aliases = ["pimlico", "cambridge street", "31 cambridge street", "no 31", "no 31 cambridge street"]
-when = "clue:pedley"
+when = "clue:glaze_wages"
 text = "We drove down to Pimlico, through long, flat, cream-coloured streets of lodging houses, five minutes' walk from Victoria station."
 
 # ---------------------------------------------------------------- rooms
@@ -118,11 +118,11 @@ A narrow hall smelling of soap and coal smoke, with a hat-stand and a stair. A l
 [rooms.lodging_hall.exits]
 east = { to = "cambridge_street", aliases = ["street", "out"] }
 out = { to = "cambridge_street", aliases = ["street"] }
-up = { to = "ashby_room", aliases = ["stair", "first floor", "his room", "ashby's room"] }
+up = { to = "ashby_room", aliases = ["stair", "first floor", "his room", "fournier's room"] }
 
 [rooms.ashby_room]
-name = "Mr Ashby's Room"
-aliases = ["ashby's room", "room", "first floor back"]
+name = "The First Floor Back"
+aliases = ["first floor back", "room", "fournier's room"]
 description = """
 A first-floor back room, very bare and very clean: a bed stripped to the mattress, a wardrobe with its door open on nothing, a deal table under the window, and a small grate with ashes in it. Whoever had lived there had gone, and taken almost everything. The stair went down.
 """
@@ -140,10 +140,10 @@ description = "A doorman in plum and gold, and luggage for Chicago."
 
 [items.packing_case]
 name = "packing case"
-aliases = ["case", "long flat packing case", "crate", "the hobbema", "hobbema"]
+aliases = ["case", "long flat packing case", "crate", "oil painting"]
 location = "suite"
 scenery = true
-description = "A long, flat packing case of new deal, roped and stencilled for shipment: \"C. PETTENGILL, CHICAGO, ILL., U.S.A. FRAGILE. WITH CARE. PER S.S. CAMPANIA, LIVERPOOL, 29TH JUNE.\" And on a luggage label tied to the rope, in a careless hand: \"Hobbema. Road with mill.\""
+description = "A long, flat packing case of new deal, roped and stencilled for shipment: \"C. PETTENGILL, CHICAGO, ILL., U.S.A. OIL PAINTING. FRAGILE. WITH CARE. PER S.S. CAMPANIA, LIVERPOOL, 29TH JUNE.\" It was about four feet by three."
 clue = "hobbema_case"
 
 [items.suite_windows]
@@ -377,11 +377,11 @@ unknown_topic = '''"I'm sure I couldn't say," said Mrs Gillam.'''
 unknown_show = '''Mrs Gillam sniffed at it. "No."'''
 
 [[characters.gillam.greeting]]
-text = '''"Mr Ashby? First floor back. He's gone, as of this morning; paid up to the end of the month, and very handsome. You can go up; there's nothing in it. I can tell you about Mr Ashby, if you like, for what it's worth. And his trunk."'''
+text = '''"Mr Fournier? The French gentleman? First floor back. He's gone, as of this morning; paid up to the end of the month, and very handsome. You can go up; there's nothing in it. I can tell you about Mr Fournier, if you like, for what it's worth. And his trunk."'''
 
 [[characters.gillam.topics.ashby]]
-aliases = ["mr ashby", "ashby", "him", "lodger", "what it's worth"]
-text = '''"Six weeks he's had the room. Paid in advance, gold. A very pleasant young gentleman, very quiet, very clean; I never had a cleaner. Out all day at his office, and out half the night too, and a fire in his grate in June, which I don't hold with. Talks French in his sleep, I've heard him through the wall; and always on about Dieppe, and how pretty it is, and the cliffs, and the boats. I said to my sister, that's no Englishman, whatever his name is."'''
+aliases = ["mr fournier", "fournier", "him", "lodger", "the french gentleman", "what it's worth"]
+text = '''"Six weeks he had the room. Paid in advance, gold. A very pleasant young gentleman, very quiet, very clean; I never had a cleaner. A gilder, he said, at a framer's in Long Acre, though since last Saturday fortnight he's not been to it, but out all hours, and in and out in all sorts of clothes, which I put down to the French. A fire in his grate in June, which I don't hold with. And always on about Dieppe, and how pretty it is, and the cliffs, and the boats."'''
 effects = ["clue:gillam_ashby"]
 
 [[characters.gillam.topics.trunk]]
@@ -393,7 +393,7 @@ effects = ["clue:gillam_trunk"]
 
 [clues.hobbema_case]
 part = "london"
-text = "In Pettengill's suite at the Savoy: a long flat packing case stencilled for Chicago by the Campania from Liverpool on 29 June, labelled 'Hobbema. Road with mill.'"
+text = "In Pettengill's suite at the Savoy: a long flat packing case, about four feet by three, stencilled 'oil painting' for Chicago by the Campania from Liverpool on 29 June."
 
 [clues.pettengill_vermeer]
 part = "london"
@@ -445,23 +445,23 @@ text = "Lord Easterbrook admits he sold the Hobbema to Pettengill privately in M
 
 [clues.gillam_ashby]
 part = "london"
-text = "Mrs Gillam, landlady, 31 Cambridge Street, Pimlico: Ashby had the room six weeks, paid in gold; out all day and half the night; a fire in his grate in June; talks French in his sleep; always on about Dieppe. 'That's no Englishman.'"
+text = "Mrs Gillam, landlady, 31 Cambridge Street, Pimlico: Mr Fournier, a young French gilder, had the room six weeks, paid in gold; since about the 15th not at work but out all hours, in all sorts of clothes; a fire in his grate in June; always on about Dieppe."
 
 [clues.gillam_trunk]
 part = "london"
-text = "Mrs Gillam: Ashby's trunk went at six this morning by the carrier to the cloak room at Victoria, to be called for, labelled for the Newhaven boat. He said he was off to France tonight on holiday."
+text = "Mrs Gillam: Fournier's trunk went at six this morning by the carrier to the cloak room at Victoria, to be called for, labelled for the Newhaven boat. He said he was off to France tonight on holiday."
 
 [clues.ashby_grate]
 part = "london"
-text = "In the grate of Ashby's room: the charred ends of hard, dark-grained sticks (oak), and among the ashes a dozen little old square-headed iron tacks, rusty."
+text = "In the grate of Fournier's room: the charred ends of hard, dark-grained sticks (oak), and among the ashes a dozen little old square-headed iron tacks, rusty."
 
 [clues.pointes]
 part = "london"
-text = "On Ashby's table: a French paper packet, 'Pointes de Paris, 15 mm.', half full of round-headed wire nails, the same as those in the back of the picture in the strongroom."
+text = "On Fournier's table: a French paper packet, 'Pointes de Paris, 15 mm.', half full of round-headed wire nails, the same as those in the back of the picture in the strongroom."
 
 [clues.newhaven_bill]
 part = "london"
-text = "On Ashby's table: the LB&SCR bill for Paris by Newhaven and Dieppe, night service: Victoria 8:45 p.m., Newhaven 10:45, Dieppe 3:15 a.m., Paris 7:15 a.m. The 8:45 underlined."
+text = "On Fournier's table: the LB&SCR bill for Paris by Newhaven and Dieppe, night service: Victoria 8:45 p.m., Newhaven 10:45, Dieppe 3:15 a.m., Paris 7:15 a.m. The 8:45 underlined."
 
 # ---------------------------------------------------------------- hints
 
@@ -478,7 +478,7 @@ done = "clue:hobbema_case"
 text = "In the suite, EXAMINE THE PACKING CASE."
 [[hints.parts]]
 done = "clue:pettengill_hobbema"
-text = "Ask Pettengill ABOUT THE HOBBEMA."
+text = "Ask Pettengill ABOUT THE CASE."
 [[hints.parts]]
 done = "clue:pettengill_wynn"
 text = "Ask Pettengill ABOUT MR WYNN."
@@ -521,12 +521,12 @@ text = "Ask Lord Easterbrook ABOUT THE HOBBEMA."
 
 [[hints]]
 id = "lodging"
-when = "clue:pedley"
+when = "clue:glaze_wages"
 done = ["clue:gillam_ashby", "clue:gillam_trunk", "clue:ashby_grate", "clue:pointes", "clue:newhaven_bill"]
-texts = [ "\"Ashby stopped twenty minutes in Pimlico with the picture, Watson. Go and see where.\"" ]
+texts = [ "\"The French gilder who worked late lodged in Pimlico, Watson. Go and see.\"" ]
 [[hints.parts]]
 done = "clue:gillam_ashby"
-text = "CAB TO PIMLICO, go WEST into No. 31, TALK TO MRS GILLAM, and ASK HER ABOUT MR ASHBY."
+text = "CAB TO PIMLICO, go WEST into No. 31, TALK TO MRS GILLAM, and ASK HER ABOUT MR FOURNIER."
 [[hints.parts]]
 done = "clue:gillam_trunk"
 text = "Ask Mrs Gillam ABOUT HIS TRUNK."

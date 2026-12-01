@@ -716,8 +716,11 @@ Exploration premises:
   near the very end**, and **learning it starts the race** (he is getting the real
   painting away). **He slips out of custody in the conclusion**, as Lupin always does.
   In 1895 he is young, early in his career (Leblanc's first story is 1905).
-  - **Built 2026-11-30**: case id `saleroom`, "The Saleroom", 1895, shillings: 39
-    rooms, 24 people, 65 clues, 9 shillings; the plan is in
+  - **Built 2026-11-30, then recast the same day** (I let slip who it was; the user
+    asked for a different answer, chosen privately, plus a subtlety and linearity pass
+    from a fresh reviewer): case id `saleroom`, "The Saleroom", 1895, shillings: 41
+    rooms, 24 people, 70 clues, 9 shillings. A wire to Paris whose reply arrives some
+    turns later is part of the late chain; `final.lead_in` may be a list; the plan is in
     `spoilers/stories/saleroom/bible.md` (private). Open from the start: the auction
     house in King Street, and across London the restorer (Fitzroy Square), the framers
     (Long Acre), the St James's Street rank, Vine Street station, the agency (Soho),
