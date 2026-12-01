@@ -672,6 +672,7 @@ follows_when = "flag:guide"
 follows_in = ["front_hall", "saleroom", "east_gallery", "partners_room", "catalogue_room", "roof_studio", "strong_passage", "strongroom", "watchman_room", "porters_yard", "packing_room"]
 description = "Mr Valentine Ashby, the firm's clerk for the season: a slim, dark, quick young man of five-and-twenty, very neat, with a pleasant open face and a pencil behind his ear, who seemed to know where everything in the house was kept. His left hand was bound up in a handkerchief."
 presence = [
+  { when = ["!flag:guide", "met:ashby"], text = "Mr Ashby, the clerk, stood by the window with a sheaf of papers." },
   { when = "!flag:guide", text = "A slim, dark young clerk stood by the window with a sheaf of papers." },
   { silent = true },
 ]
