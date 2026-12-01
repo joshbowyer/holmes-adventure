@@ -674,7 +674,7 @@ description = "Mr Valentine Ashby, the firm's clerk for the season: a slim, dark
 presence = [
   { when = ["!flag:guide", "met:ashby"], text = "Mr Ashby, the clerk, stood by the window with a sheaf of papers." },
   { when = "!flag:guide", text = "A slim, dark young clerk stood by the window with a sheaf of papers." },
-  { silent = true },
+  { text = "Mr Ashby, our guide, was at my elbow." },
 ]
 unknown_topic = '''"I'm afraid I don't know, Doctor," said Ashby, with a rueful smile.'''
 unknown_show = '''Ashby looked at it with bright interest. "I'm afraid I can't help you there, Doctor."'''
