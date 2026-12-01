@@ -150,7 +150,7 @@ out = { to = "strong_passage", aliases = ["passage"] }
 name = "The Porters' Yard"
 aliases = ["porters' yard", "yard"]
 description = """
-A cobbled yard behind the house, where the vans come in from Bury Street: a big double gate, a van with its shafts down, and a glass-fronted office by the house door, where a burly foreman in a green baize apron was writing in a book. A door to the south led to the packing room; the hall was to the east.
+A cobbled yard behind the house, where the vans come in from Bury Street: a big double gate, a van with its shafts down, and a glass-fronted office by the house door, where a burly foreman in a green baize apron was writing in the yard's day book. A door to the south led to the packing room; the hall was to the east.
 """
 [rooms.porters_yard.exits]
 east = { to = "front_hall", aliases = ["hall", "house door", "front hall"] }
@@ -482,15 +482,12 @@ name = "office"
 aliases = ["glass-fronted office", "glass office"]
 location = "porters_yard"
 scenery = true
-container = true
-surface = true
-description = "The foreman's little glass-fronted office."
-details = [ { when = "loc:day_book:yard_office", text = "On the sill inside lay the day book, in which every lot that goes in or out of the yard is entered." } ]
+description = "The foreman's little glass-fronted office, with the day book open on its sill, in which every lot that goes in or out of the yard is entered."
 
 [items.day_book]
 name = "day book"
-aliases = ["book", "yard book"]
-location = "yard_office"
+aliases = ["book", "yard book", "yard's day book", "his book"]
+location = "porters_yard"
 scenery = true
 description = """
 The yard's day book, every lot in and out, with the date and the hour and who went with it. I ran my finger down the entries for lot 87:
@@ -983,7 +980,7 @@ text = "The yard's day book, lot 87: 14 May out to Brancaleone (escort Wynn); 1 
 
 [clues.moxey]
 part = "house"
-text = "Moxey, foreman: every lot goes out with somebody from the house, and is written down."
+text = "Moxey, foreman: every lot that leaves the house goes with somebody from the house, and is written down in his day book. The Vermeer has been out twice: to the restorer's with Mr Wynn, and to Glazebrook's for its frame with Mr Ashby."
 
 [clues.tins]
 part = "house"
@@ -1113,7 +1110,7 @@ done = "clue:moxey"
 text = "WEST of the hall, in the porters' yard, TALK TO MOXEY and ASK HIM ABOUT THE DAY BOOK."
 [[hints.parts]]
 done = "clue:day_book"
-text = "EXAMINE THE OFFICE, then EXAMINE THE DAY BOOK."
+text = "In the yard, EXAMINE THE DAY BOOK."
 [[hints.parts]]
 done = "clue:tins"
 text = "SOUTH of the yard, in the packing room, EXAMINE THE TINS."
