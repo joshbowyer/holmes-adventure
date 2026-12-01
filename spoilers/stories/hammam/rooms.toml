@@ -43,6 +43,7 @@ south = { to = "hall", aliases = ["hall", "entrance hall", "out"] }
 north = { to = "lobby", aliases = ["lobby", "hot rooms", "hot-room lobby"] }
 east = { to = "divan", aliases = ["divan", "coffee divan", "coffee room", "reading room"] }
 up = { to = "gallery", aliases = ["stair", "stairs", "gallery"] }
+chute = { blocked = "The little iron door was the mouth of a linen chute, and no way for anything bigger than a towel.", aliases = ["iron door", "little iron door", "linen chute", "door"] }
 
 [rooms.gallery]
 name = "The Gallery"

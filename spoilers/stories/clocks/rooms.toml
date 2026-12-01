@@ -219,6 +219,7 @@ A cobbled yard behind the inn, with the station omnibus standing under a cart-sh
 [rooms.inn_yard.exits]
 west = { to = "tap", aliases = ["tap", "inn"] }
 in = { to = "tap", aliases = ["tap", "inn"] }
+stable = { blocked = "The grey mare had the stall to herself, and laid her ears back at me over the half-door. I left her to it.", aliases = ["stables", "half-door", "stall", "loose box"] }
 
 [rooms.parlour]
 name = "The Inn Parlour"

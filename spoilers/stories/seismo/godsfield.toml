@@ -73,6 +73,7 @@ A wide landing at the top of the stair, with the bedroom doors shut round it and
 """
 [rooms.g_landing.exits]
 down = { to = "g_hall", aliases = ["stair", "stairs", "hall"] }
+in = { blocked = "The bedroom doors were shut, and it was not my place to go opening them in a house of mourning.", aliases = ["bedrooms", "bedroom", "bedroom doors", "doors", "door"] }
 
 [rooms.g_kitchen]
 name = "The Kitchen"

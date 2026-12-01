@@ -176,6 +176,7 @@ The officers' saloon: a long mahogany table under a skylight, swivel chairs bolt
 out = { to = "main_deck", aliases = ["deck", "main deck"] }
 west = { to = "mate_cabin", aliases = ["mate's cabin"] }
 south = { to = "captain_cabin", aliases = ["master's cabin"] }
+pantry = { blocked = "The hatch was a serving hatch, with a shelf in it, and Pennock's pantry was no bigger than a cupboard behind it. There was no getting in that way.", aliases = ["hatch", "steward's pantry", "serving hatch"] }
 
 [rooms.mate_cabin]
 name = "The Chief Officer's Cabin"

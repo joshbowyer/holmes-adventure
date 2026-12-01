@@ -136,6 +136,7 @@ out = { to = "yard", aliases = ["yard"] }
 down = { to = "new_well", aliases = ["new well", "ladder", "well", "hatch"] }
 west = { to = "west_end", aliases = ["arch", "west end", "old well"] }
 up = { to = "straw_loft", aliases = ["loft", "straw loft"] }
+north = { blocked = "The old loading door was barred across, and I left the bar where it was. The wharf was to be had by the alley from the yard.", aliases = ["loading door", "old loading door", "door to the wharf", "door"] }
 
 [rooms.west_end]
 name = "The West End of the Well-House"

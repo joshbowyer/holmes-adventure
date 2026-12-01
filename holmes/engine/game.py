@@ -450,17 +450,7 @@ class Game:
             self.fail("Which way?")
             return
         exits = self.exits()
-        key = cmd.obj if cmd.obj in exits else None
-        if key is None:
-            words = cmd.obj.replace("-", " ").split()
-            for d, ex in exits.items():
-                names = [a.lower() for a in ex.get("aliases", [])]
-                if ex.get("to"):
-                    names += self.story.names_for(ex["to"])
-                vocab = {w for n in names for w in n.replace("-", " ").split()}
-                if cmd.obj in names or (words and all(w in vocab for w in words)):
-                    key = d
-                    break
+        key = self._exit_key(cmd.obj)
         if key is None and self.travel_place(cmd.obj, quiet=True):
             self.travel(cmd.obj)
             return
@@ -477,6 +467,21 @@ class Game:
         if ex.get("text"):
             self.say(ex["text"])
         self.enter(ex["to"])
+
+    def _exit_key(self, phrase: str) -> str | None:
+        """The exit a phrase names: its direction, or any of its names or its room's."""
+        exits = self.exits()
+        if phrase in exits:
+            return phrase
+        words = phrase.replace("-", " ").split()
+        for d, ex in exits.items():
+            names = [a.lower() for a in ex.get("aliases", [])]
+            if ex.get("to"):
+                names += self.story.names_for(ex["to"])
+            vocab = {w for n in names for w in n.replace("-", " ").split()}
+            if phrase in names or (words and all(w in vocab for w in words)):
+                return d
+        return None
 
     def do_look(self, cmd: Command) -> None:
         self.describe_room()
@@ -632,6 +637,20 @@ class Game:
         if not cmd.obj:
             self.fail(f"{verb.capitalize()} what?")
             return
+        if opening:
+            # OPEN THE DOOR where the door is a way on rather than a thing: a shut way
+            # gives its reason, as GO would; an openable thing of that name still wins.
+            key = self._exit_key(cmd.obj)
+            found = self.match(cmd.obj, self.scope())
+            if len(found) == 1 and self.try_actions(verb, found[0]):
+                return                       # the story's own answer comes first
+            if key is not None and not any(self.story.items.get(t, {}).get("openable")
+                                           for t in found):
+                ex = self.exits()[key]
+                if not ex.get("to") or not check(self.state, ex.get("when")):
+                    if not found or self.story.items.get(found[0], {}).get("scenery"):
+                        self.fail(ex.get("blocked", "The way is barred."))
+                        return
         tid = self.resolve(cmd.obj)
         if tid is None or self.try_actions(verb, tid):
             return

@@ -819,7 +819,9 @@ Exploration premises:
   river path would also give). **A door named in a room is read as a way through**
   (user, 2026-12-01): if it isn't an exit, give it a blocked exit (an exit with no
   `to`) that says why and points to what can be seen, and let plural and singular
-  ("huts", "hut") reach the same item.
+  ("huts", "hut") reach the same item. OPEN on such a door gives the same reason
+  (unless a story action or an openable item answers first). Every case was swept
+  for this on 2026-12-01.
 - **The rest of the technology backlog is set aside** (user, 2026-12-01: "not really
   feeling the other tech plots"). Next, explore **the 1900s, up to 1903** (user,
   2026-12-01: the timeline now runs through 1903, Holmes and Watson's last years

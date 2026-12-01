@@ -40,6 +40,7 @@ A narrow hall with a long stair going up and up into the dark, past the doors of
 west = { to = "regent_street", aliases = ["street", "regent street", "out"] }
 out = { to = "regent_street", aliases = ["street"] }
 up = { to = "reception", aliases = ["stair", "stairs", "photographer's rooms", "top floor", "lomax's"] }
+doors = { blocked = "The dentist and the dressmaker and the rest kept their doors shut, and they were nothing to do with Mr Lomax.", aliases = ["dentist", "court dressmaker", "dressmaker", "other doors", "door"] }
 
 [rooms.reception]
 name = "Mr Lomax's Reception Room"

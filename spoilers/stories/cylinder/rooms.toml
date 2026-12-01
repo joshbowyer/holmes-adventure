@@ -146,6 +146,7 @@ A narrow, brown-papered passage smelling of cabbage and furniture polish, with a
 [rooms.prout_hall.exits]
 out = { to = "kentish_street", aliases = ["street", "terrace"] }
 south = { to = "kentish_street", aliases = ["street"] }
+kitchen = { blocked = "That was Mrs Prout's kitchen, and she looked at me as though I meant to steal the dinner. I stayed in the passage.", aliases = ["door at the back", "back door", "kitchen door", "back", "door"] }
 up = { to = "orme_room", when = "flag:prout_ok", blocked = "Mrs Prout planted herself at the foot of the stairs. \"Them's Mr Quarrie's rooms, sir, and he pays for them.\"", aliases = ["stairs", "stair", "quarrie's rooms", "upstairs"] }
 
 [rooms.orme_room]
@@ -165,4 +166,5 @@ A deep stone porch under the black tower, cold even in May. On the wall hung a p
 """
 [rooms.church_porch.exits]
 west = { to = "kentish_street", aliases = ["street", "terrace", "out"] }
+in = { blocked = "I had no business in the church itself; the old man in the cassock came to the door readily enough when he was spoken to.", aliases = ["church", "door", "open door", "inside", "aisle", "nave"] }
 out = { to = "kentish_street", aliases = ["street"] }
