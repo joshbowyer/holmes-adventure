@@ -301,6 +301,33 @@ must never learn it outside the game.
   mechanic), Snow Tracks, The Watermark, Winter Quarters, The Waxworks, The Department
   Store, The Time Ball, The Tea Warehouse.
 
+- Added 2026-12-01 (chosen by the user from ten hooks, now the timeline runs to 1903;
+  each to be built big and open, per "Direction from here"):
+
+| Story (working title) | Year | Hook and puzzle style |
+|---|---|---|
+| The Postponed Coronation | June 1902 | A death in a hired window on the route; alibis built round a day that was cancelled. Rebuild what people really did |
+| The Thousand Miles Trial | 1900 | The motor-car trial, Bristol to Edinburgh: a driver dead between control stations; control cards, hill-climb times, the 12 mph limit |
+| The Balloon Race | 1902 | Gas balloons from a London gasworks; one comes down in Kent with its pilot dead. Reconstruct the flight from wind, ballast, gas and sightings |
+| The Exchange | 1902 | A telephone exchange's call tickets show a call that could not have been made. Switchboard logic: who was connected to whom, and when |
+| The Game Book | August 1898 | A death on a Highland grouse moor; the lodge's game book, butts, beaters, loaders and drives fix who could have fired |
+| Polling Day | 1900 | The khaki election: an agent dead on polling day; the marked register, canvass books and the carriages hired to bring voters |
+| The Reading Room | 1897 | The British Museum: a scholar dead, a manuscript forged; call slips, numbered desks, readers and dates to cross-check |
+| The Trial | 1901 | Holmes thinks the man in the dock is innocent; investigate London between sittings and choose the defence's questions in court; the verdict is the deadline |
+
+  Not chosen: Mafeking Night, The Cresta Run.
+
+- **Cipher cases** (the user wanted another after The Chess Column; chosen 2026-12-01):
+
+| Story (working title) | Year | Hook and cipher |
+|---|---|---|
+| The Playfair Telegrams | 1900 | A War Office cipher clerk dead; Boer War telegrams to and from the Cape have been read. Playfair (digraphs from a 5×5 keyword square, really used in that war): recover the keyword from fragments, then decode by hand |
+| The Language of Flowers | 1896 | A florist's book shows anonymous weekly bouquets to a Kensington house; after the last, a woman there is dead. Floriography: flower, colour, number and order make a sentence; the period's handbooks disagree, and that is part of the puzzle |
+
+  Not chosen: The Score (musical notes), The Cable Code, The Piano Roll, The Sampler.
+  Avoid the canon's ciphers: the dancing men, *The Valley of Fear*'s book cipher, *The
+  Gloria Scott*'s every-third-word, *The Red Circle*'s signals.
+
 - **The long London case** (user's idea, 2026-11-30; next to be built, before The
   Saleroom). A serial killer, Holmes and Watson one step behind him across London. Three
   to four times a usual case (about 50-60 rooms, 40+ people, 150-200 clues). Agreed
