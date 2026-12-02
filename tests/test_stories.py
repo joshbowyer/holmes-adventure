@@ -442,6 +442,22 @@ class StoryTests(unittest.TestCase):
         g.handle("examine railings")
         self.assertIn(data["items"]["railings"]["description"][:30], " ".join(g.io.output[mark:]))
 
+    def test_trial_adjournment_stays_in_the_hall(self):
+        # user, 2026-12-02: at the luncheon adjournment an evening's closing-time event
+        # (the prison shuts at eight) saw Watson out into the street, which read as failure
+        d = [d for d in build.source_dirs() if d.name == "trial"][0]
+        data = build.load_source(d)
+        walk = data["test"]["walkthrough"]
+        g = Game(Story({k: v for k, v in data.items() if k != "test"}),
+                 ScriptedConsole(list(walk)), autosave=False)
+        g.enter(g.state.room)
+        while g.io.inputs and g.io.inputs[0] != "notebook":
+            g.handle(g.io.inputs.pop(0))
+        self.assertEqual(g.state.room, "bailey_hall")
+        g.handle("south")
+        g.handle("north")
+        self.assertEqual(g.state.room, "bailey_hall", "the hall shut at the adjournment")
+
     def test_part_of_a_hyphened_name_reaches_the_thing(self):
         # user, 2026-12-02: EXAMINE TABLE in the Trial gave the passing-mention reply
         # for the "writing-table", which also holds a find

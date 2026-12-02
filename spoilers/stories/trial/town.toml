@@ -50,12 +50,13 @@ The street called the Old Bailey, narrow and dark, with the classic front of the
 """
 details = [
   { when = "eq:day:0", text = "It was shut and dark: the court does not sit on a Sunday." },
-  { when = ["ge:day:1", "ge:left:240"], text = "The court had risen, but the door stood open, and people still came and went in the hall. A notice by the door said that the prison closed to visitors at eight." },
-  { when = ["ge:day:1", "lt:left:240"], text = "Its door was shut for the night; the prison closes to visitors at eight." },
+  { when = "eq:day:3", text = "The court had risen for luncheon, and its door stood open." },
+  { when = ["ge:day:1", "lt:day:3", "ge:left:240"], text = "The court had risen, but the door stood open, and people still came and went in the hall. A notice by the door said that the prison closed to visitors at eight." },
+  { when = ["ge:day:1", "lt:day:3", "lt:left:240"], text = "Its door was shut for the night; the prison closes to visitors at eight." },
 ]
 [rooms.bailey_street.exits]
-north = { to = "bailey_hall", when = ["ge:day:1", "ge:left:240"], blocked = "The door of the Sessions House was shut and barred for the night.", aliases = ["sessions house", "door", "court", "in", "hall"] }
-in = { to = "bailey_hall", when = ["ge:day:1", "ge:left:240"], blocked = "The door of the Sessions House was shut and barred for the night.", aliases = ["sessions house"] }
+north = { to = "bailey_hall", when = ["ge:day:1", "ge:left:240|eq:day:3"], blocked = "The door of the Sessions House was shut and barred for the night.", aliases = ["sessions house", "door", "court", "in", "hall"] }
+in = { to = "bailey_hall", when = ["ge:day:1", "ge:left:240|eq:day:3"], blocked = "The door of the Sessions House was shut and barred for the night.", aliases = ["sessions house"] }
 
 [rooms.bailey_hall]
 name = "The Hall of the Sessions House"
@@ -63,6 +64,7 @@ aliases = ["hall", "sessions house"]
 description = """
 The draughty stone hall outside the courts, with long benches against the walls where witnesses wait to be called, a smell of wet umbrellas, and a few barristers' clerks going home with bags of papers. A stair at the back went down to the cells and the passage into Newgate, where prisoners on trial are kept between the sittings. The street was to the south.
 """
+details = [ { when = "flag:closing", text = "It was the luncheon adjournment. The evidence was all in, and when the court sat again Mr Verey would rise to address the jury with whatever case I had given him. [Nothing more is to be found or fetched. Type ACCUSE to give Mr Verey your case; STATUS shows how long until the court sits again.]" } ]
 [rooms.bailey_hall.exits]
 south = { to = "bailey_street", aliases = ["street", "out", "door", "old bailey"] }
 out = { to = "bailey_street", aliases = ["street"] }

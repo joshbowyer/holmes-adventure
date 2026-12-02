@@ -66,57 +66,57 @@ costs = { go = 1, take = 1, drop = 1, open = 2, close = 1, examine = 3, use = 2,
 # ---- who comes and goes
 
 [[case.every_turn]]
-when = ["lt:left:121", "loc:gresley:station", "at:station"]
+when = ["lt:day:3", "lt:left:121", "loc:gresley:station", "at:station"]
 text = "The station clock struck ten. Gresley buttoned his cape, took his lantern, and went out to his beat."
 effects = ["move:gresley:grove"]
 
 [[case.every_turn]]
-when = ["lt:left:121", "loc:gresley:station", "at:grove"]
+when = ["lt:day:3", "lt:left:121", "loc:gresley:station", "at:grove"]
 text = "A young constable in a wet cape came up the hill with his lantern and took his stand at the corner of Grove Lane."
 effects = ["move:gresley:grove"]
 
 [[case.every_turn]]
-when = ["lt:left:121", "loc:gresley:station"]
+when = ["lt:day:3", "lt:left:121", "loc:gresley:station"]
 effects = ["move:gresley:grove"]
 
 [[case.every_turn]]
-when = ["lt:left:435", "loc:ambrey:bailey_hall", "at:bailey_hall"]
+when = ["lt:day:3", "lt:left:435", "loc:ambrey:bailey_hall", "at:bailey_hall"]
 text = "Mr Ambrey folded his Times, looked at his watch, and went out into the street, where a cab was waiting for him."
 effects = ["move:ambrey:nowhere"]
 
 [[case.every_turn]]
-when = ["lt:left:435", "loc:ambrey:bailey_hall"]
+when = ["lt:day:3", "lt:left:435", "loc:ambrey:bailey_hall"]
 effects = ["move:ambrey:nowhere"]
 
 # ---- doors that shut
 
 [[case.every_turn]]
-when = ["lt:left:240", "at:bailey_hall|at:cells"]
+when = ["lt:day:3", "lt:left:240", "at:bailey_hall|at:cells"]
 text = "A warder came jingling his keys: the prison was shutting for the night, and the hall with it. I was shown out into the street."
 effects = ["goto:bailey_street"]
 
 [[case.every_turn]]
-when = ["lt:left:180", "at:hopkins_room"]
+when = ["lt:day:3", "lt:left:180", "at:hopkins_room"]
 text = "Nine o'clock struck on Big Ben. Hopkins stood up and reached for his hat. \"I'm off duty, Doctor, and so is this room,\" said he, and saw me down to the Embankment."
 effects = ["goto:whitehall_place"]
 
 [[case.every_turn]]
-when = ["lt:left:120", "at:no9_hall|at:study|at:drawing_room|at:kitchen|at:garden"]
+when = ["lt:day:3", "lt:left:120", "at:no9_hall|at:study|at:drawing_room|at:kitchen|at:garden"]
 text = "Mrs Sowden came to me with her candle. \"It's ten, sir,\" said she, \"and I lock up at ten, and go up; I'll not sit up in this house, not now.\" I could not keep her, and she saw me out and put up the chain behind me."
 effects = ["goto:grove"]
 
 [[case.every_turn]]
-when = ["lt:left:60", "at:ashlin_hall|at:landing|at:wilfrid_room"]
+when = ["lt:day:3", "lt:left:60", "at:ashlin_hall|at:landing|at:wilfrid_room"]
 text = "Mrs Ashlin was turning down the gas. \"Eleven, sir,\" said she apologetically, \"and I lock the door at eleven, for the lodgers' sake.\" I said good night, and she bolted it behind me."
 effects = ["goto:stockwell"]
 
 [[case.every_turn]]
-when = ["at:cushion", "lt:left:60", "lt:left:-30|eq:day:0"]
+when = ["lt:day:3", "at:cushion", "lt:left:60", "lt:left:-30|eq:day:0"]
 text = "\"Time, gentlemen, please!\" Kember was calling time and putting the lights out, and I went out with the rest into East Street."
 effects = ["goto:east_street"]
 
 [[case.every_turn]]
-when = ["at:fox", "lt:left:60", "lt:left:-30|eq:day:0"]
+when = ["lt:day:3", "at:fox", "lt:left:60", "lt:left:-30|eq:day:0"]
 text = "The landlord of the Fox called time, and I went out with the last of his customers into Grove Park."
 effects = ["goto:grove_park"]
 
