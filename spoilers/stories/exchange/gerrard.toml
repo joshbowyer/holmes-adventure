@@ -368,7 +368,7 @@ effects = ["clue:wetherell_tickets"]
 
 [[characters.wetherell.topics.girls]]
 aliases = ["my girls", "girls", "the girls", "the night turn", "operators"]
-text = '''"Miss Tallis, Miss Purefoy, Miss Corrie, and Miss Whitlock for the reliefs: good girls, all of them, and Miss Purefoy the best operator I have. They are in the retiring room."'''
+text = '''"Miss Tallis, Miss Purefoy, Miss Corrie, and Miss Whitlock for the reliefs: good girls, all of them, and Miss Purefoy the best operator I have. Miss Tallis and Miss Purefoy lodge together; they are inseparable. They are all in the retiring room."'''
 effects = ["clue:wetherell_girls"]
 
 # ---------------------------------------------------------------- the night turn
@@ -383,7 +383,7 @@ unknown_topic = '''"I don't know, I'm sure," said Miss Tallis.'''
 unknown_show = '''Miss Tallis looked at it over her knitting. "No."'''
 
 [[characters.tallis.greeting]]
-text = '''"Good morning, sir. Ethel Tallis, No. 17, position 7. Ask me about last night, if you like, my calls; I had the Albemarle on my position, poor gentleman."'''
+text = '''"Good morning, sir. Ethel Tallis, No. 17, position 7. Ask me about last night, if you like, my calls; I had the Albemarle on my position, poor gentleman. Or about Dora there; we lodge together, and came on together, so you may as well have us both."'''
 
 [[characters.tallis.topics.night]]
 aliases = ["last night", "night", "my calls", "calls", "the albemarle", "position 7"]
@@ -395,6 +395,9 @@ aliases = ["miss purefoy", "purefoy", "dora", "dora purefoy", "her break", "her 
 when = ["clue:fault_book|clue:halloran", "clue:relief_book|clue:whitlock"]
 text = '''She knitted a row before she answered, and lowered her voice. "Dora's a good girl, sir, and a clever one; cleverer than the rest of us put together. She's a young man, a gentleman, these six months; she keeps it very close. He sends a carriage for her of a Sunday to the corner, and once I saw his hand on the carriage door, a gentleman's hand with a big ring on it, a seal ring with a stag on it. That's all I know, and I'd not have told you that if you hadn't asked."'''
 effects = ["clue:tallis_dora"]
+
+[[characters.tallis.topics.dora]]
+text = '''"Dora? We've lodged together in Camden Town these three years, sir, and she's the best friend I have. A good girl, and a clever one; cleverer than the rest of us put together. She'll tell you herself what she did last night."'''
 
 [characters.purefoy]
 name = "Miss Purefoy"
@@ -418,6 +421,10 @@ aliases = ["the tickets", "tickets", "collected them", "ticket girl", "the bundl
 text = '''"I took the spikes at half past ten and tied the bundle, as I do when I'm ticket girl, and gave it to Miss Wetherell. That's all there is to it."'''
 effects = ["clue:purefoy_tickets"]
 
+[[characters.purefoy.topics.call]]
+aliases = ["mr esdaile", "esdaile", "half moon street", "the ticket", "your ticket", "ticket 6215", "6215", "the call", "her gentleman", "your gentleman", "young man", "ethel", "miss tallis"]
+text = '''"I know Mr Esdaile's number, Doctor, as I know a thousand numbers; I wrote the ticket at my board, and that's all I know of him. As for anything else, I don't see that it's your business, or the Company's." She folded her hands, and smiled at me, and said nothing more.'''
+
 [characters.whitlock]
 name = "Miss Whitlock"
 aliases = ["whitlock", "miss whitlock", "maud whitlock", "little fair one", "fair one", "relief"]
@@ -434,6 +441,10 @@ text = '''"Good morning, sir! Maud Whitlock, No. 26; I'm the relief. Ask me abou
 aliases = ["the reliefs", "reliefs", "who was off when", "relief", "position 8", "breaks"]
 text = '''"I relieved Miss Tallis on 7 from nine to a quarter past; Miss Purefoy on 8 from twenty to ten till five to ten; and Miss Corrie on 9 from ten past ten. I sit down at the girl's position and answer her lamps, and ticket everything in my own number, 26, so the supervisor knows whose work it is."'''
 effects = ["clue:whitlock"]
+
+[[characters.whitlock.topics.dora]]
+aliases = ["miss purefoy", "purefoy", "dora", "dora purefoy"]
+text = '''"Miss Purefoy? She's ever so clever, sir, and ever so kind to me when I came. But I don't know her really; nobody does but Miss Tallis. They lodge together."'''
 
 [characters.corrie]
 name = "Miss Corrie"
@@ -457,6 +468,10 @@ aliases = ["the torn ticket", "torn ticket", "torn", "ticket c", "7802", "pagnel
 when = "clue:tickets"
 text = '''"That's mine, seven-eight-oh-two; my number on it. The corner caught on the spike. Somebody on my position asked for Pagnell's, the wine merchants, at twenty-five to ten; one of the four thousands or a call office. I couldnae tell ye which."'''
 effects = ["clue:corrie_torn"]
+
+[[characters.corrie.topics.dora]]
+aliases = ["miss purefoy", "purefoy", "dora", "dora purefoy"]
+text = '''"Purefoy keeps herself to herself, and her business is her own. Ethel Tallis is the one that's thick with her; they share rooms. Ask Ethel."'''
 
 # ---------------------------------------------------------------- Halloran
 
