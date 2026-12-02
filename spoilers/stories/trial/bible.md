@@ -113,7 +113,7 @@ settlement theft (press|bank put). Good ending `broken` if amb_stick was put, el
 
 Rebuilt 2026-12-02 after play ("figured everything out on the first night with time to
 spare"; wants real pressure and prioritising). `left` = minutes before midnight. Sunday
-from 5:45 (375); Monday from 5:15 (405, the court rose at five); Tuesday from 6:15 (345)
+from 4:30 (450); Monday from 4:15 (465, the court rose at four); Tuesday from 6:15 (345)
 and it ends at NINE (left 180): Holmes needs Watson at Baker Street (Foreign Office), told
 in Tuesday's outro. Costs (case.clock): go 1, take 1, open 2, examine 3, talk 3, ask/show/
 tell 6, wait 15 (eased from 4/4/8 at the user's wish, 2026-12-02). Cabs by district (case.travel.time): Baker Street, St James's, the City
@@ -123,12 +123,12 @@ Walworth; across the river 35-45 min.
 Hours: Tolley in the Grove 5:00-7:00 (dusk). No. 9 shut at 10 (Mrs Sowden sees Watson
 out). Gresley on nights: at the station from 9:30, on his beat at the Grove corner from
 10. Hopkins at the Yard weekdays only, till 9. Hall and cells shut at 8; Ambrey in the
-hall Monday till 5:45. Mrs Ashlin locks at 11; Orpwood home weekdays from 7:15. Murphy
+hall Monday till 4:45. Mrs Ashlin locks at 11; Orpwood home weekdays from 7:15. Murphy
 till 11. Pubs: Sunday 6-11, weekdays past midnight; Larkin out on his round weekdays
 9-11. Merriman on the rank from 7.
 
-The walkthrough does everything with about an hour over each evening: Sunday ends
-10:54, Monday 10:32, Tuesday 8:05 (`[test] pressure`). A normal player will hardly do it all: the threads to
+Perfect play (the walkthrough, doing everything) takes about two-thirds of the time,
+the user's rule: Sunday ends 9:53, Monday about 9:20, Tuesday 8:05 (`[test] pressure`). A normal player will hardly do it all: the threads to
 drop are Quarles/Larkin, Kember (Murphy covers the blood), Orpwood (Mrs Ashlin covers the
 coat), Hopkins's exhibits, scenery, coins. Missing a Monday question is repaired by
 Wednesday's recalls; a wrong verdict goes back to Tuesday 6:15.

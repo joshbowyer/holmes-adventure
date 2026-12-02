@@ -28,7 +28,7 @@ Holmes had been lying back with his eyes closed. He opened them. "It is a better
 
 Verey looked at me doubtfully, and then at Holmes, and laid a fat bundle of papers on our table. "The depositions," said he. "Everything the Crown will call. My chambers are in Pump Court, in the Temple, if you want me; I shall be there every evening until one in the morning. Three days, gentlemen. The Crown will take two of them. On Wednesday I open the defence, and after the luncheon adjournment I address the jury, and the jury goes out."
 
-He took up his hat. It was a quarter to six, and the lamps were lit in Baker Street.
+He took up his hat. It was half past four, and the light was going over the roofs of Baker Street.
 """
 intro_note = "[This case runs over three evenings and three days in court. In the evenings you may go where you like in London (from the street, CAB TO any place you have heard of; MAP lists them, and in the street says how long each ride takes) until midnight, or RETIRE early. Everything takes time: a look at something a few minutes, a question five minutes or more, a cab across the river the better part of an hour. People keep their own hours, and doors shut at night. There is more to do than there are hours to do it in, so choose. STATUS (or TIME) shows the hour. Each morning the court sits, and you choose the questions Mr Verey puts to each witness (you may type NOTEBOOK there to look at your notes). Anything you have found counts only once a witness has said it in court. On Wednesday, at the luncheon adjournment, you give Mr Verey your case for his closing speech with ACCUSE. Sixpences found while exploring buy hints from Holmes with HINT.]"
 parts = [
@@ -40,15 +40,15 @@ parts = [
 ]
 
 [case.counters]
-left = 375
+left = 450
 day = 0
 
 [verbs]
 retire = ["retire", "sleep", "rest", "bed"]
 
 # ================================================================ the clock
-# `left`: minutes of the evening before midnight (375 is 5:45 p.m. on Sunday; 405 is
-# 5:15 p.m. on Monday, when the court has risen; 345 is 6:15 p.m. on Tuesday, which
+# `left`: minutes of the evening before midnight (450 is 4:30 p.m. on Sunday; 465 is
+# 4:15 p.m. on Monday, when the court has risen; 345 is 6:15 p.m. on Tuesday, which
 # ends at nine, when Holmes needs Watson at Baker Street: left 180). Each command spends minutes by its verb
 # (case.clock); a cab ride spends its own (case.travel.time). `day`: 0 Sunday, 1 Monday,
 # 2 Tuesday, 3 Wednesday's luncheon adjournment. At the end of an evening (or RETIRE)
@@ -80,12 +80,12 @@ when = ["lt:left:121", "loc:gresley:station"]
 effects = ["move:gresley:grove"]
 
 [[case.every_turn]]
-when = ["lt:left:375", "loc:ambrey:bailey_hall", "at:bailey_hall"]
+when = ["lt:left:435", "loc:ambrey:bailey_hall", "at:bailey_hall"]
 text = "Mr Ambrey folded his Times, looked at his watch, and went out into the street, where a cab was waiting for him."
 effects = ["move:ambrey:nowhere"]
 
 [[case.every_turn]]
-when = ["lt:left:375", "loc:ambrey:bailey_hall"]
+when = ["lt:left:435", "loc:ambrey:bailey_hall"]
 effects = ["move:ambrey:nowhere"]
 
 # ---- doors that shut
@@ -294,8 +294,8 @@ Mr Pargiter, K.C., opened for the Crown in an hour, smoothly and without heat. T
 
 Then he called his witnesses. Holmes leaned to me. "Your questions, Watson," said he, very low. "Mr Verey will put no more than two to any of them; a jury tires of a fishing defence. Choose well."
 """
-outro = "The court sat late over the surgeon, and rose at five. Wilfrid Coulthard was taken down to the cells, and Mr Pargiter gathered his papers like a man well content with his day. Out in the hall Mr Ambrey, who was to be the Crown's witness tomorrow, sat down on a bench with The Times to wait for a word with Mr Pargiter's junior, and Holmes went off to his Foreign Office despatches. It was a quarter past five."
-effects = ["setn:day:1", "setn:left:405", "move:wilfrid:cells", "move:ambrey:bailey_hall", "move:gresley:station", "goto:bailey_street"]
+outro = "The court rose at four. Wilfrid Coulthard was taken down to the cells, and Mr Pargiter gathered his papers like a man well content with his day. Out in the hall Mr Ambrey, who was to be the Crown's witness tomorrow, sat down on a bench with The Times to wait for a word with Mr Pargiter's junior, and Holmes went off to his Foreign Office despatches. It was a quarter past four."
+effects = ["setn:day:1", "setn:left:465", "move:wilfrid:cells", "move:ambrey:bailey_hall", "move:gresley:station", "goto:bailey_street"]
 
 [[case.sittings.monday.witnesses]]
 who = "gresley"
@@ -576,6 +576,8 @@ outro = """
 Mr Verey's last witness stepped down, and Mr Justice Dallow looked at the clock and adjourned the court for luncheon. Mr Verey would address the jury for the defence when it sat again, and Mr Pargiter reply for the Crown, and then the summing-up and the verdict.
 
 In the hall Mr Verey took me by the arm. "Your case, Doctor," said he, very low. "Everything the witnesses have said that you mean me to build on, and nothing they have not; I can't give evidence myself. I must have it from you before the court sits." He went off to his luncheon, and left me in the hall with my notebook.
+
+[The evidence is all in now; there is nothing more to find or fetch. ACCUSE gives Mr Verey your case: point by point, you choose what the witnesses said that he should build his speech on. You may read your NOTEBOOK first.]
 """
 effects = ["setn:day:3", "setn:left:40", "set:closing", "move:ambrey:nowhere", "goto:bailey_hall"]
 
@@ -778,9 +780,10 @@ effects = ["clue:court_slip"]
 # ================================================================ tests
 
 [test]
-# Doing everything takes nearly every minute: each evening of the walkthrough must end
-# (at RETIRE) with at most this much of `left` unspent. Tuesday ends at nine (left 180).
-pressure = { at = "retire", counter = "left", spare = [80, 100, 250] }
+# Doing everything takes about two-thirds of the time (user, 2026-12-02): each evening of
+# the walkthrough must end (at RETIRE) with at most this much of `left` unspent, about a
+# third of the evening. Tuesday ends at nine (left 180).
+pressure = { at = "retire", counter = "left", spare = [165, 175, 250] }
 walkthrough = [
   # ---- Sunday, 5:45: the depositions, and straight to Camberwell before the lamplighter goes
   "examine depositions", "take illustrated paper", "go down",
@@ -801,9 +804,10 @@ walkthrough = [
   # ---- Walworth, before the coster goes home and the house shuts at eleven
   "cab to east street", "talk to coster", "ask coster about his nose", "show illustrated paper to murphy",
   "go east", "talk to girl", "ask girl about my place here", "go west",
-  # ---- the constable on his beat, and the station
-  "cab to camberwell grove", "talk to constable", "ask gresley about that night", "ask gresley about the prisoner",
+  # ---- the station, where the constable on nights parades at half past nine
   "cab to church street", "go north", "talk to sergeant", "ask sergeant about the beat", "examine occurrence book",
+  "examine counter", "take sixpence", "wait",
+  "talk to constable", "ask gresley about that night", "ask gresley about the prisoner",
   "retire",
   # ---- Monday in court
   "lamp", "write",
@@ -821,10 +825,9 @@ walkthrough = [
   "cab to camberwell grove", "go west", "go north", "open bureau", "examine letter book", "take letter book",
   "examine bank letter", "take bank letter", "go south", "go east",
   # ---- Grove Park and the Fox, before the pot-boy goes out on his round at nine
-  "cab to grove park", "go north", "examine pewter pot", "go down",
+  "cab to grove park", "go north", "examine pewter pot", "talk to mrs fenner", "ask mrs fenner about him",
+  "examine pawn tickets", "go down",
   "go east", "talk to pot-boy", "ask pot-boy about mr quarles", "ask pot-boy about my round", "examine bar", "take sixpence", "go west",
-  "go north", "talk to mrs fenner", "ask mrs fenner about him", "examine pawn tickets", "go down",
-  "cab to church street", "go north", "examine counter", "take sixpence", "go south",
   # ---- Lily
   "cab to east street", "examine barrows", "take sixpence", "examine st peter's",
   "go east", "talk to landlord", "ask landlord about the house", "show illustrated paper to landlord",

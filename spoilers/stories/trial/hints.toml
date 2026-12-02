@@ -74,7 +74,7 @@ done = "clue:ambrey_settlement"
 texts = [ "\"The Crown's solicitor is waiting in the hall of the Old Bailey when the court rises this evening, Watson, but not for long. Speak to him before he speaks to the jury.\"" ]
 [[hints.parts]]
 done = "clue:ambrey_settlement"
-text = "On Monday, as soon as the court rises, go NORTH into the hall of the Old Bailey, TALK TO MR AMBREY, and ASK HIM ABOUT THE SETTLEMENT. He leaves at a quarter to six."
+text = "On Monday, as soon as the court rises, go NORTH into the hall of the Old Bailey, TALK TO MR AMBREY, and ASK HIM ABOUT THE SETTLEMENT. He leaves at a quarter to five."
 
 [[hints]]
 id = "desk"

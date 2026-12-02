@@ -9,7 +9,8 @@ type = "accuse"
 restore_on_wrong = true
 good = "acquitted"
 default_wrong = "convicted"
-wait = { when = "flag:closing", text = "Not yet. Mr Verey would want my case for his closing speech on Wednesday, at the luncheon adjournment, when the last witness had stepped down; until then the evidence was not all in, and I had better be about getting it in." }
+wait = { when = "flag:closing", text = "Not yet. Mr Verey would want my case for his closing speech on Wednesday, at the luncheon adjournment, when the last witness had stepped down. [ACCUSE works then, and costs nothing now. Until then, find witnesses and the questions to put to them: only what is said in court counts.]" }
+restore_text = "[Back to Tuesday evening, as the court rose, with your notebook. Nothing is to be fetched for Mr Verey: what counts is what witnesses say in court. Use the evening to find what the jury did not hear; it will be put on Wednesday, and you give Mr Verey your case again with ACCUSE at the luncheon adjournment.]"
 intro = """
 Mr Verey's speech for the defence would be built on what I gave him, and on nothing else; and what I gave him must already be in the evidence, for counsel may not tell a jury what no witness has said. I set it out for him, point by point.
 """

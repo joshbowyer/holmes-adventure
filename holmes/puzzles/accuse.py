@@ -144,6 +144,8 @@ class AccusePuzzle:
         if self.spec.get("restore_on_wrong") and st.checkpoint:
             # a trial's verdict: back to the start of the last day, knowing what was learned
             st.restore_checkpoint()
+            if self.spec.get("restore_text"):
+                g.note(self.spec["restore_text"])   # where the player is, and what to do
         g.describe_room()
 
     def choose(self, prompt: str, opts: list[dict]) -> str | None:
