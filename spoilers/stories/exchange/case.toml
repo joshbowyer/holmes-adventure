@@ -1,0 +1,211 @@
+[case]
+id = "exchange"
+title = "The Exchange"
+year = 1902
+date = "Friday 14 March 1902"
+order = 230
+start = "bs_room"
+coin_name = "sixpence"
+coin_plural = "sixpences"
+hint_intro = "I gave Holmes a sixpence. He spun it on Venning's desk, caught it, and pocketed it."
+hint_none = "\"You have the facts, Watson,\" said Holmes. \"Put each call on the board where it belongs, and see which one will not go.\""
+hint_broke = "I had no sixpence about me. \"In a theatre, Watson?\" said Holmes. \"The gallery drops them on the stalls every night. Look down.\""
+intro = """
+It was on Friday, the 14th of March, 1902, a fortnight after the Post Office had opened its own telephone exchange in the City to make war on the National Company, that Inspector Lestrade's note came round to Baker Street before breakfast; and I remember the date the more because it was the first case in which I ever saw Sherlock Holmes take the telephone seriously.
+
+"Venning," said Holmes, tossing the note across to me. "Oswald Venning, of the Albemarle, struck down in his own office behind the stage last night in the middle of the second act, with a full house in front of him and a play going on twenty feet away. Lestrade has an actor in his eye, and wishes me to say that he is right. Come, Watson. A theatre is the worst place in the world to commit a murder, and the best place in the world to tell lies about one."
+"""
+intro_note = "[This is a big case, and an open one: there is much to look into, in several parts of London, in any order you like. From the street you may CAB TO any place you have heard of (or GO TO it); MAP lists them. NOTEBOOK shows your notes by place. Sixpences found while exploring buy hints from Holmes with HINT. Calls you learn of go on the exchange's board: BOARD shows it.]"
+parts = [
+  { id = "theatre", title = "The Albemarle" },
+  { id = "exchange", title = "The Gerrard Exchange" },
+  { id = "town", title = "About London" },
+]
+
+# ================================================================ travel
+
+[case.travel]
+from = ["bs_street", "avenue", "gerrard_street", "charing_cross_road", "half_moon_street"]
+not_here = "There was no cab to be had indoors. I must go out into the street first."
+text = "I took a hansom to {name}."
+
+[case.travel.places.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "home", "221b", "our rooms"]
+text = "I took a hansom back to Baker Street."
+
+[case.travel.places.avenue]
+name = "Shaftesbury Avenue"
+aliases = ["shaftesbury avenue", "the albemarle", "albemarle", "the theatre", "theatre", "the albemarle theatre"]
+text = "I drove down to Shaftesbury Avenue, where the theatres stand shoulder to shoulder with their bills up and their doors shut in the morning light, and the Albemarle among them with a constable on its steps."
+
+[case.travel.places.gerrard_street]
+name = "Gerrard Street"
+aliases = ["gerrard street", "the exchange", "exchange", "gerrard exchange", "the gerrard exchange", "the telephone exchange", "telephone exchange", "soho"]
+when = "flag:heard_exchange"
+text = "I drove round into Gerrard Street, in Soho, where the National Telephone Company's Gerrard exchange stands among the French restaurants and the pawnshops, its roof a thicket of poles and wires."
+
+[case.travel.places.charing_cross_road]
+name = "Charing Cross Road"
+aliases = ["charing cross road", "ambler's", "mrs ambler's", "the call office", "call office", "the stationer's", "stationer's"]
+when = "flag:heard_ambler"
+text = "I drove to the Charing Cross Road, all booksellers' barrows and print shops, a minute or two's walk round the corner from the Albemarle."
+
+[case.travel.places.half_moon_street]
+name = "Half Moon Street"
+aliases = ["half moon street", "mayfair", "esdaile's flat", "mr esdaile's flat", "esdaile's", "the flats"]
+when = "flag:heard_halfmoon"
+text = "I drove to Half Moon Street, Mayfair, a narrow street of flats and chambers running down to Piccadilly, very quiet at that hour."
+
+# ================================================================ the board
+
+[final.switchboard]
+title = "the Gerrard exchange, 9:30 to 10:00 on Thursday night"
+nowhere = "No such call: the ticket is false"
+intro = "Before I said a word of my conclusions, Holmes made me set out the board at Gerrard as it must have stood that half-hour, call by call; for every part of it, he said, rested on that."
+positions = [
+  { id = "7", label = "Position 7 (Gerrard 1000 to 2999)" },
+  { id = "8", label = "Position 8 (Gerrard 3000 to 3999)" },
+  { id = "9", label = "Position 9 (Gerrard 4000 to 4999, and the call offices)" },
+]
+wrong_ending = "board_wrong"
+incomplete_ending = "board_incomplete"
+
+[final.switchboard.calls.a]
+name = "1720 to 3518, op. 17 (ticket 5531)"
+aliases = ["5531"]
+when = "clue:tickets"
+start = "9:31"
+end = "9:33"
+
+[final.switchboard.calls.b]
+name = "3302 to 1104, op. 22 (ticket 6214)"
+aliases = ["6214"]
+when = "clue:tickets"
+start = "9:34"
+end = "9:39"
+
+[final.switchboard.calls.c]
+name = "(torn) to 2240, op. 31 (ticket 7802)"
+aliases = ["7802"]
+when = "clue:tickets"
+start = "9:36"
+end = "9:38"
+
+[final.switchboard.calls.d]
+name = "(smudged) to 4420, op. 26 (ticket 6551)"
+aliases = ["6551"]
+when = "clue:tickets"
+start = "9:41"
+end = "9:44"
+
+[final.switchboard.calls.e]
+name = "3411 to 1720, op. 22 (ticket 6215)"
+aliases = ["6215"]
+when = "clue:tickets"
+start = "9:46"
+end = "9:48"
+
+[final.switchboard.calls.f]
+name = "2955 to 3411, op. 17, 'N.R.' (ticket 5532)"
+aliases = ["5532"]
+when = "clue:tickets"
+start = "9:50"
+end = "9:51"
+
+[final.switchboard.calls.g]
+name = "(smudged) to 4881, op. 26 (ticket 6552)"
+aliases = ["6552"]
+when = "clue:tickets"
+start = "9:52"
+end = "9:58"
+
+[final.switchboard.calls.h]
+name = "4410 to 3075, op. 31 (ticket 7804)"
+aliases = ["7804"]
+when = "clue:tickets"
+start = "9:55"
+end = "9:59"
+
+[final.switchboard.calls.i]
+name = "4106, the call office, to 1720, op. 31 (ticket 7803, missing from the bundle)"
+aliases = ["call office", "the call office call", "no ticket", "4106", "7803"]
+when = "clue:corrie_call|clue:ambler_book|clue:returns"
+start = "9:45"
+end = "9:47"
+
+[final.switchboard.answer]
+a = "7"
+b = "8"
+c = "9"
+d = "8"
+e = "none"
+f = "7"
+g = "8"
+h = "9"
+i = "9"
+
+# ================================================================ tests
+
+[test]
+walkthrough = [
+  # ---- Baker Street
+  "examine cloth", "take sixpence", "go down", "cab to shaftesbury avenue",
+  # ---- the Albemarle: front of house
+  "examine front", "go north", "examine mirrors", "take sixpence",
+  "go west", "talk to selwood", "ask selwood about last night", "ask selwood about the money", "examine telephone", "go east",
+  "go up", "talk to esdaile", "ask esdaile about last night", "ask esdaile about oswald", "ask esdaile about lingard",
+  "examine roll-top desk", "examine ring", "go down",
+  "go north", "examine seats", "take sixpence", "examine pass door", "talk to yelverton", "ask yelverton about last night",
+  "ask yelverton about venning",
+  # ---- the back
+  "go east", "examine prompter's books", "talk to trask", "ask trask about the act", "examine flats",
+  "go south", "examine call board", "take sixpence", "talk to kinsella", "ask kinsella about his tray", "ask kinsella about who i seen",
+  "go east", "talk to holmes", "ask holmes about the case", "ask holmes about telephones", "talk to lestrade",
+  "ask lestrade about lingard", "ask lestrade about the partner", "ask lestrade about the weapon", "examine desk", "examine memorandum", "examine contract", "take crested note", "examine crested note",
+  "examine statuette", "examine chalked outline", "examine sofa", "go west",
+  "go up", "go east", "talk to lingard", "ask lingard about last night", "ask lingard about venning", "ask lingard about my hand",
+  "talk to mrs dacey", "ask mrs dacey about last night", "examine mirror", "take splinter", "examine splinter",
+  "examine greasepaints", "take sixpence", "take letter", "examine letter", "show splinter to mrs dacey",
+  "talk to lingard", "ask lingard about last night", "ask lingard about imogen", "go west",
+  "go west", "talk to mrs venning", "ask mrs venning about last night", "ask mrs venning about my husband",
+  "ask mrs venning about ernest", "examine flowers", "go east", "go down",
+  "go south", "talk to scoresby", "ask scoresby about last night", "ask scoresby about the telephone",
+  "ask scoresby about the guv'nor", "examine telephone", "examine subscribers' list", "go out",
+  # ---- the exchange
+  "cab to gerrard street", "go north", "talk to pettigrew", "ask pettigrew about the exchange", "examine porter's lodge",
+  "take sixpence", "go up", "examine switchboard", "examine framed card", "examine high desk",
+  "talk to miss wetherell", "ask miss wetherell about the board", "ask miss wetherell about the tickets",
+  "ask miss wetherell about my girls", "go east", "examine bundle", "examine pigeon-holes", "examine returns", "go west",
+  "go west", "examine long table", "take sixpence", "examine lockers", "examine notice board",
+  "talk to miss tallis", "ask miss tallis about last night",
+  "talk to miss purefoy", "ask miss purefoy about last night", "ask miss purefoy about the tickets",
+  "talk to miss whitlock", "ask miss whitlock about the reliefs",
+  "talk to miss corrie", "ask miss corrie about last night", "ask miss corrie about the torn ticket", "go east",
+  "go up", "examine fault book", "examine terminals", "take sixpence", "talk to halloran",
+  "ask halloran about last night's faults", "ask halloran about the lines", "go up", "examine wires", "go down", "go down",
+  "go west", "ask miss tallis about miss purefoy", "go east", "go down", "go out",
+  # ---- Gerrard Street
+  "go up", "talk to rookwood", "ask rookwood about mr venning", "ask rookwood about last night", "examine desk", "go down",
+  "go south", "talk to stella", "ask stella about everybody", "examine bar", "take sixpence", "go north",
+  # ---- the board
+  "board", "plug a into 7", "plug b into 8", "plug c into 9", "plug d into 8", "plug e nowhere", "plug f into 7",
+  "plug g into 8", "plug h into 9",
+  # ---- the call office
+  "cab to charing cross road", "go west", "examine counter", "take sixpence", "examine call book", "talk to mrs ambler",
+  "ask mrs ambler about the call office", "ask mrs ambler about the gentleman", "go east", "plug i into 9",
+  # ---- Half Moon Street
+  "cab to half moon street", "examine ladder", "go north", "examine coach-houses", "go south", "go east",
+  "examine board", "talk to breck", "ask breck about last night", "ask breck about the mews", "go out",
+  # ---- Lestrade, the search
+  "cab to shaftesbury avenue", "go east", "go north", "go east", "ask lestrade about half moon street", "go west", "go south", "go out",
+  "cab to half moon street", "go east", "go up", "examine inverness cape", "take glove", "examine glove", "take slip", "examine slip", "examine bureau", "examine photograph", "examine pictures",
+  "examine telephone", "go down", "go out",
+  # ---- the reckoning
+  "cab to shaftesbury avenue", "go east", "go north", "go east", "hint", "y",
+  "accuse", "", "esdaile", "ambler", "purefoy", "pass door", "smashed", "police", "sweetheart", "wire down", "y", "pad",
+]
+wrong_path = [
+  "accuse", "", "thief in", "as the ticket says", "nobody falsely", "keeper was at", "never left", "thief hoped",
+  "stranger", "it could", "y", "",
+]

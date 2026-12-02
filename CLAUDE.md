@@ -864,8 +864,20 @@ Exploration premises:
   was cut, not answered; SQUARE now explains reading a pair with worked examples.
   **Finished 2026-12-01: "that was good."** A fresh reviewer's pass was applied
   before play. Not yet played.
-- Next step from here (2026-12-01): The Playfair Telegrams is played and finished. The
-  user chooses the next case from the nine left above (the eight 1890s/1900s hooks and The Language of
+- **The Exchange built** (2026-12-01, chosen by the user): case id `exchange`, Friday 14
+  March 1902, London, sixpences: 29 rooms, 22 people, 69 clues, 10 sixpences. The
+  user's choices: ending my call (accusation plus a followup); **rebuild the board**;
+  about Playfair's size. New final type `switchboard` (`holmes/puzzles/switchboard.py`):
+  `final.switchboard` = {title, intro, positions [{id, label}], nowhere, calls {key:
+  {name, aliases, when, start, end, fixed}}, answer {call: position or "none"},
+  wrong_ending, incomplete_ending}; BOARD draws it (positions with their calls in time
+  order), PLUG <letter> INTO <position> or NOWHERE, UNPLUG <letter>; the board is
+  settled before the questions, like the carriage. BOARD used to be an alias of
+  TIMELINE; it now goes to whichever the case has. HINT "ready" at about 75% of the
+  walkthrough. A fresh reviewer's pass was applied before play (the first draft gave its
+  twist away in the theatre and its board was mostly lookup). Not yet played.
+- Next step from here (2026-12-01): The Playfair Telegrams is played and finished; The
+  Exchange is built. The user chooses the next case from the eight left above (the eight 1890s/1900s hooks and The Language of
   Flowers), bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.

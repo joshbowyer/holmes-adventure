@@ -1,0 +1,188 @@
+# Hints in order; the reckoning step (ready) is in final.toml.
+
+[[hints]]
+id = "start"
+done = ["clue:holmes_case", "clue:holmes_telephones"]
+texts = [ "\"To the Albemarle, Watson. Hear Lestrade, and then hear me.\"" ]
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "CAB TO SHAFTESBURY AVENUE, go NORTH into the theatre, then NORTH, EAST, SOUTH, and EAST into Venning's office; TALK TO HOLMES, and ASK HIM ABOUT THE CASE."
+[[hints.parts]]
+done = "clue:holmes_telephones"
+text = "ASK HOLMES ABOUT TELEPHONES."
+
+[[hints]]
+id = "lestrade"
+done = ["clue:lestrade_lingard", "clue:lestrade_esdaile"]
+texts = [ "\"Lestrade has a theory, Watson, and a partner with an alibi. Hear both.\"" ]
+[[hints.parts]]
+done = "clue:lestrade_lingard"
+text = "In Venning's office, TALK TO LESTRADE, and ASK HIM ABOUT LINGARD."
+[[hints.parts]]
+done = "clue:lestrade_esdaile"
+text = "ASK LESTRADE ABOUT THE PARTNER."
+
+[[hints]]
+id = "office"
+done = ["clue:memorandum", "clue:call_notice"]
+texts = [ "\"A man's desk is his diary, Watson. Read Venning's.\"" ]
+[[hints.parts]]
+done = "clue:memorandum"
+text = "In Venning's office, EXAMINE THE DESK, and the memorandum on it."
+[[hints.parts]]
+done = "clue:call_notice"
+text = "In the backstage corridor, EXAMINE THE CALL BOARD."
+
+[[hints]]
+id = "back"
+done = ["clue:scoresby_night", "clue:scoresby_call", "clue:trask_act", "clue:kinsella_seen", "clue:call_book"]
+texts = [ "\"Everybody at the back of a theatre is watching everybody else, Watson. Ask them what they saw.\"" ]
+[[hints.parts]]
+done = "clue:scoresby_night"
+text = "At the stage door (SOUTH from the corridor), TALK TO SCORESBY, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:scoresby_call"
+text = "ASK SCORESBY ABOUT THE TELEPHONE."
+[[hints.parts]]
+done = "clue:call_book"
+text = "In the prompt corner (NORTH from the corridor), EXAMINE THE PROMPTER'S BOOKS."
+[[hints.parts]]
+done = "clue:trask_act"
+text = "In the prompt corner, TALK TO TRASK, and ASK HIM ABOUT THE ACT."
+[[hints.parts]]
+done = "clue:kinsella_seen"
+text = "In the corridor, TALK TO KINSELLA, and ASK HIM WHO HE SEEN."
+
+[[hints]]
+id = "front"
+done = ["clue:selwood_night", "clue:selwood_money", "clue:esdaile_night", "clue:yelverton_cape"]
+texts = [ "\"The front of the house had its own night, Watson: the box office, the manager's office, the stalls.\"" ]
+[[hints.parts]]
+done = "clue:selwood_night"
+text = "In the box office (WEST from the foyer), TALK TO SELWOOD, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:selwood_money"
+text = "ASK SELWOOD ABOUT THE MONEY."
+[[hints.parts]]
+done = "clue:esdaile_night"
+text = "In the manager's office (UP from the foyer), TALK TO ESDAILE, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:yelverton_cape"
+text = "In the stalls, TALK TO YELVERTON, and ASK HIM ABOUT LAST NIGHT."
+
+[[hints]]
+id = "lingard"
+done = ["clue:splinter", "clue:dacey_truth"]
+texts = [
+  "\"Lingard's mirror is broken, Watson, and his hand is cut, and his dresser says he never stirred. Look at the glass.\"",
+]
+[[hints.parts]]
+done = "clue:splinter"
+text = "In Lingard's dressing room (UP from the corridor, then EAST), EXAMINE THE MIRROR and TAKE THE SPLINTER."
+[[hints.parts]]
+done = "clue:dacey_truth"
+text = "Hear Kinsella (in the corridor) on who he saw, then SHOW THE SPLINTER TO MRS DACEY."
+
+[[hints]]
+id = "exchange"
+when = "flag:heard_exchange"
+done = ["clue:tickets", "clue:position_card", "clue:relief_book"]
+texts = [ "\"The exchange keeps books, Watson: who sat where, and which calls were made, to the minute.\"" ]
+[[hints.parts]]
+done = "clue:tickets"
+text = "CAB TO GERRARD STREET, go NORTH and UP, then EAST into the ticket room, and EXAMINE THE BUNDLE."
+[[hints.parts]]
+done = "clue:position_card"
+text = "In the switch room, EXAMINE THE FRAMED CARD."
+[[hints.parts]]
+done = "clue:relief_book"
+text = "In the switch room, EXAMINE THE SUPERVISOR'S DESK."
+
+[[hints]]
+id = "operators"
+when = "flag:heard_exchange"
+done = ["clue:whitlock", "clue:corrie_call|clue:returns", "clue:tallis_night", "clue:purefoy_night"]
+texts = [ "\"Four girls sat at that board last night, Watson. Every one of them knows what came in on her position.\"" ]
+[[hints.parts]]
+done = "clue:whitlock"
+text = "In the retiring room (WEST from the switch room), TALK TO MISS WHITLOCK, and ASK HER ABOUT THE RELIEFS."
+[[hints.parts]]
+done = "clue:corrie_call|clue:returns"
+text = "In the retiring room, TALK TO MISS CORRIE, and ASK HER ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:tallis_night"
+text = "In the retiring room, TALK TO MISS TALLIS, and ASK HER ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:purefoy_night"
+text = "In the retiring room, TALK TO MISS PUREFOY, and ASK HER ABOUT LAST NIGHT."
+
+[[hints]]
+id = "lines"
+when = "flag:heard_exchange"
+done = "clue:fault_book|clue:halloran"
+texts = [
+  "\"A ticket says a line spoke, Watson. Was the line able to speak?\"",
+]
+[[hints.parts]]
+done = "clue:fault_book|clue:halloran"
+text = "In the exchange, go UP from the switch room to the test room, and EXAMINE THE FAULT BOOK."
+
+[[hints]]
+id = "call_office"
+when = "flag:heard_ambler"
+done = "clue:ambler_book"
+texts = [ "\"A call that is in no bundle, Watson, came from somewhere. Go and see.\"" ]
+[[hints.parts]]
+done = "clue:ambler_book"
+text = "CAB TO CHARING CROSS ROAD, go WEST into Ambler's, and EXAMINE THE CALL BOOK; then ASK MRS AMBLER ABOUT THE CALL OFFICE."
+
+[[hints]]
+id = "dora"
+when = ["clue:fault_book|clue:halloran", "clue:relief_book|clue:whitlock"]
+done = "clue:tallis_dora|clue:photograph"
+texts = [ "\"A girl writes a false ticket for nobody she does not care for, Watson. Who knows her best?\"" ]
+[[hints.parts]]
+done = "clue:tallis_dora|clue:photograph"
+text = "In the retiring room, ASK MISS TALLIS ABOUT MISS PUREFOY."
+
+[[hints]]
+id = "halfmoon"
+when = ["flag:heard_halfmoon", "clue:fault_book|clue:halloran", "clue:relief_book|clue:whitlock"]
+done = ["clue:breck", "clue:breck_mews"]
+texts = [ "\"Mr Esdaile's porter swears he never went out, Watson. Is there another way out of a block of flats?\"" ]
+[[hints.parts]]
+done = "clue:breck"
+text = "CAB TO HALF MOON STREET, go EAST, TALK TO BRECK, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:breck_mews"
+text = "ASK BRECK ABOUT THE MEWS."
+
+[[hints]]
+id = "search"
+when = ["clue:fault_book", "clue:relief_book", "clue:ambler_book|clue:corrie_call|clue:returns"]
+done = "flag:search_ok"
+texts = [ "\"You have enough to make Lestrade look at the partner, Watson. Give it him whole.\"" ]
+[[hints.parts]]
+done = "flag:search_ok"
+text = "In Venning's office, ASK LESTRADE ABOUT HALF MOON STREET."
+
+[[hints]]
+id = "flat"
+when = "flag:search_ok"
+done = ["clue:glove|clue:slip", "clue:notes", "clue:photograph"]
+texts = [ "\"Lestrade has the flat open, Watson. Look at what a man wears in the street at night.\"" ]
+[[hints.parts]]
+done = "clue:glove|clue:slip"
+text = "In Half Moon Street go EAST and UP, EXAMINE THE INVERNESS CAPE, and look at what was in its pockets."
+[[hints.parts]]
+done = "clue:notes"
+text = "In Esdaile's flat, EXAMINE THE BUREAU."
+[[hints.parts]]
+done = "clue:photograph"
+text = "In Esdaile's flat, EXAMINE THE PHOTOGRAPH."
+
+[[hints]]
+id = "board"
+when = "clue:tickets"
+done = "clue:ambler_book|clue:corrie_call|clue:returns"
+texts = [ "\"BOARD will show you every call you know of, Watson. PLUG each one INTO the position that answered it. Does every one fit? And are there gaps in the numbers?\"" ]

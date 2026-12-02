@@ -1,0 +1,616 @@
+# ====================================================================================
+# GERRARD STREET: THE NATIONAL TELEPHONE COMPANY'S GERRARD EXCHANGE; ROOKWOOD; THE FLEECE
+# ====================================================================================
+
+[rooms.gerrard_street]
+name = "Gerrard Street"
+aliases = ["gerrard street", "street", "soho"]
+description = """
+Gerrard Street, Soho: French restaurants, a pawnshop, and lodgings over them, and halfway along it the National Telephone Company's Gerrard exchange, a tall, plain building whose roof bristled with poles and wires like a ship's rigging. Its door was to the north. Across the street a public house, the Golden Fleece, had its doors to the south; beside it a narrow stair went up to an office over the pawnshop, with a brass plate.
+"""
+[rooms.gerrard_street.exits]
+north = { to = "ex_hall", aliases = ["exchange", "the exchange", "telephone exchange", "door"] }
+south = { to = "pub", aliases = ["golden fleece", "the golden fleece", "fleece", "public house", "pub"] }
+up = { to = "rookwood_office", aliases = ["stair", "narrow stair", "office", "brass plate", "rookwood's"] }
+
+[rooms.ex_hall]
+name = "The Hall, the Gerrard Exchange"
+aliases = ["hall", "exchange"]
+description = """
+A bare, clean, brown-painted hall smelling of floor polish, with a porter's lodge behind a window and a notice: NO ADMITTANCE TO THE SWITCH ROOM EXCEPT ON THE COMPANY'S BUSINESS. A stair went up to the switch room; the street was outside.
+"""
+[rooms.ex_hall.exits]
+south = { to = "gerrard_street", aliases = ["street", "out", "door", "gerrard street"] }
+out = { to = "gerrard_street", aliases = ["street"] }
+up = { to = "switch_room", aliases = ["stair", "stairs", "switch room", "upstairs"] }
+
+[rooms.switch_room]
+name = "The Switch Room"
+aliases = ["switch room"]
+description = """
+A long, lofty, humming room, flooded with daylight from tall windows, where the switchboard ran the whole length of one wall: a great dark cabinet of polished wood studded with thousands of little brass-rimmed holes, and along it, at their positions, a row of young women in black with receivers clamped to their ears, plugging and unplugging, all talking at once in the same low voice. On the end of the board was a framed card. At a high desk in the middle of the room a tall, severe woman watched them all. Doors led west to the retiring room and east to the ticket room; a stair went on up to the test room; the hall was below.
+"""
+[rooms.switch_room.exits]
+down = { to = "ex_hall", aliases = ["stair", "hall", "downstairs"] }
+west = { to = "retiring_room", aliases = ["retiring room", "rest room"] }
+east = { to = "ticket_room", aliases = ["ticket room"] }
+up = { to = "test_room", aliases = ["test room", "stair", "upstairs"] }
+
+[rooms.retiring_room]
+name = "The Operators' Retiring Room"
+aliases = ["retiring room", "rest room"]
+description = """
+The operators' retiring room: a long table with a teapot and cups, a row of pegs with hats and capes, a notice board, and along the end wall a row of narrow locked lockers with the girls' names on them. Four young women sat about the table, the night turn, kept back after their hours at the Inspector's request and none too pleased about it: a big plain one knitting, a quick dark one, a little fair one, and a pretty one with red-brown hair, very composed. The switch room was to the east.
+"""
+[rooms.retiring_room.exits]
+east = { to = "switch_room", aliases = ["switch room", "out", "door"] }
+out = { to = "switch_room", aliases = ["switch room"] }
+
+[rooms.ticket_room]
+name = "The Ticket Room"
+aliases = ["ticket room"]
+description = """
+A narrow clerks' room of pigeon-holes and ledgers, where the tickets of each day's calls are sorted, counted, and charged to the subscribers, and the call offices' returns are checked. On the table, tied with tape and labelled, lay a bundle: THURSDAY 13TH, NIGHT TURN, HELD FOR THE POLICE. The switch room was to the west.
+"""
+[rooms.ticket_room.exits]
+west = { to = "switch_room", aliases = ["switch room", "out", "door"] }
+out = { to = "switch_room", aliases = ["switch room"] }
+
+[rooms.test_room]
+name = "The Test Room"
+aliases = ["test room"]
+description = """
+A room under the roof full of the ends of things: racks of terminals where every line in the district comes in from the street before it goes down to the board, testing instruments, coils of wire, and the fault book, a big ledger on a sloping desk. A broad, red-headed Irishman in shirtsleeves was soldering at a bench. A ladder went up through a trap to the roof; the stair went down to the switch room.
+"""
+[rooms.test_room.exits]
+down = { to = "switch_room", aliases = ["stair", "stairs", "switch room"] }
+up = { to = "roof", aliases = ["ladder", "trap", "roof"] }
+
+[rooms.roof]
+name = "The Roof of the Exchange"
+aliases = ["roof"]
+description = """
+The flat leads of the exchange, in a cold wind, among the tall poles where the wires come in from every street in the district: hundreds of them, humming, stretched away over the chimney pots of Soho like the strings of a great harp. A trap went down to the test room.
+"""
+[rooms.roof.exits]
+down = { to = "test_room", aliases = ["trap", "ladder", "test room"] }
+
+[rooms.rookwood_office]
+name = "Mr Rookwood's Office"
+aliases = ["rookwood's office", "office"]
+description = """
+A dingy little office over the pawnshop, with a safe and a desk and two hard chairs. A plump, soft-spoken man with a pearl pin and cold eyes sat behind the desk. The stair went down to Gerrard Street.
+"""
+[rooms.rookwood_office.exits]
+down = { to = "gerrard_street", aliases = ["stair", "street", "out", "gerrard street"] }
+out = { to = "gerrard_street", aliases = ["street"] }
+
+[rooms.pub]
+name = "The Golden Fleece"
+aliases = ["golden fleece", "fleece", "pub", "public house"]
+description = """
+A narrow, brown, smoky public house with a long bar, a settle by the fire, and a barmaid with her hair piled high polishing glasses. Gerrard Street was outside.
+"""
+[rooms.pub.exits]
+north = { to = "gerrard_street", aliases = ["street", "out", "door", "gerrard street"] }
+out = { to = "gerrard_street", aliases = ["street"] }
+
+# ---------------------------------------------------------------- items: the street and hall
+
+[items.exchange_front]
+name = "exchange"
+aliases = ["building", "poles", "wires", "roof", "french restaurants", "restaurants", "pawnshop", "lodgings"]
+location = "gerrard_street"
+scenery = true
+description = "The exchange: four storeys of plain brick, and a forest of poles on the roof, from which the wires swept off over the street in every direction. NATIONAL TELEPHONE COMPANY, GERRARD EXCHANGE, in gilt over the door."
+
+[items.lodge]
+name = "porter's lodge"
+aliases = ["lodge", "window", "notice"]
+location = "ex_hall"
+scenery = true
+container = true
+surface = true
+description = "A porter's lodge behind a sliding window, and a notice: NO ADMITTANCE TO THE SWITCH ROOM EXCEPT ON THE COMPANY'S BUSINESS."
+details = [ { when = "loc:coin_hall:lodge", text = "On the ledge of the lodge window somebody had left a sixpence." } ]
+
+[items.coin_hall]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "lodge"
+coin = true
+description = "A sixpence."
+take_text = "\"Somebody's change from the stamps,\" said the porter. \"Take it, sir.\" I took the sixpence."
+
+# ---------------------------------------------------------------- items: the switch room
+
+[items.switchboard]
+name = "switchboard"
+aliases = ["board", "cabinet", "holes", "jacks", "positions", "operators", "young women"]
+location = "switch_room"
+scenery = true
+description = "The board: a long cabinet of dark polished wood, its face a honeycomb of little brass-rimmed holes, each a subscriber's line, with lamps beneath that glow when a subscriber lifts his receiver, and on the shelf before each operator her cords, in pairs, with plugs on the ends. Each girl answers the lamps on her own stretch of the board, and can reach every line in the district through the holes before her to connect him."
+
+[items.position_card]
+name = "framed card"
+aliases = ["card", "position card", "end of the board"]
+location = "switch_room"
+scenery = true
+description = """
+A framed card on the end of the board, giving the positions on the night turn and the lines whose calls each one answers:
+
+| Position 7     Gerrard 1000 to 2999
+| Position 8     Gerrard 3000 to 3999
+| Position 9     Gerrard 4000 to 4999, and the public call offices
+| Position 10    Junctions to other exchanges (closed at night)
+
+"Night service: every line in the exchange answered at positions 7 to 9. A call is answered and ticketed only at the position of the CALLING line. A line can carry one call at a time."
+"""
+clue = "position_card"
+
+[items.supervisor_desk]
+name = "supervisor's desk"
+aliases = ["high desk", "desk", "roster", "relief book", "night roster"]
+location = "switch_room"
+scenery = true
+description = """
+The supervisor's high desk, with the night's roster and the relief book open on it.
+
+| THURSDAY 13TH, NIGHT TURN.   Supervisor: Miss Wetherell.
+| Position 7    Miss Tallis       operator No. 17
+| Position 8    Miss Purefoy      operator No. 22
+| Position 9    Miss Corrie       operator No. 31
+| Relief        Miss Whitlock     operator No. 26
+| Ticket girl   Miss Purefoy
+
+| RELIEF BOOK.  Relief girl takes the position; tickets in her own number.
+| Pos. 7, Miss Tallis       off 9:00   on 9:15
+| Pos. 8, Miss Purefoy      off 9:40   on 9:55
+| Pos. 9, Miss Corrie       off 10:10  on 10:25
+"""
+clue = "relief_book"
+
+# ---------------------------------------------------------------- items: the retiring room
+
+[items.retiring_things]
+name = "long table"
+aliases = ["table", "teapot", "cups", "pegs", "hats", "capes"]
+location = "retiring_room"
+scenery = true
+container = true
+surface = true
+description = "A long deal table with a brown teapot and a litter of cups, and a row of pegs with the girls' hats and capes."
+details = [ { when = "loc:coin_retire:retiring_things", text = "A sixpence lay under a saucer at the end of the table." } ]
+
+[items.coin_retire]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "retiring_things"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.lockers]
+name = "lockers"
+aliases = ["locker", "row of lockers", "names", "miss purefoy's locker", "end wall"]
+location = "retiring_room"
+scenery = true
+description = "A row of narrow wooden lockers along the end wall, each with a girl's name on a card and a padlock on the hasp: TALLIS, PUREFOY, CORRIE, WHITLOCK, and a dozen more of the day turn. Each girl keeps her own things there, and her ticket pad when she goes off."
+
+[items.notice_board]
+name = "notice board"
+aliases = ["notices", "board", "outing"]
+location = "retiring_room"
+scenery = true
+description = "Notices: the Company's rules for operators (\"Operators shall not converse with subscribers beyond the necessities of the service\"); a list for the summer outing to Richmond; and a printed slip, CALL TICKETS: every ticket is to be written at the board, in ink, at the time of the call, in the operator's own number, and spiked at once. No ticket is to be written afterwards from memory."
+clue = "ticket_rule"
+
+# ---------------------------------------------------------------- items: the ticket room
+
+[items.bundle]
+name = "bundle"
+aliases = ["tickets", "bundle of tickets", "thursday's tickets", "night tickets", "the bundle", "tape", "torn ticket", "ticket c"]
+location = "ticket_room"
+scenery = true
+description = """
+Thursday night's tickets, each a little printed slip filled in at the board. I took out every ticket between half past nine and ten o'clock and laid them in order of time, lettering them in my notebook, A to H:
+
+|      Ticket   From       To      Op.   Connected  Cleared  Remarks
+|  A   5531     1720       3518    17    9:31       9:33
+|  B   6214     3302       1104    22    9:34       9:39
+|  C   7802     (torn)     2240    31    9:36       9:38     corner torn off
+|  D   6551     (smudged)  4420    26    9:41       9:44
+|  E   6215     3411       1720    22    9:46       9:48
+|  F   5532     2955       3411    17    9:50       9:51     N.R.
+|  G   6552     (smudged)  4881    26    9:52       9:58
+|  H   7804     4410       3075    31    9:55       9:59
+
+C was a torn ticket, its corner gone with the calling number; on D and G the calling number had been smudged by a wet thumb past reading. Each girl's tickets come off her own pad, numbered in order. The ticket girl had tied them up at half past ten.
+"""
+clue = "tickets"
+
+[items.pigeonholes]
+name = "pigeon-holes"
+aliases = ["pigeonholes", "ledgers", "clerks"]
+location = "ticket_room"
+scenery = true
+description = "Pigeon-holes for every hundred of the district's numbers, and the ledgers in which each subscriber's calls are charged; and on a shelf of their own, the day's returns from the public call offices."
+
+[items.returns]
+name = "call office returns"
+aliases = ["returns", "call offices", "shelf", "call office return"]
+location = "ticket_room"
+scenery = true
+clue = "returns"
+on_examine = [ { effects = ["set:heard_ambler"] } ]
+description = """
+The returns the public call offices send in each morning, a sheet apiece, for checking against the tickets. Thursday's from No. 4106, Ambler's, stationer, Charing Cross Road:
+
+| 8:15    to 3302
+| 8:50    to 2240
+| 9:36    to 2240
+| 9:45    to 1720
+| 10:20   to 4881
+"""
+
+# ---------------------------------------------------------------- items: the test room and roof
+
+[items.fault_book]
+name = "fault book"
+aliases = ["ledger", "big ledger", "sloping desk", "faults"]
+location = "test_room"
+scenery = true
+description = """
+The test room's fault book: every line reported out of order, what was wrong, and when it was made good. Thursday night's page, in a big, square, inky hand:
+
+| Line   Subscriber              Fault                                         Out    Good   By
+| 1104   Lyric Club              crackling; dust on the jack                   8:10   8:25   H.
+| 3411   Esdaile, Half Moon St   DIS. Overhead wire down in street (wind).     9:20   11:05  H.
+|                                No lamp, no ring. Spliced at the pole 10:40.
+| 4881   Gifford & Mowle         receiver off the hook (printer asleep)        11:30  11:40  H.
+"""
+clue = "fault_book"
+
+[items.terminals]
+name = "terminals"
+aliases = ["racks", "racks of terminals", "testing instruments", "instruments", "coils", "wire", "bench"]
+location = "test_room"
+scenery = true
+container = true
+surface = true
+description = "Racks of brass terminals, a line to each, every one numbered, and testing instruments and coils of wire on the bench."
+details = [ { when = "loc:coin_test:terminals", text = "A sixpence lay among the solder on the bench." } ]
+
+[items.coin_test]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "terminals"
+coin = true
+description = "A sixpence."
+take_text = "\"Keep it, sir, for luck,\" said Halloran. I took the sixpence."
+
+[items.roof_wires]
+name = "wires"
+aliases = ["poles", "tall poles", "chimney pots", "harp", "leads"]
+location = "roof"
+scenery = true
+description = "Hundreds of wires, each a subscriber's line, coming in over the chimney pots from every street in the West End to the poles on this roof. They hummed in the wind. A wire down in a street, Halloran said, would break the line as surely as cutting it."
+
+# ---------------------------------------------------------------- items: Rookwood's office and the Fleece
+
+[items.rookwood_desk]
+name = "desk"
+aliases = ["safe", "chairs", "hard chairs"]
+location = "rookwood_office"
+scenery = true
+description = "A bare desk, a safe, and two hard chairs for the borrowers."
+
+[items.bar]
+name = "bar"
+aliases = ["long bar", "settle", "fire", "glasses"]
+location = "pub"
+scenery = true
+container = true
+surface = true
+description = "A long mahogany bar, a high-backed settle by the fire, and glasses glinting on the shelves."
+details = [ { when = "loc:coin_pub:bar", text = "A sixpence lay in a wet ring on the bar." } ]
+
+[items.coin_pub]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "bar"
+coin = true
+description = "A sixpence."
+take_text = "\"Not mine, sir,\" said the barmaid. I took the sixpence."
+
+# ---------------------------------------------------------------- Pettigrew
+
+[characters.pettigrew]
+name = "Pettigrew"
+aliases = ["pettigrew", "porter", "hall porter"]
+location = "ex_hall"
+description = "Pettigrew, the exchange's hall porter: an old soldier, very clean, very slow, very proud of the Company."
+presence = "Pettigrew, the porter, sat in his lodge."
+unknown_topic = '''"Couldn't say, sir," said Pettigrew.'''
+unknown_show = '''Pettigrew looked at it. "No, sir."'''
+
+[[characters.pettigrew.greeting]]
+text = '''"Morning, sir. From the police, sir? The Inspector's been. Miss Wetherell's upstairs in the switch room, and the night girls are kept back in the retiring room for you, sir, and grumbling. Ask me about the exchange, if you like; I've kept this door eleven years."'''
+
+[[characters.pettigrew.topics.exchange]]
+aliases = ["the exchange", "exchange", "the company", "this door", "the night girls", "night girls"]
+text = '''"Switch room up the stair, sir, with the retiring room off it, and the ticket room. The test room's at the top, under the roof, where Mr Halloran looks after the lines. The night turn's four girls and the supervisor, eight till eight. Nobody goes up but the Company's people, and I'd know."'''
+effects = ["clue:pettigrew"]
+
+# ---------------------------------------------------------------- Miss Wetherell
+
+[characters.wetherell]
+name = "Miss Wetherell"
+aliases = ["wetherell", "miss wetherell", "supervisor", "tall woman", "severe woman"]
+location = "switch_room"
+description = "Miss Clarissa Wetherell, the night supervisor, kept on into the day: tall, severe, and grey, in black silk, with a watch pinned to her breast and the eye of a sergeant-major."
+presence = "Miss Wetherell stood at her high desk."
+unknown_topic = '''"I couldn't say, Doctor," said Miss Wetherell.'''
+unknown_show = '''Miss Wetherell looked at it. "No."'''
+
+[[characters.wetherell.greeting]]
+text = '''"Dr Watson. I am Miss Wetherell; I had the night turn. The Company wishes every assistance given to the police, and you shall have it. Ask me about the board, if you don't know how it is worked; or about the tickets; or about my girls. The roster and the relief book are on my desk."'''
+
+[[characters.wetherell.topics.board]]
+aliases = ["the board", "board", "how it is worked", "positions", "switchboard"]
+text = '''"Each girl sits at her position and answers the lamps of the lines that come to it, by their numbers: it's on the card at the end of the board. When a subscriber lifts his receiver his lamp lights at his position, and nowhere else; the girl there plugs in, asks his wants, plugs his other cord into the number he asks for, and writes the ticket. When a girl goes on her break, the relief girl takes her seat and her lamps, and tickets in her own number. That is the whole of it."'''
+effects = ["clue:wetherell_board"]
+
+[[characters.wetherell.topics.tickets]]
+aliases = ["the tickets", "tickets", "ticket", "bundle", "ticket girl"]
+text = '''"Every call is ticketed at the board as it is made, in ink, and the ticket spiked on the girl's own spike. At half past ten the ticket girl goes along the board and takes the spikes, and ties the tickets in a bundle for the ticket room. Last night it was Miss Purefoy. The bundle is in the ticket room, as the Inspector asked."'''
+effects = ["clue:wetherell_tickets"]
+
+[[characters.wetherell.topics.girls]]
+aliases = ["my girls", "girls", "the girls", "the night turn", "operators"]
+text = '''"Miss Tallis, Miss Purefoy, Miss Corrie, and Miss Whitlock for the reliefs: good girls, all of them, and Miss Purefoy the best operator I have. They are in the retiring room."'''
+effects = ["clue:wetherell_girls"]
+
+# ---------------------------------------------------------------- the night turn
+
+[characters.tallis]
+name = "Miss Tallis"
+aliases = ["tallis", "miss tallis", "ethel tallis", "big plain one", "plain one", "knitting"]
+location = "retiring_room"
+description = "Miss Ethel Tallis, operator No. 17: big, plain, placid, and kind, knitting steadily, who had sat at position 7 for six years."
+presence = "Miss Tallis sat knitting."
+unknown_topic = '''"I don't know, I'm sure," said Miss Tallis.'''
+unknown_show = '''Miss Tallis looked at it over her knitting. "No."'''
+
+[[characters.tallis.greeting]]
+text = '''"Good morning, sir. Ethel Tallis, No. 17, position 7. Ask me about last night, if you like, my calls; I had the Albemarle on my position, poor gentleman."'''
+
+[[characters.tallis.topics.night]]
+aliases = ["last night", "night", "my calls", "calls", "the albemarle", "position 7"]
+text = '''"Quiet, mostly. At half past nine the Albemarle's stage door asked for the Café Royal; I put them through. At ten to ten the Albemarle's box office asked for Half Moon Street, 3411, and I rang, and got no answer, and gave them 'No reply' and ticketed it N.R. Nothing else out of the way."'''
+effects = ["clue:tallis_night"]
+
+[[characters.tallis.topics.dora]]
+aliases = ["miss purefoy", "purefoy", "dora", "dora purefoy", "her break", "her gentleman", "dora's gentleman"]
+when = ["clue:fault_book|clue:halloran", "clue:relief_book|clue:whitlock"]
+text = '''She knitted a row before she answered, and lowered her voice. "Dora's a good girl, sir, and a clever one; cleverer than the rest of us put together. She's a young man, a gentleman, these six months; she keeps it very close. He sends a carriage for her of a Sunday to the corner, and once I saw his hand on the carriage door, a gentleman's hand with a big ring on it, a seal ring with a stag on it. That's all I know, and I'd not have told you that if you hadn't asked."'''
+effects = ["clue:tallis_dora"]
+
+[characters.purefoy]
+name = "Miss Purefoy"
+aliases = ["purefoy", "miss purefoy", "dora", "dora purefoy", "pretty one", "red-brown hair"]
+location = "retiring_room"
+description = "Miss Dora Purefoy, operator No. 22: twenty-four, pretty, red-brown-haired, beautifully neat, and very composed, with steady hazel eyes and her hands quiet in her lap."
+presence = "Miss Purefoy sat very straight at the end of the table."
+unknown_topic = '''"I'm afraid I don't know," said Miss Purefoy pleasantly.'''
+unknown_show = '''Miss Purefoy looked at it with polite attention. "No."'''
+
+[[characters.purefoy.greeting]]
+text = '''"Good morning. Dora Purefoy, No. 22; I have position 8. Ask me about last night, if it's any use to you; or about the tickets, since I collected them."'''
+
+[[characters.purefoy.topics.night]]
+aliases = ["last night", "night", "position 8", "my calls", "calls", "esdaile's call", "the 9:46 call", "3411"]
+text = '''"An ordinary night. I went on my break at half past nine, and came back a little after a quarter to ten, before my time. Mr Esdaile's call came in at 9:46, from Half Moon Street, for the Albemarle stage door; I put it through and ticketed it. I remember it because the Albemarle is so well known. That is all."'''
+effects = ["clue:purefoy_night"]
+
+[[characters.purefoy.topics.tickets]]
+aliases = ["the tickets", "tickets", "collected them", "ticket girl", "the bundle", "pencil"]
+text = '''"I took the spikes at half past ten and tied the bundle, as I do when I'm ticket girl, and gave it to Miss Wetherell. That's all there is to it."'''
+effects = ["clue:purefoy_tickets"]
+
+[characters.whitlock]
+name = "Miss Whitlock"
+aliases = ["whitlock", "miss whitlock", "maud whitlock", "little fair one", "fair one", "relief"]
+location = "retiring_room"
+description = "Miss Maud Whitlock, operator No. 26, the relief girl: little, fair, eager, and nineteen, who took each girl's seat in turn while she had her break."
+presence = "Miss Whitlock sat with her chin in her hands."
+unknown_topic = '''"Oh, I don't know," said Miss Whitlock.'''
+unknown_show = '''Miss Whitlock looked at it. "No, sir."'''
+
+[[characters.whitlock.greeting]]
+text = '''"Good morning, sir! Maud Whitlock, No. 26; I'm the relief. Ask me about the reliefs, sir, who was off when; I took every one of them last night."'''
+
+[[characters.whitlock.topics.reliefs]]
+aliases = ["the reliefs", "reliefs", "who was off when", "relief", "position 8", "breaks"]
+text = '''"I relieved Miss Tallis on 7 from nine to a quarter past; Miss Purefoy on 8 from twenty to ten till five to ten; and Miss Corrie on 9 from ten past ten. I sit down at the girl's position and answer her lamps, and ticket everything in my own number, 26, so the supervisor knows whose work it is."'''
+effects = ["clue:whitlock"]
+
+[characters.corrie]
+name = "Miss Corrie"
+aliases = ["corrie", "miss corrie", "agnes corrie", "quick dark one", "dark one"]
+location = "retiring_room"
+description = "Miss Agnes Corrie, operator No. 31: quick, dark, sharp-tongued, and Scotch, with a memory like a card index."
+presence = "Miss Corrie sat drumming her fingers on the table."
+unknown_topic = '''"I couldnae tell you," said Miss Corrie.'''
+unknown_show = '''Miss Corrie looked at it. "No."'''
+
+[[characters.corrie.greeting]]
+text = '''"Agnes Corrie, thirty-one, position 9: the four thousands and the call offices. Ask me about last night, and be quick; I've been on since eight last night and I'd like my bed."'''
+
+[[characters.corrie.topics.night]]
+aliases = ["last night", "night", "position 9", "my calls", "calls", "call offices"]
+text = '''"A dozen calls between nine and ten, and every one ticketed and spiked. Blount the solicitor, twice. The hospital. And Ambler's call office in the Charing Cross Road, three or four times, as usual of an evening: the wine merchants, and a gentleman for the Albemarle stage door about a quarter to ten, who said 'Quick, girl' to me, which I don't care for; and the printers after ten. That's the night."'''
+effects = ["clue:corrie_call", "set:heard_ambler"]
+
+[[characters.corrie.topics.torn]]
+aliases = ["the torn ticket", "torn ticket", "torn", "ticket c", "7802", "pagnell's", "2240"]
+when = "clue:tickets"
+text = '''"That's mine, seven-eight-oh-two; my number on it. The corner caught on the spike. Somebody on my position asked for Pagnell's, the wine merchants, at twenty-five to ten; one of the four thousands or a call office. I couldnae tell ye which."'''
+effects = ["clue:corrie_torn"]
+
+# ---------------------------------------------------------------- Halloran
+
+[characters.halloran]
+name = "Halloran"
+aliases = ["halloran", "mr halloran", "irishman", "lineman", "red-headed irishman"]
+location = "test_room"
+description = "Mr Halloran, the exchange's chief lineman: broad, red-headed, cheerful, and Irish, with burnt fingers and a pencil behind each ear."
+presence = "Halloran was soldering at his bench."
+unknown_topic = '''"Ah, now, that's not in my line, sir," said Halloran.'''
+unknown_show = '''Halloran looked at it. "No, sir."'''
+
+[[characters.halloran.greeting]]
+text = '''"Good morning to you, sir. Halloran; I keep the lines. If a wire's down anywhere in the West End, I'm the man up the pole in the rain. Ask me about the lines, sir, or last night's faults; it's all in the book."'''
+
+[[characters.halloran.topics.faults]]
+aliases = ["last night's faults", "faults", "last night", "night", "the book", "fault book", "3411", "half moon street"]
+text = '''"Blowing half a gale it was, last night. At twenty past nine Half Moon Street, 3411, went dead on the board: no lamp, no ring. I tested from here and it was open on the street side; a wire down. I went round myself at half past ten and found it, lying in the gutter by the pole at the top of the street, and spliced it, and it was good again at five past eleven. From twenty past nine till then, sir, that line was as dead as Queen Anne. Nobody spoke on it and nobody rang it."'''
+effects = ["clue:halloran"]
+
+[[characters.halloran.topics.lines]]
+aliases = ["the lines", "lines", "wires", "a wire", "the wire"]
+text = '''"Every subscriber's a pair of wires, sir, from his instrument over the roofs to the poles up there, and down through my racks to his lamp and his jack on the board. Cut the wire anywhere and he's dumb: he can lift his receiver till he's blue, and no lamp lights, and nobody can ring him."'''
+effects = ["clue:halloran_lines"]
+
+# ---------------------------------------------------------------- Rookwood
+
+[characters.rookwood]
+name = "Mr Rookwood"
+aliases = ["rookwood", "mr rookwood", "moneylender", "plump man", "soft-spoken man"]
+location = "rookwood_office"
+description = "Mr Rookwood, moneylender: plump, soft-spoken, and pink, with a pearl pin, small white hands, and eyes like a fish on a slab. An Inverness cape hung on the door behind him."
+presence = "Mr Rookwood sat behind his desk."
+unknown_topic = '''"I really couldn't say," said Rookwood softly.'''
+unknown_show = '''Rookwood glanced at it. "No."'''
+
+[[characters.rookwood.greeting]]
+text = '''"Dr Watson. Rookwood. I lend money, sir, to gentlemen who need it, and I expect it back; there's no crime in that. Ask me about Mr Venning, if you like, or about last night. I was in his office at nine o'clock, as you'll have heard."'''
+
+[[characters.rookwood.topics.venning]]
+aliases = ["mr venning", "venning", "his office", "the note", "money"]
+text = '''"Mr Venning owed me five hundred pounds on a note, overdue since Christmas. I called for it last night at a quarter to nine. He laughed at me, sir. He said, 'You'll have it on Friday, Rookwood, every penny, when E. pays up what he owes the house, and not before.' I said Friday it was, and went. I never touched him; I want my money, and a dead man pays nobody." He smoothed his pearl pin. "From five past nine I sat in the Fleece, across the way."'''
+effects = ["clue:rookwood"]
+
+[[characters.rookwood.topics.night]]
+aliases = ["last night", "night", "the fleece", "golden fleece"]
+text = '''"From five past nine I sat in the Fleece, over a glass of port, till half past ten, and then went home. Ask the girl."'''
+effects = ["clue:rookwood_night"]
+
+# ---------------------------------------------------------------- Stella, at the Fleece
+
+[characters.stella]
+name = "Stella"
+aliases = ["stella", "barmaid", "girl"]
+location = "pub"
+description = "Stella, the barmaid of the Golden Fleece: handsome, bold, and observant, with her hair piled high and a tongue to match."
+presence = "Stella, the barmaid, polished glasses behind the bar."
+unknown_topic = '''"Couldn't say, I'm sure," said Stella.'''
+unknown_show = '''Stella looked at it. "No, dear."'''
+
+[[characters.stella.greeting]]
+text = '''"What'll it be, sir? Oh, you're asking, are you. Ask away, then: I see everybody who comes in, and most of what they do."'''
+
+[[characters.stella.topics.everybody]]
+aliases = ["everybody", "who comes in", "last night", "night", "rookwood", "mr rookwood", "the moneylender"]
+text = '''"Old Rookwood? In at ten past nine, in his corner with his port, till half past ten, sour as a lemon. He went out once, about twenty to ten, in that Inverness of his, for air he said, and came back near ten with his face red from the wind. That's all."'''
+effects = ["clue:stella"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.pettigrew]
+part = "exchange"
+text = "Pettigrew: the switch room is up the stair, with the retiring room and the ticket room off it; the test room is at the top. The night turn is four girls and a supervisor, eight till eight."
+
+[clues.position_card]
+part = "exchange"
+text = "The position card, night service: position 7 answers Gerrard 1000 to 2999; position 8, 3000 to 3999; position 9, 4000 to 4999 and the public call offices; position 10, junctions (closed at night). 'A call is answered and ticketed only at the position of the CALLING line. A line can carry one call at a time.'"
+
+[clues.relief_book]
+part = "exchange"
+text = "The roster, Thursday night: position 7 Miss Tallis (No. 17); 8 Miss Purefoy (No. 22); 9 Miss Corrie (No. 31); relief Miss Whitlock (No. 26); ticket girl Miss Purefoy. The relief book: Miss Tallis off 9:00 to 9:15; Miss Purefoy off 9:40 to 9:55; Miss Corrie off 10:10 to 10:25. 'Relief girl takes the position; tickets in her own number.'"
+
+[clues.ticket_rule]
+part = "exchange"
+text = "The Company's rule: every ticket written at the board, in ink, at the time of the call, in the operator's own number, and spiked at once; none written afterwards from memory."
+
+[clues.tickets]
+part = "exchange"
+text = "Thursday night's tickets, 9:30 to 10:00: A 5531, 1720 to 3518, op. 17, 9:31 to 9:33. B 6214, 3302 to 1104, op. 22, 9:34 to 9:39. C 7802, (torn) to 2240, op. 31, 9:36 to 9:38. D 6551, (smudged) to 4420, op. 26, 9:41 to 9:44. E 6215, 3411 to 1720, op. 22, 9:46 to 9:48. F 5532, 2955 to 3411, op. 17, 9:50 to 9:51, N.R. G 6552, (smudged) to 4881, op. 26, 9:52 to 9:58. H 7804, 4410 to 3075, op. 31, 9:55 to 9:59. Each girl's tickets are numbered in order from her own pad. (BOARD shows them.)"
+
+[clues.returns]
+part = "exchange"
+text = "The call office returns, Thursday, No. 4106, Ambler's, stationer, Charing Cross Road: calls at 8:15 to 3302; 8:50 to 2240; 9:36 to 2240; 9:45 to 1720 (the Albemarle stage door); 10:20 to 4881."
+
+[clues.fault_book]
+part = "exchange"
+text = "The fault book: Gerrard 3411, Esdaile, Half Moon Street, disconnected from 9:20 to 11:05 on Thursday night; an overhead wire down in the street in the wind; 'no lamp, no ring'; spliced at the pole at 10:40."
+
+[clues.wetherell_board]
+part = "exchange"
+text = "Miss Wetherell: a subscriber's lamp lights only at his own position; the girl there connects him and writes the ticket. A relief girl takes the seat and the lamps and tickets in her own number."
+
+[clues.wetherell_tickets]
+part = "exchange"
+text = "Miss Wetherell: every call is ticketed in ink at the board and spiked; at 10:30 the ticket girl takes the spikes and ties the bundle. Last night the ticket girl was Miss Purefoy."
+
+[clues.wetherell_girls]
+part = "exchange"
+text = "Miss Wetherell: the night turn was Miss Tallis, Miss Purefoy (her best operator), Miss Corrie, and Miss Whitlock for the reliefs."
+
+[clues.tallis_night]
+part = "exchange"
+text = "Miss Tallis: at 9:30 the Albemarle stage door called the Café Royal. At 9:50 the Albemarle box office asked for 3411, Half Moon Street; no answer; she ticketed it N.R."
+
+[clues.tallis_dora]
+part = "exchange"
+text = "Miss Tallis: Dora Purefoy has had 'a gentleman' these six months, kept very close; he sends a carriage for her on Sundays, and Miss Tallis once saw his hand on the carriage door, with a seal ring bearing a stag."
+
+[clues.purefoy_night]
+part = "exchange"
+text = "Miss Purefoy says she went on her break at 9:30 and came back before 9:45; she took Mr Esdaile's call from Half Moon Street at 9:46 herself and ticketed it."
+
+[clues.purefoy_tickets]
+part = "exchange"
+text = "Miss Purefoy collected the spikes at 10:30 and tied the bundle."
+
+[clues.whitlock]
+part = "exchange"
+text = "Miss Whitlock relieved position 7 from 9:00 to 9:15, position 8 from 9:40 to 9:55, and position 9 from 10:10; she answers that position's lamps and tickets in her own number, 26."
+
+[clues.corrie_call]
+part = "exchange"
+text = "Miss Corrie: every call ticketed and spiked; among them Ambler's call office in the Charing Cross Road (4106): the wine merchants, a gentleman for the Albemarle stage door (1720) about a quarter to ten ('Quick, girl'), and the printers after ten."
+
+[clues.corrie_torn]
+part = "exchange"
+text = "Miss Corrie: ticket C (7802) is hers; somebody on position 9 asked for Pagnell's at 9:36; the corner tore on the spike."
+
+[clues.halloran]
+part = "exchange"
+text = "Halloran: 3411, Half Moon Street, went dead at 9:20 with a wire down in the street; he spliced it at 10:40 and it was good at 11:05. 'As dead as Queen Anne. Nobody spoke on it and nobody rang it.'"
+
+[clues.halloran_lines]
+part = "exchange"
+text = "Halloran: cut a subscriber's wire anywhere and he is dumb: no lamp lights at the board, and nobody can ring him."
+
+[clues.rookwood]
+part = "exchange"
+text = "Rookwood: Venning owed him £500 on a note; at 8:45 on Thursday Venning laughed and said he'd have it on Friday, 'when E. pays up what he owes the house'."
+
+[clues.rookwood_night]
+part = "exchange"
+text = "Rookwood says he sat in the Golden Fleece from 9:05 to 10:30."
+
+[clues.stella]
+part = "exchange"
+text = "Stella: Rookwood was in the Fleece from 9:10 to 10:30, but went out about 9:40, in his Inverness, 'for air', and came back near ten."

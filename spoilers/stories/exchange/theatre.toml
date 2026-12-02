@@ -1,0 +1,888 @@
+# ====================================================================================
+# THE ALBEMARLE THEATRE, SHAFTESBURY AVENUE
+# ====================================================================================
+
+[rooms.avenue]
+name = "Shaftesbury Avenue"
+aliases = ["shaftesbury avenue", "avenue", "street"]
+description = """
+Shaftesbury Avenue in the thin March sunshine, the theatres shoulder to shoulder with their bills up and their doors shut. The Albemarle's front, all gilt lettering and glass canopy, was to the north, with a constable on its steps. Beside it a narrow paved court ran in to the stage door, to the east.
+"""
+[rooms.avenue.exits]
+north = { to = "foyer", aliases = ["albemarle", "theatre", "front", "front of house", "steps", "foyer"] }
+east = { to = "stage_door", aliases = ["court", "stage door", "paved court"] }
+
+[rooms.foyer]
+name = "The Foyer, the Albemarle"
+aliases = ["foyer", "front of house", "albemarle"]
+description = """
+The Albemarle's foyer, red plush and gilt and mirrors, smelling of last night's cigars and oranges, with the cleaners' buckets about. The box office window was to the west; the doors to the stalls, to the north; a stair with a brass rail went up to the manager's office. The Avenue was outside.
+"""
+[rooms.foyer.exits]
+south = { to = "avenue", aliases = ["avenue", "street", "out", "steps"] }
+out = { to = "avenue", aliases = ["avenue", "street"] }
+west = { to = "box_office", aliases = ["box office", "window"] }
+north = { to = "stalls", aliases = ["stalls", "doors", "auditorium"] }
+up = { to = "manager_office", aliases = ["stair", "stairs", "manager's office", "office"] }
+
+[rooms.box_office]
+name = "The Box Office"
+aliases = ["box office"]
+description = """
+A narrow box office behind its brass grille, with racks of tickets and a safe, a ledger, and a telephone on the wall beside the window. A bald, anxious little man in a black alpaca coat sat at the ledger. The foyer was to the east.
+"""
+[rooms.box_office.exits]
+east = { to = "foyer", aliases = ["foyer", "out"] }
+out = { to = "foyer", aliases = ["foyer"] }
+
+[rooms.manager_office]
+name = "The Manager's Office"
+aliases = ["manager's office", "office"]
+description = """
+A comfortable office over the foyer, with photographs of the company on the walls and a big roll-top desk heaped with papers. A tall, handsome, grey-moustached man in a morning coat, with a heavy signet ring on his hand, was going through them, very gravely. The stair went down to the foyer.
+"""
+[rooms.manager_office.exits]
+down = { to = "foyer", aliases = ["stair", "stairs", "foyer", "out"] }
+out = { to = "foyer", aliases = ["stair"] }
+
+[rooms.stalls]
+name = "The Stalls"
+aliases = ["stalls", "auditorium"]
+description = """
+The stalls in the grey working light, the seats in their dust-sheets, the stage open and bare under a single working lamp, the scenery of the second act still standing. At the back of the stalls a thin, untidy man in a soft hat stood smoking, as though he had been there all night. In the wall beside the stage, by the stage box, was a small baize-covered door: the pass door through to the back. The foyer was to the south.
+"""
+[rooms.stalls.exits]
+south = { to = "foyer", aliases = ["foyer", "out", "doors"] }
+east = { to = "stage", aliases = ["pass door", "baize door", "door", "back", "stage"] }
+
+[rooms.stage]
+name = "The Prompt Corner"
+aliases = ["stage", "wings", "prompt corner"]
+description = """
+The wings, among flats and ropes and the smell of size, by the prompt corner: a high desk with a gas bracket and the prompter's books, and a bell-push to the dressing rooms. A grey little man with a pencil behind his ear sat at it. The pass door led west to the stalls; the backstage corridor ran south.
+"""
+[rooms.stage.exits]
+west = { to = "stalls", aliases = ["pass door", "baize door", "stalls", "door"] }
+south = { to = "corridor", aliases = ["corridor", "backstage"] }
+
+[rooms.corridor]
+name = "The Backstage Corridor"
+aliases = ["corridor", "backstage"]
+description = """
+A long whitewashed corridor behind the stage, lit by gas even by day, with fire buckets along the wall and the call board by the stair. At its east end a door stood open, with a constable beside it: Venning's office. A stair went up to the dressing rooms; the stage door was to the south; the wings were to the north. A small boy in a cap sat on the bottom stair, swinging his heels.
+"""
+[rooms.corridor.exits]
+north = { to = "stage", aliases = ["stage", "wings", "prompt corner"] }
+south = { to = "stage_door", aliases = ["stage door"] }
+east = { to = "venning_office", aliases = ["venning's office", "office", "door"] }
+up = { to = "dressing_landing", aliases = ["stair", "stairs", "dressing rooms", "upstairs"] }
+
+[rooms.dressing_landing]
+name = "The Dressing-Room Landing"
+aliases = ["landing", "dressing rooms"]
+description = """
+A narrow landing with dressing-room doors along it, each with a card: MR ERNEST LINGARD to the east, MISS IMOGEN GARNET to the west, and the rest further along, shut. The stair went down to the corridor.
+"""
+[rooms.dressing_landing.exits]
+down = { to = "corridor", aliases = ["stair", "stairs", "corridor"] }
+east = { to = "lingard_room", aliases = ["lingard", "mr lingard", "lingard's room", "mr lingard's room"] }
+west = { to = "imogen_room", aliases = ["miss garnet", "garnet", "miss garnet's room", "imogen garnet"] }
+on = { blocked = "The other dressing rooms were locked, and their tenants not yet in. There was nobody there to see.", aliases = ["further along", "the rest", "other doors", "doors"] }
+
+[rooms.lingard_room]
+name = "Mr Lingard's Dressing Room"
+aliases = ["lingard's room", "dressing room"]
+description = """
+A dressing room as small as a ship's cabin: a shelf of greasepaints, a costume rail, a chair, and the long mirror over the shelf smashed across in a star, its frame still on the wall. A handsome, haggard man with his left hand bound up in a handkerchief sat staring at it; a stout woman in black, with pins in her bodice, was folding a coat. The landing was to the west.
+"""
+[rooms.lingard_room.exits]
+west = { to = "dressing_landing", aliases = ["landing", "out", "door"] }
+out = { to = "dressing_landing", aliases = ["landing"] }
+
+[rooms.imogen_room]
+name = "Miss Garnet's Dressing Room"
+aliases = ["miss garnet's room", "dressing room"]
+description = """
+A larger, prettier dressing room, with flowers going brown in their vases and a dress for the third act on a stand. A fair woman in black, very pale, sat at the dressing table with her hands in her lap. The landing was to the east.
+"""
+[rooms.imogen_room.exits]
+east = { to = "dressing_landing", aliases = ["landing", "out", "door"] }
+out = { to = "dressing_landing", aliases = ["landing"] }
+
+[rooms.stage_door]
+name = "The Stage Door"
+aliases = ["stage door", "keeper's box", "box"]
+description = """
+The stage door, and inside it the keeper's box: a little glazed hutch with a gas ring and kettle and letter rack, and a telephone on the wall with its number painted on a card above it, and a subscribers' list hung on a nail beneath. An old man in a muffler sat in it like a tortoise in its shell. The paved court went out to the Avenue; the corridor ran north.
+"""
+[rooms.stage_door.exits]
+north = { to = "corridor", aliases = ["corridor", "backstage", "in"] }
+out = { to = "avenue", aliases = ["court", "avenue", "street"] }
+west = { to = "avenue", aliases = ["court", "avenue", "street"] }
+
+[rooms.venning_office]
+name = "Mr Venning's Office"
+aliases = ["venning's office", "office"]
+description = """
+A square, shabby, comfortable room behind the stage, where the actor-manager did his business between his scenes: a big desk, and a sofa, and a cabinet of playbills with a bronze statuette set on it, by a fire gone out. On the carpet before the desk was a chalked outline, and a stain; the body had gone to the mortuary at dawn. The corridor was to the west.
+"""
+[rooms.venning_office.exits]
+west = { to = "corridor", aliases = ["corridor", "out", "door"] }
+out = { to = "corridor", aliases = ["corridor"] }
+
+# ---------------------------------------------------------------- items: front of house
+
+[items.canopy]
+name = "Albemarle's front"
+aliases = ["front", "gilt lettering", "canopy", "glass canopy", "bills", "theatres", "doors"]
+location = "avenue"
+scenery = true
+description = "THE ALBEMARLE. MR OSWALD VENNING. THE SILVER LADY. The bills were still up; somebody had already pasted a black strip across the name."
+
+[items.signet]
+name = "signet ring"
+aliases = ["ring", "signet", "esdaile's ring", "seal ring"]
+location = "manager_office"
+scenery = true
+description = "On Mr Esdaile's right hand, a heavy gold signet ring, cut with a crest: a stag's head."
+clue = "signet"
+
+[items.foyer_things]
+name = "mirrors"
+aliases = ["plush", "gilt", "buckets", "cleaners' buckets", "mirror", "carpet"]
+location = "foyer"
+scenery = true
+container = true
+surface = true
+description = "Red plush, gilt, and mirrors, and the cleaners' buckets among them."
+details = [ { when = "loc:coin_foyer:foyer_things", text = "Under the edge of the carpet by the stalls doors a sixpence had lodged, dropped by last night's house." } ]
+
+[items.coin_foyer]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "foyer_things"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.box_office_phone]
+name = "telephone"
+aliases = ["wall telephone", "box office telephone"]
+location = "box_office"
+scenery = true
+description = "The box office's own telephone, with a card above it: GERRARD 2955."
+
+[items.bo_ledger]
+name = "ledger"
+aliases = ["the ledger", "figures"]
+location = "box_office"
+scenery = true
+description = "The box office ledger: each night's house, seat by seat, and the money taken, in Selwood's small figures."
+
+[items.bo_racks]
+name = "racks of tickets"
+aliases = ["racks", "tickets", "safe", "grille", "brass grille"]
+location = "box_office"
+scenery = true
+description = "Racks of tickets behind the brass grille, and a squat green safe."
+
+[items.rolltop]
+name = "roll-top desk"
+aliases = ["desk", "papers", "photographs", "company", "pass-book", "pass book"]
+location = "manager_office"
+scenery = true
+description = "A roll-top desk heaped with the theatre's papers, and the bank's pass-book, which Mr Esdaile closed as I came in."
+
+[items.stalls_seats]
+name = "seats"
+aliases = ["dust-sheets", "dust sheets", "stage box", "working lamp", "scenery"]
+location = "stalls"
+scenery = true
+container = true
+description = "Row upon row of seats in their dust-sheets, and the stage box beside the proscenium, its curtains drawn."
+details = [ { when = "loc:coin_stalls:stalls_seats", text = "In the gangway at the end of row M somebody had dropped a sixpence." } ]
+
+[items.coin_stalls]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "stalls_seats"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.pass_door]
+name = "pass door"
+aliases = ["baize door", "small door", "baize-covered door"]
+location = "stalls"
+scenery = true
+description = "A small door covered in green baize, in the wall beside the stage box. Through it, the staff of a theatre go between the front of the house and the back without crossing the stage. It was not locked, and it swung shut of itself, with a bang, on a strong spring."
+
+# ---------------------------------------------------------------- items: the back
+
+[items.prompt_desk]
+name = "prompter's books"
+aliases = ["prompt book", "call book", "books", "desk", "high desk", "prompt corner", "bell-push"]
+location = "stage"
+scenery = true
+description = """
+The prompt book of The Silver Lady, and beside it the prompter's call book, in which he notes, by the clock on his desk, when each player went off and when he was called. Thursday's second act:
+
+| 9:20   Act II begins.
+| 9:30   Miss Garnet on.
+| 9:38   Mr Lingard off (end of II, sc. 2).
+| 9:40   Mr Venning's tray (call boy).
+| 9:52   Miss Garnet off.
+| 9:54   Mr Lingard called for II, sc. 3; found in his room; on at 9:56.
+| 10:05  Act II down. Interval.
+| 10:08  Call boy to Mr Venning: no answer. Alarm.
+"""
+clue = "call_book"
+
+[items.flats]
+name = "flats"
+aliases = ["ropes", "scenery", "wings"]
+location = "stage"
+scenery = true
+description = "Painted flats leaning in their racks, and the ropes going up into the dark of the flies."
+
+[items.call_board]
+name = "call board"
+aliases = ["board", "fire buckets", "buckets", "gas"]
+location = "corridor"
+scenery = true
+container = true
+surface = true
+description = "A green baize call board with the week's notices pinned up: rehearsal calls, a reminder that the pass door is for the staff only, and a new notice in Venning's own hand, dated Monday: the part of Lord Ashley would be played after Easter by Mr Cecil Halsey."
+clue = "call_notice"
+details = [ { when = "loc:coin_corridor:call_board", text = "On the ledge under the board lay a sixpence." } ]
+
+[items.coin_corridor]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "call_board"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.keeper_box]
+name = "telephone"
+aliases = ["keeper's box", "box", "card", "number", "gas ring", "kettle", "letter rack", "hutch"]
+location = "stage_door"
+scenery = true
+description = "The stage door's telephone, an oak box on the wall with its receiver on a hook, and above it a card: GERRARD 1720. Under it, tied to a nail, hung the National Telephone Company's list of the Gerrard subscribers."
+
+[items.subscriber_list]
+name = "subscribers' list"
+aliases = ["list", "gerrard subscribers", "national telephone company's list", "directory"]
+location = "stage_door"
+scenery = true
+description = """
+The National Telephone Company's list of subscribers to the Gerrard exchange, a fat paper book, much thumbed. I found the numbers that mattered, and some more:
+
+| Gerrard 1104   Lyric Club, Coventry Street
+| Gerrard 1720   Albemarle Theatre, stage door
+| Gerrard 2240   Pagnell & Co., wine merchants, Old Compton Street
+| Gerrard 2955   Albemarle Theatre, box office
+| Gerrard 3075   Quilter, Mrs, 9 Curzon Street
+| Gerrard 3150   Ormsby, H., London & County Bank, house, Clarges Street
+| Gerrard 3302   Berkeley Hotel, Piccadilly
+| Gerrard 3411   Esdaile, V., 14 Half Moon Street
+| Gerrard 3518   Café Royal, Regent Street
+| Gerrard 3720   Brown's Hotel, Dover Street
+| Gerrard 3860   Arbuthnot, Dr J., 22 Curzon Street
+| Gerrard 4106   Public call office (Ambler)
+| Gerrard 4410   Blount, F., solicitor, Great Newport Street
+| Gerrard 4420   Middlesex Hospital, night porter
+| Gerrard 4881   Gifford & Mowle, printers, Wardour Street
+"""
+clue = "subscribers"
+on_examine = [ { effects = ["set:heard_halfmoon"] } ]
+
+[items.venning_desk]
+name = "desk"
+aliases = ["big desk", "blotter", "papers", "venning's desk"]
+location = "venning_office"
+scenery = true
+description = """
+Venning's desk, its papers in a heap where he had been working when he was struck. Venning's desk, its papers in a heap where he had been working when he was struck: on the blotter a memorandum in his own hand, a contract, and a note on thick cream paper.
+"""
+container = true
+surface = true
+
+[items.memorandum]
+name = "memorandum"
+aliases = ["memo", "note to himself", "blotter"]
+location = "venning_desk"
+scenery = true
+description = "A memorandum on the blotter, in Venning's big, flourishing hand: \"E. Friday 10 a.m. Repaid in full, or the police. No more promises.\""
+clue = "memorandum"
+
+[items.contract]
+name = "contract"
+aliases = ["unsigned contract", "halsey's contract"]
+location = "venning_desk"
+scenery = true
+description = "A contract, unsigned, engaging Mr Cecil Halsey for the part of Lord Ashley after Easter."
+clue = "contract"
+
+[items.crested_note]
+name = "crested note"
+aliases = ["note", "cream paper", "crest", "esdaile's note", "stag"]
+location = "venning_desk"
+withhold = true
+description = "A note on thick cream paper, with a crest at the head, a stag's head, from V. Esdaile, Half Moon Street, dated Thursday: \"My dear Oswald, let us talk it over at supper. V.\""
+clue = "crested_note"
+take_text = "I took the note."
+
+[items.statuette]
+name = "statuette"
+aliases = ["bronze", "bronze statuette", "weapon", "garrick"]
+location = "venning_office"
+scenery = true
+description = "A bronze statuette of Garrick as Richard III, a foot high and as heavy as a flat-iron, lying where Lestrade had put it on the cabinet. Its base was dark. It had stood, the dust on the desk showed, at Venning's elbow."
+
+[items.chalk]
+name = "chalked outline"
+aliases = ["outline", "stain", "carpet", "body"]
+location = "venning_office"
+scenery = true
+description = "The chalked outline of a big man fallen forward from his chair towards the hearth, and the stain where his head had been. He had been struck from behind as he sat at his desk, Holmes said, by someone he had let come close."
+
+[items.office_things]
+name = "sofa"
+aliases = ["cabinet", "playbills", "fire", "window", "hearth"]
+location = "venning_office"
+scenery = true
+description = "A sofa, a cabinet of old playbills, a dead fire, and a window on the court."
+
+[items.mirror]
+name = "smashed mirror"
+aliases = ["mirror", "long mirror", "frame", "glass", "star"]
+location = "lingard_room"
+scenery = true
+container = true
+description = "The long mirror over the shelf, smashed across in a star as though by a fist. The glass had been swept up."
+details = [ { when = "loc:splinter:mirror", text = "One long splinter was still caught in the frame, its edge brown with dried blood." } ]
+
+[items.splinter]
+name = "splinter of glass"
+aliases = ["splinter", "glass splinter", "splinter of mirror"]
+location = "mirror"
+description = "A long splinter of looking-glass, its edge brown with dried blood: the blood of whoever had put his fist through it."
+clue = "splinter"
+take_text = "I worked the splinter out of the frame and wrapped it in my handkerchief."
+
+[items.greasepaint]
+name = "greasepaints"
+aliases = ["shelf", "costume rail", "rail", "chair", "coat"]
+location = "lingard_room"
+scenery = true
+container = true
+surface = true
+description = "Greasepaints in their tin box, a hare's foot, and a costume rail with Lord Ashley's evening coat on it, a dark stain on its left cuff that the dresser had been sponging."
+details = [ { when = "loc:coin_lingard:greasepaint", text = "A sixpence lay among the greasepaint sticks." }, { when = "loc:imogen_letter:greasepaint", text = "Tucked behind the greasepaint box was a letter on lilac paper." } ]
+
+[items.coin_lingard]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "greasepaint"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.imogen_letter]
+name = "letter"
+aliases = ["note", "lilac letter"]
+location = "greasepaint"
+withhold = true
+description = "A letter on lilac paper, in a woman's hand: \"Ernest, I cannot bear it. When the run is over I will tell him. Always your I.\""
+clue = "imogen_letter"
+take_text = "I took the letter."
+
+[items.imogen_things]
+name = "flowers"
+aliases = ["vases", "dress", "stand", "dressing table"]
+location = "imogen_room"
+scenery = true
+description = "Flowers going brown, a dress on its stand for an act that would not be played tonight, and the dressing table's clutter of a working actress."
+
+# ---------------------------------------------------------------- Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "venning_office"
+confidant = true
+description = "Sherlock Holmes, on his knees with his lens, as absorbed as a terrier at an earth."
+presence = "Holmes was on his knees by the hearth with his lens."
+unknown_topic = '''"I have no data on that yet, Watson," said Holmes. "Get me some."'''
+unknown_show = '''Holmes glanced at it. "Tell me where you found it, Watson, and what you make of it."'''
+
+[[characters.holmes.greeting]]
+text = '''He looked up. "Ah, Watson. Lestrade will give you his actor, and his actor may be right; actors usually look guilty, it is their profession. Ask me about the case, if you want it shortly; or about telephones, which I fancy we shall want before the day is out; or about sixpences, when you want my opinion and can pay for it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "venning", "oswald venning"]
+text = '''"Oswald Venning, actor-manager, struck down at his desk with that bronze, from behind, by someone he let come close: some time between twenty to ten, when the call boy took him his tray, and eight minutes past ten, when the boy found him. The stage door keeper swears nobody came in or out by his door in that time. The front of the house was full, the back of it was busy, and every soul in the building has a story. Begin with the people who were here: the prompter, the stage door, the dressing rooms, the box office. And his partner, Esdaile, is upstairs over the foyer going through the books."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.telephones]]
+aliases = ["telephones", "telephone", "the telephone", "exchange", "the exchange", "calls"]
+text = '''"Every call in London, Watson, goes through a girl at a board in an exchange, who puts a plug into a hole and writes a ticket: from whom, to whom, at what minute, and her own number on it. The subscriber's line comes to a particular operator's position by its number; she answers it there and nowhere else. A telephone is a very good witness to the line, Watson. It is a very poor witness to the man."'''
+effects = ["clue:holmes_telephones"]
+
+[[characters.holmes.topics.coins]]
+aliases = ["sixpences", "sixpence", "coins", "coin", "hint", "hints", "help", "advice", "my opinion", "your opinion"]
+text = '''"Sixpence a time, Watson. HINT, when you want me."'''
+
+# ---------------------------------------------------------------- Lestrade
+
+[characters.lestrade]
+name = "Lestrade"
+aliases = ["lestrade", "inspector lestrade", "inspector"]
+location = "venning_office"
+confidant = true
+description = "Inspector Lestrade, sallow and ferret-faced, older than when I first knew him, and no less sure of himself."
+presence = "Inspector Lestrade stood by the window."
+unknown_topic = '''"Nothing to say on that, Doctor," said Lestrade.'''
+unknown_show = '''Lestrade looked at it. "And what does that prove, Doctor?"'''
+
+[[characters.lestrade.greeting]]
+when = "!flag:search_ok"
+text = '''"Doctor. It's a plain case, and I've said so to Mr Holmes. Ask me about my man, Lingard; or about the partner, Mr Esdaile, who was at home, as it happens, and can prove it; or about the weapon."'''
+
+[[characters.lestrade.greeting]]
+when = "flag:search_ok"
+text = '''"Well, Doctor, I've a man in Half Moon Street turning out Mr Esdaile's flat, and I hope you're right, for I'll look a fool if you're not."'''
+
+[[characters.lestrade.topics.lingard]]
+aliases = ["my man", "lingard", "mr lingard", "ernest lingard", "the actor"]
+text = '''"Ernest Lingard. Venning was turning him off at Easter for a younger man; it's on the call board. They had words on Wednesday that the whole company heard. He was off the stage from 9:38 to 9:56, the prompter's book says, and he says he never left his room; but the call boy saw him coming up the corridor from this end at ten to ten, white as paper. He's cut his hand, and his mirror's smashed, and his dresser swears blind he never stirred. I'll have him by tonight."'''
+effects = ["clue:lestrade_lingard"]
+
+[[characters.lestrade.topics.esdaile]]
+aliases = ["the partner", "partner", "esdaile", "mr esdaile", "vivian esdaile", "at home", "can prove it", "half moon street", "esdaile's flat", "his flat", "search", "the ticket", "the false ticket", "the call office", "fault book", "the line", "relief book", "purefoy", "miss purefoy", "ambler", "mrs ambler", "ticket 6215"]
+when = ["clue:fault_book", "clue:relief_book", "clue:ambler_book|clue:corrie_call|clue:returns", "!flag:search_ok"]
+text = '''I laid it before him: the ticket for the 9:46 call from Half Moon Street, in the hand and number of an operator who was on her break at the time; the line it came from, dead in the street since twenty past nine; and a call to the stage door at that very minute from a public call office round the corner from this room. Lestrade heard me out, chewing his lip. "If you're wrong, Doctor, I'll never hear the last of it," said he. He scribbled on a leaf of his notebook and gave it to the constable at the door. "Half Moon Street. My sergeant will have that flat open within the hour."'''
+effects = ["set:search_ok", "clue:lestrade_turned"]
+
+[[characters.lestrade.topics.esdaile]]
+when = "flag:search_ok"
+text = '''"My man's in Half Moon Street now, Doctor, turning out the flat."'''
+
+[[characters.lestrade.topics.esdaile]]
+text = '''"Mr Esdaile was at home in Half Moon Street all evening; his porter will say so. And at 9:46 he telephoned the stage door from his flat, to say he'd see Mr Venning at supper: the stage door keeper took the call. The telephone exchange at Gerrard Street has the ticket for it: his number, the stage door's number, 9:46, the operator's number and all. You can't argue with a telephone ticket, Doctor."'''
+effects = ["clue:lestrade_esdaile", "set:heard_exchange", "set:heard_halfmoon"]
+
+[[characters.lestrade.topics.weapon]]
+aliases = ["the weapon", "weapon", "statuette", "bronze", "the statuette"]
+text = '''"Off his own desk. Garrick, it is, the actor. One blow from behind, and another when he was down. No prints a man could swear to; it's been handled by half the company since Garrick's day."'''
+effects = ["clue:lestrade_weapon"]
+
+# ---------------------------------------------------------------- Scoresby
+
+[characters.scoresby]
+name = "Scoresby"
+aliases = ["scoresby", "old man", "stage door keeper", "keeper", "doorkeeper"]
+location = "stage_door"
+description = "Old Scoresby, the stage door keeper: seventy if a day, in a muffler and a bowler, with a face like a walnut and a memory, he said, like the Recording Angel's."
+presence = "Old Scoresby sat in his box with a cup of tea."
+unknown_topic = '''"Couldn't say, sir," said Scoresby.'''
+unknown_show = '''Scoresby looked at it. "Not mine, sir."'''
+
+[[characters.scoresby.greeting]]
+text = '''"Morning, sir. You'll be from Mr Holmes. Forty years on stage doors and never a thing like it. Ask me about last night, sir, who came and went by this door, for nobody gets past me; or about the telephone, if you like; or the guv'nor, God rest him."'''
+
+[[characters.scoresby.topics.night]]
+aliases = ["last night", "night", "who came and went", "came and went", "this door", "the door"]
+text = '''"Mr Rookwood, the moneylender, come in at a quarter to nine to see the guv'nor, and went out again at five past nine, with a face like thunder; I let him out myself. After that, sir, not a soul come in nor went out by this door till ten past ten, when they sent me running for the constable. At half past nine the guv'nor sent the boy down to say would I telephone the Café Royal and have supper for two kept back at half past eleven; which I did. And at fourteen minutes to ten the bell went, and it was Mr Esdaile."'''
+effects = ["clue:scoresby_night"]
+
+[[characters.scoresby.topics.telephone]]
+aliases = ["the telephone", "telephone", "the bell", "mr esdaile", "esdaile", "the call", "fourteen minutes to ten"]
+text = '''"Gerrard 1720, sir, that's us: the exchange is round in Gerrard Street. At fourteen minutes to ten, by that clock, the bell goes, and a gentleman says, 'Is that the Albemarle? Esdaile here, at my flat. Tell Mr Venning I'll see him at supper, will you?' And I says, 'Very good, Mr Esdaile.' I didn't take the message along then, sir, the guv'nor not liking to be broke in on in the act; I meant to at the interval." He sniffed. "It was his voice, sir, or I thought it was; the wire makes every man sound like a man in a barrel. He lives in Half Moon Street."'''
+effects = ["clue:scoresby_call", "set:heard_exchange", "set:heard_halfmoon"]
+
+[[characters.scoresby.topics.guvnor]]
+aliases = ["the guv'nor", "guv'nor", "guvnor", "mr venning", "venning"]
+text = '''"Forty years I've known him, sir, man and boy, from the provinces up. A hard master and a fair one. He was in a black temper all Thursday: Mr Esdaile come round at four, and Mr Lingard after him at five, and there was words both times, and the moneylender in the evening."'''
+effects = ["clue:scoresby_guvnor"]
+
+# ---------------------------------------------------------------- Mr Selwood
+
+[characters.selwood]
+name = "Mr Selwood"
+aliases = ["selwood", "mr selwood", "bald man", "little man", "business manager"]
+location = "box_office"
+description = "Mr Selwood, the business manager: bald, careful, and frightened, with ink on his cuffs and the face of a man who has been adding the same column all night."
+presence = "Mr Selwood sat at the box office ledger."
+unknown_topic = '''"I couldn't say, Doctor," said Selwood.'''
+unknown_show = '''Selwood peered at it. "No, Doctor."'''
+
+[[characters.selwood.greeting]]
+text = '''"Dr Watson. Selwood; I keep the house's money. A dreadful thing, dreadful. Ask me about last night, if you like, or about the money; I've nothing to hide in either."'''
+
+[[characters.selwood.topics.night]]
+aliases = ["last night", "night"]
+text = '''"I was in here from half past nine till the interval, counting, with the boy, as I am every night, with the shutter down and my back to the foyer. I telephoned the night's figures through at ten to ten, as I always do. Then the boy came running at ten past ten."'''
+effects = ["clue:selwood_night"]
+
+[[characters.selwood.topics.money]]
+aliases = ["the money", "money", "figures", "the house", "returns", "the returns"]
+text = '''He looked at the door, and lowered his voice. "Doctor, the returns have been short. Not by much, a week; but for two years. Between my counting it at night and the bank's receiving it in the morning, money goes. I found it in January, going back over the counterfoils, and I didn't know what to do, and on Monday I told Mr Venning. He said, 'Leave it to me, Selwood; I know who.' He wouldn't say." He swallowed. "I keep the figures, Doctor. I know very well it looks as though I'd been at them myself."'''
+effects = ["clue:selwood_money"]
+
+# ---------------------------------------------------------------- Vivian Esdaile
+
+[characters.esdaile]
+name = "Mr Esdaile"
+aliases = ["esdaile", "mr esdaile", "vivian esdaile", "tall man", "handsome man", "partner"]
+location = "manager_office"
+description = "Mr Vivian Esdaile, Venning's partner and the money behind the Albemarle: fifty, tall, handsome, grey-moustached, beautifully dressed in a morning coat with a black band on the sleeve, and a heavy signet ring on his right hand."
+presence = "Mr Esdaile sat at the roll-top desk, going through the papers."
+unknown_topic = '''"I'm afraid I can't help you there, Doctor," said Esdaile gravely.'''
+unknown_show = '''Esdaile glanced at it courteously. "I don't know it, Doctor."'''
+
+[[characters.esdaile.greeting]]
+text = '''He rose and gave me his hand. "Dr Watson. Vivian Esdaile; I was Oswald's partner for eleven years, and his friend for longer. Somebody must keep the house going for his people, God knows. Ask me anything you like: about last night, about Oswald, about Lingard, if you must. I'll help you all I can."'''
+
+[[characters.esdaile.topics.night]]
+aliases = ["last night", "night", "at home", "the call", "the telephone"]
+text = '''"I dined at home, in Half Moon Street, and sat over my papers all evening; my man downstairs will tell you I never went out. At a quarter to ten or so I telephoned the stage door to tell Oswald I'd see him at supper, as we'd arranged: we'd had a difference in the afternoon, and I wanted it mended. Then I went to bed with a book. The first I heard was the constable on my stair at midnight."'''
+effects = ["clue:esdaile_night", "set:heard_halfmoon"]
+
+[[characters.esdaile.topics.oswald]]
+aliases = ["oswald", "venning", "mr venning", "a difference", "difference", "thursday"]
+text = '''"The best actor-manager in London, and the worst man of business. We had a difference on Thursday afternoon over the house's figures; Oswald had got some notion into his head from Selwood, who is an old woman. I told him we'd go through it all together on Friday, and he was content."'''
+effects = ["clue:esdaile_oswald"]
+
+[[characters.esdaile.topics.lingard]]
+aliases = ["lingard", "mr lingard", "ernest lingard"]
+text = '''He hesitated. "I don't like to say it, Doctor. But Oswald was replacing him at Easter, and Lingard took it very badly; and there was talk, besides, about Lingard and Mrs Venning. I hope to God it wasn't he."'''
+effects = ["clue:esdaile_lingard"]
+
+# ---------------------------------------------------------------- Ernest Lingard
+
+[characters.lingard]
+name = "Mr Lingard"
+aliases = ["lingard", "mr lingard", "ernest lingard", "ernest", "haggard man", "actor"]
+location = "lingard_room"
+description = "Mr Ernest Lingard, the Albemarle's leading man: forty, handsome, haggard, unshaven, with his left hand bound up in a bloodied handkerchief and the eyes of a man who has not slept."
+presence = "Mr Lingard sat staring at his broken mirror."
+unknown_topic = '''"I don't know," said Lingard dully.'''
+unknown_show = '''Lingard looked at it without interest. "No."'''
+
+[[characters.lingard.greeting]]
+when = "!clue:dacey_truth"
+text = '''He did not get up. "Holmes's man. Lestrade has told you I did it, I suppose. Well, ask me what you like: about last night, about Venning, about my hand. I never left this room."'''
+
+[[characters.lingard.greeting]]
+when = "clue:dacey_truth"
+text = '''He looked up as I came in, and saw my face, and something went out of him. "She's told you. Sit down, Doctor. I'll tell you the rest."'''
+
+[[characters.lingard.topics.night]]
+aliases = ["last night", "night", "this room", "never left"]
+when = "!clue:dacey_truth"
+text = '''"I came off at 9:38 at the end of the second scene and came up here, and sat in that chair till the boy called me at 9:54. I never left it."'''
+
+[[characters.lingard.topics.night]]
+aliases = ["last night", "night", "this room", "never left", "the rest"]
+when = "clue:dacey_truth"
+text = '''"I went down to his office at about a quarter to ten, a minute or two after. I meant to beg him to keep me on. I'm forty-one, Doctor, and nobody wants a leading man of forty-one. The door was ajar, and I went in, and he was on the floor. I knew he was dead; anybody would. And I knew how it would look, after Wednesday. I came back up here and I saw my face in that glass, and I put my fist through it. Mrs Dacey tied me up and swore I'd never stirred. I'm not proud of any of it."'''
+effects = ["clue:lingard_truth"]
+
+[[characters.lingard.topics.venning]]
+aliases = ["venning", "mr venning", "oswald venning", "wednesday", "easter", "the part"]
+text = '''"He gave my part to a boy of twenty-six for after Easter, and put it on the call board before he told me; and he dunned me for the two hundred pounds I'd had from the house on account at Christmas, as if I'd stolen it. On Wednesday I told him what I thought of him, in front of the company. I'd have liked to strike him. I didn't."'''
+effects = ["clue:lingard_venning"]
+
+[[characters.lingard.topics.hand]]
+aliases = ["my hand", "hand", "your hand", "the mirror", "mirror", "the cut"]
+when = "!clue:dacey_truth"
+text = '''"The gas flared and cracked the glass, and I cut my hand on it, clearing it away. That's all."'''
+
+[[characters.lingard.topics.hand]]
+when = "clue:dacey_truth"
+text = '''"My own fist, through my own face. It seemed the right thing at the time."'''
+
+[[characters.lingard.topics.imogen]]
+aliases = ["imogen", "mrs venning", "miss garnet", "the letter", "talk"]
+when = "clue:imogen_letter|clue:esdaile_lingard"
+text = '''He went very still. "Mrs Venning and I are friends, Doctor. Nothing more has passed between us than a letter, and that one-sided. Leave her out of it."'''
+effects = ["clue:lingard_imogen"]
+
+# ---------------------------------------------------------------- Mrs Dacey
+
+[characters.dacey]
+name = "Mrs Dacey"
+aliases = ["dacey", "mrs dacey", "dresser", "stout woman", "woman in black"]
+location = "lingard_room"
+description = "Mrs Dacey, Mr Lingard's dresser these fifteen years: stout, grim, and devoted, with pins in her bodice and a mouth like a rat-trap."
+presence = "Mrs Dacey, the dresser, was folding a coat."
+unknown_topic = '''"I'm sure I couldn't say," said Mrs Dacey.'''
+unknown_show = '''Mrs Dacey looked at it and pressed her lips together.'''
+
+[[characters.dacey.greeting]]
+text = '''"Mrs Dacey, sir, Mr Lingard's dresser. If it's last night, sir, I was here, and he was here, the whole of the break between his scenes, and I'll say so to the Lord Chief Justice."'''
+
+[[characters.dacey.topics.night]]
+aliases = ["last night", "night", "the break", "his scenes"]
+when = "!clue:dacey_truth"
+text = '''"He came off at the end of the second scene and sat in that chair, sir, and never stirred till the boy called him. I was here the whole time, sewing a button."'''
+effects = ["clue:dacey_lie"]
+
+[[characters.dacey.topics.night]]
+aliases = ["last night", "night", "the break", "his scenes"]
+when = "clue:dacey_truth"
+text = '''"I've told you now, sir. Ask him the rest."'''
+
+[[characters.dacey.shows.splinter]]
+when = "clue:kinsella_seen|clue:lestrade_lingard"
+text = '''She looked at the splinter in my handkerchief, and at the brown edge of it, and then at her master's back, and sat down suddenly on the costume basket. "He went out, sir," she said, very low. "At about a quarter to ten, or a minute or two after. He was gone two or three minutes, and when he came back he was like a dead man, and he put his fist through the glass before I could stop him. I bound it up. I told the policeman he'd never stirred, God forgive me. He never did that murder, sir; I've known him fifteen years. But he went out."'''
+effects = ["clue:dacey_truth"]
+
+[[characters.dacey.shows.splinter]]
+text = '''She looked at it and pressed her lips together. "The gas flared and cracked his glass, sir, and he cut his hand clearing it. I told the policeman so."'''
+
+# ---------------------------------------------------------------- Imogen Venning
+
+[characters.imogen]
+name = "Mrs Venning"
+aliases = ["mrs venning", "imogen", "imogen venning", "miss garnet", "imogen garnet", "fair woman", "woman in black"]
+location = "imogen_room"
+description = "Mrs Oswald Venning, Imogen Garnet on the bills: thirty-five, fair, and lovely still, very pale in her black, with the stillness of a woman holding herself together by main force."
+presence = "Mrs Venning sat at her dressing table."
+unknown_topic = '''"I don't know," said Mrs Venning.'''
+unknown_show = '''Mrs Venning looked at it and turned away. "No."'''
+
+[[characters.imogen.greeting]]
+text = '''"Dr Watson." Her voice was low and perfectly steady; it was the voice that filled the Albemarle every night. "I was on the stage when it happened. Ask me about last night, if you must; or about my husband."'''
+
+[[characters.imogen.topics.night]]
+aliases = ["last night", "night", "on the stage", "the stage"]
+text = '''"I was on from half past nine to eight minutes to ten, the long scene with Mr Kinnaird and Miss Lucy; four hundred people watched me. Then I came up here to change, and at the interval they told me."'''
+effects = ["clue:imogen_night"]
+
+[[characters.imogen.topics.husband]]
+aliases = ["my husband", "husband", "oswald", "mr venning", "venning"]
+text = '''"Oswald was a great actor and a difficult man. We had not been happy for some years. He was worried about money this last week, more than usual, and would not tell me why; he said somebody would answer for it on Friday." She looked at her hands. "I didn't understand him."'''
+effects = ["clue:imogen_husband"]
+
+[[characters.imogen.topics.ernest]]
+aliases = ["ernest", "mr lingard", "lingard", "the letter", "letter"]
+when = "clue:imogen_letter|clue:esdaile_lingard|clue:lingard_imogen"
+text = '''She was quiet for a long while. "I am fond of Ernest. I wrote to him once, a foolish letter. He has never taken advantage of it. He did not kill my husband, Doctor; he is not capable of it. Nor am I, whatever they say."'''
+effects = ["clue:imogen_ernest"]
+
+# ---------------------------------------------------------------- Trask, the prompter
+
+[characters.trask]
+name = "Mr Trask"
+aliases = ["trask", "mr trask", "prompter", "grey little man"]
+location = "stage"
+description = "Mr Trask, the prompter: small, grey, and exact, who had held the book at the Albemarle for twenty years and never yet missed a cue."
+presence = "Mr Trask sat at the prompt desk."
+unknown_topic = '''"Not in my book, Doctor," said Trask.'''
+unknown_show = '''Trask looked at it over his spectacles. "No."'''
+
+[[characters.trask.greeting]]
+text = '''"Trask, the prompter. Everything that happens in an act goes in my book, Doctor, by the clock on this desk, which is right by the Horse Guards. Ask me about the act, if you like; the book's there."'''
+
+[[characters.trask.topics.act]]
+aliases = ["the act", "act", "the second act", "last night", "night", "the book"]
+text = '''"Act Two went up at twenty past nine. Mr Lingard came off at 9:38 and wasn't wanted again till the third scene; I called him at 9:54 and he came down at 9:56, white as a sheet, with his hand in a handkerchief; I thought he'd cut it on his razor. Miss Garnet was on from 9:30 to 9:52. Mr Venning wasn't in the act; he played only in the first and the third. The boy took his tray at 9:40. Nothing else out of the way, but the pass door banged, a minute or two after the boy went by with the tray, loud enough for me to look round; I saw it swinging, and nobody: somebody gone through to the front. Staff use it all night."'''
+effects = ["clue:trask_act"]
+
+# ---------------------------------------------------------------- Kinsella, the call boy
+
+[characters.kinsella]
+name = "Kinsella"
+aliases = ["kinsella", "boy", "call boy", "small boy"]
+location = "corridor"
+description = "Young Kinsella, the call boy: thirteen, sharp, freckled, and enjoying himself more than he knew how to hide."
+presence = "Kinsella, the call boy, sat swinging his heels on the bottom stair."
+unknown_topic = '''"Dunno, sir," said Kinsella.'''
+unknown_show = '''Kinsella looked at it with interest. "Dunno, sir."'''
+
+[[characters.kinsella.greeting]]
+text = '''"Morning, sir! Kinsella, sir, call boy. It was me found him. You want to know about his tray, sir? Or who I seen?"'''
+
+[[characters.kinsella.topics.tray]]
+aliases = ["his tray", "tray", "found him", "the guv'nor", "mr venning"]
+text = '''"Twenty to ten I took him his tray, sir, his beef tea, like always in the second act. He was at his desk writing, and he says, 'Thank you, boy,' and I come away. Then at the interval, eight minutes past ten, I goes to call him for the third act, and he's on the floor."'''
+effects = ["clue:kinsella_tray"]
+
+[[characters.kinsella.topics.seen]]
+aliases = ["who i seen", "who you seen", "seen", "who he saw", "mr lingard", "lingard", "corridor"]
+text = '''"Mr Lingard, sir, at ten to ten, coming back up this corridor from the guv'nor's end, with a face like a sheet, and going up the stairs two at a time. I told the Inspector." He lowered his voice. "And before that, sir, a minute or two after I took the tray, I heard somebody come quick down from the guv'nor's end and go through by the stage, and the pass door bang. I never saw who. I was in the lavatory."'''
+effects = ["clue:kinsella_seen"]
+
+# ---------------------------------------------------------------- Mr Yelverton
+
+[characters.yelverton]
+name = "Mr Yelverton"
+aliases = ["yelverton", "mr yelverton", "thin man", "untidy man", "playwright", "author"]
+location = "stalls"
+description = "Mr Yelverton, author of The Silver Lady: thin, untidy, and bitter, smoking cigarette after cigarette and dropping the ash where it fell."
+presence = "Mr Yelverton stood smoking at the back of the stalls."
+unknown_topic = '''"Ask the critics," said Yelverton. "They know everything."'''
+unknown_show = '''Yelverton glanced at it. "No."'''
+
+[[characters.yelverton.greeting]]
+text = '''"You're with Holmes. Yelverton; I wrote this piece, God help me, and Venning was cutting my third act to ribbons for his own big scene. I'm told that's a motive. Ask me about last night, or about Venning, and be done."'''
+
+[[characters.yelverton.topics.night]]
+aliases = ["last night", "night"]
+text = '''"I stood at the back of the stalls through the second act, as I do every night, hating it. At twenty to ten I went out into the Avenue for a cigarette, and stood under the canopy till ten to, smoking two; the canopy lamps were out for the act. And I'll tell you a thing the Inspector didn't care for: a few minutes after I came out, a man in an Inverness cape came out of our front doors behind me, fast, and went off up the Avenue as if the devil were after him. Tall or short I couldn't swear to, in that light; and half the men in London wear an Inverness in March. I thought he'd had enough of my play, and I didn't blame him."'''
+effects = ["clue:yelverton_cape"]
+
+[[characters.yelverton.topics.venning]]
+aliases = ["venning", "mr venning", "third act", "my third act"]
+text = '''"An actor of genius and a vandal. He was going to cut my third act by twelve minutes so that he might die at greater length. I wished him at the devil. I didn't send him there."'''
+effects = ["clue:yelverton_venning"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.holmes_case]
+part = "theatre"
+text = "Holmes: Venning was struck from behind at his desk with a bronze statuette, by someone he let come close, between 9:40 (the call boy's tray) and 10:08 (the boy found him). The stage door keeper says nobody came in or out by his door in that time."
+
+[clues.holmes_telephones]
+part = "theatre"
+text = "Holmes: every call goes through an operator at a board in the exchange, who connects it and writes a ticket: from, to, the minute, and her own number. A subscriber's line comes to one operator's position by its number. 'A very good witness to the line, and a very poor one to the man.'"
+
+[clues.lestrade_lingard]
+part = "theatre"
+text = "Lestrade suspects Lingard: being replaced at Easter; a quarrel with Venning on Wednesday; off the stage 9:38 to 9:56; seen by the call boy coming up the corridor from the office end at 9:50; a cut hand and a smashed mirror; his dresser swears he never left his room."
+
+[clues.lestrade_esdaile]
+part = "theatre"
+text = "Lestrade: Mr Esdaile was at home in Half Moon Street all evening, and at 9:46 telephoned the stage door from his flat; the Gerrard Street exchange has the ticket for the call."
+
+[clues.lestrade_weapon]
+part = "theatre"
+text = "The weapon: the bronze Garrick from Venning's own desk; two blows from behind."
+
+[clues.lestrade_turned]
+part = "theatre"
+text = "Lestrade, given the false ticket, the dead line, and the call office, has sent a man to search Mr Esdaile's flat in Half Moon Street."
+
+[clues.call_book]
+part = "theatre"
+text = "The prompter's call book, Thursday: Act II up 9:20; Miss Garnet on 9:30, off 9:52; Mr Lingard off 9:38, called 9:54 and found in his room, on 9:56; Mr Venning's tray 9:40; Act II down 10:05; the call boy found him at 10:08."
+
+[clues.call_notice]
+part = "theatre"
+text = "On the call board, dated Monday, in Venning's hand: the part of Lord Ashley to be played after Easter by Mr Cecil Halsey (Lingard's part)."
+
+[clues.subscribers]
+part = "theatre"
+text = "The Gerrard subscribers' list: 1104 Lyric Club; 1720 Albemarle stage door; 2240 Pagnell's, wine merchants; 2955 Albemarle box office; 3075 Mrs Quilter, Curzon Street; 3150 Mr Ormsby of the London & County Bank, Clarges Street; 3302 Berkeley Hotel; 3411 V. Esdaile, 14 Half Moon Street; 3518 Café Royal; 3720 Brown's Hotel; 3860 Dr Arbuthnot, Curzon Street; 4106 public call office (Ambler); 4410 F. Blount, solicitor; 4420 Middlesex Hospital; 4881 Gifford & Mowle, printers."
+
+[clues.memorandum]
+part = "theatre"
+text = "On Venning's blotter, in his hand: 'E. Friday 10 a.m. Repaid in full, or the police. No more promises.'"
+
+[clues.contract]
+part = "theatre"
+text = "On Venning's desk, an unsigned contract engaging Mr Cecil Halsey for Lord Ashley (Lingard's part) after Easter."
+
+[clues.crested_note]
+part = "theatre"
+text = "On Venning's desk, a note from V. Esdaile, Half Moon Street, on cream paper with a crest (a stag's head), Thursday: 'let us talk it over at supper.'"
+
+[clues.signet]
+part = "theatre"
+text = "Mr Esdaile wears a gold signet ring with a crest: a stag's head."
+
+[clues.splinter]
+part = "theatre"
+text = "A splinter of Lingard's mirror, its edge brown with dried blood: someone put his fist through the glass."
+
+[clues.imogen_letter]
+part = "theatre"
+text = "In Lingard's dressing room, a letter from Mrs Venning: 'Ernest, I cannot bear it. When the run is over I will tell him. Always your I.'"
+
+[clues.scoresby_night]
+part = "theatre"
+text = "Scoresby: Rookwood the moneylender came in at 8:45 and left at 9:05. Nobody else came in or out by the stage door till 10:10. At 9:30 he telephoned the Café Royal to keep supper for two at 11:30. At 9:46 the telephone bell went: Mr Esdaile."
+
+[clues.scoresby_call]
+part = "theatre"
+text = "Scoresby: at 9:46 by his clock a gentleman telephoned the stage door (Gerrard 1720): 'Esdaile here, at my flat. Tell Mr Venning I'll see him at supper.' It was his voice, 'or I thought it was; the wire makes every man sound like a man in a barrel.' The exchange is in Gerrard Street; Esdaile lives in Half Moon Street."
+
+[clues.scoresby_guvnor]
+part = "theatre"
+text = "Scoresby: Venning was in a black temper all Thursday: Mr Esdaile came at four and Mr Lingard at five, with words both times, and the moneylender in the evening."
+
+[clues.selwood_night]
+part = "theatre"
+text = "Selwood was counting in the box office from 9:30 to the interval, with the shutter down and his back to the foyer; he telephoned the night's figures through at 9:50, as every night."
+
+[clues.selwood_money]
+part = "theatre"
+text = "Selwood: the returns have been short for two years, money going between his night count and the bank in the morning. He told Venning on Monday; Venning said 'Leave it to me, Selwood; I know who', and would not say."
+
+[clues.esdaile_night]
+part = "theatre"
+text = "Esdaile says he dined at home in Half Moon Street, never went out (his porter will say so), telephoned the stage door at about a quarter to ten, and went to bed with a book."
+
+[clues.esdaile_oswald]
+part = "theatre"
+text = "Esdaile: he and Venning had 'a difference' on Thursday afternoon over the house's figures; Selwood had put 'some notion' into Venning's head; they were to go through it on Friday."
+
+[clues.esdaile_lingard]
+part = "theatre"
+text = "Esdaile points at Lingard: being replaced at Easter, and 'talk' about Lingard and Mrs Venning."
+
+[clues.lingard_truth]
+part = "theatre"
+text = "Lingard: at about 9:47 he went down to beg Venning to keep him on, found the door ajar and Venning dead on the floor, came back in a panic, and put his fist through his mirror. Mrs Dacey bound his hand and lied for him."
+
+[clues.lingard_venning]
+part = "theatre"
+text = "Lingard: Venning gave his part away for after Easter, and dunned him for £200 he had had from the house on account at Christmas; on Wednesday Lingard told him what he thought of him before the company."
+
+[clues.lingard_imogen]
+part = "theatre"
+text = "Lingard: he and Mrs Venning are friends; nothing has passed but one letter, from her."
+
+[clues.dacey_lie]
+part = "theatre"
+text = "Mrs Dacey swears Lingard sat in his room the whole time between his scenes."
+
+[clues.dacey_truth]
+part = "theatre"
+text = "Mrs Dacey, shown the bloody splinter: Lingard went out at about 9:47, was gone two or three minutes, came back 'like a dead man', and put his fist through the glass. She bound it and lied for him."
+
+[clues.imogen_night]
+part = "theatre"
+text = "Mrs Venning was on the stage from 9:30 to 9:52 before four hundred people."
+
+[clues.imogen_husband]
+part = "theatre"
+text = "Mrs Venning: her husband was worried about money that week, and said 'Vivian would explain it on Friday, or the police would.'"
+
+[clues.imogen_ernest]
+part = "theatre"
+text = "Mrs Venning owns she is fond of Lingard and wrote him one foolish letter; she says neither of them could have done it."
+
+[clues.trask_act]
+part = "theatre"
+text = "Trask: the pass door banged a minute or two after the boy went by with the tray (9:40); he saw it swinging and nobody. Lingard came down at 9:56 white, his hand in a handkerchief. Venning was not in the second act."
+
+[clues.kinsella_tray]
+part = "theatre"
+text = "Kinsella took Venning his beef tea at 9:40: alive, at his desk, writing. At 10:08 he found him on the floor."
+
+[clues.kinsella_seen]
+part = "theatre"
+text = "Kinsella saw Lingard at 9:50 coming back up the corridor from the office end, white, and going up two at a time. A minute or two after taking the tray he heard someone come quickly from the office end and go through by the stage, and the pass door bang; he did not see who."
+
+[clues.yelverton_cape]
+part = "theatre"
+text = "Yelverton, smoking under the canopy from 9:40 to 9:50 (the canopy lamps out): a few minutes after 9:40 a man in an Inverness cape came fast out of the front doors and went off up the Avenue. He could not swear to tall or short."
+
+[clues.yelverton_venning]
+part = "theatre"
+text = "Yelverton: Venning was cutting twelve minutes from his third act."

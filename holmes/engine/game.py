@@ -16,7 +16,7 @@ from holmes.engine.parser import DIRECTIONS, Command, build_verb_map, parse
 PRONOUNS = {"him", "her", "them", "he", "she"}
 from holmes.engine.state import GameState
 from holmes.engine.story import Story, as_list
-from holmes.puzzles import cipher, compartments, cylinder, morse, playfair, shadows
+from holmes.puzzles import cipher, compartments, cylinder, morse, playfair, shadows, switchboard
 from holmes.puzzles.seating import has_seating, seat, show_plan, unseat
 from holmes.puzzles.timeline import arrange, has_timeline, show_board
 
@@ -43,7 +43,7 @@ UNTIMED = {"notebook", "hint", "help", "save", "quit", "inventory", "exits", "ac
            "tapes", "tape", "decode", "attribute", "codebook",
            "cylinders", "play", "source", "plates", "date",
            "problems", "problem", "keys", "train", "place", "unplace", "map",
-           "wires", "square"}
+           "wires", "square", "board", "plug", "unplug"}
 
 CAB_WORDS = {"cab", "hansom", "growler", "four-wheeler", "a", "the", "to", "back", "by",
              "in", "please", "us", "me", "fly", "train", "rail", "railway"}
@@ -1111,6 +1111,11 @@ class Game:
             text += ("\n| Plates:         PLATES lists the photographic plates you have found;"
                      "\n|                 DATE <letter> AT <time> says when one was really taken,"
                      "\n|                 DATE <letter> ANOTHER DAY that it was not taken that day")
+        if switchboard.has_switchboard(self):
+            text += ("\n| Switchboard:    BOARD draws the board, and the calls you have placed;"
+                     "\n|                 PLUG <letter> INTO <position> puts a call there,"
+                     "\n|                 PLUG <letter> NOWHERE if it was never connected,"
+                     "\n|                 UNPLUG <letter> takes one off")
         if compartments.has_compartments(self):
             text += ("\n| Carriage:       TRAIN shows who sat in which compartment;"
                      "\n|                 PLACE <name> IN <number> puts a passenger there,"
@@ -1237,6 +1242,26 @@ class Game:
     def do_date(self, cmd: Command) -> None:
         if not self._no_plates():
             shadows.date(self, self._rest(cmd))
+
+    def _no_switchboard(self) -> bool:
+        if switchboard.has_switchboard(self):
+            return False
+        self.fail("There is no switchboard to be rebuilt in this case.")
+        return True
+
+    def do_board(self, cmd: Command) -> None:
+        if switchboard.has_switchboard(self):
+            switchboard.show_board(self)
+        else:
+            self.do_timeline(cmd)            # BOARD was once a name for TIMELINE
+
+    def do_plug(self, cmd: Command) -> None:
+        if not self._no_switchboard():
+            switchboard.plug(self, self._rest(cmd))
+
+    def do_unplug(self, cmd: Command) -> None:
+        if not self._no_switchboard():
+            switchboard.unplug(self, self._rest(cmd))
 
     def do_timeline(self, cmd: Command) -> None:
         if not has_timeline(self):

@@ -1,0 +1,331 @@
+# ====================================================================================
+# BAKER STREET; THE CHARING CROSS ROAD; HALF MOON STREET
+# ====================================================================================
+
+[rooms.bs_room]
+name = "Our Sitting-Room, Baker Street"
+aliases = ["sitting room", "sitting-room", "our rooms", "221b"]
+description = """
+Our sitting-room at breakfast-time, with Lestrade's note on the cloth among the cups and Holmes already gone down to whistle for a cab. The stair went down to the street.
+"""
+[rooms.bs_room.exits]
+down = { to = "bs_street", aliases = ["stair", "stairs", "street", "out"] }
+out = { to = "bs_street", aliases = ["street"] }
+
+[rooms.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "street"]
+description = """
+Baker Street on a bright, cold March morning, with a hansom always at the kerb. Our door was behind me.
+"""
+[rooms.bs_street.exits]
+in = { to = "bs_room", aliases = ["door", "221b", "up", "home"] }
+up = { to = "bs_room", aliases = ["stair", "stairs"] }
+
+[rooms.charing_cross_road]
+name = "Charing Cross Road"
+aliases = ["charing cross road", "street"]
+description = """
+The Charing Cross Road, all booksellers' barrows and print shops, a few minutes' walk up from the Avenue. On the corner of a court stood a little stationer's with a blue enamel sign over its door: NATIONAL TELEPHONE COMPANY. PUBLIC CALL OFFICE. The door was to the west.
+"""
+[rooms.charing_cross_road.exits]
+west = { to = "ambler_shop", aliases = ["stationer's", "stationers", "shop", "call office", "door", "ambler's"] }
+in = { to = "ambler_shop", aliases = ["shop"] }
+
+[rooms.ambler_shop]
+name = "Ambler's, Stationer"
+aliases = ["ambler's", "stationer's", "shop", "call office"]
+description = """
+A narrow shop of pens, ink, sealing-wax, and picture postcards, with a counter, and at the back a tall varnished cabinet like a sentry box with a glazed door: the telephone call office. A stout, motherly woman in a lace cap stood behind the counter, with her call book open before her. The Charing Cross Road was outside.
+"""
+[rooms.ambler_shop.exits]
+east = { to = "charing_cross_road", aliases = ["street", "road", "out", "door"] }
+out = { to = "charing_cross_road", aliases = ["street", "road"] }
+cabinet = { blocked = "I opened the glazed door of the call office and looked in: a stool, a shelf, and the telephone on the wall. There was nothing in it for me but the smell of the last man's cigar.", aliases = ["call office", "booth", "sentry box", "glazed door"] }
+
+[rooms.half_moon_street]
+name = "Half Moon Street"
+aliases = ["half moon street", "street", "mayfair"]
+description = """
+Half Moon Street, a narrow street of tall flats and chambers running down to Piccadilly. At the top, by a telegraph pole, a workman's ladder still lay against the railings. No. 14, a block of gentlemen's flats, had its door to the east; beside it an archway led through to the mews behind.
+"""
+[rooms.half_moon_street.exits]
+east = { to = "flats_hall", aliases = ["no 14", "14", "flats", "door", "block"] }
+in = { to = "flats_hall", aliases = ["flats"] }
+north = { to = "mews", aliases = ["archway", "mews", "arch"] }
+
+[rooms.flats_hall]
+name = "The Hall, 14 Half Moon Street"
+aliases = ["hall", "no 14"]
+description = """
+A hall of marble and mahogany, very quiet, with a porter's desk by the lift and a board of the residents' names. A square, solemn man in a brown livery coat stood at the desk. The lift and the stair went up; the street was outside.
+"""
+details = [ { when = "flag:search_ok", text = "A constable stood at the foot of the stair, and the porter looked as though the sky had fallen." } ]
+[rooms.flats_hall.exits]
+west = { to = "half_moon_street", aliases = ["street", "out", "door"] }
+out = { to = "half_moon_street", aliases = ["street"] }
+up = { to = "esdaile_flat", aliases = ["stair", "stairs", "lift", "esdaile's flat", "mr esdaile's flat", "first floor"], when = "flag:search_ok", blocked = "Breck put himself at the foot of the stair, very civil. \"Mr Esdaile is at the theatre, sir, and his flat is locked. I'm sorry.\"" }
+
+[rooms.mews]
+name = "The Mews"
+aliases = ["mews"]
+description = """
+A cobbled mews behind the flats, all coach-houses and the smell of horses, where the back doors of Half Moon Street open on the stables. The back of No. 14 had a plain door of its own, with a brass lock. The archway led back to the street.
+"""
+[rooms.mews.exits]
+south = { to = "half_moon_street", aliases = ["archway", "street", "out", "arch"] }
+out = { to = "half_moon_street", aliases = ["archway", "street"] }
+door = { blocked = "The mews door of No. 14 was locked, as such doors are; the residents have keys.", aliases = ["back door", "mews door", "plain door"] }
+
+[rooms.esdaile_flat]
+name = "Mr Esdaile's Flat"
+aliases = ["esdaile's flat", "flat"]
+description = """
+A bachelor's flat of great comfort and some taste, with Turkey rugs and good pictures, a bureau, a photograph on the mantel, and a telephone on the wall by the door. In the hall stand hung an Inverness cape. A sergeant was going methodically through the bureau. The stair went down.
+"""
+[rooms.esdaile_flat.exits]
+down = { to = "flats_hall", aliases = ["stair", "stairs", "hall", "lift"] }
+out = { to = "flats_hall", aliases = ["stair"] }
+
+# ---------------------------------------------------------------- items
+
+[items.bs_cloth]
+name = "breakfast table"
+aliases = ["table", "cloth", "cups", "lestrade's note", "note"]
+location = "bs_room"
+scenery = true
+container = true
+surface = true
+description = "The breakfast things on the cloth, and Lestrade's note among them: VENNING OF THE ALBEMARLE MURDERED LAST NIGHT IN HIS OWN THEATRE. HAVE MY MAN. WOULD BE GLAD OF MR HOLMES'S OPINION FOR FORM'S SAKE. LESTRADE."
+details = [ { when = "loc:coin_bs:bs_cloth", text = "A sixpence lay by Holmes's plate." } ]
+
+[items.coin_bs]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "bs_cloth"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.bs_kerb]
+name = "kerb"
+aliases = ["hansom", "cab"]
+location = "bs_street"
+scenery = true
+description = "A hansom at the kerb, its horse steaming in the cold."
+
+[items.barrows]
+name = "barrows"
+aliases = ["booksellers' barrows", "print shops", "sign", "blue enamel sign", "court"]
+location = "charing_cross_road"
+scenery = true
+description = "Barrows of second-hand books, print shops, and the stationer's blue enamel sign: NATIONAL TELEPHONE COMPANY. PUBLIC CALL OFFICE."
+
+[items.ambler_counter]
+name = "counter"
+aliases = ["pens", "ink", "sealing-wax", "postcards", "picture postcards"]
+location = "ambler_shop"
+scenery = true
+container = true
+surface = true
+description = "A counter of pens and ink and sealing-wax and picture postcards of the Queen, and Mrs Ambler's call book open on it."
+details = [ { when = "loc:coin_ambler:ambler_counter", text = "A sixpence lay among the postcards." } ]
+
+[items.coin_ambler]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "ambler_counter"
+coin = true
+description = "A sixpence."
+take_text = "\"Somebody's change,\" said Mrs Ambler. \"Take it, sir.\" I took the sixpence."
+
+[items.call_office_book]
+name = "call book"
+aliases = ["book", "call office book", "mrs ambler's book"]
+location = "ambler_shop"
+scenery = true
+description = """
+Mrs Ambler's call book: every caller who used the call office, the number he asked for, and the fee taken, as the Company requires. Thursday evening's page:
+
+| 8:15    Lady, Gerrard 3302.              3d.
+| 8:50    Young man, Gerrard 2240.         3d.
+| 9:36    Boy, for his master, Gerrard 2240.  3d.
+| 9:45    Gent., Gerrard 1720.             3d.
+| 10:20   Gent., Gerrard 4881.             3d.
+"""
+clue = "ambler_book"
+
+[items.ladder]
+name = "ladder"
+aliases = ["workman's ladder", "telegraph pole", "pole", "railings"]
+location = "half_moon_street"
+scenery = true
+description = "A lineman's ladder left against the railings at the top of the street, by the telegraph pole, and on the pole a new splice in one of the wires, bright copper among the black, where it had been mended."
+clue = "splice"
+
+[items.residents_board]
+name = "board of residents' names"
+aliases = ["board", "names", "residents", "lift", "desk", "porter's desk"]
+location = "flats_hall"
+scenery = true
+description = "A board of the residents' names: on the first floor, Mr V. Esdaile."
+
+[items.coach_houses]
+name = "coach-houses"
+aliases = ["coach houses", "stables", "cobbles", "back doors", "horses", "mews"]
+location = "mews"
+scenery = true
+description = "Coach-houses and stables, the grooms washing down a brougham, and the back doors of the street opening on the cobbles."
+
+[items.inverness]
+name = "Inverness cape"
+aliases = ["inverness", "cape", "hall stand"]
+location = "esdaile_flat"
+scenery = true
+description = "A grey Inverness cape of heavy cloth. The sergeant had turned out the pockets onto the hall stand."
+clue = "cape"
+container = true
+surface = true
+details = [ { when = "loc:glove:inverness", text = "There was a pair of gloves, the right one stiff and stained across the palm." }, { when = "loc:slip:inverness", text = "There was a little printed slip of paper." } ]
+
+[items.glove]
+name = "glove"
+aliases = ["right glove", "gloves", "stained glove"]
+location = "inverness"
+withhold = true
+description = "A gentleman's grey kid glove, the right, stiff across the palm and the fingers with a dark brown stain that had been sponged and had not come out."
+clue = "glove"
+take_text = "I took the glove."
+
+[items.slip]
+name = "printed slip"
+aliases = ["slip", "receipt", "call office slip"]
+location = "inverness"
+withhold = true
+description = "A little printed slip: NATIONAL TELEPHONE COMPANY. PUBLIC CALL OFFICE No. 4106. RECEIVED THREEPENCE. It was dated, in a stationer's purple stamp, 13 MAR 02."
+clue = "slip"
+take_text = "I took the slip."
+
+[items.bureau_e]
+name = "bureau"
+aliases = ["drawers", "notes", "banknotes", "bank-notes", "bundle of notes"]
+location = "esdaile_flat"
+scenery = true
+description = "In the bureau the sergeant had found a bundle of bank-notes, near two hundred pounds, still in the paper bands of the Albemarle's own bank, marked in Selwood's small figures with the nights they had been taken."
+clue = "notes"
+
+[items.esdaile_phone]
+name = "telephone"
+aliases = ["telephone on the wall", "instrument", "receiver"]
+location = "esdaile_flat"
+scenery = true
+description = "The flat's telephone, a handsome walnut instrument, Gerrard 3411 on a card. I lifted the receiver; the exchange answered at once. It had been mended in the night."
+
+[items.esdaile_things]
+name = "pictures"
+aliases = ["rugs", "turkey rugs", "good pictures"]
+location = "esdaile_flat"
+scenery = true
+description = "Good pictures, sporting and theatrical, and Turkey rugs."
+
+[items.photograph]
+name = "photograph"
+aliases = ["mantel", "silver frame", "photograph on the mantel"]
+location = "esdaile_flat"
+scenery = true
+clue = "photograph"
+description = "On the mantel, in a silver frame, the photograph of a pretty girl with a great deal of red-brown hair, inscribed across the corner: \"For V., from his own Dora.\""
+
+# ---------------------------------------------------------------- Mrs Ambler
+
+[characters.ambler]
+name = "Mrs Ambler"
+aliases = ["ambler", "mrs ambler", "stout woman", "motherly woman", "stationer"]
+location = "ambler_shop"
+description = "Mrs Ambler, stationer and keeper of the call office: stout, motherly, and very exact, in a lace cap and steel spectacles."
+presence = "Mrs Ambler stood behind her counter."
+unknown_topic = '''"I couldn't say, sir," said Mrs Ambler.'''
+unknown_show = '''Mrs Ambler looked at it through her spectacles. "No, sir."'''
+
+[[characters.ambler.greeting]]
+text = '''"Good morning, sir. Stationery, sir, or the telephone? The call office is at the back; threepence a call, and I write you in my book, as the Company wants. Ask me about the call office, if you like."'''
+
+[[characters.ambler.topics.office]]
+aliases = ["the call office", "call office", "the telephone", "telephone", "my book", "the book", "last night", "thursday"]
+text = '''"Everybody who uses it goes in my book, sir, and the number he asks for. Last night was quiet. There was a gentleman at a quarter to ten, very particular I remember him: tall, in an Inverness, out of breath as if he'd been running, and he kept his right hand in his pocket all the time and paid me with his left. He asked for 1720 and said 'Quick, girl,' to the operator, short, like a man that's used to it, and then talked very smooth. Wasn't in the box above two minutes. Then off down the road towards the Avenue."'''
+effects = ["clue:ambler"]
+
+[[characters.ambler.topics.gent]]
+aliases = ["the gentleman", "gentleman", "gent", "his face", "tall", "inverness"]
+text = '''"A good hat, sir, pulled down, and a moustache, I think. I didn't take much notice of his face; I noticed the hand in the pocket, and the paying with his left. Gentlemen don't, mostly."'''
+effects = ["clue:ambler_gent"]
+
+# ---------------------------------------------------------------- Breck
+
+[characters.breck]
+name = "Breck"
+aliases = ["breck", "porter", "square man", "solemn man"]
+location = "flats_hall"
+description = "Breck, the hall porter of No. 14: square, solemn, and devoted to his gentlemen, in a brown livery coat with brass buttons."
+presence = "Breck, the porter, stood at his desk."
+unknown_topic = '''"I couldn't say, sir," said Breck.'''
+unknown_show = '''Breck regarded it. "No, sir."'''
+
+[[characters.breck.greeting]]
+text = '''"Good morning, sir. If you're asking for a gentleman, sir, I'll send up. If it's about last night, sir, the Inspector's man has been, about Mr Esdaile; I'll tell you what I told him."'''
+
+[[characters.breck.topics.night]]
+aliases = ["last night", "night", "mr esdaile", "esdaile", "what i told him"]
+text = '''"Mr Esdaile came in at seven and dined in his flat; I took him up his dinner from the restaurant myself. I was at this desk till eleven, sir, and he never came down past me. At half past ten he rang down for a whisky and soda and I took it up. At midnight the constable came. That's all, sir."'''
+effects = ["clue:breck"]
+
+[[characters.breck.topics.mews]]
+aliases = ["the mews", "mews", "back door", "mews door", "the back", "keys"]
+text = '''"There's a door to the mews at the back, sir, for the gentlemen's carriages; the gentlemen have their own keys to it. I wouldn't see anybody go out that way from here."'''
+effects = ["clue:breck_mews"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.ambler_book]
+part = "town"
+text = "Mrs Ambler's call book, Thursday: 8:15 lady, 3302; 8:50 young man, 2240; 9:36 boy for his master, 2240; 9:45 gent., Gerrard 1720 (the Albemarle stage door); 10:20 gent., 4881."
+
+[clues.ambler]
+part = "town"
+text = "Mrs Ambler: at a quarter to ten a tall gentleman in an Inverness, out of breath, kept his right hand in his pocket and paid with his left; asked for 1720, said 'Quick, girl,' then talked very smooth; under two minutes; then off down towards the Avenue."
+
+[clues.ambler_gent]
+part = "town"
+text = "Mrs Ambler: a good hat pulled down, and a moustache, she thinks."
+
+[clues.splice]
+part = "town"
+text = "At the top of Half Moon Street, a lineman's ladder by the telegraph pole, and a new splice in one of the wires."
+
+[clues.breck]
+part = "town"
+text = "Breck: Mr Esdaile came in at seven and dined in his flat; Breck was at his desk till eleven and never saw him come down. At 10:30 Esdaile rang down for a whisky and soda."
+
+[clues.breck_mews]
+part = "town"
+text = "Breck: the flats have a door to the mews at the back; the gentlemen have their own keys, and Breck would not see anyone go out that way."
+
+[clues.cape]
+part = "town"
+text = "Esdaile's Inverness cape hangs in his hall; the sergeant has turned out its pockets."
+
+[clues.glove]
+part = "town"
+text = "In Esdaile's Inverness: the right glove, stiff across the palm and fingers with a sponged brown stain."
+
+[clues.slip]
+part = "town"
+text = "In Esdaile's Inverness: a printed slip from Public Call Office No. 4106, 'Received threepence', stamped 13 MAR 02."
+
+[clues.notes]
+part = "town"
+text = "In Esdaile's bureau, near two hundred pounds in bank-notes, still in the Albemarle's bank bands, marked in Selwood's hand with the nights they were taken."
+
+[clues.photograph]
+part = "town"
+text = "On Esdaile's mantel, a photograph of a red-brown-haired girl: 'For V., from his own Dora.'"

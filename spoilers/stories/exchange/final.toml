@@ -1,0 +1,234 @@
+# ================================================================ the reckoning (hint)
+
+[[hints]]
+id = "reckoning"
+ready = true
+texts = [
+  "\"Put every call on the board, Watson, at the position of its calling line, and look at who sat at each position, and when, and which lines were alive. One call will not go anywhere. Then ask who wanted it there.\"",
+  "\"A ticket in pencil, from a dead line, in the number of a girl who was drinking her tea; a call from a shop round the corner at the same minute, with no ticket at all; a man in an Inverness running up the Avenue; and a stag on a ring, Watson. Put it to me.\"",
+]
+
+# ================================================================ the accusation
+
+[final]
+type = "switchboard"
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Oswald Venning?"
+options = [
+  { id = "thief", label = "A thief in from the street, who found him alone in his office" },
+  { id = "lingard", label = "Mr Lingard, his leading man, who lost his part to a younger man", when = "clue:lestrade_lingard|clue:kinsella_seen" },
+  { id = "esdaile", label = "Mr Esdaile, his partner, who put up the money for the house", when = ["clue:fault_book|clue:halloran|clue:tallis_night", "clue:ambler_book|clue:glove|clue:slip"] },
+  { id = "rookwood", label = "Mr Rookwood, the moneylender, who called on him at nine o'clock", when = "clue:scoresby_night|clue:rookwood|clue:stella" },
+  { id = "yelverton", label = "Mr Yelverton, the author, whose third act he was cutting short", when = "clue:yelverton_venning|clue:yelverton_cape" },
+  { id = "imogen", label = "Mrs Venning, his wife, who wrote to his leading man in secret", when = "clue:imogen_letter|clue:esdaile_lingard" },
+  { id = "selwood", label = "Mr Selwood, the business manager, who kept the house's money", when = "clue:selwood_money|clue:selwood_night" },
+]
+
+[[final.questions]]
+id = "call"
+prompt = "Where was the call to the stage door at 9:46 made from?"
+options = [
+  { id = "flat", label = "From Mr Esdaile's flat in Half Moon Street, as the ticket says" },
+  { id = "callo", label = "From Ambler's call office in the Charing Cross Road, near by", when = "clue:corrie_call|clue:ambler_book|clue:returns" },
+  { id = "boxoffice", label = "From the Albemarle's own box office, by someone inside", when = "clue:selwood_night|clue:tallis_night" },
+  { id = "cafe", label = "From the Café Royal, by a man waiting there for his supper", when = "clue:scoresby_night|clue:tickets" },
+]
+
+[[final.questions]]
+id = "ticket"
+prompt = "Who wrote the ticket for the call from Half Moon Street?"
+options = [
+  { id = "true", label = "Nobody falsely: it was written at the board as the call came" },
+  { id = "purefoy", label = "Miss Purefoy, away from the board, in her break", when = "clue:relief_book|clue:whitlock" },
+  { id = "whitlock", label = "Miss Whitlock, the relief girl sitting at position 8", when = "clue:relief_book|clue:whitlock" },
+  { id = "wetherell", label = "Miss Wetherell, the supervisor, at her desk after hours", when = "clue:wetherell_tickets|clue:wetherell_board" },
+  { id = "corrie", label = "Miss Corrie, to hide a call of her own at position 9", when = "clue:corrie_call|clue:corrie_torn" },
+]
+
+[[final.questions]]
+id = "route"
+prompt = "How did the murderer come to Venning's office, and go?"
+options = [
+  { id = "stagedoor", label = "By the stage door, while the keeper was at his telephone" },
+  { id = "passdoor", label = "Through the front of the house and the pass door, both ways", when = "clue:trask_act|clue:kinsella_seen|clue:yelverton_cape" },
+  { id = "stairs", label = "Down from the dressing rooms by the stair, and back the same", when = "clue:lestrade_lingard|clue:kinsella_seen" },
+  { id = "window", label = "Through the office window, from the paved court outside", when = "clue:lestrade_weapon|clue:holmes_case" },
+]
+
+[[final.questions]]
+id = "lingard"
+prompt = "What was Mr Lingard hiding?"
+options = [
+  { id = "nothing", label = "Nothing: he never left his room between his two scenes" },
+  { id = "found", label = "He found Venning dead, fled, and smashed his own mirror", when = "clue:dacey_truth|clue:lingard_truth" },
+  { id = "struck", label = "He struck Venning in a quarrel over the part, and ran", when = "clue:lingard_venning|clue:lestrade_lingard" },
+  { id = "imogen", label = "He was with Mrs Venning in her dressing room upstairs", when = "clue:imogen_letter|clue:esdaile_lingard" },
+]
+
+[[final.questions]]
+id = "motive"
+prompt = "Why was Venning killed?"
+options = [
+  { id = "theft", label = "For the money a thief hoped to find in his office" },
+  { id = "part", label = "For the part he was taking from his leading man at Easter", when = "clue:call_notice|clue:lestrade_lingard" },
+  { id = "police", label = "To stop him going to the police about the house's money", when = "clue:selwood_money|clue:memorandum|clue:rookwood" },
+  { id = "play", label = "For the twelve minutes he was cutting from his author's play", when = "clue:yelverton_venning" },
+  { id = "love", label = "For love of his wife, who wanted to be free of him", when = "clue:imogen_letter" },
+  { id = "note", label = "For the five hundred pounds he owed on a moneylender's note", when = "clue:rookwood|clue:scoresby_night" },
+]
+
+[[final.questions]]
+id = "dora"
+prompt = "What bound the ticket's writer to the murderer?"
+options = [
+  { id = "nothing", label = "Nothing: she was a stranger to him, and made a mistake" },
+  { id = "sweetheart", label = "She was his sweetheart, in secret, these six months", when = "clue:tallis_dora|clue:photograph" },
+  { id = "sister", label = "She was his sister, working under another name", when = "clue:tallis_dora|clue:photograph" },
+  { id = "paid", label = "He paid her for it out of the money he had taken", when = "clue:tallis_dora|clue:photograph|clue:notes" },
+]
+
+[[final.questions]]
+id = "line"
+prompt = "Why could the call not have come from Half Moon Street?"
+options = [
+  { id = "could", label = "It could: the ticket and the keeper both say that it did" },
+  { id = "dead", label = "The line was dead from 9:20, with a wire down in the street", when = "clue:fault_book|clue:halloran" },
+  { id = "hook", label = "His telephone had been left off its hook since 9:00 or so", when = "clue:breck|clue:esdaile_night|clue:tallis_night" },
+  { id = "closed", label = "The exchange did not answer that position after 9:30", when = "clue:position_card|clue:wetherell_board" },
+]
+
+[final.solution]
+who = "esdaile"
+call = "callo"
+ticket = "purefoy"
+route = "passdoor"
+lingard = "found"
+motive = "police"
+dora = "sweetheart"
+line = "dead"
+
+[[final.wrong]]
+answers = { who = "thief" }
+ending = "thief"
+
+[[final.wrong]]
+answers = { who = "lingard" }
+ending = "lingard_taken"
+
+[[final.wrong]]
+answers = { who = "rookwood" }
+ending = "rookwood_taken"
+
+[[final.wrong]]
+answers = { who = "yelverton" }
+ending = "yelverton_taken"
+
+[[final.wrong]]
+answers = { who = "imogen" }
+ending = "imogen_taken"
+
+[[final.wrong]]
+answers = { who = "selwood" }
+ending = "selwood_taken"
+
+[final.followup]
+intro = """
+Holmes heard me out, and nodded once, and sent for Lestrade.
+
+Lestrade heard me out too, and was quiet a long while. "I'll grant you the ticket's false, Doctor," said he at last. "A dead line and a girl at her tea; it won't stand. But who wrote it? Any girl in that room could have torn a ticket and written No. 22 on it; the young woman will say somebody wished her harm, and her counsel will ask the jury why the Company's best operator should do such a thing. What proves it was she?"
+"""
+prompt = "What will prove Miss Purefoy wrote the false ticket herself?"
+options = [
+  { id = "pad", label = "Her own ticket pad, locked in her locker in the retiring room" },
+  { id = "relief", label = "The supervisor's relief book, with her break in it" },
+  { id = "whitlock", label = "Miss Whitlock's own tickets for position 8, in her number" },
+  { id = "bundle", label = "The tape and the knot on the bundle, tied by the ticket girl" },
+]
+answer = "pad"
+right_text = """
+"Her pad," I said. "Every girl's tickets are torn from her own pad, numbered in order, Lestrade, and she keeps it in her locker when she goes off. Ticket 6215 came off a pad between 6214 at 9:39 and whatever came next. Find the stub."
+
+Lestrade had the locker opened in front of Miss Wetherell and the Company's secretary, and Miss Purefoy, who watched it done without a word. The pad was there, her own, with her name on the cover. Its stubs ran in order through the night: 6213, 6214, written at the board in ink, the last at 9:39; then 6215, in pencil, in the same neat round hand as the ticket; then 6216, in ink again, at 9:56. Her pen had not run dry at 9:39, nor at 9:56. And on the stub of 6215, under the pencil, where she had pressed too hard on the soft paper, there showed the faint ghost of a crossing-out: she had begun to write the hour as 10, and changed it to 9.
+
+Dora Purefoy looked at it, and at us, and put her hands over her face.
+"""
+wrong_ending = "followup_wrong"
+
+# ================================================================ endings
+# Wrong endings say nothing of who it really was: play may resume after them.
+
+[endings.solved]
+title = "The Telephone"
+text = """
+Vivian Esdaile was arrested in the manager's office of the Albemarle at four o'clock that afternoon, over the theatre's books, which he was in the act of putting right; and I am told that he took it with great composure, asked only that Miss Purefoy should be spared what could be spared her, and never spoke another word on the matter, then or at his trial. The Inverness and the glove did the rest, and Mrs Ambler's book, and old Scoresby, who stood in the box at the Old Bailey in his muffler and said, "It was his voice, my lord, or I thought it was; but the wire makes every man sound like a man in a barrel," and set the court laughing in the middle of a hanging matter. Dora Purefoy was sentenced to eighteen months as his accessory after the fact; I believe she has a little shop now, somewhere in the country.
+
+Ernest Lingard played Lord Ashley for the rest of the run, with a bandaged hand that the audience took for a piece of business, and was never better. Mrs Venning took the Albemarle into her own management in the autumn, and they were married the year after. The National Telephone Company sent Holmes a letter of thanks, and the Post Office, I fancy, enjoyed the whole affair very much.
+
+"The telephone, Watson," said Holmes, on the way home, "will in time be the greatest liar in London, for it lets a man be in one place and his voice in another. But it keeps books. Every voice on it goes in at a numbered hole, past a girl with a pen, at a minute written down. A man may lie with his voice; he cannot make a dead wire speak for him. Mr Esdaile planned his alibi beautifully, and the wind blew it down in Half Moon Street an hour before he needed it."
+"""
+
+[endings.wrong_tale]
+title = "Not the Whole of It"
+text = """
+Holmes heard me out, and shook his head.
+
+"The right man, it may be, Watson," said he, "but not the right story. Some part of it will not stand in the box, and a good counsel will lean on that part until it all comes down." And so it did. Lestrade would not move against a gentleman with a telephone ticket in his favour and a part of my story unexplained; and Ernest Lingard was committed for trial instead, and acquitted, for want of anything but suspicion, and never played in London again.
+"""
+
+[endings.board_wrong]
+title = "A Crossed Line"
+text = """
+Holmes looked at the board I had set out, and laid his finger on it. "That call was never there, Watson," said he, "or that one was. The board will not bear it, and nor will anything you build upon it." And he would not hear the rest. When I went back to Gerrard Street to look again, the night girls had gone home to their beds, and the ticket bundle had gone to the Company's solicitors; and the case went on without us, to a conclusion I did not care for.
+"""
+
+[endings.board_incomplete]
+title = "Half a Board"
+text = """
+"You have left calls off the board, Watson," said Holmes, "or never found them. A board with holes in it proves nothing, except that we did not look." He would not hear my conclusions until I had found them all; and by the time I had, Lestrade had made up his own mind, and his man was in the cells.
+"""
+
+[endings.followup_wrong]
+title = "Her Word Against Hers"
+text = """
+Lestrade looked at it, and at me, and shook his head. "That proves she might have, Doctor. It doesn't prove she did." Miss Purefoy, questioned, said with perfect composure that she had come back from her break a few minutes early, as girls often did, and taken the call herself; the relief girl, who was nineteen and frightened, was not sure of anything by the evening; and Mr Esdaile's counsel made a meal of a telephone ticket written by the Company's best operator. The jury were out for six hours and could not agree. He was never tried again.
+"""
+
+[endings.thief]
+title = "A Thief in the Night"
+text = """
+Lestrade was very willing to believe in a thief, once Holmes had argued him out of his actor, and the newspapers were willing too. The police turned over every lodging-house in Soho for a week, and found a great many thieves, and none who had been inside the Albemarle on Thursday night. The case was put away among the unsolved; and the box-office returns, I learned long afterwards, went on coming up short.
+"""
+
+[endings.lingard_taken]
+title = "The Leading Man"
+text = """
+Ernest Lingard was committed for trial at the Old Bailey, and his dresser's lie told against him worse than anything else. But Mrs Dacey broke down in the box and told the truth, and the prompter's book and the call boy put him at Venning's door at a quarter to ten or after, minutes after a man who should not have been there had gone through the pass door; and the jury acquitted him. He never played again in London, and the man who had gone through the pass door was never troubled at all.
+"""
+
+[endings.rookwood_taken]
+title = "The Moneylender"
+text = """
+Mr Rookwood was arrested in his office over the pawnshop, to the delight of half the actors in London, who owed him money. But a barmaid swore to the Golden Fleece and his port, all but a few minutes in the wind, and a cabman put him in the Fleece's doorway at a quarter to ten; and a dead man, as he said, pays nobody. He was discharged at the first hearing, and sent Lestrade a bill for his time.
+"""
+
+[endings.yelverton_taken]
+title = "The Author"
+text = """
+Mr Yelverton was arrested for the murder of the man who had cut his third act, and the newspapers made a great deal of it. But he had stood under the Albemarle's canopy smoking from twenty to ten till ten to, in full view of a cab rank, and the cabmen said so. The charge was withdrawn. His play ran another hundred nights on the notoriety, which he said was the only good review it ever had.
+"""
+
+[endings.imogen_taken]
+title = "The Leading Lady"
+text = """
+Mrs Venning was taken from her dressing room for the murder of her husband, on the strength of a letter. Four hundred people had watched her on the stage from half past nine until eight minutes to ten, and said so, indignantly, to the newspapers. She was released the next day, and the Albemarle was dark for a month, and the man who had done it was never named.
+"""
+
+[endings.selwood_taken]
+title = "The Business Manager"
+text = """
+Mr Selwood was arrested in his box office, among his figures, and the box-office boy swore that he had never left it from half past nine till the interval. He was released, and lost his place over the shortage that he had himself found and reported; and the man who had made the shortage went on making it.
+"""

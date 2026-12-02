@@ -14,6 +14,7 @@ from holmes.puzzles.cylinder import CylinderPuzzle
 from holmes.puzzles.morse import MorsePuzzle
 from holmes.puzzles.seating import SeatingPuzzle
 from holmes.puzzles.shadows import ShadowsPuzzle
+from holmes.puzzles.switchboard import SwitchboardPuzzle
 from holmes.puzzles.timeline import TimelinePuzzle
 
 PUZZLES = {
@@ -25,6 +26,7 @@ PUZZLES = {
     "shadows": ShadowsPuzzle,
     "cipher": CipherPuzzle,
     "compartments": CompartmentsPuzzle,
+    "switchboard": SwitchboardPuzzle,
 }
 
 

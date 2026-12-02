@@ -7,6 +7,8 @@ final puzzle whose answer or endings are missing.
 
 from __future__ import annotations
 
+import re
+
 from holmes.engine.conditions import COND_ARITY, EFFECT_ARITY, alternatives, split_term
 from holmes.engine.parser import BUILTIN_VERBS, DIRECTIONS
 from holmes.engine.story import as_list
@@ -225,7 +227,7 @@ def validate(data: dict) -> list[str]:
     elif not final:
         errs.append("final: missing")
     elif final.get("type", "accuse") in ("accuse", "timeline", "seating", "morse", "cylinder",
-                                         "shadows", "cipher", "compartments"):
+                                         "shadows", "cipher", "compartments", "switchboard"):
         fu = final.get("followup")
         if fu:
             ids = [o.get("id") for o in fu.get("options", [])]
@@ -257,6 +259,29 @@ def validate(data: dict) -> list[str]:
             for key in ("wrong_ending", "incomplete_ending"):
                 if cs.get(key) not in endings:
                     errs.append(f"final compartments: {key} {cs.get(key)!r} does not exist")
+        if final.get("type") == "switchboard":
+            sb = final.get("switchboard", {})
+            ids = [p.get("id") for p in sb.get("positions", [])]
+            if not ids or len(set(ids)) != len(ids) or "none" in ids:
+                errs.append("final switchboard: positions need unique ids, and not 'none'")
+            calls, answer = sb.get("calls", {}), sb.get("answer", {})
+            for k, c in calls.items():
+                if not c.get("name"):
+                    errs.append(f"final switchboard: call {k!r} has no name")
+                for t in ("start", "end"):
+                    if not re.fullmatch(r"\d{1,2}:\d{2}", str(c.get(t, ""))):
+                        errs.append(f"final switchboard: call {k!r} needs a {t} like 9:31")
+                if c.get("fixed") and c["fixed"] not in ids:
+                    errs.append(f"final switchboard: call {k!r} fixed at unknown position")
+                if k not in answer:
+                    errs.append(f"final switchboard: call {k!r} has no answer")
+                conds.append((f"final switchboard.calls.{k}.when", c.get("when")))
+            for k, v in answer.items():
+                if k not in calls or (v not in ids and v != "none"):
+                    errs.append(f"final switchboard: bad answer {k!r} -> {v!r}")
+            for key in ("wrong_ending", "incomplete_ending"):
+                if sb.get(key) not in endings:
+                    errs.append(f"final switchboard: {key} {sb.get(key)!r} does not exist")
         if final.get("type") == "cipher":
             from holmes.puzzles.cipher import read as cipher_read
             cs = final.get("cipher", {})
