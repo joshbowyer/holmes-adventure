@@ -58,7 +58,7 @@ north = { to = "mews", aliases = ["archway", "mews", "arch"] }
 name = "The Hall, 14 Half Moon Street"
 aliases = ["hall", "no 14"]
 description = """
-A hall of marble and mahogany, very quiet, with a porter's desk by the lift and a board of the residents' names. A square, solemn man in a brown livery coat stood at the desk. The lift and the stair went up; the street was outside.
+A hall of marble and mahogany, very quiet, with a porter's desk by the lift and a board of the residents' names. Behind the lift, out of sight of the desk, a plain door gave on the back stair. A square, solemn man in a brown livery coat stood at the desk. The lift and the stair went up; the street was outside.
 """
 details = [ { when = "flag:search_ok", text = "A constable stood at the foot of the stair, and the porter looked as though the sky had fallen." } ]
 [rooms.flats_hall.exits]
@@ -75,13 +75,13 @@ A cobbled mews behind the flats, all coach-houses and the smell of horses, where
 [rooms.mews.exits]
 south = { to = "half_moon_street", aliases = ["archway", "street", "out", "arch"] }
 out = { to = "half_moon_street", aliases = ["archway", "street"] }
-door = { blocked = "The mews door of No. 14 was locked, as such doors are; the residents have keys.", aliases = ["back door", "mews door", "plain door"] }
+door = { blocked = "The mews door of No. 14 was locked, as such doors are; the residents have keys to it, and a back stair inside.", aliases = ["back door", "mews door", "plain door"] }
 
 [rooms.esdaile_flat]
 name = "Mr Esdaile's Flat"
 aliases = ["esdaile's flat", "flat"]
 description = """
-A bachelor's flat of great comfort and some taste, with Turkey rugs and good pictures, a bureau, a photograph on the mantel, and a telephone on the wall by the door. In the hall stand hung an Inverness cape. A sergeant was going methodically through the bureau. The stair went down.
+A bachelor's flat of great comfort and some taste, with Turkey rugs and good pictures, a bureau, a photograph on the mantel, and a telephone on the wall by the door; a passage ran back to a service door. In the hall stand hung an Inverness cape. A sergeant was going methodically through the bureau. The stair went down.
 """
 [rooms.esdaile_flat.exits]
 down = { to = "flats_hall", aliases = ["stair", "stairs", "hall", "lift"] }
@@ -170,6 +170,14 @@ location = "flats_hall"
 scenery = true
 description = "A board of the residents' names: on the first floor, Mr V. Esdaile."
 
+[items.back_stair]
+name = "back stair"
+aliases = ["plain door", "back stair door", "door", "back door"]
+location = "flats_hall"
+scenery = true
+description = "A plain door behind the lift, out of sight of the porter's desk, giving on a bare stone back stair that ran up past every floor and down to the door on the mews."
+clue = "back_stair"
+
 [items.coach_houses]
 name = "coach-houses"
 aliases = ["coach houses", "stables", "cobbles", "back doors", "horses", "mews"]
@@ -214,6 +222,14 @@ scenery = true
 description = "In the bureau the sergeant had found a bundle of bank-notes, near two hundred pounds, still in the paper bands of the Albemarle's own bank, marked in Selwood's small figures with the nights they had been taken."
 clue = "notes"
 
+[items.service_door]
+name = "service door"
+aliases = ["back door", "passage", "end of the passage", "door to the back stair"]
+location = "esdaile_flat"
+scenery = true
+description = "At the end of the flat's passage, a service door on to the back stair. Its bolt was drawn back, and on the mat inside it lay a little dried mud from the mews."
+clue = "service_door"
+
 [items.esdaile_phone]
 name = "telephone"
 aliases = ["telephone on the wall", "instrument", "receiver"]
@@ -252,7 +268,7 @@ text = '''"Good morning, sir. Stationery, sir, or the telephone? The call office
 
 [[characters.ambler.topics.office]]
 aliases = ["the call office", "call office", "the telephone", "telephone", "my book", "the book", "last night", "thursday"]
-text = '''"Everybody who uses it goes in my book, sir, and the number he asks for. Last night was quiet. There was a gentleman at a quarter to ten, very particular I remember him: tall, in an Inverness, out of breath as if he'd been running, and he kept his right hand in his pocket all the time and paid me with his left. He asked for 1720 and said 'Quick, girl,' to the operator, short, like a man that's used to it, and then talked very smooth. Wasn't in the box above two minutes. Then off down the road towards the Avenue."'''
+text = '''"Everybody who uses it goes in my book, sir, and the number he asks for. Last night was quiet. There was a gentleman at a quarter to ten, very particular I remember him: tall, in an Inverness, out of breath as if he'd run all the way from the Avenue, which is only a minute round the corner, and he kept his right hand in his pocket all the time and paid me with his left. He asked for 1720 and said 'Quick, girl,' to the operator, short, like a man that's used to it, and then talked very smooth. Wasn't in the box above two minutes. Then off up the road towards Oxford Street, walking fast."'''
 effects = ["clue:ambler"]
 
 [[characters.ambler.topics.gent]]
@@ -281,7 +297,7 @@ effects = ["clue:breck"]
 
 [[characters.breck.topics.mews]]
 aliases = ["the mews", "mews", "back door", "mews door", "the back", "keys"]
-text = '''"There's a door to the mews at the back, sir, for the gentlemen's carriages; the gentlemen have their own keys to it. I wouldn't see anybody go out that way from here."'''
+text = '''"There's a door to the mews at the back, sir, for the gentlemen's carriages. The back stair comes down to it from every floor, behind the lift there, and the gentlemen have their own keys. I can't see the back stair from my desk, sir; I wouldn't see anybody go out that way, nor come in."'''
 effects = ["clue:breck_mews"]
 
 # ---------------------------------------------------------------- clues
@@ -292,7 +308,7 @@ text = "Mrs Ambler's call book, Thursday: 8:15 lady, 3302; 8:50 young man, 2240;
 
 [clues.ambler]
 part = "town"
-text = "Mrs Ambler: at a quarter to ten a tall gentleman in an Inverness, out of breath, kept his right hand in his pocket and paid with his left; asked for 1720, said 'Quick, girl,' then talked very smooth; under two minutes; then off down towards the Avenue."
+text = "Mrs Ambler: at a quarter to ten a tall gentleman in an Inverness, out of breath as if he had run from the Avenue, a minute away round the corner, kept his right hand in his pocket and paid with his left; asked for 1720, said 'Quick, girl,' then talked very smooth; under two minutes; then off up towards Oxford Street."
 
 [clues.ambler_gent]
 part = "town"
@@ -308,11 +324,19 @@ text = "Breck: Mr Esdaile came in at seven and dined in his flat; Breck was at h
 
 [clues.breck_mews]
 part = "town"
-text = "Breck: the flats have a door to the mews at the back; the gentlemen have their own keys, and Breck would not see anyone go out that way."
+text = "Breck: a back stair comes down from every floor, behind the lift, to a door on the mews; the gentlemen have their own keys, and from his desk Breck cannot see the back stair, nor anyone who goes out or comes in that way."
 
 [clues.cape]
 part = "town"
 text = "Esdaile's Inverness cape hangs in his hall; the sergeant has turned out its pockets."
+
+[clues.back_stair]
+part = "town"
+text = "At 14 Half Moon Street a plain door behind the lift, out of sight of the porter's desk, opens on a back stair that runs from every floor down to the door on the mews."
+
+[clues.service_door]
+part = "town"
+text = "In Esdaile's flat, the service door on to the back stair: its bolt drawn back, and dried mud from the mews on the mat inside."
 
 [clues.glove]
 part = "town"

@@ -875,9 +875,17 @@ Exploration premises:
   settled before the questions, like the carriage. BOARD used to be an alias of
   TIMELINE; it now goes to whichever the case has. HINT "ready" at about 75% of the
   walkthrough. A fresh reviewer's pass was applied before play (the first draft gave its
-  twist away in the theatre and its board was mostly lookup). Not yet played.
-- Next step from here (2026-12-01): The Playfair Telegrams is played and finished; The
-  Exchange is built. The user chooses the next case from the eight left above (the eight 1890s/1900s hooks and The Language of
+  twist away in the theatre and its board was mostly lookup). Played and finished
+  2026-12-02: "good and hard". Three real gaps, fixed after: **the order of events must
+  be fixed by a find, not left to inference** (nothing said the call came after the murder;
+  now an untouched cup of beef tea fixes the death, and the call office's nearness is said
+  in the story); **an innocent suspect's account needs a witness with no reason to lie**
+  (the leading man's story rested on his own word and his dresser's, and a letter could
+  explain his state as well; now the call boy saw him go down after the pass door);
+  **an alibi's hole must be a place the player can see** (the back stair past the porter
+  was never named; now it is, in the hall and in the flat).
+- Next step from here (2026-12-02): The Exchange is played and finished. The user
+  chooses the next case from the seven left above (the eight 1890s/1900s hooks and The Language of
   Flowers), bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.

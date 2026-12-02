@@ -64,7 +64,7 @@ id = "lingard"
 prompt = "What was Mr Lingard hiding?"
 options = [
   { id = "nothing", label = "Nothing: he never left his room between his two scenes" },
-  { id = "found", label = "He found Venning dead, fled, and smashed his own mirror", when = "clue:dacey_truth|clue:lingard_truth" },
+  { id = "found", label = "He found Venning dead, fled, and smashed his own mirror", when = ["clue:dacey_truth|clue:lingard_truth", "clue:kinsella_seen|clue:beef_tea"] },
   { id = "struck", label = "He struck Venning in a quarrel over the part, and ran", when = "clue:lingard_venning|clue:lestrade_lingard" },
   { id = "imogen", label = "He was with Mrs Venning in her dressing room upstairs", when = "clue:imogen_letter|clue:esdaile_lingard" },
 ]

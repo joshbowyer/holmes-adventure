@@ -124,7 +124,7 @@ west = { to = "avenue", aliases = ["court", "avenue", "street"] }
 name = "Mr Venning's Office"
 aliases = ["venning's office", "office"]
 description = """
-A square, shabby, comfortable room behind the stage, where the actor-manager did his business between his scenes: a big desk, and a sofa, and a cabinet of playbills with a bronze statuette set on it, by a fire gone out. On the carpet before the desk was a chalked outline, and a stain; the body had gone to the mortuary at dawn. The corridor was to the west.
+A square, shabby, comfortable room behind the stage, where the actor-manager did his business between his scenes: a big desk with a tray on its corner, and a sofa, and a cabinet of playbills with a bronze statuette set on it, by a fire gone out. On the carpet before the desk was a chalked outline, and a stain; the body had gone to the mortuary at dawn. The corridor was to the west.
 """
 [rooms.venning_office.exits]
 west = { to = "corridor", aliases = ["corridor", "out", "door"] }
@@ -333,6 +333,14 @@ withhold = true
 description = "A note on thick cream paper, with a crest at the head, a stag's head, from V. Esdaile, Half Moon Street, dated Thursday: \"My dear Oswald, let us talk it over at supper. V.\""
 clue = "crested_note"
 take_text = "I took the note."
+
+[items.tray]
+name = "tray"
+aliases = ["beef tea", "cup", "cup of beef tea", "the boy's tray"]
+location = "venning_office"
+scenery = true
+description = "The call boy's tray on the corner of the desk, as the boy had left it at twenty to ten: a cup of beef tea, full to the brim and stone cold, with a skin on it, and the spoon still in the saucer. Venning had not drunk a drop. A man who takes his beef tea in the second act every night of his life, Holmes said, does not leave it to go cold for twenty minutes; he had not lived long enough to lift the cup."
+clue = "beef_tea"
 
 [items.statuette]
 name = "statuette"
@@ -714,7 +722,7 @@ effects = ["clue:kinsella_tray"]
 
 [[characters.kinsella.topics.seen]]
 aliases = ["who i seen", "who you seen", "seen", "who he saw", "mr lingard", "lingard", "corridor"]
-text = '''"Mr Lingard, sir, at ten to ten, coming back up this corridor from the guv'nor's end, with a face like a sheet, and going up the stairs two at a time. I told the Inspector." He lowered his voice. "And before that, sir, a minute or two after I took the tray, I heard somebody come quick down from the guv'nor's end and go through by the stage, and the pass door bang. I never saw who. I was in the lavatory."'''
+text = '''"First, sir, a minute or two after I took the tray, I heard somebody come quick down from the guv'nor's end and go through by the stage, and the pass door bang. I never saw who; I was in the lavatory. Then I come back and sat here on the stair, and a good few minutes after the bang, about a quarter to ten, Mr Lingard come down past me, slow, like a man going to the dentist, and went along to the guv'nor's end. And at ten to ten he come back up the corridor from there with a face like a sheet, and went up the stairs two at a time. I told the Inspector that last part."'''
 effects = ["clue:kinsella_seen"]
 
 # ---------------------------------------------------------------- Mr Yelverton
@@ -778,6 +786,10 @@ text = "On the call board, dated Monday, in Venning's hand: the part of Lord Ash
 [clues.subscribers]
 part = "theatre"
 text = "The Gerrard subscribers' list: 1104 Lyric Club; 1720 Albemarle stage door; 2240 Pagnell's, wine merchants; 2955 Albemarle box office; 3075 Mrs Quilter, Curzon Street; 3150 Mr Ormsby of the London & County Bank, Clarges Street; 3302 Berkeley Hotel; 3411 V. Esdaile, 14 Half Moon Street; 3518 Café Royal; 3720 Brown's Hotel; 3860 Dr Arbuthnot, Curzon Street; 4106 public call office (Ambler); 4410 F. Blount, solicitor; 4420 Middlesex Hospital; 4881 Gifford & Mowle, printers."
+
+[clues.beef_tea]
+part = "theatre"
+text = "Venning's beef tea, brought by the call boy at 9:40, stands full and cold on the desk, the spoon in the saucer: he died before he could drink a drop, within a minute or two of 9:40."
 
 [clues.memorandum]
 part = "theatre"
@@ -877,7 +889,7 @@ text = "Kinsella took Venning his beef tea at 9:40: alive, at his desk, writing.
 
 [clues.kinsella_seen]
 part = "theatre"
-text = "Kinsella saw Lingard at 9:50 coming back up the corridor from the office end, white, and going up two at a time. A minute or two after taking the tray he heard someone come quickly from the office end and go through by the stage, and the pass door bang; he did not see who."
+text = "Kinsella: a minute or two after taking the tray (9:40) he heard someone come quickly from the office end and go through by the stage, and the pass door bang; he did not see who. A good few minutes after the bang, about 9:45 or after, Lingard came down the stairs past him, slow, and went along to the office end; at 9:50 he came back up the corridor, white, and went up two at a time."
 
 [clues.yelverton_cape]
 part = "theatre"

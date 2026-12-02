@@ -163,7 +163,7 @@ walkthrough = [
   "go south", "examine call board", "take sixpence", "talk to kinsella", "ask kinsella about his tray", "ask kinsella about who i seen",
   "go east", "talk to holmes", "ask holmes about the case", "ask holmes about telephones", "talk to lestrade",
   "ask lestrade about lingard", "ask lestrade about the partner", "ask lestrade about the weapon", "examine desk", "examine memorandum", "examine contract", "take crested note", "examine crested note",
-  "examine statuette", "examine chalked outline", "examine sofa", "go west",
+  "examine statuette", "examine tray", "examine chalked outline", "examine sofa", "go west",
   "go up", "go east", "talk to lingard", "ask lingard about last night", "ask lingard about venning", "ask lingard about my hand",
   "talk to mrs dacey", "ask mrs dacey about last night", "examine mirror", "take splinter", "examine splinter",
   "examine greasepaints", "take sixpence", "take letter", "examine letter", "show splinter to mrs dacey",
@@ -196,10 +196,10 @@ walkthrough = [
   "ask mrs ambler about the call office", "ask mrs ambler about the gentleman", "go east", "plug i into 9",
   # ---- Half Moon Street
   "cab to half moon street", "examine ladder", "go north", "examine coach-houses", "go south", "go east",
-  "examine board", "talk to breck", "ask breck about last night", "ask breck about the mews", "go out",
+  "examine board", "examine back stair", "talk to breck", "ask breck about last night", "ask breck about the mews", "go out",
   # ---- Lestrade, the search
   "cab to shaftesbury avenue", "go east", "go north", "go east", "ask lestrade about half moon street", "go west", "go south", "go out",
-  "cab to half moon street", "go east", "go up", "examine inverness cape", "take glove", "examine glove", "take slip", "examine slip", "examine bureau", "examine photograph", "examine pictures",
+  "cab to half moon street", "go east", "go up", "examine inverness cape", "take glove", "examine glove", "take slip", "examine slip", "examine service door", "examine bureau", "examine photograph", "examine pictures",
   "examine telephone", "go down", "go out",
   # ---- the reckoning
   "cab to shaftesbury avenue", "go east", "go north", "go east", "hint", "y",
