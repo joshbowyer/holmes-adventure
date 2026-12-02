@@ -2,6 +2,7 @@
 id = "medium"
 title = "The Medium's Last Sitting"
 year = 1890
+date = "Thursday 4 December 1890"
 order = 40
 start = "street"
 coin_name = "sixpence"

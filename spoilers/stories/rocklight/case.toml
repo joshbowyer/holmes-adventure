@@ -2,6 +2,7 @@
 id = "rocklight"
 title = "The Rock Light"
 year = 1882
+date = "Monday 11 December 1882"
 order = 120
 start = "landing"
 coin_name = "copper"

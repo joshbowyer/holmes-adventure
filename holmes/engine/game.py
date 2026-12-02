@@ -1041,6 +1041,8 @@ class Game:
     def do_notebook(self, cmd: Command) -> None:
         st, story = self.state, self.story
         self.say(f"NOTEBOOK: {story.title}", "heading")
+        if story.case.get("date"):
+            self.say(story.case["date"], "note")     # the day the case is played
         parts = story.case.get("parts")
         if not st.clues:
             self.say("My notebook is as yet a blank page.")

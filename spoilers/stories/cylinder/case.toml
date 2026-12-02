@@ -5,6 +5,7 @@ help = [
 id = "cylinder"
 title = "The Wax Cylinder Will"
 year = 1894
+date = "Saturday 12 May 1894"
 order = 70
 start = "gate"
 coin_name = "shilling"

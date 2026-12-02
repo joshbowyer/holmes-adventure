@@ -2,6 +2,7 @@
 id = "panorama"
 title = "The Panorama"
 year = 1890
+date = "Sunday 16 March 1890"
 order = 130
 start = "street"
 coin_name = "shilling"

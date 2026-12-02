@@ -2,6 +2,7 @@
 id = "hammam"
 title = "The Hammam"
 year = 1889
+date = "Friday 13 December 1889"
 order = 170
 start = "jermyn"
 coin_name = "shilling"

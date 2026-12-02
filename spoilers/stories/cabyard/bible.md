@@ -26,7 +26,7 @@ P Paddington; M Marble Arch; O Oxford Circus; E Euston; K King's Cross; J St Joh
 W Hammersmith; C Piccadilly Circus; X Charing Cross. Table as printed in items.toml.
 Key values: B-H 1.25 (so B-H-B 2.50); O-W 7.75.
 
-## The night, Tuesday 9 November 1886
+## The night, Tuesday 16 November 1886 (the case: Wednesday 17)
 
 Cab 9, Walt Tapsell (grey mare Duchess; white hat; near wheel tyre cracked, leaves a nick
 every turn). Register out 26.75, in 41.50 (the 1 smudged in the Register Book: 1 or 7).

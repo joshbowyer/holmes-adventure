@@ -2,6 +2,7 @@
 id = "bullion"
 title = "The Bullion Van"
 year = 1887
+date = "Thursday 17 March 1887"
 order = 150
 start = "platform_front"
 coin_name = "shilling"

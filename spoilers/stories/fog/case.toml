@@ -2,6 +2,7 @@
 id = "fog"
 title = "The November Fog"
 year = 1885
+date = "Tuesday 17 November 1885"
 order = 190
 start = "sitting_room"
 help = [

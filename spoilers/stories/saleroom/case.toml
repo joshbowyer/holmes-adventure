@@ -2,6 +2,7 @@
 id = "saleroom"
 title = "The Saleroom"
 year = 1895
+date = "Saturday 22 June 1895"
 order = 200
 start = "bs_room"
 help = [

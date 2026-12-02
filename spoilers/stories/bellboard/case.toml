@@ -2,6 +2,7 @@
 id = "bellboard"
 title = "The Bell-Board at Pelham Square"
 year = 1888
+date = "Thursday 16 February 1888"
 order = 10
 start = "entrance_hall"
 coin_name = "shilling"

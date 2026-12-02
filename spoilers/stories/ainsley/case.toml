@@ -2,6 +2,7 @@
 id = "ainsley"
 title = "The Margaret Ainsley in Dry Dock"
 year = 1897
+date = "Friday 18 June 1897"
 order = 80
 start = "dock_gate"
 coin_name = "copper"

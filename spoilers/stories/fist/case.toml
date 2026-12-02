@@ -2,6 +2,7 @@
 id = "fist"
 title = "The Operator's Fist"
 year = 1887
+date = "Friday 4 November 1887"
 order = 50
 start = "lane"
 coin_name = "copper"

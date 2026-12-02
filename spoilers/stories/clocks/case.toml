@@ -2,6 +2,7 @@
 id = "clocks"
 title = "The Two Clocks of Hatherleigh"
 year = 1881
+date = "Wednesday 19 October 1881"
 order = 30
 start = "platform"
 coin_name = "copper"

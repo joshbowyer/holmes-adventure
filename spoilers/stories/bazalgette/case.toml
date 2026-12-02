@@ -2,6 +2,7 @@
 id = "bazalgette"
 title = "Below Bazalgette"
 year = 1886
+date = "Wednesday 10 November 1886"
 order = 20
 start = "depot_yard"
 coin_name = "copper"

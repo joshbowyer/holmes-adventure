@@ -697,6 +697,12 @@ Exploration premises:
     reasonable wrong motive with no choice; "longest" sentence for "shortest").
     **One missed conversation should not stall a whole case**: if a right answer hangs
     on a single talk, make that talk easy to reach and give it more than one route).
+  - **Every case has a date** (user, 2026-12-01): `case.date = "Monday 14 May 1900"`,
+    the day the case is played, shown under the title in NOTEBOOK.
+    `test_every_case_has_its_date` checks the weekday against the calendar and the year
+    against `case.year`. Work it out from the case's own dates when writing the bible,
+    and don't put Holmes in two cases on one day (the Cab Yard was moved a week for
+    that).
   - **Long-case engine** (added 2026-11-30 for the London case):
     - `case.draft = true`: validated and tested (every clue written so far must be
       found by the walkthrough), but not shipped to the menu and needs no `final`.

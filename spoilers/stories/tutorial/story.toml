@@ -11,6 +11,7 @@ id = "tutorial"
 title = "A Penny for His Thoughts"
 subtitle = "a practice case"
 year = 1885
+date = "Tuesday 10 March 1885"
 order = 0
 start = "sitting_room"
 coin_name = "penny"

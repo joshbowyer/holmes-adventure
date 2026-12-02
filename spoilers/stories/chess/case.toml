@@ -2,6 +2,7 @@
 id = "chess"
 title = "The Chess Column"
 year = 1889
+date = "Monday 18 November 1889"
 order = 110
 start = "street"
 coin_name = "sixpence"

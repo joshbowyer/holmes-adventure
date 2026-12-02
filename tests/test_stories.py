@@ -385,6 +385,22 @@ class StoryTests(unittest.TestCase):
                 walk = data.get("test", {}).get("walkthrough", [])
                 self.assertEqual(signpost_problems(data, walk), [])
 
+    def test_every_case_has_its_date(self):
+        # The notebook shows the day the case is played under its title (user,
+        # 2026-12-01: clues carry several dates and the day itself was unknown).
+        import datetime
+        for d in build.source_dirs():
+            data = build.load_source(d)
+            case = data["case"]
+            if case.get("draft"):
+                continue
+            with self.subTest(case=case["id"]):
+                m = re.fullmatch(r"(\w+day) (\d{1,2}) (\w+) (\d{4})", case.get("date", ""))
+                self.assertIsNotNone(m, "case.date must read like 'Monday 14 May 1900'")
+                day = datetime.datetime.strptime(" ".join(m.groups()[1:]), "%d %B %Y")
+                self.assertEqual(day.strftime("%A"), m.group(1))
+                self.assertEqual(day.year, case.get("year"))
+
     def test_map_places_are_in_the_notebook(self):
         # A place joins the cab map only when a note names it (user, 2026-12-01: places
         # were on the map with nothing in the notebook to say why). A place that a case

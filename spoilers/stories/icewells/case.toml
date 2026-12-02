@@ -2,6 +2,7 @@
 id = "icewells"
 title = "The Ice Wells of Battlebridge Basin"
 year = 1883
+date = "Thursday 16 August 1883"
 order = 90
 start = "road"
 coin_name = "copper"

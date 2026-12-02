@@ -2,6 +2,7 @@
 id = "seismo"
 title = "The Shide Pendulum"
 year = 1896
+date = "Saturday 8 August 1896"
 order = 210
 start = "hotel_room"
 verb_fail = { arrest = "I had no power to arrest anybody, and as yet no call to. That was for Superintendent Baskin, when the time came." }

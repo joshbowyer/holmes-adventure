@@ -2,6 +2,7 @@
 id = "mint"
 title = "The Royal Mint"
 year = 1888
+date = "Thursday 8 March 1888"
 order = 180
 start = "tower_hill"
 coin_name = "sixpence"

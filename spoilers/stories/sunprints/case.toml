@@ -2,6 +2,7 @@
 id = "sunprints"
 title = "The Sun Prints"
 year = 1888
+date = "Monday 25 June 1888"
 order = 100
 start = "lane"
 coin_name = "shilling"

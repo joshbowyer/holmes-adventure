@@ -2,6 +2,7 @@
 id = "poison"
 title = "The Poison Book"
 year = 1884
+date = "Tuesday 18 November 1884"
 order = 160
 start = "street"
 coin_name = "sixpence"

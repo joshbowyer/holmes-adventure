@@ -2,6 +2,7 @@
 id = "cabyard"
 title = "The Cab Yard"
 year = 1886
+date = "Wednesday 17 November 1886"
 order = 140
 start = "hanover_gate"
 coin_name = "copper"
@@ -69,7 +70,7 @@ text = "Mrs Venables: every night this month Brayne went out at 11:10 to the Bak
 text = "In Brayne's desk: his complaint to the Public Carriage Office that, by its register, the driver of No. 9, W. Tapsell, had three times charged for distances half as long again as he drove, and had threatened him. Tapsell's licence to be heard on Friday."
 
 [clues.patent_offer]
-text = "In Brayne's desk: the London General Company offers £5,000 for the patent outright, completion on the 15th. Brayne's pencil: 'Tell H. nothing till it's signed.'"
+text = "In Brayne's desk: the London General Company offers £5,000 for the patent outright, completion on the 30th. Brayne's pencil: 'Tell H. nothing till it's signed.'"
 
 [clues.cheques]
 text = "In Brayne's cheque book: three stubs in another hand, 'P. Lisle, for materials', twenty and thirty pounds; Brayne has marked one with a question mark."

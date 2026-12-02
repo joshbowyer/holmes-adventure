@@ -2,6 +2,7 @@
 id = "playfair"
 title = "The Playfair Telegrams"
 year = 1900
+date = "Monday 14 May 1900"
 order = 220
 start = "bs_room"
 help = [

@@ -2,6 +2,7 @@
 id = "palace"
 title = "The Crystal Palace by Night"
 year = 1895
+date = "Friday 13 September 1895"
 order = 60
 start = "centre_transept"
 coin_name = "sixpence"

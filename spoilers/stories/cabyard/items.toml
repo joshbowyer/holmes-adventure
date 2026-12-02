@@ -90,7 +90,7 @@ name = "company's letter"
 aliases = ["letter on a company's paper", "london general", "offer"]
 location = "roll_top"
 clue = "patent_offer"
-description = "A letter from the London General Hackney Carriage Company: they would purchase outright the Brayne Patent Register, with all rights, for five thousand pounds, completion on the 15th inst. Across the foot, in Brayne's pencil: 'Tell H. nothing till it's signed.'"
+description = "A letter from the London General Hackney Carriage Company: they would purchase outright the Brayne Patent Register, with all rights, for five thousand pounds, completion on the 30th inst. Across the foot, in Brayne's pencil: 'Tell H. nothing till it's signed.'"
 
 [items.cheque_book]
 name = "cheque book"
