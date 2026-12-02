@@ -147,47 +147,6 @@ aliases = ["the kaffir market", "kaffir market", "kaffirs", "the market", "marke
 text = '''"The shares of the South African mines, Watson, which the City calls Kaffirs and buys in the street outside the Stock Exchange, in a mob called the Kaffir Circus. Every inch Lord Roberts goes towards Pretoria puts a shilling on them. Look at the list on the table: three times this month somebody has bought at ten in the morning on news the War Office gave out at noon. Somebody in Throgmorton Street knows. And somebody in Pall Mall tells him."'''
 effects = ["clue:holmes_market"]
 
-[[characters.holmes.shows.letter_p1]]
-text = '''Holmes read it through twice, and held it to the light. "Numbered at the top, Watson, as a careful man numbers his pages; and it stops at the foot of the sheet in the middle of a sentence. A confession that breaks off before it says what it confesses is a curious document. If there was a page two, someone has it."'''
-
-[[characters.holmes.shows.pad]]
-when = "clue:pad_indent"
-text = '''"So page two pressed through. Whoever took it from the table, Watson, took the wrong half of the evidence: he left us the furrows."'''
-
-[[characters.holmes.shows.pad]]
-text = '''Holmes turned the blank pad in his fingers. "Paper remembers, Watson, a good deal more than its owner would like."'''
-
-[[characters.holmes.shows.blotter]]
-when = "clue:blotter_square"
-text = '''"Hendy's working, and a good part of it, Watson. He told his chief he had very nearly got the keyword. With this, so may you."'''
-
-[[characters.holmes.shows.blotter]]
-text = '''"A blotter keeps a man's secrets, Watson, but it keeps them backwards."'''
-
-[[characters.holmes.shows.cachou]]
-text = '''Holmes sniffed it. "Violets. Men suck those to sweeten the breath, Watson, after a cigar or a glass they would rather nobody knew of. Hendy had none. Somebody else in that room had."'''
-
-[[characters.holmes.shows.pocketbook]]
-text = '''Holmes turned the last pages slowly. "'All on the evening's news. Never the day's.' Mark that, Watson; Hendy did. And an appointment with his chief on Monday morning, to bring all. He did not mean to shoot himself on Saturday night."'''
-
-[[characters.holmes.shows.cto_copies]]
-text = '''"Groups of five, Watson, and in pairs a Playfair square would make. Without the keyword they are so much alphabet soup. With it, I fancy, they are a man's ruin."'''
-
-[[characters.holmes.shows.ws_forms]]
-text = '''"Block capitals, a false name, and a hotel he never slept in. The West Strand keeps its forms, Watson, and its clerks keep their eyes open. Look at the dates."'''
-
-[[characters.holmes.shows.warning_note]]
-text = '''"Pencilled capitals, and posted in London W.C. on Friday evening. The War Office, Watson, is in S.W."'''
-
-[[characters.holmes.shows.fragment]]
-text = '''Holmes looked at the charred corner for a long time without speaking. "Page two," he said at last. "Well, Watson. Put it all together, from the beginning, and tell me."'''
-
-[[characters.holmes.shows.kaffir_list]]
-text = '''"Mycroft's list. Ten o'clock buying on noon's news, three times in a fortnight. Somebody in the City has a very good friend in Pall Mall, Watson."'''
-
-[[characters.holmes.shows.mycroft_letter]]
-text = '''"My brother's hand. Use it, Watson; it will open more doors than a crowbar, and more quietly."'''
-
 [[characters.holmes.topics.coins]]
 aliases = ["sixpences", "sixpence", "coins", "coin", "hint", "hints", "help", "advice", "my opinion", "your opinion"]
 text = '''"Sixpence a time, Watson. HINT, when you want me."'''
