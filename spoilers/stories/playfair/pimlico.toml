@@ -135,7 +135,7 @@ Sir, I must tell you about the Cape telegrams, and I had rather write it than sa
 There it ended, at the foot of the sheet, in the middle of a sentence. There was no second sheet anywhere on the table.
 """
 clue = "letter_p1"
-take_text = "\"Take it, Doctor,\" said MacKinnon. \"Mr Holmes will want to see it, I dare say. It's plain enough.\" I took the letter."
+take_text = "\"Take it, Doctor,\" said MacKinnon. \"It's plain enough.\" I took the letter."
 
 [items.pad]
 name = "writing pad"
@@ -552,7 +552,7 @@ effects = ["clue:mackinnon_case"]
 
 [[characters.mackinnon.topics.letter]]
 aliases = ["the letter", "letter", "the confession", "confession"]
-text = '''"On the table. Read it, and take it to Mr Holmes if you like. It's in his hand; his Colonel swears to that, and so do his love-letters in the bureau."'''
+text = '''"On the table. Read it, and take it if you like. It's in his hand; his Colonel swears to that, and so do his love-letters in the bureau."'''
 
 [[characters.mackinnon.topics.revolver]]
 aliases = ["the revolver", "revolver", "the pistol", "pistol", "webley", "gun"]
