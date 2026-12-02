@@ -30,7 +30,7 @@ Verey looked at me doubtfully, and then at Holmes, and laid a fat bundle of pape
 
 He took up his hat. It was a quarter to six, and the lamps were lit in Baker Street.
 """
-intro_note = "[This case runs over three evenings and three days in court. In the evenings you may go where you like in London (from the street, CAB TO any place you have heard of; MAP lists them, and in the street says how long each ride takes) until midnight, or RETIRE early. Everything takes time: a look at something a few minutes, a question nearer ten, a cab across the river the better part of an hour. People keep their own hours, and doors shut at night. There is more to do than there are hours to do it in, so choose. STATUS (or TIME) shows the hour. Each morning the court sits, and you choose the questions Mr Verey puts to each witness (you may type NOTEBOOK there to look at your notes). Anything you have found counts only once a witness has said it in court. On Wednesday, at the luncheon adjournment, you give Mr Verey your case for his closing speech with ACCUSE. Sixpences found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[This case runs over three evenings and three days in court. In the evenings you may go where you like in London (from the street, CAB TO any place you have heard of; MAP lists them, and in the street says how long each ride takes) until midnight, or RETIRE early. Everything takes time: a look at something a few minutes, a question five minutes or more, a cab across the river the better part of an hour. People keep their own hours, and doors shut at night. There is more to do than there are hours to do it in, so choose. STATUS (or TIME) shows the hour. Each morning the court sits, and you choose the questions Mr Verey puts to each witness (you may type NOTEBOOK there to look at your notes). Anything you have found counts only once a witness has said it in court. On Wednesday, at the luncheon adjournment, you give Mr Verey your case for his closing speech with ACCUSE. Sixpences found while exploring buy hints from Holmes with HINT.]"
 parts = [
   { id = "papers", title = "The Crown's case" },
   { id = "camberwell", title = "Camberwell" },
@@ -61,7 +61,7 @@ counter = "left"
 end = "24:00"
 when = "!flag:wed_done"
 default = 2
-costs = { go = 1, take = 1, drop = 1, open = 2, close = 1, examine = 4, use = 3, talk = 4, ask = 8, show = 8, tell = 8, wait = 15, retire = 0 }
+costs = { go = 1, take = 1, drop = 1, open = 2, close = 1, examine = 3, use = 2, talk = 3, ask = 6, show = 6, tell = 6, wait = 15, retire = 0 }
 
 # ---- who comes and goes
 
@@ -780,7 +780,7 @@ effects = ["clue:court_slip"]
 [test]
 # Doing everything takes nearly every minute: each evening of the walkthrough must end
 # (at RETIRE) with at most this much of `left` unspent. Tuesday ends at nine (left 180).
-pressure = { at = "retire", counter = "left", spare = [30, 45, 225] }
+pressure = { at = "retire", counter = "left", spare = [80, 100, 250] }
 walkthrough = [
   # ---- Sunday, 5:45: the depositions, and straight to Camberwell before the lamplighter goes
   "examine depositions", "take illustrated paper", "go down",

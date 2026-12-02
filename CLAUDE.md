@@ -921,7 +921,7 @@ Exploration premises:
   work")**: real costs per action, rides by distance, people's hours and doors that
   shut, shorter evenings (Sunday from 5:45, Monday from 5:15, Tuesday 6:15 to nine, when
   Holmes needs Watson), so that doing everything takes every minute and a normal player
-  must choose what to drop; `[test] pressure` keeps it so. **A clock is only pressure if
+  must choose what to drop; `[test] pressure` keeps it so. Then eased "slightly" at the user's wish (a question 6 minutes, a look 3): a perfect route now has about an hour over each evening. **A clock is only pressure if
   the work exceeds the time**: measure the walkthrough against it, evening by evening.
   Turn events stop once the case is closed.
   The closing's right answers are gated on what was **put in court** (asked_ flags,

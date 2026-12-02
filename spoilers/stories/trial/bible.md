@@ -115,8 +115,8 @@ Rebuilt 2026-12-02 after play ("figured everything out on the first night with t
 spare"; wants real pressure and prioritising). `left` = minutes before midnight. Sunday
 from 5:45 (375); Monday from 5:15 (405, the court rose at five); Tuesday from 6:15 (345)
 and it ends at NINE (left 180): Holmes needs Watson at Baker Street (Foreign Office), told
-in Tuesday's outro. Costs (case.clock): go 1, take 1, open 2, examine 4, talk 4, ask/show/
-tell 8, wait 15. Cabs by district (case.travel.time): Baker Street, St James's, the City
+in Tuesday's outro. Costs (case.clock): go 1, take 1, open 2, examine 3, talk 3, ask/show/
+tell 6, wait 15 (eased from 4/4/8 at the user's wish, 2026-12-02). Cabs by district (case.travel.time): Baker Street, St James's, the City
 (Temple, Old Bailey, Yard), Camberwell (Grove, Grove Park, Church Street), Stockwell,
 Walworth; across the river 35-45 min.
 
@@ -127,8 +127,8 @@ hall Monday till 5:45. Mrs Ashlin locks at 11; Orpwood home weekdays from 7:15. 
 till 11. Pubs: Sunday 6-11, weekdays past midnight; Larkin out on his round weekdays
 9-11. Merriman on the rank from 7.
 
-The walkthrough does everything with almost nothing over: Sunday ends 11:55, Monday
-11:29, Tuesday 8:31 (`[test] pressure`). A normal player cannot do it all: the threads to
+The walkthrough does everything with about an hour over each evening: Sunday ends
+10:54, Monday 10:32, Tuesday 8:05 (`[test] pressure`). A normal player will hardly do it all: the threads to
 drop are Quarles/Larkin, Kember (Murphy covers the blood), Orpwood (Mrs Ashlin covers the
 coat), Hopkins's exhibits, scenery, coins. Missing a Monday question is repaired by
 Wednesday's recalls; a wrong verdict goes back to Tuesday 6:15.
