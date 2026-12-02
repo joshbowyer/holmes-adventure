@@ -221,7 +221,7 @@ walkthrough = [
   "decode e as mahon near mafeking buy on monday",
   # ---- Fleet Street
   "cab to fleet street", "examine newsboys", "take sixpence", "go south", "talk to maclure", "ask maclure about hendy",
-  "ask maclure about saturday", "ask maclure about the leak", "examine long table", "go north",
+  "ask maclure about saturday", "ask maclure about the leak", "examine long table", "examine night book", "go north",
   # ---- Bayswater
   "cab to bayswater", "go east", "talk to miss allardyce", "ask miss allardyce about thursday", "ask miss allardyce about noel",
   "ask miss allardyce about saturday night", "ask miss allardyce about miss dimmock", "talk to mrs allardyce",

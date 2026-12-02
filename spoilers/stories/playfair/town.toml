@@ -227,10 +227,29 @@ take_text = "I took the sixpence."
 
 [items.long_table]
 name = "long table"
-aliases = ["table", "paste-pots", "spikes", "proofs", "presses", "night book"]
+aliases = ["table", "paste-pots", "spikes", "proofs", "presses"]
 location = "clarion_office"
 scenery = true
-description = "A long table of paste-pots and spikes, and at its end the overseer's night book, which the printers sign as each page goes down: Saturday's, I saw, had Maclure's initials against every page from 10:15 to 1:50."
+description = "A long table of paste-pots and spikes and wet proofs, and at its end, open, the overseer's night book."
+
+[items.night_book]
+name = "night book"
+aliases = ["overseer's night book", "overseers night book", "the night book", "book"]
+location = "clarion_office"
+scenery = true
+clue = "maclure_alibi"
+description = """
+The overseer's night book: as each page of the paper goes down to the presses, the time, and the name of the sub-editor who passed it. Saturday night's:
+
+| Page                       | Went down | Passed by
+| 5, the war                 | 10:15     | Maclure
+| 4, Parliament              | 10:50     | Maclure
+| 6, the City                | 11:20     | Maclure
+| 3, London news             | 11:45     | Maclure
+| 2, letters and leaders     | 12:30     | Maclure
+| 7, sport                   | 1:05      | Maclure
+| 1, late news and the war   | 1:50      | Maclure
+"""
 
 # ---------------------------------------------------------------- items: Bayswater
 
@@ -414,7 +433,7 @@ effects = ["clue:maclure_hendy"]
 
 [[characters.maclure.topics.saturday]]
 aliases = ["saturday", "saturday night", "where he was", "the night book", "the paper"]
-text = '''"From a quarter past ten till two in the morning I was here, putting the paper to bed, with forty printers and the overseer at my elbow. The overseer's night book is on the table; every page has my initials against it."'''
+text = '''"From a quarter past ten till two in the morning I was here, putting the paper to bed, with forty printers and the overseer at my elbow. The overseer's night book is on the table; every page has my name against it."'''
 effects = ["clue:maclure_alibi"]
 
 [[characters.maclure.topics.leak]]
@@ -530,7 +549,7 @@ text = "Maclure called on Hendy at nine on Saturday, offering fifty pounds for t
 
 [clues.maclure_alibi]
 part = "town"
-text = "Maclure was at the Morning Clarion putting the paper to bed from 10:15 till two; the overseer's night book has his initials against every page from 10:15 to 1:50."
+text = "Maclure was at the Morning Clarion putting the paper to bed from 10:15 till two; the overseer's night book has his name against every page from 10:15 to 1:50."
 
 [clues.maclure_leak]
 part = "town"
