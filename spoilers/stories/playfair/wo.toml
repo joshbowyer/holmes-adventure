@@ -228,7 +228,7 @@ effects = ["clue:nunn_hendy"]
 
 [[characters.nunn.topics.gentlemen]]
 aliases = ["any gentleman of the cipher room", "any gentleman", "gentleman", "gentlemen", "the cipher room", "fawsley", "mr fawsley", "orrell", "mr orrell", "cattermole", "where they live", "addresses"]
-text = '''"Mr Fawsley lodges at No. 18, Torrington Square, Bloomsbury, sir; we send round to him there when he's wanted. A sociable gentleman: often in of an evening when he's off, to keep whoever's on company. Mr Orrell's over Kennington way. Cattermole, the messenger, lives with his mother in Lambeth, and does his courting in Pimlico, the others say."'''
+text = '''"Mr Fawsley lodges at No. 18, Torrington Square, Bloomsbury, sir; we send round to him there when he's wanted. A sociable gentleman: often in of an evening when he's off, to keep whoever's on company. Mr Orrell's over Camberwell way. Cattermole, the messenger, lives with his mother in Lambeth, and does his courting in Pimlico, the others say."'''
 effects = ["clue:nunn_gentlemen", "set:heard_torrington"]
 
 # ---------------------------------------------------------------- Cyprian Fawsley
@@ -290,7 +290,7 @@ text = '''He looked up without getting up. "Orrell. You'll want Saturday, I supp
 
 [[characters.orrell.topics.saturday]]
 aliases = ["saturday", "saturday night", "where he was", "evening duty"]
-text = '''"Evening duty till half past eleven. There was a long one from Natal at eleven, and I finished it and went at twenty to twelve, or near it; Nunn's book will say. Walked to Westminster Bridge and took the tram to Kennington. Alone. I live alone."'''
+text = '''"Evening duty till half past eleven. There was a long one from Natal at eleven, and I finished it and went at twenty to twelve, or near it; Nunn's book will say. Walked to Westminster Bridge and took the tram home to Camberwell. Alone. I live alone."'''
 effects = ["clue:orrell_saturday"]
 
 [[characters.orrell.topics.hendy]]
@@ -420,7 +420,7 @@ text = "Nunn: Hendy left at 4:30 on Saturday with Fawsley, cheerful, saying 'Mon
 
 [clues.nunn_gentlemen]
 part = "wo"
-text = "Nunn: Fawsley lodges in Torrington Square, Bloomsbury, and often comes in of an evening when off duty, to keep the evening man company. Orrell lives at Kennington. Cattermole lives in Lambeth and 'does his courting in Pimlico'."
+text = "Nunn: Fawsley lodges in Torrington Square, Bloomsbury, and often comes in of an evening when off duty, to keep the evening man company. Orrell lives at Camberwell. Cattermole lives in Lambeth and 'does his courting in Pimlico'."
 
 [clues.fawsley_hendy]
 part = "wo"
@@ -440,7 +440,7 @@ text = "Fawsley owns he is 'a mug on the turf': Foxglove was to have made his fo
 
 [clues.orrell_saturday]
 part = "wo"
-text = "Orrell: on Saturday he finished a long telegram and left the War Office at about twenty to twelve, then walked to Westminster Bridge and took the tram to Kennington, alone."
+text = "Orrell: on Saturday he finished a long telegram and left the War Office at about twenty to twelve, then walked to Westminster Bridge and took the tram home to Camberwell, alone."
 
 [clues.orrell_hendy]
 part = "wo"

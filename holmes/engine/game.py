@@ -435,6 +435,8 @@ class Game:
     def show_exits(self) -> None:
         parts = []
         for d, ex in self.exits().items():
+            if not ex.get("to"):
+                continue            # a door that leads nowhere answers GO, but is no way on
             label = d
             if ex.get("to") in self.state.visited:
                 label += f" ({self.story.rooms[ex['to']]['name']})"

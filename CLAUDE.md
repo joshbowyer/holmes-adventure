@@ -845,7 +845,13 @@ Exploration premises:
   square has been drawn, so a reading guessed from the news is no use; a miss says only
   whether the letter count fits). The validator checks every wire enciphers to its groups
   with its key, and that no text has an X. Plan in `spoilers/stories/playfair/bible.md`.
-  HINT says "ready" at about 87% of the walkthrough. A fresh reviewer's pass was applied
+  In play (2026-12-01): places came onto the map with no note naming them (a note
+  said "the Morning Clarion" but the map said "Fleet Street"): **a place joins the map
+  only when a note names it by the map's name or an alias**
+  (`test_map_places_are_in_the_notebook`; a chase's deliberate reveals go in `[test]
+  map_untold`). "Ways on" no longer lists doors that lead nowhere (exits with no `to`).
+  Places too alike to tell apart in passing (Kennington, Kensington) should not share a
+  case. HINT says "ready" at about 87% of the walkthrough. A fresh reviewer's pass was applied
   before play. Not yet played.
 - Next step from here (2026-12-01): the user plays The Playfair Telegrams. Then the next
   case from the nine left above (the eight 1890s/1900s hooks and The Language of

@@ -195,6 +195,28 @@ def signpost_problems(data, commands):
     return problems
 
 
+def unnoted_places(data, commands):
+    """Places that come onto the cab map, during the walkthrough, before any note in the
+    notebook names them (by the map's name or one of its aliases). Ids only."""
+    shipped = {k: v for k, v in data.items() if k != "test"}
+    tr = shipped["case"]["travel"]
+    allowed = set(data.get("test", {}).get("map_untold", []))
+    console = ScriptedConsole(list(commands))
+    game = Game(Story(shipped), console, autosave=False)
+    known, out = set(game.known_places()), []
+    while console.inputs and not game.finished:
+        game.handle(console.inputs.pop(0))
+        now = set(game.known_places())
+        notes = " ".join(shipped["clues"][c]["text"] for c in game.state.clues).lower()
+        for rid in sorted(now - known - allowed):
+            p = tr["places"][rid]
+            names = [p["name"]] + p.get("aliases", [])
+            if not any(re.search(r"\b" + re.escape(n.lower()) + r"\b", notes) for n in names):
+                out.append(rid)
+        known = now
+    return out
+
+
 def unnamed_scenery(data):
     """Scenery is never listed, so the room (or something in it) must name it."""
     rooms, items, people = data["rooms"], data["items"], data.get("characters", {})
@@ -362,6 +384,19 @@ class StoryTests(unittest.TestCase):
             with self.subTest(case=data["case"]["id"]):
                 walk = data.get("test", {}).get("walkthrough", [])
                 self.assertEqual(signpost_problems(data, walk), [])
+
+    def test_map_places_are_in_the_notebook(self):
+        # A place joins the cab map only when a note names it (user, 2026-12-01: places
+        # were on the map with nothing in the notebook to say why). A place that a case
+        # reveals on purpose (a chase's stations) is listed in [test] map_untold.
+        for d in build.source_dirs():
+            data = build.load_source(d)
+            tr = data.get("case", {}).get("travel")
+            walk = data.get("test", {}).get("walkthrough")
+            if not tr or not walk:
+                continue
+            with self.subTest(case=data["case"]["id"]):
+                self.assertEqual(unnoted_places(data, walk), [])
 
     def test_changes_made_elsewhere_show_in_the_room(self):
         for d in build.source_dirs():

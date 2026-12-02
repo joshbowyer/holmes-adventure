@@ -48,6 +48,8 @@ aliases = ["king street", "lydgate and pomfret's", "lydgate & pomfret's", "the a
 text = "We drove down through Mayfair to St James's in the June sunshine, and drew up in King Street before a long stone front with a pillared door and the name of Lydgate & Pomfret in gold over it."
 
 [test]
+# the telegraph office opens with the accusation, and the stations with the chase: Holmes names them then
+map_untold = ["piccadilly", "cannon_street", "victoria_concourse"]
 walkthrough = [
   # ---- Baker Street
   "examine breakfast table", "take telegram", "examine telegram", "talk to holmes", "go down", "cab to king street",

@@ -391,7 +391,7 @@ with = ["reading_lamp", "pencil"]
 text = """
 I drew the curtains, lit the lamp, and held the pad low and slantwise to it, and then, to make sure, rubbed the soft pencil very lightly across the sheet. The furrows came up pale in the grey: the ghost of the second page, the words that had pressed through. Much of it was too faint to read, but enough came:
 
-"2 ... by wires handed in at night at the West Strand office, in Playfair's cipher, to a registered address in the City, MALLARD ... Miss Dimmock of the Central Office has been good enough to copy them for me as they passed through ... always on the evening's news, never the day's ... the keyword I have very nearly got, from the end of the square ... one whom I have counted my friend ... I shall bring you all of it on Monday at ten, and I beg you to deal with him as gently as you can, for ..."
+"2 ... by wires handed in at night at the West Strand office, in Playfair's cipher, to a registered address in the City, MALLARD ... Miss Dimmock of the Central Telegraph Office has been good enough to copy them for me as they passed through ... always on the evening's news, never the day's ... the keyword I have very nearly got, from the end of the square ... one whom I have counted my friend ... I shall bring you all of it on Monday at ten, and I beg you to deal with him as gently as you can, for ..."
 
 Where the name should have been, the pencil had gone light, or the pen had: there was nothing but a smear. I had page two, or the bones of it; and whoever had taken page two from this table had left page one to speak for itself.
 """
@@ -405,7 +405,7 @@ with = "pad"
 text = """
 I drew the curtains, lit the lamp, and held the pad low and slantwise to it, and rubbed the soft pencil very lightly across the sheet. The furrows came up pale in the grey: the ghost of the second page.
 
-"2 ... by wires handed in at night at the West Strand office, in Playfair's cipher, to a registered address in the City, MALLARD ... Miss Dimmock of the Central Office has been good enough to copy them for me as they passed through ... always on the evening's news, never the day's ... the keyword I have very nearly got, from the end of the square ... one whom I have counted my friend ... I shall bring you all of it on Monday at ten, and I beg you to deal with him as gently as you can, for ..."
+"2 ... by wires handed in at night at the West Strand office, in Playfair's cipher, to a registered address in the City, MALLARD ... Miss Dimmock of the Central Telegraph Office has been good enough to copy them for me as they passed through ... always on the evening's news, never the day's ... the keyword I have very nearly got, from the end of the square ... one whom I have counted my friend ... I shall bring you all of it on Monday at ten, and I beg you to deal with him as gently as you can, for ..."
 
 Where the name should have been, there was nothing but a smear.
 """
@@ -418,7 +418,7 @@ target = "pad"
 text = """
 I rubbed the soft pencil very lightly across the sheet, and the furrows came up pale in the grey: the ghost of the second page.
 
-"2 ... by wires handed in at night at the West Strand office, in Playfair's cipher, to a registered address in the City, MALLARD ... Miss Dimmock of the Central Office has been good enough to copy them for me as they passed through ... always on the evening's news, never the day's ... the keyword I have very nearly got, from the end of the square ... one whom I have counted my friend ... I shall bring you all of it on Monday at ten, and I beg you to deal with him as gently as you can, for ..."
+"2 ... by wires handed in at night at the West Strand office, in Playfair's cipher, to a registered address in the City, MALLARD ... Miss Dimmock of the Central Telegraph Office has been good enough to copy them for me as they passed through ... always on the evening's news, never the day's ... the keyword I have very nearly got, from the end of the square ... one whom I have counted my friend ... I shall bring you all of it on Monday at ten, and I beg you to deal with him as gently as you can, for ..."
 
 Where the name should have been, there was nothing but a smear.
 """
@@ -459,7 +459,7 @@ text = '''"Oh, sir. You'll be from Mr Holmes; the Inspector said. Seven years he
 
 [[characters.gedney.topics.saturday]]
 aliases = ["saturday night", "saturday", "night", "sleeping through it", "the bang", "the shot"]
-text = '''"He came in at six, sir, and had his supper, and at nine a gentleman called, a newspaper gentleman, Mr Maclure, of the Morning Clarion, here's his card, and Mr Hendy had him up. They had words; I heard Mr Hendy shout, 'I'll not be bought, sir!' as plain as I hear you, and the gentleman came down very red and went off at twenty past nine. Then I sat in my back parlour with my mending, and I'm ashamed to say I nodded over it; I never heard the bell nor anything. At twenty to twelve by my clock a bang woke me, like a door slamming in the street, and I thought nothing of it, and went up the back stair to my bed. In the morning at eight I took up his hot water, and the room was all dark, the curtains drawn and the lamp out, and him on the carpet." She wiped her eyes. "His lamp always burnt till one or after, any night of the week. I never thought, sir. I never thought."'''
+text = '''"He came in at six, sir, and had his supper, and at nine a gentleman called, a newspaper gentleman, Mr Maclure, of the Morning Clarion in Fleet Street, here's his card, and Mr Hendy had him up. They had words; I heard Mr Hendy shout, 'I'll not be bought, sir!' as plain as I hear you, and the gentleman came down very red and went off at twenty past nine. Then I sat in my back parlour with my mending, and I'm ashamed to say I nodded over it; I never heard the bell nor anything. At twenty to twelve by my clock a bang woke me, like a door slamming in the street, and I thought nothing of it, and went up the back stair to my bed. In the morning at eight I took up his hot water, and the room was all dark, the curtains drawn and the lamp out, and him on the carpet." She wiped her eyes. "His lamp always burnt till one or after, any night of the week. I never thought, sir. I never thought."'''
 effects = ["clue:gedney", "set:heard_clarion"]
 
 [[characters.gedney.topics.hendy]]
@@ -617,7 +617,7 @@ text = "Hendy's 'confession' is page 1 of a letter to his chief, numbered '1' at
 
 [clues.pad_indent]
 part = "pimlico"
-text = "The ghost of page 2 on the pad: the news went by wires handed in at night at the West Strand office, in Playfair's cipher, to MALLARD, a registered address in the City; Miss Dimmock of the Central Office copied them for Hendy; always the evening's news, never the day's; Hendy had nearly got the keyword 'from the end of the square'; the sender is 'one whom I have counted my friend'; he would bring it all on Monday at ten. The name is a smear."
+text = "The ghost of page 2 on the pad: the news went by wires handed in at night at the West Strand office, in Playfair's cipher, to MALLARD, a registered address in the City; Miss Dimmock of the Central Telegraph Office copied them for Hendy; always the evening's news, never the day's; Hendy had nearly got the keyword 'from the end of the square'; the sender is 'one whom I have counted my friend'; he would bring it all on Monday at ten. The name is a smear."
 
 [clues.blotter_square]
 part = "pimlico"
@@ -649,7 +649,7 @@ text = "PC Blewitt: at 11:45 on Saturday a youngish man in a light grey overcoat
 
 [clues.gedney]
 part = "pimlico"
-text = "Mrs Gedney: Mr Maclure of the Morning Clarion called on Hendy at nine on Saturday; Hendy shouted 'I'll not be bought, sir!'; Maclure left at 9:20. She dozed over her mending, heard no bell, and was woken by a bang at 11:40 by her clock. At eight she found the room dark, curtains drawn, lamp out, though Hendy's lamp always burnt till one."
+text = "Mrs Gedney: Mr Maclure of the Morning Clarion, Fleet Street, called on Hendy at nine on Saturday; Hendy shouted 'I'll not be bought, sir!'; Maclure left at 9:20. She dozed over her mending, heard no bell, and was woken by a bang at 11:40 by her clock. At eight she found the room dark, curtains drawn, lamp out, though Hendy's lamp always burnt till one."
 
 [clues.gedney_hendy]
 part = "pimlico"

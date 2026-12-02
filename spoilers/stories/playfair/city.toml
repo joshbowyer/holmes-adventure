@@ -6,12 +6,11 @@
 name = "Newgate Street"
 aliases = ["newgate street", "street", "st martin's le grand"]
 description = """
-Newgate Street, where it runs into St Martin's le Grand: on the one hand the great grey bulk of the Central Telegraph Office, humming like a hive, with telegraph girls in plain dark stuff going in and out at its side door; on the other the plate-glass front of an A.B.C. tea shop, its door to the south.
+Newgate Street, where it runs into St Martin's le Grand: to the north the great grey bulk of the Central Telegraph Office, humming like a hive, with telegraph girls in plain dark stuff going in and out at its side door; to the south the plate-glass front of an A.B.C. tea shop.
 """
 [rooms.newgate_street.exits]
 south = { to = "abc_shop", aliases = ["a b c", "abc", "the a b c", "tea shop", "shop", "door"] }
-in = { to = "abc_shop", aliases = ["tea shop", "abc"] }
-central = { blocked = "The side door of the Central Telegraph Office was for the staff, and a porter in a peaked cap stood in it to say so. Whoever I wanted from there, I should do better to wait for them where they took their tea.", aliases = ["central telegraph office", "telegraph office", "cto", "side door", "post office"] }
+north = { blocked = "The side door of the Central Telegraph Office was for the staff, and a porter in a peaked cap stood in it to say so. Whoever I wanted from there, I should do better to wait for them where they took their tea.", aliases = ["central telegraph office", "telegraph office", "cto", "side door", "post office"] }
 
 [rooms.abc_shop]
 name = "The A.B.C., Newgate Street"
