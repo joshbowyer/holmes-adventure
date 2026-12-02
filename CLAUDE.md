@@ -857,10 +857,15 @@ Exploration premises:
   (`test_map_places_are_in_the_notebook`; a chase's deliberate reveals go in `[test]
   map_untold`). "Ways on" no longer lists doors that lead nowhere (exits with no `to`).
   Places too alike to tell apart in passing (Kennington, Kensington) should not share a
-  case. HINT says "ready" at about 87% of the walkthrough. A fresh reviewer's pass was applied
+  case. HINT says "ready" at about 87% of the walkthrough. Also fixed in play: a
+  thing mentioned inside another's description (the Clarion's night book) gets its own
+  item with its contents; an aside that invites a guess (the surgeon on "a right-handed
+  man") was cut; a character's suggestion to show something to Holmes that led nowhere
+  was cut, not answered; SQUARE now explains reading a pair with worked examples.
+  **Finished 2026-12-01: "that was good."** A fresh reviewer's pass was applied
   before play. Not yet played.
-- Next step from here (2026-12-01): the user plays The Playfair Telegrams. Then the next
-  case from the nine left above (the eight 1890s/1900s hooks and The Language of
+- Next step from here (2026-12-01): The Playfair Telegrams is played and finished. The
+  user chooses the next case from the nine left above (the eight 1890s/1900s hooks and The Language of
   Flowers), bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.
