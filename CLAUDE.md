@@ -930,10 +930,15 @@ Exploration premises:
   them). A fresh reviewer's pass was applied before play: the decisive papers moved
   behind Monday's and Tuesday's evidence, a further suspect's thread was added (three
   rooms), a second route for one witness's evidence, and the endings tell only what was
-  put. Plan in `spoilers/stories/trial/bible.md`. In play (2026-12-02); clock rebuilt
-  mid-play (above), so a save from before starts its evening with the old figures.
-- Next step from here (2026-12-02): The Trial is built and waiting to be played. Then
-  the user chooses the next case from the seven hooks left above and The Language of
-  Flowers, bigger and more open, per the direction above. Census Night stays the
+  put. Plan in `spoilers/stories/trial/bible.md`. Clock rebuilt mid-play (above).
+  **Finished 2026-12-02: "that was good"** (played on the old timetable). Also fixed
+  in play: at the luncheon adjournment an evening closing-time event put Watson in the
+  street, which read as failure (evening events now skip that day). The best ending,
+  won by saving Ambrey's last recall question for the right one, is to stay a hidden
+  "S-rank" ending with no nudge (user: "a fun easter egg sort of conclusion"); a case
+  may have such an ending, with only the silver ending's last line pointing at it.
+- Next step from here (2026-12-02): the user chooses the next case from the six
+  hooks left above (Coronation, Thousand Miles, Balloon Race, Game Book, Polling Day,
+  Reading Room) and The Language of Flowers, bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.
