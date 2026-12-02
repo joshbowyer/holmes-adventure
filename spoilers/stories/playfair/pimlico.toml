@@ -596,7 +596,7 @@ text = '''"Dr Watson? Twentyman, police surgeon. He's there; look as you please.
 
 [[characters.twentyman.topics.wound]]
 aliases = ["the wound", "wound", "suicide", "contact wound", "temple"]
-text = '''"A contact wound in the right temple: the muzzle pressed to the skin, the scorching and the blackening all about it. As plain a suicide as I've seen, Watson; it's the commonest place in the world for a right-handed man."'''
+text = '''"A contact wound in the right temple: the muzzle pressed to the skin, the scorching and the blackening all about it. As plain a suicide as I've seen, Watson."'''
 effects = ["clue:twentyman"]
 
 [[characters.twentyman.topics.time]]
