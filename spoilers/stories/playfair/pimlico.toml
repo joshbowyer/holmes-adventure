@@ -366,6 +366,12 @@ Hendy had been building a Playfair square.
 effects = ["clue:blotter_square"]
 
 [[actions]]
+id = "take_glass"
+verb = ["take"]
+target = "looking_glass"
+text = "The looking-glass was screwed fast to the chimney-breast over the mantel; it was not coming down for anybody. But there was nothing to stop a man holding a thing up to it."
+
+[[actions]]
 id = "read_blotter_rev"
 verb = ["use", "examine", "hold"]
 target = "looking_glass"

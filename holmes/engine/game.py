@@ -935,6 +935,8 @@ class Game:
     def do_custom(self, cmd: Command) -> None:
         """A verb the story defines (light, pull, climb...): only actions give it meaning."""
         tid = tid2 = None
+        if cmd.obj2 and cmd.obj.endswith(" up"):
+            cmd.obj = cmd.obj[:-3]          # HOLD THE BLOTTER UP TO THE GLASS
         if cmd.obj:
             tid = self.resolve(cmd.obj)
             if tid is None:
