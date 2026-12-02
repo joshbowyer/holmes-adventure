@@ -160,10 +160,23 @@ def show_square(game, text: str) -> bool:
     lines = [f"| The square for {text.strip().upper()}:", "|"]
     lines += ["|        " + "  ".join(sq[r * 5:(r + 1) * 5]) for r in range(5)]
     game.say("\n".join(lines))
-    game.say(f"(The keyword gives {kept}; then the alphabet runs on. To read a pair: if "
-             "both letters stand in one row, take the letter to the LEFT of each; in one "
-             "column, the letter ABOVE each; otherwise each letter's own row at the other "
-             "letter's column.)", "system")
+    # a worked example from this very square: the corners of a box, a row, a column
+    box = sq[0] + sq[6], sq[1] + sq[5]
+    row = sq[1] + sq[3], sq[0] + sq[2]
+    col = sq[5] + sq[15], sq[0] + sq[10]
+    game.say(f"(The keyword gives {kept}; then the alphabet runs on, leaving out what the "
+             "keyword used.\n"
+             "To read a wire, take its letters two at a time and find both letters of the "
+             "pair in the square. They need not be near each other.\n"
+             f"  - Two corners of a box (different row, different column): for each letter, "
+             f"keep to its own row and take the letter in the other one's column. "
+             f"Here, {box[0]} reads {box[1]}.\n"
+             f"  - The same row: take the letter just to the LEFT of each, going round to "
+             f"the far end from the first column. Here, {row[0]} reads {row[1]}.\n"
+             f"  - The same column: take the letter just ABOVE each, going round to the "
+             f"bottom from the top row. Here, {col[0]} reads {col[1]}.\n"
+             "Then drop the X's put between doubled letters and at the end, and find the "
+             "gaps between the words yourself.)", "system")
     return True
 
 
