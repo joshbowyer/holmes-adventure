@@ -885,7 +885,7 @@ Exploration premises:
   **an alibi's hole must be a place the player can see** (the back stair past the porter
   was never named; now it is, in the hall and in the flat).
 - Next step from here (2026-12-02): The Exchange is played and finished. The user
-  chooses the next case from the seven left above (the eight 1890s/1900s hooks and The Language of
+  chooses the next case from the eight left above (the eight 1890s/1900s hooks and The Language of
   Flowers), bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.
