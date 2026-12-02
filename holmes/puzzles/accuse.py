@@ -5,6 +5,10 @@ spec:
   when           optional condition before an accusation is allowed (user, 2026-11-27:
                  don't use it; let the player rush to a wrong answer instead)
   locked_text    shown when `when` does not hold
+  wait = {when, text}   a trial only: the case is put to the jury at the closing, which
+                 comes on a fixed day whatever has been found; before then ACCUSE says
+                 `text` and costs nothing
+  restore_on_wrong  a wrong verdict goes back to the checkpoint (the last evening)
   intro          shown before the questions
   questions = [{id, prompt, options = [{id, label, when?}]}]
                  an option with `when` is offered only once the player has found
@@ -54,6 +58,12 @@ class AccusePuzzle:
         g, spec, st = self.game, self.spec, self.game.state
         if st.solved:
             g.say("The case is closed.")
+            return False
+        wait = spec.get("wait")
+        if wait and not check(st, wait.get("when")):
+            # a trial: the case goes to the jury at the closing and not before; this is
+            # not a gate on evidence (the closing comes whatever the player has found)
+            g.fail(wait["text"])
             return False
         if not check(st, spec.get("when")):
             g.say(spec.get("locked_text",
@@ -131,6 +141,9 @@ class AccusePuzzle:
         g.note(f"[That was not the truth of the matter. Wrong conclusions so far: {st.wrong}. "
                "The case is still open.]")
         g.io.read("Press Enter to return to the investigation. ")
+        if self.spec.get("restore_on_wrong") and st.checkpoint:
+            # a trial's verdict: back to the start of the last day, knowing what was learned
+            st.restore_checkpoint()
         g.describe_room()
 
     def choose(self, prompt: str, opts: list[dict]) -> str | None:

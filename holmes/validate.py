@@ -198,6 +198,27 @@ def validate(data: dict) -> list[str]:
             effects.append((f"case.travel.places.{rid}.effects", p.get("effects")))
             gotos_from_travel.append(rid)
 
+    # a trial's sittings: their questions' conditions and effects count like any others
+    sittings = case.get("sittings") or {}
+    seen_q: set[str] = set()
+    for sid, sit in sittings.items():
+        effects.append((f"case.sittings.{sid}.effects", sit.get("effects")))
+        for i, w in enumerate(sit.get("witnesses", [])):
+            where = f"case.sittings.{sid}.witnesses[{i}]"
+            if w.get("who") not in chars:
+                errs.append(f"{where}: unknown witness {w.get('who')!r}")
+            conds.append((f"{where}.when", w.get("when")))
+            effects.append((f"{where}.effects", w.get("effects")))
+            for q in w.get("questions", []):
+                qid = q.get("id")
+                if not qid or qid in seen_q:
+                    errs.append(f"{where}: question id {qid!r} missing or used twice")
+                seen_q.add(qid)
+                if not q.get("label") or not q.get("text"):
+                    errs.append(f"{where}: question {qid!r} needs a label and a text")
+                conds.append((f"{where}.{qid}.when", q.get("when")))
+                effects.append((f"{where}.{qid}.effects", q.get("effects")))
+
     # Playfair wires: each must read as its text with its keyword
     pf = case.get("playfair")
     if pf:
@@ -493,6 +514,10 @@ def validate(data: dict) -> list[str]:
             if tl.get("wrong_ending") not in endings:
                 errs.append(f"final timeline: wrong_ending {tl.get('wrong_ending')!r} does not exist")
         conds.append(("final.when", final.get("when")))
+        if final.get("wait"):
+            conds.append(("final.wait.when", final["wait"].get("when")))
+            if not case.get("sittings"):
+                errs.append("final.wait is for a trial (a case with sittings) only")
         qopts = {}
         for q in final.get("questions", []):
             ids = [o.get("id") for o in q.get("options", [])]
@@ -532,7 +557,7 @@ def validate(data: dict) -> list[str]:
         errs.append(f"final: unknown type {final.get('type')!r}")
 
     # effects: syntax, references, and what they make possible
-    flags_set: set[str] = set()
+    flags_set: set[str] = {f"asked_{q}" for q in seen_q if q}   # a question put in court
     clues_given = {it["clue"] for it in items.values() if "clue" in it}
     clues_given |= {ch["clue"] for ch in chars.values() if "clue" in ch}
     clues_given |= clue_from_decoding
@@ -573,6 +598,8 @@ def validate(data: dict) -> list[str]:
                     errs.append(f"{where}: unknown room {args[0]!r}")
             elif kind in ("add", "setn"):
                 counter_ref(where, e, args)
+            elif kind == "sitting" and args[0] not in (case.get("sittings") or {}):
+                errs.append(f"{where}: unknown sitting {args[0]!r}")
             elif kind in ("ending", "solve") and args[0] not in endings:
                 errs.append(f"{where}: unknown ending {args[0]!r}")
 

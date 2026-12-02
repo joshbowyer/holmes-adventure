@@ -25,6 +25,8 @@ Effects are strings too:
   ending:ID          play a bad ending met in play (counted as a wrong conclusion); the
                      effects after it set the case back so the player can try again
   solve:ID           end the case here with ending ID (CASE CLOSED)
+  sitting:ID         play a sitting of a trial (case.sittings; holmes/puzzles/court.py)
+  accuse             put the final question now (a trial's closing speech)
   checkpoint         remember the whole world as it is now (where a deadline begins)
   restore            put the world back to the checkpoint, keeping the notebook, wrong
                      conclusions, and hints bought: always follow `ending` with this, so
@@ -41,7 +43,7 @@ COND_ARITY = {"flag": 1, "has": 1, "at": 1, "visited": 1, "met": 1, "clue": 1, "
 EFFECT_ARITY = {
     "set": 1, "unset": 1, "clue": 1, "move": 2, "give": 1, "remove": 1,
     "open": 1, "close": 1, "goto": 1, "look": 0, "add": 2, "setn": 2, "ending": 1,
-    "checkpoint": 0, "restore": 0, "solve": 1,
+    "checkpoint": 0, "restore": 0, "solve": 1, "sitting": 1, "accuse": 0,
 }
 
 

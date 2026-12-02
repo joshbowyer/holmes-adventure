@@ -884,8 +884,36 @@ Exploration premises:
   explain his state as well; now the call boy saw him go down after the pass door);
   **an alibi's hole must be a place the player can see** (the back stair past the porter
   was never named; now it is, in the hall and in the flat).
-- Next step from here (2026-12-02): The Exchange is played and finished. The user
-  chooses the next case from the eight left above (the eight 1890s/1900s hooks and The Language of
-  Flowers), bigger and more open, per the direction above. Census Night stays the
+- **The Trial built** (2026-12-02, chosen by the user): case id `trial`, Sunday 20
+  October 1901, London, sixpences: 29 rooms, 21 people, 62 clues, 11 sixpences. The
+  user's choices: **days and sittings** (three evenings to roam London, each followed by
+  a sitting of the court in which the player picks counsel's questions); **a real but
+  forgiving clock**; about Playfair's size. New engine, `holmes/puzzles/court.py`:
+  `case.sittings` = {sid: {title, intro, witnesses [{who, when, evidence, effects,
+  recall, limit (default 2), questions [{id, label, when, text, effects}], none}],
+  outro, effects}}; the effect `sitting:SID` plays one; a question put sets the flag
+  `asked_<id>` (the validator knows these); a `recall` witness is called only if one of
+  his questions is open; `case.counsel` names defence counsel. At the question prompt
+  NOTEBOOK works, a number out of range is refused, and Enter asks "No more questions?"
+  before giving a witness up. The last sitting ends in a **luncheon adjournment** (a
+  short clock in the hall) where ACCUSE gives counsel the case; when it runs out the
+  effect `accuse` plays the closing anyway. `final.wait` = {when, text} (a trial only;
+  the validator insists) makes an earlier ACCUSE say "not yet" at no cost: the closing
+  comes on a fixed day whatever has been found, so this is not the gate on evidence the
+  accusing rule forbids. `final.restore_on_wrong` sends a wrong verdict back to the
+  checkpoint (taken at the start of the last evening). The clock: counters `left`
+  (minutes to 1 a.m.) and `day`; `every_turn` costs 2 a command, a cab 20 more (travel
+  effects), and plays the next sitting when time runs out; RETIRE ends the evening
+  early; status lines give the hours left. Turn events stop once the case is closed.
+  The closing's right answers are gated on what was **put in court** (asked_ flags,
+  defence witnesses' flags), not only on finds: a fact must be in a witness's mouth to
+  count. **Witnesses change after they testify** (greetings by day or by what was put to
+  them). A fresh reviewer's pass was applied before play: the decisive papers moved
+  behind Monday's and Tuesday's evidence, a further suspect's thread was added (three
+  rooms), a second route for one witness's evidence, and the endings tell only what was
+  put. Plan in `spoilers/stories/trial/bible.md`. Not yet played.
+- Next step from here (2026-12-02): The Trial is built and waiting to be played. Then
+  the user chooses the next case from the seven hooks left above and The Language of
+  Flowers, bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.

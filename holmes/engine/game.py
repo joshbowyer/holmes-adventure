@@ -155,6 +155,8 @@ class Game:
         burning lamp...). Returns True if anything was said."""
         said = False
         for i, ev in enumerate(as_list(self.story.case.get("every_turn"))):
+            if self.finished:
+                break                        # an event closed the case (a verdict)
             if self.run_event(ev, f"turn:{i}") and ev.get("text"):
                 said = True
         return said
@@ -330,6 +332,14 @@ class Game:
                 # back to the checkpoint, knowing what was learned since
                 st.restore_checkpoint()
                 self.describe_room()
+            elif kind == "sitting":
+                from holmes.puzzles.court import run_sitting
+                run_sitting(self, args[0])
+            elif kind == "accuse":
+                from holmes.puzzles import run_final
+                run_final(self)
+                if self.finished:
+                    return
             elif kind == "ending":
                 # a bad ending met in play (too late, the wrong place): shown in full and
                 # counted like a wrong accusation; the effects after it set the case back

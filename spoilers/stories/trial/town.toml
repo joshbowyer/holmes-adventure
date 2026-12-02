@@ -1,0 +1,774 @@
+# ====================================================================================
+# BAKER STREET, THE TEMPLE, THE OLD BAILEY, ST JAMES'S, SCOTLAND YARD
+# ====================================================================================
+
+[rooms.bs_room]
+name = "Our Sitting Room, Baker Street"
+aliases = ["sitting room", "our rooms", "baker street"]
+description = """
+Our sitting room, with the lamps lit and the curtains drawn against a raw October night. Holmes had cleared one end of the deal table for his chemicals: a spirit lamp, a rack of test tubes, and a smell of something acid. At the other end lay Mr Verey's depositions. The mantelpiece was in its usual disorder. The stair went down to the street.
+"""
+details = [ { when = "loc:paper:bs_room", text = "On the chair by the fire lay an illustrated paper that Holmes had thrown down." } ]
+[rooms.bs_room.exits]
+down = { to = "bs_street", aliases = ["stair", "stairs", "street", "out", "door"] }
+out = { to = "bs_street", aliases = ["street"] }
+
+[rooms.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "street"]
+description = """
+Baker Street at night, wet and shining under the lamps, with a hansom or two crawling past for a fare. The door of No. 221B was behind me, and our stair up to the sitting room.
+"""
+[rooms.bs_street.exits]
+up = { to = "bs_room", aliases = ["221b", "door", "stair", "sitting room", "in", "home"] }
+in = { to = "bs_room", aliases = ["221b", "home"] }
+
+[rooms.pump_court]
+name = "Pump Court, the Temple"
+aliases = ["pump court", "temple", "the temple"]
+description = """
+Pump Court, in the Temple: a narrow flagged court of old brick chambers with the names of barristers painted in white at the foot of each stair, very quiet after the roar of Fleet Street, with the old pump in its corner and a single lamp. A light burned on the first floor of No. 4, where Mr Verey's name stood at the head of the names; his stair went up.
+"""
+[rooms.pump_court.exits]
+up = { to = "chambers", aliases = ["stair", "no. 4", "no 4", "chambers", "verey's chambers"] }
+
+[rooms.chambers]
+name = "Mr Verey's Chambers"
+aliases = ["chambers", "verey's chambers"]
+description = """
+A barrister's room at night: a big table heaped with papers tied in red tape, shelves of law reports to the ceiling, a fire, and two lamps. Mr Verey sat at the table in his shirtsleeves with his spectacles on his forehead. In the outer room his clerk sat at a high desk. The stair went down to Pump Court.
+"""
+[rooms.chambers.exits]
+down = { to = "pump_court", aliases = ["stair", "court", "out", "pump court"] }
+out = { to = "pump_court", aliases = ["court"] }
+
+[rooms.bailey_street]
+name = "The Old Bailey"
+aliases = ["old bailey", "street"]
+description = """
+The street called the Old Bailey, narrow and dark, with the classic front of the old Sessions House on one side and on the other the great black windowless wall of Newgate, which they are to pull down next year. The Sessions House door was to the north.
+"""
+details = [
+  { when = "eq:day:0", text = "It was shut and dark: the court does not sit on a Sunday." },
+  { when = "ge:day:1", text = "The court had risen, but the door stood open, and people still came and went in the hall." },
+]
+[rooms.bailey_street.exits]
+north = { to = "bailey_hall", when = "ge:day:1", blocked = "The door of the Sessions House was shut and barred. The court would sit at ten in the morning.", aliases = ["sessions house", "door", "court", "in", "hall"] }
+in = { to = "bailey_hall", when = "ge:day:1", blocked = "The door of the Sessions House was shut and barred. The court would sit at ten in the morning.", aliases = ["sessions house"] }
+
+[rooms.bailey_hall]
+name = "The Hall of the Sessions House"
+aliases = ["hall", "sessions house"]
+description = """
+The draughty stone hall outside the courts, with long benches against the walls where witnesses wait to be called, a smell of wet umbrellas, and a few barristers' clerks going home with bags of papers. A stair at the back went down to the cells and the passage into Newgate, where prisoners on trial are kept between the sittings. The street was to the south.
+"""
+[rooms.bailey_hall.exits]
+south = { to = "bailey_street", aliases = ["street", "out", "door", "old bailey"] }
+out = { to = "bailey_street", aliases = ["street"] }
+down = { to = "cells", aliases = ["stair", "cells", "newgate", "passage"] }
+
+[rooms.cells]
+name = "A Cell in Newgate"
+aliases = ["cell", "cells", "newgate"]
+description = """
+A whitewashed cell at the end of a stone passage, with a plank bed, a stool, a table bolted to the floor, and a gas jet behind a grating. A warder stood at the door with Mr Verey's order in his hand, and let me in, and locked it behind me. The stair went up to the hall.
+"""
+[rooms.cells.exits]
+up = { to = "bailey_hall", aliases = ["stair", "hall", "out", "door"] }
+out = { to = "bailey_hall", aliases = ["hall"] }
+
+[rooms.st_james_street]
+name = "St James's Street"
+aliases = ["st james's street", "st james street", "street"]
+description = """
+St James's Street on a wet night: the great clubs lit up behind their tall windows, a footman or two on the steps, and along the kerb opposite a rank of hansoms with their lamps lit and their horses in nosebags. On the east side stood the Hermitage, a narrow, solemn house of grey stone with a fanlight and a brass plate; its door was to the east.
+"""
+[rooms.st_james_street.exits]
+east = { to = "club_hall", aliases = ["hermitage", "the hermitage", "club", "door", "in"] }
+in = { to = "club_hall", aliases = ["hermitage"] }
+
+[rooms.club_hall]
+name = "The Hall of the Hermitage"
+aliases = ["hall", "hermitage", "club"]
+description = """
+The hall of the Hermitage: black and white marble, a fire, a great staircase, and members' coats on a row of pegs. Just inside the door, in a little glass box of mahogany, the hall porter sat at a desk with a silver salver on it and a big book open before him, in which, by the rules of the club, the coming in and going out of every member is written down with the hour. The street was to the west.
+"""
+[rooms.club_hall.exits]
+west = { to = "st_james_street", aliases = ["street", "out", "door"] }
+out = { to = "st_james_street", aliases = ["street"] }
+up = { blocked = "\"Members only beyond the hall, sir,\" said the porter, and he did not move, but I did not go up.", aliases = ["staircase", "stairs"] }
+
+[rooms.whitehall_place]
+name = "The Embankment, New Scotland Yard"
+aliases = ["embankment", "scotland yard", "new scotland yard", "street"]
+description = """
+The Victoria Embankment by night, the river black beyond the parapet, and above it the red-and-white striped turrets of New Scotland Yard, with a constable at the door and lights in half the windows. The Inspectors' rooms were through the door to the north.
+"""
+[rooms.whitehall_place.exits]
+north = { to = "hopkins_room", aliases = ["door", "yard", "scotland yard", "in", "inspectors' rooms"] }
+in = { to = "hopkins_room", aliases = ["yard"] }
+
+[rooms.hopkins_room]
+name = "Inspector Hopkins's Room"
+aliases = ["hopkins's room", "office"]
+description = """
+A small bare room at the Yard with a window on the river, a desk, two chairs, and a deal table on which lay the exhibits of a trial, ready labelled for the morning: a shirt in brown paper, and a heavy walking stick. Inspector Hopkins was at his desk. The street was to the south.
+"""
+[rooms.hopkins_room.exits]
+south = { to = "whitehall_place", aliases = ["street", "out", "door"] }
+out = { to = "whitehall_place", aliases = ["street"] }
+
+# ---------------------------------------------------------------- items: Baker Street
+
+[items.depositions]
+name = "depositions"
+aliases = ["papers", "bundle", "deposition", "the depositions", "crown's case", "end of the table"]
+location = "bs_room"
+scenery = true
+clue = "depositions"
+description = """
+The depositions taken before the magistrate at the Lambeth police court, which the Crown will follow at the trial. I went through them with a pencil and set down the heads:
+
+| Police Constable Gresley, 291 P, of Camberwell police station, Church Street: on his beat
+|   at the corner of Camberwell Grove; at 10:30 heard the door of No. 9 and saw the prisoner
+|   leave, "plain, under the lamp at the gate," in a light coat, with a stick.
+| Dr Lumley, divisional surgeon: one blow from behind with the prisoner's stick; blood on the
+|   right cuff of the prisoner's shirt.
+| Mrs Sowden, housekeeper at 9 Camberwell Grove: the prisoner came at 9:00 by his uncle's
+|   letter; a quarrel; he went out at 9:40 "with his stick"; at 10:15 the bell, and the master
+|   let somebody in, she believes the prisoner come back; the front door at 10:30; she found
+|   the master at 11:00.
+| Inspector Hopkins, Scotland Yard: the scene; the prisoner's words on the Friday, "I wish I'd
+|   killed him myself, the old brute"; the shirt; the prisoner's knuckles cut.
+| Mrs Ashlin, of Stockwell Park Road, Stockwell, the prisoner's landlady: he came in at 11:30,
+|   with blood on his cuff and his knuckles cut.
+| Mr Godfrey Ambrey, solicitor, the deceased's executor: the will leaves all to the prisoner;
+|   in September the deceased spoke of altering it.
+
+The prisoner reserved his defence, and has said nothing since.
+"""
+
+[items.chem_table]
+name = "deal table"
+aliases = ["table", "chemicals", "spirit lamp", "test tubes", "rack", "rack of test tubes"]
+location = "bs_room"
+scenery = true
+description = "Holmes's end of the deal table: a spirit lamp, a rack of test tubes, a bottle or two, and a clean white saucer with a brown stain on a scrap of linen in it."
+
+[items.paper]
+name = "illustrated paper"
+aliases = ["paper", "newspaper", "illustrated newspaper", "sketch", "penny illustrated paper"]
+location = "bs_room"
+description = "This week's Penny Illustrated Paper, folded open at a page headed THE CAMBERWELL GROVE MURDER, with a sketch, done in the police court, of the prisoner: a tall young man with a long jaw and a great deal of fair curly hair, looking sullenly at nothing."
+take_text = "I took the illustrated paper, and folded it into my pocket."
+
+[items.mantel]
+name = "mantelpiece"
+aliases = ["mantel", "disorder", "pipes", "letters", "jack-knife", "slipper"]
+location = "bs_room"
+scenery = true
+container = true
+surface = true
+description = "The mantelpiece: Holmes's pipes, his unanswered letters transfixed with a jack-knife, the Persian slipper of tobacco, and the usual litter of a man who never tidies."
+details = [ { when = "loc:coin_mantel:mantel", text = "Among the litter lay a sixpence." } ]
+
+[items.coin_mantel]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "mantel"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence. Holmes did not look up."
+
+# ---------------------------------------------------------------- items: the Temple
+
+[items.pump]
+name = "pump"
+aliases = ["old pump", "trough", "stone trough"]
+location = "pump_court"
+scenery = true
+container = true
+surface = true
+description = "The old pump in the corner of the court, long dry, with a stone trough under its spout."
+
+[items.name_boards]
+name = "names"
+aliases = ["boards", "black boards", "name boards", "names of barristers", "stair", "foot of each stair"]
+location = "pump_court"
+scenery = true
+description = "The names of the barristers of each staircase, painted in white on black boards; Mr Verey's at the head of No. 4."
+
+[items.court_lamp_post]
+name = "lamp"
+aliases = ["single lamp", "flagged court", "brick chambers"]
+location = "pump_court"
+scenery = true
+description = "A single lamp on a bracket, lighting the old brick and the worn flags."
+details = [ { when = "loc:coin_pump:pump", text = "In the dry trough lay a sixpence." } ]
+
+[items.coin_pump]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "pump"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence out of the trough."
+
+[items.verey_table]
+name = "big table"
+aliases = ["table", "papers", "red tape", "law reports", "shelves", "briefs"]
+location = "chambers"
+scenery = true
+description = "Briefs tied in red tape, law reports open face down, and on top of them all a fresh sheet headed R. v. COULTHARD, with notes for the morning in Mr Verey's small fierce hand."
+
+[items.clerk_desk]
+name = "high desk"
+aliases = ["desk", "clerk's desk", "outer room", "fee book"]
+location = "chambers"
+scenery = true
+container = true
+surface = true
+description = "The clerk's high desk in the outer room, with his fee book and his inkstand and his tall stool."
+details = [ { when = "loc:coin_clerk:clerk_desk", text = "A sixpence lay by the inkstand." } ]
+
+[items.coin_clerk]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "clerk_desk"
+coin = true
+description = "A sixpence."
+take_text = "\"Keep it, sir,\" said the clerk, \"for the cab.\" I took the sixpence."
+
+[items.subpoena]
+name = "subpoena"
+aliases = ["witness summons", "summons", "writ"]
+location = "nowhere"
+description = "A subpoena duces tecum under the seal of the Central Criminal Court, commanding the hall porter of the Hermitage Club, St James's Street, to attend at the trial of Wilfrid Coulthard on Wednesday the 23rd and to bring with him the hall book of the club for October."
+
+# ---------------------------------------------------------------- items: the Old Bailey
+
+[items.sessions_front]
+name = "sessions house"
+aliases = ["front", "newgate", "wall", "black wall", "great black wall", "classic front"]
+location = "bailey_street"
+scenery = true
+description = "The Sessions House, with its columns and its figure of Justice; and over the way the blind black wall of Newgate, eighty feet of it, without a window, which has looked down on the Old Bailey for a hundred and twenty years and will soon look down on it no more."
+
+[items.benches]
+name = "benches"
+aliases = ["bench", "long benches", "umbrellas", "clerks"]
+location = "bailey_hall"
+scenery = true
+container = true
+surface = true
+description = "Long oak benches, worn smooth by the waiting of a century of witnesses."
+details = [ { when = "loc:coin_hall:benches", text = "A sixpence had rolled into the crack at the back of one of them." } ]
+
+[items.coin_hall]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "benches"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence."
+
+[items.cell_things]
+name = "plank bed"
+aliases = ["bed", "stool", "table", "gas jet", "grating"]
+location = "cells"
+scenery = true
+description = "A plank bed with a grey blanket folded square, a stool, a table bolted to the floor with a Bible and a tin mug on it, and a gas jet behind its grating."
+
+# ---------------------------------------------------------------- items: St James's
+
+[items.rank]
+name = "rank"
+aliases = ["cab rank", "hansoms", "cabs", "kerb", "horses", "nosebags"]
+location = "st_james_street"
+scenery = true
+description = "The rank opposite the clubs: a line of hansoms, the drivers up on their boxes in their capes or standing in a knot at the cabmen's shelter, waiting for members going home."
+
+[items.hermitage_front]
+name = "hermitage"
+aliases = ["the hermitage", "clubs", "great clubs", "fanlight", "brass plate", "grey stone", "footman"]
+location = "st_james_street"
+scenery = true
+description = "A narrow grey house of four storeys, discreet to the point of rudeness: THE HERMITAGE on a small brass plate, and nothing else."
+
+[items.porter_book]
+name = "big book"
+aliases = ["book", "hall book", "porter's book", "the hall book", "members' book"]
+location = "club_hall"
+scenery = true
+description = "The hall book of the Hermitage, ruled in columns: the member's name, and the hour he came in and the hour he went out, every day."
+details = [
+  { when = "!flag:book_shown", text = "The porter kept his hand flat upon the page and his eye upon me." },
+  { when = "flag:book_shown", text = """The porter had turned it back to Thursday the 10th for me:
+
+| Mr G. Ambrey         in 6:50     out 9:40
+| Mr G. Ambrey         in 11:20    out 12:15
+| (no other entry for Mr Ambrey that day)""" },
+]
+
+[items.glass_box]
+name = "glass box"
+aliases = ["box", "porter's box", "desk", "mahogany box"]
+location = "club_hall"
+scenery = true
+description = "The porter's little glass box of mahogany, with his desk, his book, and a silver salver for members' letters."
+
+[items.club_pegs]
+name = "pegs"
+aliases = ["row of pegs", "coats", "members' coats"]
+location = "club_hall"
+scenery = true
+description = "Members' coats and hats on their pegs: a great deal of black, and one or two fawn coverts."
+
+[items.club_marble]
+name = "marble"
+aliases = ["black and white marble", "fire", "staircase", "great staircase"]
+location = "club_hall"
+scenery = true
+description = "A floor of black and white marble, a good fire, and a great staircase going up to rooms where strangers do not go."
+
+[items.salver]
+name = "salver"
+aliases = ["silver salver"]
+location = "club_hall"
+scenery = true
+container = true
+surface = true
+description = "A silver salver for members' letters, on the porter's desk."
+details = [ { when = "loc:coin_club:salver", text = "On the salver lay a sixpence, a member's change." } ]
+
+[items.coin_club]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "salver"
+coin = true
+description = "A sixpence."
+take_text = "\"A member's, sir,\" said the porter coldly. \"He never claims it.\" I took the sixpence."
+
+# ---------------------------------------------------------------- items: Scotland Yard
+
+[items.stick]
+name = "walking stick"
+aliases = ["stick", "malacca", "cane", "malacca cane", "exhibit", "exhibits", "silver band", "band"]
+location = "hopkins_room"
+scenery = true
+clue = "stick_band"
+description = "The prisoner's stick: a heavy malacca cane with a knob of silver, ticketed EXHIBIT 4. The silver was cleaned now. On the band below the knob, in plain engraved capitals, were the letters W. C."
+
+[items.shirt]
+name = "shirt"
+aliases = ["brown paper", "cuff", "parcel"]
+location = "hopkins_room"
+scenery = true
+description = "A white shirt in brown paper, ticketed EXHIBIT 5, with a long rusty stain across the right cuff, as if something had bled freely upon it."
+
+# ---------------------------------------------------------------- Holmes
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes"]
+location = "bs_room"
+description = "Holmes, in his mouse-coloured dressing-gown, bent over his test tubes with a pipe between his teeth."
+presence = "Holmes was at his end of the table, over his test tubes."
+unknown_topic = '''"I can tell you nothing of that, Watson," said Holmes.'''
+unknown_show = '''Holmes glanced at it. "Keep it, Watson, and put it where the jury can see it."'''
+confidant = true
+
+[[characters.holmes.greeting]]
+when = "eq:day:0"
+text = '''"I am testing blood, Watson," said Holmes without looking up, "between one Foreign Office messenger and the next, which is to say I am proving to my own satisfaction what Dr Lumley will tell the jury, that a stain is a stain. Ask me about the case, if you like, or about the blood. Then go out. I may not leave this room tonight, and you may go anywhere."'''
+
+[[characters.holmes.greeting]]
+when = "ge:day:1"
+text = '''"Well, Watson? The court has had its day, and you have your evening." He laid down his pipette. "Ask me about the case, or the blood, or the court, if you want my notion of how the jury took it."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "the crown's case", "wilfrid", "the prisoner"]
+text = '''"The Crown has five legs to stand on, Watson, and every one of them is a little shaky, which a jury will not notice unless somebody kicks it. A constable who saw him plain under a lamp. A stick. Blood on a cuff. Some words he said. And his silence. Kick each one; but kick it in court, before the witness who stands on it, or it is no use. And ask yourself the question the police never asked, because they had their man: who else had a reason to be at that house at a quarter past ten?"'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.blood]]
+aliases = ["the blood", "blood", "your test", "the test", "test", "stain"]
+text = '''"My old test of '81 will tell you that a stain is blood, Watson, and the new German serum, if it is all they say, may one day tell you that it is a man's and not a pig's. Nothing on earth will tell you whose. So the Crown's blood is a man's blood, perhaps, on a young man's cuff, on a night when he came home with his knuckles cut. A man's knuckles bleed when they hit something hard; and the something, as a rule, bleeds too."'''
+effects = ["clue:holmes_blood"]
+
+[[characters.holmes.topics.court]]
+aliases = ["the court", "court", "today", "the jury", "jury"]
+when = "eq:day:1"
+text = '''"The jury liked the housekeeper and believed the constable," said Holmes. "Juries always believe constables; it is the helmet. Tomorrow it is the Inspector and the solicitor. Mr Ambrey will tell them about the will, very handsomely. Listen to him, Watson. A man who is asked about a will and talks about a will is a witness. A man who talks about anything else has something on his mind."'''
+effects = ["clue:holmes_court"]
+
+[[characters.holmes.topics.court]]
+aliases = ["the court", "court", "today", "the jury", "jury"]
+when = "eq:day:2"
+text = '''"The Crown has closed," said Holmes. "Tomorrow is ours, Watson, and there is no Thursday after it. Everything you have found that is not in a witness's mouth by luncheon tomorrow is as if you had never found it. Mr Verey will call any witness you have found, for I give him your notes every night and Hoddle serves them; and he will recall any of the Crown's you have a question for. See that the questions are there to be put."'''
+
+# ---------------------------------------------------------------- Mr Verey and his clerk
+
+[characters.verey]
+name = "Mr Verey"
+aliases = ["verey", "mr verey", "counsel", "barrister", "k.c."]
+location = "chambers"
+description = "Mr Verey, K.C.: a lean, untidy, hawk-faced man of fifty with a famous voice and ink on his cuffs."
+presence = "Mr Verey sat at his table among his papers."
+unknown_topic = '''"I can't help you there, Doctor," said Mr Verey.'''
+unknown_show = '''Mr Verey looked at it over his spectacles. "Interesting, Doctor. Is it evidence? Only a witness can make it so."'''
+confidant = true
+
+[[characters.verey.greeting]]
+text = '''"Doctor Watson. Come in, come in, and sit down if you can find a chair. Ask me about the trial, or the Crown's witnesses, or about our own, if you've found us any. Anyone you find who can swear to something, I will call; any paper you want the court to see, I can summon."'''
+
+[[characters.verey.topics.trial]]
+aliases = ["the trial", "trial", "the court", "procedure", "questions"]
+text = '''"Three days, Doctor. The Crown calls its witnesses on Monday and Tuesday and I cross-examine them; on Wednesday morning I call ours, and recall any of theirs that I need; after luncheon the speeches, and the verdict. I shan't put more than two questions to any witness of theirs: a jury hates a fishing defence, and so does Dallow. So give me the two that matter. I'll put whatever you and Holmes have found by the time the witness is in the box, and not a minute after."'''
+effects = ["clue:verey_trial"]
+
+[[characters.verey.topics.crown]]
+aliases = ["the crown's witnesses", "crown's witnesses", "the crown", "crown", "pargiter", "their witnesses"]
+text = '''"Pargiter will call the constable first, then the surgeon and the housekeeper; on Tuesday the Inspector, and Ambrey, the solicitor, for the will, and last the landlady. It's all in the depositions. Find me the soft place in each of them."'''
+
+[[characters.verey.topics.ours]]
+aliases = ["our own", "our witnesses", "our own witnesses", "witnesses", "the defence", "defence"]
+text = '''"Ours? We have none, Doctor, unless you find them. The boy won't help me. Find me anybody who can swear to something that helps him; Holmes gives me your notes every night, and Hoddle will have them served and in court on Wednesday. You need do nothing more than find them."'''
+
+[[characters.verey.topics.ambrey]]
+aliases = ["ambrey", "mr ambrey", "the solicitor", "the hermitage", "hermitage", "the club", "club", "the porter", "porter", "the hall book", "hall book", "subpoena", "summons", "the settlement", "settlement"]
+when = ["clue:ambrey_club", "clue:press_copy|clue:bank_letter"]
+text = '''Mr Verey heard me out with his chin on his fists, and when I had done he said nothing at all for a full minute. Then he took a printed form from a drawer and began to fill it in.
+
+"I have known Godfrey Ambrey twenty years," said he, "and dined with him a hundred times. Very well. He swore he was at the Hermitage all that evening. A subpoena for the hall porter of the Hermitage and his book. A club porter will show his book to nobody on earth but a judge, Doctor, but he will show it to this, because it is a judge. Take it to him tonight, and look at Thursday the 10th." He blotted it and handed it to me.'''
+effects = ["give:subpoena", "clue:subpoena"]
+
+[[characters.verey.topics.ambrey]]
+aliases = ["ambrey", "mr ambrey", "the solicitor", "the hermitage", "hermitage", "the club", "club", "the porter", "porter", "the hall book", "hall book", "subpoena", "summons"]
+text = '''"Ambrey? He speaks to the will for the Crown. A sound man; I've known him twenty years." He looked at me sharply. "If you mean anything more by the question, Doctor, I'll not drag a gentleman into the Old Bailey on a notion."'''
+
+[characters.verey.shows.letter_book]
+when = "clue:ambrey_club"
+text = """Mr Verey read the press copy, and then he read it again, and took off his spectacles.
+
+"I have known Godfrey Ambrey twenty years," said he, "and dined with him a hundred times. Very well." He took a printed form from a drawer and began to fill it in. "He says he was at the Hermitage all that evening. A subpoena for the hall porter of the Hermitage and his book. A club porter will show his book to nobody on earth but a judge, Doctor; but he will show it to this, because it is a judge. Take it to him tonight." He blotted it and handed it to me."""
+effects = ["give:subpoena", "clue:subpoena"]
+
+[characters.verey.shows.bank_letter]
+when = "clue:ambrey_club"
+text = """Mr Verey read the bank's letter, and then he read it again, and took off his spectacles.
+
+"His private cheques," said he. "I have known Godfrey Ambrey twenty years. Very well." He took a printed form from a drawer and began to fill it in. "He says he was at the Hermitage all that evening. A subpoena for the hall porter of the Hermitage and his book. A club porter will show his book to nobody on earth but a judge, Doctor; but he will show it to this, because it is a judge. Take it to him tonight." He blotted it and handed it to me."""
+effects = ["give:subpoena", "clue:subpoena"]
+
+[[characters.verey.topics.lily]]
+aliases = ["lily", "lily tregear", "miss tregear", "the girl", "barmaid"]
+when = "met:lily"
+text = '''"The girl? If she'll come, I'll call her, and gladly. But she must come of her own will, Doctor. An unwilling witness to an alibi is worse than none; Pargiter would eat her."'''
+
+[characters.hoddle]
+name = "Hoddle"
+aliases = ["hoddle", "clerk", "mr hoddle", "verey's clerk"]
+location = "chambers"
+description = "Hoddle, Mr Verey's clerk: small, bald, and omniscient, as barristers' clerks are."
+presence = "Hoddle, the clerk, sat at his high desk in the outer room."
+unknown_topic = '''"Couldn't say, sir," said Hoddle.'''
+unknown_show = '''"Very good, sir," said Hoddle, without interest.'''
+
+[[characters.hoddle.greeting]]
+text = '''"Evening, sir. Mr Verey's in. If you've witnesses for Wednesday, sir, you've only to tell them to come to the Old Bailey by ten and ask for me. I've been clerk to the defence in thirty murders. Ask me about the court, if you like."'''
+
+[[characters.hoddle.topics.court]]
+aliases = ["the court", "court", "the old bailey", "old bailey", "murders", "the judge", "judge", "dallow"]
+text = '''"Dallow's a hanging judge, sir, but a fair one; he likes a point well taken and can't abide a speech. The Old Court's a draughty barn. Prisoners on trial lie in Newgate over the night, sir, through the passage under the court; Mr Verey's order gets you in to the young gentleman any evening the court sits."'''
+effects = ["clue:hoddle"]
+
+# ---------------------------------------------------------------- Wilfrid Coulthard
+
+[characters.wilfrid]
+name = "Wilfrid Coulthard"
+aliases = ["wilfrid", "wilfrid coulthard", "coulthard", "the prisoner", "prisoner", "young coulthard", "mr coulthard"]
+location = "nowhere"
+description = "Wilfrid Coulthard: tall, fair, curly-headed, with a long stubborn jaw, a bandage across the knuckles of his right hand, and the grey look of a man who does not sleep."
+presence = "Wilfrid Coulthard sat on the plank bed with his elbows on his knees."
+unknown_topic = '''"I don't know," said Wilfrid Coulthard dully.'''
+unknown_show = '''He glanced at it and away. "What of it?"'''
+
+[[characters.wilfrid.greeting]]
+when = "!clue:wilfrid_note"
+text = '''"You're Holmes's friend. Verey said you'd come." He did not get up. "I didn't kill him, Doctor. I quarrelled with him, God knows, and I said a beastly thing when they told me, and I'm sorry for it. But I didn't touch him. Ask me what you like about my uncle, or his letter, or my stick. But I won't tell you where I was, so you may save your breath on that."'''
+
+[[characters.wilfrid.greeting]]
+when = "clue:lily_will"
+text = '''"She's going to speak, isn't she," said he, before I could say a word. "I can see it in your face. God bless her. I've been a fool, Doctor, a stiff-necked fool."'''
+
+[[characters.wilfrid.greeting]]
+when = "clue:wilfrid_note"
+text = '''"Have you given it her?" said he, before I could speak. "Is she all right?"'''
+
+[[characters.wilfrid.topics.uncle]]
+aliases = ["my uncle", "uncle", "your uncle", "augustin coulthard", "the old man", "the quarrel", "quarrel"]
+text = '''"He was a hard old man, and he'd been good to me in his way. He brought me up. He'd never forgive me for Lily. That's all the quarrel was: my allowance, and Lily. He said not one penny more while I kept company with a servant he'd turned off, and I said I'd marry her if I starved, and walked out and banged the door. I never saw him again."'''
+effects = ["clue:wilfrid_uncle"]
+
+[[characters.wilfrid.topics.letter]]
+aliases = ["his letter", "letter", "the letter", "the settlement", "settlement", "aunt's settlement", "your aunt's settlement"]
+text = '''"He wrote to me that morning to come at nine. Something about Aunt Sophia's settlement, which comes to me one day, and he'd had a letter from the bank. But he never got to it. He started on Lily before I'd my coat off, and we never got back to the settlement at all. I don't know what he wanted to say about it. I've wondered since."'''
+effects = ["clue:wilfrid_letter"]
+
+[[characters.wilfrid.topics.stick]]
+aliases = ["my stick", "stick", "your stick", "walking stick", "the stick", "malacca"]
+text = '''"I put it in the hall stand when I came in, as I always do, and I forgot it when I went out. I was in a rage. I didn't miss it till the next day. I swear I never touched it after nine o'clock. Anybody in that house could have taken it out of the stand."'''
+effects = ["clue:wilfrid_stick"]
+
+[[characters.wilfrid.topics.where]]
+aliases = ["where you were", "where he was", "lily", "lily tregear", "miss tregear", "the girl", "walworth", "the crown and cushion", "crown and cushion", "east street", "thursday", "that night", "murphy", "spud murphy", "the fight"]
+when = ["clue:murphy|clue:kember", "!clue:wilfrid_note"]
+text = '''He looked at me a long while. Then he put his face in his hands.
+
+"So you know," said he. "You've been to East Street. Then you know I took the tram down the Walworth Road and was at the Crown and Cushion from five to ten till a quarter past eleven, with Lily at the bar, and that I knocked a man down in the street for what he said to her. That's where the blood came from. I wouldn't have her name dragged through the Old Bailey and the newspapers, Doctor, a girl who works behind a bar. They'd say she was my... they'd say anything. I'd sooner hang." He was silent. "She'd come. I know she would. I made her promise not to. She'll keep it, too, unless I let her off."
+
+He tore a leaf from his pocket-book and wrote on it with a stub of pencil, and folded it, and gave it to me. "Give her that. Tell her I'm sorry."'''
+effects = ["give:note", "clue:wilfrid_note"]
+
+[[characters.wilfrid.topics.where]]
+aliases = ["where you were", "where he was", "lily", "lily tregear", "miss tregear", "the girl", "walworth", "the crown and cushion", "crown and cushion", "east street", "thursday", "that night", "murphy", "spud murphy", "the fight"]
+when = "!clue:wilfrid_note"
+text = '''His jaw set. "I've told you. I'll not say where I was, and I'll not have anyone else's name brought into it. Ask me about my uncle, Doctor, or the letter, or the stick; anything you like but that."'''
+
+[[characters.wilfrid.topics.where]]
+aliases = ["where you were", "where he was", "lily", "lily tregear", "miss tregear", "the girl", "walworth", "the crown and cushion", "crown and cushion", "east street", "thursday", "that night", "murphy", "spud murphy", "the fight"]
+text = '''"Give her the note," said he. "That's all. Tell her I'm sorry."'''
+
+[items.note]
+name = "note"
+aliases = ["leaf", "pocket-book leaf", "wilfrid's note", "folded note", "paper"]
+location = "nowhere"
+description = "A leaf from a pocket-book, folded small, addressed in pencil: Miss L. Tregear. Wilfrid's note to her."
+
+# ---------------------------------------------------------------- Mr Ambrey
+
+[characters.ambrey]
+name = "Mr Ambrey"
+aliases = ["ambrey", "mr ambrey", "godfrey ambrey", "solicitor", "the solicitor", "executor", "trustee", "silvery man", "handsome man", "silver-haired man", "man"]
+location = "nowhere"
+description = "Mr Godfrey Ambrey: sixty, silver-haired, handsome, beautifully dressed, with a pleasant voice and the steady, sympathetic eye of the family solicitor."
+presence = "A handsome silver-haired man in a beautiful coat sat on one of the benches, reading The Times."
+unknown_topic = '''"I'm afraid I can't help you there," said Mr Ambrey pleasantly.'''
+unknown_show = '''Mr Ambrey glanced at it politely. "I'm afraid it means nothing to me."'''
+
+[[characters.ambrey.greeting]]
+text = '''He rose and shook hands. "Dr Watson? Ambrey. I was poor Coulthard's solicitor, and I am his executor, and the boy's trustee under his aunt's settlement; so you see I am on every side at once, and very unhappy on all of them. I am to give evidence tomorrow about the will, and would far rather not. Ask me anything you please about the will, or the settlement, or the family."'''
+
+[[characters.ambrey.topics.will]]
+aliases = ["the will", "will", "the family", "family", "the estate", "estate"]
+text = '''"The boy takes everything: the house, and the residue, some twenty thousand, after five hundred pounds to the housekeeper, Mrs Sowden, who has earned it. In September his uncle told me across my table that he meant to cut him off for this girl, and asked me to draw a new will. He never sent for it. I am obliged to say so tomorrow, and I hate it."'''
+effects = ["clue:ambrey_will"]
+
+[[characters.ambrey.topics.settlement]]
+aliases = ["the settlement", "settlement", "the trust", "trust", "trustee", "his aunt's settlement", "the dividends", "dividends"]
+text = '''"Mrs Coulthard's marriage settlement: eight thousand pounds in Great Western debenture stock, to her husband for his life and then to the boy. I am the only trustee left. The dividends come to me, and I pay them over into the old man's bank every half-year, the last in July. It is all in perfect order; a dull little trust." He smiled. "The dullest in my office."'''
+effects = ["clue:ambrey_settlement"]
+
+[[characters.ambrey.topics.night]]
+aliases = ["that night", "the night", "thursday", "the tenth", "the 10th", "where you were", "your evening"]
+text = '''"Thursday? I dined out, as I do most evenings, and heard of it the next morning; Hopkins sent round to my rooms. I could not believe it. Poor old Coulthard."'''
+
+[[characters.ambrey.topics.desk]]
+aliases = ["the desk", "desk", "his desk", "the keys", "keys", "his papers", "papers"]
+text = '''"His bureau? Hopkins sealed it that night and has the keys, and at my wish it will stay sealed until probate; there is nothing in it but his letters, and I can see no reason to have them pawed over for the newspapers."'''
+effects = ["clue:ambrey_desk"]
+
+# ---------------------------------------------------------------- the Hermitage and the rank
+
+[characters.ledsham]
+name = "Ledsham"
+aliases = ["porter", "hall porter", "ledsham", "the porter", "mr ledsham"]
+location = "club_hall"
+description = "Ledsham, the hall porter of the Hermitage: a stout, grave, clean-shaven man in a claret-coloured coat with brass buttons, who has kept that door for thirty years and regards every stranger as a probable burglar."
+presence = "The hall porter sat in his glass box, with his hand on his book."
+unknown_topic = '''"I couldn't say, sir," said the porter.'''
+unknown_show = '''The porter looked at it, and at me. "No, sir."'''
+
+[[characters.ledsham.greeting]]
+text = '''"Good evening, sir. Ledsham, hall porter. This is a private club. If you have business with a member, I will send up your card; I can tell you whether a member is in. Nothing else, sir. The book is the club's."'''
+
+[[characters.ledsham.topics.members]]
+aliases = ["members", "a member", "mr ambrey", "ambrey", "the book", "book", "thursday", "the tenth", "the club", "club"]
+text = '''"I don't discuss the members, sir, nor their comings and goings. Not with anyone. That's what a club is for."'''
+
+[[characters.ledsham.shows.subpoena]]
+text = '''The porter read it through twice, slowly, with his lips moving at "duces tecum", and then he looked at me for a long moment.
+
+"That's the Old Bailey's seal," said he heavily. "Very well, sir. I'm bound to bring it, and I'll not have it said I hid it." He turned the great book back to Thursday the 10th and turned it round for me, and laid his finger on two lines. "Out at twenty to ten," said he, "and I whistled him a cab off the rank opposite myself. Merriman's, it was; Merriman always has the head of the rank of an evening."'''
+effects = ["set:book_shown", "clue:porter_book"]
+
+[characters.merriman]
+name = "Merriman"
+aliases = ["merriman", "cabman", "cab-driver", "driver", "albert merriman", "vast man"]
+location = "st_james_street"
+description = "Albert Merriman, licence No. 8114: a vast cabman in a caped coat, with a face like a beefsteak and a voice like a ship's foghorn, standing by the cabmen's shelter."
+presence = "A vast cabman in a caped coat stood at the head of the rank, stamping his feet."
+unknown_topic = '''"Couldn't say, guv'nor," said Merriman.'''
+unknown_show = '''Merriman looked at it. "Not in my line, sir."'''
+
+[[characters.merriman.greeting]]
+text = '''"Cab, sir? Merriman, 8114. I've stood on this rank twelve year, sir. Ask me about the rank if you like; a cabman's a talker."'''
+
+[[characters.merriman.topics.rank]]
+aliases = ["the rank", "rank", "gentlemen", "the gentlemen", "clubs", "the clubs"]
+text = '''"Best rank in London, sir, for a long fare late: gentlemen going home to Kensington when the whist breaks up. The porters whistle us off the rank, and the head cab goes. I've had the head of it of an evening these five year."'''
+effects = ["clue:merriman_rank"]
+
+[[characters.merriman.topics.ambrey]]
+aliases = ["mr ambrey", "ambrey", "camberwell", "camberwell grove", "thursday", "the tenth", "that night", "a fare", "fare"]
+when = "clue:porter_book"
+text = '''"Out at twenty to ten, by Ledsham's book, was he?" said Merriman, and blew out his cheeks. "Well, then, it's no secret, is it? I'll tell you, sir, for it's lain on my mind since I read the papers. Thursday the 10th, ten minutes to ten, Mr Ambrey come out of the Hermitage in his fawn covert coat and took me, and said, 'Camberwell Grove, the bottom end, and look sharp.' Thick fog over the water. I set him down at the corner of Camberwell Grove at a quarter past ten by the church clock. He give me a half-sovereign and told me not to wait. I never thought nothing of it till I seen the name of the Grove in the paper, and then I thought a lot, and said nothing, for who'd believe a cabman against a gentleman? I'll say it in the box, sir, if I'm asked."'''
+effects = ["clue:merriman"]
+
+[[characters.merriman.topics.ambrey]]
+aliases = ["mr ambrey", "ambrey", "camberwell", "camberwell grove", "thursday", "the tenth", "that night", "a fare", "fare"]
+text = '''Merriman's face shut like a door. "I don't talk about the gentlemen's comings and goings, sir; not to strangers, not to nobody. Ask me about the rank, or the weather, or my old horse, and I'll talk all night."'''
+
+# ---------------------------------------------------------------- Inspector Hopkins
+
+[characters.hopkins]
+name = "Inspector Hopkins"
+aliases = ["hopkins", "inspector hopkins", "stanley hopkins", "inspector", "the inspector"]
+location = "hopkins_room"
+description = "Inspector Stanley Hopkins: young still, lean and alert, with the look of a man who has learned a good deal from Holmes and is not sure he likes being reminded of it."
+presence = "Inspector Hopkins sat at his desk."
+unknown_topic = '''"I can't help you there, Doctor," said Hopkins.'''
+unknown_show = '''Hopkins looked at it. "That's nothing to me, Doctor."'''
+confidant = true
+
+[[characters.hopkins.greeting]]
+text = '''"Doctor Watson! I heard Mr Holmes was for the defence." He smiled, but not very happily. "Well, I'm sure of my man, and I'll say so in the box. But I've nothing to hide; ask me what you like about the case, or the exhibits there, or the house."'''
+
+[[characters.hopkins.topics.case]]
+aliases = ["the case", "case", "the night", "that night", "the house", "house"]
+text = '''"I was at Camberwell station on another matter, and at the house a little before midnight. The old gentleman dead at his bureau, the flap down and a blank sheet on it, struck from behind, the stick on the floor by him, the study door open, nothing taken. His housekeeper had heard the young man come back at a quarter past ten, and the constable saw him go at half past; he'd blood on his cuff next morning and his knuckles cut, and he'd quarrelled with the old man that very night. What would you have, Doctor?"'''
+effects = ["clue:hopkins_case"]
+
+[[characters.hopkins.topics.exhibits]]
+aliases = ["the exhibits", "exhibits", "the stick", "stick", "the shirt", "shirt"]
+text = '''"The stick's his, right enough: his initials on the band, and the housekeeper knew it. The shirt's his. He won't say how he cut his hand. Look at them if you like; they go to court with me every morning. The old man's bureau I locked and sealed that night myself, with the key off his watch-chain, and I have the keys still."'''
+
+[[characters.hopkins.topics.desk]]
+aliases = ["the desk", "desk", "his desk", "the seal", "seal", "his papers", "papers", "the bureau", "bureau"]
+when = ["clue:uncle_letter", "clue:ambrey_settlement"]
+text = '''I gave him what I had: the old man's letter to his nephew about the settlement and "a letter from the bank which I do not like", and Mr Ambrey's word that the settlement was in perfect order. Hopkins read the letter twice, and drummed on his desk.
+
+"The bank," said he. "Hum. It's motive for the Crown as much as for you, Doctor; but I'll not have it said I sat on a man's papers." He wrote a few lines on a form. "There. I'll wire the constable who keeps the house to break my seal for you, in his presence and Mrs Sowden's. Take nothing away but what you'll swear to."'''
+effects = ["set:desk_open", "clue:hopkins_desk"]
+
+[[characters.hopkins.topics.desk]]
+aliases = ["the desk", "desk", "his desk", "the seal", "seal", "his papers", "papers", "the bureau", "bureau"]
+when = "flag:desk_open"
+text = '''"The seal's off, Doctor, on my word. See you play fair with what's in it."'''
+
+[[characters.hopkins.topics.desk]]
+aliases = ["the desk", "desk", "his desk", "the seal", "seal", "his papers", "papers", "the bureau", "bureau"]
+text = '''"Sealed, Doctor, and I'll not break a seal of mine on a may-be, not for Mr Holmes or anyone. Bring me something better than a may-be, and I'll listen."'''
+
+[[characters.hopkins.shows.uncle_letter]]
+when = ["clue:ambrey_settlement", "!flag:desk_open"]
+text = '''Hopkins read the letter twice, and drummed on his desk.
+
+"The bank," said he. "Hum. It's motive for the Crown as much as for you, Doctor; but I'll not have it said I sat on a man's papers." He wrote a few lines on a form. "There. I'll wire the constable who keeps the house to break my seal on the desk for you, in his presence and Mrs Sowden's. Take nothing away but what you'll swear to."'''
+effects = ["set:desk_open", "clue:hopkins_desk"]
+
+[[characters.hopkins.shows.uncle_letter]]
+text = '''Hopkins read it. "The bank? Hum. It may be something or nothing, Doctor. It's motive for the Crown as much as for you, the boy's settlement; and I'll not break a seal on a may-be."'''
+
+[[characters.hopkins.shows.letter_book]]
+text = '''Hopkins read the press copy twice, and then sat very still. "Ambrey," said he at last. "Ambrey." He looked up. "I can't drop a charge on a copy-book, Doctor, and I can't arrest the Crown's own witness on one; put it in the box, through Mr Verey, and I'll bring the book into court myself and swear where it was found. That I'll do."'''
+
+[[characters.hopkins.shows.bank_letter]]
+text = '''Hopkins read the bank's letter twice, and swore under his breath. "His private cheques," said he. "I can't drop a charge on a bank's letter, Doctor, nor arrest the Crown's own witness on one; put it in the box, through Mr Verey, and I'll bring it into court myself and swear where it was found."'''
+
+# ---------------------------------------------------------------- clues
+
+[clues.depositions]
+part = "papers"
+text = "The Crown's witnesses (depositions): PC Gresley, 291 P, of Camberwell police station, Church Street (saw the prisoner leave No. 9 at 10:30 'plain, under the lamp at the gate', light coat, stick); Dr Lumley (one blow from behind with the prisoner's stick; blood on his right cuff); Mrs Sowden, housekeeper, 9 Camberwell Grove (prisoner came 9:00, quarrel, left 9:40 'with his stick'; 10:15 the bell, the master let someone in, she believes the prisoner come back; front door 10:30; found the master 11:00); Inspector Hopkins, Scotland Yard (the words 'I wish I'd killed him myself, the old brute'; the shirt; cut knuckles); Mrs Ashlin, Stockwell Park Road, Stockwell, landlady (prisoner in at 11:30, blood on cuff); Mr Ambrey, solicitor, executor (all to the prisoner; the deceased spoke in September of altering the will)."
+
+[clues.holmes_case]
+part = "papers"
+text = "Holmes: the Crown stands on five legs: the constable's identification under the lamp, the stick, the blood, the prisoner's words, and his silence about where he was. Break each before the witness who stands on it, in court. And who else had reason to be at the house at 10:15?"
+
+[clues.holmes_blood]
+part = "papers"
+text = "Holmes: a test can show a stain is blood; nothing can show whose. Knuckles bleed when they hit something hard, and the something, as a rule, bleeds too."
+
+[clues.holmes_court]
+part = "court"
+text = "Holmes, Monday: a witness asked about a will who talks of something else has something on his mind."
+
+[clues.verey_trial]
+part = "papers"
+text = "Mr Verey: two questions at most to each Crown witness; he puts what we have found by the time the witness is in the box. On Wednesday he calls our witnesses and may recall theirs; then the speeches and the verdict."
+
+[clues.hoddle]
+part = "town"
+text = "Hoddle: prisoners on trial lie in Newgate overnight, through the passage under the court; Mr Verey's order admits me to the prisoner any evening the court sits (down from the hall of the Sessions House)."
+
+[clues.subpoena]
+part = "town"
+text = "Mr Verey gave me a subpoena for the hall porter of the Hermitage and his hall book."
+
+[clues.porter_book]
+part = "town"
+text = "The Hermitage hall book, Thursday 10th: Mr G. Ambrey in 6:50, out 9:40; in again 11:20, out 12:15. He was out of his club from 9:40 to 11:20. Ledsham whistled him a cab off the rank opposite at 9:40: Merriman's."
+
+[clues.merriman_rank]
+part = "town"
+text = "Merriman, cabman, has the head of the St James's Street rank of an evening; the club porters whistle the head cab off the rank."
+
+[clues.merriman]
+part = "town"
+text = "Merriman: Thursday 10th, 9:50, Mr Ambrey came out of the Hermitage in a fawn covert coat and took his cab to the bottom of Camberwell Grove; set down at the corner at 10:15; a half-sovereign, and 'don't wait'. He will say it in the box."
+
+[clues.stick_band]
+part = "town"
+text = "The stick (Exhibit 4): a heavy malacca with a silver knob; the band engraved W. C. Anyone who saw it in the hall stand could read whose it was."
+
+[clues.hopkins_case]
+part = "town"
+text = "Hopkins: the deceased dead at his bureau, flap down, a blank sheet and a dry pen on it; struck from behind, the stick by him, nothing taken. Hopkins locked and sealed the bureau and kept the keys."
+
+[clues.hopkins_desk]
+part = "camberwell"
+text = "Hopkins has wired the constable at No. 9 to break his seal on the deceased's desk in the study."
+
+[clues.wilfrid_uncle]
+part = "town"
+text = "Wilfrid: the quarrel was only about his allowance and Lily; his uncle would not forgive her. He walked out and banged the door, and never saw him again."
+
+[clues.wilfrid_letter]
+part = "town"
+text = "Wilfrid: his uncle's letter asked him to come about Aunt Sophia's settlement, and mentioned a letter from the bank; but they never got to the settlement at all."
+
+[clues.wilfrid_stick]
+part = "town"
+text = "Wilfrid: he put the stick in the hall stand at nine and forgot it when he left; anybody in the house could have taken it from the stand."
+
+[clues.wilfrid_note]
+part = "town"
+text = "Wilfrid admits he was at the Crown and Cushion, East Street, from 9:55 till after 11:00, with Lily, and knocked Murphy down for an insult. He made Lily promise to keep silent; he gave me a note releasing her."
+
+[clues.ambrey_will]
+part = "town"
+text = "Ambrey: the prisoner takes the house and the residue (about £20,000), after £500 to Mrs Sowden, the housekeeper; in September the deceased told him, with no note made, that he meant to cut him off."
+
+[clues.ambrey_settlement]
+part = "town"
+text = "Ambrey: the settlement is £8,000 of Great Western debenture stock, life interest to the deceased, then to Wilfrid; Ambrey the only trustee; the dividends come to him and he pays them into the old man's bank every half-year, 'the last in July'. 'All in perfect order.'"
+
+[clues.ambrey_club]
+part = "town"
+text = "Ambrey told the jury he dined at his club, the Hermitage, St James's Street, on the evening of the 10th, and spent the evening there at whist."
+
+[clues.ambrey_desk]
+part = "town"
+text = "Ambrey, as executor, wants the deceased's bureau kept sealed until probate; Hopkins has the keys."

@@ -1,0 +1,435 @@
+# ====================================================================================
+# STOCKWELL (MRS ASHLIN'S) AND WALWORTH (EAST STREET, THE CROWN AND CUSHION)
+# ====================================================================================
+
+[rooms.stockwell]
+name = "Stockwell Park Road"
+aliases = ["stockwell park road", "stockwell", "street"]
+description = """
+Stockwell Park Road: tall, shabby, respectable houses with their area railings and their cards in the windows, APARTMENTS, and gaslight behind red blinds. No. 31, Mrs Ashlin's, was to the north, up three steps.
+"""
+[rooms.stockwell.exits]
+north = { to = "ashlin_hall", aliases = ["no. 31", "no 31", "mrs ashlin's", "door", "steps", "in", "house"] }
+in = { to = "ashlin_hall", aliases = ["no. 31", "house"] }
+
+[rooms.ashlin_hall]
+name = "Mrs Ashlin's Hall"
+aliases = ["hall"]
+description = """
+A narrow lodging-house hall smelling of cabbage and furniture polish, with a hat stand, a table with the lodgers' letters on it, and a steep stair going up to the first floor. The street door was to the south.
+"""
+[rooms.ashlin_hall.exits]
+south = { to = "stockwell", aliases = ["street", "door", "out"] }
+out = { to = "stockwell", aliases = ["street"] }
+up = { to = "landing", aliases = ["stair", "stairs", "first floor", "upstairs"] }
+
+[rooms.landing]
+name = "The First-Floor Landing"
+aliases = ["landing"]
+description = """
+A dim landing with two doors facing one another: the front room, which was Wilfrid Coulthard's, to the east, and the back room to the west, whose door stood open on a neat little room full of ledgers and a young man at a table. The stair went down to the hall.
+"""
+[rooms.landing.exits]
+down = { to = "ashlin_hall", aliases = ["stair", "stairs", "hall"] }
+east = { to = "wilfrid_room", aliases = ["front room", "wilfrid's room", "his room", "east door"] }
+west = { blocked = "That was Mr Orpwood's own room, and he was in its doorway; I could talk to him from where I stood.", aliases = ["back room", "orpwood's room", "west door"] }
+
+[rooms.wilfrid_room]
+name = "Wilfrid Coulthard's Room"
+aliases = ["wilfrid's room", "front room"]
+description = """
+A young man's untidy room: an iron bed, a writing-table by the window heaped with papers, a washstand, a shelf of books, a photograph in a frame on the mantel, and on the back of the door a light fawn overcoat hanging on a peg. The landing was to the west.
+"""
+[rooms.wilfrid_room.exits]
+west = { to = "landing", aliases = ["landing", "door", "out"] }
+out = { to = "landing", aliases = ["landing"] }
+
+[rooms.east_street]
+name = "East Street, Walworth"
+aliases = ["east street", "east lane", "walworth", "street"]
+description = """
+East Street, Walworth, which everybody calls East Lane: a narrow market street lined from end to end with costers' barrows. Over the roofs to the south rose the tower of St Peter's with its lit clock. On the corner to the east stood a public house with a gilded sign, the Crown and Cushion.
+"""
+details = [
+  { when = "eq:day:0", text = "The great Sunday morning market was long over. The barrows stood chained and empty under the street lamps, the gutters full of cabbage leaves, and people went to and fro between their doors and the public house." },
+  { when = "ge:day:1", text = "The evening market was in full cry, the barrows heaped with cabbages, oranges, whelks, and old boots under their flaring naphtha lamps, and a crowd shoving between them." },
+]
+[rooms.east_street.exits]
+east = { to = "cushion", aliases = ["crown and cushion", "the crown and cushion", "public house", "pub", "door", "in"] }
+in = { to = "cushion", aliases = ["crown and cushion"] }
+
+[rooms.cushion]
+name = "The Crown and Cushion"
+aliases = ["crown and cushion", "bar", "public house", "pub"]
+description = """
+The saloon bar of the Crown and Cushion: engraved glass, brass rails, a long mahogany bar with beer engines, a stuffed pike in a case, and a crowd of costers and their wives. A stout landlord drew beer, and a slim dark girl in grey served at the far end of the bar. East Street was to the west.
+"""
+[rooms.cushion.exits]
+west = { to = "east_street", aliases = ["street", "east street", "door", "out"] }
+out = { to = "east_street", aliases = ["street"] }
+
+# ---------------------------------------------------------------- items: Stockwell
+
+[items.ashlin_houses]
+name = "houses"
+aliases = ["tall houses", "railings", "area railings", "cards", "apartments", "blinds", "red blinds", "steps"]
+location = "stockwell"
+scenery = true
+description = "Lodging houses for clerks and shopmen, decent and dingy, each with its card in the window."
+
+[items.letters_table]
+name = "table"
+aliases = ["hall table", "lodgers' letters", "letters"]
+location = "ashlin_hall"
+scenery = true
+description = "A little hall table with the lodgers' letters set out on it by name."
+
+[items.ashlin_hatstand]
+name = "hat stand"
+aliases = ["hatstand", "umbrella"]
+location = "ashlin_hall"
+scenery = true
+description = "A bentwood hat stand with an umbrella or two and a lodger's bowler."
+
+[items.fawn_coat]
+name = "fawn overcoat"
+aliases = ["fawn coat", "light coat", "overcoat", "coat", "peg", "back of the door", "light fawn overcoat"]
+location = "wilfrid_room"
+scenery = true
+description = "A light fawn overcoat, a little shabby, on a peg on the back of the door. There was no mark on it anywhere, nor any sign it had been out in the wet."
+
+[items.writing_table]
+name = "writing-table"
+aliases = ["writing table", "papers", "table", "window"]
+location = "wilfrid_room"
+scenery = true
+container = true
+surface = true
+description = "A writing-table heaped with a young man's papers: bills, a half-finished article on cycling for some weekly paper, letters from tailors."
+details = [ { when = "loc:uncle_letter:writing_table", text = "On top of the heap lay a letter in a small, crabbed old man's hand." } ]
+
+[items.uncle_letter]
+name = "uncle's letter"
+aliases = ["letter", "old man's letter", "crabbed letter", "letter from his uncle", "his uncle's letter"]
+location = "writing_table"
+clue = "uncle_letter"
+description = """
+The dead man's letter to his nephew, of the morning of the murder:
+
+| 9 Camberwell Grove, Thursday.
+| Wilfrid, Come here tonight at nine. I wish to speak to you about your aunt's settlement,
+| which concerns you more nearly than you know, and about your allowance. I have had a
+| letter from the bank which I do not like.     A. C.
+"""
+take_text = "I took the letter, with Mrs Ashlin's leave."
+
+[items.photograph]
+name = "photograph"
+aliases = ["frame", "photo", "mantel", "dark girl"]
+location = "wilfrid_room"
+scenery = true
+description = "A cabinet photograph in a cheap frame, of a slim, dark, serious girl in a plain dress, signed across the corner, With love, Lily."
+
+[items.washstand]
+name = "washstand"
+aliases = ["basin", "jug"]
+location = "wilfrid_room"
+scenery = true
+container = true
+surface = true
+description = "A washstand with a cracked basin and jug."
+
+[items.iron_bed]
+name = "iron bed"
+aliases = ["bed"]
+location = "wilfrid_room"
+scenery = true
+description = "A narrow iron bed, neatly made by Mrs Ashlin and not slept in since the police came."
+
+[items.wilfrid_books]
+name = "shelf of books"
+aliases = ["shelf", "books"]
+location = "wilfrid_room"
+scenery = true
+description = "Books on engineering and bicycles, and a few novels."
+details = [ { when = "loc:coin_room:washstand", text = "On the marble of the washstand lay a sixpence." } ]
+
+[items.coin_room]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "washstand"
+coin = true
+description = "A sixpence."
+take_text = "\"Take it, sir,\" said Mrs Ashlin from the door, \"he'd want it to go to them as are helping him.\" I took the sixpence."
+
+# ---------------------------------------------------------------- items: Walworth
+
+[items.naphtha]
+name = "naphtha lamps"
+aliases = ["lamps", "flares", "naphtha", "street lamps"]
+location = "east_street"
+scenery = true
+description = "On a weekday evening, every barrow has its naphtha flare, roaring and stinking and lighting the street like a fair."
+
+[items.barrows]
+name = "barrows"
+aliases = ["barrow", "costers' barrows", "cabbages", "oranges", "whelks", "old boots", "crowd", "gutters", "cabbage leaves"]
+location = "east_street"
+scenery = true
+container = true
+surface = true
+description = "The costers' barrows, which by day and evening are piled with cabbages and oranges and whelks and second-hand boots."
+details = [ { when = "loc:coin_lane:barrows", text = "A sixpence lay in the gutter under the nearest barrow, among the cabbage leaves." } ]
+
+[items.coin_lane]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "barrows"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence out of the cabbage leaves before anyone else saw it."
+
+[items.st_peters]
+name = "st peter's"
+aliases = ["tower", "clock", "st peter's clock", "church", "lit clock"]
+location = "east_street"
+scenery = true
+description = "The tower of St Peter's, Walworth, beyond the roofs, with a lighted clock face. It strikes the quarters; in East Street you can hear it over the barrows."
+
+[items.pike]
+name = "stuffed pike"
+aliases = ["pike", "case", "glass case"]
+location = "cushion"
+scenery = true
+description = "A stuffed pike in a glass case over the bar, with a look of great wickedness and a label: CAUGHT AT SURREY DOCKS, 1871."
+
+[items.engraved_glass]
+name = "engraved glass"
+aliases = ["glass", "windows"]
+location = "cushion"
+scenery = true
+description = "Engraved glass in the windows and the partitions: vines, and the name of the house."
+
+[items.bar]
+name = "bar"
+aliases = ["long bar", "mahogany bar", "beer engines", "brass rails"]
+location = "cushion"
+scenery = true
+container = true
+surface = true
+description = "A long mahogany bar with brass rails and a row of beer engines with china handles."
+details = [ { when = "loc:coin_bar:bar", text = "A sixpence lay in a wet ring on the bar." } ]
+
+[items.coin_bar]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "bar"
+coin = true
+description = "A sixpence."
+take_text = "\"Not mine,\" said the landlord. I took the sixpence."
+
+# ---------------------------------------------------------------- Mrs Ashlin and Mr Orpwood
+
+[characters.ashlin]
+name = "Mrs Ashlin"
+aliases = ["ashlin", "mrs ashlin", "landlady", "the landlady"]
+location = "ashlin_hall"
+description = "Mrs Ashlin: a little round anxious widow in a cap, with floury hands, who plainly thought the world of her lodger."
+presence = "Mrs Ashlin hovered at the foot of the stair."
+unknown_topic = '''"I couldn't say, sir," said Mrs Ashlin.'''
+unknown_show = '''Mrs Ashlin looked at it and shook her head.'''
+
+[[characters.ashlin.greeting]]
+text = '''"You're for Mr Wilfrid, sir? Oh, thank God. Anything, sir, anything at all. I've to stand up in that court against him on Wednesday and it's breaking my heart. Ask me about that night, or about him; and his room's at the top of the stair, just as he left it, though the police have had his shirt."'''
+
+[[characters.ashlin.topics.night]]
+aliases = ["that night", "the night", "thursday", "the tenth", "the 10th"]
+text = '''"He went out at half past eight, sir, cheerful enough, saying his uncle had sent for him. He come in at half past eleven, and I went up with his candle, and his hand was all cut across the knuckles and bleeding, and blood on his shirt-cuff. I said, 'Lord, Mr Wilfrid, you've been fighting,' and he said, 'Yes, Mrs Ashlin, and I'd do it again,' and laughed, and then he went quiet. He walked up and down till two. He'd his brown ulster on; the nights were raw."'''
+effects = ["clue:ashlin_night"]
+
+[[characters.ashlin.topics.coat]]
+aliases = ["his coat", "coat", "ulster", "brown ulster", "his ulster", "fawn coat", "light coat", "the coat", "overcoat"]
+text = '''"His brown ulster, sir, the one with the cape. His fawn coat, the light one, was hanging on the back of his door all that evening. I know, because I went in at nine to make up his fire, and it was there, and I brushed it, for it wanted it." She twisted her apron. "I told the Inspector, sir, and he wrote it down, and I don't think he believed me. They think I'd say anything for him."'''
+effects = ["clue:ashlin_coat"]
+
+[[characters.ashlin.topics.him]]
+aliases = ["him", "mr wilfrid", "wilfrid", "your lodger", "lodger"]
+text = '''"Three years he's lodged with me, sir, and never a cross word. He writes for the papers, about bicycles, and he don't earn much. Hot-tempered, I'll own, but it's all over in a minute. There's a young woman he's sweet on; he keeps her likeness on his mantel. He's never told me where she lives. He's a gentleman."'''
+effects = ["clue:ashlin_him"]
+
+[characters.orpwood]
+name = "Mr Orpwood"
+aliases = ["orpwood", "mr orpwood", "young man", "clerk", "lodger"]
+location = "landing"
+description = "Mr Orpwood: a thin, exact, sandy young man with steel spectacles and sleeve-protectors, a clerk in the Railway Clearing House, who looked at me as though I were an account that would not balance."
+presence = "Mr Orpwood stood in the doorway of the back room, pen in hand."
+unknown_topic = '''"I have no idea," said Mr Orpwood.'''
+unknown_show = '''Mr Orpwood looked at it. "No."'''
+
+[[characters.orpwood.greeting]]
+text = '''"Orpwood. Railway Clearing House. You'll be from Coulthard's people. I hardly know the man, I'm afraid; we share this landing and an evening paper, and he never gives the paper back. Nobody has asked me anything, and I'm sure I've nothing to tell."'''
+
+[[characters.orpwood.topics.paper]]
+aliases = ["the paper", "paper", "evening paper", "the evening paper", "that night", "thursday", "the tenth", "the 10th"]
+text = '''"The paper? Thursday, you mean. Yes, I remember Thursday, because of the paper. I'd bought the Star, and he'd borrowed it, as usual, and at half past ten by my clock I went across to get it back. His door was open and the gas was low; he was out. I couldn't find the paper. I remember his light coat hanging on the back of the door, because I looked behind it for the paper. Then at half past eleven I met him on the stair coming up, in his brown ulster, with his hand wrapped in a handkerchief, and I asked for my paper, and he said he hadn't got it, and went in and shut his door." He sniffed. "I never did get it back."
+
+He looked at me suddenly over his spectacles. "Is that of any consequence?"'''
+effects = ["clue:orpwood"]
+
+# ---------------------------------------------------------------- Walworth
+
+[characters.murphy]
+name = "Spud Murphy"
+aliases = ["murphy", "spud murphy", "spud", "patrick murphy", "coster", "costermonger"]
+location = "east_street"
+description = "Patrick 'Spud' Murphy, costermonger: a wiry little red-haired man in a pearl-buttoned waistcoat, with a cheerful eye and a nose that had lately been broken, still swollen purple and green across the bridge."
+presence = "On the nearest barrow sat a little red-haired coster with a swollen purple nose, whistling."
+unknown_topic = '''"Ah, go on, guv'nor," said Murphy.'''
+unknown_show = '''Murphy squinted at it. "Wot's that, then?"'''
+
+[[characters.murphy.greeting]]
+text = '''"Evening, guv'nor. Best greens in East Lane, penny a 'ead, weekdays. Spud Murphy, that's me." He saw me looking at his nose and grinned. "Like it? Ask me about it, if you like; I tell it lovely."'''
+
+[[characters.murphy.topics.nose]]
+aliases = ["your nose", "nose", "it", "his nose", "the fight", "fight"]
+text = '''"Thursday was a week, guv'nor, outside the Crown and Cushion, just after the quarter past ten struck on St Peter's. I passed a remark to the young lady be'ind the bar, the dark one, Lily, as I shouldn't 'ave, being in liquor; and a young toff that was drinking there, tall, with a lot of curly 'air, says, 'Step outside,' very polite. So I stepped. 'E 'ad me down in one, the 'ole street watching. Bled like a pump, I did, all over 'is cuff. Then 'e give me a 'and up and a shilling for a drink, and went back in to 'er. Fair fight." He touched his nose tenderly. "Never 'ad 'is name. Never seen 'im before nor since."'''
+effects = ["clue:murphy_nose"]
+
+[[characters.murphy.shows.paper]]
+text = '''Murphy took the illustrated paper and held it under the lamp, and his jaw dropped.
+
+"Gawd's truth," said he. "That's 'im. That's my toff, curls an' all. Wot's 'e done?" He read the headline, slowly, with his finger, and whistled. "Murder? 'Im? Thursday was a week? Guv'nor, that's the toff wot done my nose! 'E was knocking me down in East Lane at twenty past ten, outside the Crown and Cushion, for a remark I passed to the barmaid, and my blood all over 'is cuff. I'll swear to that in front of the 'ole bench o' bishops."
+
+I told him he would be wanted at the Old Bailey on Wednesday morning, and to ask for Mr Verey's clerk. "I'll be there," said Spud Murphy, and spat on his hand, and shook mine.'''
+effects = ["clue:murphy_nose", "clue:murphy"]
+
+[characters.kember]
+name = "Kember"
+aliases = ["kember", "landlord", "the landlord", "stout landlord", "mr kember"]
+location = "cushion"
+description = "Kember, the landlord of the Crown and Cushion: stout, bald, shrewd, with his sleeves rolled up and a weather eye on his licence."
+presence = "The landlord drew beer behind the bar."
+unknown_topic = '''"Couldn't say, mister," said Kember.'''
+unknown_show = '''Kember glanced at it. "Nothing to do with my 'ouse."'''
+
+[[characters.kember.greeting]]
+text = '''"Evening, mister. What's yours? Kember; it's my 'ouse, and a respectable one. Ask me about the 'ouse if you like; I've 'ad it twelve year without a mark on my licence."'''
+
+[[characters.kember.topics.house]]
+aliases = ["the house", "house", "the 'ouse", "'ouse", "your licence", "licence", "the crown and cushion", "crown and cushion"]
+text = '''"Respectable, mister. No fighting, no betting, no women of a certain sort. I've a good girl behind the bar now, though she come without a character; a lady's maid, or something, in a big 'ouse." He polished a glass with great attention. "That's all there is to say about my 'ouse."'''
+effects = ["clue:kember_house"]
+
+[[characters.kember.topics.fight]]
+aliases = ["the fight", "fight", "thursday", "the tenth", "murphy", "spud murphy", "spud", "the young gentleman", "young gentleman", "toff", "the toff"]
+when = "clue:murphy_nose|clue:murphy"
+text = '''Kember sighed, and put down his glass. "Spud told you, did 'e? All right, mister. There was no fight in my 'ouse, mind; it was in the street. Young gent come in about five to ten, drank one glass of bitter all night, talking to Lily at the end of the bar; Spud passed a remark, and they went out, and the young gent come back with 'is 'and bleeding and Lily tied it up. 'E stopped till a quarter past eleven, the two of 'em talking, and then 'e went for 'is tram. I said nothing to nobody because a fight outside a 'ouse goes against a licence. But I'll not see a man 'ang for my licence. I'll say it to the judge if I'm wanted." He looked down the bar at the girl. "Ask 'er. She'll not tell you, though."'''
+effects = ["clue:kember"]
+
+[[characters.kember.topics.fight]]
+aliases = ["the fight", "fight", "thursday", "the tenth", "murphy", "spud murphy", "spud", "the young gentleman", "young gentleman", "toff", "the toff"]
+text = '''"There's no fighting in my 'ouse, mister," said Kember, and turned away to his beer engines.'''
+
+[[characters.kember.shows.paper]]
+text = '''Kember looked at the sketch a long while, and then at me, and put down his glass.
+
+"So that's who 'e was," said he heavily. "I never knew 'is name. All right, mister. That young gent was in my 'ouse from about five to ten till a quarter past eleven on the Thursday, the night o' that murder, talking to Lily at the end of the bar; went out once with Spud Murphy, as 'ad passed a remark, and come back with 'is 'and bleeding. I said nothing because a fight outside a 'ouse goes against a licence. But I'll not see a man 'ang for my licence. I'll say it to the judge if I'm wanted."'''
+effects = ["clue:kember"]
+
+[characters.lily]
+name = "Lily Tregear"
+aliases = ["lily", "lily tregear", "miss tregear", "tregear", "girl", "dark girl", "barmaid", "slim dark girl"]
+location = "cushion"
+description = "Lily Tregear: slim, dark, grave, very pale, in a plain grey dress with white cuffs, the girl in the photograph on Wilfrid Coulthard's mantel."
+presence = "A slim dark girl in grey served at the far end of the bar."
+unknown_topic = '''"I've nothing to say about that," said the girl.'''
+unknown_show = '''She looked at it, and away. "I've nothing to say."'''
+
+[[characters.lily.greeting]]
+when = ["has:note", "!clue:lily_will"]
+text = '''I gave her Wilfrid's note without a word. She unfolded it and read it, and read it again, and her face changed; she put her hand flat on the bar to steady herself.
+
+"'Lily, tell them. I was a fool. W.'" She looked up. "He made me promise," she said, very low. "He said he'd not have my name in the newspapers, a barmaid's name, in a murder; he said they'd make me out all sorts of things, and him too, and he'd sooner take his chance. I've kept my promise every night since, and I've not slept for it." She folded the note and put it into her bodice. "Tell Mr Verey I'll come. Tell him he came in here at five minutes to ten, without his stick, in his brown ulster, and never left this bar till a quarter past eleven but the one minute he was outside with Spud Murphy; I tied up his hand myself with my handkerchief. Tell him I'll swear it to the judge, and to God."'''
+effects = ["clue:lily_will", "remove:note"]
+
+[[characters.lily.greeting]]
+when = "clue:lily_will"
+text = '''"I'll be there on Wednesday," said Lily Tregear. "Tell him."'''
+
+[[characters.lily.greeting]]
+text = '''She came along the bar to me, wiping her hands. "What'll you have?" Then she looked at me properly, and her face went still. "You're not from round here. If you're from the police, or the papers, I've nothing to say. Ask me about my place here, or my old place, if you want; that's no secret. Not about Thursday. I've nothing to say about Thursday."'''
+
+[[characters.lily.topics.place]]
+aliases = ["my place here", "your place", "place", "my old place", "old place", "your old place", "service", "no. 9", "the coulthards", "mr coulthard", "dismissed", "character"]
+text = '''"I was parlourmaid at No. 9 Camberwell Grove two years, for old Mr Coulthard. He turned me off in June, without a character, because his nephew was walking out with me. So I came here, where they don't ask for one." She lifted her chin. "I'm not ashamed of it. I'd do it all again."'''
+effects = ["clue:lily_service"]
+
+[[characters.lily.topics.thursday]]
+aliases = ["thursday", "that night", "the tenth", "the 10th", "wilfrid", "mr wilfrid", "wilfrid coulthard", "where he was", "the fight", "murphy"]
+when = "has:note"
+text = '''I gave her Wilfrid's note. She read it twice, and put her hand flat on the bar to steady herself.
+
+"He made me promise," she said, very low. "He'd not have a barmaid's name in a murder. I've kept it every night since, and not slept for it. Tell Mr Verey I'll come. He came in here at five minutes to ten, without his stick, in his brown ulster, and never left this bar till a quarter past eleven but the one minute he was outside with Spud Murphy; I tied up his hand myself. I'll swear it to the judge, and to God."'''
+effects = ["clue:lily_will", "remove:note"]
+
+[[characters.lily.topics.thursday]]
+aliases = ["thursday", "that night", "the tenth", "the 10th", "wilfrid", "mr wilfrid", "wilfrid coulthard", "where he was", "the fight", "murphy"]
+when = "clue:lily_will"
+text = '''"I've told you," said she. "Five to ten till a quarter past eleven. I'll say it on Wednesday."'''
+
+[[characters.lily.topics.thursday]]
+aliases = ["thursday", "that night", "the tenth", "the 10th", "wilfrid", "mr wilfrid", "wilfrid coulthard", "where he was", "the fight", "murphy"]
+text = '''Her face shut. "I gave my word to somebody, and I'll keep it if it kills me. I'll talk about my place here, or my old place; not that."'''
+
+[[characters.lily.shows.note]]
+when = "!clue:lily_will"
+text = '''She unfolded the note and read it, and read it again, and put her hand flat on the bar to steady herself.
+
+"He made me promise," she said, very low. "He'd not have a barmaid's name in a murder. I've kept it every night since, and not slept for it. Tell Mr Verey I'll come. He came in here at five minutes to ten, without his stick, in his brown ulster, and never left this bar till a quarter past eleven but the one minute he was outside with Spud Murphy; I tied up his hand myself. I'll swear it to the judge, and to God."'''
+effects = ["clue:lily_will", "remove:note"]
+
+# ---------------------------------------------------------------- clues
+
+[clues.ashlin_night]
+part = "south"
+text = "Mrs Ashlin: the prisoner went out at 8:30, came in at 11:30 in his brown ulster, his knuckles cut and bleeding, blood on his cuff; 'Yes, I've been fighting, and I'd do it again.'"
+
+[clues.ashlin_coat]
+part = "south"
+text = "Mrs Ashlin: the prisoner wore his brown ulster that night; his light fawn coat hung on the back of his door all evening (she brushed it at 9:00). The Inspector did not believe her."
+
+[clues.ashlin_him]
+part = "south"
+text = "Mrs Ashlin: the prisoner writes on bicycles for the papers; hot-tempered but soon over; keeps a young woman's photograph on his mantel."
+
+[clues.orpwood]
+part = "south"
+text = "Mr Orpwood, lodger across the landing (no friend of the prisoner): at 10:30 on the 10th he went into the prisoner's empty room for his paper and saw the light fawn coat on the back of the door; at 11:30 he met the prisoner on the stair in his brown ulster, his hand wrapped up."
+
+[clues.uncle_letter]
+part = "south"
+text = "The deceased to the prisoner, Thursday morning: come at nine 'about your aunt's settlement, which concerns you more nearly than you know, and about your allowance. I have had a letter from the bank which I do not like.'"
+
+[clues.murphy_nose]
+part = "south"
+text = "Spud Murphy, coster, East Street: just after 10:15 by St Peter's on Thursday the 10th, a tall curly-haired young gentleman drinking at the Crown and Cushion knocked him down outside for a remark to Lily, the barmaid; his nose bled all over the young man's cuff. He never had his name."
+
+[clues.murphy]
+part = "south"
+text = "Murphy knows the prisoner from the sketch in the illustrated paper: it was he who knocked him down at about 10:20 outside the Crown and Cushion, East Street, and Murphy's blood on his cuff. He will swear to it in court."
+
+[clues.kember_house]
+part = "south"
+text = "Kember, landlord of the Crown and Cushion: proud of a licence without a mark; his barmaid came without a character."
+
+[clues.kember]
+part = "south"
+text = "Kember: the young gentleman (the prisoner) came in about 9:55, talked to Lily all evening, went out to fight Murphy and came back with his hand bleeding, and left for his tram at 11:15. Kember kept quiet for his licence, but will say it in court."
+
+[clues.lily_service]
+part = "south"
+text = "Lily Tregear: parlourmaid at No. 9 two years; dismissed without a character in June because the nephew was walking out with her."
+
+[clues.lily_will]
+part = "south"
+text = "Lily Tregear will come to court on Wednesday: the prisoner came into the Crown and Cushion at 9:55, without his stick, in his brown ulster, and stayed till 11:15, but for the minute outside with Murphy."

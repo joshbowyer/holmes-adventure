@@ -1,0 +1,259 @@
+# ================================================================ the closing (the accusation)
+# Played at Wednesday's luncheon adjournment: by ACCUSE, or by the effect `accuse` when
+# the court sits again. Before then ACCUSE only says it is not yet time (final.wait).
+# The right answers are offered only for what was put before the jury in court (flags
+# asked_ID and court_*). A wrong verdict goes back to Tuesday afternoon.
+
+[final]
+type = "accuse"
+restore_on_wrong = true
+good = "acquitted"
+default_wrong = "convicted"
+wait = { when = "flag:closing", text = "Not yet. Mr Verey would want my case for his closing speech on Wednesday, at the luncheon adjournment, when the last witness had stepped down; until then the evidence was not all in, and I had better be about getting it in." }
+intro = """
+Mr Verey's speech for the defence would be built on what I gave him, and on nothing else; and what I gave him must already be in the evidence, for counsel may not tell a jury what no witness has said. I set it out for him, point by point.
+"""
+
+[[final.good_when]]
+when = "flag:asked_amb_stick"
+ending = "broken"
+
+[[final.questions]]
+id = "seen"
+prompt = "Whom did PC Gresley see leave No. 9 at 10:30?"
+options = [
+  { id = "prisoner", label = "The prisoner, as he swore, plain under the lamp at the gate" },
+  { id = "other", label = "A man in a light coat, from behind, by a lamp that was out", when = ["flag:asked_g_lamp|flag:asked_g2_lamp|flag:court_lamp_tolley", "flag:court_coat|flag:asked_ash_coat|flag:asked_ash2_coat"] },
+  { id = "nobody", label = "Nobody at all: he heard the door and imagined the rest", when = "met:gresley|clue:gresley_saw" },
+  { id = "returning", label = "The prisoner, come back in the dark to fetch his stick", when = "clue:stand|clue:wilfrid_stick" },
+]
+
+[[final.questions]]
+id = "stick"
+prompt = "How did the prisoner's stick come into the study?"
+options = [
+  { id = "carried", label = "The prisoner carried it in at nine and kept it by him" },
+  { id = "stand", label = "Whoever came in at 10:15 took it out of the hall stand", when = "flag:asked_s_stand|flag:asked_s2_stand" },
+  { id = "sowden", label = "Mrs Sowden carried it in when she found him at 11:00", when = "met:sowden" },
+  { id = "master", label = "The deceased took it in himself, to show his visitor", when = "clue:stick_band|clue:sowden_night" },
+]
+
+[[final.questions]]
+id = "blood"
+prompt = "Whose blood was on the prisoner's cuff?"
+options = [
+  { id = "uncle", label = "His uncle's, from the blow struck in the study at 10:20" },
+  { id = "murphy", label = "A coster's, from a fight in the street in Walworth at 10:20", when = "flag:court_murphy" },
+  { id = "own", label = "His own, from his cut knuckles, after a fall in the street", when = "clue:ashlin_night" },
+  { id = "nobody", label = "Nobody's: the stain is paint, or rust, not blood at all", when = "clue:holmes_blood|flag:asked_l_blood" },
+]
+
+[[final.questions]]
+id = "words"
+prompt = "What did the prisoner say when he was told of the death?"
+options = [
+  { id = "half", label = "'I wish I'd killed him myself, the old brute,' and no more" },
+  { id = "whole", label = "That, and then 'No, God forgive me, I don't mean that'", when = "flag:asked_g_words|flag:asked_g2_words|flag:asked_h_words" },
+  { id = "denied", label = "Only 'I never touched him,' before he would say nothing", when = "met:hopkins|clue:notebook" },
+  { id = "nothing", label = "Not a word: the words were the Inspector's own invention", when = "met:gresley|clue:notebook" },
+]
+
+[[final.questions]]
+id = "where"
+prompt = "Where was the prisoner from ten until eleven?"
+options = [
+  { id = "streets", label = "Walking the streets alone in a rage, as the Crown says" },
+  { id = "cushion", label = "At the Crown and Cushion in Walworth, with Miss Tregear", when = "flag:court_lily|flag:court_kember" },
+  { id = "home", label = "In his own room at Stockwell, under his landlady's eye", when = "met:ashlin" },
+  { id = "grove", label = "At the corner of the Grove, watching his uncle's door", when = "met:gresley|clue:gresley_saw" },
+]
+
+[[final.questions]]
+id = "caller"
+prompt = "Who came to No. 9 at a quarter past ten, and how did he come in?"
+options = [
+  { id = "prisoner", label = "The prisoner, come back to make it up, let in by his uncle" },
+  { id = "expected", label = "A visitor the deceased expected at ten, let in by him", when = "flag:asked_s_bell|flag:asked_s2_bell|flag:asked_amb_press" },
+  { id = "garden", label = "A thief from the back lane, by the door in the garden wall", when = "visited:lane|visited:garden" },
+  { id = "partner", label = "His old partner, back to beg again for his three hundred", when = "clue:quarles" },
+]
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Augustin Coulthard?"
+options = [
+  { id = "prisoner", label = "The prisoner, Wilfrid Coulthard, after all" },
+  { id = "ambrey", label = "Mr Ambrey, the solicitor, the trustee of the settlement", when = ["flag:asked_amb_club|flag:asked_amb_cab", "flag:asked_amb_press|flag:asked_amb_bank"] },
+  { id = "quarles", label = "Mr Quarles, his old partner, refused his loan that day", when = "clue:quarles" },
+  { id = "sowden", label = "Mrs Sowden, the housekeeper, alone in the house with him", when = "met:sowden" },
+  { id = "lily", label = "Lily Tregear, the parlourmaid he turned off in June", when = "met:lily|clue:sowden_lily" },
+]
+
+[[final.questions]]
+id = "motive"
+prompt = "Why was he killed?"
+options = [
+  { id = "will", label = "For his money, which his nephew stood to inherit at once" },
+  { id = "settlement", label = "To hide the theft of his late wife's settlement fund", when = "flag:asked_amb_press|flag:asked_amb_bank" },
+  { id = "loan", label = "For the three hundred pounds he refused an old friend", when = "clue:quarles" },
+  { id = "lily", label = "For turning off a parlourmaid without a character", when = "clue:lily_service|clue:sowden_lily" },
+]
+
+[final.solution]
+seen = "other"
+stick = "stand"
+blood = "murphy"
+words = "whole"
+where = "cushion"
+caller = "expected"
+who = "ambrey"
+motive = "settlement"
+
+[[final.wrong]]
+answers = { who = "prisoner" }
+ending = "convicted"
+
+[[final.wrong]]
+answers = { who = "quarles" }
+ending = "quarles_ending"
+
+[[final.wrong]]
+answers = { who = "sowden" }
+ending = "sowden_ending"
+
+[[final.wrong]]
+answers = { who = "lily" }
+ending = "lily_ending"
+
+[[final.wrong]]
+answers = { who = "ambrey" }
+ending = "half_case"
+
+# ================================================================ endings
+
+[endings.broken]
+title = "Not Guilty"
+text = """
+Mr Verey's speech lasted fifty minutes, and he took the Crown's five legs away one by one: the lamp that was out, and the light coat that hung all evening on a door in Stockwell; the stick that stood in the hall stand at ten o'clock, a yard from any visitor's hand; Spud Murphy's nose; the second half of a sentence; and where the boy had really been, and why he would sooner hang than say. Then, in a quiet voice, he asked the jury to remember what the trustee of the settlement had not been able to explain, and a sentence that had stopped in the middle, at the word "I". He did not name anybody. He had no need. Mr Pargiter's reply for the Crown was the shortest I ever heard him make.
+
+The jury were out for eleven minutes. When the foreman said "Not guilty," Wilfrid Coulthard did not move at all, and then he turned and looked up at the gallery, where Lily Tregear sat with her hands over her face.
+
+Godfrey Ambrey was arrested on the steps of the Old Bailey by Inspector Hopkins, who was white to the lips and said nothing to anybody. He was tried at the next sessions. The Great Western stock, it came out, had gone into Westralian gold shares in the summer of '99, with the money of three other trusts beside, and he had paid the old man his dividends out of his own pocket ever since, while his pocket lasted; old Coulthard, who forgave anything sooner than carelessness with money, had noticed whose cheques they were, and asked his bank a plain question. Ambrey went to Camberwell Grove that night with nothing to give him but excuses, and saw the boy's stick in the hall stand as he put down his hat. When the old man sat down at his bureau to write to the Law Society and told him to get out of his house, he went out into the hall, and came back with the stick. He took the letter from the flap, and could not get at the letter book, which was in the locked drawer, with the key on the dead man's watch-chain; and the housekeeper was moving about below. He was hanged in January.
+
+Wilfrid and Lily were married at St Peter's, Walworth, in the spring. Spud Murphy gave away the bride, by special request, in a new pearl-buttoned waistcoat.
+
+"A trial, Watson," said Holmes, on the way home, "is the only kind of investigation in which it is not enough to be right. One must be right aloud, in order, before twelve tradesmen and a judge with a cold. You did very well. You found everything, which is easy; and then you made the witnesses say it, which is not."
+"""
+
+[endings.acquitted]
+title = "Not Guilty"
+text = """
+Mr Verey's speech lasted fifty minutes, and he took the Crown's five legs away one by one: the lamp that was out, and the light coat that hung all evening on a door in Stockwell; the stick that stood in the hall stand at ten o'clock, a yard from any visitor's hand; Spud Murphy's nose; the second half of a sentence; and where the boy had really been, and why he would sooner hang than say. Then, in a quiet voice, he asked the jury to remember what the trustee of the settlement had not been able to explain. He did not name anybody. He had no need.
+
+The jury were out for twenty minutes. When the foreman said "Not guilty," Wilfrid Coulthard did not move at all, and then he turned and looked up at the gallery, where Lily Tregear sat with her hands over her face.
+
+Godfrey Ambrey was arrested a week later, when the Law Society's accountants had been through his books, and was committed for trial at the Lambeth police court. He was hanged in January. Wilfrid and Lily were married at St Peter's, Walworth, in the spring.
+
+"We were right, Watson," said Holmes, "and the jury knew it, and so did he. But I should have liked to see his face when he was asked the one question he could not answer, in front of the man he meant to hang for him. There is always one such question. Next time, find it."
+"""
+[endings.half_case]
+title = "Not Proven"
+text = """
+Mr Verey put my case to the jury as best he could. But a great deal of it rested on things no witness had said, and counsel may not give evidence himself; Mr Justice Dallow stopped him twice, and the second time told the jury to put out of their minds everything they had not heard from the box. Some of the Crown's case stood up untouched. The jury were out four hours, and came back to say they could not agree.
+
+Wilfrid Coulthard was tried again at the next sessions, and acquitted, I am glad to say, on what we had; but nobody else was ever tried for the murder of his uncle.
+
+"The right man, it may be, Watson," said Holmes, "but not the right story, or not the whole of it, or not in the right mouths. A fact is no use to a jury in your notebook. Let us go back and do it properly."
+"""
+
+[endings.convicted]
+title = "Guilty"
+text = """
+Mr Verey did what he could, and it was not enough. Too much of the Crown's case stood as Mr Pargiter had built it, and what I had given him to put in its place would not bear the weight. The jury were out for an hour and a half. The foreman said "Guilty," and Mr Justice Dallow put on the black cap.
+
+Wilfrid Coulthard heard it standing very straight, and looked once up at the gallery, and then at nobody.
+
+Holmes did not speak all the way home. That night he sat up in his chair until the lamp went out, and in the morning he said only, "There are still three weeks before they hang him, Watson, and a Home Secretary who reads his letters. We have the evening. Let us begin again where we went wrong."
+"""
+
+[endings.quarles_ending]
+title = "The Old Partner"
+text = """
+Mr Verey asked the jury to consider whether the old partner, refused three hundred pounds that afternoon and alone that evening, had not as good a reason as the nephew to be at the door at a quarter past ten. It was a fair point, and the jury listened to it, and then put it aside: an old man in a skull-cap who had come in daylight to beg, and gone home to a cold fire, was not the man the constable saw, and nothing put him there. The prisoner was convicted, and recommended to mercy.
+
+"You gave them a suspect instead of an answer, Watson," said Holmes. "Juries can smell the difference. Let us go back and find the answer."
+"""
+
+[endings.sowden_ending]
+title = "The Housekeeper"
+text = """
+Mr Verey, at my urging, hinted to the jury that the housekeeper, alone in the house with her master and his legacy, had told her story to suit herself. The jury did not like it at all. Mrs Sowden sat in the well of the court and wept, and the twelve tradesmen looked at her and then at the dock, and they had no doubt left which of the two they would rather hang. The prisoner was convicted within the hour.
+
+"Never accuse the housekeeper, Watson," said Holmes grimly, "unless you can prove it. Juries have housekeepers. Let us go back to it."
+"""
+
+[endings.lily_ending]
+title = "The Parlourmaid"
+text = """
+Mr Verey, much against his judgement, let fall to the jury that a dismissed servant with a grudge had more reason than the nephew to wish the old man dead. Mr Pargiter rose in his reply and thanked him for it: a dismissed servant with a grudge, he said, and the young man who meant to marry her, and who would have the money to do it, were not two suspects but one conspiracy. The jury were out for forty minutes, and convicted.
+
+"You handed Pargiter his motive on a plate, Watson," said Holmes. "Let us go back, and find the truth instead."
+"""
+
+[endings.no_closing]
+title = "The Defence Rests"
+text = """
+When Mr Verey rose for the defence and turned to me for my notes, I had nothing ready to give him; and he spoke for twenty minutes, very ably, about the burden of proof and the presumption of innocence, and the jury listened politely and went out, and came back in an hour, and said "Guilty."
+
+"We had the evening, Watson," said Holmes. "Let us go back to it, and be ready this time."
+"""
+
+# ================================================================ what the jury heard
+
+[clues.court_lamp]
+part = "court"
+text = "In court: lamp No. 47 at the gate was not lit that night; the constable saw the man from behind, in a mist, by light from the houses."
+
+[clues.court_words]
+part = "court"
+text = "In court: the prisoner's whole words were read: 'I wish I'd killed him myself, the old brute. No, God forgive me, I don't mean that. Who did it?'"
+
+[clues.court_time]
+part = "court"
+text = "In court, Dr Lumley: dead an hour or a little more at 11:30; not before ten, nor much after half past."
+
+[clues.court_blood]
+part = "court"
+text = "In court, Dr Lumley: nobody can say whose blood is on the cuff; only that it was fresh that night or near it."
+
+[clues.court_stand]
+part = "court"
+text = "In court, Mrs Sowden: the prisoner's stick was in the hall stand at 10:00, twenty minutes after he left; he never took it with him."
+
+[clues.court_bell]
+part = "court"
+text = "In court, Mrs Sowden: at 10:15 the deceased let the caller in saying 'You are late, sir'; he never called his nephew 'sir', and nobody expected the nephew back."
+
+[clues.court_letter]
+part = "court"
+text = "In court, Mr Ambrey said he knew nothing of why the deceased wished to speak of the settlement; 'The settlement is in perfect order.'"
+
+[clues.court_dividends]
+part = "court"
+text = "In court, on oath, Mr Ambrey: the settlement's dividends are received by him and paid over every quarter, the last in July."
+
+[clues.court_coat_ashlin]
+part = "court"
+text = "In court, Mrs Ashlin: the prisoner came in wearing his brown ulster; his fawn coat hung on his door all evening."
+
+[clues.court_club]
+part = "court"
+text = "In court, Mr Ambrey, faced with his club's book (out 9:40 to 11:20), said he had forgotten: he went walking in the Green Park with a headache."
+
+[clues.court_press]
+part = "court"
+text = "In court, Mr Ambrey owned the deceased's hand in the press copy summoning him at ten with the settlement's securities, but said he never received it."
+
+[clues.court_slip]
+part = "court"
+text = "In court, asked whether the prisoner's stick was in the hall stand when the deceased let him in, Mr Ambrey answered 'Yes, with the umbrellas, I...' and stopped, and asked to sit down."

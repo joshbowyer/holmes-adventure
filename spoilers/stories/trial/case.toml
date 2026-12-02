@@ -1,0 +1,792 @@
+[case]
+id = "trial"
+title = "The Trial"
+year = 1901
+date = "Sunday 20 October 1901"
+order = 240
+start = "bs_room"
+counsel = "Mr Verey"
+coin_name = "sixpence"
+coin_plural = "sixpences"
+hint_intro = "I gave Holmes a sixpence. He dropped it into the pocket of his dressing-gown without looking at it."
+hint_none = "\"You have the facts, Watson,\" said Holmes. \"Now see that the jury has them too. A fact found on Sunday and never put to a witness is no use to a man in the dock.\""
+hint_broke = "I had no sixpence about me. \"Then go and look for one, Watson,\" said Holmes. \"London is full of them, and so is this case.\""
+help = [
+  "| This case:      RETIRE (or SLEEP) ends the evening early; the court sits next morning",
+  "|                 STATUS shows the day, and the hours of the evening left",
+  "|                 In court, choose Mr Verey's questions by number, or Enter for no more",
+  "|                 ACCUSE gives Mr Verey your case, at Wednesday's luncheon adjournment",
+]
+intro = """
+It was late on the afternoon of Sunday, the 20th of October, 1901, that Mr Verey, K.C., climbed our stair at Baker Street with a brief-bag in one hand and his hat in the other, and the air of a man who has come to ask a favour he does not expect to be granted.
+
+"You will have read of the Camberwell Grove murder, Mr Holmes," said he. "Augustin Coulthard, the old tea merchant, struck down in his study ten days ago with his nephew's walking stick. I defend the nephew. The trial opens at the Old Bailey tomorrow at ten, before Mr Justice Dallow, and Pargiter leads for the Crown. The boy has quarrelled with his uncle that very night, he stands to inherit, a constable swears to him in the street at half past ten, there is blood on his cuff, and when they told him his uncle was dead he said he wished he had done it himself. And he will not tell me, or anyone, where he was. He will not even go into the box, which the law has let a prisoner do these three years, and the jury will make of that what they please. My instructing solicitor has done all a solicitor can, which is nothing. I believe the boy innocent. I have no other reason than that I have looked at him."
+
+Holmes had been lying back with his eyes closed. He opened them. "It is a better reason than most juries are given," said he. "Very well, Mr Verey. I shall sit behind you in court by day and watch your witnesses. My evenings, I am sorry to say, are promised for this week to a gentleman at the Foreign Office, on a matter I may neither leave nor speak of. But a trial is won between the sittings, and someone must go about London in the evenings asking the questions that the police did not think worth asking. Watson shall do that. And when he has found a thing out, I beg you will put his questions as if they were mine."
+
+Verey looked at me doubtfully, and then at Holmes, and laid a fat bundle of papers on our table. "The depositions," said he. "Everything the Crown will call. My chambers are in Pump Court, in the Temple, if you want me; I shall be there every evening until one in the morning. Three days, gentlemen. The Crown will take two of them. On Wednesday I open the defence, and after the luncheon adjournment I address the jury, and the jury goes out."
+"""
+intro_note = "[This case runs over three evenings and three days in court. In the evenings you may go where you like in London (from the street, CAB TO any place you have heard of; MAP lists them) until about one in the morning, or RETIRE early. A cab ride takes some time; so does everything else. STATUS shows the time left. Each morning the court sits, and you choose the questions Mr Verey puts to each witness (you may type NOTEBOOK there to look at your notes). Anything you have found counts only once a witness has said it in court. On Wednesday, at the luncheon adjournment, you give Mr Verey your case for his closing speech with ACCUSE. Sixpences found while exploring buy hints from Holmes with HINT.]"
+parts = [
+  { id = "papers", title = "The Crown's case" },
+  { id = "camberwell", title = "Camberwell" },
+  { id = "south", title = "Stockwell and Walworth" },
+  { id = "town", title = "About London" },
+  { id = "court", title = "In court" },
+]
+
+[case.counters]
+left = 540
+day = 0
+
+[verbs]
+retire = ["retire", "sleep", "rest", "bed"]
+
+# ================================================================ the clock
+# `left`: minutes of the evening before one in the morning. Every timed command costs
+# two, a cab ride eighteen more. `day`: 0 Sunday, 1 Monday, 2 Tuesday. At the end of an
+# evening (or RETIRE) the next sitting plays; Tuesday's sitting takes the checkpoint a
+# wrong verdict goes back to.
+
+[[case.every_turn]]
+when = "!flag:wed_done"
+effects = ["add:left:-2"]
+
+[[case.every_turn]]
+when = ["eq:day:0", "lt:left:1"]
+text = "It was past one o'clock in the morning, and I could do no more that night. I went home to Baker Street and to bed."
+effects = ["sitting:monday"]
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:1"]
+text = "It was past one o'clock in the morning, and I could do no more that night. I went home to Baker Street and to bed."
+effects = ["sitting:tuesday"]
+
+[[case.every_turn]]
+when = ["eq:day:2", "lt:left:1"]
+text = "It was past one o'clock in the morning, and I could do no more that night. I went home to Baker Street and to bed."
+effects = ["sitting:wednesday"]
+
+[[case.every_turn]]
+when = ["flag:closing", "lt:left:1", "!flag:wed_done"]
+text = "The usher was calling in the hall: the court was sitting again. Mr Verey caught my arm on the way in. \"Now, Doctor,\" said he. \"Your case, if you please, or I go in with nothing.\""
+effects = ["set:wed_done", "accuse"]
+
+[[case.every_turn]]
+when = "flag:wed_done"
+effects = ["ending:no_closing", "restore"]
+
+[[actions]]
+id = "retire_closing"
+verb = "retire"
+when = "eq:day:3"
+text = "There was no sleeping now. The court would sit again within the hour, and Mr Verey wanted my case."
+
+[[actions]]
+id = "retire_sunday"
+verb = "retire"
+when = "eq:day:0"
+text = "I went home to Baker Street and to bed early, to be fresh for the court."
+effects = ["sitting:monday"]
+
+[[actions]]
+id = "retire_monday"
+verb = "retire"
+when = "eq:day:1"
+text = "I went home to Baker Street and to bed early, to be fresh for the court."
+effects = ["sitting:tuesday"]
+
+[[actions]]
+id = "retire_tuesday"
+verb = "retire"
+when = "eq:day:2"
+text = "I went home to Baker Street and to bed early, to be fresh for the court."
+effects = ["sitting:wednesday"]
+
+[[case.status]]
+when = "eq:day:0"
+text = "[Sunday 20 October, evening: the trial opens tomorrow at ten."
+
+[[case.status]]
+when = "eq:day:1"
+text = "[Monday 21 October, evening: the Crown's case goes on tomorrow at ten."
+
+[[case.status]]
+when = "eq:day:2"
+text = "[Tuesday 22 October, evening: tomorrow the defence, the closing speeches, and the verdict."
+
+[[case.status]]
+when = "eq:day:3"
+text = "[Wednesday 23 October, the luncheon adjournment: the court sits again for the speeches in about {left} minutes. ACCUSE gives Mr Verey your case.]"
+
+[[case.status]]
+when = ["ge:left:540", "lt:day:3"]
+text = "About nine hours left before I must sleep.]"
+
+[[case.status]]
+when = ["ge:left:480", "lt:left:540", "lt:day:3"]
+text = "About eight hours left before I must sleep.]"
+
+[[case.status]]
+when = ["ge:left:420", "lt:left:480", "lt:day:3"]
+text = "About seven hours left before I must sleep.]"
+
+[[case.status]]
+when = ["ge:left:360", "lt:left:420", "lt:day:3"]
+text = "About six hours left before I must sleep.]"
+
+[[case.status]]
+when = ["ge:left:300", "lt:left:360", "lt:day:3"]
+text = "About five hours left before I must sleep.]"
+
+[[case.status]]
+when = ["ge:left:240", "lt:left:300", "lt:day:3"]
+text = "About four hours left before I must sleep.]"
+
+[[case.status]]
+when = ["ge:left:180", "lt:left:240", "lt:day:3"]
+text = "About three hours left before I must sleep.]"
+
+[[case.status]]
+when = ["ge:left:120", "lt:left:180", "lt:day:3"]
+text = "About two hours left before I must sleep.]"
+
+[[case.status]]
+when = ["ge:left:60", "lt:left:120", "lt:day:3"]
+text = "About an hour left before I must sleep.]"
+
+[[case.status]]
+when = ["lt:left:60", "lt:day:3"]
+text = "Less than an hour left before I must sleep.]"
+
+# ================================================================ travel
+
+[case.travel]
+from = ["bs_street", "pump_court", "bailey_street", "grove", "church_street", "stockwell", "east_street", "st_james_street", "whitehall_place", "grove_park"]
+not_here = "There was no cab to be had indoors. I must go out into the street first."
+text = "I took a hansom to {name}."
+effects = ["add:left:-18"]
+
+[case.travel.places.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "home", "221b", "our rooms", "holmes"]
+text = "I took a hansom back to Baker Street."
+
+[case.travel.places.pump_court]
+name = "Pump Court"
+aliases = ["pump court", "the temple", "temple", "verey's chambers", "mr verey's chambers", "chambers", "verey"]
+text = "I drove down Fleet Street to the Temple, and walked through into Pump Court, where a lamp burned in Mr Verey's window."
+
+[case.travel.places.bailey_street]
+name = "the Old Bailey"
+aliases = ["old bailey", "the old bailey", "central criminal court", "the court", "court", "newgate"]
+text = "I drove to the Old Bailey, where the old Sessions House stands in the shadow of Newgate's black wall."
+
+[case.travel.places.grove]
+name = "Camberwell Grove"
+aliases = ["camberwell grove", "camberwell", "the grove", "no. 9", "no 9", "number nine", "coulthard's house", "the house"]
+text = "I drove south over the river to Camberwell, and up the long hill of Camberwell Grove under its plane trees."
+
+[case.travel.places.church_street]
+name = "Church Street, Camberwell"
+aliases = ["church street", "church street camberwell", "camberwell police station", "police station", "the police station", "gresley"]
+when = "clue:depositions"
+text = "I drove to Church Street, Camberwell, and the police station with its blue lamp."
+
+[case.travel.places.stockwell]
+name = "Stockwell Park Road"
+aliases = ["stockwell park road", "stockwell", "mrs ashlin's", "ashlin's", "wilfrid's lodgings", "his lodgings", "lodgings"]
+when = "clue:depositions"
+text = "I drove to Stockwell Park Road, a street of tall, shabby, respectable houses with cards in their windows."
+
+[case.travel.places.east_street]
+name = "East Street, Walworth"
+aliases = ["east street", "walworth", "east street walworth", "the crown and cushion", "crown and cushion", "east lane"]
+when = "clue:sowden_lily"
+text = "I drove to Walworth, and left the cab at the end of East Street."
+
+[case.travel.places.st_james_street]
+name = "St James's Street"
+aliases = ["st james's street", "st james street", "st james's", "the hermitage", "hermitage", "hermitage club", "the hermitage club", "club"]
+when = "clue:ambrey_club"
+text = "I drove to St James's Street, where the clubs stand lit and silent behind their tall windows, and the cabs wait along the kerb."
+
+[case.travel.places.whitehall_place]
+name = "Scotland Yard"
+aliases = ["scotland yard", "new scotland yard", "the yard", "yard", "the embankment", "embankment", "hopkins", "inspector hopkins"]
+when = "clue:depositions"
+text = "I drove down to the Embankment and the red-and-white turrets of New Scotland Yard."
+
+[case.travel.places.grove_park]
+name = "Grove Park"
+aliases = ["grove park", "quarles's lodgings", "mr quarles's lodgings", "quarles's rooms", "denmark hill"]
+when = "clue:quarles"
+text = "I drove to Grove Park, at the top of the Grove, where the road runs along the crest of the hill toward Denmark Hill among villas and old gardens."
+
+# ================================================================ the sittings
+
+[case.sittings.monday]
+title = "THE CENTRAL CRIMINAL COURT: MONDAY, THE FIRST DAY"
+intro = """
+At ten o'clock on Monday morning Wilfrid Coulthard was put up in the dock of the Old Court: a tall, fair, untidy young man of six-and-twenty with a stubborn mouth, who pleaded "Not guilty" in a clear voice and then looked at nobody. Holmes sat in the well behind Mr Verey with his long fingers together; I sat beside him with my notebook. Mr Justice Dallow, a dry old man with a face like a walnut, settled his wig.
+
+Mr Pargiter, K.C., opened for the Crown in an hour, smoothly and without heat. The prisoner had quarrelled with his uncle at nine; had gone out at twenty to ten in a rage, as the housekeeper would say, with his stick; had come back at a quarter past ten, when the deceased himself let him in; had struck the old man down from behind with that stick at about twenty past; had been seen to leave by a constable at half past, under the lamp at the gate, in his light coat; had gone home with his uncle's blood on his cuff; and, told of the death next morning, had said that he wished he had done it himself. He stood to inherit everything. "You will ask yourselves, gentlemen," said Mr Pargiter, "where else he was. He has never said."
+
+Then he called his witnesses. Holmes leaned to me. "Your questions, Watson," said he, very low. "Mr Verey will put no more than two to any of them; a jury tires of a fishing defence. Choose well."
+"""
+outro = "The court rose at four. Wilfrid Coulthard was taken down to the cells, and Mr Pargiter gathered his papers like a man well content with his day."
+effects = ["setn:day:1", "setn:left:540", "move:wilfrid:cells", "move:ambrey:bailey_hall", "goto:bailey_street"]
+
+[[case.sittings.monday.witnesses]]
+who = "gresley"
+evidence = """
+Police Constable Gresley, 291 P, a fresh-faced young man in a new tunic, gave his evidence in a loud voice to the back of the court. He was on his beat at the corner of Camberwell Grove on the night of the 10th. At half past ten he heard the door of No. 9 shut, and saw a young man in a light coat, with a stick, come out of the gate and walk off quickly up the hill toward Denmark Hill. "I saw him plain, sir, under the lamp at the gate. It was the prisoner." On the Friday morning he went with Inspector Hopkins to the prisoner's lodgings, and heard what the prisoner said when he was told.
+"""
+
+[[case.sittings.monday.witnesses.questions]]
+id = "g_face"
+label = "Did you see the man's face?"
+text = """
+"Did you see the man's face, constable?" asked Mr Verey.
+
+Gresley hesitated. "Not his face, sir, not to say his face. His back, and his side as he turned up the hill. But I knew the coat, and the walk, and the stick."
+
+"You knew the coat. Had you ever seen the prisoner before that night?"
+
+"No, sir. Not till the Friday." There was a little stir in the court, and the judge wrote something down.
+"""
+
+[[case.sittings.monday.witnesses.questions]]
+id = "g_fog"
+label = "What was the weather that night?"
+text = """
+"What was the weather that night?"
+
+"A bit of mist, sir, off the river. Nothing to speak of." He said it too quickly, and Mr Verey let him hear his own words in silence for a moment before he went on.
+"""
+
+[[case.sittings.monday.witnesses.questions]]
+id = "g_lamp"
+label = "Was the lamp at the gate of No. 9 alight that night?"
+when = "clue:lamp"
+text = """
+"You saw him plain, you say, under the lamp at the gate. Lamp No. 47. Was it alight that night?"
+
+"Yes, sir. It's always alight."
+
+"Was it? The lamplighter's book says that its mantle was broken on the Tuesday, and that it was not lit again until a new one was put in on the Friday. It was dark that night, constable, on the Thursday, at the gate of No. 9."
+
+Gresley went red to the ears. "I thought it was alight, sir. There was light enough to see a light coat by. From the houses, like."
+
+"Through a mist off the river," said Mr Verey gently, "from the houses, at twenty yards, from behind. Thank you."
+"""
+effects = ["clue:court_lamp"]
+
+[[case.sittings.monday.witnesses.questions]]
+id = "g_words"
+label = "Did you write down what the prisoner said on Friday?"
+when = "clue:notebook"
+text = """
+"On the Friday morning, when he was told: did you write down what the prisoner said?"
+
+"Yes, sir. In my pocket-book, at the time."
+
+"Read it to the jury, if you please. All of it."
+
+Gresley found the place, and read in his loud voice: "'I wish I'd killed him myself, the old brute. No, God forgive me, I don't mean that. Who did it?'"
+
+There was a silence. Mr Pargiter looked at his junior, and his junior looked at the ceiling. "The Inspector's deposition," said Mr Verey, "stops at the word 'brute'. Thank you, constable."
+"""
+effects = ["clue:court_words"]
+
+[[case.sittings.monday.witnesses]]
+who = "lumley"
+evidence = """
+Dr Lumley, the divisional surgeon, a stout, tired, careful man, described the wound: a single heavy blow to the back of the head, struck from behind and above as the deceased sat at his desk, with the knob of a heavy malacca cane, the prisoner's, which lay on the floor beside him with blood and hair upon the silver. He saw the body at half past eleven. He found blood on the right cuff of a shirt the Inspector brought him from the prisoner's lodgings.
+"""
+
+[[case.sittings.monday.witnesses.questions]]
+id = "l_time"
+label = "How long had he been dead when you saw him?"
+text = """
+"How long had he been dead when you saw him at half past eleven?"
+
+"An hour, or a little more. Not less than an hour, I should say; not much above an hour and a half. The body was still warm. He did not die before ten o'clock, in my opinion, nor much after half past."
+"""
+effects = ["clue:court_time"]
+
+[[case.sittings.monday.witnesses.questions]]
+id = "l_blood"
+label = "Can you say whose blood was on the prisoner's cuff?"
+text = """
+"Can you tell the jury whose blood was on the prisoner's cuff?"
+
+Dr Lumley shook his head. "No man living could, sir. It is blood, and I believe mammalian; I cannot say it is human, and nobody on earth can say whose it is. I can say it was fresh when it dried, that night or near it. No more."
+"""
+effects = ["clue:court_blood"]
+
+[[case.sittings.monday.witnesses.questions]]
+id = "l_strength"
+label = "Did the blow need a strong man?"
+text = """
+"Did the blow need a strong man?"
+
+"A man, I should say, or a strong woman. A heavy stick, swung with both hands from behind. No great strength. Anybody standing behind a seated man could have done it."
+"""
+
+[[case.sittings.monday.witnesses]]
+who = "sowden"
+evidence = """
+Mrs Sowden, the housekeeper, in black, with her gloves twisted in her hands, said that the prisoner came at nine by his uncle's letter, and that she let him in and he put his stick in the hall stand. At a quarter past nine she heard them quarrelling in the study, very loud. At twenty to ten the prisoner came out and slammed the front door behind him. At a quarter past ten the bell rang, and she heard the master go and let somebody in himself, and the study door shut; she made sure it was Mr Wilfrid come back to make it up. At half past ten she heard the front door again. At eleven she took in the master's hot water, and found him.
+"""
+
+[[case.sittings.monday.witnesses.questions]]
+id = "s_quarrel"
+label = "What was the quarrel about?"
+text = """
+"What were they quarrelling about, Mrs Sowden, at a quarter past nine?"
+
+"Mr Wilfrid's allowance, sir, and the company he kept. The master was very hot about a young woman. I heard him say, 'Not one penny more while you keep company with that girl.' And Mr Wilfrid shouted that he'd marry whom he pleased." She looked at the dock, and away. "The master had a temper, sir. He'd shout at the cat."
+"""
+
+[[case.sittings.monday.witnesses.questions]]
+id = "s_stand"
+label = "Where was the prisoner's stick at ten o'clock?"
+when = "clue:stand"
+text = """
+"You told the magistrate that the prisoner went out with his stick. At ten o'clock you put the chain on the front door. Where was the prisoner's stick then?"
+
+Mrs Sowden looked at him, and her face worked. "In the hall stand, sir," said she, very low. "I've been thinking and thinking. When I put up the chain it was there, in the stand, with the master's umbrellas; I mind I thought, he'll be back for that. He never took it with him. I said he did because I thought he must have. I'm sorry, sir."
+
+"So that at ten o'clock, when the prisoner had been gone twenty minutes, his stick was in the hall, beside the front door, for anyone to take up who came in by it."
+
+"Yes, sir."
+"""
+effects = ["clue:court_stand"]
+
+[[case.sittings.monday.witnesses.questions]]
+id = "s_bell"
+label = "What did the deceased say when he opened the door at 10:15?"
+when = "clue:sowden_night"
+text = """
+"At a quarter past ten your master let somebody in. You heard his voice. What did he say?"
+
+"Something sharp, sir. 'You are late, sir,' or the like. Then the study door."
+
+"'You are late, sir.' Did your master call his nephew 'sir'?"
+
+Mrs Sowden stared. "Mr Wilfrid? No, sir. Never. He called him 'boy', mostly." She put her hand to her mouth.
+
+"And 'late'. Was the prisoner expected back, Mrs Sowden, at any hour?"
+
+"No, sir. He'd gone off in a passion. Nobody expected him."
+"""
+effects = ["clue:court_bell"]
+
+[case.sittings.tuesday]
+title = "THE CENTRAL CRIMINAL COURT: TUESDAY, THE SECOND DAY"
+intro = """
+On Tuesday the court was fuller; the newspapers had found the case. Wilfrid Coulthard came up into the dock looking as if he had not slept, and looked once at the gallery, quickly, and away. Holmes took his seat behind Mr Verey. "The police today, Watson," said he, "and then the solicitor, and the landlady. Two questions apiece."
+"""
+outro = "The Crown closed its case at a quarter to four. Mr Verey would open the defence in the morning. The court rose, and Holmes went home to Baker Street and his Foreign Office despatches with his hands in his pockets, whistling under his breath."
+effects = ["setn:day:2", "setn:left:540", "move:ambrey:nowhere", "goto:bailey_street", "checkpoint"]
+
+[[case.sittings.tuesday.witnesses]]
+who = "hopkins"
+evidence = """
+Inspector Stanley Hopkins of Scotland Yard, whom Holmes has long counted among his pupils, gave his evidence with a soldierly plainness that I could see told with the jury. He was at Camberwell police station on another matter that night, and was at No. 9 Camberwell Grove a little before midnight. He found the deceased dead in his chair, and the stick on the floor; the flap of the bureau was down, with nothing on it but a blank sheet and a dry pen. He shut and locked the bureau with the key on the deceased's watch-chain, and sealed it, and kept the keys. On the Friday morning he told the prisoner at his lodgings, and the prisoner said, "I wish I'd killed him myself, the old brute." He found a shirt with blood on its right cuff in the prisoner's room, and the prisoner's knuckles cut. The prisoner would say nothing of where he had been.
+"""
+
+[[case.sittings.tuesday.witnesses.questions]]
+id = "h_words"
+label = "Did the prisoner say more than you have told the jury?"
+when = ["clue:notebook", "!flag:asked_g_words"]
+text = """
+"You have given the jury the prisoner's words, Inspector. Did he say any more?"
+
+Hopkins was silent a moment; he was an honest man, and I saw it cost him something. "He said, 'No, God forgive me, I don't mean that,' and asked who had done it," said he. "I did not think it material, sir. I was wrong. It is in the constable's book."
+"""
+effects = ["clue:court_words"]
+
+[[case.sittings.tuesday.witnesses.questions]]
+id = "h_knuckles"
+label = "Did you ask the prisoner how he cut his knuckles?"
+text = """
+"You found the prisoner's knuckles cut. Did you ask him how?"
+
+"I did, sir. He said he had hit something. He would not say what."
+
+"Did you make any inquiry yourself?"
+
+"No, sir. I took it he had hit his uncle," said Hopkins, and then, more slowly, "though a man does not cut his knuckles with a walking stick."
+"""
+
+[[case.sittings.tuesday.witnesses.questions]]
+id = "h_desk"
+label = "Was anything taken from the study, or from the desk?"
+text = """
+"Was anything taken from the study, or from the deceased's desk?"
+
+"Not that we found, sir. His watch and purse were on him. A blank sheet on the flap of his bureau, as if he had sat down to write and never begun; or as if somebody had taken what he wrote." Hopkins frowned at his own words. "I did not think of that till now, sir."
+"""
+
+[[case.sittings.tuesday.witnesses]]
+who = "ambrey"
+evidence = """
+Mr Godfrey Ambrey, solicitor, of New Square, Lincoln's Inn, a handsome, silvery, well-tailored man of sixty with a pleasant voice, was the deceased's solicitor for thirty years, the executor of his will, and the trustee of his late wife's marriage settlement. Under the will the prisoner took the house and the whole residue, after a legacy of five hundred pounds to the housekeeper; under the settlement, at his uncle's death, he took the settlement fund as well, some eight thousand pounds. "In September the deceased told me in my office that he was minded to alter his will, by reason of his nephew's conduct. He did not do so." Mr Ambrey last saw the deceased in September. On the evening of the 10th he dined at his club, the Hermitage, in St James's Street, and spent the evening there at whist, as he does most evenings; he heard of the death next morning.
+"""
+effects = ["clue:ambrey_club"]
+
+[[case.sittings.tuesday.witnesses.questions]]
+id = "a_will"
+label = "Is there any note of the deceased's wish to alter his will?"
+text = """
+"Is there any note, Mr Ambrey, of the deceased's wish to alter his will? A letter? An entry in your diary?"
+
+"None. He said it to me across my table. I am in the habit of remembering what clients tell me." The jury liked him; one could feel it.
+"""
+
+[[case.sittings.tuesday.witnesses.questions]]
+id = "a_letter"
+label = "Did the deceased write to his nephew about the settlement?"
+when = "clue:uncle_letter"
+text = """
+"On the morning of the 10th the deceased wrote to his nephew asking him to come that night 'about your aunt's settlement, which concerns you'. Do you know why he wished to speak of the settlement?"
+
+For the first time Mr Ambrey paused. "I do not. The settlement is in perfect order. I imagine he wished to impress upon the young man what he would one day have, and how he ought to deserve it."
+"""
+effects = ["clue:court_letter"]
+
+[[case.sittings.tuesday.witnesses.questions]]
+id = "a_dividends"
+label = "How were the settlement's dividends paid to the deceased?"
+when = "clue:bank_letter"
+text = """
+"The settlement fund is in railway stock. How were its dividends paid to the deceased?"
+
+"Half-yearly, through me, into his bank, the last in July. I receive them as trustee and pay them over." Mr Ambrey said it pleasantly and at once, and Mr Verey wrote it down, slowly, in front of him, and said, "Thank you. Those are your words on your oath, Mr Ambrey," and sat down.
+"""
+effects = ["clue:court_dividends"]
+
+[[case.sittings.tuesday.witnesses.questions]]
+id = "a_keys"
+label = "Did you ask that the deceased's bureau be kept sealed?"
+text = """
+"Did you ask the police to keep the deceased's bureau sealed?"
+
+"I did, as executor, until probate. A dead man's private letters are not for the newspapers." It was well said, and the jury nodded.
+"""
+
+[[case.sittings.tuesday.witnesses]]
+who = "ashlin"
+evidence = """
+Last for the Crown, Mrs Ashlin, the prisoner's landlady in Stockwell Park Road, a little round anxious woman who looked at the dock as if it were her own son in it, said that the prisoner went out at about half past eight on the 10th and came in at half past eleven. His knuckles were cut and bleeding, and there was blood on his right cuff. She heard him in his room till very late, walking up and down.
+"""
+
+[[case.sittings.tuesday.witnesses.questions]]
+id = "ash_coat"
+label = "Which coat was the prisoner wearing when he came in?"
+when = "clue:ashlin_coat"
+text = """
+"Which coat was the prisoner wearing, Mrs Ashlin, when he came in at half past eleven?"
+
+"His dark ulster, sir, the brown one, with the cape. The night was raw."
+
+"And his light coat, the fawn one?"
+
+"On the back of his door, sir. It hung there all the evening. I went in to do his fire at nine and it was there." Mr Pargiter rose to ask her sharply how she could be sure; she was sure, and said so with spirit, but she was fond of the boy, and the jury knew it.
+"""
+effects = ["clue:court_coat_ashlin"]
+
+[[case.sittings.tuesday.witnesses.questions]]
+id = "ash_temper"
+label = "Was the prisoner a violent young man?"
+text = """
+"Was the prisoner a violent young man, Mrs Ashlin?"
+
+"Him? He carries the coals up for me, sir, and he cried when my cat died." Somebody laughed in the gallery, and was hushed.
+"""
+
+[case.sittings.wednesday]
+title = "THE CENTRAL CRIMINAL COURT: WEDNESDAY, THE THIRD DAY"
+intro = """
+On Wednesday morning Mr Verey rose to open the defence. Holmes did not lean to me this time. He only said, "Everything you found, Watson, is in the court today, or it is nowhere," and folded his arms.
+"""
+outro = """
+Mr Verey's last witness stepped down, and Mr Justice Dallow looked at the clock and adjourned the court for luncheon. Mr Verey would address the jury for the defence when it sat again, and Mr Pargiter reply for the Crown, and then the summing-up and the verdict.
+
+In the hall Mr Verey took me by the arm. "Your case, Doctor," said he, very low. "Everything the witnesses have said that you mean me to build on, and nothing they have not; I can't give evidence myself. I must have it from you before the court sits." He went off to his luncheon, and left me in the hall with my notebook.
+"""
+effects = ["setn:day:3", "setn:left:40", "set:closing", "move:ambrey:nowhere", "goto:bailey_hall"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "gresley"
+recall = true
+evidence = "Mr Verey asked leave to recall Police Constable Gresley, and the constable came back into the box, a little warily."
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "g2_lamp"
+label = "Was the lamp at the gate of No. 9 alight that night?"
+when = ["clue:lamp", "!flag:asked_g_lamp"]
+text = """
+"Lamp No. 47, at the gate of No. 9. Was it alight on the night of the 10th?"
+
+"I thought it was, sir." He swallowed. "I've heard since it wasn't. Its mantle was broke. I saw him by the light from the houses, sir, from behind, and there was a mist."
+"""
+effects = ["clue:court_lamp"]
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "g2_words"
+label = "Read the jury all the prisoner's words, from your pocket-book."
+when = ["clue:notebook", "!flag:asked_g_words", "!flag:asked_h_words"]
+text = """
+Gresley found the place, and read: "'I wish I'd killed him myself, the old brute. No, God forgive me, I don't mean that. Who did it?'" The jury looked at one another.
+"""
+effects = ["clue:court_words"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "sowden"
+recall = true
+evidence = "Mr Verey recalled Mrs Sowden. She came back into the box twisting her gloves."
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "s2_stand"
+label = "Where was the prisoner's stick at ten o'clock?"
+when = ["clue:stand", "!flag:asked_s_stand"]
+text = """
+"At ten o'clock you put the chain on the front door. Where was the prisoner's stick?"
+
+"In the hall stand, sir," said she, very low. "He never took it. I said he did because I thought he must have. When I put up the chain it was there, by the door."
+"""
+effects = ["clue:court_stand"]
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "s2_bell"
+label = "What did the deceased say when he opened the door at 10:15?"
+when = ["clue:sowden_night", "!flag:asked_s_bell"]
+text = """
+"At a quarter past ten, when your master opened the door, what did he say?"
+
+"'You are late, sir,' or the like." She stopped. "He never called Mr Wilfrid 'sir'. And nobody expected Mr Wilfrid back."
+"""
+effects = ["clue:court_bell"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "ashlin"
+recall = true
+evidence = "Mr Verey recalled Mrs Ashlin, who came back into the box with her bonnet strings trembling."
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "ash2_coat"
+label = "Which coat was the prisoner wearing when he came in?"
+when = ["clue:ashlin_coat", "!flag:asked_ash_coat"]
+text = """
+"His dark ulster, sir, the brown one. His light coat, the fawn, hung on the back of his door all the evening; I brushed it at nine." She was fond of the boy, and the jury knew it.
+"""
+effects = ["clue:court_coat_ashlin"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "tolley"
+none = "Mr Pargiter half rose to cross-examine, looked at his notes, and sat down again."
+when = "clue:lamp"
+evidence = """
+For the defence, Mr Verey called Tolley, lamplighter to the Borough of Camberwell, in his Sunday coat, with his round book. Lamp No. 47, Camberwell Grove, at the gate of No. 9: the mantle found broken on Tuesday the 8th, the lamp not lit that night, nor Wednesday, nor Thursday the 10th; a new mantle fitted and the lamp lit on Friday the 11th. "It was black as your hat at that gate, my lord, Thursday. I wrote to the Borough about it."
+"""
+effects = ["set:court_lamp_tolley", "clue:court_lamp"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "orpwood"
+none = "Mr Pargiter half rose to cross-examine, looked at his notes, and sat down again."
+when = "clue:orpwood"
+evidence = """
+Mr Orpwood, a railway clerk who lodges at Mrs Ashlin's on the same floor as the prisoner, a dry, exact young man with no great liking for him, said that at about half past ten on the 10th he went into the prisoner's room, the door being open, to borrow the evening paper, and the prisoner's fawn coat was hanging on the back of the door; and that at half past eleven he met the prisoner on the stair in his brown ulster. "I noticed because I wanted my paper back and he hadn't got it." Mr Pargiter could do nothing with him.
+"""
+effects = ["set:court_coat"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "murphy"
+none = "Mr Pargiter half rose to cross-examine, looked at his notes, and sat down again."
+when = "clue:murphy"
+evidence = """
+Patrick Murphy, called Spud, coster, of East Street, Walworth, took the oath with a wink at the gallery and gave his evidence with relish. On the night of the 10th, a few minutes after the quarter past ten had struck at St Peter's, he passed a remark to the young lady behind the bar of the Crown and Cushion, and the young gentleman in the dock "took exception to it, my lord, outside, and very 'andsome too." Murphy's nose bled "like a pump, all over 'is shirt-cuff." He would know the young gent anywhere. "Fair fight, my lord. I bear no malice." The judge, I thought, very nearly smiled.
+"""
+effects = ["set:court_murphy"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "kember"
+none = "Mr Pargiter asked him whether he was in the habit of letting his customers fight in the street, and Kember said, with dignity, that he was not, and the court laughed."
+when = "clue:kember"
+evidence = """
+Kember, licensed victualler, of the Crown and Cushion, East Street, very red, very unwilling, and very honest, said that the prisoner came into his house at about five minutes to ten on the 10th and drank one glass of bitter all the evening at the end of the bar; went out once with Murphy and came back with his hand bleeding; and left at a quarter past eleven. "I said nothing before, my lord, because a fight outside a house goes against a licence. I'll not see a man hang for my licence."
+"""
+effects = ["set:court_kember"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "lily"
+none = "Lily Tregear stepped down, and did not look at the dock."
+when = "clue:lily_will"
+evidence = """
+Then Mr Verey called Lily Tregear, and the prisoner stood up in the dock and cried "No!" and was made to sit down.
+
+She was a slim, dark, quiet girl in a grey dress, very pale, who had been parlourmaid at No. 9 until the deceased dismissed her in June, and was now barmaid at the Crown and Cushion in East Street, Walworth. She said that the prisoner came into the bar at five minutes to ten on the 10th, off the tram, and stayed until a quarter past eleven, except for the minute he went outside with Murphy; that he had come without his stick, and in his brown ulster; that he told her his uncle had forbidden the marriage and that he meant to marry her all the same. "He wouldn't have my name said in this place, my lord. He'd sooner hang. I wouldn't let him." Mr Pargiter cross-examined her for twenty minutes about her dismissal, and her character, and her feelings for the deceased, and did not shake her by a minute.
+"""
+effects = ["set:court_lily"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "merriman"
+none = "Mr Pargiter half rose to cross-examine, looked at his notes, and sat down again."
+when = "clue:merriman"
+evidence = """
+Albert Merriman, cab-driver, licence No. 8114, of the rank in St James's Street, a vast man in a caped coat, said that on the night of the 10th, a foggy night south of the river, at ten minutes to ten, he took up a gentleman at the door of the Hermitage Club, a member he had driven many times, in a fawn covert coat, and drove him to the corner of Camberwell Grove, where he set him down at a quarter past ten. The gentleman was Mr Ambrey. He would swear to him. "He give me a half-sovereign and told me not to wait, and I didn't."
+"""
+effects = ["set:court_cab"]
+
+[[case.sittings.wednesday.witnesses]]
+who = "ambrey"
+recall = true
+limit = 3
+evidence = """
+Then Mr Verey asked leave to recall Mr Godfrey Ambrey. There was a murmur in the court. Mr Ambrey, who as a witness had sat outside in the hall until he was called, came back into the box as composed as before, and smiled at the jury, and they did not smile back.
+"""
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "amb_club"
+label = "Why does your club's book show you out from 9:40 to 11:20?"
+when = "clue:porter_book"
+text = """
+"You told the jury you dined at your club on the 10th and spent the evening there at whist. The hall porter's book of the Hermitage, which is in court, shows you out at twenty minutes to ten and in again at twenty past eleven. Where were you?"
+
+Mr Ambrey's smile stayed where it was a moment too long. "I had forgotten. I went out to walk. I had a headache. I walked in the Green Park."
+
+"For an hour and forty minutes, in a fog."
+
+"I am fond of walking."
+"""
+effects = ["clue:court_club"]
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "amb_cab"
+label = "Did you take a cab to Camberwell Grove at ten to ten?"
+when = "flag:court_cab"
+text = """
+"You have heard the cabman Merriman. Did you take his cab to the corner of Camberwell Grove at ten minutes to ten?"
+
+"I did not. The man is mistaken." But he looked, for the first time, at the jury instead of at counsel, and his hand found the ledge of the box and held it.
+"""
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "amb_press"
+label = "Did the deceased write to you on the morning of the 10th?"
+when = "clue:press_copy"
+text = """
+"Did the deceased write to you on the morning of the 10th, Mr Ambrey?"
+
+"No."
+
+Mr Verey called for the deceased's letter book, which Inspector Hopkins had brought into court from the sealed bureau on my word. "His press copy, taken in his own copying press that morning: 'Dear Ambrey, Bring the securities of my late wife's settlement here tonight at ten, or I lay the matter before the Law Society on Friday. A. Coulthard.' Is that his hand?"
+
+The court was very still. "It is his hand," said Mr Ambrey. "I never received it."
+"""
+effects = ["clue:court_press"]
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "amb_bank"
+label = "Whose cheques paid the deceased his dividends since 1899?"
+when = "clue:bank_letter"
+text = """
+"How have the settlement's dividends been paid to the deceased these two years, Mr Ambrey?"
+
+"Through me, into his bank. I receive them as trustee."
+
+Mr Verey read from the letter Inspector Hopkins had brought from the bureau with the letter book. "The deceased's bankers, on the 9th of October: 'The half-yearly sums credited to you as the dividends of your late wife's settlement have been paid in since July 1899 by Mr Ambrey's cheques upon his private account, and not as before by the Great Western Company's dividend warrants; and the Company's registrar informs us that the stock was transferred out of the trustees' names in that month.' His private account, Mr Ambrey. The stock was sold two years ago."
+
+Mr Ambrey said nothing at all.
+"""
+
+[[case.sittings.wednesday.witnesses.questions]]
+id = "amb_stick"
+label = "When you went in, was the prisoner's stick in the hall stand?"
+when = ["flag:asked_amb_club|flag:asked_amb_cab", "flag:asked_amb_press|flag:asked_amb_bank"]
+text = """
+"One more question, Mr Ambrey. When the deceased let you into his house that night and you put down your hat, was the prisoner's stick in the hall stand?"
+
+"Yes," said Mr Ambrey at once, impatiently, like a man brushing off a fly, "with the umbrellas, I" and stopped.
+
+He stopped dead, with his mouth open on the next word, and I saw him hear what he had said. He had never been inside that house, by his own oath, since September; and he knew where the stick had stood that night. Nobody in that court breathed. Wilfrid Coulthard half rose in the dock. Then Mr Ambrey took hold of the ledge of the witness box with both hands, and looked down at it, and said in quite a different voice, a tired old man's voice, "I should like to sit down."
+"""
+effects = ["clue:court_slip"]
+# ================================================================ tests
+
+[test]
+walkthrough = [
+  # ---- Sunday: Baker Street, the Temple
+  "examine depositions", "talk to holmes", "ask holmes about the case", "ask holmes about the blood",
+  "examine mantelpiece", "take sixpence", "take illustrated paper", "go down",
+  "cab to pump court", "examine pump", "take sixpence", "go up", "talk to verey", "ask verey about the trial",
+  "ask verey about the crown's witnesses", "ask verey about our own",
+  "talk to hoddle", "ask hoddle about the court", "examine high desk", "take sixpence", "go down",
+  # ---- Camberwell Grove and No. 9
+  "cab to camberwell grove", "talk to lamplighter", "ask lamplighter about my round", "ask lamplighter about the lamp",
+  "examine lamp", "examine corner",
+  "go west", "examine hall stand", "go down", "talk to mrs sowden", "ask mrs sowden about that night",
+  "ask mrs sowden about the stick", "ask mrs sowden about lily", "ask mrs sowden about the will", "examine bells",
+  "go west", "examine sundial", "take sixpence", "examine green door", "go east", "go up",
+  "go west", "talk to old gentleman", "ask quarles about him", "ask quarles about the day", "go east",
+  "go north", "examine bureau", "examine copying press", "go south", "go east",
+  "go south", "examine green door", "go north",
+  # ---- Grove Park and the Fox
+  "cab to grove park", "go north", "talk to mrs fenner", "ask mrs fenner about him", "examine pewter pot",
+  "examine pawn tickets", "go down", "go east", "talk to pot-boy", "ask pot-boy about my round",
+  "ask pot-boy about mr quarles", "examine bar", "take sixpence", "go west",
+  # ---- the police station
+  "cab to church street", "go north", "talk to sergeant", "ask sergeant about the beat", "examine occurrence book",
+  "talk to gresley", "ask gresley about that night", "ask gresley about the prisoner", "examine counter", "take sixpence", "go south",
+  # ---- Stockwell
+  "cab to stockwell", "go north", "talk to mrs ashlin", "ask mrs ashlin about that night", "ask mrs ashlin about his coat",
+  "ask mrs ashlin about him", "go up", "talk to orpwood", "ask orpwood about the paper", "go east",
+  "examine fawn overcoat", "examine photograph", "examine writing-table", "take letter", "examine letter",
+  "examine washstand", "take sixpence", "go west", "go down", "go south",
+  # ---- Walworth
+  "cab to east street", "talk to coster", "ask coster about his nose", "show illustrated paper to murphy",
+  "examine barrows", "take sixpence", "examine st peter's", "go east", "talk to landlord", "ask landlord about the house",
+  "show illustrated paper to landlord", "talk to girl", "ask girl about my place here", "examine bar", "take sixpence", "go west",
+  # ---- Scotland Yard
+  "cab to scotland yard", "go north", "talk to hopkins", "ask hopkins about the case", "ask hopkins about the exhibits",
+  "examine walking stick", "examine shirt", "go south", "retire",
+  # ---- Monday in court
+  "lamp", "write",
+  "how long", "whose blood",
+  "stick", "opened",
+  # ---- Monday evening: the Old Bailey
+  "go north", "talk to silver-haired man", "ask ambrey about the will", "ask ambrey about the settlement",
+  "ask ambrey about the desk", "examine benches", "take sixpence",
+  "go down", "talk to wilfrid", "ask wilfrid about my uncle", "ask wilfrid about his letter", "ask wilfrid about my stick",
+  "ask wilfrid about lily", "go up", "go south",
+  # ---- the bureau
+  "cab to scotland yard", "go north", "show uncle's letter to hopkins", "go south",
+  "cab to camberwell grove", "go west", "go north", "open bureau", "examine letter book", "take letter book",
+  "examine bank letter", "take bank letter", "go south", "go east",
+  # ---- Lily
+  "cab to east street", "go east", "show note to girl", "go west",
+  "cab to baker street", "go up", "talk to holmes", "ask holmes about the court", "retire",
+  # ---- Tuesday in court
+  "knuckles", "taken",
+  "nephew", "dividends",
+  "coat", "", "y",
+  # ---- Tuesday evening: the subpoena, the club, the rank
+  "cab to pump court", "go up", "show letter book to verey", "go down",
+  "cab to st james's street", "talk to cabman", "ask cabman about the rank", "go east", "talk to porter",
+  "ask porter about the book", "show subpoena to porter", "examine big book", "examine salver", "take sixpence", "go west",
+  "ask cabman about mr ambrey", "retire",
+  # ---- Wednesday in court
+  "club's", "write", "stick",
+  # ---- the luncheon adjournment, and the closing
+  "notebook", "accuse",
+  "from behind", "10:15", "coster's", "forgive", "cushion", "expected", "ambrey", "theft", "y",
+]
+wrong_path = [
+  "retire", "", "y", "", "y", "", "y",
+  "retire", "", "y", "", "y", "", "y",
+  "retire",
+  "accuse", "plain", "carried", "uncle's", "no more", "streets", "make it up", "after all", "inherit", "y", "",
+]
