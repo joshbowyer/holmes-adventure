@@ -111,7 +111,24 @@ settlement theft (press|bank put). Good ending `broken` if amb_stick was put, el
 
 ## The clock
 
-`left` minutes before 1 a.m.: Sunday 540 (from about 4 p.m.), Monday and Tuesday 540
-(the court rises about 4). A timed command costs 2, a cab ride 20. RETIRE ends the
-evening. The walkthrough uses about 375 of Sunday's 540 (doing everything), 150 of
-Monday's, 70 of Tuesday's.
+Rebuilt 2026-12-02 after play ("figured everything out on the first night with time to
+spare"; wants real pressure and prioritising). `left` = minutes before midnight. Sunday
+from 5:45 (375); Monday from 5:15 (405, the court rose at five); Tuesday from 6:15 (345)
+and it ends at NINE (left 180): Holmes needs Watson at Baker Street (Foreign Office), told
+in Tuesday's outro. Costs (case.clock): go 1, take 1, open 2, examine 4, talk 4, ask/show/
+tell 8, wait 15. Cabs by district (case.travel.time): Baker Street, St James's, the City
+(Temple, Old Bailey, Yard), Camberwell (Grove, Grove Park, Church Street), Stockwell,
+Walworth; across the river 35-45 min.
+
+Hours: Tolley in the Grove 5:00-7:00 (dusk). No. 9 shut at 10 (Mrs Sowden sees Watson
+out). Gresley on nights: at the station from 9:30, on his beat at the Grove corner from
+10. Hopkins at the Yard weekdays only, till 9. Hall and cells shut at 8; Ambrey in the
+hall Monday till 5:45. Mrs Ashlin locks at 11; Orpwood home weekdays from 7:15. Murphy
+till 11. Pubs: Sunday 6-11, weekdays past midnight; Larkin out on his round weekdays
+9-11. Merriman on the rank from 7.
+
+The walkthrough does everything with almost nothing over: Sunday ends 11:55, Monday
+11:29, Tuesday 8:31 (`[test] pressure`). A normal player cannot do it all: the threads to
+drop are Quarles/Larkin, Kember (Murphy covers the blood), Orpwood (Mrs Ashlin covers the
+coat), Hopkins's exhibits, scenery, coins. Missing a Monday question is repaired by
+Wednesday's recalls; a wrong verdict goes back to Tuesday 6:15.

@@ -697,6 +697,44 @@ class LongCaseTests(unittest.TestCase):
         g.handle("map")
         self.assertFalse(g.failed)
 
+    def test_clock_spends_minutes_by_verb_and_rides_by_district(self):
+        """case.clock charges each command by its verb; a cab ride charges its own time
+        from case.travel.time and nothing more; a failed command costs nothing; and
+        status lines can show the hour (user, 2026-12-02: the Trial wanted real time
+        pressure)."""
+        g = self.story()
+        case = g.story.case
+        case["counters"]["left"] = 300                   # 7:00 p.m., before midnight
+        case["clock"] = {"counter": "left", "end": "24:00", "default": 2,
+                         "costs": {"examine": 4, "ask": 8, "go": 1}}
+        case["travel"]["effects"] = []
+        case["travel"]["time"] = {"counter": "left", "same": 5,
+                                  "between": {"home far": 40}}
+        case["travel"]["places"]["a"]["zone"] = "home"
+        case["travel"]["places"]["d"]["zone"] = "far"
+        case["status"] = [{"text": "[It is {time}]"}]
+        g.state.counters["left"] = 300
+        self.assertEqual(validate(g.story.data), [])
+        g.handle("examine lamp")
+        self.assertEqual(g.state.counters["left"], 296)
+        g.handle("examine unicorn")                      # came to nothing: no time passes
+        self.assertEqual(g.state.counters["left"], 296)
+        g.handle("notebook")                             # untimed
+        self.assertEqual(g.state.counters["left"], 296)
+        g.handle("take lamp")                            # no cost given: the default
+        self.assertEqual(g.state.counters["left"], 294)
+        g.state.clues.append("found_key")
+        g.handle("cab to shadwell")
+        self.assertEqual(g.state.counters["left"], 254)  # the ride alone, no command cost
+        self.assertEqual(g.status_text(), "[It is 7:46 p.m.]")
+        g.state.counters["left"] = 0
+        self.assertEqual(g.clock_time(), "midnight")
+        g.state.counters["left"] = -30
+        self.assertEqual(g.clock_time(), "12:30 a.m.")
+        g.state.counters["left"] = 300
+        g.handle("map")                                  # in the street: ride times shown
+        self.assertIn("about 40 minutes", "".join(g.io.output))
+
     def test_right_accusation_leads_into_the_climax(self):
         """A right answer before the climax starts it instead of ending the case; the
         climax then closes the case itself (user, 2026-11-30)."""

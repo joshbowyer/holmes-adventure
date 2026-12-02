@@ -84,6 +84,8 @@ class Game:
         self.last: Command | None = None
         self.finished = False
         self.failed = False
+        self.verb_now: str | None = None     # the verb of the command being played
+        self.rode = False                    # it was a cab ride, which spends its own time
 
     @staticmethod
     def _moved_things(story) -> set[str]:
@@ -134,6 +136,7 @@ class Game:
             self.say(f"I do not quite follow you. (Type HELP for a list of commands.)", "system")
             return
         self.failed = False
+        self.verb_now, self.rode = cmd.verb, False
         handler = getattr(self, "do_" + cmd.verb, None)
         (handler or self.do_custom)(cmd)
         if self.failed:
@@ -154,6 +157,7 @@ class Game:
         """One turn of the world passing: the case's `every_turn` events (tides, a
         burning lamp...). Returns True if anything was said."""
         said = False
+        self.spend_time()
         for i, ev in enumerate(as_list(self.story.case.get("every_turn"))):
             if self.finished:
                 break                        # an event closed the case (a verdict)
@@ -161,11 +165,39 @@ class Game:
                 said = True
         return said
 
+    # --- the clock ---------------------------------------------------------------------
+    #
+    # case.clock = {counter, costs = {verb: minutes}, default, when, end}: each timed
+    # command spends minutes from a counter that runs down to the end of the day (a cab
+    # ride spends its own, from case.travel.time instead). `end` ("25:00" is one in the
+    # morning) lets status lines show the hour as {time}.
+
+    def spend_time(self) -> None:
+        clock = self.story.case.get("clock")
+        if not clock or self.rode or not check(self.state, clock.get("when")):
+            return
+        cost = clock.get("costs", {}).get(self.verb_now, clock.get("default", 1))
+        self.state.counters[clock["counter"]] -= int(cost)
+
+    def clock_time(self) -> str:
+        clock = self.story.case.get("clock") or {}
+        if "end" not in clock:
+            return ""
+        h, m = (int(x) for x in clock["end"].split(":"))
+        t = (h * 60 + m - self.state.counters.get(clock["counter"], 0)) % 1440
+        if t == 0:
+            return "midnight"
+        if t == 720:
+            return "noon"
+        hh, mm = divmod(t, 60)
+        return f"{(hh - 1) % 12 + 1}:{mm:02d} {'a.m.' if hh < 12 else 'p.m.'}"
+
     def status_text(self) -> str:
+        values = dict(self.state.counters, time=self.clock_time())
         parts = []
         for s in self.story.case.get("status", []):
             if check(self.state, s.get("when")):
-                parts.append(s["text"].format_map(self.state.counters))
+                parts.append(s["text"].format_map(values))
         return " ".join(parts)
 
     def save(self) -> None:
@@ -538,6 +570,10 @@ class Game:
         if any(tid in as_list(a.get("target")) for a in self.story.actions
                if "examine" in as_list(a.get("verb"))):
             return False
+        if t.get("container") and any(
+                o.get("location") == tid or self.state.loc(i) == tid
+                for i, o in self.story.items.items()):
+            return False                     # it holds (or held) a find: a route to it
         words = [w for w in re.sub(r"[^\w\s'-]", " ", typed.lower()).split()
                  if w not in ("the", "a", "an", "some", "his", "her", "its", "their")]
         if not words:
@@ -548,7 +584,9 @@ class Game:
         if head.isdigit():
             return False                     # a number in a range ("1 to 12") it describes
         stem = head[:-2] if head.endswith("es") else head[:-1] if head.endswith("s") else head
-        if re.search(r"(?<![\w-])" + re.escape(stem) + r"(e?s)?(?![\w-])", own):
+        # a hyphen joins words without hiding them: "table" is named in "writing-table"
+        stem = stem.replace("-", " ")
+        if re.search(r"(?<!\w)" + re.escape(stem) + r"(e?s)?(?!\w)", own.replace("-", " ")):
             return False
         self.say(f"I looked at the {' '.join(words)}. There was nothing about it worth "
                  "setting down.")
@@ -1004,10 +1042,30 @@ class Game:
         p = tr["places"][place]
         self.say(p.get("text") or tr.get("text", "We took a hansom to {name}.").format(
             name=p.get("name", self.story.rooms[place]["name"])))
+        minutes = self.ride_minutes(self.state.room, place)
+        if minutes is not None:
+            self.state.counters[tr["time"]["counter"]] -= minutes
+            self.rode = True
         self.apply(tr.get("effects"))
         self.apply(p.get("effects"))
         if not self.finished:
             self.enter(place)
+
+    def ride_minutes(self, src: str, dst: str) -> int | None:
+        """case.travel.time = {counter, same, default, between = {"zone zone": minutes}},
+        each place with a `zone`: how long a ride takes, or None where rides are untimed."""
+        tr = self.story.case.get("travel") or {}
+        t = tr.get("time")
+        if not t:
+            return None
+        places = tr.get("places", {})
+        a, b = places.get(src, {}).get("zone"), places.get(dst, {}).get("zone")
+        if a is None or b is None:
+            return int(t.get("default", 0))
+        between = t.get("between", {})
+        if a == b:                           # "city city" may override `same`
+            return int(between.get(f"{a} {a}", t.get("same", t.get("default", 0))))
+        return int(between.get(f"{a} {b}", between.get(f"{b} {a}", t.get("default", 0))))
 
     def do_cab(self, cmd: Command) -> None:
         if not self.story.case.get("travel"):
@@ -1028,12 +1086,18 @@ class Game:
             return
         known = self.known_places()
         lines = []
+        here = self.state.room in (self.story.case["travel"].get("from") or [])
         for rid, p in known.items():
             mark = "  (you are here)" if rid == self.state.room else ""
+            minutes = self.ride_minutes(self.state.room, rid) if here else None
+            if minutes is not None and not mark:
+                mark = f"  (about {minutes} minutes)"
             lines.append(f"  {p.get('name', self.story.rooms[rid]['name'])}{mark}")
         self.say("PLACES IN LONDON", "heading")
         self.io.raw("\n".join(lines) + "\n")
         self.note("[CAB TO <place> from the street, or GO TO <place>.]")
+        if self.story.case["travel"].get("time") and not here:
+            self.note("[In the street, MAP also says how long each ride takes.]")
 
     def do_wait(self, cmd: Command) -> None:
         """Lets several turns pass (case.wait_turns), stopping early if anything happens."""

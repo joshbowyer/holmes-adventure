@@ -9,8 +9,8 @@ description = """
 Stockwell Park Road: tall, shabby, respectable houses with their area railings and their cards in the windows, APARTMENTS, and gaslight behind red blinds. No. 31, Mrs Ashlin's, was to the north, up three steps.
 """
 [rooms.stockwell.exits]
-north = { to = "ashlin_hall", aliases = ["no. 31", "no 31", "mrs ashlin's", "door", "steps", "in", "house"] }
-in = { to = "ashlin_hall", aliases = ["no. 31", "house"] }
+north = { to = "ashlin_hall", when = "ge:left:60", blocked = "No. 31 was bolted for the night, and the gas was out in the hall. Mrs Ashlin locks her door at eleven.", aliases = ["no. 31", "no 31", "mrs ashlin's", "door", "steps", "in", "house"] }
+in = { to = "ashlin_hall", when = "ge:left:60", blocked = "No. 31 was bolted for the night. Mrs Ashlin locks her door at eleven.", aliases = ["no. 31", "house"] }
 
 [rooms.ashlin_hall]
 name = "Mrs Ashlin's Hall"
@@ -27,12 +27,16 @@ up = { to = "landing", aliases = ["stair", "stairs", "first floor", "upstairs"] 
 name = "The First-Floor Landing"
 aliases = ["landing"]
 description = """
-A dim landing with two doors facing one another: the front room, which was Wilfrid Coulthard's, to the east, and the back room to the west, whose door stood open on a neat little room full of ledgers and a young man at a table. The stair went down to the hall.
+A dim landing with two doors facing one another: the front room, which was Wilfrid Coulthard's, to the east, and the back room to the west. The stair went down to the hall.
 """
+details = [
+  { when = "eq:day:0|lt:left:286", text = "The back room's door stood open on a neat little room full of ledgers, and a young man at a table." },
+  { when = ["ge:day:1", "ge:left:286"], text = "The back room's door was shut. Its lodger, Mrs Ashlin said, was a railway clerk, and not home from his office till a quarter past seven." },
+]
 [rooms.landing.exits]
 down = { to = "ashlin_hall", aliases = ["stair", "stairs", "hall"] }
 east = { to = "wilfrid_room", aliases = ["front room", "wilfrid's room", "his room", "east door"] }
-west = { blocked = "That was Mr Orpwood's own room, and he was in its doorway; I could talk to him from where I stood.", aliases = ["back room", "orpwood's room", "west door"] }
+west = { blocked = "That was another lodger's room, not Wilfrid Coulthard's, and I had no business in it.", aliases = ["back room", "orpwood's room", "west door"] }
 
 [rooms.wilfrid_room]
 name = "Wilfrid Coulthard's Room"
@@ -52,11 +56,12 @@ East Street, Walworth, which everybody calls East Lane: a narrow market street l
 """
 details = [
   { when = "eq:day:0", text = "The great Sunday morning market was long over. The barrows stood chained and empty under the street lamps, the gutters full of cabbage leaves, and people went to and fro between their doors and the public house." },
-  { when = "ge:day:1", text = "The evening market was in full cry, the barrows heaped with cabbages, oranges, whelks, and old boots under their flaring naphtha lamps, and a crowd shoving between them." },
+  { when = ["ge:day:1", "ge:left:60"], text = "The evening market was in full cry, the barrows heaped with cabbages, oranges, whelks, and old boots under their flaring naphtha lamps, and a crowd shoving between them. It runs, they told me, till eleven." },
+  { when = ["ge:day:1", "lt:left:60"], text = "The market was over for the night, the flares out and the barrows wheeled away." },
 ]
 [rooms.east_street.exits]
-east = { to = "cushion", aliases = ["crown and cushion", "the crown and cushion", "public house", "pub", "door", "in"] }
-in = { to = "cushion", aliases = ["crown and cushion"] }
+east = { to = "cushion", when = ["ge:left:-30", "ge:day:1|lt:left:361", "ge:day:1|ge:left:60"], blocked = "The Crown and Cushion was shut, its lamps out. On a Sunday the public houses open from six till eleven; on a weekday they keep open till half past twelve.", aliases = ["crown and cushion", "the crown and cushion", "public house", "pub", "door", "in"] }
+in = { to = "cushion", when = ["ge:left:-30", "ge:day:1|lt:left:361", "ge:day:1|ge:left:60"], blocked = "The Crown and Cushion was shut, its lamps out.", aliases = ["crown and cushion"] }
 
 [rooms.cushion]
 name = "The Crown and Cushion"
@@ -240,7 +245,7 @@ unknown_topic = '''"I couldn't say, sir," said Mrs Ashlin.'''
 unknown_show = '''Mrs Ashlin looked at it and shook her head.'''
 
 [[characters.ashlin.greeting]]
-text = '''"You're for Mr Wilfrid, sir? Oh, thank God. Anything, sir, anything at all. I've to stand up in that court against him on Wednesday and it's breaking my heart. Ask me about that night, or about him; and his room's at the top of the stair, just as he left it, though the police have had his shirt."'''
+text = '''"You're for Mr Wilfrid, sir? Oh, thank God. Anything, sir, anything at all. I've to stand up in that court against him on Wednesday and it's breaking my heart. Ask me about that night, or about him; and his room's at the top of the stair, just as he left it, though the police have had his shirt. Only I lock up at eleven, sir, for the lodgers' sake."'''
 
 [[characters.ashlin.topics.night]]
 aliases = ["that night", "the night", "thursday", "the tenth", "the 10th"]
@@ -261,6 +266,7 @@ effects = ["clue:ashlin_him"]
 name = "Mr Orpwood"
 aliases = ["orpwood", "mr orpwood", "young man", "clerk", "lodger"]
 location = "landing"
+visible_when = "eq:day:0|lt:left:286"
 description = "Mr Orpwood: a thin, exact, sandy young man with steel spectacles and sleeve-protectors, a clerk in the Railway Clearing House, who looked at me as though I were an account that would not balance."
 presence = "Mr Orpwood stood in the doorway of the back room, pen in hand."
 unknown_topic = '''"I have no idea," said Mr Orpwood.'''
@@ -282,6 +288,7 @@ effects = ["clue:orpwood"]
 name = "Spud Murphy"
 aliases = ["murphy", "spud murphy", "spud", "patrick murphy", "coster", "costermonger"]
 location = "east_street"
+visible_when = "ge:left:60"
 description = "Patrick 'Spud' Murphy, costermonger: a wiry little red-haired man in a pearl-buttoned waistcoat, with a cheerful eye and a nose that had lately been broken, still swollen purple and green across the bridge."
 presence = "On the nearest barrow sat a little red-haired coster with a swollen purple nose, whistling."
 unknown_topic = '''"Ah, go on, guv'nor," said Murphy.'''

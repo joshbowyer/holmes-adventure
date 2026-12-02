@@ -1,4 +1,5 @@
 # Hints in order. No `ready` step: the closing comes at Wednesday's luncheon adjournment.
+# The plain tiers give the hours that matter, since people keep their own (case.toml).
 
 [[hints]]
 id = "papers"
@@ -14,33 +15,33 @@ text = "At Baker Street, TALK TO HOLMES, and ASK HIM ABOUT THE CASE."
 [[hints]]
 id = "lamp"
 done = "clue:lamp"
-texts = [ "\"The constable saw him plain under the lamp, Watson. Ask the man who lights it.\"" ]
+texts = [ "\"The constable saw him plain under the lamp, Watson. Ask the man who lights it; and he lights it at dusk.\"" ]
 [[hints.parts]]
 done = "clue:lamp"
-text = "CAB TO CAMBERWELL GROVE, TALK TO TOLLEY, the lamplighter, and ASK HIM ABOUT THE LAMP."
+text = "Between five and seven in the evening, when the lamps are lit, CAB TO CAMBERWELL GROVE, TALK TO TOLLEY, the lamplighter, and ASK HIM ABOUT THE LAMP. After seven he has gone on along his round."
 
 [[hints]]
 id = "house"
 done = ["clue:sowden_night", "clue:stand", "clue:sowden_lily"]
-texts = [ "\"The housekeeper was in the house, Watson, and has had ten days to think. Hear her again.\"" ]
+texts = [ "\"The housekeeper was in the house, Watson, and has had ten days to think. Hear her again, before she locks up for the night.\"" ]
 [[hints.parts]]
 done = "clue:sowden_night"
-text = "In Camberwell Grove go WEST into No. 9 and DOWN to the kitchen; TALK TO MRS SOWDEN, and ASK HER ABOUT THAT NIGHT."
+text = "Before ten at night, in Camberwell Grove go WEST into No. 9 and DOWN to the kitchen; TALK TO MRS SOWDEN, and ASK HER ABOUT THAT NIGHT."
 [[hints.parts]]
 done = "clue:stand"
-text = "ASK MRS SOWDEN ABOUT THE STICK."
+text = "Before ten at night, ASK MRS SOWDEN ABOUT THE STICK."
 [[hints.parts]]
 done = "clue:sowden_lily"
-text = "ASK MRS SOWDEN ABOUT LILY."
+text = "Before ten at night, ASK MRS SOWDEN ABOUT LILY."
 
 [[hints]]
 id = "gresley"
 when = "clue:depositions"
 done = "clue:notebook"
-texts = [ "\"The Inspector gave the magistrate the prisoner's words, Watson. Who else heard them, and wrote them down?\"" ]
+texts = [ "\"The Inspector gave the magistrate the prisoner's words, Watson. Who else heard them, and wrote them down? He works by night.\"" ]
 [[hints.parts]]
 done = "clue:notebook"
-text = "CAB TO CHURCH STREET, go NORTH into the police station, TALK TO GRESLEY, and ASK HIM ABOUT WHAT THE PRISONER SAID."
+text = "Constable Gresley is on night duty. Between half past nine and ten, CAB TO CHURCH STREET and go NORTH into the police station; after ten he is on his beat at the corner in Camberwell Grove. TALK TO THE CONSTABLE, and ASK HIM ABOUT WHAT THE PRISONER SAID."
 
 [[hints]]
 id = "stockwell"
@@ -49,13 +50,13 @@ done = ["clue:ashlin_coat", "clue:orpwood", "clue:uncle_letter"]
 texts = [ "\"The constable saw a light coat, Watson. Where was the prisoner's light coat?\"" ]
 [[hints.parts]]
 done = "clue:ashlin_coat"
-text = "CAB TO STOCKWELL, go NORTH, TALK TO MRS ASHLIN, and ASK HER ABOUT HIS COAT."
+text = "Before eleven at night, CAB TO STOCKWELL, go NORTH, TALK TO MRS ASHLIN, and ASK HER ABOUT HIS COAT."
 [[hints.parts]]
 done = "clue:orpwood"
-text = "At Mrs Ashlin's go UP, TALK TO MR ORPWOOD, and ASK HIM ABOUT THE PAPER."
+text = "At Mrs Ashlin's go UP, TALK TO MR ORPWOOD, and ASK HIM ABOUT THE PAPER. On a weekday he is not home from his office till a quarter past seven."
 [[hints.parts]]
 done = "clue:uncle_letter"
-text = "At Mrs Ashlin's go UP and EAST into the prisoner's room, EXAMINE THE WRITING-TABLE, and TAKE THE LETTER."
+text = "Before eleven at night, at Mrs Ashlin's go UP and EAST into the prisoner's room, EXAMINE THE WRITING-TABLE, and TAKE THE LETTER."
 
 [[hints]]
 id = "walworth"
@@ -64,7 +65,16 @@ done = "clue:murphy"
 texts = [ "\"Blood on a cuff, Watson, and cut knuckles. Somebody somewhere has a sore face, and would know the prisoner's.\"" ]
 [[hints.parts]]
 done = "clue:murphy"
-text = "TAKE THE ILLUSTRATED PAPER at Baker Street, CAB TO EAST STREET, TALK TO SPUD MURPHY, the coster with the broken nose, and SHOW THE PAPER TO MURPHY."
+text = "TAKE THE ILLUSTRATED PAPER at Baker Street; then, before eleven at night, CAB TO EAST STREET, TALK TO SPUD MURPHY, the coster with the broken nose, and SHOW THE PAPER TO MURPHY."
+
+[[hints]]
+id = "ambrey"
+when = "eq:day:1"
+done = "clue:ambrey_settlement"
+texts = [ "\"The Crown's solicitor is waiting in the hall of the Old Bailey when the court rises this evening, Watson, but not for long. Speak to him before he speaks to the jury.\"" ]
+[[hints.parts]]
+done = "clue:ambrey_settlement"
+text = "On Monday, as soon as the court rises, go NORTH into the hall of the Old Bailey, TALK TO MR AMBREY, and ASK HIM ABOUT THE SETTLEMENT. He leaves at a quarter to six."
 
 [[hints]]
 id = "desk"
@@ -73,22 +83,13 @@ done = ["clue:hopkins_desk", "clue:press_copy", "clue:bank_letter"]
 texts = [ "\"The old man wrote about the settlement and the bank, Watson, and a man of business keeps copies of his letters. Where are his?\"" ]
 [[hints.parts]]
 done = "clue:hopkins_desk"
-text = "With the old man's letter, CAB TO SCOTLAND YARD, go NORTH, and SHOW THE LETTER TO HOPKINS."
+text = "On a weekday before nine at night, with the old man's letter, CAB TO SCOTLAND YARD, go NORTH, and SHOW THE LETTER TO HOPKINS."
 [[hints.parts]]
 done = "clue:press_copy"
-text = "At No. 9, go NORTH into the study, OPEN THE BUREAU, and EXAMINE THE LETTER BOOK."
+text = "Before ten at night, at No. 9 go NORTH into the study, OPEN THE BUREAU, and EXAMINE THE LETTER BOOK."
 [[hints.parts]]
 done = "clue:bank_letter"
 text = "In the study, EXAMINE THE BANK LETTER in the bureau."
-
-[[hints]]
-id = "ambrey"
-when = "eq:day:1"
-done = "clue:ambrey_settlement"
-texts = [ "\"The Crown's solicitor is waiting in the hall of the Old Bailey this evening, Watson. Speak to him before he speaks to the jury.\"" ]
-[[hints.parts]]
-done = "clue:ambrey_settlement"
-text = "On Monday evening, CAB TO THE OLD BAILEY, go NORTH, TALK TO MR AMBREY, and ASK HIM ABOUT THE SETTLEMENT."
 
 [[hints]]
 id = "newgate"
@@ -97,7 +98,7 @@ done = "clue:wilfrid_note"
 texts = [ "\"You know where the prisoner was, Watson. So does someone who has promised to say nothing.\"" ]
 [[hints.parts]]
 done = "clue:wilfrid_note"
-text = "At the Old Bailey go NORTH and DOWN to the cells; TALK TO WILFRID, and ASK HIM ABOUT LILY."
+text = "Before eight at night, at the Old Bailey go NORTH and DOWN to the cells; TALK TO WILFRID, and ASK HIM ABOUT LILY."
 
 [[hints]]
 id = "lily"
@@ -106,7 +107,7 @@ done = "clue:lily_will"
 texts = [ "\"Take her his note, Watson.\"" ]
 [[hints.parts]]
 done = "clue:lily_will"
-text = "CAB TO EAST STREET, go EAST into the Crown and Cushion, and SHOW THE NOTE TO LILY."
+text = "CAB TO EAST STREET, go EAST into the Crown and Cushion while it is open, and SHOW THE NOTE TO LILY."
 
 [[hints]]
 id = "club"
@@ -121,7 +122,7 @@ done = "clue:porter_book"
 text = "CAB TO ST JAMES'S STREET, go EAST into the Hermitage, and SHOW THE SUBPOENA TO LEDSHAM, the porter."
 [[hints.parts]]
 done = "clue:merriman"
-text = "In St James's Street, TALK TO MERRIMAN, the cabman at the head of the rank, and ASK HIM ABOUT MR AMBREY."
+text = "In St James's Street after seven, when the night cabs come on, TALK TO MERRIMAN, the cabman at the head of the rank, and ASK HIM ABOUT MR AMBREY."
 
 [[hints]]
 id = "quarles"
@@ -133,4 +134,4 @@ done = "clue:fox_pot|clue:fenner"
 text = "CAB TO GROVE PARK, go NORTH into Mrs Fenner's, and EXAMINE THE PEWTER POT."
 [[hints.parts]]
 done = "clue:larkin"
-text = "From Grove Park go EAST into the Fox on the Hill, TALK TO the pot-boy, and ASK HIM ABOUT MR QUARLES."
+text = "From Grove Park go EAST into the Fox on the Hill while it is open, TALK TO the pot-boy, and ASK HIM ABOUT MR QUARLES. On a weekday he is out on his round from nine till eleven."

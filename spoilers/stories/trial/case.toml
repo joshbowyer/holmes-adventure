@@ -8,12 +8,14 @@ start = "bs_room"
 counsel = "Mr Verey"
 coin_name = "sixpence"
 coin_plural = "sixpences"
+wait_turns = 1
+wait_text = "I waited a quarter of an hour."
 hint_intro = "I gave Holmes a sixpence. He dropped it into the pocket of his dressing-gown without looking at it."
 hint_none = "\"You have the facts, Watson,\" said Holmes. \"Now see that the jury has them too. A fact found on Sunday and never put to a witness is no use to a man in the dock.\""
 hint_broke = "I had no sixpence about me. \"Then go and look for one, Watson,\" said Holmes. \"London is full of them, and so is this case.\""
 help = [
   "| This case:      RETIRE (or SLEEP) ends the evening early; the court sits next morning",
-  "|                 STATUS shows the day, and the hours of the evening left",
+  "|                 STATUS (or TIME) shows the day and the hour; WAIT lets a quarter of an hour pass",
   "|                 In court, choose Mr Verey's questions by number, or Enter for no more",
   "|                 ACCUSE gives Mr Verey your case, at Wednesday's luncheon adjournment",
 ]
@@ -25,8 +27,10 @@ It was late on the afternoon of Sunday, the 20th of October, 1901, that Mr Verey
 Holmes had been lying back with his eyes closed. He opened them. "It is a better reason than most juries are given," said he. "Very well, Mr Verey. I shall sit behind you in court by day and watch your witnesses. My evenings, I am sorry to say, are promised for this week to a gentleman at the Foreign Office, on a matter I may neither leave nor speak of. But a trial is won between the sittings, and someone must go about London in the evenings asking the questions that the police did not think worth asking. Watson shall do that. And when he has found a thing out, I beg you will put his questions as if they were mine."
 
 Verey looked at me doubtfully, and then at Holmes, and laid a fat bundle of papers on our table. "The depositions," said he. "Everything the Crown will call. My chambers are in Pump Court, in the Temple, if you want me; I shall be there every evening until one in the morning. Three days, gentlemen. The Crown will take two of them. On Wednesday I open the defence, and after the luncheon adjournment I address the jury, and the jury goes out."
+
+He took up his hat. It was a quarter to six, and the lamps were lit in Baker Street.
 """
-intro_note = "[This case runs over three evenings and three days in court. In the evenings you may go where you like in London (from the street, CAB TO any place you have heard of; MAP lists them) until about one in the morning, or RETIRE early. A cab ride takes some time; so does everything else. STATUS shows the time left. Each morning the court sits, and you choose the questions Mr Verey puts to each witness (you may type NOTEBOOK there to look at your notes). Anything you have found counts only once a witness has said it in court. On Wednesday, at the luncheon adjournment, you give Mr Verey your case for his closing speech with ACCUSE. Sixpences found while exploring buy hints from Holmes with HINT.]"
+intro_note = "[This case runs over three evenings and three days in court. In the evenings you may go where you like in London (from the street, CAB TO any place you have heard of; MAP lists them, and in the street says how long each ride takes) until midnight, or RETIRE early. Everything takes time: a look at something a few minutes, a question nearer ten, a cab across the river the better part of an hour. People keep their own hours, and doors shut at night. There is more to do than there are hours to do it in, so choose. STATUS (or TIME) shows the hour. Each morning the court sits, and you choose the questions Mr Verey puts to each witness (you may type NOTEBOOK there to look at your notes). Anything you have found counts only once a witness has said it in court. On Wednesday, at the luncheon adjournment, you give Mr Verey your case for his closing speech with ACCUSE. Sixpences found while exploring buy hints from Holmes with HINT.]"
 parts = [
   { id = "papers", title = "The Crown's case" },
   { id = "camberwell", title = "Camberwell" },
@@ -36,35 +40,99 @@ parts = [
 ]
 
 [case.counters]
-left = 540
+left = 375
 day = 0
 
 [verbs]
 retire = ["retire", "sleep", "rest", "bed"]
 
 # ================================================================ the clock
-# `left`: minutes of the evening before one in the morning. Every timed command costs
-# two, a cab ride eighteen more. `day`: 0 Sunday, 1 Monday, 2 Tuesday. At the end of an
-# evening (or RETIRE) the next sitting plays; Tuesday's sitting takes the checkpoint a
-# wrong verdict goes back to.
+# `left`: minutes of the evening before midnight (375 is 5:45 p.m. on Sunday; 405 is
+# 5:15 p.m. on Monday, when the court has risen; 345 is 6:15 p.m. on Tuesday, which
+# ends at nine, when Holmes needs Watson at Baker Street: left 180). Each command spends minutes by its verb
+# (case.clock); a cab ride spends its own (case.travel.time). `day`: 0 Sunday, 1 Monday,
+# 2 Tuesday, 3 Wednesday's luncheon adjournment. At the end of an evening (or RETIRE)
+# the next sitting plays; Tuesday's sitting takes the checkpoint a wrong verdict goes
+# back to. People keep hours (visible_when), and doors shut (exits' when, and the
+# turn events below that see Watson out at closing).
+
+[case.clock]
+counter = "left"
+end = "24:00"
+when = "!flag:wed_done"
+default = 2
+costs = { go = 1, take = 1, drop = 1, open = 2, close = 1, examine = 4, use = 3, talk = 4, ask = 8, show = 8, tell = 8, wait = 15, retire = 0 }
+
+# ---- who comes and goes
 
 [[case.every_turn]]
-when = "!flag:wed_done"
-effects = ["add:left:-2"]
+when = ["lt:left:121", "loc:gresley:station", "at:station"]
+text = "The station clock struck ten. Gresley buttoned his cape, took his lantern, and went out to his beat."
+effects = ["move:gresley:grove"]
+
+[[case.every_turn]]
+when = ["lt:left:121", "loc:gresley:station", "at:grove"]
+text = "A young constable in a wet cape came up the hill with his lantern and took his stand at the corner of Grove Lane."
+effects = ["move:gresley:grove"]
+
+[[case.every_turn]]
+when = ["lt:left:121", "loc:gresley:station"]
+effects = ["move:gresley:grove"]
+
+[[case.every_turn]]
+when = ["lt:left:375", "loc:ambrey:bailey_hall", "at:bailey_hall"]
+text = "Mr Ambrey folded his Times, looked at his watch, and went out into the street, where a cab was waiting for him."
+effects = ["move:ambrey:nowhere"]
+
+[[case.every_turn]]
+when = ["lt:left:375", "loc:ambrey:bailey_hall"]
+effects = ["move:ambrey:nowhere"]
+
+# ---- doors that shut
+
+[[case.every_turn]]
+when = ["lt:left:240", "at:bailey_hall|at:cells"]
+text = "A warder came jingling his keys: the prison was shutting for the night, and the hall with it. I was shown out into the street."
+effects = ["goto:bailey_street"]
+
+[[case.every_turn]]
+when = ["lt:left:180", "at:hopkins_room"]
+text = "Nine o'clock struck on Big Ben. Hopkins stood up and reached for his hat. \"I'm off duty, Doctor, and so is this room,\" said he, and saw me down to the Embankment."
+effects = ["goto:whitehall_place"]
+
+[[case.every_turn]]
+when = ["lt:left:120", "at:no9_hall|at:study|at:drawing_room|at:kitchen|at:garden"]
+text = "Mrs Sowden came to me with her candle. \"It's ten, sir,\" said she, \"and I lock up at ten, and go up; I'll not sit up in this house, not now.\" I could not keep her, and she saw me out and put up the chain behind me."
+effects = ["goto:grove"]
+
+[[case.every_turn]]
+when = ["lt:left:60", "at:ashlin_hall|at:landing|at:wilfrid_room"]
+text = "Mrs Ashlin was turning down the gas. \"Eleven, sir,\" said she apologetically, \"and I lock the door at eleven, for the lodgers' sake.\" I said good night, and she bolted it behind me."
+effects = ["goto:stockwell"]
+
+[[case.every_turn]]
+when = ["at:cushion", "lt:left:60", "lt:left:-30|eq:day:0"]
+text = "\"Time, gentlemen, please!\" Kember was calling time and putting the lights out, and I went out with the rest into East Street."
+effects = ["goto:east_street"]
+
+[[case.every_turn]]
+when = ["at:fox", "lt:left:60", "lt:left:-30|eq:day:0"]
+text = "The landlord of the Fox called time, and I went out with the last of his customers into Grove Park."
+effects = ["goto:grove_park"]
 
 [[case.every_turn]]
 when = ["eq:day:0", "lt:left:1"]
-text = "It was past one o'clock in the morning, and I could do no more that night. I went home to Baker Street and to bed."
+text = "It was midnight, and I could do no more that night. I went home to Baker Street and to bed."
 effects = ["sitting:monday"]
 
 [[case.every_turn]]
 when = ["eq:day:1", "lt:left:1"]
-text = "It was past one o'clock in the morning, and I could do no more that night. I went home to Baker Street and to bed."
+text = "It was midnight, and I could do no more that night. I went home to Baker Street and to bed."
 effects = ["sitting:tuesday"]
 
 [[case.every_turn]]
-when = ["eq:day:2", "lt:left:1"]
-text = "It was past one o'clock in the morning, and I could do no more that night. I went home to Baker Street and to bed."
+when = ["eq:day:2", "lt:left:181"]
+text = "It was nine o'clock, and I had given Holmes my word. I went home to Baker Street, where he was waiting in his hat and coat with a locked despatch box under his arm. \"Sit with this till I come back, Watson,\" said he, \"and open the door to nobody but a King's Messenger.\" He came back at two, grey with fatigue, and took the box away without a word, and I went to bed."
 effects = ["sitting:wednesday"]
 
 [[case.every_turn]]
@@ -100,124 +168,116 @@ effects = ["sitting:tuesday"]
 id = "retire_tuesday"
 verb = "retire"
 when = "eq:day:2"
-text = "I went home to Baker Street and to bed early, to be fresh for the court."
+text = "I went home to Baker Street early. At nine Holmes went out in his hat and coat and left me sitting up with a locked despatch box, to open the door to nobody but a King's Messenger; he came back at two and took it away without a word, and I went to bed."
 effects = ["sitting:wednesday"]
 
 [[case.status]]
 when = "eq:day:0"
-text = "[Sunday 20 October, evening: the trial opens tomorrow at ten."
+text = "[Sunday 20 October, {time}; the trial opens at ten tomorrow; I must be in bed by midnight.]"
 
 [[case.status]]
 when = "eq:day:1"
-text = "[Monday 21 October, evening: the Crown's case goes on tomorrow at ten."
+text = "[Monday 21 October, {time}; the Crown's case goes on at ten tomorrow; I must be in bed by midnight.]"
 
 [[case.status]]
 when = "eq:day:2"
-text = "[Tuesday 22 October, evening: tomorrow the defence, the closing speeches, and the verdict."
+text = "[Tuesday 22 October, {time}; tomorrow the defence, the speeches, and the verdict; I must be at Baker Street for Holmes at nine.]"
 
 [[case.status]]
 when = "eq:day:3"
 text = "[Wednesday 23 October, the luncheon adjournment: the court sits again for the speeches in about {left} minutes. ACCUSE gives Mr Verey your case.]"
 
-[[case.status]]
-when = ["ge:left:540", "lt:day:3"]
-text = "About nine hours left before I must sleep.]"
-
-[[case.status]]
-when = ["ge:left:480", "lt:left:540", "lt:day:3"]
-text = "About eight hours left before I must sleep.]"
-
-[[case.status]]
-when = ["ge:left:420", "lt:left:480", "lt:day:3"]
-text = "About seven hours left before I must sleep.]"
-
-[[case.status]]
-when = ["ge:left:360", "lt:left:420", "lt:day:3"]
-text = "About six hours left before I must sleep.]"
-
-[[case.status]]
-when = ["ge:left:300", "lt:left:360", "lt:day:3"]
-text = "About five hours left before I must sleep.]"
-
-[[case.status]]
-when = ["ge:left:240", "lt:left:300", "lt:day:3"]
-text = "About four hours left before I must sleep.]"
-
-[[case.status]]
-when = ["ge:left:180", "lt:left:240", "lt:day:3"]
-text = "About three hours left before I must sleep.]"
-
-[[case.status]]
-when = ["ge:left:120", "lt:left:180", "lt:day:3"]
-text = "About two hours left before I must sleep.]"
-
-[[case.status]]
-when = ["ge:left:60", "lt:left:120", "lt:day:3"]
-text = "About an hour left before I must sleep.]"
-
-[[case.status]]
-when = ["lt:left:60", "lt:day:3"]
-text = "Less than an hour left before I must sleep.]"
-
 # ================================================================ travel
+# Ride times by district (MAP shows them from the street). Camberwell holds the Grove,
+# Grove Park and Church Street; the City holds the Temple, the Old Bailey and the Yard.
 
 [case.travel]
 from = ["bs_street", "pump_court", "bailey_street", "grove", "church_street", "stockwell", "east_street", "st_james_street", "whitehall_place", "grove_park"]
 not_here = "There was no cab to be had indoors. I must go out into the street first."
 text = "I took a hansom to {name}."
-effects = ["add:left:-18"]
+
+[case.travel.time]
+counter = "left"
+same = 5
+[case.travel.time.between]
+"city city" = 10
+"baker west" = 20
+"baker city" = 25
+"baker camberwell" = 45
+"baker stockwell" = 40
+"baker walworth" = 45
+"west city" = 15
+"west camberwell" = 40
+"west stockwell" = 30
+"west walworth" = 35
+"city camberwell" = 35
+"city stockwell" = 30
+"city walworth" = 25
+"camberwell stockwell" = 20
+"camberwell walworth" = 15
+"stockwell walworth" = 15
 
 [case.travel.places.bs_street]
+zone = "baker"
 name = "Baker Street"
 aliases = ["baker street", "home", "221b", "our rooms", "holmes"]
 text = "I took a hansom back to Baker Street."
 
 [case.travel.places.pump_court]
+zone = "city"
 name = "Pump Court"
 aliases = ["pump court", "the temple", "temple", "verey's chambers", "mr verey's chambers", "chambers", "verey"]
 text = "I drove down Fleet Street to the Temple, and walked through into Pump Court, where a lamp burned in Mr Verey's window."
 
 [case.travel.places.bailey_street]
+zone = "city"
 name = "the Old Bailey"
 aliases = ["old bailey", "the old bailey", "central criminal court", "the court", "court", "newgate"]
 text = "I drove to the Old Bailey, where the old Sessions House stands in the shadow of Newgate's black wall."
 
 [case.travel.places.grove]
+zone = "camberwell"
 name = "Camberwell Grove"
 aliases = ["camberwell grove", "camberwell", "the grove", "no. 9", "no 9", "number nine", "coulthard's house", "the house"]
 text = "I drove south over the river to Camberwell, and up the long hill of Camberwell Grove under its plane trees."
 
 [case.travel.places.church_street]
+zone = "camberwell"
 name = "Church Street, Camberwell"
 aliases = ["church street", "church street camberwell", "camberwell police station", "police station", "the police station", "gresley"]
 when = "clue:depositions"
 text = "I drove to Church Street, Camberwell, and the police station with its blue lamp."
 
 [case.travel.places.stockwell]
+zone = "stockwell"
 name = "Stockwell Park Road"
 aliases = ["stockwell park road", "stockwell", "mrs ashlin's", "ashlin's", "wilfrid's lodgings", "his lodgings", "lodgings"]
 when = "clue:depositions"
 text = "I drove to Stockwell Park Road, a street of tall, shabby, respectable houses with cards in their windows."
 
 [case.travel.places.east_street]
+zone = "walworth"
 name = "East Street, Walworth"
 aliases = ["east street", "walworth", "east street walworth", "the crown and cushion", "crown and cushion", "east lane"]
 when = "clue:sowden_lily"
 text = "I drove to Walworth, and left the cab at the end of East Street."
 
 [case.travel.places.st_james_street]
+zone = "west"
 name = "St James's Street"
 aliases = ["st james's street", "st james street", "st james's", "the hermitage", "hermitage", "hermitage club", "the hermitage club", "club"]
 when = "clue:ambrey_club"
 text = "I drove to St James's Street, where the clubs stand lit and silent behind their tall windows, and the cabs wait along the kerb."
 
 [case.travel.places.whitehall_place]
+zone = "city"
 name = "Scotland Yard"
 aliases = ["scotland yard", "new scotland yard", "the yard", "yard", "the embankment", "embankment", "hopkins", "inspector hopkins"]
 when = "clue:depositions"
 text = "I drove down to the Embankment and the red-and-white turrets of New Scotland Yard."
 
 [case.travel.places.grove_park]
+zone = "camberwell"
 name = "Grove Park"
 aliases = ["grove park", "quarles's lodgings", "mr quarles's lodgings", "quarles's rooms", "denmark hill"]
 when = "clue:quarles"
@@ -234,8 +294,8 @@ Mr Pargiter, K.C., opened for the Crown in an hour, smoothly and without heat. T
 
 Then he called his witnesses. Holmes leaned to me. "Your questions, Watson," said he, very low. "Mr Verey will put no more than two to any of them; a jury tires of a fishing defence. Choose well."
 """
-outro = "The court rose at four. Wilfrid Coulthard was taken down to the cells, and Mr Pargiter gathered his papers like a man well content with his day."
-effects = ["setn:day:1", "setn:left:540", "move:wilfrid:cells", "move:ambrey:bailey_hall", "goto:bailey_street"]
+outro = "The court sat late over the surgeon, and rose at five. Wilfrid Coulthard was taken down to the cells, and Mr Pargiter gathered his papers like a man well content with his day. Out in the hall Mr Ambrey, who was to be the Crown's witness tomorrow, sat down on a bench with The Times to wait for a word with Mr Pargiter's junior, and Holmes went off to his Foreign Office despatches. It was a quarter past five."
+effects = ["setn:day:1", "setn:left:405", "move:wilfrid:cells", "move:ambrey:bailey_hall", "move:gresley:station", "goto:bailey_street"]
 
 [[case.sittings.monday.witnesses]]
 who = "gresley"
@@ -388,8 +448,8 @@ title = "THE CENTRAL CRIMINAL COURT: TUESDAY, THE SECOND DAY"
 intro = """
 On Tuesday the court was fuller; the newspapers had found the case. Wilfrid Coulthard came up into the dock looking as if he had not slept, and looked once at the gallery, quickly, and away. Holmes took his seat behind Mr Verey. "The police today, Watson," said he, "and then the solicitor, and the landlady. Two questions apiece."
 """
-outro = "The Crown closed its case at a quarter to four. Mr Verey would open the defence in the morning. The court rose, and Holmes went home to Baker Street and his Foreign Office despatches with his hands in his pockets, whistling under his breath."
-effects = ["setn:day:2", "setn:left:540", "move:ambrey:nowhere", "goto:bailey_street", "checkpoint"]
+outro = "Mr Ambrey was a long while in the box, and Mrs Ashlin after him, and the Crown closed its case at six. Mr Verey would open the defence in the morning. The court rose. On the steps Holmes took my arm. \"I must have you at Baker Street at nine tonight, Watson, without fail,\" said he, very low. \"The Foreign Office business comes to a head, and I need a man I can trust in our rooms while I am out. Until nine the evening is yours.\" He went off with his hands in his pockets, whistling under his breath. It was a quarter past six: I had less than three hours."
+effects = ["setn:day:2", "setn:left:345", "move:ambrey:nowhere", "move:gresley:station", "goto:bailey_street", "checkpoint"]
 
 [[case.sittings.tuesday.witnesses]]
 who = "hopkins"
@@ -718,66 +778,70 @@ effects = ["clue:court_slip"]
 # ================================================================ tests
 
 [test]
+# Doing everything takes nearly every minute: each evening of the walkthrough must end
+# (at RETIRE) with at most this much of `left` unspent. Tuesday ends at nine (left 180).
+pressure = { at = "retire", counter = "left", spare = [30, 45, 225] }
 walkthrough = [
-  # ---- Sunday: Baker Street, the Temple
-  "examine depositions", "talk to holmes", "ask holmes about the case", "ask holmes about the blood",
-  "examine mantelpiece", "take sixpence", "take illustrated paper", "go down",
-  "cab to pump court", "examine pump", "take sixpence", "go up", "talk to verey", "ask verey about the trial",
-  "ask verey about the crown's witnesses", "ask verey about our own",
-  "talk to hoddle", "ask hoddle about the court", "examine high desk", "take sixpence", "go down",
-  # ---- Camberwell Grove and No. 9
-  "cab to camberwell grove", "talk to lamplighter", "ask lamplighter about my round", "ask lamplighter about the lamp",
+  # ---- Sunday, 5:45: the depositions, and straight to Camberwell before the lamplighter goes
+  "examine depositions", "take illustrated paper", "go down",
+  "cab to camberwell grove", "talk to lamplighter", "ask lamplighter about the lamp", "ask lamplighter about my round",
   "examine lamp", "examine corner",
+  # ---- No. 9, before Mrs Sowden locks up at ten
   "go west", "examine hall stand", "go down", "talk to mrs sowden", "ask mrs sowden about that night",
   "ask mrs sowden about the stick", "ask mrs sowden about lily", "ask mrs sowden about the will", "examine bells",
   "go west", "examine sundial", "take sixpence", "examine green door", "go east", "go up",
   "go west", "talk to old gentleman", "ask quarles about him", "ask quarles about the day", "go east",
   "go north", "examine bureau", "examine copying press", "go south", "go east",
   "go south", "examine green door", "go north",
-  # ---- Grove Park and the Fox
-  "cab to grove park", "go north", "talk to mrs fenner", "ask mrs fenner about him", "examine pewter pot",
-  "examine pawn tickets", "go down", "go east", "talk to pot-boy", "ask pot-boy about my round",
-  "ask pot-boy about mr quarles", "examine bar", "take sixpence", "go west",
-  # ---- the police station
-  "cab to church street", "go north", "talk to sergeant", "ask sergeant about the beat", "examine occurrence book",
-  "talk to gresley", "ask gresley about that night", "ask gresley about the prisoner", "examine counter", "take sixpence", "go south",
-  # ---- Stockwell
+  # ---- Stockwell, before eleven
   "cab to stockwell", "go north", "talk to mrs ashlin", "ask mrs ashlin about that night", "ask mrs ashlin about his coat",
   "ask mrs ashlin about him", "go up", "talk to orpwood", "ask orpwood about the paper", "go east",
   "examine fawn overcoat", "examine photograph", "examine writing-table", "take letter", "examine letter",
   "examine washstand", "take sixpence", "go west", "go down", "go south",
-  # ---- Walworth
+  # ---- Walworth, before the coster goes home and the house shuts at eleven
   "cab to east street", "talk to coster", "ask coster about his nose", "show illustrated paper to murphy",
-  "examine barrows", "take sixpence", "examine st peter's", "go east", "talk to landlord", "ask landlord about the house",
-  "show illustrated paper to landlord", "talk to girl", "ask girl about my place here", "examine bar", "take sixpence", "go west",
-  # ---- Scotland Yard
-  "cab to scotland yard", "go north", "talk to hopkins", "ask hopkins about the case", "ask hopkins about the exhibits",
-  "examine walking stick", "examine shirt", "go south", "retire",
+  "go east", "talk to girl", "ask girl about my place here", "go west",
+  # ---- the constable on his beat, and the station
+  "cab to camberwell grove", "talk to constable", "ask gresley about that night", "ask gresley about the prisoner",
+  "cab to church street", "go north", "talk to sergeant", "ask sergeant about the beat", "examine occurrence book",
+  "retire",
   # ---- Monday in court
   "lamp", "write",
   "how long", "whose blood",
   "stick", "opened",
-  # ---- Monday evening: the Old Bailey
-  "go north", "talk to silver-haired man", "ask ambrey about the will", "ask ambrey about the settlement",
+  # ---- Monday, 4:45: the Old Bailey, before Ambrey goes
+  "go north", "talk to silver-haired man", "ask ambrey about the settlement", "ask ambrey about the will",
   "ask ambrey about the desk", "examine benches", "take sixpence",
   "go down", "talk to wilfrid", "ask wilfrid about my uncle", "ask wilfrid about his letter", "ask wilfrid about my stick",
   "ask wilfrid about lily", "go up", "go south",
-  # ---- the bureau
-  "cab to scotland yard", "go north", "show uncle's letter to hopkins", "go south",
+  # ---- the Yard before nine, and the seal
+  "cab to scotland yard", "go north", "talk to hopkins", "ask hopkins about the case", "ask hopkins about the exhibits",
+  "examine walking stick", "examine shirt", "show uncle's letter to hopkins", "go south",
+  # ---- the bureau, before ten
   "cab to camberwell grove", "go west", "go north", "open bureau", "examine letter book", "take letter book",
   "examine bank letter", "take bank letter", "go south", "go east",
+  # ---- Grove Park and the Fox, before the pot-boy goes out on his round at nine
+  "cab to grove park", "go north", "examine pewter pot", "go down",
+  "go east", "talk to pot-boy", "ask pot-boy about mr quarles", "ask pot-boy about my round", "examine bar", "take sixpence", "go west",
+  "go north", "talk to mrs fenner", "ask mrs fenner about him", "examine pawn tickets", "go down",
+  "cab to church street", "go north", "examine counter", "take sixpence", "go south",
   # ---- Lily
-  "cab to east street", "go east", "show note to girl", "go west",
-  "cab to baker street", "go up", "talk to holmes", "ask holmes about the court", "retire",
+  "cab to east street", "examine barrows", "take sixpence", "examine st peter's",
+  "go east", "talk to landlord", "ask landlord about the house", "show illustrated paper to landlord",
+  "talk to girl", "examine bar", "take sixpence", "go west",
+  "cab to baker street", "go up", "talk to holmes", "ask holmes about the court", "ask holmes about the case",
+  "ask holmes about the blood", "examine mantelpiece", "take sixpence", "retire",
   # ---- Tuesday in court
   "knuckles", "taken",
   "nephew", "dividends",
   "coat", "", "y",
-  # ---- Tuesday evening: the subpoena, the club, the rank
-  "cab to pump court", "go up", "show letter book to verey", "go down",
-  "cab to st james's street", "talk to cabman", "ask cabman about the rank", "go east", "talk to porter",
+  # ---- Tuesday, 6:15, till nine: the subpoena, the club, and the night cabs on the rank
+  "cab to pump court", "examine pump", "take sixpence", "go up", "talk to verey", "show letter book to verey",
+  "ask verey about the trial", "ask verey about our own", "ask verey about the crown's witnesses",
+  "talk to hoddle", "ask hoddle about the court", "examine high desk", "take sixpence", "go down",
+  "cab to st james's street", "go east", "talk to porter",
   "ask porter about the book", "show subpoena to porter", "examine big book", "examine salver", "take sixpence", "go west",
-  "ask cabman about mr ambrey", "retire",
+  "talk to cabman", "ask cabman about mr ambrey", "ask cabman about the rank", "retire",
   # ---- Wednesday in court
   "club's", "write", "stick",
   # ---- the luncheon adjournment, and the closing

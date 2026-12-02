@@ -8,9 +8,14 @@ aliases = ["camberwell grove", "grove", "street"]
 description = """
 Camberwell Grove: a long, quiet hill of old brown-brick houses behind railings and plane trees, climbing from Church Street toward Grove Park, with the dead leaves thick in the gutters. No. 9 stood on the west side, a flat-fronted house with a fanlight and a white step, and at its gate a lamp. Twenty yards down the hill was the corner of Grove Lane, where a constable on his beat might stand. Beside No. 9 a narrow passage ran south between the garden walls to the back lane.
 """
+details = [
+  { when = "ge:left:421", text = "The lamps were not yet lit; it wanted a few minutes of dusk, when the lamplighter comes round." },
+  { when = "lt:left:300", text = "The lamps were lit all the way up the hill; the lamplighter had been and gone on his round." },
+  { when = "lt:left:120", text = "No. 9 was dark from area to attic, and its chain was up." },
+]
 [rooms.grove.exits]
-west = { to = "no9_hall", aliases = ["no. 9", "no 9", "number nine", "gate", "door", "house", "in", "white step"] }
-in = { to = "no9_hall", aliases = ["no. 9", "no 9", "house"] }
+west = { to = "no9_hall", when = "ge:left:120", blocked = "No. 9 was dark, and its chain was up. Mrs Sowden had told me she went up at ten and opened to nobody after; I would not frighten a woman alone in that house by knocking her up at night.", aliases = ["no. 9", "no 9", "number nine", "gate", "door", "house", "in", "white step"] }
+in = { to = "no9_hall", when = "ge:left:120", blocked = "No. 9 was dark, and its chain was up. Mrs Sowden opens to nobody after ten.", aliases = ["no. 9", "no 9", "house"] }
 south = { to = "lane", aliases = ["passage", "narrow passage", "back lane", "lane"] }
 
 [rooms.no9_hall]
@@ -94,7 +99,7 @@ in = { to = "station", aliases = ["police station", "station"] }
 name = "Camberwell Police Station"
 aliases = ["police station", "station"]
 description = """
-The front office of the police station: a counter with the occurrence book open on it, a sergeant behind it, a smell of ink and wet capes, notices of lost dogs and wanted men, and at a table by the fire a young constable writing his reports, with his pocket-book open at his elbow. The street was to the south.
+The front office of the police station: a counter with the occurrence book open on it, a sergeant behind it, a smell of ink and wet capes, notices of lost dogs and wanted men, and a table by the fire where the men write up their books. The street was to the south.
 """
 [rooms.station.exits]
 south = { to = "church_street", aliases = ["street", "door", "out"] }
@@ -107,7 +112,11 @@ name = "lamp"
 aliases = ["lamp-post", "lamppost", "lamp post", "lamp no. 47", "lamp no 47", "no. 47", "no 47", "47", "the lamp at the gate", "mantle"]
 location = "grove"
 scenery = true
-description = "A cast-iron lamp-post at the gate of No. 9, with the number 47 painted on its foot. It burned white and steady with an incandescent mantle, a little brighter, I thought, than its neighbours up and down the hill."
+description = "A cast-iron lamp-post at the gate of No. 9, with the number 47 painted on its foot."
+details = [
+  { when = "lt:left:421", text = "It burned white and steady with an incandescent mantle, a little brighter, I thought, than its neighbours up and down the hill." },
+  { when = "ge:left:421", text = "It was not lit yet: the lamplighter lights the Grove at dusk." },
+]
 
 [items.corner]
 name = "corner"
@@ -338,6 +347,7 @@ scenery = true
 container = true
 surface = true
 description = "The station counter, worn by elbows, with the occurrence book and an inkpot on it."
+details = [ { when = "loc:coin_station:counter", text = "A sixpence lay on the counter, unclaimed." } ]
 
 [items.occurrence_book]
 name = "occurrence book"
@@ -359,13 +369,12 @@ location = "station"
 scenery = true
 description = "Notices of lost dogs and wanted men, and the Borough's regulations for street traffic."
 
-[items.pocket_book]
-name = "pocket-book"
-aliases = ["pocket book", "gresley's pocket-book", "reports", "table"]
+[items.station_table]
+name = "table"
+aliases = ["table by the fire", "fire", "books"]
 location = "station"
 scenery = true
-description = "The constable's pocket-book, open at his elbow on the table by the fire among his reports, in a large careful hand. He keeps every word in it."
-details = [ { when = "loc:coin_station:counter", text = "A sixpence lay on the counter, unclaimed." } ]
+description = "A table by the fire, ink-stained, where the constables write up their pocket-books at the end of a beat."
 
 [items.coin_station]
 name = "sixpence"
@@ -389,12 +398,14 @@ name = "round book"
 aliases = ["greasy book", "lamp book", "tolley's book"]
 location = "grove"
 scenery = true
+visible_when = ["lt:left:421", "ge:left:300"]
 description = "Tolley's round book, greasy and dog-eared, sticking out of his coat pocket: a page to every lamp on his round."
 
 [characters.tolley]
 name = "Tolley"
 aliases = ["tolley", "lamplighter", "the lamplighter", "mr tolley"]
 location = "grove"
+visible_when = ["lt:left:421", "ge:left:300"]
 description = "Tolley, lamplighter to the Borough of Camberwell: a little bow-legged man of sixty with a ladder on his shoulder, a long pole, and a greasy round book in his coat pocket."
 presence = "A lamplighter with a ladder on his shoulder and a round book in his pocket was going up the hill from lamp to lamp."
 unknown_topic = '''"Couldn't tell you, sir," said Tolley.'''
@@ -426,10 +437,10 @@ unknown_show = '''Mrs Sowden looked at it and shook her head.'''
 
 [[characters.sowden.greeting]]
 when = "eq:day:0"
-text = '''"You're for Mr Wilfrid, sir? Then come in and welcome; I'll not believe it of him, whatever I have to say in that court. I'm minding the house till it's settled. Mr Quarles is in the drawing room at the master's books; the master left him his books, and he's left me something too, they tell me, in his will, God rest him. Ask me about that night, if you must. I've told it till I'm sick of it."'''
+text = '''"You're for Mr Wilfrid, sir? Then come in and welcome; I'll not believe it of him, whatever I have to say in that court. I'm minding the house till it's settled. Mr Quarles is in the drawing room at the master's books; the master left him his books, and he's left me something too, they tell me, in his will, God rest him. Ask me about that night, if you must; I've told it till I'm sick of it. Only not after ten, sir: I lock up at ten and go up, and I open to nobody after."'''
 
 [[characters.sowden.greeting]]
-text = '''"You again, sir? Come in. I've said my piece in that court, God forgive me, and Mr Wilfrid looking at me from the dock." She wiped her eyes. "Ask me what you like. About that night, or the will, or anything."'''
+text = '''"You again, sir? Come in, but mind I lock up at ten. I've said my piece in that court, God forgive me, and Mr Wilfrid looking at me from the dock." She wiped her eyes. "Ask me what you like. About that night, or the will, or anything."'''
 
 [[characters.sowden.topics.will]]
 aliases = ["the will", "will", "something", "legacy", "his will", "money"]
@@ -487,7 +498,11 @@ unknown_topic = '''"Couldn't say, sir," said the sergeant.'''
 unknown_show = '''The sergeant looked at it. "Not police property, sir."'''
 
 [[characters.wilmot.greeting]]
-text = '''"Evening, sir. Sergeant Wilmot. From the defence? Well, it's a free country. That's Gresley at the table, the constable that saw him; he's writing up his book. Ask him what you like. Ask me about the beat, if you want to know the ground."'''
+when = "loc:gresley:station|lt:left:121"
+text = '''"Evening, sir. Sergeant Wilmot. From the defence? Well, it's a free country. Gresley's on nights this month: he parades here at half past nine and walks his beat till six in the morning, the Grove and round by the Green. Ask him what you like, if you can catch him. Ask me about the beat, if you want to know the ground."'''
+
+[[characters.wilmot.greeting]]
+text = '''"Evening, sir. Sergeant Wilmot. From the defence? Well, it's a free country. If it's Gresley you want, the constable that saw him, he's on nights this month: abed now, and he parades here at half past nine, and then he walks his beat till six in the morning, the Grove and round by the Green. Ask me about the beat, if you want to know the ground."'''
 
 [[characters.wilmot.topics.beat]]
 aliases = ["the beat", "beat", "the ground", "ground", "the grove", "grove"]
@@ -498,21 +513,25 @@ effects = ["clue:wilmot_beat"]
 name = "Constable Gresley"
 aliases = ["gresley", "constable gresley", "pc gresley", "constable", "young constable", "291 p"]
 location = "station"
+visible_when = "lt:left:151"
 description = "Police Constable Gresley, 291 P: fresh-faced, pink, earnest, and very conscious of being the chief witness in a murder trial."
-presence = "A young constable sat at the table by the fire, writing."
+presence = [
+  { when = "loc:gresley:station", text = "A young constable sat at the table by the fire, writing up his pocket-book before his beat." },
+  { when = "loc:gresley:grove", text = "A young constable in a wet cape stood at the corner of Grove Lane with his lantern." },
+]
 unknown_topic = '''"I couldn't say, sir," said Gresley.'''
 unknown_show = '''Gresley looked at it. "No, sir."'''
 
 [[characters.gresley.greeting]]
 when = "flag:asked_g_lamp"
-text = '''He got up slowly, very red. "Doctor. Mr Verey had me over the coals about that lamp, and he was right, and I've felt a fool all day. I thought I saw him plain. I'd have sworn it. You'll want to ask me about that night, or what the prisoner said, I suppose; ask away, I'll not hide anything."'''
+text = '''He went very red. "Doctor. Mr Verey had me over the coals about that lamp, and he was right, and I've felt a fool all day. I thought I saw him plain. I'd have sworn it. You'll want to ask me about that night, or what the prisoner said, I suppose; ask away, I'll not hide anything."'''
 
 [[characters.gresley.greeting]]
 when = "ge:day:1"
-text = '''He got up. "Doctor. I've given my evidence, sir, and it's done. Ask me about that night, or what the prisoner said, if you like; it's no secret."'''
+text = '''He touched his helmet. "Doctor. I've given my evidence, sir, and it's done. Ask me about that night, or what the prisoner said, if you like; it's no secret."'''
 
 [[characters.gresley.greeting]]
-text = '''He jumped up. "Gresley, sir, 291 P. You're for the defence? I don't know as I ought to talk to you, sir; I'm a Crown witness." He hesitated. "But I've nothing to hide. I've my evidence by heart: that night, and what the prisoner said on the Friday. Ask me which you like."'''
+text = '''He drew himself up. "Gresley, sir, 291 P. You're for the defence? I don't know as I ought to talk to you, sir; I'm a Crown witness." He hesitated. "But I've nothing to hide. I've my evidence by heart: that night, and what the prisoner said on the Friday. Ask me which you like."'''
 
 [[characters.gresley.topics.night]]
 aliases = ["that night", "the night", "thursday", "the tenth", "the 10th", "what you saw", "the man"]
@@ -603,7 +622,7 @@ Grove Park, along the crest of the hill above the Grove: old villas in big dark 
 [rooms.grove_park.exits]
 north = { to = "quarles_rooms", aliases = ["mrs fenner's", "fenner's", "lodgings", "door", "house", "in"] }
 in = { to = "quarles_rooms", aliases = ["mrs fenner's"] }
-east = { to = "fox", aliases = ["public house", "pub", "corner", "denmark hill", "fox on the hill", "the fox"] }
+east = { to = "fox", when = ["ge:left:-30", "ge:day:1|lt:left:361", "ge:day:1|ge:left:60"], blocked = "The Fox on the Hill was shut, its lamps out. On a Sunday the public houses open from six till eleven; on a weekday they keep open till half past twelve.", aliases = ["public house", "pub", "corner", "denmark hill", "fox on the hill", "the fox"] }
 
 [rooms.quarles_rooms]
 name = "Mr Quarles's Sitting Room"
@@ -619,8 +638,9 @@ out = { to = "grove_park", aliases = ["street"] }
 name = "The Fox on the Hill"
 aliases = ["fox on the hill", "fox", "public house", "pub"]
 description = """
-The Fox on the Hill, an old coaching house at the corner of Denmark Hill: a low, warm bar with a sanded floor and a fire, a landlord with side-whiskers, and a sharp boy in an apron running in and out with jugs and pots for the houses round about. Grove Park was to the west.
+The Fox on the Hill, an old coaching house at the corner of Denmark Hill: a low, warm bar with a sanded floor and a fire, and a landlord with side-whiskers. Grove Park was to the west.
 """
+details = [ { when = ["ge:day:1", "lt:left:180", "ge:left:60"], text = "The pot-boy was out on his evening round with the beer, the landlord said; he would be back about eleven." } ]
 [rooms.fox.exits]
 west = { to = "grove_park", aliases = ["street", "out", "door", "grove park"] }
 out = { to = "grove_park", aliases = ["street"] }
@@ -714,8 +734,9 @@ effects = ["clue:fenner"]
 name = "Larkin"
 aliases = ["pot-boy", "potboy", "boy", "sharp boy", "larkin", "young larkin"]
 location = "fox"
+visible_when = "eq:day:0|ge:left:180|lt:left:60"
 description = "The pot-boy of the Fox, Larkin by name, aged about thirteen: sharp, freckled, and quick, in an apron to his ankles."
-presence = "The pot-boy came in with an armful of empty pots."
+presence = "A sharp boy in an apron came in and out with jugs and pots for the houses round about: the pot-boy."
 unknown_topic = '''"Dunno, mister," said the pot-boy.'''
 unknown_show = '''The pot-boy looked at it. "Dunno, mister."'''
 

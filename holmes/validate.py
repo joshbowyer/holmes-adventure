@@ -62,10 +62,19 @@ def validate(data: dict) -> list[str]:
             errs.append(f"{where}: {term!r} needs a whole number")
 
     events("case.every_turn", case.get("every_turn"))
+    clock = case.get("clock")
+    if clock:
+        if clock.get("counter") not in counters:
+            errs.append("case.clock: counter must be declared in case.counters")
+        if not all(isinstance(v, int) for v in clock.get("costs", {}).values()):
+            errs.append("case.clock.costs: minutes must be whole numbers")
+        if "end" in clock and not re.fullmatch(r"\d{1,2}:\d\d", str(clock["end"])):
+            errs.append("case.clock.end must read like '25:00' (one in the morning)")
+        conds.append(("case.clock.when", clock.get("when")))
     for i, s in enumerate(case.get("status", [])):
         conds.append((f"case.status[{i}]", s.get("when")))
         try:
-            s.get("text", "").format_map(counters)
+            s.get("text", "").format_map(dict(counters, time=""))
         except (KeyError, ValueError, IndexError):
             errs.append(f"case.status[{i}]: text names an unknown counter")
 
@@ -197,6 +206,21 @@ def validate(data: dict) -> list[str]:
             conds.append((f"case.travel.places.{rid}.when", p.get("when")))
             effects.append((f"case.travel.places.{rid}.effects", p.get("effects")))
             gotos_from_travel.append(rid)
+        t = tr.get("time")
+        if t:
+            if t.get("counter") not in counters:
+                errs.append("case.travel.time: counter must be declared in case.counters")
+            zones = {p.get("zone") for p in tr.get("places", {}).values()}
+            if None in zones:
+                errs.append("case.travel.time: every place needs a zone")
+            pairs = {tuple(k.split()) for k in t.get("between", {})}   # "a a" overrides same
+            for k in t.get("between", {}):
+                if len(k.split()) != 2 or not set(k.split()) <= zones:
+                    errs.append(f"case.travel.time.between: {k!r} is not two known zones")
+            for a in zones - {None}:
+                for b in zones - {None, a}:
+                    if (a, b) not in pairs and (b, a) not in pairs and "default" not in t:
+                        errs.append(f"case.travel.time: no time between {a} and {b}")
 
     # a trial's sittings: their questions' conditions and effects count like any others
     sittings = case.get("sittings") or {}

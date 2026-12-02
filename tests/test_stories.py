@@ -442,6 +442,20 @@ class StoryTests(unittest.TestCase):
         g.handle("examine railings")
         self.assertIn(data["items"]["railings"]["description"][:30], " ".join(g.io.output[mark:]))
 
+    def test_part_of_a_hyphened_name_reaches_the_thing(self):
+        # user, 2026-12-02: EXAMINE TABLE in the Trial gave the passing-mention reply
+        # for the "writing-table", which also holds a find
+        d = [d for d in build.source_dirs() if d.name == "trial"][0]
+        data = build.load_source(d)
+        desc = data["items"]["writing_table"]["description"][:30]
+        for line in ("examine table", "examine writing table", "examine writing-table"):
+            g = Game(Story({k: v for k, v in data.items() if k != "test"}), ScriptedConsole([]),
+                     autosave=False)
+            g.state.room = "wilfrid_room"
+            mark = len(g.io.output)
+            g.handle(line)
+            self.assertIn(desc, " ".join(g.io.output[mark:]), line)
+
     def test_ask_without_about(self):
         from holmes.engine.story import Story
         from holmes.engine.text import ScriptedConsole
@@ -531,6 +545,34 @@ class StoryTests(unittest.TestCase):
                 self.assertEqual(g.state.wrong, 1, "the late route did not end badly")
                 self.assertEqual(g.state.counters[spec["counter"]], start[spec["counter"]])
                 self.assertEqual(g.state.room, g.state.checkpoint["room"])
+
+    def test_timed_evenings_are_full(self):
+        """A case whose clock should press ([test.pressure]) must keep the walkthrough's
+        days full: at each command listed in `at` (where a day ends, as RETIRE), the
+        counter must be at most `spare` (user, 2026-12-02: three evenings for the Trial
+        and everything done on the first, with time to spare). The walkthrough finds
+        every clue, so this means doing it all takes nearly all the time there is."""
+        for d in build.source_dirs():
+            data = build.load_source(d)
+            spec = data.get("test", {}).get("pressure")
+            if not spec:
+                continue
+            with self.subTest(case=data["case"]["id"]):
+                walk = data["test"]["walkthrough"]
+                g = Game(Story({k: v for k, v in data.items() if k != "test"}),
+                         ScriptedConsole([]), autosave=False)
+                g.io.inputs = list(walk)
+                g.enter(g.state.room)
+                ends = []
+                while g.io.inputs and not g.finished:
+                    line = g.io.inputs.pop(0)
+                    if line == spec["at"]:
+                        ends.append(g.state.counters[spec["counter"]])
+                    g.handle(line)
+                self.assertEqual(len(ends), len(spec["spare"]), "days ended")
+                for i, (left, most) in enumerate(zip(ends, spec["spare"])):
+                    self.assertLessEqual(left, most, f"day {i} ends with time to spare")
+                    self.assertGreaterEqual(left, 0, f"day {i} runs out before it ends")
 
     def test_freed_witness_talks_however_told(self):
         """Once the setter lets the boy speak, talking to him or telling him so in any

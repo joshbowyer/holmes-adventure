@@ -728,6 +728,19 @@ Exploration premises:
       A `presence` entry with `silent = true` says nothing (Holmes at Watson's elbow).
     - EXAMINE <thing> IN/WITH <thing> tries the story's actions for the pair (reading
       a book in a looking-glass); an unknown second thing is ignored.
+    - **A real clock** (added 2026-12-02 for The Trial): `case.clock` = {counter, end
+      ("24:00" is midnight), costs {verb: minutes}, default, when}: each timed command
+      spends minutes by its verb (a failed one nothing), and status lines may show the
+      hour as {time} ("7:46 p.m.", "midnight"; don't follow it with a full stop).
+      `case.travel.time` = {counter, same, between {"zone zone": minutes}} with a `zone`
+      on each place: a ride spends its own time and no command cost; "city city"
+      overrides `same`; MAP in the street shows each ride's minutes. Hours are
+      `visible_when` on people, `when`+`blocked` on doors, and `every_turn` events that
+      see the player out at closing or move someone at an hour. `[test] pressure` =
+      {at, counter, spare [per day]} fails if the walkthrough ends a day with time to
+      spare. WAIT spends `wait_turns` ticks at the `wait` cost.
+    - The passing-mention reply no longer catches part of a hyphened name ("table" for
+      the "writing-table") or a container that holds a find (user, 2026-12-02).
   - **Difficulty trajectory** (user, 2026-11-27): make each new case a little harder than
     the last, unless the user says the latest one was a little too hard. Don't ask about
     difficulty each time; just step it up.
@@ -902,16 +915,23 @@ Exploration premises:
   comes on a fixed day whatever has been found, so this is not the gate on evidence the
   accusing rule forbids. `final.restore_on_wrong` sends a wrong verdict back to the
   checkpoint (taken at the start of the last evening). The clock: counters `left`
-  (minutes to 1 a.m.) and `day`; `every_turn` costs 2 a command, a cab 20 more (travel
-  effects), and plays the next sitting when time runs out; RETIRE ends the evening
-  early; status lines give the hours left. Turn events stop once the case is closed.
+  (minutes to midnight) and `day`; the next sitting plays when time runs out; RETIRE
+  ends the evening early. **Rebuilt after play (user, 2026-12-02: "figured everything
+  out on the first night with time to spare... the player should have to prioritize his
+  work")**: real costs per action, rides by distance, people's hours and doors that
+  shut, shorter evenings (Sunday from 5:45, Monday from 5:15, Tuesday 6:15 to nine, when
+  Holmes needs Watson), so that doing everything takes every minute and a normal player
+  must choose what to drop; `[test] pressure` keeps it so. **A clock is only pressure if
+  the work exceeds the time**: measure the walkthrough against it, evening by evening.
+  Turn events stop once the case is closed.
   The closing's right answers are gated on what was **put in court** (asked_ flags,
   defence witnesses' flags), not only on finds: a fact must be in a witness's mouth to
   count. **Witnesses change after they testify** (greetings by day or by what was put to
   them). A fresh reviewer's pass was applied before play: the decisive papers moved
   behind Monday's and Tuesday's evidence, a further suspect's thread was added (three
   rooms), a second route for one witness's evidence, and the endings tell only what was
-  put. Plan in `spoilers/stories/trial/bible.md`. Not yet played.
+  put. Plan in `spoilers/stories/trial/bible.md`. In play (2026-12-02); clock rebuilt
+  mid-play (above), so a save from before starts its evening with the old figures.
 - Next step from here (2026-12-02): The Trial is built and waiting to be played. Then
   the user chooses the next case from the seven hooks left above and The Language of
   Flowers, bigger and more open, per the direction above. Census Night stays the

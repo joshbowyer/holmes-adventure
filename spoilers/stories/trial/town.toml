@@ -50,11 +50,12 @@ The street called the Old Bailey, narrow and dark, with the classic front of the
 """
 details = [
   { when = "eq:day:0", text = "It was shut and dark: the court does not sit on a Sunday." },
-  { when = "ge:day:1", text = "The court had risen, but the door stood open, and people still came and went in the hall." },
+  { when = ["ge:day:1", "ge:left:240"], text = "The court had risen, but the door stood open, and people still came and went in the hall. A notice by the door said that the prison closed to visitors at eight." },
+  { when = ["ge:day:1", "lt:left:240"], text = "Its door was shut for the night; the prison closes to visitors at eight." },
 ]
 [rooms.bailey_street.exits]
-north = { to = "bailey_hall", when = "ge:day:1", blocked = "The door of the Sessions House was shut and barred. The court would sit at ten in the morning.", aliases = ["sessions house", "door", "court", "in", "hall"] }
-in = { to = "bailey_hall", when = "ge:day:1", blocked = "The door of the Sessions House was shut and barred. The court would sit at ten in the morning.", aliases = ["sessions house"] }
+north = { to = "bailey_hall", when = ["ge:day:1", "ge:left:240"], blocked = "The door of the Sessions House was shut and barred for the night.", aliases = ["sessions house", "door", "court", "in", "hall"] }
+in = { to = "bailey_hall", when = ["ge:day:1", "ge:left:240"], blocked = "The door of the Sessions House was shut and barred for the night.", aliases = ["sessions house"] }
 
 [rooms.bailey_hall]
 name = "The Hall of the Sessions House"
@@ -102,11 +103,15 @@ up = { blocked = "\"Members only beyond the hall, sir,\" said the porter, and he
 name = "The Embankment, New Scotland Yard"
 aliases = ["embankment", "scotland yard", "new scotland yard", "street"]
 description = """
-The Victoria Embankment by night, the river black beyond the parapet, and above it the red-and-white striped turrets of New Scotland Yard, with a constable at the door and lights in half the windows. The Inspectors' rooms were through the door to the north.
+The Victoria Embankment by night, the river black beyond the parapet, and above it the red-and-white striped turrets of New Scotland Yard, with a constable at the door. The Inspectors' rooms were through the door to the north.
 """
+details = [
+  { when = "ge:left:180", text = "There were lights in half the windows." },
+  { when = "lt:left:180", text = "Most of the windows were dark now: the Inspectors keep day hours, till nine, and only the night duty room was lit." },
+]
 [rooms.whitehall_place.exits]
-north = { to = "hopkins_room", aliases = ["door", "yard", "scotland yard", "in", "inspectors' rooms"] }
-in = { to = "hopkins_room", aliases = ["yard"] }
+north = { to = "hopkins_room", when = ["ge:left:180", "ge:day:1"], blocked = "\"Inspector Hopkins isn't in, sir,\" said the constable at the door. \"He keeps day hours: weekdays, and gone by nine. And the night inspector won't touch another man's case.\"", aliases = ["door", "yard", "scotland yard", "in", "inspectors' rooms"] }
+in = { to = "hopkins_room", when = ["ge:left:180", "ge:day:1"], blocked = "\"Inspector Hopkins isn't in, sir,\" said the constable at the door. \"He keeps day hours: weekdays, and gone by nine.\"", aliases = ["yard"] }
 
 [rooms.hopkins_room]
 name = "Inspector Hopkins's Room"
@@ -287,6 +292,7 @@ aliases = ["cab rank", "hansoms", "cabs", "kerb", "horses", "nosebags"]
 location = "st_james_street"
 scenery = true
 description = "The rank opposite the clubs: a line of hansoms, the drivers up on their boxes in their capes or standing in a knot at the cabmen's shelter, waiting for members going home."
+details = [ { when = "ge:left:301", text = "It was thin yet. The night men, the waterman told me, come on at seven, when the clubs fill up for dinner and the whist." } ]
 
 [items.hermitage_front]
 name = "hermitage"
@@ -480,7 +486,7 @@ text = '''"Evening, sir. Mr Verey's in. If you've witnesses for Wednesday, sir, 
 
 [[characters.hoddle.topics.court]]
 aliases = ["the court", "court", "the old bailey", "old bailey", "murders", "the judge", "judge", "dallow"]
-text = '''"Dallow's a hanging judge, sir, but a fair one; he likes a point well taken and can't abide a speech. The Old Court's a draughty barn. Prisoners on trial lie in Newgate over the night, sir, through the passage under the court; Mr Verey's order gets you in to the young gentleman any evening the court sits."'''
+text = '''"Dallow's a hanging judge, sir, but a fair one; he likes a point well taken and can't abide a speech. The Old Court's a draughty barn. Prisoners on trial lie in Newgate over the night, sir, through the passage under the court; Mr Verey's order gets you in to the young gentleman any evening the court sits, till the prison shuts at eight. And the police keep day hours, sir, if you've business at the Yard: they're gone by nine."'''
 effects = ["clue:hoddle"]
 
 # ---------------------------------------------------------------- Wilfrid Coulthard
@@ -607,6 +613,7 @@ effects = ["set:book_shown", "clue:porter_book"]
 name = "Merriman"
 aliases = ["merriman", "cabman", "cab-driver", "driver", "albert merriman", "vast man"]
 location = "st_james_street"
+visible_when = "lt:left:301"
 description = "Albert Merriman, licence No. 8114: a vast cabman in a caped coat, with a face like a beefsteak and a voice like a ship's foghorn, standing by the cabmen's shelter."
 presence = "A vast cabman in a caped coat stood at the head of the rank, stamping his feet."
 unknown_topic = '''"Couldn't say, guv'nor," said Merriman.'''
@@ -711,7 +718,7 @@ text = "Mr Verey: two questions at most to each Crown witness; he puts what we h
 
 [clues.hoddle]
 part = "town"
-text = "Hoddle: prisoners on trial lie in Newgate overnight, through the passage under the court; Mr Verey's order admits me to the prisoner any evening the court sits (down from the hall of the Sessions House)."
+text = "Hoddle: prisoners on trial lie in Newgate overnight, through the passage under the court; Mr Verey's order admits me to the prisoner any evening the court sits, until the prison shuts at 8:00 (down from the hall of the Sessions House). The Inspectors at the Yard are gone by 9:00."
 
 [clues.subpoena]
 part = "town"
