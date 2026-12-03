@@ -784,7 +784,9 @@ Exploration premises:
     ending: Watson went off on the wrong track. That ending sends the player back to the
     START of the case, not to a checkpoint. A wrong answer given when the evidence for
     the right one was in hand keeps the usual wrong-ending behaviour. Never tell the
-    user which threads are noise.
+    user which threads are noise. Starts with The Balloon Race (user's choice); The
+    Language of Flowers keeps its loose clock as built. It needs a clock tight enough
+    that following everything does not fit.
   - **The next case has the race** that The November Fog was meant to have, built so
     it cannot be skipped (an early right accusation leads into it, never around it;
     hints say "ready" only after it). The engine already has `checkpoint`/`restore`,
