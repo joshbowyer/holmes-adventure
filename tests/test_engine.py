@@ -590,6 +590,19 @@ class GameTests(unittest.TestCase):
         g.handle("accuse")
         self.assertTrue(g.state.solved)
 
+    def test_exit_named_alone_goes_that_way(self):
+        # user, 2026-12-02: "back" was listed as a way on, but only GO BACK worked
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        data["rooms"]["a"]["exits"]["back"] = {"to": "b", "aliases": ["back stair"]}
+        for line in ("back", "back stair", "Back Stair."):
+            g = Game(Story(copy.deepcopy(data)), ScriptedConsole([]), autosave=False)
+            g.handle(line)
+            self.assertEqual(g.state.room, "b", line)
+        g = Game(Story(copy.deepcopy(data)), ScriptedConsole([]), autosave=False)
+        g.handle("frobnicate")
+        self.assertEqual(g.state.room, "a")
+
     def test_bouquets_read_by_any_book_found(self):
         import copy
         data = copy.deepcopy(FIXTURE)

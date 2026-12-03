@@ -133,6 +133,11 @@ class Game:
             cmd = self.last
         else:
             self.last = cmd
+        if cmd.verb is None and self._bare_exit(line):
+            # an exit named alone ("back", "vault") goes that way, as a direction does
+            # (user, 2026-12-02: "back" was listed as a way on, but only GO BACK worked)
+            cmd = Command("go", self._bare_exit(line), word="go", raw="go " + line.strip())
+            self.last = cmd
         if cmd.verb is None:
             self.say(f"I do not quite follow you. (Type HELP for a list of commands.)", "system")
             return
@@ -515,6 +520,16 @@ class Game:
         if ex.get("text"):
             self.say(ex["text"])
         self.enter(ex["to"])
+
+    def _bare_exit(self, line: str) -> str | None:
+        """A typed line that is exactly an exit's name or alias here, or None."""
+        phrase = " ".join(re.sub(r"[^\w\s'?-]", " ", line.lower()).split())
+        if not phrase:
+            return None
+        for d, ex in self.exits().items():
+            if phrase == d or phrase in [a.lower() for a in ex.get("aliases", [])]:
+                return d
+        return None
 
     def _exit_key(self, phrase: str) -> str | None:
         """The exit a phrase names: its direction, or any of its names or its room's."""
