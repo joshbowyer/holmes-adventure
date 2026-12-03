@@ -403,7 +403,7 @@ clues = { posy = "read_f_posy" }
 
 [clues.book_drawing]
 part = "flowers"
-text = "The Drawing-Room Language of Flowers (Wilding & Gale, 1882), the book on the drawing-room table at No. 7, from which Miss Bellenden read the bouquets. (HANDBOOKS lists the flower books I have.)"
+text = "The Drawing-Room Language of Flowers (Wilding & Gale, 1882), the book on the drawing-room table at No. 7, from which Miss Bellenden read the bouquets. (I copied its table into my notebook; HANDBOOKS lists the books I have copied.)"
 
 [clues.book_dial]
 part = "flowers"

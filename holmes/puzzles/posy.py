@@ -99,7 +99,7 @@ def find_book(game, phrase: str, quiet: bool = False) -> str | None:
             game.fail("Which book do you mean? " + "; ".join(
                 _spec(game)["books"][b]["name"] for b in hits) + ".", "system")
         else:
-            game.fail(f"I have no flower book called that. (HANDBOOKS lists the ones I have.)",
+            game.fail(f"I have no notes of a flower book called that. (HANDBOOKS lists the ones I have.)",
                       "system")
     return None
 
@@ -107,7 +107,7 @@ def find_book(game, phrase: str, quiet: bool = False) -> str | None:
 def show_books(game, text: str = "") -> bool:
     found = books_found(game)
     if not found:
-        game.fail("I have not laid hands on a single book of the language of flowers yet.")
+        game.fail("I have not looked into a single book of the language of flowers yet.")
         return False
     if text.strip():
         bid = find_book(game, text)
@@ -309,4 +309,7 @@ def on_clue(game, cid: str) -> None:
     for bid, b in spec.get("books", {}).items():
         if cid in _as_list(b.get("deal")) and [c for c in game.state.clues
                                                 if c in _as_list(b.get("deal"))] == [cid]:
-            game.note(f"[{b['name']} is listed under HANDBOOKS.]")
+            # examining a book copies its table into the notebook; the book itself
+            # stays where it is unless taken (user, 2026-12-02: the note read as if taken)
+            game.note(f"[I copied the table of {b['name']} into my notebook; HANDBOOK "
+                      "shows it from there, so the book itself need not be carried.]")
