@@ -590,6 +590,15 @@ class GameTests(unittest.TestCase):
         g.handle("accuse")
         self.assertTrue(g.state.solved)
 
+    def test_ask_to_and_tell_about_reach_the_topic(self):
+        # user, 2026-12-02: ASK THE SERGEANT TO WIRE ABOUT BATH said "Ask whom?", and
+        # TELL THE SERGEANT ABOUT BATH was turned away
+        for line in ("ask bob to tell me about the key", "ask bob to find the key", "tell bob about the key"):
+            g, _ = new_game()
+            g.state.room = "b"
+            g.handle(line)
+            self.assertIn("asked", g.state.flags, line)
+
     def test_exit_named_alone_goes_that_way(self):
         # user, 2026-12-02: "back" was listed as a way on, but only GO BACK worked
         import copy

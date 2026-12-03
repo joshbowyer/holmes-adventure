@@ -798,6 +798,12 @@ class Game:
             who, topic = cmd.obj, cmd.obj2
         elif cmd.prep == "for" and not cmd.obj2:
             who, topic = cmd.obj, ""
+        elif cmd.prep == "to" and cmd.obj and cmd.obj2:
+            # "ask the sergeant to wire about bath": a request names its topic after
+            # "about", or is itself the topic (user, 2026-12-02)
+            who, topic = cmd.obj, cmd.obj2
+            if "about" in topic.split():
+                topic = topic.split("about")[-1].strip() or topic
         else:
             # "ask about the cake" parses as obj="", or "ask cake" with nobody named;
             # "ask tidy what he found" names a person here first, without "about"
@@ -834,6 +840,13 @@ class Game:
             return
         ch = self.story.characters[tid]
         key = self._topic_key(ch, topic)
+        if key is None and cmd.prep == "to":
+            # a request ("ask bob to find the key"): its last words name the subject
+            words = topic.split()
+            for i in range(1, len(words)):
+                key = self._topic_key(ch, " ".join(words[i:]))
+                if key is not None:
+                    break
         if key is None or not self.run_first(ch["topics"][key], f"topic:{tid}:{key}"):
             self.fail(ch.get("unknown_topic") or f"{ch['name']} has nothing to say on that head.")
 
@@ -876,9 +889,16 @@ class Game:
                 if kws and all(w in words for w in kws):
                     key = k
                     break
+        if key is None and ch.get("topics"):
+            # "tell the sergeant about bath": no answer to state, but a subject he would
+            # answer if asked; speak to him of it (user, 2026-12-02)
+            topic = said.split("about")[-1].strip() if "about" in said.split() else said
+            tkey = self._topic_key(ch, topic)
+            if tkey is not None and self.run_first(ch["topics"][tkey], f"topic:{tid}:{tkey}"):
+                return
         if key is None or not self.run_first(tells[key], f"tell:{tid}:{key}"):
-            self.fail(ch.get("unknown_tell") or
-                      f"{ch['name']} heard me out, and was not persuaded.")
+            name = ch["name"][:1].upper() + ch["name"][1:]
+            self.fail(ch.get("unknown_tell") or f"{name} heard me out, and was not persuaded.")
 
     PERSON_WORDS = {"i", "me", "my", "mine", "myself", "you", "your", "yours", "yourself",
                     "he", "him", "his", "himself", "she", "her", "hers", "herself",

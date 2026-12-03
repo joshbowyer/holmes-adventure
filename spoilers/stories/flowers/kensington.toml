@@ -454,9 +454,20 @@ unknown_show = '''"You'd best show that to the Inspector, sir."'''
 text = '''"Dr Watson, sir? Mapp, station sergeant. Lusby there's our night man on that beat; he'll give you what he saw. Anything else, sir: our wires and our books are at Mr Holmes's service, the Inspector says, within reason."'''
 
 [[characters.sergeant.topics.wires]]
-aliases = ["wires", "our wires", "a wire", "wire", "telegraph", "send a wire"]
+aliases = ["wires", "our wires", "a wire", "wire", "telegraph", "telegram", "send a wire", "send a telegram"]
+when = ["clue:graphic_number", "!flag:bath_wired"]
+text = '''I told him what I wanted: the Bath police, and Miss Brede. He wrote it out slowly on a form: "CHIEF CONSTABLE BATH. INFORMATION REQUESTED MISS CECILIA BREDE COMPANION TO MRS DEVERILL LANSDOWN CRESCENT DECEASED OCTOBER 1893. PRESENT WHEREABOUTS DESCRIPTION ANTECEDENTS LEGACY. REPLY KENSINGTON STATION URGENT." "It'll go in ten minutes, sir," said he. "They're quick at Bath, as a rule. I'll send the answer after you wherever you are."'''
+effects = ["set:bath_wired", "setn:bath:12", "clue:bath_wired"]
+
+[[characters.sergeant.topics.wires]]
+aliases = ["wires", "our wires", "a wire", "wire", "telegraph", "telegram", "send a wire", "send a telegram"]
 when = "!flag:bath_wired"
 text = '''"We can wire any police in the kingdom, sir, if you'll tell me what to ask and who of."'''
+
+[[characters.sergeant.topics.wires]]
+aliases = ["wires", "our wires", "a wire", "wire", "telegraph", "telegram", "send a wire", "send a telegram"]
+when = "flag:bath_wired"
+text = '''"Your wire's gone to Bath, sir. I'll send the answer after you the minute it comes."'''
 
 [[characters.sergeant.topics.bath]]
 aliases = ["bath", "the bath police", "bath police", "a wire to bath", "wire to bath"]
@@ -487,7 +498,7 @@ unknown_show = '''Lusby looked at it blearily. "No, sir."'''
 text = '''He stood up. "Lusby, sir. Night beat: Phillimore Gardens, the mews, and round. I'm writing up last night for the Inspector now, sir, what I saw."'''
 
 [[characters.lusby.topics.night]]
-aliases = ["last night", "night", "what i saw", "what you saw", "your report", "report", "the mews"]
+aliases = ["last night", "night", "what i saw", "what you saw", "your report", "report", "the mews", "mews", "night beat", "beat", "your beat", "phillimore gardens", "phillimore", "gardens", "round", "the round", "writing up", "what he saw", "thursday", "the inspector"]
 text = '''He turned back his notebook. "Eleven-forty-five, sir: a couple at No. 7's area gate, talking low, a young man and a girl in a shawl; a servant and her young man, I took it, and no business of mine; they were there still when I came by again at ten past twelve, just parting. Eleven-fifty: a tall gentleman in an opera cloak and a silk hat, in Phillimore Gardens, standing on the pavement opposite No. 7, looking up at the first-floor windows. I watched him; he walked off down toward the High Street at five to twelve, slow. Five past twelve, in the mews: a young man standing at No. 7's door in the wall, smoking, soft hat, velvet coat. I passed the time of night, and he said 'Good night, constable,' quite civil. A quarter past twelve, coming round again, I see a light come on in No. 7's glass house, down the bottom of the garden; it stayed till one, steady, low down. Ten to one, the young man still there by the door. Ten past one, gone. That's the lot, sir."'''
 effects = ["clue:lusby"]
 
