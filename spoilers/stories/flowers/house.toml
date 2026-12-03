@@ -921,6 +921,7 @@ details = [
 
 [items.scraps]
 name = "charred scraps"
+article = "some"
 aliases = ["scraps", "charred cloth", "clasp", "brass clasp", "gilt", "burnt scraps"]
 location = "dresser"
 withhold = true
@@ -1088,6 +1089,7 @@ details = [ { when = "loc:ends:mews_door", text = "At its foot on the cobbles la
 
 [items.ends]
 name = "cigarette ends"
+article = "some"
 aliases = ["cigarettes", "ends", "cigarette end", "scatter"]
 location = "mews_door"
 description = "A dozen ends of cheap gold-tipped cigarettes, Ogden's Guinea Gold by the band, smoked down to the gold and trodden out on the spot, one after another: a man who had stood here a long time, and been anxious."

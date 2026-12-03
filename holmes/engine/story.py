@@ -87,6 +87,12 @@ class Story:
         if art is None:
             if tid in self.characters:
                 return t["name"]
+            words = t["name"].split()
+            first = words[0] if words else ""
+            owner = next((i for i, w in enumerate(words) if w.endswith("'s")), None)
+            if first in ("The", "Le", "La", "Les") or (
+                    owner is not None and all(w[:1].isupper() for w in words[:owner + 1])):
+                return t["name"]             # a title, or "Mrs Carbery's letter"
             art = "an" if t["name"][:1].lower() in "aeiou" else "a"
         return f"{art} {t['name']}" if art else t["name"]
 

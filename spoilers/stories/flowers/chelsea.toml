@@ -128,6 +128,7 @@ take_text = "I took the receipt."
 
 [items.counterfoils]
 name = "postal order counterfoils"
+article = "some"
 aliases = ["counterfoils", "postal orders", "bundle", "pin", "counterfoil"]
 location = "laurie_table"
 description = "Five counterfoils of postal orders, for ten shillings and for ten and six, pinned together, each stamped KING'S ROAD, CHELSEA, with its date: the 17th of March, the 24th, the 31st, the 7th of April, the 14th. A Tuesday every one."

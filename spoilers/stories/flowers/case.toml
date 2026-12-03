@@ -62,7 +62,11 @@ costs = { go = 1, take = 1, drop = 1, open = 1, close = 1, examine = 1, use = 1,
 
 [[case.every_turn]]
 when = ["flag:bath_wired", "eq:bath:0", "!clue:bath_reply"]
-text = "A telegraph boy found me with a buff envelope, sent on from the police station in Earl's Court Road: the Bath police had answered. I tore it open where I stood."
+text = """
+A telegraph boy found me with a buff envelope, sent on from the police station in Earl's Court Road: the Bath police had answered. I tore it open where I stood.
+
+CECILIA BREDE COMPANION TO MRS DEVERILL TWO YEARS FORMERLY GOVERNESS. LEGACY 1500 POUNDS AND DECEASED'S PANSY BROOCH AMETHYSTS PEARLS WITH HER LATE HUSBAND'S HAIR. LEFT BATH NOVEMBER 1893 ADDRESS UNKNOWN. TALL DARK HANDSOME ABOUT THIRTYTWO GREY EYES LOW VOICE. CORONER'S JURY MISADVENTURE OVERDOSE OF CHLORAL BUT OUR INSPECTOR NEVER EASY.
+"""
 effects = ["clue:bath_reply"]
 
 # ---- doors that shut (Friday)

@@ -191,6 +191,7 @@ effects = ["clue:bayliss_march", "give:graphic_page"]
 
 [items.graphic_page]
 name = "Graphic page"
+article = "the"
 aliases = ["page", "volume", "red volume", "engraving", "bath page", "october volume", "the graphic"]
 location = "nowhere"
 withhold = true
