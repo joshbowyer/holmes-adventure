@@ -436,8 +436,8 @@ effects = ["clue:lestrade_case"]
 
 [[characters.lestrade.topics.brother]]
 aliases = ["the brother", "brother", "laurie", "laurence", "thursfield", "laurie thursfield", "who", "her brother"]
-text = '''"Laurence Thursfield, her brother: an artist, draws for the illustrated papers, lodges at 14 Glebe Place, Chelsea. Forbidden the house these three years by Mr Carbery, over money. Under her marriage settlement every penny of her forty thousand pounds goes to him, now she's dead without children. He was seen at the garden door in the mews at midnight by the beat constable. And this morning at ten he came up the road, saw my man on the door, and ran; he went back to his lodgings, packed a bag, and he's gone. I've men looking for him all over London. Those bouquets were his: you mark my words."'''
-effects = ["clue:lestrade_brother", "set:heard_glebe"]
+text = '''"Laurence Thursfield, her brother: an artist, draws for the illustrated papers, lodges at 14 Glebe Place, Chelsea. Forbidden the house these three years by Mr Carbery, over money. Under her marriage settlement every penny of her forty thousand pounds goes to him, now she's dead without children. He was seen at the garden door in the mews at midnight by the beat constable, Lusby, who's at the station in Earl's Court Road now writing it up. And this morning at ten he came up the road, saw my man on the door, and ran; he went back to his lodgings, packed a bag, and he's gone. I've men looking for him all over London. Those bouquets were his: you mark my words."'''
+effects = ["clue:lestrade_brother", "set:heard_glebe", "set:heard_station"]
 
 [[characters.lestrade.topics.bouquets]]
 aliases = ["the bouquets", "bouquets", "the flowers", "flowers", "posies", "the reading", "reading", "what they meant", "miss bellenden's reading"]
@@ -1166,7 +1166,7 @@ text = "Lestrade's case: Mrs Carbery locked her door at 10:15 with her gas low f
 
 [clues.lestrade_brother]
 part = "house"
-text = "Lestrade: the brother, Laurence Thursfield, artist, of 14 Glebe Place, Chelsea; forbidden the house by Mr Carbery three years ago; under her settlement her £40,000 goes to him. Seen at the garden door in the mews at midnight. Came up the road at ten this morning, saw the police, went home, packed a bag, and fled. Lestrade says the bouquets were his. The florist was Brouard's, in Kensington High Street."
+text = "Lestrade: the brother, Laurence Thursfield, artist, of 14 Glebe Place, Chelsea; forbidden the house by Mr Carbery three years ago; under her settlement her £40,000 goes to him. Seen at the garden door in the mews at midnight by PC Lusby, the night man, now at the police station in Earl's Court Road. Came up the road at ten this morning, saw the police, went home, packed a bag, and fled. Lestrade says the bouquets were his. The florist was Brouard's, in Kensington High Street."
 
 [clues.house_reading]
 part = "flowers"

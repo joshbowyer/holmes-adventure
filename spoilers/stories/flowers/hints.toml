@@ -323,7 +323,7 @@ done = "clue:bath_wired|clue:bath_reply"
 texts = [ "\"Bath is three hours by train, Watson, and you have not the hours to spare. But Bath has a police force and a long memory, and so has Kensington, and between them runs the telegraph.\"" ]
 [[hints.parts]]
 done = "clue:bath_wired|clue:bath_reply"
-text = "At the police station in Earl's Court Road, TALK TO THE SERGEANT and ASK HIM ABOUT BATH. The answer will follow you."
+text = "CAB TO EARL'S COURT ROAD (if it is not on your MAP yet, ASK the constable at the door of No. 7 ABOUT THE NIGHT MAN, or ASK LESTRADE ABOUT THE BROTHER), go EAST into the police station, TALK TO THE SERGEANT, and ASK HIM ABOUT BATH. The answer will follow you."
 
 [[hints]]
 id = "coote"
