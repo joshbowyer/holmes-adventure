@@ -456,8 +456,8 @@ text = '''"Dr Watson, sir? Mapp, station sergeant. Lusby there's our night man o
 [[characters.sergeant.topics.wires]]
 aliases = ["wires", "our wires", "a wire", "wire", "telegraph", "telegram", "send a wire", "send a telegram"]
 when = ["clue:graphic_number", "!flag:bath_wired"]
-text = '''I told him what I wanted: the Bath police, and Miss Brede. He wrote it out slowly on a form: "CHIEF CONSTABLE BATH. INFORMATION REQUESTED MISS CECILIA BREDE COMPANION TO MRS DEVERILL LANSDOWN CRESCENT DECEASED OCTOBER 1893. PRESENT WHEREABOUTS DESCRIPTION ANTECEDENTS LEGACY. REPLY KENSINGTON STATION URGENT." "It'll go in ten minutes, sir," said he. "They're quick at Bath, as a rule. I'll send the answer after you wherever you are."'''
-effects = ["set:bath_wired", "setn:bath:12", "clue:bath_wired"]
+text = '''I told him what I wanted: the Bath police, and Miss Brede. He wrote it out slowly on a form: "CHIEF CONSTABLE BATH. INFORMATION REQUESTED MISS CECILIA BREDE COMPANION TO MRS DEVERILL LANSDOWN CRESCENT DECEASED OCTOBER 1893. PRESENT WHEREABOUTS DESCRIPTION ANTECEDENTS LEGACY. REPLY KENSINGTON STATION URGENT." "It'll go in ten minutes, sir," said he. "They're quick at Bath, as a rule: you'll have your answer inside the hour. I'll send it after you wherever you are."'''
+effects = ["set:bath_wired", "setn:bath:45", "clue:bath_wired"]
 
 [[characters.sergeant.topics.wires]]
 aliases = ["wires", "our wires", "a wire", "wire", "telegraph", "telegram", "send a wire", "send a telegram"]
@@ -477,8 +477,8 @@ text = '''"Bath, sir? Who at Bath, and about what? I'd want a name, and a date, 
 [[characters.sergeant.topics.bath]]
 aliases = ["bath", "the bath police", "bath police", "miss brede", "brede", "cecilia brede", "the inquest", "mrs deverill", "deverill", "lansdown crescent", "a wire to bath", "wire to bath"]
 when = ["clue:graphic_number", "!flag:bath_wired"]
-text = '''I told him what I wanted. He wrote it out slowly on a form: "CHIEF CONSTABLE BATH. INFORMATION REQUESTED MISS CECILIA BREDE COMPANION TO MRS DEVERILL LANSDOWN CRESCENT DECEASED OCTOBER 1893. PRESENT WHEREABOUTS DESCRIPTION ANTECEDENTS LEGACY. REPLY KENSINGTON STATION URGENT." "It'll go in ten minutes, sir," said he. "They're quick at Bath, as a rule. I'll send the answer after you wherever you are."'''
-effects = ["set:bath_wired", "setn:bath:12", "clue:bath_wired"]
+text = '''I told him what I wanted. He wrote it out slowly on a form: "CHIEF CONSTABLE BATH. INFORMATION REQUESTED MISS CECILIA BREDE COMPANION TO MRS DEVERILL LANSDOWN CRESCENT DECEASED OCTOBER 1893. PRESENT WHEREABOUTS DESCRIPTION ANTECEDENTS LEGACY. REPLY KENSINGTON STATION URGENT." "It'll go in ten minutes, sir," said he. "They're quick at Bath, as a rule: you'll have your answer inside the hour. I'll send it after you wherever you are."'''
+effects = ["set:bath_wired", "setn:bath:45", "clue:bath_wired"]
 
 [[characters.sergeant.topics.bath]]
 aliases = ["bath", "the bath police", "bath police", "miss brede", "brede", "a wire to bath", "wire to bath", "wires", "a wire", "wire"]

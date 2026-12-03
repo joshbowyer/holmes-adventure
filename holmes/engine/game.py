@@ -183,7 +183,19 @@ class Game:
         if not clock or self.rode or not check(self.state, clock.get("when")):
             return
         cost = clock.get("costs", {}).get(self.verb_now, clock.get("default", 1))
-        self.state.counters[clock["counter"]] -= int(cost)
+        self.pass_minutes(int(cost))
+
+    def pass_minutes(self, minutes: int) -> None:
+        """The clock runs on: its counter, and every `timer` counter that is running
+        (case.clock.timers: counters that count minutes down to zero, such as a reply
+        due in three-quarters of an hour; user, 2026-12-02: a wire 'in ten minutes'
+        that counted commands instead)."""
+        clock = self.story.case.get("clock") or {}
+        st = self.state
+        st.counters[clock["counter"]] -= minutes
+        for name in clock.get("timers", []):
+            if st.counters.get(name, 0) > 0:
+                st.counters[name] = max(0, st.counters[name] - minutes)
 
     def clock_time(self) -> str:
         clock = self.story.case.get("clock") or {}
@@ -1082,7 +1094,11 @@ class Game:
             name=p.get("name", self.story.rooms[place]["name"])))
         minutes = self.ride_minutes(self.state.room, place)
         if minutes is not None:
-            self.state.counters[tr["time"]["counter"]] -= minutes
+            clock = self.story.case.get("clock") or {}
+            if clock.get("counter") == tr["time"]["counter"]:
+                self.pass_minutes(minutes)
+            else:
+                self.state.counters[tr["time"]["counter"]] -= minutes
             self.rode = True
         self.apply(tr.get("effects"))
         self.apply(p.get("effects"))

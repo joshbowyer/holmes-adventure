@@ -66,6 +66,9 @@ def validate(data: dict) -> list[str]:
     if clock:
         if clock.get("counter") not in counters:
             errs.append("case.clock: counter must be declared in case.counters")
+        for name in clock.get("timers", []):
+            if name not in counters:
+                errs.append(f"case.clock: timer {name!r} must be declared in case.counters")
         if not all(isinstance(v, int) for v in clock.get("costs", {}).values()):
             errs.append("case.clock.costs: minutes must be whole numbers")
         if "end" in clock and not re.fullmatch(r"\d{1,2}:\d\d", str(clock["end"])):

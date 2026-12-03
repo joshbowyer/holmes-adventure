@@ -590,6 +590,20 @@ class GameTests(unittest.TestCase):
         g.handle("accuse")
         self.assertTrue(g.state.solved)
 
+    def test_timer_runs_down_with_the_clock(self):
+        # user, 2026-12-02: a wire "in ten minutes" counted commands, not minutes
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        data["case"]["counters"] = {"left": 100, "t": 25, "idle": 0}
+        data["case"]["clock"] = {"counter": "left", "costs": {"examine": 10}, "default": 1,
+                                 "timers": ["t", "idle"]}
+        g = Game(Story(data), ScriptedConsole([]), autosave=False)
+        g.handle("examine lamp")
+        self.assertEqual((g.state.counters["left"], g.state.counters["t"]), (90, 15))
+        g.handle("examine lamp")
+        g.handle("examine lamp")
+        self.assertEqual((g.state.counters["t"], g.state.counters["idle"]), (0, 0))
+
     def test_ask_to_and_tell_about_reach_the_topic(self):
         # user, 2026-12-02: ASK THE SERGEANT TO WIRE ABOUT BATH said "Ask whom?", and
         # TELL THE SERGEANT ABOUT BATH was turned away

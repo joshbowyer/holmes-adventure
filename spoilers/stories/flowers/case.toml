@@ -47,20 +47,18 @@ draw = ["draw", "unbolt", "unlock"]
 # `left`: minutes before midnight (780 is 11 a.m.; 960 is 8 a.m.). `day`: 1 Friday,
 # 2 Saturday. Friday ends at midnight (or RETIRE): Watson goes home and Saturday begins at
 # eight. At four on Saturday (left 480) the inquest opens and the case goes to the coroner
-# (the accusation); after that the clock stops. `bath`: turns until the Bath police answer.
+# (the accusation); after that the clock stops. `bath`: minutes until the Bath police answer
+# (case.clock.timers runs it down with the clock).
 
 [case.clock]
 counter = "left"
 end = "24:00"
 when = "!flag:inquest"
 default = 1
+timers = ["bath"]
 costs = { go = 1, take = 1, drop = 1, open = 1, close = 1, examine = 1, use = 1, draw = 1, talk = 1, ask = 3, show = 3, tell = 3, wait = 15, retire = 0 }
 
 # ---- the wire to Bath
-
-[[case.every_turn]]
-when = ["flag:bath_wired", "ge:bath:1"]
-effects = ["add:bath:-1"]
 
 [[case.every_turn]]
 when = ["flag:bath_wired", "eq:bath:0", "!clue:bath_reply"]
