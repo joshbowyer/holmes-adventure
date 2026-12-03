@@ -88,10 +88,10 @@ id = "motive"
 prompt = "Why was she killed?"
 options = [
   { id = "none", label = "She was not: nobody in the world meant her any harm" },
-  { id = "money", label = "For her forty thousand pounds, which would all pass now to her brother", when = "clue:settlement|clue:coote_settlement" },
+  { id = "money", label = "For her fortune, the forty thousand pounds her brother inherits", when = "clue:settlement|clue:coote_settlement" },
   { id = "jealousy", label = "From jealousy, because she was thought to be unfaithful", when = "clue:osbert_flowers|clue:moxon_night" },
   { id = "revenge", label = "In revenge for a dismissal without a character", when = "clue:jessie_ring" },
-  { id = "past", label = "She had been warned whom to fear, and would undo a legacy", when = ["clue:coote_letter|clue:coote_codicil", "clue:bath_reply|clue:graphic_number|clue:rafe_morning"] },
+  { id = "past", label = "For a legacy under her will, which she meant to revoke on Saturday", when = ["clue:coote_letter|clue:coote_codicil", "clue:bath_reply|clue:graphic_number|clue:rafe_morning"] },
 ]
 
 [final.solution]

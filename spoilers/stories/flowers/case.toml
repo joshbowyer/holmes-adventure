@@ -635,7 +635,7 @@ walkthrough = [
   "decode e by the posy ring as poison in your sleeping draught",
   "decode f by the posy ring as tonight meet me at the garden wall: with me you are safe",
   "cab to baker street", "go up", "hint", "y",
-  "accuse", "bellenden", "laurie", "posy", "warning", "inside", "orchid", "warned", "y", "slippers",
+  "accuse", "bellenden", "laurie", "posy", "warning", "inside", "orchid", "revoke", "y", "slippers",
 ]
 wrong_path = [
   "accuse", "nobody", "unknown admirer", "drawing-room", "threats", "pressure", "asleep", "nobody in the world", "y", "",
