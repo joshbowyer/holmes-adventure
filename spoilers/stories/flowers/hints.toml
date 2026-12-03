@@ -320,7 +320,7 @@ text = "EXAMINE THE GRAPHIC PAGE Mr Bayliss gives you."
 id = "bath"
 when = "clue:graphic_number"
 done = "clue:bath_wired|clue:bath_reply"
-texts = [ "\"Bath has a police force, Watson, and a long memory, and the telegraph.\"" ]
+texts = [ "\"Bath is three hours by train, Watson, and you have not the hours to spare. But Bath has a police force and a long memory, and so has Kensington, and between them runs the telegraph.\"" ]
 [[hints.parts]]
 done = "clue:bath_wired|clue:bath_reply"
 text = "At the police station in Earl's Court Road, TALK TO THE SERGEANT and ASK HIM ABOUT BATH. The answer will follow you."
