@@ -260,7 +260,7 @@ text = '''"Yes, sir? Minnie, sir. Is it about the gentleman? I served him, Wedne
 
 [[characters.minnie.topics.gentleman]]
 aliases = ["the gentleman", "gentleman", "wednesday", "served him", "the young man", "him"]
-text = '''"Six o'clock Wednesday, sir. Young, and ever so nice-spoken, but a bit wild-looking: velvet coat, soft hat, and a smudge of paint on his cuff, blue. An artist, I said to myself. He'd wrote his order out on a bit of paper, and I copied it into the book while he waited, and then Madame called me sharp about a wreath and I jogged the ink, and it went over one word. And I made the bouquet up Thursday morning from his paper, and then, sir, I'm ashamed, the paper went in the stove with the stalks. I can't remember the last thing in it, not if you paid me: something green and leafy, a sprig, that come from the herb-grower's. He paid in silver, and he said, 'You'll be sure it's tomorrow, won't you? It must be tomorrow.'"'''
+text = '''"Six o'clock Wednesday, sir. Young, and ever so nice-spoken, but a bit wild-looking: velvet coat, soft hat, and a smudge of paint on his cuff, blue. An artist, I said to myself. He'd wrote his order out on a bit of paper, and I copied it into the book while he waited, and then Madame called me sharp about a wreath and I jogged the ink, and it went over one word. And I made the bouquet up Thursday morning from his paper, and then, sir, I'm ashamed, the paper went in the stove with the stalks. I can't remember the last thing in it, not if you paid me: something green and leafy, a sprig. I'd know it again if I saw it; but the bouquet's gone to the lady's house, and that's the end of it for us. He paid in silver, and he said, 'You'll be sure it's tomorrow, won't you? It must be tomorrow.'"'''
 effects = ["clue:minnie"]
 
 # ---- Sam
@@ -742,7 +742,7 @@ text = "Madame Brouard: in April Mrs Carbery came in alone, veiled, and asked wh
 
 [clues.minnie]
 part = "kensington"
-text = "Minnie: the last bouquet was ordered on Wednesday at six by a young man, nice-spoken but wild-looking, in a velvet coat and soft hat, with blue paint on his cuff. She jogged the ink over one word copying his paper, then burnt the paper with the stalks; she cannot remember the fourth flower: 'something green and leafy, a sprig'. He said: 'It must be tomorrow.'"
+text = "Minnie: the last bouquet was ordered on Wednesday at six by a young man, nice-spoken but wild-looking, in a velvet coat and soft hat, with blue paint on his cuff. She jogged the ink over one word copying his paper, then burnt the paper with the stalks; she cannot remember the fourth flower: 'something green and leafy, a sprig'; the bouquet itself went to the house. He said: 'It must be tomorrow.'"
 
 [clues.sam]
 part = "kensington"

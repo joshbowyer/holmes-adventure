@@ -67,7 +67,17 @@ def current_hint(game) -> dict | None:
         # A case that opts in follows the player, not the list (user, 2026-11-30, on the
         # Mint: "hints shouldn't be forced to run in order").
         if ready(game):
-            # every right answer can be given: the reckoning, not old ground
+            # every right answer can be given: the reckoning, not old ground; but once
+            # every tier of it is bought, what is still unfound (user, 2026-12-02: the
+            # last bouquet's missing flower could not be had from a hint)
+            for h in hints:
+                if h.get("ready") and check(st, h.get("when")):
+                    if st.hint_levels.get(h["id"], 0) < len(tiers(game, h)):
+                        return h
+                    break
+            for h in hints:
+                if open_(h) and not h.get("ready"):
+                    return h
             for h in hints:
                 if h.get("ready") and check(st, h.get("when")):
                     return h

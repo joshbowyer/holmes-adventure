@@ -650,7 +650,7 @@ effects = ["clue:kitty_night"]
 
 [[characters.kitty.topics.morning]]
 aliases = ["this morning", "morning", "found her", "you found her", "hot water"]
-text = '''"Half past seven I took up her hot water, and the door was locked and the gas come out under it, and I screamed. The master and Mr Moxon broke the door. Miss Bellenden come running in her dressing-gown and her grey felt slippers, and threw up the window and turned off the gas, and sent me for the doctor; and when I come back she was sitting on the bed holding madam's hand. After, when they'd took her, I tidied the room, sir; I didn't know no better. Her draught was still in the glass on the table, full, never touched, and I poured it away down the basin; and the barley-water was half gone in the carafe, and I rinsed that too and stood it to drain. And the little green book was gone, and the paper. I looked."'''
+text = '''"Half past seven I took up her hot water, and the door was locked and the gas come out under it, and I screamed. The master and Mr Moxon broke the door. Miss Bellenden come running in her dressing-gown and her grey felt slippers, and threw up the window and turned off the gas, and sent me for the doctor; and when I come back she was sitting on the bed holding madam's hand. After, when they'd took her, I tidied the room, sir; I didn't know no better. Her draught was still in the glass on the table, full, never touched, and I poured it away down the basin; and the barley-water was half gone in the carafe, and I rinsed that too and stood it to drain. And the little green book was gone, and the paper. I looked. The flowers she'd kept by her bed was gone too; Miss Bellenden couldn't abide the sight of them, and took them down."'''
 effects = ["clue:kitty_morning"]
 
 [[characters.kitty.topics.green_book]]
@@ -1244,7 +1244,7 @@ text = "Kitty: at ten last night Mrs Carbery sat by her bed with a little old gr
 
 [clues.kitty_morning]
 part = "house"
-text = "Kitty: at 7:30 the door was locked and gas came under it. Miss Bellenden came in her dressing-gown and grey felt slippers, opened the window, turned off the gas, and sent Kitty for the doctor. Tidying after, Kitty found the draught in its glass full and untouched, and poured it away; the barley-water was half gone in the carafe, and she rinsed that too. The green book and the list were gone."
+text = "Kitty: at 7:30 the door was locked and gas came under it. Miss Bellenden came in her dressing-gown and grey felt slippers, opened the window, turned off the gas, and sent Kitty for the doctor. Tidying after, Kitty found the draught in its glass full and untouched, and poured it away; the barley-water was half gone in the carafe, and she rinsed that too. The green book and the list were gone, and the last bouquet, which Miss Bellenden took down out of the room."
 
 [clues.green_book]
 part = "house"
