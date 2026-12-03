@@ -16,6 +16,8 @@ help = [
   "| This case:      RETIRE (or SLEEP) ends Friday early; Saturday begins at eight",
   "|                 STATUS (or TIME) shows the hour; WAIT lets a quarter of an hour pass",
   "|                 USE <thing> ON <thing>, or EXAMINE <thing> WITH <thing>",
+  "|                 ACCUSE puts your case whenever you are ready; you need not wait",
+  "|                 for the inquest, which asks for it at four on Saturday",
 ]
 intro = """
 It was on the morning of Friday, the 24th of April, 1896, that Sherlock Holmes tossed a letter across the breakfast table to me, and then, without a word, a telegram after it.
