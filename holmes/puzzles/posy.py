@@ -143,7 +143,7 @@ def show_book(game, bid: str) -> bool:
 def look_up(game, text: str) -> bool:
     ws = words(text)
     if "in" not in ws:
-        game.fail("Look it up in which book? (For example: LOOK UP ROWAN IN THE POSY RING.)",
+        game.fail("Look it up in which book? (LOOK UP <flower> IN <a book from HANDBOOKS>.)",
                   "system")
         return False
     i = len(ws) - 1 - ws[::-1].index("in")
@@ -194,7 +194,9 @@ def _bouquet_lines(game, qid: str, ch: str) -> list[str]:
 def show_bouquets(game, text: str = "") -> bool:
     lets = letter_of(game)
     if not lets:
-        game.fail("I have not a single one of the bouquets set down yet.")
+        game.fail("I have not a single one of the bouquets set down yet: I need each one's "
+                  "flowers, in their order, written down somewhere. (DECODE and BOUQUET take a "
+                  "bouquet's letter, A, B, C..., as BOUQUETS lists them.)")
         return False
     by_letter = {v: k for k, v in lets.items()}
     picked = [c for c in text.upper() if c.isalpha()]
@@ -208,8 +210,10 @@ def show_bouquets(game, text: str = "") -> bool:
         qids = list(lets)
     game.say("THE BOUQUETS", "heading")
     game.say("\n".join(sum((_bouquet_lines(game, q, lets[q]) for q in qids), [])))
-    game.say("(The flowers go from the left, as the orders give them. DECODE <letter> BY "
-             "<book> AS <words> tries a reading; HANDBOOKS lists the books.)", "system")
+    game.say("(The flowers go from the left, as the orders give them. The letter before each "
+             "bouquet is its label: DECODE <bouquet's letter> BY <book> AS <words> tries a "
+             "reading, e.g. DECODE A BY <book> AS <what it says>. HANDBOOKS lists the books.)",
+             "system")
     return True
 
 
@@ -236,12 +240,13 @@ def reading_fits(spec: dict, qid: str, bid: str, text: str) -> tuple[bool, int, 
 def decode(game, text: str) -> bool:
     lets = letter_of(game)
     if not lets:
-        game.fail("I have no bouquets to read.", "system")
+        game.fail("I have no bouquets set down to read yet. (DECODE takes a bouquet's letter, "
+                  "A, B, C..., as BOUQUETS lists them, not a letter in the post.)", "system")
         return False
     ws = text.split()
     if not ws:
-        game.fail("Read which bouquet, by which book? (For example: DECODE A BY THE POSY "
-                  "RING AS REMEMBER ME.)", "system")
+        game.fail("Read which bouquet, by which book? (DECODE <bouquet's letter from BOUQUETS> "
+                  "BY <book from HANDBOOKS> AS <the words you read>.)", "system")
         return False
     by_letter = {v: k for k, v in lets.items()}
     first = ws[0].upper().strip(".,")
@@ -254,7 +259,7 @@ def decode(game, text: str) -> bool:
     qid, rest = by_letter[first], [w for w in ws[1:]]
     low = [w.lower() for w in rest]
     if not low or low[0] not in ("by", "with", "in", "from", "using", "after"):
-        game.fail("By which book? (For example: DECODE A BY THE POSY RING AS ...)", "system")
+        game.fail("By which book? (DECODE <bouquet's letter> BY <book from HANDBOOKS> AS ...)", "system")
         return False
     if "as" not in low:
         game.fail("Give the words you read, after AS.", "system")

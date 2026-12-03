@@ -1219,10 +1219,10 @@ class Game:
                      "\n|                 DECODE <letter> AS <words> tries a reading")
         if posy.has_posies(self):
             text += ("\n| Bouquets:       BOUQUETS lists the bouquets you have set down;"
-                     "\n|                 BOUQUET <letter> shows one"
+                     "\n|                 BOUQUET <letter> shows one (A, B, C... as BOUQUETS labels them)"
                      "\n|                 HANDBOOKS lists your flower books; HANDBOOK <name> shows one"
                      "\n|                 LOOK UP <flower> IN <book> finds one flower in a book"
-                     "\n|                 DECODE <letter> BY <book> AS <words> tries a reading")
+                     "\n|                 DECODE <bouquet's letter> BY <book> AS <words> tries a reading")
         if cipher.has_cipher(self):
             text += ("\n| Problems:       PROBLEMS lists the chess problems you have found;"
                      "\n|                 PROBLEM <letter> draws one; KEYS lays out your keys"
