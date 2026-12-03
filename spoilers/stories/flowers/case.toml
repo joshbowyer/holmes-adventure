@@ -589,7 +589,7 @@ walkthrough = [
   "go west", "go up", "go west", "show stick to mr carbery", "go east", "go east", "show dead bouquet to miss bellenden", "go west", "go out",
   # ---- Kensington High Street
   "go south", "examine shop windows", "go florist", "talk to madame brouard", "ask madame brouard about the orders", "ask madame brouard about the bouquets",
-  "ask madame brouard about the language", "ask madame brouard about madame", "examine counter", "take le langage des fleurs", "examine le langage des fleurs",
+  "ask madame brouard about the language", "ask madame brouard about madame", "examine le langage des fleurs", "examine counter",
   "talk to minnie", "ask minnie about the gentleman", "talk to sam", "ask sam about the deliveries", "examine buckets",
   "go in", "examine order book", "examine spike of letters", "examine bench", "take shilling", "go out", "go out",
   "go chemist", "talk to mr plumtree", "ask mr plumtree about her prescription", "examine poisons cabinet", "go out",

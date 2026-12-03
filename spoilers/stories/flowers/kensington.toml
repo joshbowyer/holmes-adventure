@@ -230,7 +230,13 @@ effects = ["clue:brouard_bouquets"]
 
 [[characters.brouard.topics.language]]
 aliases = ["the language", "language", "your book", "book", "my own book", "paris", "the language of flowers", "what they meant"]
-text = '''"In France we have our own language of flowers, monsieur, older than the English, and better. By my book, I read them: a lovers' quarrel. Rose jaune, infidélité! Aconit, vengeance! He accuses her, the poor lady, and threatens. I did not like it." She took a little red book from the shelf behind her. "Here; you may take it, if it helps you."'''
+when = "loc:french_book:shop_counter"
+text = '''"In France we have our own language of flowers, monsieur, older than the English, and better. By my book, I read them: a lovers' quarrel. Rose jaune, infidélité! Aconit, vengeance! He accuses her, the poor lady, and threatens. I did not like it." She took a little red book from the shelf behind her and put it into my hand. "Here; keep it, if it helps you. I know it by heart."'''
+effects = ["clue:brouard_reading", "give:french_book"]
+
+[[characters.brouard.topics.language]]
+aliases = ["the language", "language", "your book", "book", "my own book", "paris", "the language of flowers", "what they meant"]
+text = '''"In France we have our own language of flowers, monsieur, older than the English, and better. By my book, I read them: a lovers' quarrel. Rose jaune, infidélité! Aconit, vengeance! He accuses her, the poor lady, and threatens. I did not like it. You have my book; read it for yourself."'''
 effects = ["clue:brouard_reading"]
 
 [[characters.brouard.topics.madame]]

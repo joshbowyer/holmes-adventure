@@ -169,7 +169,7 @@ done = "clue:book_dial"
 text = "In Mr Carbery's study (WEST from the hall), EXAMINE THE DESK, and TAKE FLORA'S DIAL."
 [[hints.parts]]
 done = "clue:book_french"
-text = "At Brouard's, ASK MADAME BROUARD ABOUT THE LANGUAGE, then EXAMINE THE COUNTER and TAKE THE FRENCH BOOK."
+text = "At Brouard's, ASK MADAME BROUARD ABOUT THE LANGUAGE (she gives you her book), and EXAMINE THE FRENCH BOOK."
 
 [[hints]]
 id = "posy"
