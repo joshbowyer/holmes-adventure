@@ -71,6 +71,11 @@ BUILTIN_VERBS = {
     "unplace": ["unplace"],
     "cab": ["cab", "hail", "drive", "ride", "hansom", "fly"],
     "map": ["map", "destinations", "london"],
+    "bouquets": ["bouquets", "posies"],
+    "bouquet": ["bouquet", "posy"],
+    "handbooks": ["handbooks", "books"],
+    "handbook": ["handbook"],
+    "lookup": ["lookup"],
     "again": ["again", "g"],
 }
 
@@ -162,6 +167,9 @@ def parse(line: str, verb_map: dict[str, str]) -> Command | None:
         return Command("go", DIRECTIONS[tokens[0]], word=tokens[0], raw=raw)
 
     verb, rest, word = None, tokens[1:], tokens[0]
+    if tokens[:2] == ["look", "up"] and len(tokens) > 2:
+        # "look up rowan in the posy ring" (but "look up" alone looks upward)
+        return Command("lookup", " ".join(tokens[2:]), word="look up", raw=raw)
     for words, v in _PHRASES:
         if tokens[:len(words)] == words:
             verb, rest, word = v, tokens[len(words):], " ".join(words)

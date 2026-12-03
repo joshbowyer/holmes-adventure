@@ -1,0 +1,347 @@
+# Hints in order; the reckoning step (ready) is in final.toml.
+
+[[hints]]
+id = "start"
+done = ["clue:holmes_case", "clue:holmes_flowers"]
+texts = [ "\"Sit down a moment, Watson, before you go, and let me give you two things to carry with you.\"" ]
+[[hints.parts]]
+done = "clue:holmes_case"
+text = "TALK TO HOLMES, and ASK HIM ABOUT THE CASE."
+[[hints.parts]]
+done = "clue:holmes_flowers"
+text = "ASK HOLMES ABOUT THE LANGUAGE OF FLOWERS."
+
+[[hints]]
+id = "lestrade"
+done = ["clue:lestrade_case", "clue:lestrade_brother", "clue:house_reading", "clue:lestrade_body"]
+texts = [ "\"Hear Lestrade first, Watson. He will have a theory, and a reading of the flowers; take both down, and believe neither yet.\"" ]
+[[hints.parts]]
+done = "clue:lestrade_case"
+text = "CAB TO PHILLIMORE GARDENS, go UP into No. 7 and EAST into the drawing-room, TALK TO LESTRADE, and ASK HIM ABOUT THE CASE."
+[[hints.parts]]
+done = "clue:lestrade_brother"
+text = "ASK LESTRADE ABOUT THE BROTHER."
+[[hints.parts]]
+done = "clue:house_reading"
+text = "ASK LESTRADE ABOUT THE BOUQUETS."
+[[hints.parts]]
+done = "clue:lestrade_body"
+text = "ASK LESTRADE ABOUT THE BODY."
+
+[[hints]]
+id = "household"
+done = ["clue:moxon_night", "clue:moxon_flowers", "clue:bellenden_night", "clue:bellenden_flowers", "clue:bellenden_morning"]
+texts = [ "\"Everybody in that house was awake to something, Watson, or says they were not. Hear them all.\"" ]
+[[hints.parts]]
+done = "clue:moxon_night"
+text = "In the hall of No. 7, TALK TO MOXON, and ASK HIM ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:moxon_flowers"
+text = "ASK MOXON ABOUT THE FLOWERS."
+[[hints.parts]]
+done = "clue:bellenden_night"
+text = "In the drawing-room, TALK TO MISS BELLENDEN, and ASK HER ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:bellenden_flowers"
+text = "ASK MISS BELLENDEN ABOUT THE FLOWERS."
+[[hints.parts]]
+done = "clue:bellenden_morning"
+text = "ASK MISS BELLENDEN ABOUT THIS MORNING."
+
+[[hints]]
+id = "bedroom"
+done = ["clue:draught", "clue:bracket", "clue:carafe", "clue:door"]
+texts = [ "\"Look at the room, Watson, as if it could speak. It can.\"" ]
+[[hints.parts]]
+done = "clue:draught"
+text = "Go UP from the hall and WEST into Mrs Carbery's bedroom, EXAMINE THE BEDSIDE TABLE, and EXAMINE THE MEDICINE GLASS."
+[[hints.parts]]
+done = "clue:bracket"
+text = "In Mrs Carbery's bedroom, EXAMINE THE GAS BRACKET."
+[[hints.parts]]
+done = "clue:carafe"
+text = "In Mrs Carbery's bedroom, EXAMINE THE WASHSTAND."
+[[hints.parts]]
+done = "clue:door"
+text = "In Mrs Carbery's bedroom, EXAMINE THE DOOR."
+
+[[hints]]
+id = "kitty"
+done = ["clue:kitty_night", "clue:kitty_morning", "clue:green_book"]
+texts = [ "\"The housemaid turned down that bed and carried up that water, Watson. Housemaids notice.\"" ]
+[[hints.parts]]
+done = "clue:kitty_night"
+text = "On the first-floor landing, TALK TO POLLY, and ASK HER ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:kitty_morning"
+text = "ASK POLLY ABOUT THIS MORNING."
+[[hints.parts]]
+done = "clue:green_book"
+text = "ASK POLLY ABOUT THE GREEN BOOK."
+
+[[hints]]
+id = "kitchen"
+done = ["clue:cook_night", "clue:cook_morning", "clue:range_scraps", "clue:billy_letters"]
+texts = [ "\"Below stairs, Watson. The cook's gas told Lestrade one thing; the cook may tell you another.\"" ]
+[[hints.parts]]
+done = "clue:cook_night"
+text = "Go DOWN from the hall and WEST into the kitchen, TALK TO MRS POTTINGER, and ASK HER ABOUT LAST NIGHT."
+[[hints.parts]]
+done = "clue:cook_morning"
+text = "ASK MRS POTTINGER ABOUT THIS MORNING."
+[[hints.parts]]
+done = "clue:range_scraps"
+text = "In the kitchen, EXAMINE THE DRESSER, and EXAMINE THE CHARRED SCRAPS."
+[[hints.parts]]
+done = "clue:billy_letters"
+text = "In the kitchen, TALK TO BILLY, and ASK HIM ABOUT THE MISTRESS."
+
+[[hints]]
+id = "vault"
+done = ["clue:keyboard", "clue:wax", "clue:print"]
+texts = [ "\"The meter, Watson. Somebody stood at it with a light, and both hands, at twenty past twelve.\"" ]
+[[hints.parts]]
+done = "clue:keyboard"
+text = "In the basement passage, EXAMINE THE BOARD OF KEYS."
+[[hints.parts]]
+done = "clue:wax"
+text = "Go OUT from the passage into the area, then VAULT into the coal vault, and EXAMINE THE GAS METER."
+[[hints.parts]]
+done = "clue:print"
+text = "In the coal vault, EXAMINE THE FLOOR."
+
+[[hints]]
+id = "jessie"
+when = "clue:keyboard|clue:area_gate"
+done = ["clue:jessie_truth"]
+texts = [ "\"A key gone from a board is in somebody's pocket, Watson. Whose hand stays in her pocket?\"" ]
+[[hints.parts]]
+done = "clue:jessie_truth"
+text = "On the top landing of No. 7, TALK TO JESSIE, and ASK HER ABOUT THE KEY."
+
+[[hints]]
+id = "ted"
+when = "clue:jessie_truth"
+done = ["clue:ted_night"]
+texts = [ "\"Her young man stood at the top of the area steps, Watson, and looked back. Men do.\"" ]
+[[hints.parts]]
+done = "clue:ted_night"
+text = "In Kensington High Street, go GAS into the Gas Company's office and YARD into the fitters' yard, TALK TO TED HARWELL, and ASK HIM ABOUT LAST NIGHT."
+
+[[hints]]
+id = "florist"
+done = ["clue:order_book", "clue:order_letters", "clue:minnie", "clue:brouard_orders"]
+texts = [ "\"The florist made them up, Watson. The florist has them written down, flower by flower.\"" ]
+[[hints.parts]]
+done = "clue:brouard_orders"
+text = "In Kensington High Street, go FLORIST into Brouard's, TALK TO MADAME BROUARD, and ASK HER ABOUT THE ORDERS."
+[[hints.parts]]
+done = "clue:order_book"
+text = "At Brouard's, go IN to the workroom and EXAMINE THE ORDER BOOK."
+[[hints.parts]]
+done = "clue:order_letters"
+text = "In Brouard's workroom, EXAMINE THE SPIKE OF LETTERS."
+[[hints.parts]]
+done = "clue:minnie"
+text = "At Brouard's, TALK TO MINNIE, and ASK HER ABOUT THE GENTLEMAN."
+
+[[hints]]
+id = "blot"
+when = "clue:order_book"
+done = "clue:dead_bouquet"
+texts = [
+  "\"One word is blotted in the order book, Watson. But the bouquet itself was made, and delivered, and kept in her room. Where is it now?\"",
+  "\"Where does a house put dead flowers, Watson, when it cannot bear to look at them?\"",
+]
+[[hints.parts]]
+done = "clue:dead_bouquet"
+text = "In the area of No. 7 (DOWN from Phillimore Gardens), EXAMINE THE DUSTBIN, and EXAMINE THE DEAD BOUQUET."
+
+[[hints]]
+id = "books"
+done = ["clue:book_drawing", "clue:book_dial", "clue:book_french"]
+texts = [ "\"Collect the dictionaries, Watson: every flower book that anyone in this affair has read from.\"" ]
+[[hints.parts]]
+done = "clue:book_drawing"
+text = "In the drawing-room of No. 7, TAKE THE DRAWING-ROOM LANGUAGE OF FLOWERS."
+[[hints.parts]]
+done = "clue:book_dial"
+text = "In Mr Carbery's study (WEST from the hall), EXAMINE THE DESK, and TAKE FLORA'S DIAL."
+[[hints.parts]]
+done = "clue:book_french"
+text = "At Brouard's, ASK MADAME BROUARD ABOUT THE LANGUAGE, then EXAMINE THE COUNTER and TAKE THE FRENCH BOOK."
+
+[[hints]]
+id = "posy"
+when = "clue:green_book|clue:range_scraps|clue:trunk|clue:sallow_game|clue:receipt"
+done = ["clue:book_posy", "clue:book_garland"]
+texts = [
+  "\"She found her key in a place she had forgotten, Watson, and it was little, and green, and it is gone. Where would you find another?\"",
+  "\"Every old book in London passes through Charing Cross Road in the end.\"",
+]
+[[hints.parts]]
+done = "clue:book_posy|clue:book_garland"
+text = "CAB TO CHARING CROSS ROAD, go EAST into Dolby's, EXAMINE THE FLOWER SHELF, and TAKE both little green books, THE POSY RING and THE CHILD'S GARLAND."
+
+[[hints]]
+id = "sallow"
+when = "flag:heard_sallow"
+done = ["clue:sallow_game", "clue:sallow_laurie"]
+texts = [ "\"She was fonder of her old governess than of anybody, her husband says. Governesses remember.\"" ]
+[[hints.parts]]
+done = "clue:sallow_game"
+text = "CAB TO ST MARY ABBOTS TERRACE, go EAST, TALK TO MISS SALLOW, and ASK HER ABOUT THE CHILDREN."
+[[hints.parts]]
+done = "clue:sallow_laurie"
+text = "ASK MISS SALLOW ABOUT LAURIE."
+
+[[hints]]
+id = "sallow_book"
+when = ["clue:sallow_game", "clue:book_posy|clue:book_garland"]
+done = "clue:sallow_bellenden|clue:sallow_garland"
+texts = [ "\"The old lady could not remember the children's book, Watson. Perhaps she would know it again if she held it.\"" ]
+[[hints.parts]]
+done = "clue:sallow_bellenden|clue:sallow_garland"
+text = "At Miss Sallow's, SHOW her the little green books you bought at Dolby's: SHOW THE POSY RING TO MISS SALLOW."
+
+[[hints]]
+id = "which_book"
+when = ["clue:order_book", "clue:book_posy|clue:book_dial|clue:book_french"]
+done = "clue:read_c_posy|clue:read_e_posy|clue:read_f_posy"
+texts = [
+  "\"Which book, Watson? Look at what the orders insist on, every time, and ask which book cares about it. Then look for the flower that one book has never heard of.\"",
+  "\"The bow, Watson. And the rowan, and the moon-flower, and the eyebright, and the hemlock: which of your books knows all of them, and cares how a bow is tied?\"",
+]
+[[hints.parts]]
+done = "clue:read_c_posy|clue:read_e_posy|clue:read_f_posy"
+text = "Read the bouquets by The Posy Ring: HANDBOOK POSY RING shows its table. For example: DECODE C BY THE POSY RING AS A FALSE FRIEND UNDER YOUR ROOF."
+
+[[hints]]
+id = "readings"
+when = ["clue:book_posy", "clue:order_book"]
+done = ["clue:read_a_posy", "clue:read_b_posy", "clue:read_c_posy", "clue:read_d_posy", "clue:read_e_posy", "clue:read_f_posy"]
+texts = [ "\"Read them all, Watson, by the one book that fits them all, and read them in order. It is a letter in six parts.\"" ]
+[[hints.parts]]
+done = "clue:read_a_posy"
+text = "DECODE A BY THE POSY RING AS REMEMBER ME, YOUR OLD PLAYFELLOW: WITH ME YOU ARE SAFE."
+[[hints.parts]]
+done = "clue:read_b_posy"
+text = "DECODE B BY THE POSY RING AS BEWARE: A DEADLY FOE IS NEAR YOU."
+[[hints.parts]]
+done = "clue:read_c_posy"
+text = "DECODE C BY THE POSY RING AS A FALSE FRIEND UNDER YOUR ROOF."
+[[hints.parts]]
+done = "clue:read_d_posy"
+text = "DECODE D BY THE POSY RING AS YOU ARE WATCHED: KEEP SILENCE."
+[[hints.parts]]
+done = "clue:read_e_posy"
+text = "DECODE E BY THE POSY RING AS POISON IN YOUR SLEEPING DRAUGHT."
+[[hints.parts]]
+done = "clue:read_f_posy"
+text = "DECODE F BY THE POSY RING AS TONIGHT MEET ME AT THE GARDEN WALL: WITH ME YOU ARE SAFE (once you know the blotted flower)."
+
+[[hints]]
+id = "garden"
+done = ["clue:orchid_candle", "clue:stick", "clue:garden_door", "clue:cleave"]
+texts = [ "\"Somebody sat up last night at the bottom of that garden, Watson, and somebody stood outside its wall.\"" ]
+[[hints.parts]]
+done = "clue:garden_door"
+text = "From the hall of No. 7 go NORTH into the garden, and EXAMINE THE GREEN DOOR."
+[[hints.parts]]
+done = "clue:orchid_candle"
+text = "In the garden go NORTH into the orchid house, and EXAMINE THE STOVE."
+[[hints.parts]]
+done = "clue:stick"
+text = "In the orchid house, EXAMINE THE BENCHES, and TAKE THE STICK."
+[[hints.parts]]
+done = "clue:cleave"
+text = "From Phillimore Gardens go EAST into the mews, TALK TO THE COACHMAN, and ASK HIM ABOUT LAST NIGHT."
+
+[[hints]]
+id = "osbert"
+when = "clue:stick|clue:orchid_candle"
+done = "clue:osbert_truth"
+texts = [ "\"A man who never stirred from his room has left his stick at the bottom of the garden, Watson.\"" ]
+[[hints.parts]]
+done = "clue:osbert_truth"
+text = "In his study, SHOW THE STICK TO MR CARBERY."
+
+[[hints]]
+id = "lusby"
+when = "flag:heard_station"
+done = "clue:lusby"
+texts = [ "\"The night constable walked that beat all night, Watson, with his eyes open.\"" ]
+[[hints.parts]]
+done = "clue:lusby"
+text = "CAB TO EARL'S COURT ROAD, go EAST into the station, TALK TO PC LUSBY, and ASK HIM ABOUT LAST NIGHT."
+
+[[hints]]
+id = "medical"
+done = ["clue:ferrars", "clue:galbraith_chloral", "clue:plumtree"]
+texts = [ "\"She slept through her own death, Watson. Find out why, from the men who measured her sleep.\"" ]
+[[hints.parts]]
+done = "clue:ferrars"
+text = "CAB TO MARLOES ROAD, go WEST into the mortuary, TALK TO DR WENLOCK, and ASK HIM ABOUT THE POST-MORTEM."
+[[hints.parts]]
+done = "clue:galbraith_chloral"
+text = "CAB TO KENSINGTON SQUARE, go NORTH, TALK TO DR GALBRAITH, and ASK HIM ABOUT THE CHLORAL."
+[[hints.parts]]
+done = "clue:plumtree"
+text = "In Kensington High Street, go CHEMIST, TALK TO MR PLUMTREE, and ASK HIM ABOUT HER PRESCRIPTION."
+
+[[hints]]
+id = "chelsea"
+when = "flag:heard_glebe"
+done = ["clue:sketch_gap", "clue:receipt", "clue:rafe_morning"]
+texts = [ "\"The brother's room has been turned over by the police, Watson, who were looking for the brother. Look at it for the brother's mind.\"" ]
+[[hints.parts]]
+done = "clue:sketch_gap"
+text = "CAB TO GLEBE PLACE, go NORTH into No. 14 and UP to his room, and EXAMINE THE SKETCHBOOKS."
+[[hints.parts]]
+done = "clue:receipt"
+text = "In Laurie's room, EXAMINE THE TABLE, and TAKE THE RECEIPT."
+[[hints.parts]]
+done = "clue:rafe_morning"
+text = "In Glebe Place go SOUTH into Rafe Tennent's studio, TALK TO TENNENT, and ASK HIM ABOUT THIS MORNING."
+
+[[hints]]
+id = "graphic"
+when = "flag:heard_graphic"
+done = ["clue:bayliss_march", "clue:graphic_number"]
+texts = [ "\"He drew for the Graphic, Watson, and the Graphic keeps everything it ever printed.\"" ]
+[[hints.parts]]
+done = "clue:bayliss_march"
+text = "CAB TO THE STRAND, go NORTH into the Graphic, TALK TO MR BAYLISS, and ASK HIM ABOUT MARCH."
+[[hints.parts]]
+done = "clue:graphic_number"
+text = "EXAMINE THE GRAPHIC PAGE Mr Bayliss gives you."
+
+[[hints]]
+id = "bath"
+when = "clue:graphic_number"
+done = "clue:bath_wired|clue:bath_reply"
+texts = [ "\"Bath has a police force, Watson, and a long memory, and the telegraph.\"" ]
+[[hints.parts]]
+done = "clue:bath_wired|clue:bath_reply"
+text = "At the police station in Earl's Court Road, TALK TO THE SERGEANT and ASK HIM ABOUT BATH. The answer will follow you."
+
+[[hints]]
+id = "coote"
+when = "flag:heard_coote"
+done = ["clue:coote_codicil", "clue:coote_letter"]
+texts = [ "\"She wrote two letters at six o'clock, Watson, and you have read only one.\"" ]
+[[hints.parts]]
+done = "clue:coote_codicil"
+text = "CAB TO LINCOLN'S INN FIELDS, go NORTH, TALK TO MR COOTE, and ASK HIM ABOUT HER WILL."
+[[hints.parts]]
+done = "clue:coote_letter"
+text = "ASK MR COOTE ABOUT HER LETTER."
+
+[[hints]]
+id = "delahaye"
+when = "flag:heard_delahaye"
+done = "clue:delahaye_night"
+texts = [ "\"The husband names a painter, Watson. Hear the painter.\"" ]
+[[hints.parts]]
+done = "clue:delahaye_night"
+text = "CAB TO HOLLAND PARK ROAD, go NORTH, TALK TO MR DELAHAYE, and ASK HIM ABOUT THURSDAY NIGHT."

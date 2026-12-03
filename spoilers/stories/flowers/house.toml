@@ -1,0 +1,1345 @@
+# ====================================================================================
+# 7 PHILLIMORE GARDENS: THE STREET, THE AREA, THE HOUSE, THE GARDEN, THE MEWS
+# ====================================================================================
+
+[rooms.pg]
+name = "Phillimore Gardens"
+aliases = ["phillimore gardens", "street", "road", "pavement"]
+description = """
+Phillimore Gardens runs up the hill from Kensington High Street in two long rows of tall brick-and-stucco houses, with young plane trees before them. No. 7 had its blinds down. A constable stood at its door. At the corner, by the pillar-box, a crossing-sweeper leaned on his broom and watched everything. The front steps went up to the door, and behind the railings the area steps went down to the basement. The High Street lay at the foot of the road, to the south, and a lane ran round the end of the row, to the east, into the mews behind.
+"""
+[rooms.pg.exits]
+up = { to = "hall", aliases = ["steps", "front steps", "front door", "door", "no 7", "7", "house"], when = "eq:day:2|ge:left:91", blocked = "No. 7 was dark and locked up for the night. Moxon locks up at half past ten, and I would not knock up a house of mourning at this hour." }
+in = { to = "hall", aliases = ["no 7", "house"], when = "eq:day:2|ge:left:91", blocked = "No. 7 was dark and locked up for the night." }
+down = { to = "area", aliases = ["area", "area steps", "basement", "area gate", "gate"], when = "eq:day:2|ge:left:91", blocked = "The area gate was locked again now, and the constable at the door watched it. I had no business down there at night." }
+south = { to = "high_street", aliases = ["high street", "kensington high street", "foot of the road", "the bottom"] }
+east = { to = "mews", aliases = ["lane", "mews", "phillimore mews", "the back"] }
+
+[rooms.area]
+name = "The Area"
+aliases = ["area", "the area"]
+description = """
+A narrow paved area below the street, damp and green at the edges, where the kitchen windows looked out at a brick wall. The area steps came down from a gate in the railings. The area door led into the basement passage, and under the pavement two low vault doors opened into the coal vaults; the nearer stood ajar. A dustbin stood at the foot of the steps.
+"""
+[rooms.area.exits]
+up = { to = "pg", aliases = ["steps", "area steps", "street", "gate", "area gate"] }
+in = { to = "passage", aliases = ["door", "area door", "passage", "basement", "house"] }
+vault = { to = "vault", aliases = ["vaults", "coal vault", "coal vaults", "nearer vault", "first vault", "low door", "low doors"] }
+far = { blocked = "The farther vault held coal and nothing else, heaped to the roof; the coalman had filled it on Tuesday.", aliases = ["farther vault", "far vault", "second vault", "other vault"] }
+
+[rooms.vault]
+name = "The Coal Vault"
+aliases = ["vault", "coal vault"]
+description = """
+A low brick vault under the pavement, black with coal dust and smelling of it, lit only from the area door behind me. Coal was heaped against the far end. On the near wall the gas meter squatted on a bracket, a dull iron box with its dials behind glass, and beside it on the pipe was the main cock, a brass handle as long as my finger. The floor was a soft black carpet of dust.
+"""
+[rooms.vault.exits]
+out = { to = "area", aliases = ["area", "door"] }
+
+[rooms.hall]
+name = "The Hall, No. 7"
+aliases = ["hall", "the hall"]
+description = """
+A tall, cool hall with a floor of black and white marble, a hat-stand, and a long-case clock ticking very loud in the silence of the house. A grey-haired manservant in black stood by the foot of the stair. The drawing-room opened to the east and the master's study to the west; at the end of the hall the back door gave on the garden. The stair went up, a narrower one went down to the basement, and the front door was behind me.
+"""
+[rooms.hall.exits]
+out = { to = "pg", aliases = ["front door", "street", "door"] }
+east = { to = "drawing_room", aliases = ["drawing-room", "drawing room"] }
+west = { to = "study", aliases = ["study", "master's study", "mr carbery's study"] }
+north = { to = "garden", aliases = ["back door", "garden"] }
+up = { to = "landing", aliases = ["stair", "stairs", "upstairs", "first floor"] }
+down = { to = "passage", aliases = ["basement", "narrower stair", "kitchen stair", "kitchen", "passage"] }
+
+[rooms.drawing_room]
+name = "The Drawing-Room"
+aliases = ["drawing-room", "drawing room"]
+description = """
+A long, pretty drawing-room, all cream and green, with two tall windows on the street. Over the mantel hung a portrait of a fair-haired young woman in grey. The vases stood about it empty. A piano stood in the corner, and by the sofa stood a little table. A small, bright-eyed, sallow man in a brown suit stood at the window with his hands behind him, and a tall woman in black sat very straight on the sofa. The hall was to the west.
+"""
+[rooms.drawing_room.exits]
+west = { to = "hall", aliases = ["hall", "door", "out"] }
+out = { to = "hall", aliases = ["hall"] }
+
+[rooms.study]
+name = "Mr Carbery's Study"
+aliases = ["study"]
+description = """
+A man's room at the back of the house, brown and close: a big desk under the window, which looked down the garden to a glass house at the far end, a bookcase of horticultural books, and on every wall photographs of orchids. A stick-stand stood by the door. A heavy, florid man of fifty sat at the desk doing nothing, with a decanter at his elbow. The hall was to the east.
+"""
+[rooms.study.exits]
+east = { to = "hall", aliases = ["hall", "door", "out"] }
+out = { to = "hall", aliases = ["hall"] }
+
+[rooms.landing]
+name = "The First-Floor Landing"
+aliases = ["landing", "first floor"]
+description = """
+A square landing with a skylight over it. Mrs Carbery's door was to the west, its lock splintered from the jamb; the master's dressing-room was to the north; Miss Bellenden's room was to the east, its door shut. A maid in a print dress was sitting on the top stair with her apron to her eyes. The main stair went down to the hall and on up to the attics, and at the back of the landing the back stair went down to the basement.
+"""
+[rooms.landing.exits]
+west = { to = "rosalind_room", aliases = ["mrs carbery's room", "her room", "bedroom", "splintered door", "mistress's room"] }
+north = { to = "dressing_room", aliases = ["dressing-room", "dressing room", "master's dressing-room"] }
+east = { blocked = "Miss Bellenden's door was locked; she keeps her key on her chatelaine. It was her room, and I had no business in it.", aliases = ["miss bellenden's room", "bellenden's room", "companion's room", "her door"] }
+down = { to = "hall", aliases = ["main stair", "stair", "stairs", "hall", "downstairs"] }
+up = { to = "attic", aliases = ["attics", "attic", "top floor", "upstairs"] }
+back = { to = "passage", aliases = ["back stair", "back stairs", "servants' stair", "basement"] }
+
+[rooms.rosalind_room]
+name = "Mrs Carbery's Bedroom"
+aliases = ["bedroom", "mrs carbery's room", "her room"]
+description = """
+A pretty room in blue and white, very cold now, for the window had been thrown up and the smell of gas still hung in the curtains. The bed was stripped; they had taken her away to the mortuary. By the bed stood a bedside table, and on the wall above it a gas bracket. There was a washstand, a dressing table, a wardrobe, a little writing desk, and a bookshelf by the bed. A door in the north wall led to the master's dressing-room; the door to the landing, east, hung on one hinge.
+"""
+[rooms.rosalind_room.exits]
+east = { to = "landing", aliases = ["landing", "door", "out"] }
+out = { to = "landing", aliases = ["landing"] }
+north = { blocked = "The door to the dressing-room was bolted on this side, as it had been all night; the bolt was stiff and had not been drawn. I went round by the landing instead.", aliases = ["dressing-room", "dressing room", "communicating door", "north door"] }
+
+[rooms.dressing_room]
+name = "Mr Carbery's Dressing-Room"
+aliases = ["dressing-room", "dressing room"]
+description = """
+A narrow room with a camp bed, a wardrobe, and a washstand, where Mr Carbery had slept since his wife's illness. A camel-hair dressing-gown hung on the door, and a pair of boots stood under the bed. A door in the south wall led into his wife's room; the landing was to the south-east, by the way I had come.
+"""
+[rooms.dressing_room.exits]
+south = { blocked = "The door into Mrs Carbery's room was bolted on her side. Mr Carbery could not have opened it last night, nor anyone else from this side.", aliases = ["communicating door", "her room", "door"] }
+out = { to = "landing", aliases = ["landing"] }
+southeast = { to = "landing", aliases = ["landing"] }
+
+[rooms.attic]
+name = "The Top Landing"
+aliases = ["top landing", "attics", "attic"]
+description = """
+The top of the house, under the slates: bare boards, a skylight, and the servants' bedroom doors. In one doorway a young woman in a plain dark stuff dress sat on a corded box with her bonnet in her lap. The box-room was to the east. The stair went down.
+"""
+[rooms.attic.exits]
+down = { to = "landing", aliases = ["stair", "stairs", "downstairs"] }
+east = { to = "box_room", aliases = ["box-room", "box room", "lumber room"] }
+
+[rooms.box_room]
+name = "The Box-Room"
+aliases = ["box-room", "box room"]
+description = """
+A low room under the slates, full of trunks and old furniture under dust sheets, with a dusty skylight. Among them stood a battered old schoolroom trunk with its lid up, and a doll's house with its front swung open. The top landing was to the west.
+"""
+[rooms.box_room.exits]
+west = { to = "attic", aliases = ["landing", "top landing", "out", "door"] }
+out = { to = "attic", aliases = ["landing"] }
+
+[rooms.passage]
+name = "The Kitchen Passage"
+aliases = ["passage", "kitchen passage", "basement"]
+description = """
+A stone-flagged passage running the length of the basement, whitewashed and cold. A small window looked out on the area, and the area door was beside it. A board of keys hung on hooks by the door. The cook's bedroom door was opposite. At one end the back stair went up into the house, and the kitchen stair beside it to the hall; the kitchen was to the west.
+"""
+[rooms.passage.exits]
+out = { to = "area", aliases = ["area door", "area", "door"] }
+west = { to = "kitchen", aliases = ["kitchen"] }
+up = { to = "hall", aliases = ["kitchen stair", "hall", "stair"] }
+back = { to = "landing", aliases = ["back stair", "back stairs", "servants' stair", "first floor"] }
+cook = { blocked = "Mrs Pottinger's bedroom was a little dark room with a bed, a chair, and a gas jet on the wall, and Mrs Pottinger's best bonnet on the chair. I would not go poking about in it without her leave, and it held nothing I needed.", aliases = ["cook's bedroom", "cook's room", "bedroom door", "cook's door"] }
+
+[rooms.kitchen]
+name = "The Kitchen"
+aliases = ["kitchen"]
+description = """
+A big warm kitchen with a range, a dresser of copper and crockery, and a scrubbed deal table. A stout, red-armed woman in a cap sat at the table with a cup of tea she was not drinking, and a boy in a striped jacket was cleaning knives at the board in the corner as though his life hung on it. A candle-box hung on the wall by the door. The passage was to the east.
+"""
+[rooms.kitchen.exits]
+east = { to = "passage", aliases = ["passage", "out", "door"] }
+out = { to = "passage", aliases = ["passage"] }
+
+[rooms.garden]
+name = "The Garden"
+aliases = ["garden"]
+description = """
+A long walled garden behind the house: a lawn, a gravel path down the middle, and beds along the walls where wallflowers were out, brown and gold. At the far end stood the glass orchid house, its panes misted. A green door with a heavy bolt was let into the back wall, and beyond the wall lay the mews. The back door into the house was to the south.
+"""
+[rooms.garden.exits]
+south = { to = "hall", aliases = ["back door", "house", "hall"] }
+north = { to = "orchid_house", aliases = ["orchid house", "glass house", "glasshouse", "greenhouse"] }
+east = { to = "mews", when = "flag:garden_bolt", blocked = "The green door in the wall was shut, with a heavy bolt on this side shot home.", aliases = ["green door", "garden door", "door", "mews", "door in the wall"] }
+
+[rooms.orchid_house]
+name = "The Orchid House"
+aliases = ["orchid house", "glass house", "glasshouse"]
+description = """
+A long glass house, hot and wet as a jungle, smelling of moss and earth. A cast-iron stove stood at one end with its pipe running along under the staging, and on slatted benches stood row upon row of orchids in pots, white, mauve, and freckled gold. From the near end, through the panes, one looked straight down the garden to the green door in the wall. The garden was to the south.
+"""
+[rooms.orchid_house.exits]
+south = { to = "garden", aliases = ["garden", "out", "door"] }
+out = { to = "garden", aliases = ["garden"] }
+
+[rooms.mews]
+name = "Phillimore Mews"
+aliases = ["mews", "phillimore mews"]
+description = """
+A cobbled mews behind the gardens, with coach-houses along one side and, along the other, the high back walls of the gardens of Phillimore Gardens, each with its door. The green door of No. 7 was shut. Opposite it a coachman in his shirt-sleeves was washing down a brougham. The lane led west, round to the street.
+"""
+details = [ { when = "flag:garden_bolt", text = "The green door of No. 7 stood open now, as I had left it, unbolted from the garden side." } ]
+[rooms.mews.exits]
+west = { to = "pg", aliases = ["lane", "street", "phillimore gardens"] }
+door = { to = "garden", when = "flag:garden_bolt", blocked = "The green door of No. 7 was shut and bolted on the garden side; there was no handle out here, only a keyhole that had not seen a key in years.", aliases = ["green door", "garden door", "garden", "door in the wall", "no 7"] }
+
+# ---------------------------------------------------------------- the street
+
+[items.no7]
+name = "No. 7"
+aliases = ["7", "house", "blinds", "windows", "first-floor windows", "her window"]
+location = "pg"
+scenery = true
+description = "No. 7, a tall house like its neighbours, all its blinds drawn. Of the two first-floor windows on the left, one stood wide open, its blind flapping: Mrs Carbery's room, aired at last."
+
+[items.pillar_box]
+name = "pillar-box"
+aliases = ["pillar box", "corner", "letter box"]
+location = "pg"
+scenery = true
+container = true
+surface = true
+description = "A red pillar-box at the corner of the road, with an enamel plate giving the collections. The last of the evening is at a quarter past seven."
+details = [ { when = "loc:coin_pg:pillar_box", text = "In the gutter at its foot something caught the light: a shilling." } ]
+
+[items.coin_pg]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "pillar_box"
+coin = true
+description = "A shilling."
+take_text = "I picked up the shilling."
+
+[items.pg_railings]
+name = "railings"
+aliases = ["area railings", "front steps", "plane trees", "trees"]
+location = "pg"
+scenery = true
+description = "Black railings along the pavement, with a gate in them at the head of the area steps; the front steps beside them, whitened that morning out of habit. Young plane trees, just coming into leaf, stood before every house."
+
+[characters.pc_rowe]
+name = "the constable"
+aliases = ["constable", "pc", "policeman", "pc rowe", "rowe", "officer"]
+location = "pg"
+description = "A tall young constable of T Division, very conscious of the dignity of his post."
+presence = "A constable stood at the door of No. 7."
+unknown_topic = '''"Couldn't say, sir. You'll want the Inspector, inside."'''
+unknown_show = '''"You'll want to show that to the Inspector, sir."'''
+
+[[characters.pc_rowe.greeting]]
+text = '''"Morning, sir. Dr Watson? The Inspector said you'd be along. He's inside. Rowe, sir. I've only the door; it was the night man saw what there was to see, last night."'''
+
+[[characters.pc_rowe.topics.night]]
+aliases = ["the night man", "night man", "what there was to see", "last night", "the night"]
+text = '''"Lusby, sir: has this beat nights. He saw a young fellow hanging about the mews at the back, round about midnight, and a light down the garden. He's been kept back to write it up at the station, in Earl's Court Road; you'll find him there, if he's not asleep on the bench."'''
+effects = ["clue:rowe", "set:heard_station"]
+
+# ---- the crossing-sweeper
+
+[characters.jem]
+name = "the crossing-sweeper"
+aliases = ["crossing-sweeper", "crossing sweeper", "sweeper", "boy", "jem", "jem larcombe"]
+location = "pg"
+description = "A small, sharp, bare-footed boy in a man's coat cut down, with a broom taller than himself."
+presence = "The crossing-sweeper leaned on his broom by the pillar-box."
+unknown_topic = '''"Dunno, guv'nor."'''
+unknown_show = '''He looked at it and sniffed. "No, guv'nor."'''
+
+[[characters.jem.greeting]]
+text = '''"Sweep yer crossin', guv'nor? Jem, guv'nor, Jem Larcombe; this 'ere's my corner. I sees all the comings and goings, I do. Bin a rare lot o' goings this morning."'''
+
+[[characters.jem.topics.goings]]
+aliases = ["comings and goings", "goings", "this morning", "the goings", "comings"]
+text = '''"Peelers, mostly. But there was a young gent come up the road about ten, quick, in a velvet coat an' a soft 'at, like a painter, an' when 'e seen the peeler on the door 'e stops dead, an' goes white as paper, an' turns round an' runs for the 'Igh Street like 'is coat was afire. I seen 'im Wednesday too, evenin', a-standin' just 'ere, lookin' up at them winders."'''
+effects = ["clue:jem"]
+
+# ---------------------------------------------------------------- the area and the vault
+
+[items.area_gate]
+name = "area gate"
+aliases = ["gate", "lock"]
+location = "area"
+scenery = true
+description = "An iron gate at the head of the area steps, with a good lock. It is locked at night; this morning, Moxon says, it was found standing unlocked, and the key gone from its hook."
+clue = "area_gate"
+
+[items.area_door]
+name = "area door"
+aliases = ["door into the basement", "kitchen windows"]
+location = "area"
+scenery = true
+description = "A stout door into the basement passage, with a bolt on the inside. The kitchen windows beside it looked out at the area wall."
+
+[items.vault_doors]
+name = "vault doors"
+aliases = ["low doors", "coal vaults", "vaults", "nearer vault", "farther vault"]
+location = "area"
+scenery = true
+description = "Two low doors under the pavement, into the coal vaults. The nearer stood ajar; the farther, I saw, was full of coal to the roof."
+
+[items.dustbin]
+name = "dustbin"
+aliases = ["bin", "dust-bin", "ash-bin"]
+location = "area"
+scenery = true
+container = true
+description = "A galvanised dustbin with a dented lid, at the foot of the area steps. It held the ashes of the kitchen fires, a broken basin, and potato peelings."
+details = [ { when = "loc:dead_bouquet:dustbin", text = "On top of the rest, thrown in whole, lay a dead bouquet, still tied with its white ribbon." } ]
+
+[items.dead_bouquet]
+name = "dead bouquet"
+aliases = ["bouquet", "dead flowers", "flowers", "posy", "white ribbon", "ribbon", "rowan", "sprig"]
+location = "dustbin"
+description = "A bouquet thrown away whole, its flowers limp and browning but plain enough: on the left the long trumpets of moon-flowers, then sweet peas, then a bunch of brown-and-gold wallflowers, and on the right, last of all, a sprig of rowan, its feathery toothed leaves just open. It was tied with a narrow white ribbon, and the bow was at the left. The paper band round the stems said BROUARD, FLEURISTE, KENSINGTON HIGH STREET."
+clue = "dead_bouquet"
+on_examine = [ { effects = ["set:heard_high"] } ]
+take_text = "I took the dead bouquet."
+
+[items.meter]
+name = "gas meter"
+aliases = ["meter", "main cock", "cock", "main", "dials", "brass handle", "handle", "pipe", "bracket", "stopcock"]
+location = "vault"
+scenery = true
+description = "A squat iron meter with its little dials behind a glass. Beside it on the pipe was the main cock: a quarter-turn of the brass handle, and every jet in the house would go out at once. On the flat top of the meter, where a man would set down his candle to have both hands free, was a fresh round drip of white candle-wax, hardly marked by the dust. It was not the yellow of a kitchen tallow dip."
+clue = "wax"
+
+[items.vault_floor]
+name = "floor"
+aliases = ["coal dust", "dust", "print", "footprint", "coal", "carpet of dust"]
+location = "vault"
+scenery = true
+description = "The coal dust lay thick and soft over the floor, scuffed by the police boots of the morning near the door. But in the corner by the meter, out of the way of their tramping, there was one print they had missed: small, narrow, and quite flat, with no heel to it at all, such as a soft slipper leaves. No boot made it; and no man's foot, I thought, unless he were a small man indeed."
+clue = "print"
+
+# ---------------------------------------------------------------- the hall
+
+[items.hatstand]
+name = "hat-stand"
+aliases = ["hat stand", "hats", "marble", "floor", "black and white marble"]
+location = "hall"
+scenery = true
+description = "A mahogany hat-stand, with Mr Carbery's hats on it and an umbrella; its stick-rack was empty."
+
+[items.hall_clock]
+name = "long-case clock"
+aliases = ["clock", "grandfather clock"]
+location = "hall"
+scenery = true
+description = "A long-case clock with a painted moon in its face, keeping good time and ticking very loud."
+
+[characters.moxon]
+name = "Moxon"
+aliases = ["moxon", "butler", "manservant", "grey-haired manservant", "mr moxon"]
+location = "hall"
+description = "Moxon, the butler: grey, upright, and grieved, holding himself together by habit."
+presence = "Moxon stood by the foot of the stair."
+unknown_topic = '''"I couldn't say, sir," said Moxon.'''
+unknown_show = '''Moxon looked at it gravely. "I couldn't say, sir."'''
+
+[[characters.moxon.greeting]]
+text = '''"Dr Watson. Moxon, sir; I am the butler here. The Inspector is in the drawing-room, and the master in his study. Anything I can tell you, sir: about last night, or the flowers, or the household. The locking up and the lights are my charge."'''
+
+[[characters.moxon.topics.night]]
+aliases = ["last night", "night", "thursday", "the locking up", "locking up", "lock up", "the lights"]
+text = '''"I locked up at half past ten, sir, as always: the front door, the back door into the garden, and the area gate, whose key I hang on my board in the passage, below. The master and mistress had words in the drawing-room after dinner, about nine; I heard the master say, 'Your admirer means to carry you off tonight, I suppose!' and the mistress answer, 'You don't understand, Osbert. I'll prove it to you on Saturday.' I never heard her voice again, sir. This morning at half past seven Kitty came running; we broke the door, the master and I, at twenty to eight, and the gas came out at us. And when I went to the area at eight to let the police in, the gate stood unlocked, sir, and the key not on my board."'''
+effects = ["clue:moxon_night"]
+
+[[characters.moxon.topics.flowers]]
+aliases = ["the flowers", "flowers", "the bouquets", "bouquets", "posies", "the posies"]
+text = '''"Six of them, sir, every Thursday since the middle of March, and never a card: brought by the boy from Brouard's, the florist in Kensington High Street. Miss Bellenden took them in, mostly, and read them out of the drawing-room book, what they meant, for she understands such things; and the master had them burnt, all but the last, which the mistress kept in her room. They frightened her, sir. They frightened her very much."'''
+effects = ["clue:moxon_flowers", "set:heard_high"]
+
+[[characters.moxon.topics.household]]
+aliases = ["the household", "household", "servants", "the servants", "who lives here", "the house"]
+text = '''"The master and mistress, sir, and Miss Bellenden, the mistress's companion, these eighteen months. Below stairs, Mrs Pottinger the cook, Kitty the housemaid, Billy the boots, and myself. And Jessie Gammon, the mistress's maid, who was dismissed yesterday and leaves us today, if the Inspector allows; she is upstairs with her box."'''
+effects = ["clue:moxon_household"]
+
+[[characters.moxon.topics.lights]]
+aliases = ["the lights", "lights", "candles", "the candles", "candle", "wax", "tallow", "the candle-box"]
+text = '''"The gas is turned out all over the house at half past ten, sir, all but the mistress's, and Mrs Pottinger's, who will read in bed and pays for it in her temper. After that it's candles. Wax for the family and for Miss Bellenden; the ends of the wax go to the lady's maid, as her perquisite, and Jessie burns 'em, I believe, sooner than sell 'em. Tallow dips for the rest of us, from the box in the kitchen. The mistress kept her gas burning low all night, these last weeks. She had grown afraid of the dark."'''
+effects = ["clue:candles"]
+
+[[characters.moxon.shows.stick]]
+text = '''"The master's malacca, sir. It should be in the stand." He looked at it a long moment, and said no more.'''
+
+# ---------------------------------------------------------------- the drawing-room
+
+[items.drawing_book]
+name = "The Drawing-Room Language of Flowers"
+aliases = ["gilt-edged book", "gilt book", "book", "drawing-room book", "drawing room book", "language of flowers", "drawing-room language of flowers"]
+location = "dr_table"
+description = "A fat little book in green and gold, with gilt edges, The Drawing-Room Language of Flowers (Wilding & Gale, 1882): the kind of thing that lies on every drawing-room table in Kensington. It fell open at the R's."
+clue = "book_drawing"
+take_text = "\"Take it, by all means,\" said Lestrade. I took the book."
+
+[items.dr_table]
+name = "little table"
+aliases = ["table", "sofa table"]
+location = "drawing_room"
+scenery = true
+container = true
+surface = true
+description = "A little rosewood table by the sofa, where the bouquets were read."
+details = [ { when = "loc:drawing_book:dr_table", text = "On it lay a gilt-edged book: The Drawing-Room Language of Flowers." } ]
+
+[items.portrait]
+name = "portrait"
+aliases = ["painting", "picture", "fair-haired young woman", "signature", "mantel"]
+location = "drawing_room"
+scenery = true
+description = "A full-length portrait of Mrs Carbery in grey silk with a white rose in her hand: a fair, grave, gentle face, younger than her years. It was very well painted indeed. In the corner it was signed: A. Delahaye, 1896."
+clue = "portrait"
+
+[items.vases]
+name = "vases"
+aliases = ["vase", "empty vases"]
+location = "drawing_room"
+scenery = true
+description = "Vases on every table and the mantel, all empty and dry. It is not usual, in April, in such a house."
+
+[items.dr_piano]
+name = "piano"
+aliases = ["rosewood piano", "shawl"]
+location = "drawing_room"
+scenery = true
+description = "A rosewood piano with its lid shut and a shawl over it."
+
+[items.dr_sofa]
+name = "sofa"
+aliases = ["couch"]
+location = "drawing_room"
+scenery = true
+description = "A cream silk sofa, where Miss Bellenden sat very straight."
+
+[items.dr_windows]
+name = "windows"
+aliases = ["tall windows", "window", "blinds"]
+location = "drawing_room"
+scenery = true
+description = "Two tall windows on the street, their blinds half down for the house's mourning."
+
+[characters.lestrade]
+name = "Lestrade"
+aliases = ["lestrade", "inspector", "inspector lestrade", "sallow man", "small man", "man in brown"]
+location = "drawing_room"
+confidant = true
+description = "Lestrade: lean, sallow, ferret-like, and brisk, with the air of a man who has his case and is waiting only for his prisoner."
+presence = "Lestrade stood at the window."
+unknown_topic = '''"I've nothing on that, Doctor," said Lestrade.'''
+unknown_show = '''Lestrade glanced at it. "And what does Mr Holmes make of that?"'''
+
+[[characters.lestrade.greeting]]
+text = '''"Dr Watson! Where's Mr Holmes? Engaged, eh. Well, you'll do. She wrote to him, you know: the boots owned up to posting it. I'll lay you she wanted him to find out who was sending her the flowers. Well, I've saved him the trouble. Ask me about the case, Doctor, or the brother, or the bouquets. The body's gone to the mortuary."'''
+
+[[characters.lestrade.topics.case]]
+aliases = ["the case", "case", "the police case", "your case", "what happened"]
+text = '''"She went to bed at a quarter past ten and locked her door, as she had for weeks, with her gas turned low for a night-light. At twenty past twelve the cook's gas went out in the basement, and at half past it came on again, hissing; the cook lit hers again and went to sleep. So somebody turned the main off and on at the meter, down in the vault under the area, and every jet in the house that was burning went out and then came on again unlit. Hers was burning. She was dead by morning. And the area gate was found unlocked, with its key gone from the butler's board. Somebody came down from the street, Doctor, and turned that cock. And I know who."'''
+effects = ["clue:lestrade_case"]
+
+[[characters.lestrade.topics.brother]]
+aliases = ["the brother", "brother", "laurie", "laurence", "thursfield", "laurie thursfield", "who", "her brother"]
+text = '''"Laurence Thursfield, her brother: an artist, draws for the illustrated papers, lodges at 14 Glebe Place, Chelsea. Forbidden the house these three years by Mr Carbery, over money. Under her marriage settlement every penny of her forty thousand pounds goes to him, now she's dead without children. He was seen at the garden door in the mews at midnight by the beat constable. And this morning at ten he came up the road, saw my man on the door, and ran; he went back to his lodgings, packed a bag, and he's gone. I've men looking for him all over London. Those bouquets were his: you mark my words."'''
+effects = ["clue:lestrade_brother", "set:heard_glebe"]
+
+[[characters.lestrade.topics.bouquets]]
+aliases = ["the bouquets", "bouquets", "the flowers", "flowers", "posies", "the reading", "reading", "what they meant", "miss bellenden's reading"]
+text = '''He took a card from his pocket-book. "Miss Bellenden read every one of 'em out of that book on the table, and wrote it down for Mr Carbery; this is her copy. Read it, Doctor." I copied it into my notebook. "Six weeks of it, getting worse, and the last said tonight. If that's not a man telling a woman he means to kill her, I never read one. Ask the florist which of 'em he ordered; Brouard's, in the High Street."'''
+effects = ["clue:house_reading", "set:heard_high"]
+
+[[characters.lestrade.topics.body]]
+aliases = ["the body", "body", "the mortuary", "mortuary", "post-mortem", "the doctor", "the surgeon"]
+text = '''"Gone to the mortuary in Marloes Road. Dr Ferrars, the divisional surgeon, is doing the post-mortem this morning; he'll be there till six. Her own man, Dr Galbraith of Kensington Square, saw her first, at half past eight."'''
+effects = ["clue:lestrade_body", "set:heard_mortuary", "set:heard_galbraith"]
+
+[[characters.lestrade.topics.search]]
+aliases = ["search", "a search", "miss bellenden's room", "bellenden's room", "the companion's room", "search her room"]
+text = '''"Turn over a lady's room, Doctor, in a house of mourning, on a fancy? Not I. Bring me something better than a fancy."'''
+
+[[characters.lestrade.topics.bellenden]]
+aliases = ["miss bellenden", "bellenden", "the companion", "companion"]
+text = '''"A very sensible woman, Doctor, which is more than you can say for most in a house like this. She wrote me out the readings like a schoolmistress, and she's kept the household together all morning."'''
+
+[[characters.lestrade.topics.night_man]]
+aliases = ["the night man", "night man", "constable", "the beat constable", "lusby", "pc lusby"]
+text = '''"PC Lusby. He's at the station in Earl's Court Road, writing his report, poor devil; he's been up all night."'''
+effects = ["clue:lestrade_lusby", "set:heard_station"]
+
+[[characters.lestrade.shows.dead_bouquet]]
+text = '''"The last of 'em," said Lestrade. "Night, departure, and so on; I've the reading. Throw it back, Doctor."'''
+
+# ---- Miss Bellenden
+
+[characters.bellenden]
+name = "Miss Bellenden"
+aliases = ["bellenden", "miss bellenden", "charlotte bellenden", "companion", "tall woman", "woman in black", "the companion"]
+location = "drawing_room"
+description = "Miss Charlotte Bellenden, Mrs Carbery's companion: a tall, dark, handsome woman of five-and-thirty in plain black, very upright, with a low pleasant voice and grey eyes red-rimmed from weeping. At her throat she wore a curious old mourning brooch: a pansy worked in amethysts and seed pearls, with a lock of grey hair under crystal at its heart. A chatelaine of keys hung at her waist."
+presence = "Miss Bellenden sat very straight on the sofa."
+unknown_topic = '''"I'm afraid I don't know," said Miss Bellenden quietly.'''
+unknown_show = '''Miss Bellenden looked at it, and then at me. "I don't understand, Doctor."'''
+
+[[characters.bellenden.greeting]]
+text = '''She rose, and gave me her hand. "Dr Watson. I am Charlotte Bellenden; I was Mrs Carbery's companion. I wish to God Mr Holmes had come a day sooner. Ask me what you will: about her, or the flowers, or last night, or this morning. Before I came here I was a governess; there's little else to tell of me."'''
+
+[[characters.bellenden.topics.rosalind]]
+aliases = ["her", "mrs carbery", "rosalind", "the mistress", "your mistress", "your friend"]
+text = '''"She was the kindest woman I ever knew, and the most easily frightened. She had been ill, the winter before I came, and her nerves were never strong after. Then the flowers began; and every week it was worse, and I could do nothing but read them to her, because she would have it. She stopped sleeping. Dr Galbraith gave her chloral, at the beginning of April, at my asking. She kept her gas burning all night. She locked her door against... against him, poor soul, whoever he was." She looked down at her hands.'''
+effects = ["clue:bellenden_rosalind", "set:heard_galbraith"]
+
+[[characters.bellenden.topics.flowers]]
+aliases = ["the flowers", "flowers", "the bouquets", "bouquets", "the posies", "posies", "read them", "the book", "the language of flowers"]
+text = '''"I read them from the book on the table there, The Drawing-Room Language of Flowers; it's the only one I know, Doctor, and the one everybody uses. I wrote my readings out for Mr Carbery; the Inspector has them. At first they read like a foolish admirer: forget me not, I persist. Then jealousy; then I watch you; then, God help us, you will be my death; and yesterday, night, and departure." She shivered. "Twice there was a sprig of mountain ash, which the book does not know at all. I told her it was the florist's whim."'''
+effects = ["clue:bellenden_flowers"]
+
+[[characters.bellenden.topics.night]]
+aliases = ["last night", "night", "thursday", "her draught", "draught", "the draught", "took it in"]
+text = '''"I measured her draught in my room at ten, as I did every night: twenty grains of Dr Galbraith's chloral in a little water. Kitty was bringing up her barley-water, and I took the carafe from her on the landing and carried both in. She was sitting up in bed with her hair down, quite calm. She thanked me. I said good night, and heard her turn the key behind me. I went to bed at half past ten; Kitty sleeps on a truckle in my room since all this began, and she'll tell you we neither of us stirred. I slept, Doctor, God forgive me, I slept like a stone, till Kitty screamed."'''
+effects = ["clue:bellenden_night"]
+
+[[characters.bellenden.topics.morning]]
+aliases = ["this morning", "morning", "held her hand", "found her"]
+text = '''"Kitty screamed, and I ran in as I was. The room was full of gas. I threw up the window and turned off the tap, and sent Kitty for the doctor, and I sat on the bed and held her hand. She was quite cold, Doctor. I think I knew it." She turned her face away.'''
+effects = ["clue:bellenden_morning"]
+
+[[characters.bellenden.topics.herself]]
+aliases = ["herself", "yourself", "you", "your past", "her past", "past", "before", "where you came from", "your character", "governess", "a governess"]
+text = '''"There's little to tell. I was a governess for eight years, to Lady Fanshawe's girls at Cheltenham, and when they came out there was nothing for me, until Mr Carbery advertised for a companion for his wife. I came in November of '94. She was very good to me."'''
+effects = ["clue:bellenden_herself"]
+
+[[characters.bellenden.topics.brooch]]
+aliases = ["brooch", "the brooch", "pansy brooch", "your brooch", "the pansy", "mourning brooch"]
+text = '''"My mother's," said she simply. "The hair is hers. I have worn it since she died."'''
+effects = ["clue:brooch_mother"]
+
+[[characters.bellenden.topics.brother]]
+aliases = ["her brother", "brother", "laurie", "mr thursfield", "laurence thursfield"]
+text = '''"I never saw him. He was forbidden the house before my time. She did not speak of him; I think it grieved her."'''
+
+[[characters.bellenden.shows.dead_bouquet]]
+text = '''She drew back a little. "I put it in the dustbin myself this morning," said she, low. "I could not bear to look at it."'''
+effects = ["clue:bellenden_bin"]
+
+# ---------------------------------------------------------------- the study
+
+[items.dial_book]
+name = "Flora's Dial"
+aliases = ["floras dial", "book", "flower book", "mrs elphinstone"]
+location = "desk"
+description = "A little old green book, much rubbed, with a dial of flowers stamped on its cover in blind: Flora's Dial: Floral Emblems Collected from the Best Authorities, by Mrs Elphinstone, 1867. Mr Carbery's name was on the flyleaf, and there were slips of paper in it at half a dozen places."
+clue = "book_dial"
+take_text = "\"Take the thing,\" said Mr Carbery, \"and be damned to it.\" I took the book."
+
+[items.desk]
+name = "desk"
+aliases = ["big desk", "window", "decanter", "catalogues", "orchid catalogues"]
+location = "study"
+scenery = true
+container = true
+surface = true
+description = "A big mahogany desk under the window, littered with orchid catalogues and nurserymen's bills, a decanter of whisky at one end."
+details = [
+  { when = "loc:dial_book:desk", text = "In the middle of it lay a little green book, open face down." },
+  { when = "loc:coin_study:desk", text = "Among the bills lay a shilling, forgotten." },
+]
+
+[items.coin_study]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "desk"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.stick_stand]
+name = "stick-stand"
+aliases = ["stick stand", "sticks", "umbrella stand"]
+location = "study"
+scenery = true
+description = "A brass-bound stick-stand by the door, holding two umbrellas and a blackthorn. There was a ring in its rack for a fourth, and it was empty."
+
+[items.study_books]
+name = "bookcase"
+aliases = ["horticultural books", "books"]
+location = "study"
+scenery = true
+description = "Books on orchids, ferns, and stove plants: Mr Carbery's passion, evidently."
+
+[items.study_photos]
+name = "photographs"
+aliases = ["photographs of orchids", "orchids", "prize blooms", "frames"]
+location = "study"
+scenery = true
+description = "Photographs of prize orchid blooms in frames, with the medals they won pinned beside them: Mr Carbery's pride."
+
+[characters.osbert]
+name = "Mr Carbery"
+aliases = ["carbery", "mr carbery", "osbert", "osbert carbery", "husband", "the master", "florid man", "heavy man"]
+location = "study"
+description = "Mr Osbert Carbery: a heavy, florid, handsome man going to seed, his eyes red, his collar crumpled, a man knocked flat and too proud to lie down."
+presence = "Mr Carbery sat at his desk."
+unknown_topic = '''"I know nothing about that," said Mr Carbery thickly.'''
+unknown_show = '''Mr Carbery looked at it and shook his head.'''
+
+[[characters.osbert.greeting]]
+text = '''He looked up at me heavily. "Holmes's man. She wrote to him; did you know? Not to me. Ask me what you must, Doctor: about my wife, or her brother, or those damned flowers, or last night. Or her friends; she had few enough."'''
+
+[[characters.osbert.topics.wife]]
+aliases = ["my wife", "wife", "your wife", "mrs carbery", "rosalind"]
+text = '''"We were married in '89. She had an illness, the winter of '93, and it left her nervous; I got her a companion, Miss Bellenden, and let her see to her letters and so on, to spare her. Then in March these flowers began, and she went to pieces. She'd sit and look at them. She stopped eating. Galbraith gave her chloral." He drank. "She was afraid of everything, at the end. Even of me, I sometimes thought."'''
+effects = ["clue:osbert_wife"]
+
+[[characters.osbert.topics.flowers]]
+aliases = ["the flowers", "flowers", "those damned flowers", "the bouquets", "bouquets", "admirer"]
+text = '''"I thought it was that painter fellow, Delahaye, in Holland Park Road, who painted her this winter and couldn't take his eyes off her: I told him so to his face. Miss Bellenden read them out of the drawing-room book. I looked them up in my own book, there, and it said the same, near enough, damn it: you will be my death. I had them burnt. And yesterday's said night and departure, and I thought he meant to carry her off, and I said so to her, God forgive me."'''
+effects = ["clue:osbert_flowers", "set:heard_delahaye"]
+
+[[characters.osbert.topics.night]]
+aliases = ["last night", "night", "thursday", "where were you", "the quarrel", "quarrel"]
+when = "!clue:osbert_truth"
+text = '''"We had words after dinner; Moxon will have told you. She said I didn't understand, and that she would prove it on Saturday. Prove what? I went up at half past ten to my dressing-room, which is next to hers, and I never stirred out of it till Kitty screamed. I heard nothing. Nothing!"'''
+effects = ["clue:osbert_night"]
+
+[[characters.osbert.topics.night]]
+aliases = ["last night", "night", "thursday", "where were you", "the quarrel", "quarrel"]
+when = "clue:osbert_truth"
+text = '''"I've told you the truth now, Doctor. I sat in the glass house like a fool with a stick across my knees, and the man I waited for called at the door and went away, and my wife was dying over my head."'''
+
+[[characters.osbert.topics.brother]]
+aliases = ["her brother", "brother", "laurie", "laurence", "thursfield", "her money", "money", "the settlement"]
+text = '''"Laurie Thursfield. An idle young dauber who borrowed two hundred pounds of me in '93 and laughed when I asked for it back; I forbade him the house. He lives in Glebe Place, Chelsea, I believe, when he isn't dodging his landlady. I told Miss Bellenden to send back anything of his unopened, and she did. Under her settlement every penny of her money goes to him now. Coote, her solicitor, in Lincoln's Inn Fields, will tell you the rest. Lestrade thinks Thursfield did it. I hope to God he did, and I hope they hang him."'''
+effects = ["clue:settlement", "set:heard_glebe", "set:heard_coote"]
+
+[[characters.osbert.topics.friends]]
+aliases = ["her friends", "friends", "few enough", "her people", "visitors", "who she saw"]
+text = '''"Nobody, these last months, but Miss Bellenden and the doctor. Her old governess came to tea on Sundays, Miss Sallow, who lives in St Mary Abbots Terrace; a dear old thing, half blind. Rosalind was fonder of her than of anybody, I think. Than of me, certainly."'''
+effects = ["clue:osbert_friends", "set:heard_sallow"]
+
+[[characters.osbert.topics.orchids]]
+aliases = ["orchid house", "the orchid house", "the glass house", "glass house", "the stick", "stick", "your stick", "malacca", "the candle"]
+when = ["clue:orchid_candle|clue:stick", "!clue:osbert_truth"]
+text = '''He stared at me, and the colour went out of his face, and then came back dark. He put his head in his hands. "Very well," said he, after a while. "I lied. I read that last bouquet as she did, as Miss Bellenden read it: tonight, departure. I thought her lover was coming for her. At ten past twelve I put on my boots and took my stick and a candle, and went out by the back door and down to the glass house, and sat there in the dark, with the candle behind the stove, watching the door in the wall. I meant to thrash him. At twenty to one someone called softly outside it, a name, twice, I couldn't catch what; and the latch was tried. I sat there and did not move. I don't know why. And then nothing, and at one I went back to bed like a whipped dog. That's all."'''
+effects = ["clue:osbert_truth"]
+
+[[characters.osbert.shows.stick]]
+when = "!clue:osbert_truth"
+text = '''He stared at the stick, and the colour went out of his face, and then came back dark. He put his head in his hands. "Very well," said he, after a while. "I lied. I read that last bouquet as she did, as Miss Bellenden read it: tonight, departure. I thought her lover was coming for her. At ten past twelve I put on my boots and took my stick and a candle, and went out by the back door and down to the glass house, and sat there in the dark, with the candle behind the stove, watching the door in the wall. I meant to thrash him. At twenty to one someone called softly outside it, a name, twice, I couldn't catch what; and the latch was tried. I sat there and did not move. I don't know why. And then nothing, and at one I went back to bed like a whipped dog. That's all."'''
+effects = ["clue:osbert_truth"]
+
+[[characters.osbert.shows.stick]]
+text = '''"Yes. Mine. You may keep it," said he.'''
+
+[[characters.osbert.shows.dead_bouquet]]
+text = '''He turned his face away. "Take it out of my sight."'''
+
+# ---------------------------------------------------------------- the landing: Kitty
+
+[characters.kitty]
+name = "Kitty"
+aliases = ["kitty", "kitty rudge", "maid", "housemaid", "maid in a print dress"]
+location = "landing"
+description = "Kitty Rudge, the housemaid: nineteen, round-faced, freckled, and cried out."
+presence = "Kitty sat on the top stair with her apron in her hands."
+unknown_topic = '''"I don't know, sir," said Kitty, and sniffed.'''
+unknown_show = '''Kitty looked at it and shook her head.'''
+
+[[characters.kitty.greeting]]
+text = '''She scrambled up. "Oh, sir! Kitty, sir. It was me found the mistress; I took up her hot water. Ask me anything, sir: about last night, or this morning. I turned down her bed last night, and took up her water."'''
+
+[[characters.kitty.topics.night]]
+aliases = ["last night", "night", "turned down her bed", "her bed", "her water", "the carafe", "carafe", "water"]
+text = '''"I turned down her bed at ten, sir. She was sitting at her table by the bed, with a little old green book open, and a sheet of paper with a list wrote on it in her hand, and when I come in she put her hand over the paper, quick, and said, 'That'll do, Kitty, thank you.' Then I fetched up her carafe of lemon barley-water, that she always has of a night, and Miss Bellenden met me at the top of the stair and said, 'I'll take it in, Kitty, I'm taking her draught,' and took it. That's the last I saw of her, sir: putting her hand over that paper. Then I went to bed. I sleep on the truckle in Miss Bellenden's room, since the flowers, for she's nervous too, alone; she made us cocoa at half past ten, and I never woke till six, and she was asleep in her bed when I woke, I'll swear to it. I never slept so heavy in my life; I'd a head on me all morning."'''
+effects = ["clue:kitty_night"]
+
+[[characters.kitty.topics.morning]]
+aliases = ["this morning", "morning", "found her", "you found her", "hot water"]
+text = '''"Half past seven I took up her hot water, and the door was locked and the gas come out under it, and I screamed. The master and Mr Moxon broke the door. Miss Bellenden come running in her dressing-gown and her grey felt slippers, and threw up the window and turned off the gas, and sent me for the doctor; and when I come back she was sitting on the bed holding madam's hand. After, when they'd took her, I tidied the room, sir; I didn't know no better. Her draught was still in the glass on the table, full, never touched, and I poured it away down the basin; and the barley-water was half gone in the carafe, and I rinsed that too and stood it to drain. And the little green book was gone, and the paper. I looked."'''
+effects = ["clue:kitty_morning"]
+
+[[characters.kitty.topics.green_book]]
+aliases = ["the green book", "green book", "little green book", "the little old green book", "the book", "the paper", "the list", "a list"]
+when = "clue:kitty_night|clue:kitty_morning"
+text = '''"A little old green book, sir, no bigger than my hand, all worn, with flowers on the cover in gold, and a little brass clasp. I never seen it before Wednesday. Billy fetched her the box-room key on Wednesday, and she was up there an hour, and come down with it under her shawl, and she was reading it every minute after, and writing in her list. I don't know where it's gone, sir. It was there last night."'''
+effects = ["clue:green_book"]
+
+[[characters.kitty.topics.mistress]]
+aliases = ["the mistress", "mistress", "her", "madam", "mrs carbery"]
+text = '''"She was ever so kind, sir. But she'd been that frightened, these weeks, she kept her gas burning all night, low, and her door locked; and she'd jump if you dropped a spoon."'''
+
+[[characters.kitty.topics.bellenden]]
+aliases = ["miss bellenden", "bellenden", "the companion"]
+text = '''"Miss Bellenden's very good, sir. Very quiet. She's been that kind to me, since the flowers; she'd not let me sleep up in the attic alone, frightened as I was."'''
+
+[[characters.kitty.topics.slippers]]
+aliases = ["slippers", "her slippers", "grey felt slippers", "felt slippers", "grey slippers"]
+text = '''"Slippers, sir? Everybody's got slippers. Miss Bellenden's grey felt; madam's blue satin, by her bed still; Jessie's list slippers, that she creeps about in when she's been somewhere she oughtn't, and thinks we don't know; mine's carpet. The master wears his boots till he goes to bed, Mr Moxon says, like a heathen."'''
+effects = ["clue:kitty_slippers"]
+
+# ---------------------------------------------------------------- Mrs Carbery's room
+
+[items.bedside_table]
+name = "bedside table"
+aliases = ["table", "night table"]
+location = "rosalind_room"
+scenery = true
+container = true
+surface = true
+description = "A little table by the bed: a candlestick, a box of matches, and a medicine glass."
+details = [ { when = "loc:draught_glass:bedside_table", text = "The medicine glass stood rinsed beside the candlestick." } ]
+
+[items.draught_glass]
+name = "medicine glass"
+aliases = ["glass", "draught", "the draught", "her draught", "medicine"]
+location = "bedside_table"
+scenery = true
+description = "A graduated medicine glass, empty now and rinsed: Kitty poured the draught away this morning, tidying. It still smelt faintly sharp and fruity: chloral."
+clue = "draught"
+
+[items.gas_bracket]
+name = "gas bracket"
+aliases = ["bracket", "gas", "tap", "jet", "burner", "gas tap"]
+location = "rosalind_room"
+scenery = true
+description = "A swing bracket on the wall above the bedside table, with a glass globe. Its tap had been turned off this morning, Kitty said, by Miss Bellenden; but the mark of the little catch showed where it had stood before: a quarter open, as one leaves a jet turned down to a bead of blue for a night-light. Put out the flame and turn the gas on again at the main, and a quarter-open tap pours gas into a shut room all night."
+clue = "bracket"
+
+[items.washstand]
+name = "washstand"
+aliases = ["basin", "jug", "carafe", "water bottle", "decanter", "tumbler"]
+location = "rosalind_room"
+scenery = true
+description = "A marble washstand with a jug and basin, and a glass carafe with its tumbler. The carafe stood upside down in the tumbler to drain, rinsed by Kitty this morning; a faint cloudy ring of lemon barley-water had dried inside the shoulder of it where the rinsing had not reached."
+clue = "carafe"
+
+[items.bed]
+name = "bed"
+aliases = ["pillows", "mattress", "sheets"]
+location = "rosalind_room"
+scenery = true
+description = "A brass bed, stripped to the mattress. They had taken her away an hour before I came."
+
+[items.door_lock]
+name = "door"
+aliases = ["lock", "key", "splintered door", "jamb", "hinge"]
+location = "rosalind_room"
+scenery = true
+description = "The door to the landing, burst at the lock, the staple torn out of the jamb. The key was still in the lock on the inside, turned. Nobody had come in by that door last night, nor gone out."
+clue = "door"
+
+[items.window]
+name = "window"
+aliases = ["sash", "curtains", "fastening"]
+location = "rosalind_room"
+scenery = true
+description = "A tall sash window on the street, thrown up now; its fastening was a good brass one, and Kitty says it was shut and fastened when they broke in."
+
+[items.dressing_table]
+name = "dressing table"
+aliases = ["jewel case", "brushes", "pearls", "looking-glass", "mirror"]
+location = "rosalind_room"
+scenery = true
+container = true
+surface = true
+description = "A dressing table with silver brushes, a looking-glass, and a jewel case standing open: a string of pearls in it, very fine, and some rings."
+details = [ { when = "loc:coin_bedroom:dressing_table", text = "A shilling lay among the hairpins in the tray." } ]
+
+[items.coin_bedroom]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "dressing_table"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.writing_desk]
+name = "writing desk"
+aliases = ["little writing desk", "desk", "letters", "writing paper", "pigeon-holes"]
+location = "rosalind_room"
+scenery = true
+description = "A little writing desk, very neat: her writing paper, stamped 7 PHILLIMORE GARDENS like her letter to Holmes; a bundle of old letters in a spidery, old-fashioned hand, signed 'your loving old P. Sallow', from St Mary Abbots Terrace; and nothing else. No letter from her brother, though Lestrade says he wrote often."
+clue = "desk_letters"
+on_examine = [ { effects = ["set:heard_sallow"] } ]
+
+[items.bookshelf]
+name = "bookshelf"
+aliases = ["books", "shelf", "bedside shelf", "novels", "bible"]
+location = "rosalind_room"
+scenery = true
+description = "A little hanging shelf by the bed: a Bible, a Christina Rossetti, two novels from Mudie's. Nothing old, nothing green."
+
+[items.rr_wardrobe]
+name = "wardrobe"
+aliases = ["dresses", "clothes"]
+location = "rosalind_room"
+scenery = true
+description = "A wardrobe of her dresses, greys and blues; nothing in it to the purpose."
+
+# ---------------------------------------------------------------- the dressing-room
+
+[items.dressing_gown]
+name = "dressing-gown"
+aliases = ["dressing gown", "camel-hair dressing-gown", "camel hair", "gown"]
+location = "dressing_room"
+scenery = true
+description = "A camel-hair dressing-gown on a hook on the door. On the right sleeve were three or four fresh spots of white candle-wax."
+clue = "osbert_gown"
+
+[items.osbert_boots]
+name = "boots"
+aliases = ["pair of boots", "boot", "soles", "camp bed", "bed"]
+location = "dressing_room"
+scenery = true
+description = "A pair of walking boots under the camp bed, put away without being cleaned. On the soles was the red gravel of the garden path, pressed into the leather, and black crumbs of potting mould. There was no coal dust on them at all."
+clue = "osbert_boots"
+
+[items.dr_wardrobe]
+name = "wardrobe"
+aliases = ["washstand", "clothes"]
+location = "dressing_room"
+scenery = true
+description = "A wardrobe and washstand, and nothing in them but a man's clothes and shaving tackle."
+
+# ---------------------------------------------------------------- the top landing: Jessie
+
+[characters.jessie]
+name = "Jessie"
+aliases = ["jessie", "jessie gammon", "lady's maid", "maid", "young woman", "gammon"]
+location = "attic"
+description = "Jessie Gammon, Mrs Carbery's maid: a tall, dark, handsome girl of twenty-three, with a stubborn mouth, sitting on her corded box with her bonnet in her lap. One hand stayed in her apron pocket."
+presence = "Jessie Gammon sat on her corded box in her doorway."
+unknown_topic = '''"I'm sure I don't know," said Jessie.'''
+unknown_show = '''Jessie looked at it and shrugged.'''
+
+[[characters.jessie.greeting]]
+text = '''She looked up sullenly. "I'm the thief, sir, if you've come to look at her. Jessie Gammon. Turned off yesterday without a character, and kept here today by the police, as if I hadn't troubles enough. Ask me about it if you like: about being turned off, or last night, or her as did it to me."'''
+
+[[characters.jessie.topics.dismissed]]
+aliases = ["being turned off", "turned off", "dismissed", "dismissal", "the ring", "ring", "thief"]
+text = '''"Mistress's garnet ring was missed Wednesday, and yesterday at two Miss Bellenden went through my box, in front of the master, and found it in the toe of my Sunday boot. I never put it there. And the master turned me off on her word, and the mistress crying, and never asked me nothing."'''
+effects = ["clue:jessie_ring"]
+
+[[characters.jessie.topics.bellenden]]
+aliases = ["her as did it to me", "her", "miss bellenden", "bellenden", "the companion", "letters", "the letters"]
+text = '''She looked at the door, and dropped her voice. "She never liked me, sir; I was mistress's, from before her time, and she wanted mistress all to herself. She takes in all the post and reads it first, every letter, the master's orders, to spare mistress's nerves, and mistress had what Miss Bellenden thought fit. And mistress never had no letter from her brother, not one, though I know he wrote, for I took one in myself in March, in his hand, which I knew from the old days at Headingley. She never got it, sir."'''
+effects = ["clue:jessie_letters"]
+
+[[characters.jessie.topics.night]]
+aliases = ["last night", "night", "thursday"]
+when = "!clue:jessie_truth"
+text = '''"In bed, sir, with my door shut, crying my eyes out. I never heard nothing."'''
+
+[[characters.jessie.topics.night]]
+aliases = ["last night", "night", "thursday"]
+when = "clue:jessie_truth"
+text = '''"I've told you, sir: I was with Ted at the area till ten past twelve, and then I come in in the dark and up the back stair to bed. That's all, I swear it."'''
+
+[[characters.jessie.topics.key]]
+aliases = ["the key", "key", "area gate key", "the area key", "gate key", "the gate", "area gate", "apron pocket", "your pocket"]
+when = ["clue:keyboard|clue:area_gate", "!clue:jessie_truth"]
+text = '''She went scarlet; then she took her hand out of her apron pocket and laid an iron key on her knee, and pushed it at me, and I took it. "It was me," she said. "Not the way they think. I took it off Mr Moxon's board at half past eleven and let myself out to the area, to meet my young man, Ted Harwell, that's a fitter for the Gas Company in the High Street. I was turned off, and I wanted him; that's all. We stood and talked by the gate from twenty to twelve till ten past, and I cried, and he said we'd be married at Whitsun and never mind characters. Then he went up the steps and I come in by the area door in the dark, in my list slippers, and up the back stair, and I forgot the gate, and the key in my pocket. We never touched nothing, sir. We never went near the vaults. Ted can tell you."'''
+effects = ["clue:jessie_truth", "give:gate_key", "set:heard_high"]
+
+[items.gate_key]
+name = "area gate key"
+aliases = ["key", "gate key", "iron key", "area key"]
+location = "nowhere"
+description = "An iron key with a brass label: AREA GATE."
+take_text = "I took the key."
+
+# ---------------------------------------------------------------- the box-room
+
+[items.trunk]
+name = "schoolroom trunk"
+aliases = ["trunk", "old trunk", "battered trunk", "lid", "list", "schoolroom books", "books"]
+location = "box_room"
+scenery = true
+container = true
+description = """
+An old leather trunk with its lid up, painted inside the lid in white: R. & L. THURSFIELD, THURSFIELD HOUSE, HEADINGLEY. It was full of a schoolroom's leavings: copy-books, a globe the size of an orange, a box of paints, and a row of little lesson books along one side, standing on end. In the row, between a Peter Parley and Mrs Markham's History, was a gap a book's width, and the dust of years on the shelf of books ended at the edges of it sharp and clean, as if something had been taken out only days ago. Pasted inside the lid was a list in a careful governess's hand, Schoolroom Books, each crossed through in pencil as a child checks them off; and the line that answered to the gap read only: "Our flower book (from Miss Sallow, Christmas 1873)."
+"""
+clue = "trunk"
+on_examine = [ { effects = ["set:heard_sallow"] } ]
+details = [ { when = "loc:coin_box:trunk", text = "In the tray of the trunk, among the pencils, lay a shilling." } ]
+
+[items.coin_box]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "trunk"
+coin = true
+description = "A shilling, a young person's hoard of long ago, perhaps."
+take_text = "I took the shilling."
+
+[items.dolls_house]
+name = "doll's house"
+aliases = ["dolls house", "dust sheets", "furniture", "trunks", "skylight"]
+location = "box_room"
+scenery = true
+description = "A doll's house with its front open and its little family lying on their backs in the parlour; old furniture under dust sheets; trunks and hat-boxes. Nothing of any moment."
+
+# ---------------------------------------------------------------- the passage
+
+[items.keyboard]
+name = "board of keys"
+aliases = ["board", "keys", "key board", "hooks", "hook"]
+location = "passage"
+scenery = true
+description = "A painted board with a row of brass hooks, each with its label: FRONT DOOR, BACK DOOR, GARDEN DOOR, CELLAR, AREA GATE. Every hook had its key but one: the hook marked AREA GATE was empty."
+clue = "keyboard"
+
+[items.passage_window]
+name = "passage window"
+aliases = ["small window", "window", "area door"]
+location = "passage"
+scenery = true
+description = "A small window low in the passage wall, looking out on the area at the level of a man's knee. Anyone carrying a light along this passage at night would show in it plainly to someone at the top of the area steps."
+
+[items.back_stair]
+name = "back stair"
+aliases = ["back stairs", "servants' stair", "stair"]
+location = "passage"
+scenery = true
+description = "A narrow uncarpeted stair, twisting up into the house: the servants' way to the first floor and the attics, which comes out at the back of the first-floor landing."
+
+# ---------------------------------------------------------------- the kitchen
+
+[items.range]
+name = "range"
+aliases = ["kitchen range", "fire", "ashes", "ash-pan"]
+location = "kitchen"
+scenery = true
+description = "A great black-leaded range, the fire banked. Its ashes had been raked out this morning."
+
+[items.dresser]
+name = "dresser"
+aliases = ["copper", "crockery", "saucer"]
+location = "kitchen"
+scenery = true
+container = true
+surface = true
+description = "A tall dresser of copper pans and willow-pattern."
+details = [
+  { when = "loc:scraps:dresser", text = "On a saucer by itself on the shelf lay some charred scraps." },
+  { when = "loc:coin_kitchen:dresser", text = "A shilling lay in a cracked cup on the bottom shelf." },
+]
+
+[items.scraps]
+name = "charred scraps"
+aliases = ["scraps", "charred cloth", "clasp", "brass clasp", "gilt", "burnt scraps"]
+location = "dresser"
+withhold = true
+description = "A few scraps of charred book-cloth, green where the fire had not reached, and on one of them, no bigger than a stamp, part of a spray of flowers stamped in gilt. With them, twisted by the heat, a small brass clasp, such as old-fashioned little books were made with."
+clue = "range_scraps"
+take_text = "\"Take 'em, sir,\" said the cook. I took the scraps on their saucer."
+
+[items.coin_kitchen]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "dresser"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.candle_box]
+name = "candle-box"
+aliases = ["candle box", "candles", "tallow", "dips", "tallow dips"]
+location = "kitchen"
+scenery = true
+description = "A tin candle-box on the wall, full of yellow tallow dips for the servants' bedroom candlesticks. The family's wax candles are kept upstairs."
+clue = "candle_box"
+
+[items.kitchen_table]
+name = "table"
+aliases = ["deal table", "knife board", "knives", "board in the corner"]
+location = "kitchen"
+scenery = true
+description = "A scrubbed deal table with the cook's cup of tea on it, and in the corner the knife board, where the boy was rubbing away at a knife that was clean ten minutes ago."
+
+[characters.cook]
+name = "Mrs Pottinger"
+aliases = ["mrs pottinger", "pottinger", "cook", "stout woman", "red-armed woman"]
+location = "kitchen"
+description = "Mrs Pottinger, the cook: stout, red-armed, and shrewd, and much shaken."
+presence = "Mrs Pottinger sat at the kitchen table."
+unknown_topic = '''"I couldn't tell you, sir," said Mrs Pottinger.'''
+unknown_show = '''Mrs Pottinger looked at it. "No, sir."'''
+
+[[characters.cook.greeting]]
+text = '''"Sit down, sir, do. Pottinger; I'm the cook. It was my gas told 'em how it was done, the Inspector says. You'll want last night, I dare say, and this morning. Not that I've anything worth the telling."'''
+
+[[characters.cook.topics.night]]
+aliases = ["last night", "night", "my gas", "your gas", "the gas", "how it was done"]
+text = '''"I was reading in bed, sir, with my gas down low, a novelette, and nodding. All at once it was dark: out, like that. I struck a match to look at my watch, and it was twenty past twelve, and I lay there grumbling at the Company. And at half past, near enough, I heard it hiss, and smelt it, and up I jumped and lit it again, and said a word or two about the Company I'll not repeat. And then, sir," she lowered her voice, "a minute after, somebody went past my door, soft, along the passage, toward the back stair. Not boots, sir. Soft, like slippers on the flags. I thought it was Jessie, creeping, and I'd have something to say to her in the morning. I never told the Inspector that; he never asked."'''
+effects = ["clue:cook_night"]
+
+[[characters.cook.topics.morning]]
+aliases = ["this morning", "morning", "the range", "range", "ashes", "the scraps", "scraps"]
+text = '''"All of a turmoil, sir, from half past seven: everybody up and down my kitchen, the master and Moxon and Miss Bellenden for hot water and the doctor's boy and the police. I never got to my range till nine, and when I raked it out there was a burnt book in it, sir, or what was left of one, that somebody'd pushed in on the fire while my back was turned. I kept the bits on a saucer, on the dresser, in case it was something the mistress would want." She stopped. "In case."'''
+effects = ["clue:cook_morning"]
+
+[[characters.cook.topics.jessie]]
+aliases = ["jessie", "jessie gammon", "the lady's maid", "maid"]
+text = '''"Jessie? Hot-tempered, but no more a thief than I am, sir. She'd a young man she thought I didn't know of."'''
+
+# ---- Billy
+
+[characters.billy]
+name = "Billy"
+aliases = ["billy", "billy dobbin", "boy", "boots", "boot-boy", "boot boy", "knife boy"]
+location = "kitchen"
+description = "Billy Dobbin, the boots: thirteen, all ears and elbows, in a striped jacket."
+presence = "Billy was cleaning knives in the corner."
+unknown_topic = '''"Dunno, sir," said Billy.'''
+unknown_show = '''Billy goggled at it. "No, sir."'''
+
+[[characters.billy.greeting]]
+text = '''He jumped up, knife in hand. "Yessir! Billy, sir. Is it about the mistress, sir? I never told nobody nothing, honest I never: not about the letters, nor the box-room."'''
+
+[[characters.billy.topics.mistress]]
+aliases = ["the mistress", "mistress", "about the mistress", "her", "told nobody", "nothing", "the letters", "letters"]
+text = '''He looked at the cook, and gulped. "She give me two letters, sir, yesterday at a quarter past six, and a sixpence, and she says, 'Post them for me, Billy, and tell nobody; not the master, not anybody in this house.' And I run and put 'em in the pillar-box at the corner, sir, before the quarter past seven. One was to Mr Sherlock Holmes, Baker Street; I read it. And the other was to a Mr Coote, in Lincoln's Inn Fields. I told the Inspector about Mr Holmes's, 'cause he asked; he never asked about the other."'''
+effects = ["clue:billy_letters", "set:heard_coote"]
+
+[[characters.billy.topics.box_room]]
+aliases = ["the box-room", "box-room", "box room", "the key", "box-room key", "wednesday"]
+text = '''"Wednesday, sir, after tea, she sends me for the box-room key off Mr Moxon's board, and goes up herself, and is up there an hour. She come down with something under her shawl, smiling, and give me back the key."'''
+effects = ["clue:billy_boxroom"]
+
+[[characters.billy.topics.flowers]]
+aliases = ["the flowers", "flowers", "bouquets", "sam"]
+text = '''"Sam from Brouard's brung 'em, sir, every Thursday at three. Miss Bellenden always took 'em in herself, in the hall, and read 'em out of her book, there and then."'''
+
+# ---------------------------------------------------------------- the garden
+
+[items.wallflower_beds]
+name = "beds"
+aliases = ["wallflowers", "flower beds", "border", "borders", "lawn", "gravel path", "path", "gravel"]
+location = "garden"
+scenery = true
+description = "A lawn, and a path of red gravel down the middle of it; along the walls, beds of wallflowers, brown and gold and smelling of honey in the sun. The bed under the green door in the back wall was smooth and unmarked: nobody had climbed in over that wall, nor stood under it."
+
+[items.green_door]
+name = "green door"
+aliases = ["garden door", "door in the wall", "bolt", "back wall", "wall"]
+location = "garden"
+scenery = true
+description = "A narrow green door in the high back wall, shut with a heavy iron bolt on this side. The bolt was stiff and rusty, its rust unbroken: whoever had stood on the far side of this door last night, nobody had drawn this bolt to let him in."
+clue = "garden_door"
+
+[[actions]]
+id = "draw_bolt"
+verb = ["draw", "open", "use"]
+target = "green_door"
+when = "!flag:garden_bolt"
+text = "I put my shoulder to it and worked the stiff bolt back, with a shriek of rust, and opened the green door on the mews."
+effects = ["set:garden_bolt"]
+
+[[actions]]
+id = "draw_bolt_again"
+verb = ["draw", "open", "use"]
+target = "green_door"
+when = "flag:garden_bolt"
+text = "The green door stood unbolted, as I had left it."
+
+# ---------------------------------------------------------------- the orchid house
+
+[items.stove]
+name = "stove"
+aliases = ["cast-iron stove", "pipe", "staging"]
+location = "orchid_house"
+scenery = true
+container = true
+surface = true
+description = "A squat cast-iron stove, its fire low, with its hot pipe running away along under the staging. Behind it, on the brick ledge where the light would not show through the glass, was the stump of a wax candle stuck in its own grease, burnt down an inch, and three spent matches."
+clue = "orchid_candle"
+
+[items.benches]
+name = "benches"
+aliases = ["bench", "slatted benches", "orchids", "pots", "moss"]
+location = "orchid_house"
+scenery = true
+container = true
+surface = true
+description = "Slatted benches of orchids in pots: white, mauve, freckled gold, as fine as any I have seen at the Temple show."
+details = [ { when = "loc:stick:benches", text = "Across the end of the near bench lay a malacca walking-stick." } ]
+
+[items.stick]
+name = "malacca stick"
+aliases = ["stick", "malacca", "walking-stick", "walking stick", "cane"]
+location = "benches"
+description = "A gentleman's malacca walking-stick with a heavy silver knob, engraved O. C. It had been laid down across the bench, beside the panes that look down the garden to the green door."
+clue = "stick"
+take_text = "I took the stick."
+
+[items.panes]
+name = "panes"
+aliases = ["glass", "near end", "view"]
+location = "orchid_house"
+scenery = true
+description = "Through the misted glass at the near end one looked straight down the garden to the green door in the wall. A light in here, I thought, would show over the wall to anyone in the mews."
+
+# ---------------------------------------------------------------- the mews
+
+[items.mews_door]
+name = "green door"
+aliases = ["garden door", "door", "door in the wall", "keyhole", "walls", "back walls"]
+location = "mews"
+scenery = true
+container = true
+surface = true
+description = "The green door of No. 7 in its high brick wall, shut fast; no handle on this side, and a keyhole rusted blind."
+details = [ { when = "loc:ends:mews_door", text = "At its foot on the cobbles lay a scatter of cigarette ends, a dozen or more, trodden out one after another." } ]
+
+[items.ends]
+name = "cigarette ends"
+aliases = ["cigarettes", "ends", "cigarette end", "scatter"]
+location = "mews_door"
+description = "A dozen ends of cheap gold-tipped cigarettes, Ogden's Guinea Gold by the band, smoked down to the gold and trodden out on the spot, one after another: a man who had stood here a long time, and been anxious."
+clue = "mews_ends"
+take_text = "I gathered up the cigarette ends in an envelope."
+
+[items.coach_houses]
+name = "coach-houses"
+aliases = ["coach houses", "brougham", "cobbles", "stables"]
+location = "mews"
+scenery = true
+description = "Coach-houses with rooms over them, where the coachmen live; a brougham, half washed, with its shafts up."
+
+[characters.cleave]
+name = "the coachman"
+aliases = ["coachman", "cleave", "mr cleave", "man in shirt-sleeves"]
+location = "mews"
+description = "A big, slow, kindly coachman in shirt-sleeves and a leather apron, with a bucket and a sponge."
+presence = "The coachman was washing down his brougham."
+unknown_topic = '''"Can't say, sir."'''
+unknown_show = '''He looked at it. "No, sir."'''
+
+[[characters.cleave.greeting]]
+text = '''"Morning, sir. Cleave; I drive for Colonel Ames at No. 11, and I live over the coach-house there. Sad business. I heard a bit of last night, if it's any use."'''
+
+[[characters.cleave.topics.night]]
+aliases = ["last night", "night", "a bit of last night", "what you heard", "heard"]
+text = '''"I was going up to bed, near enough midnight, and there was a young chap standing at No. 7's door in the wall, smoking: a gentleman, by his hat. I thought, courting a housemaid, and good luck to him. About twenty to one, I was awake, and I heard him call over the wall, soft, a name, twice: Rosy, it sounded like. And then he give the door a rattle, soft. And after a bit I heard him walk off, slow, toward the street. There was a light down in No. 7's glass house all the while; I saw it on my ceiling."'''
+effects = ["clue:cleave"]
+
+# ---------------------------------------------------------------- clues: the house
+
+[clues.rowe]
+part = "house"
+text = "PC Rowe: the night constable, Lusby, saw a young man in the mews at the back about midnight, and a light down the garden; he is at the police station in Earl's Court Road writing his report."
+
+[clues.jem]
+part = "house"
+text = "Jem the crossing-sweeper: at ten this morning a young man in a velvet coat and soft hat, 'like a painter', came up Phillimore Gardens, saw the constable at No. 7, went white, and ran for the High Street. Jem saw him on Wednesday evening too, looking up at the windows."
+
+[clues.area_gate]
+part = "house"
+text = "The area gate of No. 7 has a good lock; it was found unlocked this morning, its key gone from its hook."
+
+[clues.dead_bouquet]
+part = "house"
+text = "In the area dustbin, thrown away whole: the last bouquet, from Brouard's, Kensington High Street: from the left, moon-flowers, sweet peas, wallflowers, and a sprig of rowan; white ribbon, the bow at the left."
+
+[clues.wax]
+part = "house"
+text = "On the gas meter in the coal vault, beside the main cock: a fresh drip of white candle-wax. Not tallow."
+
+[clues.print]
+part = "house"
+text = "In the coal dust by the meter: one small, narrow, flat print with no heel, as a soft slipper leaves. Not a boot, and hardly a man's foot."
+
+[clues.moxon_night]
+part = "house"
+text = "Moxon: locked up at 10:30 (front door, back door, area gate, whose key hangs on his board in the passage). At nine the master and mistress quarrelled: he: 'Your admirer means to carry you off tonight, I suppose!'; she: 'You don't understand, Osbert. I'll prove it to you on Saturday.' They broke her door at 7:40. At eight the area gate was unlocked and its key gone from the board."
+
+[clues.moxon_flowers]
+part = "house"
+text = "Moxon: six bouquets, every Thursday from mid-March, no card, brought by the boy from Brouard's, the florist in Kensington High Street. Miss Bellenden took them in and read them out of the drawing-room book; the master had them burnt, all but the last, which the mistress kept in her room."
+
+[clues.moxon_household]
+part = "house"
+text = "The household: Mr and Mrs Carbery; Miss Bellenden, the companion (18 months); Mrs Pottinger the cook, Kitty the housemaid, Billy the boots, Moxon the butler; Jessie Gammon, the mistress's maid, dismissed yesterday."
+
+[clues.candles]
+part = "house"
+text = "Moxon: the gas is turned out at 10:30, except the mistress's and the cook's (she reads in bed); after that, candles: WAX for the family and Miss Bellenden, and the wax ends go to the lady's maid, Jessie, as her perquisite; TALLOW dips for the other servants. The mistress kept her gas burning low all night, these last weeks, afraid of the dark."
+
+[clues.lestrade_case]
+part = "house"
+text = "Lestrade's case: Mrs Carbery locked her door at 10:15 with her gas low for a night-light. At 12:20 the cook's gas went out, and at 12:30 came on again: someone turned the main off and on at the meter in the coal vault under the area, and her jet, put out, poured gas all night. The area gate was found unlocked. Lestrade says someone came down from the street."
+
+[clues.lestrade_brother]
+part = "house"
+text = "Lestrade: the brother, Laurence Thursfield, artist, of 14 Glebe Place, Chelsea; forbidden the house by Mr Carbery three years ago; under her settlement her £40,000 goes to him. Seen at the garden door in the mews at midnight. Came up the road at ten this morning, saw the police, went home, packed a bag, and fled. Lestrade says the bouquets were his. The florist was Brouard's, in Kensington High Street."
+
+[clues.house_reading]
+part = "flowers"
+text = "Miss Bellenden's readings, by The Drawing-Room Language of Flowers (her copy, from Lestrade): 19 March 'Forget me not; I persist'; 26 March 'Agitation; I come as your knight'; 2 April 'Jealousy of your home'; 9 April 'I watch over you; silence'; 16 April 'You will be my death; eternal sleep'; 23 April 'Night; departure; fidelity in adversity'. Lestrade says to ask the florist, Brouard's, in Kensington High Street."
+
+[clues.lestrade_lusby]
+part = "house"
+text = "Lestrade: PC Lusby, the night man on the beat, is at the police station in Earl's Court Road writing his report."
+
+[clues.lestrade_body]
+part = "house"
+text = "The body is at the mortuary in Marloes Road, where Dr Ferrars, the divisional surgeon, is doing the post-mortem (there till six). Her own doctor, Dr Galbraith of Kensington Square, saw her at 8:30."
+
+[clues.portrait]
+part = "house"
+text = "The portrait of Mrs Carbery in the drawing-room is signed A. Delahaye, 1896."
+
+[clues.bellenden_rosalind]
+part = "house"
+text = "Miss Bellenden: Mrs Carbery's nerves were weak after an illness; the flowers frightened her worse every week; Dr Galbraith gave her chloral at the beginning of April, at Miss Bellenden's asking. She kept her gas burning all night and locked her door."
+
+[clues.bellenden_flowers]
+part = "house"
+text = "Miss Bellenden read the bouquets from The Drawing-Room Language of Flowers: 'the only one I know, and the one everybody uses'. Twice there was a sprig of mountain ash, which that book does not have at all: 'the florist's whim', she told Mrs Carbery."
+
+[clues.bellenden_night]
+part = "house"
+text = "Miss Bellenden: measured the draught (twenty grains of chloral) in her room at ten; took the carafe of barley-water from Kitty on the landing and carried both in; heard Mrs Carbery lock the door; went to bed at 10:30 (Kitty sleeps on a truckle in her room) and slept till Kitty screamed."
+
+[clues.bellenden_morning]
+part = "house"
+text = "Miss Bellenden: this morning she threw up the window, turned off the tap, sent Kitty for the doctor, and sat holding Mrs Carbery's hand."
+
+[clues.bellenden_herself]
+part = "house"
+text = "Miss Bellenden says she was eight years a governess, to Lady Fanshawe's girls at Cheltenham, before she came to the Carberys in November 1894."
+
+[clues.brooch_mother]
+part = "house"
+text = "Miss Bellenden says her pansy brooch (amethysts and seed pearls, a lock of grey hair under crystal) was her mother's."
+
+[clues.bellenden_bin]
+part = "house"
+text = "Miss Bellenden threw the last bouquet into the dustbin herself this morning."
+
+[clues.osbert_wife]
+part = "house"
+text = "Mr Carbery: married 1889; after her illness in the winter of 1893 he engaged Miss Bellenden and let her see to his wife's letters, 'to spare her'. The flowers broke her nerve; Galbraith gave her chloral."
+
+[clues.osbert_flowers]
+part = "house"
+text = "Mr Carbery thought the flowers came from Mr Delahaye, the painter, of Holland Park Road, who painted her this winter; he told him so. He checked Miss Bellenden's readings in his own Flora's Dial: 'the same, near enough'. Last night he took the bouquet to mean her lover would carry her off."
+
+[clues.osbert_night]
+part = "house"
+text = "Mr Carbery says he went up at 10:30 to his dressing-room next to hers and never stirred till Kitty screamed."
+
+[clues.settlement]
+part = "house"
+text = "Mr Carbery: her brother Laurie Thursfield borrowed £200 in 1893 and never paid; forbidden the house (Miss Bellenden, by his order, sent back the brother's letters unopened); lives in Glebe Place, Chelsea. Under her settlement all her money goes to him. Her solicitor is Mr Coote, of Lincoln's Inn Fields."
+
+[clues.osbert_friends]
+part = "house"
+text = "Mr Carbery: these last months Mrs Carbery saw nobody but Miss Bellenden and the doctor, and her old governess, Miss Sallow of St Mary Abbots Terrace, who came to tea on Sundays."
+
+[clues.osbert_truth]
+part = "house"
+text = "Mr Carbery owns he lied: at 12:10 he went down to the orchid house with his stick and a candle to wait for 'the lover', and sat there, watching the green door, till one. At 12:40 someone called softly outside it, a name, twice, and tried the latch, and went away."
+
+[clues.kitty_night]
+part = "house"
+text = "Kitty: at ten last night Mrs Carbery sat by her bed with a little old green book and a sheet with a list in her hand, and covered the paper when Kitty came in. Miss Bellenden took the carafe of lemon barley-water from Kitty at the stair-head: 'I'll take it in, I'm taking her draught.' Kitty sleeps on a truckle in Miss Bellenden's room since the flowers: Miss Bellenden made cocoa at 10:30, and Kitty slept till six, very heavily (her head ached all morning), and found Miss Bellenden asleep in her bed."
+
+[clues.kitty_morning]
+part = "house"
+text = "Kitty: at 7:30 the door was locked and gas came under it. Miss Bellenden came in her dressing-gown and grey felt slippers, opened the window, turned off the gas, and sent Kitty for the doctor. Tidying after, Kitty found the draught in its glass full and untouched, and poured it away; the barley-water was half gone in the carafe, and she rinsed that too. The green book and the list were gone."
+
+[clues.green_book]
+part = "house"
+text = "Kitty: the little old green book was no bigger than her hand, worn, with flowers in gold on the cover and a little brass clasp. Mrs Carbery brought it down from the box-room on Wednesday, and read it and wrote in her list every minute after."
+
+[clues.kitty_slippers]
+part = "house"
+text = "Kitty: everybody has slippers: Miss Bellenden grey felt, Mrs Carbery blue satin, Jessie list slippers (she creeps about in them when she has been where she oughtn't), Kitty carpet. The master wears boots till bed."
+
+[clues.draught]
+part = "house"
+text = "Mrs Carbery's medicine glass of chloral, by the bed: rinsed; Kitty poured the draught away this morning."
+
+[clues.bracket]
+part = "house"
+text = "The gas bracket by her bed had stood a quarter open, turned down to a night-light. Put the flame out and turn the gas on again at the main, and it pours into the shut room."
+
+[clues.carafe]
+part = "house"
+text = "Her carafe of lemon barley-water, sweet and sharp, stands rinsed on the washstand (Kitty's tidying); a ring of the barley-water dried inside it."
+
+[clues.door]
+part = "house"
+text = "Her door was burst at the lock with the key on the inside, turned: nobody came in or went out by it last night."
+
+[clues.desk_letters]
+part = "house"
+text = "In Mrs Carbery's writing desk: letters from her old governess, 'your loving old P. Sallow', of St Mary Abbots Terrace. No letters from her brother, though he wrote."
+
+[clues.osbert_gown]
+part = "house"
+text = "Mr Carbery's camel-hair dressing-gown has fresh spots of white candle-wax on the right sleeve."
+
+[clues.osbert_boots]
+part = "house"
+text = "Mr Carbery's boots, put away uncleaned: red garden gravel and black potting mould on the soles. No coal dust."
+
+[clues.jessie_ring]
+part = "house"
+text = "Jessie Gammon: the mistress's garnet ring was missed Wednesday; on Thursday at two Miss Bellenden searched Jessie's box in front of the master and found it in her boot. Jessie says she never put it there; dismissed without a character."
+
+[clues.jessie_letters]
+part = "house"
+text = "Jessie: Miss Bellenden takes in all the post and reads every letter first, by the master's orders, 'to spare mistress's nerves'. Mrs Carbery never had a letter from her brother, though Jessie herself took one in, in his hand, in March."
+
+[clues.jessie_truth]
+part = "house"
+text = "Jessie had the area gate key: she took it at 11:30 and met her young man, Ted Harwell, a fitter for the Gas Company in Kensington High Street, at the area gate from 11:40 to 12:10; then she went in by the area door in the dark, in her list slippers, up the back stair, forgetting the gate and the key. They never went near the vaults, she says."
+
+[clues.trunk]
+part = "house"
+text = "The schoolroom trunk in the box-room (R. & L. THURSFIELD, HEADINGLEY): a gap in its row of lesson books, newly made; the list in the lid gives that place as 'Our flower book (from Miss Sallow, Christmas 1873)'."
+
+[clues.keyboard]
+part = "house"
+text = "The key board in the basement passage: every hook has its key but AREA GATE."
+
+[clues.range_scraps]
+part = "house"
+text = "Charred scraps from the kitchen range this morning: green book-cloth with part of a spray of flowers stamped in gilt, and a little brass book clasp, twisted. Somebody burnt a small green book with flowers in gilt on its cover."
+
+[clues.candle_box]
+part = "house"
+text = "The servants' candles are yellow tallow dips, from the kitchen candle-box; the family's wax candles are kept upstairs."
+
+[clues.cook_night]
+part = "house"
+text = "Mrs Pottinger: her gas went out at 12:20 by her watch and came on again hissing at about 12:30; she relit it. A minute after, someone went softly past her door along the passage toward the back stair: 'not boots; soft, like slippers on the flags'. She did not tell the Inspector."
+
+[clues.cook_morning]
+part = "house"
+text = "Mrs Pottinger: from 7:30 everybody was in and out of the kitchen (the master, Moxon, Miss Bellenden, the doctor's boy, the police); at nine she found a burnt book in her range."
+
+[clues.billy_letters]
+part = "house"
+text = "Billy: at 6:15 on Thursday the mistress gave him two letters and a sixpence: 'tell nobody; not the master, not anybody in this house'. He posted them at the corner before the 7:15 collection: one to Mr Sherlock Holmes, one to a Mr Coote, in Lincoln's Inn Fields."
+
+[clues.billy_boxroom]
+part = "house"
+text = "Billy: on Wednesday after tea the mistress sent him for the box-room key, was up there an hour, and came down smiling with something under her shawl."
+
+[clues.garden_door]
+part = "house"
+text = "The green door in the garden wall: bolted on the garden side, the bolt's rust unbroken. Nobody drew it to let anyone in last night. The bed beneath it is unmarked."
+
+[clues.orchid_candle]
+part = "house"
+text = "In the orchid house, behind the stove where its light would not show far: the stump of a wax candle burnt down an inch, and three spent matches."
+
+[clues.stick]
+part = "house"
+text = "Mr Carbery's malacca stick (silver knob, O. C.) lies on the bench in the orchid house, by the panes that look down the garden to the green door."
+
+[clues.mews_ends]
+part = "house"
+text = "At the foot of No. 7's garden door in the mews: a dozen ends of Ogden's Guinea Gold cigarettes, smoked one after another. Someone waited there a long time."
+
+[clues.cleave]
+part = "house"
+text = "Cleave, coachman, Phillimore Mews: about midnight a young gentleman stood smoking at No. 7's garden door. At 12:40 he called softly over the wall, twice, a name that sounded like Rosy, and rattled the door; later he walked off. A light burned in No. 7's glass house all the while."

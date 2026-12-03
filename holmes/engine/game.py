@@ -16,7 +16,7 @@ from holmes.engine.parser import DIRECTIONS, Command, build_verb_map, parse
 PRONOUNS = {"him", "her", "them", "he", "she"}
 from holmes.engine.state import GameState
 from holmes.engine.story import Story, as_list
-from holmes.puzzles import cipher, compartments, cylinder, morse, playfair, shadows, switchboard
+from holmes.puzzles import cipher, compartments, cylinder, morse, playfair, posy, shadows, switchboard
 from holmes.puzzles.seating import has_seating, seat, show_plan, unseat
 from holmes.puzzles.timeline import arrange, has_timeline, show_board
 
@@ -43,7 +43,8 @@ UNTIMED = {"notebook", "hint", "help", "save", "quit", "inventory", "exits", "ac
            "tapes", "tape", "decode", "attribute", "codebook",
            "cylinders", "play", "source", "plates", "date",
            "problems", "problem", "keys", "train", "place", "unplace", "map",
-           "wires", "square", "board", "plug", "unplug"}
+           "wires", "square", "board", "plug", "unplug",
+           "bouquets", "bouquet", "handbooks", "handbook", "lookup"}
 
 CAB_WORDS = {"cab", "hansom", "growler", "four-wheeler", "a", "the", "to", "back", "by",
              "in", "please", "us", "me", "fly", "train", "rail", "railway"}
@@ -387,6 +388,8 @@ class Game:
         if cid not in self.state.clues:
             self.state.clues.append(cid)
             self.note("[Noted in your notebook.]")
+            if posy.has_posies(self):
+                posy.on_clue(self, cid)
 
     def try_actions(self, verb: str, target: str | None, with_: str | None = None) -> bool:
         for a in self.story.actions:
@@ -1199,6 +1202,12 @@ class Game:
                      "\n|                 WIRES <letter> shows one, split into pairs"
                      "\n|                 SQUARE <keyword> draws the square a keyword makes"
                      "\n|                 DECODE <letter> AS <words> tries a reading")
+        if posy.has_posies(self):
+            text += ("\n| Bouquets:       BOUQUETS lists the bouquets you have set down;"
+                     "\n|                 BOUQUET <letter> shows one"
+                     "\n|                 HANDBOOKS lists your flower books; HANDBOOK <name> shows one"
+                     "\n|                 LOOK UP <flower> IN <book> finds one flower in a book"
+                     "\n|                 DECODE <letter> BY <book> AS <words> tries a reading")
         if cipher.has_cipher(self):
             text += ("\n| Problems:       PROBLEMS lists the chess problems you have found;"
                      "\n|                 PROBLEM <letter> draws one; KEYS lays out your keys"
@@ -1220,7 +1229,9 @@ class Game:
             morse.show_tapes(self, self._rest(cmd))
 
     def do_decode(self, cmd: Command) -> None:
-        if playfair.has_playfair(self):
+        if posy.has_posies(self):
+            posy.decode(self, self._rest(cmd))
+        elif playfair.has_playfair(self):
             playfair.decode(self, self._rest(cmd))
         elif cipher.has_cipher(self):
             cipher.decode(self, self._rest(cmd))
@@ -1240,6 +1251,39 @@ class Game:
     def do_square(self, cmd: Command) -> None:
         if not self._no_wires():
             playfair.show_square(self, self._rest(cmd))
+
+    def _no_posies(self) -> bool:
+        if posy.has_posies(self):
+            return False
+        self.fail("There are no bouquets to be read in this case.")
+        return True
+
+    def do_bouquets(self, cmd: Command) -> None:
+        if not self._no_posies():
+            posy.show_bouquets(self, self._rest(cmd))
+
+    def do_bouquet(self, cmd: Command) -> None:
+        if not self._no_posies():
+            if not self._rest(cmd).strip():
+                self.fail("Which bouquet? (BOUQUET <letter>; BOUQUETS lists them.)", "system")
+            else:
+                posy.show_bouquets(self, self._rest(cmd))
+
+    def do_handbooks(self, cmd: Command) -> None:
+        if not self._no_posies():
+            posy.show_books(self, self._rest(cmd))
+
+    def do_handbook(self, cmd: Command) -> None:
+        if not self._no_posies():
+            if not self._rest(cmd).strip():
+                posy.show_books(self)
+            else:
+                posy.show_books(self, self._rest(cmd))
+
+    def do_lookup(self, cmd: Command) -> None:
+        if not self._no_posies():
+            text = cmd.obj if cmd.word == "look up" else self._rest(cmd)
+            posy.look_up(self, text)
 
     def _no_carriage(self) -> bool:
         if compartments.has_compartments(self):

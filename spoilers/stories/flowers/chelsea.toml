@@ -1,0 +1,231 @@
+# ====================================================================================
+# CHELSEA: GLEBE PLACE, THE KING'S ROAD
+# ====================================================================================
+
+[rooms.glebe_place]
+name = "Glebe Place"
+aliases = ["glebe place", "street", "chelsea"]
+description = """
+A crooked little street of studios and lodging-houses behind the King's Road, where every other roof has a skylight in it and every other doorway a card. No. 14, to the north, was a tall shabby lodging-house with MRS PURKISS, APARTMENTS on a card in the fanlight. Across the way, to the south, a green door in a yard wall bore a painted card: RAFE TENNENT, STUDIO. The King's Road was at the end of the street, to the east.
+"""
+[rooms.glebe_place.exits]
+north = { to = "purkiss_hall", when = "eq:day:2|ge:left:61", blocked = "No. 14 was dark and bolted; Mrs Purkiss bolts her door at eleven.", aliases = ["no 14", "14", "mrs purkiss's", "lodging-house", "lodging house", "door", "in"] }
+in = { to = "purkiss_hall", when = "eq:day:2|ge:left:61", blocked = "No. 14 was bolted for the night.", aliases = ["no 14", "lodging-house"] }
+south = { to = "rafe_studio", aliases = ["rafe tennent's", "tennent's studio", "green door", "studio", "yard"] }
+east = { blocked = "The King's Road was shops and omnibuses and public-houses; there was nothing there for me.", aliases = ["king's road", "kings road", "end of the street"] }
+
+[rooms.purkiss_hall]
+name = "Mrs Purkiss's Hall"
+aliases = ["hall", "no 14"]
+description = """
+A narrow, dark hall smelling of cabbage and turpentine, with a strip of oilcloth and a stair going up to the lodgers. A thin, sharp-faced woman in a man's cardigan stood at the foot of the stair with her arms folded. The street door was to the south.
+"""
+[rooms.purkiss_hall.exits]
+south = { to = "glebe_place", aliases = ["street", "door", "out"] }
+out = { to = "glebe_place", aliases = ["street"] }
+up = { to = "laurie_studio", aliases = ["stair", "stairs", "upstairs", "mr thursfield's room", "his room", "the studio", "top"] }
+
+[rooms.laurie_studio]
+name = "Laurie Thursfield's Room"
+aliases = ["studio", "his room", "laurie's room"]
+description = """
+An attic studio under a big skylight, with a bed in one corner behind a curtain: the room of a young man who works hard and lives poor. A drawing board on trestles stood under the light, with a sheet pinned to it. Along one wall ran a shelf of sketchbooks; there was a table with a drawer, and on it a cigarette box among the inks and pencils. The police had been through everything, and left it lying where it fell. The stair went down.
+"""
+[rooms.laurie_studio.exits]
+down = { to = "purkiss_hall", aliases = ["stair", "stairs", "hall", "downstairs", "out"] }
+
+[rooms.rafe_studio]
+name = "Mr Tennent's Studio"
+aliases = ["studio", "tennent's studio"]
+description = """
+A big, untidy studio in a yard, hung with canvases of the river at night, all fog and lamplight. A broad red-bearded man in a painting smock stood at an easel with a palette, and glared at me over it. The green door to the street was to the north.
+"""
+[rooms.rafe_studio.exits]
+north = { to = "glebe_place", aliases = ["street", "green door", "door", "out"] }
+out = { to = "glebe_place", aliases = ["street"] }
+
+# ---------------------------------------------------------------- the street
+
+[items.gp_houses]
+name = "houses"
+aliases = ["studios", "skylights", "cards", "lodging-houses", "fanlight", "card"]
+location = "glebe_place"
+scenery = true
+description = "Studios and lodging-houses, skylights and cards: MRS PURKISS, APARTMENTS over the door of No. 14, and RAFE TENNENT, STUDIO on the green door opposite."
+
+# ---------------------------------------------------------------- Mrs Purkiss
+
+[characters.purkiss]
+name = "Mrs Purkiss"
+aliases = ["mrs purkiss", "purkiss", "landlady", "thin woman", "sharp-faced woman"]
+location = "purkiss_hall"
+description = "Mrs Purkiss: thin, sharp, and suspicious, in a man's cardigan, with her arms folded."
+presence = "Mrs Purkiss stood at the foot of the stair."
+unknown_topic = '''"Don't ask me," said Mrs Purkiss.'''
+unknown_show = '''Mrs Purkiss sniffed at it. "No."'''
+
+[[characters.purkiss.greeting]]
+text = '''"More police? Oh, a doctor. Well, he's not here, and I don't know where he is, and he owes me three weeks. Purkiss. Ask me about Mr Thursfield if you must, or last night, or this morning; I've told it all once."'''
+
+[[characters.purkiss.topics.laurie]]
+aliases = ["mr thursfield", "thursfield", "laurie", "him", "your lodger", "lodger"]
+text = '''"Three years he's had my top floor. Draws for the papers, the Graphic mostly, in the Strand, and anything else that'll pay him; he works all hours, I'll say that. Quiet, and civil, and never a woman up those stairs, which is more than I can say for some in this street. Only behind with the rent, like all of 'em. His friend Mr Tennent's across the way; thick as thieves."'''
+effects = ["clue:purkiss_laurie", "set:heard_graphic"]
+
+[[characters.purkiss.topics.night]]
+aliases = ["last night", "night", "thursday"]
+text = '''"Went out at half past ten, all brushed and anxious, like a young man to a party, and come in at two; I heard him on the stair. And then up and down over my head the rest of the night, walking, walking."'''
+effects = ["clue:purkiss_night"]
+
+[[characters.purkiss.topics.morning]]
+aliases = ["this morning", "morning", "packed a bag", "the police", "gone"]
+text = '''"Out at nine, without his breakfast. Back at twenty to eleven, white as that wall, and straight up the stairs, and down again in ten minutes with his bag, and off, without a word to me. Then at half past eleven the police, turning everything over, asking where he'd gone. How should I know?"'''
+effects = ["clue:purkiss_morning"]
+
+# ---------------------------------------------------------------- Laurie's room
+
+[items.sketch_shelf]
+name = "sketchbooks"
+aliases = ["shelf", "shelf of sketchbooks", "sketchbook", "labels", "gap"]
+location = "laurie_studio"
+scenery = true
+description = """
+A long shelf of sketchbooks, dozens of them, each with a label on its back in the same quick hand: the year, and the place, and for whom. "Thames, '92." "Henley, '93 (Graphic)." "Bath, Oct. '93 (Graphic)." "Cowes, '94." "Epsom, '95 (Black and White)." I took down "Bath, Oct. '93 (Graphic)", and it was empty: its leaves torn out, every one, close to the binding, and lately, for the torn edges were white and clean.
+"""
+clue = "sketch_gap"
+on_examine = [ { effects = ["set:heard_graphic"] } ]
+
+[items.drawing_board]
+name = "drawing board"
+aliases = ["board", "trestles", "sheet", "drawing", "flower studies", "studies"]
+location = "laurie_studio"
+scenery = true
+description = "A sheet pinned to the drawing board, half finished: careful pencil studies of flowers, as a painter makes them to get the shapes right. A long trumpet-shaped bloom; a sprig of feathery toothed leaves; a spray of sweet peas; and in the corner, drawn small and smudged out, a little bow of ribbon."
+clue = "drawing_board"
+
+[items.laurie_table]
+name = "table"
+aliases = ["drawer", "inks", "pencils", "table drawer"]
+location = "laurie_studio"
+scenery = true
+container = true
+surface = true
+description = "A deal table with inks, pencils, and brushes in jars, and a drawer the police had pulled out and pushed back crooked."
+details = [
+  { when = "loc:receipt:laurie_table", text = "In the drawer, under a muddle of bills, lay a bookseller's receipt." },
+  { when = "loc:counterfoils:laurie_table", text = "With it was a little bundle of postal order counterfoils, held by a pin." },
+  { when = "loc:coin_studio:laurie_table", text = "At the back of the drawer, in a pen-tray, lay a shilling." },
+]
+
+[items.receipt]
+name = "bookseller's receipt"
+aliases = ["receipt", "bill", "dolby's receipt", "bookseller's bill"]
+location = "laurie_table"
+description = "A bookseller's receipt: J. DOLBY, SECOND-HAND & ANTIQUARIAN BOOKSELLER, 84 CHARING CROSS ROAD. \"10 March 1896. Mr Thursfield. 1 vol., sm. 8vo, cloth: 2s. 6d. Paid with thanks.\" Whatever the book was, it was not on any shelf in this room."
+clue = "receipt"
+on_examine = [ { effects = ["set:heard_dolby"] } ]
+take_text = "I took the receipt."
+
+[items.counterfoils]
+name = "postal order counterfoils"
+aliases = ["counterfoils", "postal orders", "bundle", "pin", "counterfoil"]
+location = "laurie_table"
+description = "Five counterfoils of postal orders, for ten shillings and for ten and six, pinned together, each stamped KING'S ROAD, CHELSEA, with its date: the 17th of March, the 24th, the 31st, the 7th of April, the 14th. A Tuesday every one."
+clue = "counterfoils"
+take_text = "I took the counterfoils."
+
+[items.coin_studio]
+name = "shilling"
+aliases = ["coin", "silver coin", "pen-tray", "pen tray"]
+location = "laurie_table"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling. Mrs Purkiss, I reflected, would have had it before nightfall."
+
+[items.cigarette_box]
+name = "cigarette box"
+aliases = ["box", "cigarettes", "packets", "guinea gold"]
+location = "laurie_studio"
+scenery = true
+description = "A tin cigarette box with three or four empty packets beside it: Ogden's Guinea Gold, cheap, gold-tipped."
+clue = "cigarette_box"
+
+[items.bed_curtain]
+name = "bed"
+aliases = ["curtain", "corner", "skylight"]
+location = "laurie_studio"
+scenery = true
+description = "A narrow iron bed behind a curtain, unmade, as if it had been lain on in clothes; a skylight overhead, grimy with soot."
+
+# ---------------------------------------------------------------- Rafe Tennent
+
+[items.canvases]
+name = "canvases"
+aliases = ["paintings", "river", "easel", "palette", "fog"]
+location = "rafe_studio"
+scenery = true
+description = "Canvases of the river at night: Battersea Bridge, the Lots Road wharves, fog and gaslight and black water. Rather good."
+
+[characters.rafe]
+name = "Rafe Tennent"
+aliases = ["rafe", "tennent", "rafe tennent", "mr tennent", "red-bearded man", "painter", "broad man"]
+location = "rafe_studio"
+description = "Rafe Tennent: big, red-bearded, untidy, and angry, in a smock stiff with paint."
+presence = "Rafe Tennent stood at his easel."
+unknown_topic = '''"No idea," said Tennent shortly.'''
+unknown_show = '''Tennent glanced at it. "Means nothing to me."'''
+
+[[characters.rafe.greeting]]
+text = '''"If you're another policeman you can go to the devil. A doctor? Holmes's doctor? Hm." He put down his brush. "Tennent. Laurie's my friend, and I don't know where he is, and I wouldn't tell you if I did. Ask me about him, if you like. Or about this morning."'''
+
+[[characters.rafe.topics.laurie]]
+aliases = ["him", "laurie", "thursfield", "your friend", "where he is"]
+text = '''"The best fellow alive and the worst at looking after himself. He drew for the Graphic for years; sent all over, to boat races and murders and royal weddings. His sister was the only soul he had. That husband of hers shut the door on him in '93, over a loan, and Laurie never stopped trying to get back to her. Where he is now is somewhere safe, and he'll come out when he's ready."'''
+effects = ["clue:rafe_laurie", "set:heard_graphic"]
+
+[[characters.rafe.topics.morning]]
+aliases = ["this morning", "morning", "came here", "what he said", "what he told you"]
+text = '''He looked at me a long time. "All right. For Holmes, then. He came here at eleven, half off his head. He said, 'Rafe, I've been trying since March to warn Rosy, and they stop my letters. Last night I thought she'd come down to me at the garden wall, and I waited till one, and she never came, and there was a light in the glass house the whole time, and I daren't go over the wall. And now she's dead, and they'll hang me for it.' I asked him, warn her of what? He wouldn't say. He said, 'Something I saw at Bath, years ago, and saw again at her window in March, like a ghost. Nobody'll believe me without proof, and I've only my drawings.' Then he took his bag and went."'''
+effects = ["clue:rafe_morning"]
+
+# ---------------------------------------------------------------- clues: Chelsea
+
+[clues.purkiss_laurie]
+part = "chelsea"
+text = "Mrs Purkiss: Laurie Thursfield has had her top floor three years; he draws for the papers, the Graphic mostly, in the Strand. Quiet, civil, hard-working, behind with the rent. His friend Mr Tennent lives across the way."
+
+[clues.purkiss_night]
+part = "chelsea"
+text = "Mrs Purkiss: Laurie went out at 10:30 last night, brushed and anxious, came in at two, and walked about overhead the rest of the night."
+
+[clues.purkiss_morning]
+part = "chelsea"
+text = "Mrs Purkiss: Laurie went out at nine this morning, came back at 10:40 white as a wall, packed a bag, and left without a word. The police came at 11:30."
+
+[clues.sketch_gap]
+part = "chelsea"
+text = "Laurie's shelf of sketchbooks, labelled by year and place: the one marked 'Bath, Oct. '93 (Graphic)' has had every leaf torn out, lately."
+
+[clues.drawing_board]
+part = "chelsea"
+text = "On Laurie's drawing board: pencil studies of a long trumpet-shaped flower, a sprig of feathery toothed leaves, and sweet peas, with a little bow of ribbon smudged out in the corner."
+
+[clues.receipt]
+part = "chelsea"
+text = "In Laurie's drawer: a receipt from J. Dolby, bookseller, 84 Charing Cross Road, 10 March 1896: '1 vol., sm. 8vo, cloth: 2s. 6d.' The book is not in his room."
+
+[clues.counterfoils]
+part = "chelsea"
+text = "In Laurie's drawer: five postal order counterfoils stamped King's Road, Chelsea: 17, 24, 31 March, 7 and 14 April, each a Tuesday."
+
+[clues.cigarette_box]
+part = "chelsea"
+text = "Laurie smokes Ogden's Guinea Gold, cheap gold-tipped cigarettes."
+
+[clues.rafe_laurie]
+part = "chelsea"
+text = "Rafe Tennent: Laurie drew for the Graphic for years, sent everywhere; his sister was all he had; he never stopped trying to reach her after Carbery shut the door on him in 1893."
+
+[clues.rafe_morning]
+part = "chelsea"
+text = "Rafe Tennent: Laurie came at eleven this morning and said he had been trying since March to warn Rosy, and 'they stop my letters'; last night he thought she would come down to him at the garden wall, waited till one, and she never came; a light burned in the glass house the whole time. Warning of what? 'Something I saw at Bath, years ago, and saw again at her window in March, like a ghost.'"

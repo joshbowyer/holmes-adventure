@@ -1,0 +1,638 @@
+[case]
+id = "flowers"
+title = "The Language of Flowers"
+year = 1896
+date = "Friday 24 April 1896"
+order = 250
+start = "bs_room"
+coin_name = "shilling"
+coin_plural = "shillings"
+wait_turns = 1
+wait_text = "I waited a quarter of an hour."
+hint_intro = "I laid a shilling on the arm of Holmes's chair. He turned it over, glanced at the date, and dropped it into his waistcoat pocket."
+hint_none = "\"You have it, Watson,\" said Holmes. \"A posy is a sentence; you have only to be sure which grammar it was written in.\""
+hint_broke = "I had no shilling about me. \"In Kensington, Watson?\" said Holmes. \"They drop them in the gutters there. Look down as you go.\""
+help = [
+  "| This case:      RETIRE (or SLEEP) ends Friday early; Saturday begins at eight",
+  "|                 STATUS (or TIME) shows the hour; WAIT lets a quarter of an hour pass",
+  "|                 USE <thing> ON <thing>, or EXAMINE <thing> WITH <thing>",
+]
+intro = """
+It was on the morning of Friday, the 24th of April, 1896, that Sherlock Holmes tossed a letter across the breakfast table to me, and then, without a word, a telegram after it.
+
+The letter was on good thick paper, stamped at the head 7 PHILLIMORE GARDENS, KENSINGTON, and written in a woman's hand that had begun firmly and grown less so as it went. It had come by the first post. The telegram had come ten minutes since. It was from Lestrade, and it said: MRS CARBERY OF 7 PHILLIMORE GARDENS FOUND DEAD IN HER BED THIS MORNING GAS. YOUR NAME ON A LETTER IN THE HOUSE. CAN YOU COME. LESTRADE.
+
+"She wrote to me at six o'clock last night," said Holmes, "and she was dead by morning. I can't go, Watson; you know what I am promised to this week, and to whom, and it will not wait even for this. You must be my eyes. Go to Phillimore Gardens; see Lestrade; see everything; and come back and tell me." He rose and went to the window, and stood there with his hands behind him. "A woman who asks for help, and dies before it can reach her," said he. "I do not like it, Watson. I do not like it at all."
+"""
+intro_note = "[This is a big case, and an open one: much to look into, in many parts of London, in any order. From the street you may CAB TO any place you have heard of (or GO TO it); MAP lists them, with the length of each ride. Everything takes time: a look a minute or two, a question a few minutes, a ride across London half an hour. Shops and offices keep their hours. You have today until midnight, and tomorrow until four, when the inquest opens; there is time enough, if you do not waste it. STATUS (or TIME) shows the hour. Shillings found while exploring buy hints from Holmes with HINT. The bouquets you set down are listed by BOUQUETS, and the flower books you find by HANDBOOKS; DECODE reads a bouquet by a book.]"
+parts = [
+  { id = "baker", title = "Baker Street" },
+  { id = "house", title = "7 Phillimore Gardens" },
+  { id = "kensington", title = "About Kensington" },
+  { id = "chelsea", title = "Chelsea" },
+  { id = "town", title = "About London" },
+  { id = "flowers", title = "The bouquets" },
+]
+
+[case.counters]
+left = 780
+day = 1
+bath = 0
+
+[verbs]
+retire = ["retire", "sleep", "rest", "bed"]
+draw = ["draw", "unbolt", "unlock"]
+
+# ================================================================ the clock
+# `left`: minutes before midnight (780 is 11 a.m.; 960 is 8 a.m.). `day`: 1 Friday,
+# 2 Saturday. Friday ends at midnight (or RETIRE): Watson goes home and Saturday begins at
+# eight. At four on Saturday (left 480) the inquest opens and the case goes to the coroner
+# (the accusation); after that the clock stops. `bath`: turns until the Bath police answer.
+
+[case.clock]
+counter = "left"
+end = "24:00"
+when = "!flag:inquest"
+default = 1
+costs = { go = 1, take = 1, drop = 1, open = 1, close = 1, examine = 1, use = 1, draw = 1, talk = 1, ask = 3, show = 3, tell = 3, wait = 15, retire = 0 }
+
+# ---- the wire to Bath
+
+[[case.every_turn]]
+when = ["flag:bath_wired", "ge:bath:1"]
+effects = ["add:bath:-1"]
+
+[[case.every_turn]]
+when = ["flag:bath_wired", "eq:bath:0", "!clue:bath_reply"]
+text = "A telegraph boy found me with a buff envelope, sent on from the police station in Earl's Court Road: the Bath police had answered. I tore it open where I stood."
+effects = ["clue:bath_reply"]
+
+# ---- doors that shut (Friday)
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:361", "at:gas_office|at:gas_yard"]
+text = "A bell rang in the yard: six o'clock, and the Company's office was shutting. A clerk saw me out into the High Street."
+effects = ["goto:high_street"]
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:361", "at:coote_office"]
+text = "Six struck from the chapel in Lincoln's Inn. Mr Coote's clerk was putting on his coat, and Mr Coote himself saw me to the stair."
+effects = ["goto:lif"]
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:361", "at:mortuary"]
+text = "Dr Ferrars looked at his watch. \"Six, Doctor; I lock up at six,\" said he, and I went out into Marloes Road."
+effects = ["goto:marloes"]
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:241", "at:florist|at:workroom"]
+text = "Madame Brouard was putting up her shutters: eight o'clock. \"We close, monsieur,\" said she, and bowed me out into the High Street."
+effects = ["goto:high_street"]
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:241", "at:graphic"]
+text = "The office was emptying for the night: eight o'clock. Mr Bayliss reached for his hat, and saw me down to the Strand."
+effects = ["goto:strand"]
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:181", "at:dolby_shop"]
+text = "Nine o'clock. Mr Dolby put out his gas, a jet at a time, and I found myself on the pavement of Charing Cross Road."
+effects = ["goto:cc_road"]
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:181", "at:sallow_parlour"]
+text = "The little clock on Miss Sallow's mantel struck nine, and I saw that she was tired. I took my leave."
+effects = ["goto:sma_terrace"]
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:91", "at:hall|at:drawing_room|at:study|at:landing|at:rosalind_room|at:dressing_room|at:attic|at:box_room|at:kitchen|at:passage|at:garden|at:orchid_house|at:area|at:vault"]
+text = "Moxon came to me with a candle. \"Half past ten, sir,\" said he. \"I lock up at half past ten, and the Inspector's gone, and the master has asked for the house to be quiet.\" He saw me out at the front door, and I heard the bolts go home behind me."
+effects = ["goto:pg"]
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:61", "at:purkiss_hall|at:laurie_studio"]
+text = "Mrs Purkiss came up with her candle. \"Eleven, sir, and I bolt the door at eleven,\" said she. I went out into Glebe Place."
+effects = ["goto:glebe_place"]
+
+# ---- doors that shut (Saturday)
+
+[[case.every_turn]]
+when = ["eq:day:2", "lt:left:661", "at:gas_office|at:gas_yard"]
+text = "One o'clock: it was Saturday, and the Company's office was shutting for the half-holiday. A clerk saw me out into the High Street."
+effects = ["goto:high_street"]
+
+[[case.every_turn]]
+when = ["eq:day:2", "lt:left:661", "at:coote_office"]
+text = "One o'clock: it was Saturday, and Mr Coote was shutting his chambers for the half-holiday. He saw me to the stair."
+effects = ["goto:lif"]
+
+[[case.every_turn]]
+when = ["eq:day:2", "lt:left:661", "at:mortuary"]
+text = "One o'clock: Dr Ferrars locked up for the Saturday half-holiday, and I went out into Marloes Road."
+effects = ["goto:marloes"]
+
+[[case.every_turn]]
+when = ["eq:day:2", "lt:left:601", "at:graphic"]
+text = "Two o'clock, and the Graphic's office shut for the Saturday half-holiday. Mr Bayliss saw me down to the Strand."
+effects = ["goto:strand"]
+
+# ---- the night, and the inquest
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:1"]
+text = "It was midnight, and I could do no more that night. I went home to Baker Street, told Holmes what I had, and went to bed. I slept badly, and was up at seven."
+effects = ["setn:day:2", "setn:left:960", "goto:bs_room"]
+
+[[case.every_turn]]
+when = ["eq:day:2", "lt:left:481", "!flag:inquest"]
+text = "It was four o'clock. The inquest on Rosalind Carbery was opening in the Vestry Hall in Kensington High Street, and Lestrade had sent a constable to fetch me. He met me on the steps. \"The coroner sits in ten minutes, Doctor,\" said he. \"I've my case. What's Mr Holmes's?\""
+effects = ["set:inquest", "accuse"]
+
+[[case.every_turn]]
+when = ["flag:inquest", "!flag:adjourned"]
+text = "The coroner heard the medical evidence and the police, and adjourned the inquest for a week, that the inquiries might go on. There was time yet; but not, I thought, much."
+effects = ["set:adjourned"]
+
+[[actions]]
+id = "retire_friday"
+verb = "retire"
+when = "eq:day:1"
+text = "I went home to Baker Street, told Holmes what I had, and went to bed early. I slept badly, and was up at seven."
+effects = ["setn:day:2", "setn:left:960", "goto:bs_room"]
+
+[[actions]]
+id = "retire_saturday"
+verb = "retire"
+when = "eq:day:2"
+text = "There was no going to bed now. The inquest opened at four."
+
+[[case.status]]
+when = ["eq:day:1", "!flag:inquest"]
+text = "[Friday 24 April, {time}; the inquest opens tomorrow at four.]"
+
+[[case.status]]
+when = ["eq:day:2", "!flag:inquest"]
+text = "[Saturday 25 April, {time}; the inquest opens at four.]"
+
+[[case.status]]
+when = "flag:inquest"
+text = "[The inquest is adjourned for a week. ACCUSE puts your case to Lestrade when you are ready.]"
+
+# ================================================================ the flower books
+
+[case.posies.books.drawing]
+deal = "book_drawing"
+name = "The Drawing-Room Language of Flowers"
+aliases = ["drawing-room language of flowers", "drawing room language of flowers", "drawing-room book", "drawing room book", "drawing-room", "drawing room", "house book", "gilt book", "wilding"]
+preface = "\"The Drawing-Room Language of Flowers. Wilding & Gale, 1882. Every flower has its sentiment, and a posy well chosen will say what the lips dare not. The meanings here given are those now received in the best society.\""
+entries = [
+  { names = ["Acacia"], meaning = "Friendship" },
+  { names = ["Bluebell"], meaning = "Constancy" },
+  { names = ["Camellia, white"], meaning = "Perfected loveliness" },
+  { names = ["Carnation, striped"], meaning = "Refusal" },
+  { names = ["Convolvulus, night", "Moon-flower"], meaning = "Night", keys = ["night", "tonight"], flowers = ["moonflower"] },
+  { names = ["Cypress"], meaning = "Death; mourning" },
+  { names = ["Daffodil"], meaning = "Regard" },
+  { names = ["Eyebright"], meaning = "I watch over you", keys = ["watch"], flowers = ["eyebright"] },
+  { names = ["Forget-me-not"], meaning = "True love; forget me not", keys = ["forget", "true"], flowers = ["forgetmenot"] },
+  { names = ["Hemlock"], meaning = "You will be my death", keys = ["death", "die", "kill"], flowers = ["hemlock"] },
+  { names = ["Honeysuckle"], meaning = "Bonds of love" },
+  { names = ["Houseleek"], meaning = "Domestic economy; your home", keys = ["home", "domestic", "house"], flowers = ["houseleek"] },
+  { names = ["Ivy"], meaning = "Wedded love" },
+  { names = ["Lily of the valley"], meaning = "Return of happiness" },
+  { names = ["Monkshood"], meaning = "Knight-errantry; I come as your knight", keys = ["knight", "chivalr"], flowers = ["monkshood"] },
+  { names = ["Nightshade, deadly", "Belladonna"], meaning = "Silence", keys = ["silen", "hush", "quiet"], flowers = ["belladonna"] },
+  { names = ["Pansy", "Heartsease"], meaning = "You occupy my thoughts" },
+  { names = ["Poppy, white"], meaning = "Sleep; eternal sleep", keys = ["sleep", "eternal"], flowers = ["whitepoppy"] },
+  { names = ["Rhododendron"], meaning = "Agitation", keys = ["agitat"], flowers = ["rhododendron"] },
+  { names = ["Rose, red"], meaning = "Love" },
+  { names = ["Rose, yellow"], meaning = "Jealousy", keys = ["jealous"], flowers = ["yellowrose"] },
+  { names = ["Rosemary"], meaning = "Remembrance" },
+  { names = ["Southernwood", "Lad's-love"], meaning = "Pertinacity; I persist", keys = ["persist", "pertinac"], flowers = ["ladslove"] },
+  { names = ["Sweet pea"], meaning = "Departure", keys = ["depart"], flowers = ["sweetpea"] },
+  { names = ["Violet"], meaning = "Modesty" },
+  { names = ["Wallflower"], meaning = "Fidelity in adversity", keys = ["fidel", "faithful", "advers"], flowers = ["wallflower"] },
+]
+
+[case.posies.books.dial]
+deal = "book_dial"
+name = "Flora's Dial"
+aliases = ["floras dial", "flora's dial", "dial", "elphinstone", "mrs elphinstone"]
+preface = "\"Flora's Dial: Floral Emblems Collected from the Best Authorities, English and French. By Mrs Elphinstone. 1867. Where the authorities differ, the compiler has chosen the sentiment most generally received.\""
+entries = [
+  { names = ["Ash, mountain"], meaning = "Prudence", keys = ["prudence", "prudent"], flowers = ["rowan"] },
+  { names = ["Belladonna"], meaning = "Hush!", keys = ["hush", "silen", "quiet"], flowers = ["belladonna"] },
+  { names = ["Bluebell"], meaning = "Delicate and lowly" },
+  { names = ["Cypress"], meaning = "Despair" },
+  { names = ["Eyebright"], meaning = "Clear sight", keys = ["clear", "sight", "see"], flowers = ["eyebright"] },
+  { names = ["Forget-me-not"], meaning = "Remember me", keys = ["remember"], flowers = ["forgetmenot"] },
+  { names = ["Hemlock"], meaning = "You will be my death", keys = ["death", "die", "kill"], flowers = ["hemlock"] },
+  { names = ["Houseleek"], meaning = "Vivacity", keys = ["vivac", "lively"], flowers = ["houseleek"] },
+  { names = ["Laurel"], meaning = "Glory" },
+  { names = ["Lily, white"], meaning = "Majesty" },
+  { names = ["Monkshood"], meaning = "Chivalry", keys = ["chivalr", "knight"], flowers = ["monkshood"] },
+  { names = ["Myrtle"], meaning = "Love" },
+  { names = ["Poppy, white"], meaning = "My bane, my antidote", keys = ["bane", "antidote"], flowers = ["whitepoppy"] },
+  { names = ["Primrose"], meaning = "Early youth" },
+  { names = ["Rhododendron"], meaning = "Danger; beware", keys = ["danger", "beware"], flowers = ["rhododendron"] },
+  { names = ["Rose, yellow"], meaning = "Decrease of love", keys = ["decrease", "fading", "waning", "less"], flowers = ["yellowrose"] },
+  { names = ["Snowdrop"], meaning = "Hope" },
+  { names = ["Southernwood", "Lad's-love"], meaning = "Jest; bantering", keys = ["jest", "banter"], flowers = ["ladslove"] },
+  { names = ["Sweet pea"], meaning = "Delicate pleasures", keys = ["pleasure", "delicate"], flowers = ["sweetpea"] },
+  { names = ["Tulip, red"], meaning = "Declaration of love" },
+  { names = ["Violet"], meaning = "Faithfulness" },
+  { names = ["Wallflower"], meaning = "Fidelity in misfortune", keys = ["fidel", "faithful", "misfortune"], flowers = ["wallflower"] },
+]
+
+[case.posies.books.posy]
+deal = "book_posy"
+name = "The Posy Ring"
+aliases = ["posy ring", "the posy ring", "posy", "ring", "green book", "pellow"]
+preface = "\"The Posy Ring: Floral Emblems for Young Persons. Pellow & Sons, 1859. Dear little friends, who would send a posy with a meaning in it, read from the left, as you read a book; and mind the bow. Tied at the LEFT, the posy speaks of the giver: I, me, and mine. Tied at the RIGHT, it speaks of the one who receives it: you, and yours.\""
+entries = [
+  { names = ["Belladonna"], meaning = "Keep silence", keys = ["silen", "hush", "quiet"], flowers = ["belladonna"] },
+  { names = ["Bluebell"], meaning = "I am constant" },
+  { names = ["Daisy"], meaning = "Innocence" },
+  { names = ["Eyebright"], meaning = "You are watched", keys = ["watch"], flowers = ["eyebright"] },
+  { names = ["Forget-me-not"], meaning = "Remember me", keys = ["remember", "forget"], flowers = ["forgetmenot"] },
+  { names = ["Hemlock"], meaning = "Poison", keys = ["poison"], flowers = ["hemlock"] },
+  { names = ["Houseleek"], meaning = "Under this roof", keys = ["roof", "house", "home"], flowers = ["houseleek"] },
+  { names = ["Ivy"], meaning = "I cling to you" },
+  { names = ["Lad's-love", "Southernwood"], meaning = "An old playfellow", keys = ["playfellow", "playmate", "childhood", "brother", "friend"], flowers = ["ladslove"] },
+  { names = ["Laurel"], meaning = "Well done!" },
+  { names = ["Lily of the valley"], meaning = "Be happy again" },
+  { names = ["Monkshood"], meaning = "A deadly foe is near", keys = ["foe", "enemy", "deadly"], flowers = ["monkshood"] },
+  { names = ["Moon-flower"], meaning = "Tonight", keys = ["tonight", "night"], flowers = ["moonflower"] },
+  { names = ["Mountain ash", "Rowan"], meaning = "With me you are safe", keys = ["safe", "protect"], flowers = ["rowan"] },
+  { names = ["Pansy"], meaning = "Think of me" },
+  { names = ["Poppy, white"], meaning = "The sleeping draught", keys = ["draught", "sleep", "drink", "dose"], flowers = ["whitepoppy"] },
+  { names = ["Primrose"], meaning = "Early youth" },
+  { names = ["Rhododendron"], meaning = "Beware", keys = ["beware", "danger", "care"], flowers = ["rhododendron"] },
+  { names = ["Rose, red"], meaning = "I love you" },
+  { names = ["Rose, yellow"], meaning = "A false friend", keys = ["false", "deceit", "traitor"], flowers = ["yellowrose"] },
+  { names = ["Snowdrop"], meaning = "Hope" },
+  { names = ["Sweet pea"], meaning = "Meet me", keys = ["meet"], flowers = ["sweetpea"] },
+  { names = ["Sweet William"], meaning = "A brave boy" },
+  { names = ["Violet"], meaning = "Be modest" },
+  { names = ["Wallflower"], meaning = "At the garden wall", keys = ["wall"], flowers = ["wallflower"] },
+]
+
+[case.posies.books.french]
+deal = "book_french"
+name = "Le Langage des Fleurs"
+aliases = ["langage des fleurs", "le langage des fleurs", "french book", "french", "langage", "saint-aure", "madame's book"]
+preface = "\"Le Langage des Fleurs, par Madame Émilie de Saint-Aure. Paris, 1870.\" The meanings were in French; Madame Brouard had pencilled the English over most of them, in a neat foreign hand."
+entries = [
+  { names = ["Aconit", "Monkshood"], meaning = "Vengeance", keys = ["vengeance", "revenge", "aveng"], flowers = ["monkshood"] },
+  { names = ["Aurone", "Southernwood", "Lad's-love"], meaning = "Plaisanterie (a jest)", keys = ["jest", "plaisant", "joke"], flowers = ["ladslove"] },
+  { names = ["Belladone", "Belladonna"], meaning = "Beauté trompeuse (deceiving beauty)", keys = ["deceiv", "tromp"], flowers = ["belladonna"] },
+  { names = ["Belle-de-nuit", "Moon-flower"], meaning = "Timidité (shyness)", keys = ["timid", "shy"], flowers = ["moonflower"] },
+  { names = ["Ciguë", "Hemlock"], meaning = "Perfidie (perfidy)", keys = ["perfid", "treacher"], flowers = ["hemlock"] },
+  { names = ["Giroflée", "Wallflower"], meaning = "Fidélité dans le malheur (faithful in misfortune)", keys = ["fidel", "faithful"], flowers = ["wallflower"] },
+  { names = ["Joubarbe", "Houseleek"], meaning = "Vivacité (liveliness)", keys = ["vivac", "lively", "liveli"], flowers = ["houseleek"] },
+  { names = ["Lis", "Lily"], meaning = "Majesté (majesty)" },
+  { names = ["Marguerite", "Daisy"], meaning = "J'y penserai (I will think of it)" },
+  { names = ["Myosotis", "Forget-me-not"], meaning = "Souvenir (remembrance)", keys = ["souvenir", "remember", "remembrance"], flowers = ["forgetmenot"] },
+  { names = ["Pavot blanc", "Poppy, white"], meaning = "Sommeil du cœur (the heart asleep)", keys = ["sleep", "sommeil", "heart"], flowers = ["whitepoppy"] },
+  { names = ["Pensée", "Pansy"], meaning = "Pensez à moi (think of me)" },
+  { names = ["Pois de senteur", "Sweet pea"], meaning = "Départ (departure)", keys = ["depart"], flowers = ["sweetpea"] },
+  { names = ["Rhododendron"], meaning = "Je me méfie (I distrust)", keys = ["distrust", "mefie", "méfie", "mistrust"], flowers = ["rhododendron"] },
+  { names = ["Rose jaune", "Rose, yellow"], meaning = "Infidélité (infidelity)", keys = ["infidel", "unfaith"], flowers = ["yellowrose"] },
+  { names = ["Rose rouge", "Rose, red"], meaning = "Amour (love)" },
+  { names = ["Sorbier", "Mountain ash", "Rowan"], meaning = "Prudence", keys = ["prudence", "prudent"], flowers = ["rowan"] },
+  { names = ["Violette", "Violet"], meaning = "Modestie (modesty)" },
+]
+
+[case.posies.books.garland]
+deal = "book_garland"
+name = "The Child's Garland of Flowers"
+aliases = ["child's garland", "childs garland", "garland", "the child's garland", "child's garland of flowers", "hatton"]
+preface = "\"The Child's Garland of Flowers: Their Language and Lessons. Hatton & Sons, 1862. No plant of a poisonous or noxious nature is admitted to these pages, that no little reader may be led to handle such. A nosegay is read from the left; the ribbon and bow are for ornament, and may be tied as taste directs.\""
+entries = [
+  { names = ["Bluebell"], meaning = "Be constant" },
+  { names = ["Daisy"], meaning = "Be good" },
+  { names = ["Eyebright"], meaning = "Look about you", keys = ["look"], flowers = ["eyebright"] },
+  { names = ["Forget-me-not"], meaning = "Do not forget me", keys = ["forget", "remember"], flowers = ["forgetmenot"] },
+  { names = ["Houseleek"], meaning = "Home", keys = ["home", "house"], flowers = ["houseleek"] },
+  { names = ["Lad's-love", "Southernwood"], meaning = "A merry jest", keys = ["jest", "merry", "joke"], flowers = ["ladslove"] },
+  { names = ["Lily of the valley"], meaning = "Sweetness" },
+  { names = ["Moon-flower"], meaning = "Evening", keys = ["evening", "night"], flowers = ["moonflower"] },
+  { names = ["Mountain ash", "Rowan"], meaning = "Be prudent", keys = ["prudent", "prudence", "careful"], flowers = ["rowan"] },
+  { names = ["Pansy"], meaning = "Remember your friends" },
+  { names = ["Poppy, white"], meaning = "Sleep well", keys = ["sleep"], flowers = ["whitepoppy"] },
+  { names = ["Primrose"], meaning = "Spring is come" },
+  { names = ["Rhododendron"], meaning = "Take care", keys = ["care", "beware", "caution"], flowers = ["rhododendron"] },
+  { names = ["Rose, red"], meaning = "Love" },
+  { names = ["Rose, yellow"], meaning = "Fading love", keys = ["fading", "fade", "waning"], flowers = ["yellowrose"] },
+  { names = ["Snowdrop"], meaning = "Hope" },
+  { names = ["Sweet pea"], meaning = "A happy meeting", keys = ["meet", "happy"], flowers = ["sweetpea"] },
+  { names = ["Violet"], meaning = "Be modest" },
+  { names = ["Wallflower"], meaning = "Faithful in trouble", keys = ["faith", "trouble"], flowers = ["wallflower"] },
+]
+
+# ================================================================ the bouquets (from the order book)
+
+[case.posies.bouquets.a]
+deal = "order_book"
+label = "Thursday 19 March"
+ribbon = "white ribbon, the bow tied at the LEFT (\"most particular\")"
+flowers = [
+  { id = "forgetmenot", text = "forget-me-not" },
+  { id = "ladslove", text = "lad's-love" },
+  { id = "rowan", text = "rowan" },
+]
+readings = { garland = "Do not forget me; a merry jest; be prudent", posy = "Remember me, your old playfellow: with me you are safe", drawing = "Forget me not; I persist", dial = "Remember me; a jest; prudence", french = "Remembrance; a jest; prudence" }
+clues = { posy = "read_a_posy" }
+
+[case.posies.bouquets.b]
+deal = "order_book"
+label = "Thursday 26 March"
+ribbon = "white ribbon, the bow tied at the RIGHT (\"most particular\")"
+flowers = [
+  { id = "rhododendron", text = "rhododendron" },
+  { id = "monkshood", text = "monkshood" },
+]
+readings = { garland = "Take care", posy = "Beware: a deadly foe is near you", drawing = "Agitation; I come as your knight", dial = "Danger, beware; chivalry", french = "I distrust; vengeance" }
+clues = { posy = "read_b_posy" }
+
+[case.posies.bouquets.c]
+deal = "order_book"
+label = "Thursday 2 April"
+ribbon = "white ribbon, the bow tied at the RIGHT (\"most particular\")"
+flowers = [
+  { id = "yellowrose", text = "yellow roses" },
+  { id = "houseleek", text = "houseleek" },
+]
+readings = { garland = "Fading love at home", posy = "A false friend under your roof", drawing = "Jealousy of your home", dial = "Decrease of love; vivacity", french = "Infidelity; liveliness" }
+clues = { posy = "read_c_posy" }
+
+[case.posies.bouquets.d]
+deal = "order_book"
+label = "Thursday 9 April"
+ribbon = "white ribbon, the bow tied at the RIGHT (\"most particular\")"
+flowers = [
+  { id = "eyebright", text = "eyebright" },
+  { id = "belladonna", text = "belladonna" },
+]
+readings = { garland = "Look about you", posy = "You are watched: keep silence", drawing = "I watch over you; silence", dial = "Clear sight; hush", french = "Deceiving beauty" }
+clues = { posy = "read_d_posy" }
+
+[case.posies.bouquets.e]
+deal = "order_book"
+label = "Thursday 16 April"
+ribbon = "white ribbon, the bow tied at the RIGHT (\"most particular\")"
+flowers = [
+  { id = "hemlock", text = "hemlock" },
+  { id = "whitepoppy", text = "white poppies" },
+]
+readings = { garland = "Sleep well", posy = "Poison in your sleeping draught", drawing = "You will be my death; eternal sleep", dial = "You will be my death; my bane, my antidote", french = "Perfidy; the heart asleep" }
+clues = { posy = "read_e_posy" }
+
+[case.posies.bouquets.f]
+deal = "order_book"
+label = "Thursday 23 April (ordered in person)"
+ribbon = "white ribbon, the bow tied at the LEFT (\"most particular\")"
+flowers = [
+  { id = "moonflower", text = "moon-flower" },
+  { id = "sweetpea", text = "sweet peas" },
+  { id = "wallflower", text = "wallflowers" },
+  { id = "rowan", text = "rowan", when = "clue:dead_bouquet", unknown = "[a fourth flower, its name blotted out in the order book]" },
+]
+readings = { garland = "Evening; a happy meeting; faithful in trouble; be prudent", posy = "Tonight meet me at the garden wall: with me you are safe", drawing = "Night; departure; fidelity in adversity", dial = "Delicate pleasures; fidelity in misfortune; prudence", french = "Shyness; departure; faithful in misfortune; prudence" }
+clues = { posy = "read_f_posy" }
+
+[clues.book_drawing]
+part = "flowers"
+text = "The Drawing-Room Language of Flowers (Wilding & Gale, 1882), the book on the drawing-room table at No. 7, from which Miss Bellenden read the bouquets. (HANDBOOKS lists the flower books I have.)"
+
+[clues.book_dial]
+part = "flowers"
+text = "Flora's Dial (Mrs Elphinstone, 1867), Mr Carbery's own flower book, from his desk."
+
+[clues.book_french]
+part = "flowers"
+text = "Le Langage des Fleurs (Madame de Saint-Aure, Paris, 1870), Madame Brouard's book, with her English pencilled over the meanings."
+
+[clues.book_garland]
+part = "flowers"
+text = "The Child's Garland of Flowers (Hatton & Sons, 1862), a little green schoolroom book with a gilt wreath and a brass clasp, bought at Dolby's. Its preface: no poisonous plant is admitted; read from the left; the ribbon and bow are only ornament."
+
+[clues.book_posy]
+part = "flowers"
+text = "The Posy Ring: Floral Emblems for Young Persons (Pellow & Sons, 1859), a little green schoolroom book with a gilt posy and a brass clasp, bought at Dolby's. Its preface: read from the left; a bow tied at the LEFT speaks of the giver (I, me), at the RIGHT of the receiver (you)."
+
+[clues.read_a_posy]
+part = "flowers"
+text = "Bouquet of 19 March (forget-me-not, lad's-love, rowan; bow at the left), read by the Posy Ring: REMEMBER ME, YOUR OLD PLAYFELLOW: WITH ME YOU ARE SAFE."
+
+[clues.read_b_posy]
+part = "flowers"
+text = "Bouquet of 26 March (rhododendron, monkshood; bow at the right), read by the Posy Ring: BEWARE: A DEADLY FOE IS NEAR YOU."
+
+[clues.read_c_posy]
+part = "flowers"
+text = "Bouquet of 2 April (yellow roses, houseleek; bow at the right), read by the Posy Ring: A FALSE FRIEND UNDER YOUR ROOF."
+
+[clues.read_d_posy]
+part = "flowers"
+text = "Bouquet of 9 April (eyebright, belladonna; bow at the right), read by the Posy Ring: YOU ARE WATCHED: KEEP SILENCE."
+
+[clues.read_e_posy]
+part = "flowers"
+text = "Bouquet of 16 April (hemlock, white poppies; bow at the right), read by the Posy Ring: POISON IN YOUR SLEEPING DRAUGHT."
+
+[clues.read_f_posy]
+part = "flowers"
+text = "Bouquet of 23 April (moon-flower, sweet peas, wallflowers, rowan; bow at the left), read by the Posy Ring: TONIGHT MEET ME AT THE GARDEN WALL: WITH ME YOU ARE SAFE."
+
+# ================================================================ travel
+
+[case.travel]
+from = ["bs_street", "pg", "mews", "high_street", "earls_court", "ken_square", "marloes", "hp_road", "sma_terrace", "glebe_place", "strand", "cc_road", "lif"]
+not_here = "There was no cab to be had indoors. I must go out into the street first."
+text = "I took a hansom to {name}."
+
+[case.travel.time]
+counter = "left"
+same = 6
+[case.travel.time.between]
+"baker kensington" = 25
+"baker chelsea" = 30
+"baker strand" = 25
+"baker holborn" = 25
+"kensington chelsea" = 20
+"kensington strand" = 35
+"kensington holborn" = 40
+"chelsea strand" = 30
+"chelsea holborn" = 35
+"strand holborn" = 10
+
+[case.travel.places.bs_street]
+zone = "baker"
+name = "Baker Street"
+aliases = ["baker street", "home", "221b", "our rooms", "holmes"]
+text = "I took a hansom back to Baker Street."
+
+[case.travel.places.pg]
+zone = "kensington"
+name = "Phillimore Gardens"
+aliases = ["phillimore gardens", "no 7", "7 phillimore gardens", "the carberys", "carbery", "the house", "mrs carbery's house", "kensington", "lestrade"]
+text = "I drove west through the Park to Kensington, and up the long quiet slope of Phillimore Gardens, between its tall houses and its young plane trees."
+
+[case.travel.places.high_street]
+zone = "kensington"
+name = "Kensington High Street"
+aliases = ["kensington high street", "high street", "the high street", "brouard's", "brouards", "the florist", "florist", "madame brouard", "plumtree's", "plumtrees", "the chemist", "chemist", "the gas company", "gas company", "gas office", "the gas office", "the vestry hall", "vestry hall"]
+when = "flag:heard_high"
+text = "I drove down into Kensington High Street, all omnibuses and shop windows and ladies with parcels."
+
+[case.travel.places.earls_court]
+zone = "kensington"
+name = "Earl's Court Road"
+aliases = ["earl's court road", "earls court road", "the police station", "police station", "station", "lusby", "pc lusby", "the station"]
+when = "flag:heard_station"
+text = "I drove to the police station in Earl's Court Road, a plain brick building with a blue lamp over the door."
+
+[case.travel.places.ken_square]
+zone = "kensington"
+name = "Kensington Square"
+aliases = ["kensington square", "dr galbraith", "galbraith", "the doctor", "doctor's", "dr galbraith's"]
+when = "flag:heard_galbraith"
+text = "I drove to Kensington Square, an old quiet square of brick houses behind the High Street, where the doctors' plates shine on half the doors."
+
+[case.travel.places.marloes]
+zone = "kensington"
+name = "Marloes Road"
+aliases = ["marloes road", "the mortuary", "mortuary", "dr ferrars", "ferrars", "the police surgeon", "police surgeon"]
+when = "flag:heard_mortuary"
+text = "I drove to Marloes Road, where the parish mortuary stands back behind a yard wall."
+
+[case.travel.places.hp_road]
+zone = "kensington"
+name = "Holland Park Road"
+aliases = ["holland park road", "holland park", "delahaye", "mr delahaye", "delahaye's studio", "the painter", "the studio"]
+when = "flag:heard_delahaye"
+text = "I drove to Holland Park Road, where the painters who have done well build themselves red-brick houses with great north windows."
+
+[case.travel.places.sma_terrace]
+zone = "kensington"
+name = "St Mary Abbots Terrace"
+aliases = ["st mary abbots terrace", "st mary abbot's terrace", "miss sallow", "sallow", "the governess", "governess"]
+when = "flag:heard_sallow"
+text = "I drove to St Mary Abbots Terrace, a short row of small, neat, elderly houses with clean steps and geraniums in the windows."
+
+[case.travel.places.glebe_place]
+zone = "chelsea"
+name = "Glebe Place, Chelsea"
+aliases = ["glebe place", "chelsea", "14 glebe place", "laurie's lodgings", "laurie thursfield", "thursfield", "the brother", "her brother", "mrs purkiss", "purkiss", "rafe tennent", "tennent"]
+when = "flag:heard_glebe"
+text = "I drove down to Chelsea, to Glebe Place, a crooked little street of studios and lodgings behind the King's Road, where every other window is a skylight."
+
+[case.travel.places.strand]
+zone = "strand"
+name = "the Strand"
+aliases = ["the strand", "strand", "the graphic", "graphic", "the graphic's office", "graphic office", "bayliss", "mr bayliss", "190 strand"]
+when = "flag:heard_graphic"
+text = "I drove to the Strand, to the Graphic's office, where the engravers' windows show next week's pictures half cut on the wood."
+
+[case.travel.places.cc_road]
+zone = "strand"
+name = "Charing Cross Road"
+aliases = ["charing cross road", "dolby", "dolby's", "dolbys", "mr dolby", "the bookseller", "bookseller", "the bookshop", "bookshop"]
+when = "flag:heard_dolby"
+text = "I drove to Charing Cross Road, where the booksellers set out their sixpenny boxes on the pavement and the browsers stand at them in the wind."
+
+[case.travel.places.lif]
+zone = "holborn"
+name = "Lincoln's Inn Fields"
+aliases = ["lincoln's inn fields", "lincolns inn fields", "lincoln's inn", "mr coote", "coote", "the solicitor", "solicitor", "coote's"]
+when = "flag:heard_coote"
+text = "I drove to Lincoln's Inn Fields, a great green square of plane trees ringed with lawyers' brass plates."
+
+# ================================================================ tests
+
+[test]
+walkthrough = [
+  # ---- Friday, Baker Street
+  "examine letter", "talk to holmes", "ask holmes about the case", "ask holmes about her letter", "ask holmes about the language of flowers",
+  "examine mantelpiece", "take shilling", "go down",
+  # ---- Phillimore Gardens
+  "cab to phillimore gardens", "talk to constable", "ask constable about the night man", "talk to sweeper", "ask sweeper about the comings and goings",
+  "examine pillar-box", "take shilling", "examine no 7", "examine railings",
+  "go up", "talk to moxon", "ask moxon about last night", "ask moxon about the flowers", "ask moxon about the household", "ask moxon about the lights",
+  "examine hat-stand", "examine clock",
+  "go east", "talk to lestrade", "ask lestrade about the case", "ask lestrade about the brother", "ask lestrade about the bouquets", "ask lestrade about the body",
+  "ask lestrade about the night man",
+  "talk to miss bellenden", "ask miss bellenden about her", "ask miss bellenden about the flowers", "ask miss bellenden about last night",
+  "ask miss bellenden about this morning", "ask miss bellenden about governess", "examine miss bellenden", "ask miss bellenden about the brooch",
+    "examine portrait", "examine vases", "examine piano", "examine little table", "take the drawing-room language of flowers", "examine drawing-room language of flowers",
+  "go west", "go west", "talk to mr carbery", "ask mr carbery about my wife", "ask mr carbery about the flowers", "ask mr carbery about last night",
+  "ask mr carbery about her brother", "ask mr carbery about her friends",
+  "examine desk", "take shilling", "take flora's dial", "examine flora's dial", "examine stick-stand", "examine bookcase",
+  "go east", "go up", "talk to kitty", "ask kitty about last night", "ask kitty about this morning", "ask kitty about the green book",
+  "ask kitty about the mistress", "ask kitty about miss bellenden", "ask kitty about slippers",
+  "go west", "examine bedside table", "examine medicine glass", "examine gas bracket", "examine washstand", "examine bed", "examine door",
+  "examine window", "examine dressing table", "take shilling", "examine writing desk", "examine bookshelf", "examine wardrobe",
+  "go east", "go north", "examine dressing-gown", "examine boots", "examine wardrobe", "go out",
+  "go up", "talk to jessie", "ask jessie about being turned off", "ask jessie about her as did it to me", "ask jessie about last night",
+  "go east", "examine schoolroom trunk", "take shilling", "examine doll's house", "go west",
+  "go down", "go back stair", "examine board of keys", "examine small window", "examine back stair",
+  "go back stair", "go up", "ask jessie about the key", "ask jessie about last night", "go down", "go back stair",
+  "go west", "talk to mrs pottinger", "ask mrs pottinger about last night", "ask mrs pottinger about this morning", "ask mrs pottinger about jessie",
+  "examine dresser", "take charred scraps", "examine charred scraps", "take shilling", "examine candle-box", "examine range", "examine table",
+  "talk to billy", "ask billy about the mistress", "ask billy about the box-room", "ask billy about the flowers",
+  "go east", "go out", "examine area gate", "examine area door", "examine vault doors", "examine dustbin", "examine dead bouquet", "take dead bouquet",
+  "go vault", "examine gas meter", "examine floor", "go out",
+  "go up", "go up", "go north", "examine green door", "examine beds", "go north", "examine stove", "examine benches", "take stick",
+  "examine stick", "examine panes", "go south", "draw bolt", "go east",
+  "examine green door", "take cigarette ends", "examine cigarette ends", "examine coach-houses", "talk to coachman", "ask coachman about last night",
+  "go west", "go up", "go west", "show stick to mr carbery", "go east", "go east", "show dead bouquet to miss bellenden", "go west", "go out",
+  # ---- Kensington High Street
+  "go south", "examine shop windows", "go florist", "talk to madame brouard", "ask madame brouard about the orders", "ask madame brouard about the bouquets",
+  "ask madame brouard about the language", "ask madame brouard about madame", "examine counter", "take le langage des fleurs", "examine le langage des fleurs",
+  "talk to minnie", "ask minnie about the gentleman", "talk to sam", "ask sam about the deliveries", "examine buckets",
+  "go in", "examine order book", "examine spike of letters", "examine bench", "take shilling", "go out", "go out",
+  "go chemist", "talk to mr plumtree", "ask mr plumtree about her prescription", "examine poisons cabinet", "go out",
+  "bouquets", "handbooks", "decode a by drawing-room book as forget me not; I persist",
+  # ---- Kensington: doctor, station, painter, governess
+  "cab to kensington square", "examine garden", "go north", "talk to dr galbraith", "ask dr galbraith about the chloral", "ask dr galbraith about her nerves",
+  "ask dr galbraith about this morning", "examine skeleton", "go out",
+  "cab to earl's court road", "go east", "examine counter", "talk to the sergeant", "talk to lusby", "ask lusby about last night", "go out",
+  "cab to holland park road", "go north", "talk to mr delahaye", "ask mr delahaye about her", "ask mr delahaye about thursday night",
+  "ask mr delahaye about the flowers", "examine easel", "talk to croft", "ask croft about when he came in", "go out",
+  "cab to st mary abbots terrace", "go east", "talk to miss sallow", "ask miss sallow about the children", "ask miss sallow about laurie",
+  "ask miss sallow about rosy", "ask miss sallow about her companion", "examine little bookcase", "go out",
+  # ---- Chelsea
+  "cab to glebe place", "examine houses", "go north", "talk to mrs purkiss", "ask mrs purkiss about mr thursfield", "ask mrs purkiss about last night",
+  "ask mrs purkiss about this morning", "go up", "examine sketchbooks", "examine drawing board", "examine table", "take receipt", "take counterfoils",
+  "take shilling", "examine receipt", "examine counterfoils", "examine cigarette box", "examine bed", "go down", "go out",
+  "go south", "examine canvases", "talk to rafe tennent", "ask tennent about laurie", "ask tennent about this morning", "go out",
+  "cab to baker street", "go up", "retire",
+  # ---- Saturday: the Strand, Charing Cross Road, Lincoln's Inn Fields
+  "go down", "cab to the strand", "go north", "examine back numbers", "talk to mr bayliss", "ask bayliss about him", "ask bayliss about his work for us",
+  "ask bayliss about march", "examine graphic page", "examine end desk", "take shilling", "go out",
+  "go west", "go east", "talk to mr dolby", "ask dolby about the language of flowers", "ask dolby about the green book", "ask dolby about my customers",
+  "examine flower shelf", "take the posy ring", "examine the posy ring", "take the child's garland", "examine the child's garland", "examine sixpenny box", "take shilling", "go out",
+  "cab to lincoln's inn fields", "go north", "talk to mr coote", "ask coote about her will", "ask coote about her letter", "ask coote about the settlement",
+  "examine deed-boxes", "take shilling", "go out",
+  # ---- Kensington: the wire, the Gas Company, the mortuary
+  "cab to earl's court road", "go east", "ask sergeant about wires", "ask sergeant about bath", "go out",
+  "cab to kensington high street", "go gas", "talk to mr tonks", "ask tonks about the pressure", "ask tonks about the meters", "examine pressure chart",
+  "go yard", "examine bench", "talk to ted harwell", "ask ted about meters", "ask ted about last night", "ask ted about jessie", "show key to ted",
+  "go out", "go out",
+  "cab to marloes road", "go west", "talk to dr ferrars", "ask dr ferrars about the post-mortem", "examine body", "examine sink", "go out",
+  "cab to st mary abbots terrace", "go east", "show the posy ring to miss sallow", "show the child's garland to miss sallow", "go out",
+  # ---- the readings
+  "handbook posy ring", "handbook garland", "look up rowan in the drawing-room book", "look up moon-flower in flora's dial", "look up eyebright in the french book", "look up hemlock in the garland",
+  "decode a by the posy ring as remember me, your old playfellow: with me you are safe",
+  "decode b by the posy ring as beware: a deadly foe is near you",
+  "decode c by the posy ring as a false friend under your roof",
+  "decode d by the posy ring as you are watched: keep silence",
+  "decode e by the posy ring as poison in your sleeping draught",
+  "decode f by the posy ring as tonight meet me at the garden wall: with me you are safe",
+  "cab to baker street", "go up", "hint", "y",
+  "accuse", "bellenden", "laurie", "posy", "warning", "inside", "orchid", "warned", "y", "slippers",
+]
+wrong_path = [
+  "accuse", "nobody", "unknown admirer", "drawing-room", "threats", "pressure", "asleep", "nobody in the world", "y", "",
+]

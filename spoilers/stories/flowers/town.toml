@@ -1,0 +1,400 @@
+# ====================================================================================
+# ABOUT LONDON: BAKER STREET, THE STRAND, CHARING CROSS ROAD, LINCOLN'S INN FIELDS
+# ====================================================================================
+
+[rooms.bs_room]
+name = "Our Sitting-Room, 221B Baker Street"
+aliases = ["sitting-room", "sitting room", "221b", "our rooms"]
+description = """
+Our old sitting-room, with the spring sunshine coming in dusty at the windows: the chemical table, the jack-knifed correspondence on the mantelpiece, the breakfast things not yet cleared. Holmes sat at his desk under a litter of papers belonging to the other business, writing fast. The stair went down to the street.
+"""
+[rooms.bs_room.exits]
+down = { to = "bs_street", aliases = ["stair", "stairs", "street", "out", "downstairs"] }
+out = { to = "bs_street", aliases = ["street"] }
+
+[rooms.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "street"]
+description = """
+Baker Street, with its hansoms and its fog-coloured bricks and its eternal muffin-man. The door of 221B was behind me; our sitting-room was up the stair.
+"""
+[rooms.bs_street.exits]
+up = { to = "bs_room", aliases = ["221b", "door", "in", "stair", "home", "sitting-room"] }
+in = { to = "bs_room", aliases = ["221b", "home"] }
+
+[rooms.strand]
+name = "The Strand"
+aliases = ["the strand", "strand", "street"]
+description = """
+The Strand at its noisiest, a river of omnibuses and drays between the theatres and the newspaper offices. At No. 190, to the north, the Graphic's office showed next week's pictures in its window. The bookshops of Charing Cross Road were a few minutes' walk to the west.
+"""
+[rooms.strand.exits]
+north = { to = "graphic", when = ["ge:left:241", "eq:day:1|ge:left:601"], blocked = "The Graphic's office was shut; it keeps office hours, till eight, and on Saturdays till two.", aliases = ["graphic", "the graphic", "190", "no 190", "office", "door", "in"] }
+in = { to = "graphic", when = ["ge:left:241", "eq:day:1|ge:left:601"], blocked = "The Graphic's office was shut.", aliases = ["graphic", "office"] }
+west = { to = "cc_road", aliases = ["charing cross road", "bookshops", "dolby's"] }
+
+[rooms.graphic]
+name = "The Graphic's Art Room"
+aliases = ["art room", "graphic", "office"]
+description = """
+A long room full of light and drawing boards, where the artists' drawings come in and go out to the engravers. Bound volumes of back numbers filled the shelves along one wall. A brisk, bald, kindly man with ink on his fingers and a pencil behind each ear sat at the end desk. The stair went down to the Strand.
+"""
+[rooms.graphic.exits]
+down = { to = "strand", aliases = ["stair", "street", "strand", "out"] }
+out = { to = "strand", aliases = ["street"] }
+
+[rooms.cc_road]
+name = "Charing Cross Road"
+aliases = ["charing cross road", "street"]
+description = """
+Charing Cross Road, new and raw and lined with second-hand bookshops, their sixpenny boxes out on the pavement. Over one narrow window, to the east, a faded board read J. DOLBY, SECOND-HAND & ANTIQUARIAN. The Strand lay to the south.
+"""
+[rooms.cc_road.exits]
+east = { to = "dolby_shop", when = "eq:day:2|ge:left:181", blocked = "Dolby's was dark; it shuts at nine.", aliases = ["dolby's", "dolby", "bookshop", "shop", "door", "in", "narrow window"] }
+in = { to = "dolby_shop", when = "eq:day:2|ge:left:181", blocked = "Dolby's was shut.", aliases = ["dolby's", "shop"] }
+south = { to = "strand", aliases = ["strand", "the strand"] }
+
+[rooms.dolby_shop]
+name = "Dolby's Bookshop"
+aliases = ["dolby's", "bookshop", "shop"]
+description = """
+A narrow, dim shop going back a long way, books from floor to ceiling and in stacks on the floor, with a ladder on a rail. A little old man in a skull-cap and mittens sat at a high desk by the window, under a gas jet, with a magnifying glass. Over a flower shelf by the desk a card was pinned: BOTANY, GARDENING, THE LANGUAGE OF FLOWERS. A sixpenny box stood inside the door, brought in from the pavement. The street was to the west.
+"""
+[rooms.dolby_shop.exits]
+west = { to = "cc_road", aliases = ["street", "door", "out"] }
+out = { to = "cc_road", aliases = ["street"] }
+
+[rooms.lif]
+name = "Lincoln's Inn Fields"
+aliases = ["lincoln's inn fields", "street", "square"]
+description = """
+Lincoln's Inn Fields: a great green square of plane trees and lawns, ringed with tall old houses full of lawyers. On the north side, a doorway with a column of painted names; among them, on the first floor, COOTE & COOTE, SOLICITORS, up the stair to the north.
+"""
+[rooms.lif.exits]
+north = { to = "coote_office", when = ["ge:left:361", "eq:day:1|ge:left:661"], blocked = "Coote & Coote had gone home; the stair door was locked. Their hours are till six, and on Saturdays till one.", aliases = ["coote's", "coote and coote", "stair", "doorway", "in", "office"] }
+in = { to = "coote_office", when = ["ge:left:361", "eq:day:1|ge:left:661"], blocked = "Coote & Coote had gone home.", aliases = ["office"] }
+
+[rooms.coote_office]
+name = "Mr Coote's Room"
+aliases = ["coote's room", "office"]
+description = """
+A dusty first-floor room looking over the Fields, its walls lined with black japanned deed-boxes painted with clients' names in white. A neat, grey, precise little man in a black coat sat at a table covered with green baize. The stair went down to the Fields.
+"""
+[rooms.coote_office.exits]
+down = { to = "lif", aliases = ["stair", "fields", "out", "street"] }
+out = { to = "lif", aliases = ["fields"] }
+
+# ---------------------------------------------------------------- Baker Street
+
+[items.mantel]
+name = "mantelpiece"
+aliases = ["mantel", "correspondence", "jack-knife", "letters", "chemical table", "breakfast things"]
+location = "bs_room"
+scenery = true
+container = true
+surface = true
+description = "The mantelpiece, with Holmes's unanswered correspondence transfixed by a jack-knife to its centre, his pipes, and the Persian slipper; the chemical table, stained and acrid; the breakfast things."
+details = [ { when = "loc:coin_bs:mantel", text = "A shilling lay among the pipes, where Holmes had emptied his pockets last night." } ]
+
+[items.coin_bs]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "mantel"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling. Holmes did not look up."
+
+[items.rosalind_letter]
+name = "Mrs Carbery's letter"
+aliases = ["letter", "her letter", "the letter", "mrs carbery's letter", "letter to holmes"]
+location = "player"
+description = """
+Thick cream paper, stamped 7 PHILLIMORE GARDENS, KENSINGTON, in a woman's hand that began firm and grew less so:
+
+"Thursday, six o'clock. Dear Mr Holmes, I must beg you to call on me on Saturday, at whatever hour you please, and to ask for me and for nobody else. It is about the flowers that have been sent me every week since March. I believe I have found the key to them, in a place I had forgotten, and it is not what I have been told they mean. I dare not write more, and I dare not say more in this house until I have spoken to you; you will think me foolish and hysterical, as they all do. I am not. I am only very frightened. Yours sincerely, Rosalind Carbery."
+"""
+clue = "letter"
+
+[items.wire]
+name = "Lestrade's telegram"
+aliases = ["telegram", "wire", "lestrade's wire"]
+location = "player"
+description = "MRS CARBERY OF 7 PHILLIMORE GARDENS FOUND DEAD IN HER BED THIS MORNING GAS. YOUR NAME ON A LETTER IN THE HOUSE. CAN YOU COME. LESTRADE."
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes", "sherlock"]
+location = "bs_room"
+confidant = true
+description = "Sherlock Holmes, at his desk, writing fast in his small neat hand on a matter he has not explained to me, and will not."
+presence = "Holmes was writing at his desk."
+unknown_topic = '''"I have no data, Watson," said Holmes, without looking up. "Get me some."'''
+unknown_show = '''Holmes glanced at it. "Interesting. Put it in your notebook, Watson, and put it beside the rest."'''
+
+[[characters.holmes.greeting]]
+text = '''Holmes looked up from his writing. "Well, Watson? Ask me about the case, if you want my view of where to begin. Or about her letter. Or about the language of flowers; I know a little of it, and like it less."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "where to begin", "my view", "your view"]
+text = '''"A woman is sent six anonymous bouquets; she is frightened; she finds what she calls a key; she writes to me and to nobody else, in secret; and she is dead the same night. Lestrade, I see from his wire, has already found a culprit, which is quick even for Lestrade. Go to Phillimore Gardens, Watson. Look at the room before they tidy it. Speak to everybody in that house, down to the boot-boy. Find out what those bouquets were, and who chose them, and why. And do not believe anybody's account of what a flower means, including mine."'''
+effects = ["clue:holmes_case"]
+
+[[characters.holmes.topics.letter]]
+aliases = ["her letter", "letter", "the letter", "the key", "a key"]
+text = '''"Note three things, Watson. She found the key in a place she had forgotten: so it is something old, something of her own. She says it is not what she has been told they mean: so somebody had been telling her what they meant, and telling her wrongly. And she dares not speak in that house: so she feared somebody in it. Find the key, and the one who told her otherwise."'''
+effects = ["clue:holmes_letter"]
+
+[[characters.holmes.topics.flowers]]
+aliases = ["the language of flowers", "language of flowers", "the language", "flowers", "floriography"]
+text = '''"A charming parlour game, Watson, with one fatal defect: there are a score of dictionaries, and no two of them agree. The yellow rose is jealousy in one, infidelity in another, friendship in a third; monkshood is chivalry, or a deadly foe, or vengeance, as you please. A posy means only what the book of the one who made it says it means. So before you read a single flower, find out which book the sender used. Everything else follows from that."'''
+effects = ["clue:holmes_flowers"]
+
+[[characters.holmes.topics.other]]
+aliases = ["the other business", "other business", "your business", "what you are writing", "your writing"]
+text = '''"A matter for a gentleman whose name is on the coinage, Watson, and that is all I may say. It will be done by Monday. Yours, I suspect, will not wait so long."'''
+
+# ---------------------------------------------------------------- the Graphic
+
+[items.back_numbers]
+name = "back numbers"
+aliases = ["bound volumes", "volumes", "shelves", "drawing boards"]
+location = "graphic"
+scenery = true
+description = "Bound volumes of the Graphic, year by year back to 1869, in red cloth, along the wall; drawing boards and proofs everywhere else."
+
+[characters.bayliss]
+name = "Mr Bayliss"
+aliases = ["bayliss", "mr bayliss", "art editor", "bald man", "kindly man", "editor"]
+location = "graphic"
+description = "Mr Bayliss, the art editor: bald, brisk, kindly, with ink to the wrists and a pencil behind each ear."
+presence = "Mr Bayliss sat at the end desk."
+unknown_topic = '''"Can't help you there, I'm afraid," said Bayliss.'''
+unknown_show = '''Bayliss looked at it with professional interest. "No; not ours."'''
+
+[[characters.bayliss.greeting]]
+text = '''"Dr Watson? Bayliss, art editor. If it's about young Thursfield, the police have been, and I've told them he's the best pencil I've got and couldn't hurt a fly. Ask me about him, or about his work for us, if you like. Or about March; that's what's been on my mind."'''
+
+[[characters.bayliss.topics.laurie]]
+aliases = ["him", "young thursfield", "thursfield", "laurie", "the best pencil"]
+text = '''"Six years he's drawn for us. Quick, true, and never late. We send him anywhere there's a crowd and a picture: Henley, the Derby, the law courts. He's poor as a church mouse and proud as Lucifer about his sister, whom he's not allowed to see. That's all I know of his private life."'''
+effects = ["clue:bayliss_laurie"]
+
+[[characters.bayliss.topics.work]]
+aliases = ["his work for us", "his work", "work", "assignments", "what he drew", "drawings", "inquests"]
+text = '''"Oh, everything. The boat race. The opening of the Tower Bridge. A good many inquests; the public likes an inquest. The Bath chloral inquest in '93, I remember, was his: an old lady poisoned with her sleeping draught, and the companion who came in for her money, and all Bath in the gallery. Misadventure, the jury said. He did a fine page of it."'''
+effects = ["clue:bayliss_work"]
+
+[[characters.bayliss.topics.march]]
+aliases = ["march", "what's been on my mind", "on my mind", "the bath inquest", "bath inquest", "bath", "the chloral inquest", "the page", "that number"]
+text = '''"He came in on the 3rd of March, first thing, white as paper, and asked for the October '93 volume, and turned up his Bath page, and sat and stared at it for half an hour. I asked what was the matter. He said, 'I've seen a ghost, Bayliss. At a window, in Kensington.' And then he laughed, and asked if I'd keep the original drawings for him, and I said we'd broken them up long ago. Here: you may see the page." He took down a red volume, opened it for me, and let me carry it off.'''
+effects = ["clue:bayliss_march", "give:graphic_page"]
+
+[items.graphic_page]
+name = "Graphic page"
+aliases = ["page", "volume", "red volume", "engraving", "bath page", "october volume", "the graphic"]
+location = "nowhere"
+withhold = true
+description = """
+A full page of the Graphic for the 21st of October 1893, engraved from drawings by L. Thursfield: THE BATH CHLORAL INQUEST. The coroner at his table; the jury; the crowded gallery; and in the middle, standing to give her evidence, a tall young woman in deep mourning with her veil put back, very composed, her hand at her throat. Beneath: "Miss Cecilia Brede, the companion, who inherits £1,500 under the will of the deceased." The engraver had done her face with care, but an engraving is an engraving; I could not have sworn to it. The text below gave the case: Mrs Deverill, a widow of seventy-eight, of Lansdown Crescent, Bath, found dead in her bed of an overdose of her chloral, which her companion measured for her every night; the companion slept through it; the jury found misadventure.
+"""
+clue = "graphic_number"
+take_text = "\"Keep it overnight if you like,\" said Bayliss. I took the volume."
+
+[items.graphic_desk]
+name = "end desk"
+aliases = ["desk", "proofs"]
+location = "graphic"
+scenery = true
+container = true
+surface = true
+description = "Mr Bayliss's desk, deep in proofs and blocks."
+details = [ { when = "loc:coin_graphic:graphic_desk", text = "Among the proofs lay a shilling, somebody's forgotten change." } ]
+
+[items.coin_graphic]
+name = "shilling"
+aliases = ["coin", "silver coin", "change"]
+location = "graphic_desk"
+coin = true
+description = "A shilling."
+take_text = "\"Finders keepers,\" said Bayliss. I took the shilling."
+
+# ---------------------------------------------------------------- Dolby's
+
+[items.flower_shelf]
+name = "flower shelf"
+aliases = ["shelf", "botany", "gardening", "the language of flowers", "books", "card"]
+location = "dolby_shop"
+scenery = true
+container = true
+surface = true
+description = "A shelf of books on botany, gardening, and the language of flowers: a dozen of the last, in every binding, gilt and limp and cloth. I ran my eye along them: The Garland of Sentiment, Wreaths and Their Meanings, two Drawing-Room Language of Flowers, a Flora's Dial, a Lover's Posy-Book."
+details = [
+  { when = "loc:posy_book:flower_shelf", text = "At the end of the row stood a little old green book, no bigger than my hand, with flowers stamped in gilt on its cover and a brass clasp: The Posy Ring." },
+  { when = "loc:garland_book:flower_shelf", text = "Beside it stood another, very like it, green and gilt and clasped: The Child's Garland of Flowers." },
+]
+
+[items.posy_book]
+name = "The Posy Ring"
+aliases = ["posy ring", "little green book", "book", "the posy ring"]
+location = "flower_shelf"
+description = "A little old green cloth book, much rubbed, with a posy of flowers stamped in gilt on the cover and a small brass clasp: The Posy Ring: Floral Emblems for Young Persons, Pellow & Sons, 1859. A child had written on the flyleaf, in a round hand, 'Emily Hood her book'."
+clue = "book_posy"
+take_text = "I paid Mr Dolby half a crown for it, and he wrapped it in brown paper with great care. I took the book."
+
+[items.garland_book]
+name = "The Child's Garland of Flowers"
+aliases = ["child's garland", "childs garland", "garland", "child's garland of flowers", "other green book", "book"]
+location = "flower_shelf"
+description = "A little old green cloth book with a wreath of flowers stamped in gilt on the cover and a small brass clasp: The Child's Garland of Flowers: Their Language and Lessons, Hatton & Sons, 1862. Inside the cover a schoolroom label: 'Miss Pringle's School, Clifton'."
+clue = "book_garland"
+take_text = "I paid Mr Dolby two shillings for it. I took the book."
+
+[items.coin_dolby]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "dolby_box"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling."
+
+[items.dolby_box]
+name = "sixpenny box"
+aliases = ["box", "sixpenny boxes", "boxes", "ladder", "stacks"]
+location = "dolby_shop"
+scenery = true
+container = true
+description = "A sixpenny box of tattered sermons and almanacs, brought in from the pavement; a ladder on its rail; books stacked on the floor like masonry."
+details = [ { when = "loc:coin_dolby:dolby_box", text = "Something glinted at the bottom of the box among the almanacs: a shilling." } ]
+
+[characters.dolby]
+name = "Mr Dolby"
+aliases = ["dolby", "mr dolby", "old man", "bookseller", "little old man"]
+location = "dolby_shop"
+description = "Mr Dolby: tiny, ancient, in a velvet skull-cap and mittens, with a magnifying glass and a memory, he says, for every book that has passed through his hands in fifty years."
+presence = "Mr Dolby sat at his high desk."
+unknown_topic = '''"I don't recall, sir," said Mr Dolby.'''
+unknown_show = '''Mr Dolby examined it through his glass. "No; not a book, sir, and not mine."'''
+
+[[characters.dolby.greeting]]
+text = '''"Good day, sir. Dolby. Fifty years in the trade, and I remember every book I ever sold, and most of the people I sold them to. Ask me about a book, sir, any book; or about my customers, if they're not private. The language of flowers is on the shelf by me; it's coming back into fashion."'''
+
+[[characters.dolby.topics.flowers]]
+aliases = ["the language of flowers", "language of flowers", "flower books", "a book", "any book", "the shelf", "books"]
+text = '''"Pretty little things, sir, and three in four of them copied from one another, and the rest copied wrong. The French have their own meanings; the English took them and changed half. Most of the drawing-room books follow the Drawing-Room Language, these last twenty years. The old schoolroom books went their own way; children's things, simple, with practical meanings a child could use."'''
+effects = ["clue:dolby_flowers"]
+
+[[characters.dolby.topics.green_book]]
+aliases = ["the green book", "green book", "little green book", "a little green book", "flowers in gold", "gilt", "clasp", "brass clasp", "flower book", "schoolroom book", "schoolroom books"]
+when = "clue:green_book|clue:range_scraps|clue:sallow_game|clue:trunk"
+text = '''"Little, and green, with flowers in gilt and a brass clasp? Then it's one of two, sir, for there were only two such schoolroom flower books that went in green and gilt with a clasp: The Posy Ring, Pellow's, 1859, and The Child's Garland, Hatton's, 1862. Every schoolroom in England had one or the other in the sixties, and the governesses quarrelled over which. Children's books, both, with simple meanings a child could use. I have one of each on the shelf there, at the end of the row."'''
+effects = ["clue:dolby_posy"]
+
+[[characters.dolby.topics.customers]]
+aliases = ["my customers", "customers", "the receipt", "receipt", "mr thursfield", "thursfield", "young man", "march", "who bought it"]
+text = '''He thought a while. "March the 10th, sir. A young gentleman, very eager, with paint on his cuff, who said he'd had a little book as a boy and lost it. He went along the end of that shelf, and took one down, and paid, and was gone, while I was at the door with a parcel. One of the little green ones; I had three then, and I couldn't tell you now which he took. Paid with thanks."'''
+effects = ["clue:dolby_sold"]
+
+# ---------------------------------------------------------------- Coote's
+
+[items.deed_boxes]
+name = "deed-boxes"
+aliases = ["deed boxes", "boxes", "japanned boxes", "green baize", "table"]
+location = "coote_office"
+scenery = true
+container = true
+surface = true
+description = "Black japanned deed-boxes, stacked to the ceiling, with clients' names on them in white; one, on the table now, read CARBERY. The table was covered in green baize."
+details = [ { when = "loc:coin_coote:deed_boxes", text = "On the baize, by the CARBERY box, lay a shilling." } ]
+
+[items.coin_coote]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "deed_boxes"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling. Mr Coote affected not to notice."
+
+[characters.coote]
+name = "Mr Coote"
+aliases = ["coote", "mr coote", "solicitor", "little man", "grey man"]
+location = "coote_office"
+description = "Mr Coote, solicitor: small, grey, dry, and precise, with a gold pencil-case he turns over and over."
+presence = "Mr Coote sat at his table."
+unknown_topic = '''"I cannot assist you there, Doctor," said Mr Coote.'''
+unknown_show = '''Mr Coote looked at it without touching it. "No."'''
+
+[[characters.coote.greeting]]
+text = '''"Dr Watson. Coote. I have acted for the Thursfield family thirty years, and for Mrs Carbery since her marriage. A dreadful thing. Since she is dead, and you come from Mr Holmes, I will tell you what I properly may: about her will, or the settlement. And about her letter, which reached me this morning."'''
+
+[[characters.coote.topics.will]]
+aliases = ["her will", "will", "the will", "codicil", "the codicil", "pearls"]
+text = '''"Her will was made in 1890: all her own property, which is not much, a few thousands in the bank and her jewels, to her husband. In March of this year, on the 12th, she came here and made a codicil: two thousand pounds and her pearls to 'my dear friend and companion, Miss Charlotte Bellenden'. Miss Bellenden brought her, in a cab, and waited in it below; I remember, because Mrs Carbery said, smiling, 'Charlotte is too modest to come up.' It was Mrs Carbery's wish entirely; I asked her so, alone, as I always do."'''
+effects = ["clue:coote_codicil"]
+
+[[characters.coote.topics.letter]]
+aliases = ["her letter", "letter", "the letter", "this morning"]
+text = '''He took it from the box and gave it me. Thursday, six o'clock, in her hand: "Dear Mr Coote, will you call on me on Saturday at eleven? I wish to make a change in my will, and I beg you will say nothing of it to anybody in this house, nor write here. R. C." "What change," said Mr Coote, "I shall never know."'''
+effects = ["clue:coote_letter"]
+
+[[characters.coote.topics.settlement]]
+aliases = ["the settlement", "settlement", "her money", "money", "forty thousand", "marriage settlement"]
+text = '''"Her father's money, forty thousand pounds, in trust under her marriage settlement: the income to her for life, then to her children; failing children, the capital goes to her brother, Laurence Thursfield, absolutely. Mr Carbery takes nothing under it. It was the late Mr Thursfield's wish, and mine. So her brother is a rich man this morning, Doctor, and I am told the police are looking for him."'''
+effects = ["clue:coote_settlement"]
+
+# ---------------------------------------------------------------- clues: town
+
+[clues.letter]
+part = "baker"
+text = "Mrs Carbery to Holmes, Thursday 6 p.m.: asks him to call on Saturday and ask for her and nobody else, about the flowers sent every week since March. 'I believe I have found the key to them, in a place I had forgotten, and it is not what I have been told they mean.' She dares not speak in the house; 'I am only very frightened.'"
+
+[clues.holmes_case]
+part = "baker"
+text = "Holmes: go to Phillimore Gardens, look at the room, speak to everybody in the house; find out what the bouquets were, who chose them, and why; and believe nobody's account of what a flower means."
+
+[clues.holmes_letter]
+part = "baker"
+text = "Holmes on the letter: the key is something old and her own; somebody had been telling her what the flowers meant, wrongly; and she feared somebody in the house."
+
+[clues.holmes_flowers]
+part = "baker"
+text = "Holmes: there are a score of flower dictionaries and no two agree. A posy means what the book of the one who made it says. Find out which book the sender used before reading a single flower."
+
+[clues.bayliss_laurie]
+part = "town"
+text = "Mr Bayliss of the Graphic: Laurie Thursfield has drawn for them six years; they send him wherever there is a crowd and a picture."
+
+[clues.bayliss_work]
+part = "town"
+text = "Mr Bayliss: Laurie drew the Bath chloral inquest for the Graphic in 1893: an old lady dead of her sleeping draught; her companion inherited; misadventure."
+
+[clues.bayliss_march]
+part = "town"
+text = "Mr Bayliss: on 3 March Laurie came in white as paper, asked for the October 1893 volume, and stared at his Bath page for half an hour: 'I've seen a ghost, Bayliss. At a window, in Kensington.'"
+
+[clues.graphic_number]
+part = "town"
+text = "The Graphic, 21 October 1893, from drawings by L. Thursfield: THE BATH CHLORAL INQUEST. Mrs Deverill, 78, of Lansdown Crescent, Bath, dead of an overdose of the chloral her companion measured every night; the companion slept through it; misadventure. 'Miss Cecilia Brede, the companion, who inherits £1,500', tall, in mourning, her hand at her throat. The face is not to be sworn to from an engraving."
+
+[clues.dolby_flowers]
+part = "town"
+text = "Mr Dolby: most flower books copy one another; the drawing-room books follow the Drawing-Room Language; the French have their own; the old schoolroom books went their own way, with simple, practical meanings."
+
+[clues.dolby_posy]
+part = "town"
+text = "Mr Dolby: a little green schoolroom flower book with flowers in gilt and a brass clasp is one of two: The Posy Ring (Pellow, 1859) or The Child's Garland (Hatton, 1862). Every schoolroom had one or the other. He has one of each on his flower shelf."
+
+[clues.dolby_sold]
+part = "town"
+text = "Mr Dolby: on 10 March an eager young gentleman with paint on his cuff, who had had such a book as a boy, bought one of the little green schoolroom flower books from the end of the shelf; Dolby does not know which."
+
+[clues.coote_codicil]
+part = "town"
+text = "Mr Coote: her will (1890) leaves her own property to her husband. On 12 March 1896 she added a codicil: £2,000 and her pearls to 'my dear friend and companion, Miss Charlotte Bellenden'. Miss Bellenden brought her and waited in the cab. Mrs Carbery's own wish, Coote says."
+
+[clues.coote_letter]
+part = "town"
+text = "Mrs Carbery to Mr Coote, Thursday 6 p.m.: call on Saturday at eleven; 'I wish to make a change in my will'; say nothing to anybody in the house."
+
+[clues.coote_settlement]
+part = "town"
+text = "Mr Coote: under her marriage settlement her father's £40,000 goes, failing children, to her brother Laurence Thursfield. Mr Carbery takes nothing under it."

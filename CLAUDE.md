@@ -339,7 +339,7 @@ must never learn it outside the game.
 | Story (working title) | Year | Hook and cipher |
 |---|---|---|
 | The Playfair Telegrams (built) | 1900 | A War Office cipher clerk dead; Boer War telegrams to and from the Cape have been read. Playfair (digraphs from a 5×5 keyword square, really used in that war): recover the keyword from fragments, then decode by hand |
-| The Language of Flowers | 1896 | A florist's book shows anonymous weekly bouquets to a Kensington house; after the last, a woman there is dead. Floriography: flower, colour, number and order make a sentence; the period's handbooks disagree, and that is part of the puzzle |
+| The Language of Flowers (built) | 1896 | A florist's book shows anonymous weekly bouquets to a Kensington house; after the last, a woman there is dead. Floriography: flower, colour, number and order make a sentence; the period's handbooks disagree, and that is part of the puzzle |
 
   Not chosen: The Score (musical notes), The Cable Code, The Piano Roll, The Sampler.
   Avoid the canon's ciphers: the dancing men, *The Valley of Fear*'s book cipher, *The
@@ -937,8 +937,28 @@ Exploration premises:
   won by saving Ambrey's last recall question for the right one, is to stay a hidden
   "S-rank" ending with no nudge (user: "a fun easter egg sort of conclusion"); a case
   may have such an ending, with only the silver ending's last line pointing at it.
-- Next step from here (2026-12-02): the user chooses the next case from the six
-  hooks left above (Coronation, Thousand Miles, Balloon Race, Game Book, Polling Day,
-  Reading Room) and The Language of Flowers, bigger and more open, per the direction above. Census Night stays the
+- **The Language of Flowers built** (2026-12-02, chosen by the user; The Balloon Race
+  comes next, at the user's wish): case id `flowers`, Friday 24 April 1896, Kensington
+  and about London, shillings: 44 rooms, 30 people, 122 clues, 11 shillings. The
+  user's choices: **accusation plus a followup**; **find the right handbook** (several
+  period flower books disagree; which one the sender used is the puzzle, with the best
+  clues in the bouquets themselves); **a loose clock** (Friday 11 a.m. to midnight,
+  Saturday 8 a.m. until the inquest at four, when the accusation plays; after that the
+  clock stops; perfect play takes about 60% of the time); **bigger than Playfair**. New
+  engine, `holmes/puzzles/posy.py`: `case.posies` = {books {bid: {deal, name, aliases,
+  preface, entries [{names, meaning, keys, flowers}]}}, bouquets {qid: {deal, label,
+  ribbon, flowers [{id, text, when?, unknown?}], readings {bid: text}, clues {bid:
+  clue}}}}. BOUQUETS / BOUQUET <letter> list them, HANDBOOKS / HANDBOOK <book> show the
+  books, LOOK UP <flower> IN <book> one entry ("look up" alone still looks upward), and
+  DECODE <letter> BY <book> AS <words> checks a reading (one key per flower the book has,
+  in order, matched by prefix; any book's reading is accepted, since choosing the book
+  is the player's work; a flower still blotted blocks it). Readings are kept in
+  `state.decoded` as "qid:bid"; finds that deal a bouquet or book say where to see it.
+  The validator checks every reading fits its book. HINT "ready" at about 95% of the
+  walkthrough. A fresh reviewer's subtlety and fairness pass was applied before play. Plan
+  in `spoilers/stories/flowers/bible.md`. Not yet played.
+- Next step from here (2026-12-02): The Balloon Race, then the user chooses again from
+  the hooks left above (Coronation, Thousand Miles, Game Book, Polling Day, Reading
+  Room), bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)
   is put off further, at the user's wish.

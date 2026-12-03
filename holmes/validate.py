@@ -265,6 +265,54 @@ def validate(data: dict) -> list[str]:
                 if pfmod.letters(w["groups"]) != pfmod.encipher(w["text"], w["key"]):
                     errs.append(f"case.playfair: wire {wid!r} is not its text in its key")
 
+    # bouquets in the language of flowers: each reading must fit its book's entries
+    po = case.get("posies")
+    if po:
+        from holmes.puzzles import posy as pomod
+        books, bqs = po.get("books", {}), po.get("bouquets", {})
+        if not books or not bqs:
+            errs.append("case.posies: needs books and bouquets")
+        for bid, b in books.items():
+            for k in ("deal", "name", "entries"):
+                if not b.get(k):
+                    errs.append(f"case.posies: book {bid!r} has no {k}")
+            for d in pomod._as_list(b.get("deal")):
+                if d not in clues:
+                    errs.append(f"case.posies: book {bid!r} is dealt by unknown clue {d!r}")
+            seen = set()
+            for e in b.get("entries", []):
+                if not e.get("names") or not e.get("meaning"):
+                    errs.append(f"case.posies: book {bid!r} has an entry without names or meaning")
+                if e.get("flowers") and not e.get("keys"):
+                    errs.append(f"case.posies: book {bid!r} entry {e.get('names')} has no keys")
+                for f in e.get("flowers", []):
+                    if f in seen:
+                        errs.append(f"case.posies: book {bid!r} has two entries for {f!r}")
+                    seen.add(f)
+        for qid, q in bqs.items():
+            for k in ("deal", "label", "flowers", "readings"):
+                if not q.get(k):
+                    errs.append(f"case.posies: bouquet {qid!r} has no {k}")
+            for d in pomod._as_list(q.get("deal")):
+                if d not in clues:
+                    errs.append(f"case.posies: bouquet {qid!r} is dealt by unknown clue {d!r}")
+            for f in q.get("flowers", []):
+                if not any(pomod.entry_for(b, f.get("id")) for b in books.values()):
+                    errs.append(f"case.posies: bouquet {qid!r} flower {f.get('id')!r} is in no book")
+                conds.append((f"case.posies.{qid}.{f.get('id')}.when", f.get("when")))
+            for bid in books:
+                has = any(pomod.entry_for(books[bid], f.get("id")) for f in q.get("flowers", []))
+                text = q.get("readings", {}).get(bid)
+                if has and not text:
+                    errs.append(f"case.posies: bouquet {qid!r} has no reading by {bid!r}")
+                if text and not pomod.reading_fits(po, qid, bid, text)[0]:
+                    errs.append(f"case.posies: bouquet {qid!r} reading by {bid!r} does not fit the book")
+            for bid, c in q.get("clues", {}).items():
+                if bid not in books:
+                    errs.append(f"case.posies: bouquet {qid!r} notes a clue for unknown book {bid!r}")
+                if c not in clues:
+                    errs.append(f"case.posies: bouquet {qid!r} notes unknown clue {c!r}")
+
     # final puzzle
     final = data.get("final")
     if not final and case.get("draft"):
@@ -585,6 +633,8 @@ def validate(data: dict) -> list[str]:
     clues_given = {it["clue"] for it in items.values() if "clue" in it}
     clues_given |= {ch["clue"] for ch in chars.values() if "clue" in ch}
     clues_given |= clue_from_decoding
+    clues_given |= {c for q in (case.get("posies") or {}).get("bouquets", {}).values()
+                    for c in q.get("clues", {}).values()}
     clues_given |= {w["clue"] for w in (case.get("playfair") or {}).get("wires", {}).values()
                     if w.get("clue")}
     gotos: list[str] = list(gotos_from_travel)

@@ -590,6 +590,54 @@ class GameTests(unittest.TestCase):
         g.handle("accuse")
         self.assertTrue(g.state.solved)
 
+    def test_bouquets_read_by_any_book_found(self):
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        data["case"]["posies"] = {
+            "books": {
+                "plain": {"deal": "found_key", "name": "The Plain Book", "aliases": ["plain"],
+                          "entries": [
+                              {"names": ["Rose"], "meaning": "Love", "keys": ["love"],
+                               "flowers": ["rose"]},
+                              {"names": ["Mountain Ash", "Rowan"], "meaning": "With me you are safe",
+                               "keys": ["safe"], "flowers": ["rowan"]},
+                              {"names": ["Daisy"], "meaning": "Innocence"}]},
+                "odd": {"deal": "rope_pulled", "name": "The Odd Book", "aliases": ["odd"],
+                        "entries": [{"names": ["Rose"], "meaning": "Beware", "keys": ["beware"],
+                                     "flowers": ["rose"]}]}},
+            "bouquets": {
+                "one": {"deal": "found_key", "label": "Monday", "ribbon": "bow left",
+                        "flowers": [{"id": "rose", "text": "a rose"},
+                                    {"id": "rowan", "text": "rowan", "when": "clue:rope_pulled",
+                                     "unknown": "a blot"}],
+                        "readings": {"plain": "Love: with me you are safe", "odd": "Beware"},
+                        "clues": {"odd": "rope_pulled"}}}}
+        self.assertEqual(validate(data), [])
+        g = Game(Story(data), ScriptedConsole([]), autosave=False)
+        g.handle("bouquets")
+        self.assertTrue(g.failed)                             # nothing set down yet
+        g.add_clue("found_key")
+        g.handle("bouquets")
+        self.assertIn("a blot", "".join(g.io.output))
+        g.handle("decode a by plain as love safe")
+        self.assertTrue(g.failed)                             # the rowan is still a blot
+        g.state.clues.append("rope_pulled")
+        g.handle("look up rowan in the plain book")
+        self.assertIn("With me you are safe", "".join(g.io.output))
+        g.handle("decode a by plain as safe love")            # out of order
+        self.assertTrue(g.failed)
+        g.handle("decode a by the plain book as I love you and you are safe")
+        self.assertEqual(g.state.decoded, ["one:plain"])
+        g.handle("decode a by unknown as beware")             # no such book
+        self.assertTrue(g.failed)
+        g.handle("decode a with odd as beware")               # rowan is not in it: passed over
+        self.assertFalse(g.failed)
+        self.assertEqual(g.state.decoded, ["one:plain", "one:odd"])
+        g.handle("handbook odd")
+        self.assertFalse(g.failed)
+        g.handle("look up")                                   # alone, it still looks upward
+        self.assertEqual(parse("look up", build_verb_map()).verb, "go")
+
     def test_wrong_then_right_accusation(self):
         g, _ = new_game(["2", "y", "", "1", "y"])
         g.handle("accuse")

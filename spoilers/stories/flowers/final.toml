@@ -1,0 +1,213 @@
+# ================================================================ the reckoning (hint)
+
+[[hints]]
+id = "reckoning"
+ready = true
+texts = [
+  "\"Read the six of them by the right book, in order, Watson, as one letter; then ask who in that house could be called a false friend, who had charge of her sleep, and who could go down the back stair at twenty past twelve without being missed. And what Bath has to say about it.\"",
+  "\"Who carried the water up? Who had a legacy that a Saturday appointment would have taken away? Whose brooch came from a dead woman in Lansdown Crescent?\"",
+]
+
+# ================================================================ the accusation
+
+[final]
+type = "accuse"
+intro = "I laid the whole of it before Holmes and Lestrade together in our sitting-room: who killed Rosalind Carbery, and who sent her the flowers; which book they were made from, and what they said; how the gas was let into her room; what her husband had been doing at midnight; and why she died."
+good = "solved"
+default_wrong = "wrong_tale"
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Rosalind Carbery?"
+options = [
+  { id = "accident", label = "Nobody: the Company's gas failed in the night and came back" },
+  { id = "herself", label = "She took her own life, in terror of the bouquets' threats", when = "clue:galbraith_nerves|clue:lestrade_case" },
+  { id = "laurie", label = "Laurie Thursfield, her brother, waiting at the garden door", when = "clue:lestrade_brother|clue:settlement|clue:coote_settlement" },
+  { id = "osbert", label = "Mr Carbery, her husband, who was up and about at midnight", when = "met:osbert" },
+  { id = "jessie", label = "Jessie Gammon, the maid she dismissed that very afternoon", when = "met:jessie" },
+  { id = "ted", label = "Ted Harwell, the gas fitter who stood at the area gate", when = "clue:jessie_truth|clue:ted_night" },
+  { id = "delahaye", label = "Mr Delahaye, the painter who stood under her window", when = "clue:lusby|clue:delahaye_night" },
+  { id = "bellenden", label = "Miss Bellenden, her companion, asleep across the landing", when = "met:bellenden" },
+]
+
+[[final.questions]]
+id = "sender"
+prompt = "Who sent her the bouquets?"
+options = [
+  { id = "unknown", label = "An unknown admirer, whose name will never now be known" },
+  { id = "delahaye", label = "Mr Delahaye, the painter who had declared himself in March", when = "clue:osbert_flowers|clue:delahaye_her" },
+  { id = "laurie", label = "Laurie Thursfield, her brother, writing from Chelsea", when = "clue:lestrade_brother|clue:settlement" },
+  { id = "osbert", label = "Mr Carbery himself, to frighten a nervous wife further", when = "met:osbert" },
+  { id = "bellenden", label = "Miss Bellenden, to frighten her mistress out of her wits", when = "met:bellenden" },
+]
+
+[[final.questions]]
+id = "book"
+prompt = "From which book were the bouquets made up?"
+options = [
+  { id = "drawing", label = "The Drawing-Room Language of Flowers, the book on the table in the house" },
+  { id = "dial", label = "Flora's Dial, Mrs Elphinstone's book, from Mr Carbery's desk", when = "clue:book_dial" },
+  { id = "posy", label = "The Posy Ring, the little schoolroom book with the gilt posy", when = "clue:book_posy" },
+  { id = "french", label = "Le Langage des Fleurs, Madame Brouard's own book from Paris", when = "clue:book_french" },
+  { id = "garland", label = "The Child's Garland, the little schoolroom book with the gilt wreath", when = "clue:book_garland" },
+]
+
+[[final.questions]]
+id = "meaning"
+prompt = "What did the bouquets say?"
+options = [
+  { id = "threat", label = "A jealous admirer's threats, ending in her death that night" },
+  { id = "quarrel", label = "A lover's charge of infidelity, and his threat of vengeance", when = "clue:brouard_reading|clue:delahaye_flowers" },
+  { id = "warning", label = "A warning of a false friend in her house, and of poison", when = "clue:read_c_posy|clue:read_e_posy" },
+  { id = "nonsense", label = "Nothing at all: a madman's jumble of flowers, without any sense in it", when = "clue:order_book|clue:book_dial" },
+]
+
+[[final.questions]]
+id = "gas"
+prompt = "How was the gas let into her room?"
+options = [
+  { id = "failure", label = "The pressure failed in the street, and came back on unlit" },
+  { id = "herself", label = "She went down to the meter herself, and came back to bed", when = "clue:lestrade_case|clue:cook_night" },
+  { id = "outside", label = "Someone came down the area from the street, to the meter", when = "clue:lestrade_case|clue:area_gate" },
+  { id = "inside", label = "Someone came down the back stair from inside, to the meter", when = "clue:cook_night|clue:ted_night|clue:print" },
+  { id = "tap", label = "Someone turned her tap from the next room, by the far door", when = "clue:bracket|clue:door" },
+]
+
+[[final.questions]]
+id = "osbert"
+prompt = "What was Mr Carbery doing at midnight?"
+options = [
+  { id = "asleep", label = "Asleep in his dressing-room, as he told me at first" },
+  { id = "orchid", label = "Sitting in the orchid house, waiting to catch a lover", when = "clue:osbert_truth|clue:orchid_candle|clue:stick" },
+  { id = "meter", label = "Down at the meter in the vault, turning off the gas", when = "clue:osbert_gown|clue:wax|clue:osbert_night" },
+  { id = "study", label = "Drinking alone in his study until he fell asleep there", when = "met:osbert" },
+]
+
+[[final.questions]]
+id = "motive"
+prompt = "Why was she killed?"
+options = [
+  { id = "none", label = "She was not: nobody in the world meant her any harm" },
+  { id = "money", label = "For her forty thousand pounds, which would all pass now to her brother", when = "clue:settlement|clue:coote_settlement" },
+  { id = "jealousy", label = "From jealousy, because she was thought to be unfaithful", when = "clue:osbert_flowers|clue:moxon_night" },
+  { id = "revenge", label = "In revenge for a dismissal without a character", when = "clue:jessie_ring" },
+  { id = "past", label = "She had been warned whom to fear, and would undo a legacy", when = ["clue:coote_letter|clue:coote_codicil", "clue:bath_reply|clue:graphic_number|clue:rafe_morning"] },
+]
+
+[final.solution]
+who = "bellenden"
+sender = "laurie"
+book = "posy"
+meaning = "warning"
+gas = "inside"
+osbert = "orchid"
+motive = "past"
+
+[[final.wrong]]
+answers = { who = "accident" }
+ending = "the_verdict"
+
+[[final.wrong]]
+answers = { who = "herself" }
+ending = "the_verdict"
+
+[[final.wrong]]
+answers = { who = "laurie" }
+ending = "laurie_taken"
+
+[[final.wrong]]
+answers = { who = "osbert" }
+ending = "osbert_taken"
+
+[[final.wrong]]
+answers = { who = "jessie" }
+ending = "jessie_taken"
+
+[[final.wrong]]
+answers = { who = "ted" }
+ending = "jessie_taken"
+
+[[final.wrong]]
+answers = { who = "delahaye" }
+ending = "delahaye_taken"
+
+[final.followup]
+intro = """
+Holmes heard me out without a word, his eyes half closed, and at the end he nodded once, and looked at Lestrade.
+
+Lestrade had heard me out too, and he rubbed his chin a long time. "I'll grant you the flowers, Doctor," said he at last, "and I'll grant you Bath, and the codicil, and the water. But a jury's not a schoolroom. Flowers are flowers; the Bath jury found misadventure; the codicil was the lady's own wish, her lawyer says so; and the water's gone down the basin. Anybody in that house might have gone down to that meter. I want proof that she went down to it. I'll search her room tonight, on your word and Mr Holmes's. Tell me what I shall find there."
+"""
+prompt = "What will Lestrade find in Miss Bellenden's room that proves she went down to the meter?"
+options = [
+  { id = "slippers", label = "Her grey felt slippers, with coal dust worked into the felt" },
+  { id = "chloral", label = "Her bottle of chloral, the doses kept back from her mistress" },
+  { id = "book", label = "Mrs Carbery's little green book, and the list in her hand" },
+  { id = "candle", label = "A wax candle burnt down, and a box of matches half used" },
+  { id = "letters", label = "Her brother's letters to her, kept back and never given her" },
+]
+answer = "slippers"
+right_text = """
+Lestrade went himself, at nine that night, with a sergeant and a warrant. Miss Bellenden received them in the drawing-room with perfect composure, and gave them her keys. In her wardrobe, put away neatly in a paper bag, were a pair of grey felt slippers; and when Lestrade turned them over under the gas, the soles were black, and the felt had taken the coal dust deep into its nap, as felt does, so that no brushing would get it out. She had burnt the book in the range at a quarter past eight, with the cook upstairs; but felt does not burn in a kitchen range without a stink that would have brought the whole house down to it, and the cook was back at nine, and she had worn them before us all in the bedroom that morning. She meant to be rid of them, I don't doubt, when the house was quiet. He laid one of them in the print by the meter, by lantern-light, with me holding the lantern. It fitted as a key fits a lock.
+
+She looked at the slippers a long while when he brought them back to her, and then she put her hand up to her brooch, and said in her low pleasant voice, "Mrs Deverill gave me this. She was a tiresome old woman, Inspector, and she lived far too long." And after that she said nothing at all, to anybody, ever.
+"""
+wrong_ending = "followup_wrong"
+
+# ================================================================ endings
+# Wrong endings say nothing of who it really was: play may resume after them.
+
+[endings.solved]
+title = "The Posy Ring"
+text = """
+Charlotte Bellenden, who had been Cecilia Brede, was tried at the Old Bailey in July for the murder of Rosalind Carbery, and the Bath police, who had never been easy, sent up their inspector to sit behind the prosecution with a fat file on his knee. The defence made much of the flowers, and the jury, I think, understood very little about them, but they understood the slippers, and the water, and the brooch. She was found guilty, and hanged at Newgate in August, very calm, and was said to have read her Bible to the last.
+
+Laurie Thursfield gave himself up to Lestrade on the Saturday evening, having read in the late editions that the police wished to speak to him "as a witness only," which was Holmes's doing. He brought with him the drawings he had torn out of his sketchbook: Miss Brede at Bath, in her veil, with the pansy brooch at her throat, drawn with a young man's care, and in the margin, in pencil, "amethysts? pearls? hair under crystal." He sat in our sitting-room that night and cried like a boy, and then he told us how he and his sister had learned their language at Headingley, and how he had chosen every flower, week by week, out of a book bought for half a crown, and had never once thought that the woman he was warning her against could read it as well as she. He took his sister's money in the end, because Coote made him; I believe he gave most of it away. Mr Carbery and he were reconciled at the graveside at Brompton, after a fashion, and Mr Carbery sold his orchids that winter and went abroad.
+
+Jessie Gammon was married to her fitter at Whitsun, with a character from Mr Carbery that would have done for a duchess's maid. Miss Sallow had a little posy every Sunday for the rest of her life, from a florist in the High Street, with no card, the bow tied at the left.
+
+"A posy, Watson," said Holmes, the night it was all over, turning the little green book over in his long fingers, "is a sentence written in a grammar the reader must bring with her. The house read those flowers in the grammar of its drawing-room, and heard a madman threatening murder. She read them, at last, in the grammar of her schoolroom, and heard her brother telling her to beware. And one other person in that house could read both, and chose which to read aloud." He laid the book down. "Remember that, the next time someone is kind enough to tell you what a thing means."
+"""
+
+[endings.followup_wrong]
+title = "Nothing in Her Room"
+text = """
+Lestrade went himself that night, with a sergeant and a warrant, and searched Miss Bellenden's room from floor to ceiling, while she sat in the drawing-room with her hands in her lap. What I had told him he would find, he found, or near enough; and it proved, as her counsel said at the police court with a fine scorn, that a lady's companion lived in a lady's companion's room. There was nothing in it to put her in the vault at twenty past twelve, and nothing that would stand against her composure and her character and her tears. She was discharged on the Tuesday, and left London; and the Bath police wrote to Lestrade, some months later, that a lady answering her description had found a new situation, as companion to an elderly invalid at Harrogate, with excellent references.
+"""
+
+[endings.wrong_tale]
+title = "Not the Whole of It"
+text = """
+Holmes heard me out, and shook his head slowly.
+
+"Part of it, Watson," said he, "but not the whole; and a part will not stand in a court." Lestrade, who had his own story and liked it better than half of mine, would not move on a tale with a hole in the middle of it, and while we argued the inquest was adjourned, and adjourned again, and the papers grew tired of the Kensington flowers. Nobody was ever charged. Laurie Thursfield came back to Chelsea in the summer with a face ten years older, and the house in Phillimore Gardens was let, furnished, to an American.
+"""
+
+[endings.the_verdict]
+title = "Death by Misadventure"
+text = """
+The inquest was resumed a week later. Dr Galbraith spoke of her nerves, and Mr Tonks of the Company's pressure, with some heat; the jury heard of the bouquets and shook their heads; and they found that Rosalind Carbery had died of coal gas, though how it came into her room there was not sufficient evidence to show. The coroner added a few words about gas-fittings in bedrooms. Laurie Thursfield, who had come out of hiding to stand at the back of the hall, walked out before the end without his hat. Holmes, when I told him, said nothing at all; he went to the window, and stood there with his hands behind him, as he had on the Friday morning.
+"""
+
+[endings.laurie_taken]
+title = "The Brother"
+text = """
+Lestrade had Laurie Thursfield on the Saturday night, at a coffee-house in Wapping, and charged him on the Monday; and the newspapers made a great deal of the artist-brother, the forbidden house, the forty thousand pounds, and the flowers of death. But the constable who had seen him at the garden door at five past twelve had also seen him there at ten to one; the gas fitter swore that a candle had come along the basement passage, inside the house, at twelve past twelve; and the print by the meter was a soft slipper's, not a young man's boot. His counsel made the most of all three. He was discharged at the second hearing, with the newspapers' apologies in very small print. Whoever had turned that cock was never troubled at all.
+"""
+
+[endings.osbert_taken]
+title = "The Husband"
+text = """
+Lestrade was delighted to take Mr Carbery once I had shown him the stick and the candle and the lie; a jealous husband up and about at midnight with a light was very much his kind of murderer. But the constable in the mews and the coachman both swore to the light in the glass house from a quarter past twelve until one, and the garden gravel on his boots had no coal in it, and his counsel made short work of the rest. He was discharged, and the scandal followed him abroad. The cock in the vault was turned by somebody else, and that somebody slept well.
+"""
+
+[endings.jessie_taken]
+title = "The Maid and the Fitter"
+text = """
+Lestrade took Jessie Gammon and her young man both, with the key in her pocket and the meters in his trade; and for a week the papers were full of the dismissed maid and her sweetheart from the Gas Company. But they had stood together at the gate until ten past twelve, and the gas had gone out at twenty past; she had no light, and he had seen one; and the felt of a slipper is not a fitter's boot. They were let go, without a character between them, and married at Whitsun in a registry office, and I am told that Jessie has never been able to bear the smell of gas since. Nobody else was ever charged.
+"""
+
+[endings.delahaye_taken]
+title = "The Painter"
+text = """
+Mr Delahaye was very willing to be suspected; I think he found it a kind of comfort. But he had stood in the street before the house for five minutes and walked away by the High Street, under a constable's eye, before ever the gas went out, and he had no way into that house and no reason to go down an area in an opera cloak. He was not charged. He finished the study of her head that summer, and would never sell it, and the inquest found misadventure.
+"""

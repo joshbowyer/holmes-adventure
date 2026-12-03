@@ -1,0 +1,832 @@
+# ====================================================================================
+# KENSINGTON: THE HIGH STREET, THE POLICE STATION, THE DOCTOR, THE MORTUARY,
+# HOLLAND PARK ROAD, ST MARY ABBOTS TERRACE
+# ====================================================================================
+
+[rooms.high_street]
+name = "Kensington High Street"
+aliases = ["high street", "kensington high street", "street"]
+description = """
+Kensington High Street at its busiest: omnibuses, carriages, delivery vans, ladies with parcels, and the great shop windows. On the north side, a florist's with a striped awning and the name BROUARD in gilt over its window; beside it a chemist's, with the big carboys of coloured water in the window and PLUMTREE over the door; and across the way the Gas Light and Coke Company's district office, with its fitters' yard behind. Farther along stood the Vestry Hall. Phillimore Gardens ran up the hill to the north.
+"""
+[rooms.high_street.exits]
+north = { to = "pg", aliases = ["phillimore gardens", "hill", "up the hill"] }
+florist = { to = "florist", when = "eq:day:2|ge:left:241", blocked = "Brouard's had its shutters up; it closes at eight.", aliases = ["brouard's", "brouards", "florist's", "florist", "flower shop", "awning"] }
+chemist = { to = "chemist", when = "eq:day:2|ge:left:181", blocked = "Plumtree's was shut and dark; it closes at nine.", aliases = ["plumtree's", "plumtrees", "chemist's", "chemist", "carboys"] }
+gas = { to = "gas_office", when = ["ge:left:361", "eq:day:1|ge:left:661"], blocked = "The Gas Company's office was shut; it keeps office hours, till six on weekdays and one on Saturdays.", aliases = ["gas office", "gas company", "the company's office", "district office", "gas light and coke company", "across the way"] }
+hall = { blocked = "The Vestry Hall was shut but for a man setting out chairs for the inquest; there was nothing in it for me before tomorrow.", aliases = ["vestry hall", "the vestry hall"] }
+
+[rooms.florist]
+name = "Brouard's, Florist"
+aliases = ["brouard's", "florist's", "flower shop"]
+description = """
+A cool, green, wet-smelling shop, banked with flowers in buckets and pots: tulips, narcissus, lilac from France, roses from the hothouses. Behind the counter stood a plump, dark Frenchwoman in black silk; a fair girl with pink hands was making up buttonholes at the end of the counter, and a boy in an apron sat on a stool by the door with a basket. A curtain at the back led into the workroom. The street door was to the south.
+"""
+[rooms.florist.exits]
+south = { to = "high_street", aliases = ["street", "high street", "door", "out"] }
+out = { to = "high_street", aliases = ["street"] }
+in = { to = "workroom", aliases = ["workroom", "curtain", "back"] }
+north = { to = "workroom", aliases = ["workroom"] }
+
+[rooms.workroom]
+name = "Brouard's Workroom"
+aliases = ["workroom"]
+description = """
+A little back room with a zinc-topped bench strewn with wire, raffia, ribbons, and cut stems, and a high desk by the window where the business is done: on it the order book lay open, and beside it a spike of letters. The shop was through the curtain to the south.
+"""
+[rooms.workroom.exits]
+south = { to = "florist", aliases = ["shop", "curtain", "out"] }
+out = { to = "florist", aliases = ["shop"] }
+
+[rooms.chemist]
+name = "Plumtree's, Chemist"
+aliases = ["plumtree's", "chemist's"]
+description = """
+A chemist's shop of the old sort, mahogany and gilt, with rows of labelled jars, a counter with a brass scale, and a glass-fronted poisons cabinet. An elderly man in a black alpaca coat stood behind the counter. The street was to the south.
+"""
+[rooms.chemist.exits]
+south = { to = "high_street", aliases = ["street", "door", "out"] }
+out = { to = "high_street", aliases = ["street"] }
+
+[rooms.gas_office]
+name = "The Gas Company's Office"
+aliases = ["gas office", "office"]
+description = """
+A plain office with a counter, where householders pay their accounts and complain of the pressure. A stout man in a frock coat stood at a high desk with a pressure chart, a long roll of paper ruled in lines. A door at the back led to the fitters' yard. The street was to the north.
+"""
+[rooms.gas_office.exits]
+north = { to = "high_street", aliases = ["street", "door", "out"] }
+out = { to = "high_street", aliases = ["street"] }
+yard = { to = "gas_yard", aliases = ["fitters' yard", "fitters yard", "back", "door at the back", "back door"] }
+south = { to = "gas_yard", aliases = ["yard"] }
+
+[rooms.gas_yard]
+name = "The Fitters' Yard"
+aliases = ["yard", "fitters' yard"]
+description = """
+A cobbled yard behind the office, stacked with lengths of pipe, meters on trestles, and coils of lead. A young man in corduroys and a leather apron was screwing a union on a meter at a bench. The office was to the north.
+"""
+[rooms.gas_yard.exits]
+north = { to = "gas_office", aliases = ["office", "out", "back"] }
+out = { to = "gas_office", aliases = ["office"] }
+
+[rooms.earls_court]
+name = "Earl's Court Road"
+aliases = ["earl's court road", "earls court road", "street"]
+description = """
+A long road of shops and houses, and on it the police station of T Division, plain brick with a blue lamp over its door, which stood open, to the east.
+"""
+[rooms.earls_court.exits]
+east = { to = "station", aliases = ["station", "police station", "door", "in"] }
+in = { to = "station", aliases = ["station"] }
+
+[rooms.station]
+name = "The Police Station"
+aliases = ["station", "police station", "charge room"]
+description = """
+The charge room: a long counter, a bench, a clock, notices on the walls about rabies and lost property, and a smell of carbolic and wet serge. A grizzled sergeant stood behind the counter. On the bench a tired young constable sat writing laboriously in a notebook on his knee. The street was to the west.
+"""
+[rooms.station.exits]
+west = { to = "earls_court", aliases = ["street", "door", "out"] }
+out = { to = "earls_court", aliases = ["street"] }
+
+[rooms.ken_square]
+name = "Kensington Square"
+aliases = ["kensington square", "square"]
+description = """
+An old square of brick houses round a garden of plane trees, quiet as a cathedral close for all the High Street roaring a hundred yards off. A brass plate on a door on the north side read DR H. GALBRAITH.
+"""
+[rooms.ken_square.exits]
+north = { to = "surgery", aliases = ["dr galbraith's", "galbraith's", "brass plate", "door", "in", "surgery"] }
+in = { to = "surgery", aliases = ["surgery"] }
+
+[rooms.surgery]
+name = "Dr Galbraith's Consulting Room"
+aliases = ["consulting room", "surgery"]
+description = """
+A comfortable consulting room with a Turkey carpet, a big desk, and a skeleton in a glass case looking on. A lean, grey, sandy Scot sat at the desk. The square was to the south.
+"""
+[rooms.surgery.exits]
+south = { to = "ken_square", aliases = ["square", "door", "out"] }
+out = { to = "ken_square", aliases = ["square"] }
+
+[rooms.marloes]
+name = "Marloes Road"
+aliases = ["marloes road", "street", "road"]
+description = """
+A quiet road of yellow-brick villas, and among them a high yard wall with a door in it, to the west, and the word MORTUARY painted small over the door.
+"""
+[rooms.marloes.exits]
+west = { to = "mortuary", when = ["ge:left:361", "eq:day:1|ge:left:661"], blocked = "The mortuary door was locked; Dr Ferrars is there till six on weekdays, and till one on Saturdays.", aliases = ["mortuary", "door", "yard", "in"] }
+in = { to = "mortuary", when = ["ge:left:361", "eq:day:1|ge:left:661"], blocked = "The mortuary was locked.", aliases = ["mortuary"] }
+
+[rooms.mortuary]
+name = "The Mortuary"
+aliases = ["mortuary"]
+description = """
+A whitewashed room, very cold, smelling of carbolic, with a slate table under a skylight and on it a body under a sheet. A stout, bald, cheerful man in shirt-sleeves and a rubber apron was washing his hands at a sink. The yard door was to the east.
+"""
+[rooms.mortuary.exits]
+east = { to = "marloes", aliases = ["yard", "door", "out", "street"] }
+out = { to = "marloes", aliases = ["street"] }
+
+[rooms.hp_road]
+name = "Holland Park Road"
+aliases = ["holland park road", "road", "street"]
+description = """
+A road of new studio-houses in red brick, built for painters who have arrived, with great north windows and front doors like a bank's. A brass plate on the door of one, to the north, read MR AUBYN DELAHAYE.
+"""
+[rooms.hp_road.exits]
+north = { to = "studio_d", aliases = ["delahaye's", "mr delahaye's", "studio", "door", "in", "studio-house"] }
+in = { to = "studio_d", aliases = ["studio"] }
+
+[rooms.studio_d]
+name = "Mr Delahaye's Studio"
+aliases = ["studio"]
+description = """
+A great lofty studio with a north light, hung with rugs and tapestries; an easel with a canvas turned to the wall; a dais for the sitter; a table of paints and brushes; a tall vase of white lilies. A tall man in a velvet jacket sat on the dais with his head in his hands, and a manservant hovered by the door. The street was to the south.
+"""
+[rooms.studio_d.exits]
+south = { to = "hp_road", aliases = ["street", "door", "out"] }
+out = { to = "hp_road", aliases = ["street"] }
+
+[rooms.sma_terrace]
+name = "St Mary Abbots Terrace"
+aliases = ["st mary abbots terrace", "terrace", "street"]
+description = """
+A short terrace of small, neat, elderly houses, with whitened steps and geraniums in the windows. The card in the window of No. 3, to the east, read MISS SALLOW.
+"""
+[rooms.sma_terrace.exits]
+east = { to = "sallow_parlour", when = "eq:day:2|ge:left:181", blocked = "No. 3 was dark. Miss Sallow is an old lady and goes to bed early; I would not knock her up.", aliases = ["no 3", "3", "miss sallow's", "door", "in", "house"] }
+in = { to = "sallow_parlour", when = "eq:day:2|ge:left:181", blocked = "No. 3 was dark.", aliases = ["no 3", "house"] }
+
+[rooms.sallow_parlour]
+name = "Miss Sallow's Parlour"
+aliases = ["parlour", "miss sallow's parlour"]
+description = """
+A tiny front parlour, crowded and spotless: a round table with a chenille cloth, a horsehair sofa, samplers on the walls, a canary in a cage, and a little bookcase. A very old lady in a lace cap sat by the fire with a magnifying glass on a ribbon round her neck. The street was to the west.
+"""
+[rooms.sallow_parlour.exits]
+west = { to = "sma_terrace", aliases = ["street", "door", "out"] }
+out = { to = "sma_terrace", aliases = ["street"] }
+
+# ---------------------------------------------------------------- the High Street
+
+[items.shopfronts]
+name = "shop windows"
+aliases = ["windows", "shops", "omnibuses", "carriages", "vans", "striped awning"]
+location = "high_street"
+scenery = true
+description = "The great windows of the High Street: silks, gloves, china, and in Brouard's window a pyramid of lilac and white tulips."
+
+# ---- Brouard's
+
+[items.buckets]
+name = "buckets"
+aliases = ["flowers", "tulips", "narcissus", "lilac", "roses", "pots"]
+location = "florist"
+scenery = true
+description = "Buckets and pots of flowers banked to the ceiling: all the spring, and a good deal of the summer, from the hothouses and the Riviera."
+
+[items.shop_counter]
+name = "counter"
+aliases = ["shelf", "shelf behind the counter"]
+location = "florist"
+scenery = true
+container = true
+surface = true
+description = "A marble-topped counter, wet with leaves, with a shelf behind it holding string, wire, cards, and a few books."
+details = [ { when = "loc:french_book:shop_counter", text = "Among the books on the shelf was a little French one, much thumbed." } ]
+
+[items.french_book]
+name = "Le Langage des Fleurs"
+aliases = ["french book", "langage des fleurs", "book", "little french book", "madame's book"]
+location = "shop_counter"
+description = "A little thumbed French book in limp red covers: Le Langage des Fleurs, par Madame Émilie de Saint-Aure, Paris, 1870, with Madame Brouard's English pencilled over most of the meanings."
+clue = "book_french"
+take_text = "\"Take it, monsieur, take it,\" said Madame Brouard. \"I know it by heart.\" I took the book."
+
+[characters.brouard]
+name = "Madame Brouard"
+aliases = ["madame brouard", "brouard", "madame", "frenchwoman", "florist", "the florist"]
+location = "florist"
+description = "Madame Célestine Brouard: plump, dark, quick, and shrewd, in black silk with a pair of scissors at her waist on a ribbon."
+presence = "Madame Brouard stood behind her counter."
+unknown_topic = '''"Ah, that I do not know, monsieur."'''
+unknown_show = '''Madame Brouard looked at it and spread her hands. "No, monsieur."'''
+
+[[characters.brouard.greeting]]
+text = '''"Monsieur? Ah, the doctor of Monsieur Holmes; the police have been. Pauvre madame! I am Célestine Brouard. Ask me what you like: of the orders, of the bouquets, of madame. I made every one of them with these hands. And for the language, monsieur, I have my own book, from Paris."'''
+
+[[characters.brouard.topics.orders]]
+aliases = ["the orders", "orders", "who ordered them", "the order book", "order book", "the letters"]
+text = '''"They came by letter, monsieur, every week, a little before: a postal order inside for the money, and the flowers written out, so, in this order from the left, and the ribbon, and always the bow, the left or the right, souligné, most particular. Signed only: A friend of the family. Postmark of Chelsea. I keep my letters on my spike in the workroom; you may see. And the last, he brings himself, on Wednesday at six; Minnie served him; I was busy with a wreath."'''
+effects = ["clue:brouard_orders"]
+
+[[characters.brouard.topics.bouquets]]
+aliases = ["the bouquets", "bouquets", "the flowers", "flowers", "made them", "every one of them"]
+text = '''"Such flowers, monsieur! Monkshood, in March! Hemlock! Belladonna! I must send to a herb-grower at Mitcham, who forces them under glass. Moon-flowers in April: a sin. Rowan in leaf, before the season. I said to Minnie, this is a strange lover, who sends poison to his mistress. But I made them as written, exactly, every one, for he paid well. Sam took them on Thursdays at three."'''
+effects = ["clue:brouard_bouquets"]
+
+[[characters.brouard.topics.language]]
+aliases = ["the language", "language", "your book", "book", "my own book", "paris", "the language of flowers", "what they meant"]
+text = '''"In France we have our own language of flowers, monsieur, older than the English, and better. By my book, I read them: a lovers' quarrel. Rose jaune, infidélité! Aconit, vengeance! He accuses her, the poor lady, and threatens. I did not like it." She took a little red book from the shelf behind her. "Here; you may take it, if it helps you."'''
+effects = ["clue:brouard_reading"]
+
+[[characters.brouard.topics.madame]]
+aliases = ["madame", "mrs carbery", "her", "the lady", "pauvre madame"]
+text = '''"She came here once, monsieur, alone, in April, in a veil, and asked me who sent them. I could not tell her; I did not know. She looked at the letters on my spike a long time, and she bought violets, and went away. A sad lady. Very gentle."'''
+effects = ["clue:brouard_madame"]
+
+# ---- Minnie
+
+[characters.minnie]
+name = "Minnie"
+aliases = ["minnie", "minnie jolliffe", "girl", "fair girl", "shop girl", "shop-girl", "assistant"]
+location = "florist"
+description = "Minnie Jolliffe, Madame's girl: fair, pink-handed, seventeen, and enjoying herself a little in spite of everything."
+presence = "Minnie was making up buttonholes at the end of the counter."
+unknown_topic = '''"Ooh, I couldn't say, sir."'''
+unknown_show = '''Minnie looked at it. "No, sir."'''
+
+[[characters.minnie.greeting]]
+text = '''"Yes, sir? Minnie, sir. Is it about the gentleman? I served him, Wednesday. The police never asked me nothing; they asked Madame."'''
+
+[[characters.minnie.topics.gentleman]]
+aliases = ["the gentleman", "gentleman", "wednesday", "served him", "the young man", "him"]
+text = '''"Six o'clock Wednesday, sir. Young, and ever so nice-spoken, but a bit wild-looking: velvet coat, soft hat, and a smudge of paint on his cuff, blue. An artist, I said to myself. He'd wrote his order out on a bit of paper, and I copied it into the book while he waited, and then Madame called me sharp about a wreath and I jogged the ink, and it went over one word. And I made the bouquet up Thursday morning from his paper, and then, sir, I'm ashamed, the paper went in the stove with the stalks. I can't remember the last thing in it, not if you paid me: something green and leafy, a sprig, that come from the herb-grower's. He paid in silver, and he said, 'You'll be sure it's tomorrow, won't you? It must be tomorrow.'"'''
+effects = ["clue:minnie"]
+
+# ---- Sam
+
+[characters.sam]
+name = "Sam"
+aliases = ["sam", "sam crump", "boy", "delivery boy", "boy in an apron"]
+location = "florist"
+description = "Sam Crump, the delivery boy: fourteen, freckled, with a basket on his arm and a cap on the back of his head."
+presence = "Sam sat on his stool by the door with his basket."
+unknown_topic = '''"Dunno, sir."'''
+unknown_show = '''Sam shook his head. "No, sir."'''
+
+[[characters.sam.greeting]]
+text = '''"Sam, sir. I takes the deliveries. I took them flowers to Phillimore Gardens, every Thursday, three o'clock."'''
+
+[[characters.sam.topics.deliveries]]
+aliases = ["the deliveries", "deliveries", "those flowers", "them flowers", "thursday", "phillimore gardens", "three o'clock"]
+text = '''"Always the area bell, sir, and then round to the front 'cause they wanted 'em brung to the front. The tall lady in black took 'em in, mostly, the companion; once the missus herself. Yesterday's, the tall lady took it in, same as always. The house was all quiet."'''
+effects = ["clue:sam"]
+
+# ---------------------------------------------------------------- the workroom
+
+[items.order_book]
+name = "order book"
+aliases = ["book", "orders", "ledger", "desk", "high desk"]
+location = "workroom"
+scenery = true
+description = """
+Madame's order book, ruled in columns: date, customer, address, particulars, price. Six entries stood out among the wreaths and buttonholes, each "To Mrs Carbery, 7 Phillimore Gardens, Thursday, no card," and each written out as the customer wanted it, from the left, with the ribbon:
+
+19 March: forget-me-not, lad's-love, rowan. White ribbon, bow at the LEFT.
+26 March: rhododendron, monkshood. White ribbon, bow at the RIGHT.
+2 April: yellow roses, houseleek. White ribbon, bow at the RIGHT.
+9 April: eyebright, belladonna. White ribbon, bow at the RIGHT.
+16 April: hemlock, white poppies. White ribbon, bow at the RIGHT.
+23 April (ordered in person, paid in silver): moon-flower, sweet peas, wallflowers, and a fourth word under a great blot of ink. White ribbon, bow at the LEFT.
+
+Every entry had "most particular" written against the bow.
+"""
+clue = "order_book"
+
+[items.spike]
+name = "spike of letters"
+aliases = ["spike", "letters", "postal orders", "the letters", "order letters"]
+location = "workroom"
+scenery = true
+description = "Five letters on Madame's spike, one for each of the first five bouquets, all in the same hand: an educated hand, quick and slanting, with flourishes that looked as though the writer had more practice with a pencil than a pen. Each began \"Madame, please make up and deliver on Thursday to Mrs Carbery, 7 Phillimore Gardens, without a card,\" gave the flowers from the left and the ribbon, underlined the side for the bow, and was signed \"A friend of the family.\" The envelopes were postmarked Chelsea, and each had held a postal order bought at the King's Road post office."
+clue = "order_letters"
+
+[items.bench]
+name = "bench"
+aliases = ["zinc-topped bench", "wire", "raffia", "ribbons", "stems", "window"]
+location = "workroom"
+scenery = true
+container = true
+surface = true
+description = "A zinc-topped bench strewn with the makings of wreaths and posies: wire, raffia, spools of ribbon, and cut stems."
+details = [ { when = "loc:coin_florist:bench", text = "A shilling lay among the cut stems, swept up with them." } ]
+
+[items.coin_florist]
+name = "shilling"
+aliases = ["coin", "silver coin"]
+location = "bench"
+coin = true
+description = "A shilling."
+take_text = "I took the shilling, and left a penny for the boy."
+
+# ---------------------------------------------------------------- the chemist
+
+[items.poisons_cabinet]
+name = "poisons cabinet"
+aliases = ["cabinet", "jars", "scale", "brass scale", "carboys", "counter"]
+location = "chemist"
+scenery = true
+description = "Rows of jars with gilt Latin labels, a brass scale on the counter, and a glass-fronted cabinet, locked, of the poisons."
+
+[characters.plumtree]
+name = "Mr Plumtree"
+aliases = ["plumtree", "mr plumtree", "chemist", "elderly man", "man in alpaca"]
+location = "chemist"
+description = "Mr Plumtree, the chemist: elderly, precise, and grieved, in a black alpaca coat."
+presence = "Mr Plumtree stood behind his counter."
+unknown_topic = '''"I could not say, sir," said Mr Plumtree.'''
+unknown_show = '''Mr Plumtree examined it through his spectacles. "No, sir, nothing of mine."'''
+
+[[characters.plumtree.greeting]]
+text = '''"Dr Watson? Plumtree. A sad business; I have served that house twenty years. I made up Mrs Carbery's prescription, if that's what you're after, sir; Dr Galbraith's."'''
+
+[[characters.plumtree.topics.prescription]]
+aliases = ["her prescription", "prescription", "mrs carbery's prescription", "dr galbraith's", "the chloral", "chloral", "the draught", "draught"]
+text = '''He turned up his prescription book. "Syrup of chloral, sir: twenty grains to the dose, one at bedtime, Dr Galbraith's hand, the 2nd of April, to be repeated. A bottle of eight doses. Fetched by Miss Bellenden, the companion, every time: the 2nd of April, the 9th, the 16th; and again on Wednesday last, the 22nd."'''
+effects = ["clue:plumtree"]
+
+# ---------------------------------------------------------------- the gas office
+
+[items.chart]
+name = "pressure chart"
+aliases = ["chart", "roll", "roll of paper", "paper", "high desk", "governor", "register"]
+location = "gas_office"
+scenery = true
+description = "A long roll of paper, ruled in hours, on which the pen of the district governor's register draws the pressure in the mains all night. Mr Tonks unrolled Thursday night for me: a line as level as a ruler from dusk to dawn, with no dip in it anywhere."
+clue = "chart"
+
+[characters.tonks]
+name = "Mr Tonks"
+aliases = ["tonks", "mr tonks", "stout man", "inspector", "district inspector", "man in a frock coat"]
+location = "gas_office"
+description = "Mr Tonks, the Company's district inspector: stout, bald, and touchy on the subject of the pressure."
+presence = "Mr Tonks stood at his high desk."
+unknown_topic = '''"Not my department, sir," said Mr Tonks.'''
+unknown_show = '''Mr Tonks looked at it. "No, sir."'''
+
+[[characters.tonks.greeting]]
+text = '''"Tonks, district inspector. If it's about Phillimore Gardens, sir, I'll tell you what I told the Inspector: it was not the Company's pressure. Ask me about the pressure, or the meters, and welcome."'''
+
+[[characters.tonks.topics.pressure]]
+aliases = ["the pressure", "pressure", "the company's pressure", "a failure", "the mains"]
+text = '''"There was no failure, sir, in this district or any other, on Thursday night. Our governor's register shows the pressure in the mains every minute of the night, and you may see it there on my desk: level from dusk to dawn. If a jet in that house went out at twenty past twelve, somebody put it out, and the only way to put out every jet at once is the main cock on the meter."'''
+effects = ["clue:tonks"]
+
+[[characters.tonks.topics.meters]]
+aliases = ["the meters", "meters", "meter", "the main cock", "main cock", "a fitter", "fitters"]
+text = '''"Any fool can turn a main cock, sir; that's the danger of 'em. If you want to know more than that, ask one of my fitters. Harwell's in the yard, at the back; he does that district."'''
+effects = ["clue:tonks_meters"]
+
+# ---- Ted Harwell
+
+[items.meter_bench]
+name = "bench"
+aliases = ["meters", "trestles", "pipe", "lengths of pipe", "lead", "union"]
+location = "gas_yard"
+scenery = true
+description = "Meters on trestles, opened up, with their bellows showing; lengths of iron pipe; coils of lead; a vice."
+
+[characters.ted]
+name = "Ted Harwell"
+aliases = ["ted", "harwell", "ted harwell", "fitter", "young man", "man in corduroys"]
+location = "gas_yard"
+description = "Ted Harwell, fitter: a square, fair young man of five-and-twenty, with big careful hands and a worried face."
+presence = "Ted Harwell was working at his bench."
+unknown_topic = '''"I couldn't say, sir," said Harwell.'''
+unknown_show = '''Harwell looked at it and shook his head.'''
+
+[[characters.ted.greeting]]
+text = '''He straightened up and wiped his hands. "Harwell, sir. Mr Tonks says you want to know about meters. That's my trade; ask away. And if it's about last night at Phillimore Gardens, I don't know nothing."'''
+
+[[characters.ted.topics.meters]]
+aliases = ["meters", "the meters", "meter", "my trade", "main cock", "how it works", "the cock"]
+text = '''"A quarter-turn of the main cock by the meter, sir, and the gas stops all over the house, and every jet that's burning goes out, as it would if you blew on it. Turn it on again, and every tap that was open, the gas comes out of it unlit; and if it's in a bedroom with the window shut, God help whoever's in the bed. A house cock's stiff, mostly; you'd want a light to find it, and both hands."'''
+effects = ["clue:ted_meters"]
+
+[[characters.ted.topics.night]]
+aliases = ["last night", "night", "phillimore gardens", "thursday"]
+when = "!clue:jessie_truth"
+text = '''"Home in bed, sir, in Pottery Lane. I don't know nothing about it."'''
+
+[[characters.ted.topics.night]]
+aliases = ["last night", "night", "phillimore gardens", "thursday"]
+when = "clue:jessie_truth"
+text = '''He went red to the ears. "She told you, then. All right: I was there, sir, with Jess, at the area gate, from twenty to twelve to ten past, and we never went near no vault. She went in by the area door, in the dark; she'd no light, I'll swear to that, I watched her go. I went up the steps, and at the top I turned to look back, the way you do, and there was a candle coming along the passage inside, low down in the little window, from the far end. Not Jess; she'd gone the other way, up the back stair, in the dark. I thought, there's the cook after her, and I cut off quick. That was about twelve past twelve. If I'd known, sir... I didn't know."'''
+effects = ["clue:ted_night"]
+
+[[characters.ted.topics.jessie]]
+aliases = ["jessie", "jess", "jessie gammon", "your young woman", "the maid"]
+when = "clue:jessie_truth"
+text = '''"We're to be married at Whitsun, sir, character or no character. She never took that ring. She's no more a thief than you are."'''
+
+[[characters.ted.shows.gate_key]]
+text = '''He looked at the key, and then at me, and swallowed. "Jess gave you that. Then you know where I was."'''
+
+# ---------------------------------------------------------------- the police station
+
+[items.station_counter]
+name = "counter"
+aliases = ["bench", "clock", "notices", "lost property"]
+location = "station"
+scenery = true
+description = "A long counter worn smooth by elbows, a bench for the waiting, a clock, and notices about rabies, lost property, and the Contagious Diseases (Animals) Acts."
+
+[characters.sergeant]
+name = "the sergeant"
+aliases = ["sergeant", "station sergeant", "grizzled sergeant", "sergeant mapp", "mapp"]
+location = "station"
+description = "The station sergeant: grizzled, deliberate, and immovable, a man who has seen everything twice."
+presence = "The sergeant stood behind his counter."
+unknown_topic = '''"I couldn't say, sir. Inspector Lestrade's got the case."'''
+unknown_show = '''"You'd best show that to the Inspector, sir."'''
+
+[[characters.sergeant.greeting]]
+text = '''"Dr Watson, sir? Mapp, station sergeant. Lusby there's our night man on that beat; he'll give you what he saw. Anything else, sir: our wires and our books are at Mr Holmes's service, the Inspector says, within reason."'''
+
+[[characters.sergeant.topics.wires]]
+aliases = ["wires", "our wires", "a wire", "wire", "telegraph", "send a wire"]
+when = "!flag:bath_wired"
+text = '''"We can wire any police in the kingdom, sir, if you'll tell me what to ask and who of."'''
+
+[[characters.sergeant.topics.bath]]
+aliases = ["bath", "the bath police", "bath police", "a wire to bath", "wire to bath"]
+when = ["!clue:graphic_number", "!flag:bath_wired"]
+text = '''"Bath, sir? Who at Bath, and about what? I'd want a name, and a date, before I trouble the Chief Constable."'''
+
+[[characters.sergeant.topics.bath]]
+aliases = ["bath", "the bath police", "bath police", "miss brede", "brede", "cecilia brede", "the inquest", "mrs deverill", "deverill", "lansdown crescent", "a wire to bath", "wire to bath"]
+when = ["clue:graphic_number", "!flag:bath_wired"]
+text = '''I told him what I wanted. He wrote it out slowly on a form: "CHIEF CONSTABLE BATH. INFORMATION REQUESTED MISS CECILIA BREDE COMPANION TO MRS DEVERILL LANSDOWN CRESCENT DECEASED OCTOBER 1893. PRESENT WHEREABOUTS DESCRIPTION ANTECEDENTS LEGACY. REPLY KENSINGTON STATION URGENT." "It'll go in ten minutes, sir," said he. "They're quick at Bath, as a rule. I'll send the answer after you wherever you are."'''
+effects = ["set:bath_wired", "setn:bath:12", "clue:bath_wired"]
+
+[[characters.sergeant.topics.bath]]
+aliases = ["bath", "the bath police", "bath police", "miss brede", "brede", "a wire to bath", "wire to bath", "wires", "a wire", "wire"]
+when = "flag:bath_wired"
+text = '''"Gone, sir. I'll send the answer after you the minute it comes."'''
+
+[characters.lusby]
+name = "PC Lusby"
+aliases = ["lusby", "pc lusby", "constable", "young constable", "night man", "tired constable"]
+location = "station"
+description = "PC Lusby: young, raw-boned, and grey with want of sleep, his tongue between his teeth as he writes."
+presence = "PC Lusby sat writing on the bench."
+unknown_topic = '''"Didn't see that, sir," said Lusby.'''
+unknown_show = '''Lusby looked at it blearily. "No, sir."'''
+
+[[characters.lusby.greeting]]
+text = '''He stood up. "Lusby, sir. Night beat: Phillimore Gardens, the mews, and round. I'm writing up last night for the Inspector now, sir, what I saw."'''
+
+[[characters.lusby.topics.night]]
+aliases = ["last night", "night", "what i saw", "what you saw", "your report", "report", "the mews"]
+text = '''He turned back his notebook. "Eleven-forty-five, sir: a couple at No. 7's area gate, talking low, a young man and a girl in a shawl; a servant and her young man, I took it, and no business of mine; they were there still when I came by again at ten past twelve, just parting. Eleven-fifty: a tall gentleman in an opera cloak and a silk hat, in Phillimore Gardens, standing on the pavement opposite No. 7, looking up at the first-floor windows. I watched him; he walked off down toward the High Street at five to twelve, slow. Five past twelve, in the mews: a young man standing at No. 7's door in the wall, smoking, soft hat, velvet coat. I passed the time of night, and he said 'Good night, constable,' quite civil. A quarter past twelve, coming round again, I see a light come on in No. 7's glass house, down the bottom of the garden; it stayed till one, steady, low down. Ten to one, the young man still there by the door. Ten past one, gone. That's the lot, sir."'''
+effects = ["clue:lusby"]
+
+# ---------------------------------------------------------------- Kensington Square
+
+[items.ks_garden]
+name = "garden"
+aliases = ["plane trees", "houses", "brass plate", "plate"]
+location = "ken_square"
+scenery = true
+description = "An oval garden of old plane trees behind railings, and round it the old brick houses, many with doctors' plates."
+
+[items.skeleton]
+name = "skeleton"
+aliases = ["glass case", "turkey carpet", "desk", "big desk"]
+location = "surgery"
+scenery = true
+description = "A grinning articulated skeleton in a glass case, a Turkey carpet, and a big desk with a stethoscope lying on the blotter."
+
+[characters.galbraith]
+name = "Dr Galbraith"
+aliases = ["galbraith", "dr galbraith", "doctor", "scot", "the doctor"]
+location = "surgery"
+description = "Dr Hamish Galbraith: lean, grey-sandy, sixty, with a dry Edinburgh voice and very shrewd eyes."
+presence = "Dr Galbraith sat at his desk."
+unknown_topic = '''"I can't help you there, Watson," said Galbraith.'''
+unknown_show = '''Galbraith examined it. "No; nothing medical in that."'''
+
+[[characters.galbraith.greeting]]
+text = '''"Watson, is it? Galbraith. Sit down. I attended Mrs Carbery five years. You'll want to know about the chloral, I suppose, or her nerves, or this morning. Ask."'''
+
+[[characters.galbraith.topics.chloral]]
+aliases = ["the chloral", "chloral", "the draught", "draught", "her draught", "prescription"]
+text = '''"I prescribed it on the 2nd of April: twenty grains at bedtime, a fair dose, no more. Miss Bellenden came to me and said her mistress had not slept for a fortnight since the flowers began, and would I give her something; she was right to. Miss Bellenden had charge of the bottle and measured it every night; I'd not leave a nervous woman with a bottle of chloral by her bed. A dose of twenty grains, Watson, puts a woman to sleep in half an hour and keeps her there for six; forty would make her sleep like the dead, but wouldn't kill her, not a healthy woman."'''
+effects = ["clue:galbraith_chloral"]
+
+[[characters.galbraith.topics.nerves]]
+aliases = ["her nerves", "nerves", "her illness", "illness", "frightened"]
+text = '''"She lost a child in the winter of '93 and was very ill after, and never quite strong in the nerves since. These flowers frightened her half out of her wits; and I'll be honest with you, Watson: when I saw her on Thursday morning, white as paper, saying she'd found out something and must think, I wondered whether she might do herself a mischief. I said so to Lestrade this morning. I'm less sure of it now than I was."'''
+effects = ["clue:galbraith_nerves"]
+
+[[characters.galbraith.topics.morning]]
+aliases = ["this morning", "morning", "when you saw her", "her death", "the body"]
+text = '''"I was there at half past eight. She'd been dead some hours, five or six I'd say; coal gas, the colour was unmistakable, cherry-pink. Nothing else on her, not a mark. Ferrars's doing the post-mortem at Marloes Road; he'll tell you what was in her."'''
+effects = ["clue:galbraith_morning"]
+
+# ---------------------------------------------------------------- the mortuary
+
+[items.body]
+name = "body"
+aliases = ["sheet", "slate table", "mrs carbery", "dead woman", "her"]
+location = "mortuary"
+scenery = true
+description = "Rosalind Carbery: a small, fair woman, younger-looking than her thirty-one years, the face peaceful and flushed a clear cherry-pink, the colour coal gas leaves in the blood. There was not a mark on her: no bruise, no scratch, nothing under the nails. She had not struggled. She had slept."
+clue = "body"
+
+[items.sink]
+name = "sink"
+aliases = ["jars", "skylight", "apron"]
+location = "mortuary"
+scenery = true
+description = "A stone sink, a row of stoppered jars with labels, and a skylight of frosted glass."
+
+[characters.ferrars]
+name = "Dr Ferrars"
+aliases = ["ferrars", "dr ferrars", "surgeon", "police surgeon", "divisional surgeon", "bald man", "stout man"]
+location = "mortuary"
+description = "Dr Ferrars, the divisional surgeon: stout, bald, and cheerful in the way of men whose work is with the dead."
+presence = "Dr Ferrars was at the sink."
+unknown_topic = '''"Couldn't say, Doctor," said Ferrars.'''
+unknown_show = '''Ferrars looked at it. "Not in my line, I'm afraid."'''
+
+[[characters.ferrars.greeting]]
+text = '''"Watson? Ferrars. Lestrade said you'd be round. I've finished with her, poor thing. Ask me about the post-mortem, if you like."'''
+
+[[characters.ferrars.topics.postmortem]]
+aliases = ["the post-mortem", "post-mortem", "post mortem", "postmortem", "what was in her", "the cause", "cause of death"]
+text = '''"Coal gas, Watson: carbon monoxide, the blood full of it; dead by three, I'd say. But there's more. Chloral in the stomach, a good deal of it: I make it forty grains or near, by the quantity, taken two hours or so before she died, say between ten and eleven, in something sweet and sharp: lemon, I'd say, from the stomach. Enough lemon and sugar will hide the taste of chloral; nothing else will. Twice her doctor's dose. Not enough to kill her; enough that she'd have slept through the last trump. Whatever happened in that house at twenty past twelve, Watson, she never stirred from her bed to do it, nor knew it was done."'''
+effects = ["clue:ferrars"]
+
+# ---------------------------------------------------------------- Holland Park Road: Delahaye
+
+[items.easel]
+name = "easel"
+aliases = ["canvas", "turned canvas", "study"]
+location = "studio_d"
+scenery = true
+description = "An easel with a canvas turned to the wall; when I looked, by his leave, it was a study of Mrs Carbery's head for the portrait, unfinished."
+
+[items.dais]
+name = "dais"
+aliases = ["rugs", "tapestries", "north light"]
+location = "studio_d"
+scenery = true
+description = "A sitter's dais under the great north light, hung about with rugs and tapestries."
+
+[items.lilies]
+name = "lilies"
+aliases = ["vase", "white lilies", "tall vase"]
+location = "studio_d"
+scenery = true
+description = "A tall vase of white lilies, already browning at the edges."
+
+[items.paints]
+name = "paints"
+aliases = ["table of paints", "brushes", "palette"]
+location = "studio_d"
+scenery = true
+description = "A table of paints and brushes, untouched since yesterday by the look of it."
+
+[characters.delahaye]
+name = "Mr Delahaye"
+aliases = ["delahaye", "mr delahaye", "aubyn delahaye", "painter", "tall man", "man in a velvet jacket"]
+location = "studio_d"
+description = "Mr Aubyn Delahaye: tall, handsome, forty, with a fine beard and the face of a man who has not slept."
+presence = "Mr Delahaye sat on the dais with his head in his hands."
+unknown_topic = '''"I know nothing of that," said Delahaye wearily.'''
+unknown_show = '''Delahaye glanced at it and shook his head.'''
+
+[[characters.delahaye.greeting]]
+text = '''He looked up. "You're from Holmes? Carbery has sent you, I suppose, to ask whether I murdered his wife. Ask me, then: about her, or about Thursday night, or about the flowers he swears I sent her. I'll answer."'''
+
+[[characters.delahaye.topics.her]]
+aliases = ["her", "mrs carbery", "rosalind", "the portrait", "portrait"]
+text = '''"I painted her this winter, in grey, with a white rose; it hangs in their drawing-room. And I fell in love with her, which a painter shouldn't, and in March I was fool enough to tell her so. She was very kind. She said she was a wife, and not a happy one, and would never be anything else. I never saw her alone again."'''
+effects = ["clue:delahaye_her"]
+
+[[characters.delahaye.topics.night]]
+aliases = ["thursday night", "thursday", "last night", "night", "where were you"]
+text = '''"At the Lyceum, alone, till eleven; then I walked, as I've walked most nights since March, and I stood on the pavement in Phillimore Gardens, opposite her house, and looked up at her window like a calf, for five minutes or so, and there was a little light in it. Then I came home. Croft let me in at twenty past twelve. That's all. If I'd known it was the last time..."'''
+effects = ["clue:delahaye_night"]
+
+[[characters.delahaye.topics.flowers]]
+aliases = ["the flowers", "flowers", "sent her", "the bouquets", "bouquets"]
+text = '''"I never sent her a flower in my life; I hadn't the right. Carbery came here in April, very drunk, and called me a cad and a poisoner, and showed me Miss Bellenden's readings. I know a little of the language: every painter does. I told him the yellow rose means infidelity in the French books and jealousy in the English, and that it depended on the book; he threw my lilies on the floor."'''
+effects = ["clue:delahaye_flowers"]
+
+[characters.croft]
+name = "Croft"
+aliases = ["croft", "manservant", "servant", "man"]
+location = "studio_d"
+description = "Croft, Mr Delahaye's man: elderly, sad, and devoted."
+presence = "Croft hovered by the door."
+unknown_topic = '''"I couldn't say, sir," said Croft.'''
+unknown_show = '''"No, sir," said Croft.'''
+
+[[characters.croft.greeting]]
+text = '''"Croft, sir; I look after Mr Delahaye. If you want to know when he came in last night, sir, I let him in myself."'''
+
+[[characters.croft.topics.came_in]]
+aliases = ["when he came in", "came in", "last night", "night", "let him in"]
+text = '''"Twenty past twelve, sir, by the hall clock; I always sit up for him. He'd been walking; his boots were wet. He went straight up."'''
+effects = ["clue:croft"]
+
+# ---------------------------------------------------------------- St Mary Abbots Terrace: Miss Sallow
+
+[items.sallow_bookcase]
+name = "little bookcase"
+aliases = ["bookcase", "books"]
+location = "sallow_parlour"
+scenery = true
+description = "A little bookcase of an old governess's books: grammars, a Mangnall's Questions, a Use of the Globes, Little Arthur's History; no flower book among them."
+
+[items.canary]
+name = "canary"
+aliases = ["cage", "bird"]
+location = "sallow_parlour"
+scenery = true
+description = "A canary hopping in a brass cage in the window, very loud."
+
+[items.samplers]
+name = "samplers"
+aliases = ["sampler", "walls"]
+location = "sallow_parlour"
+scenery = true
+description = "Samplers of forty years ago and more, worked by little girls long since grown: alphabets, and texts, and a house with a tree."
+
+[items.sallow_table]
+name = "round table"
+aliases = ["table", "chenille cloth", "horsehair sofa", "sofa"]
+location = "sallow_parlour"
+scenery = true
+description = "A round table under a chenille cloth, and a horsehair sofa too slippery to sit on."
+
+[characters.sallow]
+name = "Miss Sallow"
+aliases = ["miss sallow", "sallow", "old lady", "philippa sallow", "governess"]
+location = "sallow_parlour"
+description = "Miss Philippa Sallow: very old, very small, very upright, almost blind, with a magnifying glass on a ribbon round her neck and the voice of a woman who has taught children all her life."
+presence = "Miss Sallow sat by the fire."
+unknown_topic = '''"I'm afraid I don't remember, my dear," said Miss Sallow.'''
+unknown_show = '''Miss Sallow held it close to her glass. "I can't make it out, I'm afraid."'''
+
+[[characters.sallow.greeting]]
+text = '''"Dr Watson. Sit down, sit down. They told me this morning. My Rosy." She was quiet a while, her glass in her lap. "I was their governess, you know, Rosy's and Laurie's, at Headingley, ten years. Ask me what you like, about the children, or Rosy, or Laurie. Or her companion; I met her at tea."'''
+
+[[characters.sallow.topics.children]]
+aliases = ["the children", "children", "headingley", "rosy and laurie", "the schoolroom", "schoolroom", "the flower game", "game", "flower book", "the flower book"]
+text = '''"Two dear naughty children. I gave them a little flower book at Christmas in '73, a little green thing with flowers in gold on the cover and a brass clasp; I had a dozen such books in my time, and I'm ashamed to say I forget which it was. And they made a secret language of it, to send messages under my nose: a posy on my desk that said 'You are cross today' or 'Let us off sums', and they had rules about how it must be tied, very strict, though I forget them now. I lost my own copy years ago; old Dolby in Charing Cross Road finds me such books when I want them, but I've no eyes now to read them."'''
+effects = ["clue:sallow_game", "set:heard_dolby"]
+
+[[characters.sallow.topics.laurie]]
+aliases = ["laurie", "laurence", "her brother", "brother", "mr thursfield"]
+text = '''"He came to see me in March, the first time in a year; a good boy, Dr Watson, whatever Mr Carbery says, only hot-headed and poor. He asked me if I still had my copy of their old flower book. I hadn't. He was troubled; he walked up and down this room and said, 'I must tell Rosy something, Miss Sallow, and they won't let me near her, and my letters come back.' He wouldn't tell me what. I sent him to Dolby."'''
+effects = ["clue:sallow_laurie"]
+
+[[characters.sallow.topics.rosy]]
+aliases = ["rosy", "rosalind", "mrs carbery", "her"]
+text = '''"She came to tea every Sunday. Last Sunday she sat where you're sitting, and turned her cup round and round, and said, 'Miss Sallow, do you remember our flower game? I've been dreaming of it.' And I said of course I did, and she laughed, and then she cried a little, and wouldn't say why."'''
+effects = ["clue:sallow_rosy"]
+
+[[characters.sallow.topics.bellenden]]
+aliases = ["her companion", "companion", "miss bellenden", "bellenden", "tea", "met her at tea"]
+text = '''"She brought Rosy on Sundays, sometimes, and sat with us. A clever woman; she had been a governess too, she said, and we talked shop, the way old governesses do: schoolroom books, and girls, and mothers. I liked her."'''
+
+[[characters.sallow.shows.posy_book]]
+text = '''She held it close to her glass, and turned it, and touched the clasp, and her face lit. "The Posy Ring! That was it, that was theirs. Oh, my dear, how it brings them back: they were so strict about the bow; at the left, it meant I, and at the right, you, as the preface says." Then she was quiet, turning it. "How odd. Miss Bellenden spoke of it, at tea, only a month ago; I'd quite forgotten. She laughed and said, 'Every schoolroom in England had the Posy Ring; my girls lived by it; and the tyranny of the bow!' Rosy was out of the room."'''
+effects = ["clue:sallow_bellenden"]
+
+[[characters.sallow.shows.garland_book]]
+text = '''She held it close to her glass, and turned it, and shook her head. "No, my dear, not that one; I had that one too, in other schoolrooms. Theirs had a posy on the cover, a little nosegay, not a wreath like this."'''
+effects = ["clue:sallow_garland"]
+
+# ---------------------------------------------------------------- clues: Kensington
+
+[clues.brouard_orders]
+part = "kensington"
+text = "Madame Brouard: the orders came by letter each week with a postal order, the flowers written out from the left, the ribbon, and the side of the bow 'most particular', signed 'A friend of the family', postmarked Chelsea; she keeps them on her spike. The last was ordered in person on Wednesday at six; Minnie served him."
+
+[clues.brouard_bouquets]
+part = "kensington"
+text = "Madame Brouard made them exactly as written: monkshood, hemlock, and belladonna forced for her by a herb-grower at Mitcham; moon-flowers and rowan out of season. 'A strange lover, who sends poison.' Sam took them on Thursdays at three."
+
+[clues.brouard_reading]
+part = "kensington"
+text = "Madame Brouard reads the bouquets by her French book, Le Langage des Fleurs, as a lovers' quarrel: yellow rose, infidelity; monkshood, vengeance."
+
+[clues.brouard_madame]
+part = "kensington"
+text = "Madame Brouard: in April Mrs Carbery came in alone, veiled, and asked who sent the flowers; she looked a long time at the letters on the spike, bought violets, and went away."
+
+[clues.minnie]
+part = "kensington"
+text = "Minnie: the last bouquet was ordered on Wednesday at six by a young man, nice-spoken but wild-looking, in a velvet coat and soft hat, with blue paint on his cuff. She jogged the ink over one word copying his paper, then burnt the paper with the stalks; she cannot remember the fourth flower: 'something green and leafy, a sprig'. He said: 'It must be tomorrow.'"
+
+[clues.sam]
+part = "kensington"
+text = "Sam, Brouard's boy: he delivered every Thursday at three; the companion took the bouquets in at the front door, mostly; once Mrs Carbery herself."
+
+[clues.order_book]
+part = "flowers"
+text = "Brouard's order book, the six bouquets to Mrs Carbery (BOUQUETS lists them): each written out from the left, white ribbon, and the side of the bow marked 'most particular' every time."
+
+[clues.order_letters]
+part = "kensington"
+text = "The five order letters on Brouard's spike: one hand, quick and slanting, an artist's rather than a clerk's; signed 'A friend of the family'; postmarked Chelsea; each held a postal order from the King's Road post office. The side of the bow is underlined in every one."
+
+[clues.plumtree]
+part = "kensington"
+text = "Mr Plumtree: Dr Galbraith's chloral (prescribed 2 April), twenty grains a dose, a bottle of eight doses, fetched by Miss Bellenden on 2, 9, and 16 April, and again on Wednesday 22nd."
+
+[clues.chart]
+part = "kensington"
+text = "The Gas Company's register: the pressure in the mains was level all Thursday night. No dip anywhere."
+
+[clues.tonks]
+part = "kensington"
+text = "Mr Tonks of the Gas Company: no failure of pressure on Thursday night. If the jets went out at 12:20, somebody turned the main cock on the meter."
+
+[clues.tonks_meters]
+part = "kensington"
+text = "Mr Tonks: any fool can turn a main cock. His fitter for that district is Harwell, in the yard behind the office."
+
+[clues.ted_meters]
+part = "kensington"
+text = "Ted Harwell, fitter: a quarter-turn of the main cock puts out every burning jet; turn it on again and every open tap pours gas unlit. A house cock is stiff: you'd want a light to find it, and both hands."
+
+[clues.ted_night]
+part = "kensington"
+text = "Ted Harwell: he and Jessie were at the area gate from 11:40 to 12:10; she went in by the area door with no light. From the top of the area steps at about 12:12 he saw a candle coming along the basement passage, low in the little window, from the far end. Not Jessie."
+
+[clues.lusby]
+part = "kensington"
+text = "PC Lusby: 11:45 to 12:10, a young man and a girl in a shawl talking low at No. 7's area gate, just parting at 12:10. 11:50, a tall gentleman in an opera cloak stood opposite No. 7 looking up at the first-floor windows, and walked off toward the High Street at 11:55. 12:05, a young man in a velvet coat and soft hat at No. 7's garden door in the mews, smoking. 12:15 to 1:00, a light in No. 7's glass house, steady and low. 12:50, the young man still there; 1:10, gone."
+
+[clues.bath_wired]
+part = "town"
+text = "At the police station in Earl's Court Road, Sergeant Mapp has wired the Bath police about Miss Cecilia Brede, companion to the late Mrs Deverill. The answer will be sent after me."
+
+[clues.bath_reply]
+part = "town"
+text = "The Bath police reply: 'CECILIA BREDE COMPANION TO MRS DEVERILL TWO YEARS FORMERLY GOVERNESS. LEGACY 1500 POUNDS AND DECEASED'S PANSY BROOCH AMETHYSTS PEARLS WITH HER LATE HUSBAND'S HAIR. LEFT BATH NOVEMBER 1893 ADDRESS UNKNOWN. TALL DARK HANDSOME ABOUT THIRTYTWO GREY EYES LOW VOICE. CORONER'S JURY MISADVENTURE OVERDOSE OF CHLORAL BUT OUR INSPECTOR NEVER EASY.'"
+
+[clues.galbraith_chloral]
+part = "kensington"
+text = "Dr Galbraith prescribed chloral on 2 April at Miss Bellenden's asking: twenty grains at bedtime. Miss Bellenden had the bottle and measured every dose. Twenty grains sleeps a woman six hours; forty would make her sleep like the dead, but would not kill her."
+
+[clues.galbraith_nerves]
+part = "kensington"
+text = "Dr Galbraith: Mrs Carbery was never strong in the nerves after an illness in 1893; the flowers terrified her. On Thursday morning she told him she had 'found out something and must think'. He told Lestrade she might have done herself a mischief; he is less sure now."
+
+[clues.galbraith_morning]
+part = "kensington"
+text = "Dr Galbraith at 8:30 this morning: dead five or six hours, of coal gas (cherry-pink), not a mark on her."
+
+[clues.body]
+part = "kensington"
+text = "Mrs Carbery's body: cherry-pink with coal gas; not a mark, no struggle. She slept."
+
+[clues.ferrars]
+part = "kensington"
+text = "Dr Ferrars's post-mortem: coal gas, dead by three. Chloral in the stomach, about forty grains (twice her dose), taken between ten and eleven in something sweet and sharp, like lemon (enough to hide the taste): she would have slept through anything, and never stirred from her bed at 12:20."
+
+[clues.delahaye_her]
+part = "kensington"
+text = "Mr Delahaye painted Mrs Carbery this winter, fell in love with her, and told her so in March; she refused him kindly: 'a wife, and not a happy one'."
+
+[clues.delahaye_night]
+part = "kensington"
+text = "Mr Delahaye: at the Lyceum till eleven, then walked, and stood opposite No. 7 looking up at her window for five minutes (there was a little light in it); home at 12:20."
+
+[clues.delahaye_flowers]
+part = "kensington"
+text = "Mr Delahaye never sent her flowers. Carbery called him a poisoner in April and showed him Miss Bellenden's readings; Delahaye told him the yellow rose means infidelity in the French books and jealousy in the English: 'it depends on the book'."
+
+[clues.croft]
+part = "kensington"
+text = "Croft, Mr Delahaye's man: let him in at 12:20 last night; his boots were wet; he went straight up."
+
+[clues.sallow_game]
+part = "kensington"
+text = "Miss Sallow gave Rosy and Laurie a little green flower book with flowers in gold on the cover and a brass clasp, at Christmas 1873; she has forgotten which of many it was. They made it a secret language for posies, with strict rules about the tying. Dolby in Charing Cross Road finds such books for her."
+
+[clues.sallow_laurie]
+part = "kensington"
+text = "Miss Sallow: Laurie came in March and asked if she still had a copy of their old flower book (she had not; she sent him to Dolby). 'I must tell Rosy something, and they won't let me near her, and my letters come back.'"
+
+[clues.sallow_rosy]
+part = "kensington"
+text = "Miss Sallow: last Sunday Rosy asked, 'Do you remember our flower game? I've been dreaming of it.'"
+
+[clues.sallow_bellenden]
+part = "kensington"
+text = "Miss Sallow, shown The Posy Ring: 'That was theirs!' They were strict about the bow (left I, right you). And Miss Bellenden, a governess once herself, spoke of it at tea a month ago: 'Every schoolroom in England had the Posy Ring; my girls lived by it; and the tyranny of the bow!'"
+
+[clues.sallow_garland]
+part = "kensington"
+text = "Miss Sallow, shown The Child's Garland: not the children's book; theirs had a posy, a little nosegay, on the cover, not a wreath."
