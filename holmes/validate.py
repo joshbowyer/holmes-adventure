@@ -213,16 +213,24 @@ def validate(data: dict) -> list[str]:
         if t:
             if t.get("counter") not in counters:
                 errs.append("case.travel.time: counter must be declared in case.counters")
-            zones = {p.get("zone") for p in tr.get("places", {}).values()}
+            stops = tr.get("places", {}).values()
+            zones = {p.get("zone") for p in stops}
+            regions = {p.get("region") for p in stops} - {None}
+            region_of = {p.get("zone"): p.get("region") for p in stops}
             if None in zones:
                 errs.append("case.travel.time: every place needs a zone")
             pairs = {tuple(k.split()) for k in t.get("between", {})}   # "a a" overrides same
             for k in t.get("between", {}):
-                if len(k.split()) != 2 or not set(k.split()) <= zones:
+                if len(k.split()) != 2 or not set(k.split()) <= zones | regions:
                     errs.append(f"case.travel.time.between: {k!r} is not two known zones")
+
+            def timed(x, y):
+                return (x, y) in pairs or (y, x) in pairs
             for a in zones - {None}:
                 for b in zones - {None, a}:
-                    if (a, b) not in pairs and (b, a) not in pairs and "default" not in t:
+                    ra, rb = region_of.get(a), region_of.get(b)
+                    if not any(x and y and timed(x, y) for x, y in ((a, b), (a, rb), (ra, b), (ra, rb))) \
+                            and "default" not in t:
                         errs.append(f"case.travel.time: no time between {a} and {b}")
 
     # a trial's sittings: their questions' conditions and effects count like any others
@@ -323,7 +331,8 @@ def validate(data: dict) -> list[str]:
     elif not final:
         errs.append("final: missing")
     elif final.get("type", "accuse") in ("accuse", "timeline", "seating", "morse", "cylinder",
-                                         "shadows", "cipher", "compartments", "switchboard"):
+                                         "shadows", "cipher", "compartments", "switchboard",
+                                         "track"):
         fu = final.get("followup")
         if fu:
             ids = [o.get("id") for o in fu.get("options", [])]
@@ -355,6 +364,38 @@ def validate(data: dict) -> list[str]:
             for key in ("wrong_ending", "incomplete_ending"):
                 if cs.get(key) not in endings:
                     errs.append(f"final compartments: {key} {cs.get(key)!r} does not exist")
+        wt = final.get("wrong_track")
+        if wt and wt.get("ending") not in endings:
+            errs.append(f"final wrong_track: ending {wt.get('ending')!r} does not exist")
+        if final.get("type") == "track":
+            tr = final.get("track", {})
+            cols, rows = tr.get("cols", ""), int(tr.get("rows", 0))
+            sqs = {f"{c}{r}" for c in cols for r in range(1, rows + 1)}
+            if not sqs or len(set(cols)) != len(cols):
+                errs.append("final track: needs cols (unique letters) and rows")
+            craft, hours = tr.get("craft", {}), [h.get("id") for h in tr.get("hours", [])]
+            if not hours or len(set(hours)) != len(hours):
+                errs.append("final track: hours need unique ids")
+            marks = [c.get("mark") for c in craft.values()]
+            if len(set(marks)) != len(marks) or any(not m or len(m) != 1 for m in marks):
+                errs.append("final track: each craft needs its own one-letter mark")
+            for k, c in craft.items():
+                if not c.get("name"):
+                    errs.append(f"final track: craft {k!r} has no name")
+                conds.append((f"final track.craft.{k}.when", c.get("when")))
+                for h in hours:
+                    if f"{k}:{h}" not in tr.get("answer", {}):
+                        errs.append(f"final track: no answer for {k}:{h}")
+            for k, v in tr.get("answer", {}).items():
+                ck, _, h = k.partition(":")
+                if ck not in craft or h not in hours or v not in sqs:
+                    errs.append(f"final track: bad answer {k!r} -> {v!r}")
+            for sq, m in tr.get("marks", {}).items():
+                if sq not in sqs or not m.get("short") or len(m["short"]) > 6 or not m.get("name"):
+                    errs.append(f"final track: bad mark {sq!r}")
+            for key in ("wrong_ending", "incomplete_ending"):
+                if tr.get(key) not in endings:
+                    errs.append(f"final track: {key} {tr.get(key)!r} does not exist")
         if final.get("type") == "switchboard":
             sb = final.get("switchboard", {})
             ids = [p.get("id") for p in sb.get("positions", [])]

@@ -1,0 +1,899 @@
+# ====================================================================================
+# LONDON: BAKER STREET, NINE ELMS, THE AERO CLUB AND PICCADILLY
+# ====================================================================================
+
+# ---------------------------------------------------------------- Baker Street
+
+[rooms.bs_room]
+name = "Our Sitting-Room, 221B Baker Street"
+aliases = ["sitting-room", "sitting room", "221b", "our rooms"]
+description = """
+Our old sitting-room in the September sun, the breakfast things still on the table and the morning papers all over the floor round Holmes's sofa, where he lay with his bound foot on a cushion. Hopkins sat in the basket-chair. On the table, among the cups, lay a map of Kent ruled in squares, and on the mantelpiece the Persian slipper held Holmes's tobacco. The stair went down to the street.
+"""
+[rooms.bs_room.exits]
+down = { to = "bs_street", aliases = ["stair", "stairs", "street", "out", "downstairs"] }
+out = { to = "bs_street", aliases = ["street"] }
+
+[rooms.bs_street]
+name = "Baker Street"
+aliases = ["baker street", "street"]
+description = """
+Baker Street on a bright Monday morning, all hansoms and delivery vans and errand boys whistling. The door of 221B was behind me; our sitting-room was up the stair.
+"""
+[rooms.bs_street.exits]
+up = { to = "bs_room", aliases = ["221b", "door", "in", "stair", "home", "sitting-room"] }
+in = { to = "bs_room", aliases = ["221b", "home"] }
+
+[items.papers]
+name = "morning papers"
+aliases = ["papers", "newspapers", "the papers", "floor"]
+location = "bs_room"
+scenery = true
+description = "The Times, the Telegraph, the Morning Post, and the Standard, all open at the balloon race."
+details = [ { when = "loc:courier:bs_room", text = "The Daily Courier lay on top, folded back at a long column and marked by Holmes in blue pencil." } ]
+
+[items.courier]
+name = "Daily Courier"
+aliases = ["courier", "the courier", "daily courier", "column", "long column", "account", "miss askew's account", "newspaper"]
+location = "bs_room"
+description = """
+The Daily Courier, Monday, folded back at a column headed A MILE ABOVE KENT: THE GAYTHORNE CUP FROM THE CAR OF THE VESPER, by our own correspondent, Miss Leonora Askew, with a note that her account was written at Tonbridge on Saturday night and telegraphed to the office.
+
+"We went up from the Nine Elms gasworks at a quarter past three," she wrote, "second of the three: the Halcyon, Mr Ravenhill's great yellow balloon, had gone at three, and Captain Rainsford's red-and-white Sirocco was to follow at half past. Mr Digby Dunkley, of Highbury, the maker of both Vesper and Halcyon, was our pilot. We rose fast. At about three thousand feet we passed up through a haze, and at once there was a new wind: below us the haze went drifting away to the east, while we were carried off to the south-east, a mile high and more, with London dwindling behind. We were over Orpington at a quarter past four, and over Sevenoaks at a quarter to five, the old town and Knole Park spread out like a map. At a quarter past five, near Hildenborough, a man in a farmyard fired a gun at us; we heard the ball go through the skirt of the balloon above our heads, and Mr Dunkley said things I shall not print. We were losing gas, and came down two miles on, near Tonbridge, at a quarter to six. Of the other two balloons we saw nothing all the afternoon. It was not until we reached Tonbridge that we heard..."
+"""
+clue = "courier_vesper"
+on_examine = [ { effects = ["clue:ascents", "set:heard_courier", "set:heard_dunkley", "set:heard_sevenoaks", "set:heard_hildenborough"] } ]
+take_text = "I took the Courier. Holmes waved a hand: he had done with it."
+
+[items.squared_map]
+name = "squared map"
+aliases = ["map", "map of kent", "sheet of paper", "paper ruled in squares", "squares", "chart", "holmes's map"]
+location = "bs_room"
+scenery = true
+description = "Holmes's own sketch-map of London and Kent, drawn in pencil (\"not to be trusted for a footpath, Watson, but near enough for a balloon\") and ruled in five-mile squares, lettered A to J from west to east and numbered 1 to 6 from north to south. Nine Elms was marked with a cross in the middle of A1. \"Yours, Watson,\" said Holmes. \"Mark it as you go.\" (CHART shows it; PLOT marks a balloon's place at an hour.)"
+clue = "chart_given"
+on_examine = [ { effects = ["set:heard_dartford"] } ]
+
+[items.slipper]
+name = "Persian slipper"
+aliases = ["slipper", "persian slipper", "tobacco", "mantelpiece", "mantel"]
+location = "bs_room"
+scenery = true
+container = true
+description = "The Persian slipper on the mantelpiece, with Holmes's tobacco in the toe."
+details = [ { when = "loc:coin_bs:slipper", text = "A sixpence lay on the shag in the toe of it." } ]
+
+[items.coin_bs]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "slipper"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence. \"Expenses,\" said Holmes, without opening his eyes."
+
+[items.card]
+name = "Hopkins's card"
+aliases = ["card", "hopkins's card", "visiting card", "inspector's card"]
+location = "player"
+description = "Inspector Stanley Hopkins's card, with a line in his hand on the back: Dr Watson acts for Mr Holmes and myself in the Ravenhill inquiry. Please give him every assistance. S.H."
+
+[characters.holmes]
+name = "Holmes"
+aliases = ["holmes", "sherlock holmes", "mr holmes", "sherlock"]
+location = "bs_room"
+confidant = true
+description = "Sherlock Holmes, flat on the sofa with his bandaged foot up, his pipe in his hand and his eyes on the ceiling, as cross as I had ever seen him."
+presence = "Holmes lay on the sofa with his foot up."
+unknown_topic = '''"I have no data, Watson," said Holmes. "Get me some. I cannot."'''
+unknown_show = '''Holmes turned it over. "Put it in your notebook, Watson, beside the rest."'''
+
+[[characters.holmes.greeting]]
+text = '''"Well, Watson? Ask me about the case, and I will tell you how I would go at it if I had two feet. Or about the balloons, if you know as little of them as I suspect."'''
+
+[[characters.holmes.topics.case]]
+aliases = ["the case", "case", "how you would go at it", "go at it", "where to begin", "the race"]
+text = '''"A man is shot in the air, Watson, and found on the ground. Between the one and the other his balloon travelled some thirty miles, and in that time a great many people saw a great many balloons. Before you decide who was near him, you must know where he was, and when. Hopkins will tell you what the police have. The other two balloons went up beside his; find out where they went. And the Club has all three barographs under seal. See them."'''
+effects = ["clue:holmes_method"]
+
+[[characters.holmes.topics.balloons]]
+aliases = ["the balloons", "balloons", "ballooning", "barographs", "barograph", "the barographs", "how a balloon goes", "the wind"]
+text = '''"A free balloon cannot be steered, Watson. It has no will of its own: it goes where the air goes, at the air's own pace. The aeronaut can only make it rise, by throwing out sand, or fall, by letting out gas from the valve; and the wind at one height is not the wind at another. Sailors know it; so do the men who fly kites. The Club seals a barograph into every car before a race: a little clockwork drum and a pen, which draws the height against the hour, so that no man can come down and go up again unseen. A barograph tells you how high and when. The wind at each height tells you which way, and how fast. Put the two together, and you have where. That is the whole of it, and I cannot walk a step to get it."'''
+effects = ["clue:holmes_method"]
+
+[characters.hopkins]
+name = "Inspector Hopkins"
+aliases = ["hopkins", "inspector hopkins", "stanley hopkins", "inspector", "the inspector"]
+location = "bs_room"
+confidant = true
+description = "Stanley Hopkins, young, eager and very correct, in a brown suit, with the air of a man who has been up since five and expects to be up till midnight."
+presence = "Hopkins sat with his notebook on his knee."
+unknown_topic = '''"I've nothing on that, Doctor," said Hopkins, turning the pages of his notebook.'''
+unknown_show = '''Hopkins looked at it carefully and made a note. "I'll bear it in mind, Doctor."'''
+
+[[characters.hopkins.greeting]]
+when = "at:bs_room"
+text = '''"Doctor." Hopkins half rose. "You'll want what the Kent police have: ask me about the case. And about the farmer, for the Kent men think they have their man, and I'm not so sure. I'll be at the Yard all day after this, till seven, if you want me."'''
+
+[[characters.hopkins.greeting]]
+text = '''"Doctor! Any luck?" Hopkins pushed a chair at me. "Ask me what you like: the case, the farmer, the motor tracks, the Kent police. I've had wires from Gravesend all the morning."'''
+
+[[characters.hopkins.topics.case]]
+aliases = ["the case", "case", "what the kent police have", "what the police have", "ravenhill", "mr ravenhill", "the body", "the dead man"]
+text = '''"Mr Aylmer Ravenhill, Doctor, forty-six, of Cumberland Terrace, Regent's Park: shipping money, and balloons for a hobby; one of the founders of the Aero Club. He went up alone in the Halcyon at three o'clock on Saturday from the Nine Elms gasworks. She was seen coming down at dusk on the marshes beyond Higham, in Kent, and a farmer called Pett found her at first light on Sunday in a dyke, with Mr Ravenhill dead in the car: shot in the head. He's at Gravesend now, and their police surgeon, Dr Ogilvie, has had the ball out of him. Superintendent Mabb of Gravesend has the case and the dead man's things. The barograph out of the car was sent up to the Club last night, sealed, as their rules require; the committee will open all three tonight."'''
+effects = ["clue:hopkins_case", "set:heard_ct"]
+
+[[characters.hopkins.topics.farmer]]
+aliases = ["the farmer", "farmer", "fagg", "jesse fagg", "the kent men", "their man", "the man in the cells"]
+text = '''"Jesse Fagg, Doctor, of Hildenborough, near Tonbridge: a farmer who hates balloons. They frighten his pheasants and his cows, and one came down in his hops last year. On Saturday evening, about a quarter past five, he fired his rook rifle at one going over his farm, and boasted of it that night at the Chequers. Mabb had him in the cells at Gravesend by Sunday dinner-time. A rook rifle, a balloon, a dead man in a balloon: Mabb thinks it's done. But Hildenborough's a long way from Higham, Doctor, and Fagg himself says the one he fired at was 'a dark one'."'''
+effects = ["clue:fagg_custody", "set:heard_hildenborough"]
+
+[[characters.hopkins.topics.tracks]]
+aliases = ["the motor tracks", "motor tracks", "tracks", "the motor car", "motor car", "a motor"]
+when = "!at:bs_room"
+text = '''"Mabb found the tracks of a motor car on the sea-wall road by the place where she came down, Doctor, fresh since Friday's dust: a car with broad ribbed covers, he says. There aren't so many motor cars in Kent that a man can't ask after them. He's asking."'''
+effects = ["clue:motor_tracks"]
+
+[[characters.hopkins.topics.kent]]
+aliases = ["the kent police", "kent police", "kent", "mabb", "superintendent mabb", "gravesend", "wires from gravesend", "wires"]
+when = "!at:bs_room"
+text = '''"Superintendent Mabb is a good officer, Doctor, but he likes a thing simple. He'll show you anything you like at Gravesend if you show him my card: the dead man's things, the farmer, the rifle. Dr Ogilvie's surgery is in the same street."'''
+
+[items.coin_yard]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "yard_desk"
+coin = true
+description = "A sixpence."
+take_text = "I took the sixpence. \"Found money, Doctor,\" said Hopkins. \"It's always been on that desk; nobody's ever claimed it.\""
+
+# ---------------------------------------------------------------- Scotland Yard
+
+[rooms.whitehall]
+name = "Whitehall Place"
+aliases = ["whitehall", "whitehall place", "street", "scotland yard", "the yard"]
+description = """
+The Embankment end of Whitehall Place, with the red-and-white towers of New Scotland Yard over the gateway to the south, and the river beyond. Cabs set down and took up at the gate.
+"""
+[rooms.whitehall.exits]
+south = { to = "yard_room", aliases = ["gateway", "gate", "yard", "scotland yard", "in"] }
+in = { to = "yard_room", aliases = ["yard"] }
+
+[rooms.yard_room]
+name = "Inspector Hopkins's Room"
+aliases = ["hopkins's room", "room", "office"]
+description = """
+A small bare room high up in the Yard, looking over the river: a deal desk heaped with papers, two chairs, a map of the Metropolitan Police districts on the wall, and a window open on the noise of the Embankment. The stair went down to the gate.
+"""
+[rooms.yard_room.exits]
+down = { to = "whitehall", aliases = ["stair", "gate", "out", "street"] }
+out = { to = "whitehall", aliases = ["street"] }
+
+[items.yard_desk]
+name = "deal desk"
+aliases = ["desk", "papers", "heap of papers"]
+location = "yard_room"
+scenery = true
+container = true
+surface = true
+description = "Hopkins's desk, heaped with telegrams from Gravesend, reports, and a railway time-table of the South Eastern and Chatham."
+details = [ { when = "loc:coin_yard:yard_desk", text = "A sixpence lay among the papers, under the inkstand." } ]
+
+[items.police_map]
+name = "map of the police districts"
+aliases = ["map on the wall", "police map", "districts", "wall"]
+location = "yard_room"
+scenery = true
+description = "The Metropolitan Police districts, coloured in patches like a quilt. Kent begins where the colours stop."
+
+# ---------------------------------------------------------------- Nine Elms
+
+[rooms.ne_lane]
+name = "Nine Elms Lane"
+aliases = ["nine elms lane", "nine elms", "lane", "street"]
+description = """
+A grimy lane between the river wharves and the railway arches, with the huge iron gasholders of the Nine Elms works standing up behind a high wall to the south, and a gate in the wall. Across the lane, to the east, a public-house on the corner: the Cricketers, with a chalked board by the door.
+"""
+[rooms.ne_lane.exits]
+south = { to = "ne_gate", aliases = ["gate", "works", "gasworks", "the works", "wall", "in"] }
+east = { to = "cricketers", aliases = ["cricketers", "the cricketers", "public-house", "public house", "pub", "corner"] }
+
+[items.chalk_board]
+name = "chalked board"
+aliases = ["board", "chalk board", "chalked board by the door"]
+location = "ne_lane"
+scenery = true
+description = "BEER 2D. FOUR ALE 4D. SPORTING PAPERS TAKEN IN. Somebody has chalked under it, in another hand, HALCYON 7 TO 4 BAR ONE, and somebody else has rubbed it half out."
+
+[rooms.ne_gate]
+name = "The Gate Lodge, Nine Elms Works"
+aliases = ["gate lodge", "lodge", "gate"]
+description = """
+The gate of the Gas Light and Coke Company's Nine Elms works, with a little brick lodge and a gatekeeper's window beside it. Through the gate to the south lay the open ground by the gasholders where the balloons were filled; the office was a brick building to the west, and the fitters' mess-room to the east. The lane was to the north.
+"""
+[rooms.ne_gate.exits]
+north = { to = "ne_lane", aliases = ["lane", "nine elms lane", "out", "street"] }
+out = { to = "ne_lane", aliases = ["lane"] }
+south = { to = "ne_ground", aliases = ["ground", "open ground", "gasholders", "ascent ground", "where the balloons were filled"] }
+west = { to = "ne_office", when = "ge:left:211", blocked = "The office was shut for the night.", aliases = ["office", "brick building", "engineer's office"] }
+east = { to = "ne_mess", when = "ge:left:211", blocked = "The fitters had gone home, and the mess-room was locked.", aliases = ["mess-room", "mess room", "mess", "fitters' mess-room", "fitters"] }
+
+[items.gate_window]
+name = "gatekeeper's window"
+aliases = ["window", "lodge window", "brick lodge"]
+location = "ne_gate"
+scenery = true
+description = "A sliding window with a ledge, a book for visitors' names, and a sleeping cat."
+
+[characters.elphick]
+name = "Elphick"
+aliases = ["elphick", "gatekeeper", "the gatekeeper", "old man"]
+location = "ne_gate"
+description = "Elphick, the gatekeeper: an old soldier with a white moustache and a row of medal ribbons on his waistcoat."
+presence = "Elphick, the gatekeeper, sat at his window."
+unknown_topic = '''"Couldn't say, sir," said Elphick.'''
+unknown_show = '''Elphick looked at it and shook his head. "No, sir."'''
+
+[[characters.elphick.greeting]]
+text = '''"Sir." Elphick looked at Hopkins's card and saluted it. "I was on the gate all Saturday, sir, with the whole race through it, and half Battersea trying to get in after. Ask me about Saturday, if you like."'''
+
+[[characters.elphick.topics.saturday]]
+aliases = ["saturday", "who came and went", "came and went", "the race", "the gate", "visitors", "the morning"]
+text = '''"First in Saturday was Joe Catchpole, Mr Ravenhill's man, at six in the morning, to bag up his master's ballast from our sand heap; he was in and out of the sand store with his buckets an hour before the others come. Then the gas-fitters, the Club gentlemen, the three balloons in their carts, and the crowd. The Captain come at one, alone, in a cab. Mr Ravenhill at half past one, with his lady. After the balloons were away, a motor car that had been standing all the afternoon in the lane went off after them, very fast, with a lady in a veil and a gentleman driving and a man in livery beside him. I know the gentleman: Mr Lanyon, a friend of Mr Ravenhill's, who's been at ascents here before. Keeps his car at the motor depot in Long Acre; he told me so once, to make conversation."'''
+effects = ["clue:elphick_gate", "set:heard_lanyon"]
+
+[rooms.ne_ground]
+name = "The Ascent Ground"
+aliases = ["ascent ground", "ground", "open ground"]
+description = """
+An acre of trampled grass and cinders under the black flanks of the gasholders, where the three balloons were filled on Saturday. Three stand-pipes with their hose-connections stuck up out of the turf at intervals, each with a stake and a painted board. A long heap of yellow sand lay by the wall, with empty sacks folded beside it; and at the far end, a low shed with an open door, the sand store. The gate was to the north.
+"""
+[rooms.ne_ground.exits]
+north = { to = "ne_gate", aliases = ["gate", "lodge", "out"] }
+east = { to = "ne_sand", aliases = ["sand store", "shed", "low shed", "store"] }
+
+[items.gasholders]
+name = "gasholders"
+aliases = ["gasholder", "black flanks", "holders", "iron drums"]
+location = "ne_ground"
+scenery = true
+description = "Three great telescoped iron drums in their frames of girders, the tallest higher than a church. The gas for all three balloons came from No. 4, the nearest."
+
+[items.standpipes]
+name = "stand-pipes"
+aliases = ["stand-pipe", "standpipes", "hose-connections", "stakes", "painted boards", "boards", "pipes"]
+location = "ne_ground"
+scenery = true
+description = "Three gas stand-pipes for filling, a hundred feet apart, each with a stake and a board painted with the balloon's name for Saturday: HALCYON, VESPER, SIROCCO, in the order they went up. The turf about each was trampled flat and scattered with sand where the ballast had been weighed out."
+
+[items.sand_heap]
+name = "heap of sand"
+aliases = ["sand heap", "sand", "yellow sand", "long heap", "ballast", "empty sacks", "sacks"]
+location = "ne_ground"
+scenery = true
+description = "The Company's heap of fine yellow pit sand, from which the aeronauts bag their ballast. I put my hand in it: dry as dust, a foot down, as it had been all week; there had been no rain since Tuesday."
+clue = "sand_dry"
+details = [ { when = "loc:coin_ne:ne_ground", text = "Something glinted in the trampled cinders by the HALCYON board: a sixpence." } ]
+
+[items.coin_ne]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "ne_ground"
+coin = true
+description = "A sixpence, trodden into the cinders."
+
+[rooms.ne_sand]
+name = "The Sand Store"
+aliases = ["sand store", "store", "shed"]
+description = """
+A low, dark shed of tarred boards, smelling of wet sand and gas. A water stand-pipe with a brass tap stood in one corner over a drain. Bundles of new ballast bags hung from nails along the wall. The ground was to the west.
+"""
+[[rooms.ne_sand.details]]
+when = "loc:bucket:ne_sand"
+text = "A galvanised bucket lay on its side under the tap."
+[rooms.ne_sand.exits]
+west = { to = "ne_ground", aliases = ["ground", "out", "door"] }
+out = { to = "ne_ground", aliases = ["ground"] }
+
+[items.water_tap]
+name = "water stand-pipe"
+aliases = ["tap", "brass tap", "water tap", "drain", "corner"]
+location = "ne_sand"
+scenery = true
+description = "A water stand-pipe with a brass tap over a grated drain. The drain was choked with yellow sand, and the floor about it was still dark and caked, two days after: a great deal of sand had been wetted here, and lately."
+clue = "standpipe"
+
+[items.bucket]
+name = "galvanised bucket"
+aliases = ["bucket", "galvanized bucket", "pail"]
+location = "ne_sand"
+description = "A galvanised bucket with a crust of wet sand dried hard in the bottom, and J.C. scratched on the handle with a nail."
+clue = "bucket"
+
+[items.bag_bundles]
+name = "ballast bags"
+aliases = ["bags", "bundles", "new ballast bags", "nails", "wall"]
+location = "ne_sand"
+scenery = true
+description = "Bundles of new canvas ballast bags, each to hold thirty pounds of dry sand, with a brass eye to tie it to the car."
+
+[rooms.ne_office]
+name = "The Engineer's Office"
+aliases = ["engineer's office", "office"]
+description = """
+A plain brick office with tall windows on the gasholders, full of pressure charts and drawings. On a tripod by the window stood a brass theodolite under a cloth, and on the desk lay a fat notebook bound in oilcloth. The gate was to the east.
+"""
+[rooms.ne_office.exits]
+east = { to = "ne_gate", aliases = ["gate", "lodge", "out"] }
+out = { to = "ne_gate", aliases = ["gate"] }
+
+[items.theodolite]
+name = "theodolite"
+aliases = ["brass theodolite", "tripod", "cloth"]
+location = "ne_office"
+scenery = true
+description = "A brass theodolite on a tripod, for following a pilot balloon up into the sky by its bearing and its angle above the horizon."
+
+[items.pilot_book]
+name = "pilot-balloon book"
+aliases = ["notebook", "fat notebook", "oilcloth notebook", "book", "pilot balloon book", "pilot book"]
+location = "ne_office"
+scenery = true
+description = """
+Mr Burgoyne's book of pilot balloons, sent up before every ascent from the works, with the theodolite readings worked out in a neat engineer's hand. Saturday's page:
+
+"13 Sept. 2:30 p.m. Pilot balloon, 30 in. Rose steadily. To 1,000 ft: bearing due E., drift about 5 m.p.h. 1,000 ft to 3,000 ft (about): bearing due E., drift about 10 m.p.h. Lost in haze at about 3,000 ft at 2:41. Wind at the ground steady all afternoon (smoke of the works chimneys). Fine, dry."
+"""
+clue = "pilot_low_mid"
+
+[items.pressure_charts]
+name = "pressure charts"
+aliases = ["charts", "drawings", "tall windows"]
+location = "ne_office"
+scenery = true
+description = "The gas pressure in the mains, hour by hour, and plans of the works. Nothing to do with the air above."
+
+[characters.burgoyne]
+name = "Mr Burgoyne"
+aliases = ["burgoyne", "mr burgoyne", "engineer", "the engineer", "amyas burgoyne"]
+location = "ne_office"
+description = "Mr Amyas Burgoyne, the works engineer: a lean, sandy, exact man in shirt-sleeves, with a slide rule in his waistcoat pocket."
+presence = "Mr Burgoyne sat at his desk."
+unknown_topic = '''"I can't help you there, Doctor," said Burgoyne.'''
+unknown_show = '''Burgoyne looked at it. "Not my department, Doctor."'''
+
+[[characters.burgoyne.greeting]]
+text = '''"Burgoyne, works engineer. Saturday? A bad business. I filled all three balloons, Doctor, and I sent up a pilot balloon before them to see what the air was doing; it's in my book, there, if you can read figures. Ask me about the filling, or the wind, or the ascents."'''
+
+[[characters.burgoyne.topics.filling]]
+aliases = ["the filling", "filling", "gas", "the gas", "the balloons", "the ascents", "ascents", "the start"]
+text = '''"All three filled from No. 4 holder, coal gas, from eleven o'clock. They went up in the order they were drawn: Halcyon at three, Vesper at a quarter past, Sirocco at half past, and the Club's starter wrote down the times. Mr Ravenhill's balloon was heavy, Doctor; he had to throw out two bags at the start before she'd lift, and swore at his man about it. Damp ballast, he said. I didn't see why; my heap's as dry as Egypt."'''
+effects = ["clue:ascents", "clue:heavy_start"]
+
+[[characters.burgoyne.topics.wind]]
+aliases = ["the wind", "wind", "the air", "what the air was doing", "pilot balloon", "the pilot balloon", "your book", "figures", "weather", "the weather"]
+text = '''"I can tell you what my pilot balloon did, Doctor, and that's in the book: east below a thousand feet, slowly; east from there to about three thousand, faster; and then I lost it in the haze. What it did above that, I can't tell you. The Meteorological Office in Victoria Street would have the high cloud, if anybody has; they keep a record every day."'''
+effects = ["clue:pilot_low_mid", "set:heard_met"]
+
+[rooms.ne_mess]
+name = "The Fitters' Mess-Room"
+aliases = ["mess-room", "mess room", "mess"]
+description = """
+A whitewashed room with a long table, benches, a stove with a kettle on it, and a row of coats on pegs. A clock ticked on the wall over a calendar from a coal merchant. The gate was to the west.
+"""
+[rooms.ne_mess.exits]
+west = { to = "ne_gate", aliases = ["gate", "lodge", "out"] }
+out = { to = "ne_gate", aliases = ["gate"] }
+
+[items.mess_table]
+name = "long table"
+aliases = ["table", "benches", "stove", "kettle", "coats", "pegs", "clock", "calendar"]
+location = "ne_mess"
+scenery = true
+description = "Tin mugs, a loaf, the remains of somebody's dinner in a red handkerchief. The clock was right by Mr Burgoyne's."
+
+[characters.gurr]
+name = "Gurr"
+aliases = ["gurr", "fitter", "the fitter", "gas-fitter", "big fitter"]
+location = "ne_mess"
+description = "Gurr, a big slow gas-fitter in moleskin, eating his dinner out of a basin with great deliberation."
+presence = "Gurr, a fitter, was eating his dinner at the table."
+unknown_topic = '''Gurr chewed. "Dunno, sir."'''
+unknown_show = '''Gurr looked at it and went on chewing. "No, sir."'''
+
+[[characters.gurr.greeting]]
+text = '''"Sir." Gurr put down his spoon. "Saturday, is it? I had the Halcyon's hose, and the Sirocco's after. I heard the two gentlemen having words, if that's what you're after. I said so to the police, but they never come."'''
+
+[[characters.gurr.topics.words]]
+aliases = ["the two gentlemen", "two gentlemen", "having words", "words", "the words", "the quarrel", "quarrel", "the captain", "mr ravenhill", "saturday"]
+text = '''"Half past two, sir, when the Halcyon was full and they were weighing off. The Captain come over to Mr Ravenhill, friendly, and said something about the race. Mr Ravenhill didn't answer friendly. He said, quiet, but I was at the valve and I heard: 'I've had the vicar's letter, Rainsford, and the other one. Monday night, before the committee. You'll answer for that certificate.' The Captain went white as paper, sir, and then he laughed and said, 'You always were a fool about evidence, Ravenhill,' and walked off to his own balloon. That's all."'''
+effects = ["clue:quarrel"]
+
+# ---------------------------------------------------------------- the Cricketers
+
+[rooms.cricketers]
+name = "The Cricketers"
+aliases = ["cricketers", "the cricketers", "public-house", "pub", "bar"]
+description = """
+A low, brown, sawdusted bar smelling of beer and shag, with a print of W. G. Grace over the bar and the sporting papers on a rack. In a corner by the window a stout man in a check suit sat with a little book and a glass of port, receiving callers; at the bar, a young fellow in a cap was drinking steadily and alone. The lane was to the west.
+"""
+[rooms.cricketers.exits]
+west = { to = "ne_lane", aliases = ["lane", "nine elms lane", "out", "street"] }
+out = { to = "ne_lane", aliases = ["lane"] }
+
+[items.grace_print]
+name = "print of W. G. Grace"
+aliases = ["print", "w g grace", "grace", "sporting papers", "rack", "bar"]
+location = "cricketers"
+scenery = true
+container = true
+description = "The Doctor, bearded and enormous, at the wicket. Under it the rack of sporting papers, the Sportsman and the Sporting Life."
+details = [ { when = "loc:coin_pub:grace_print", text = "Somebody's change, a sixpence, had rolled under the rack and been forgotten." } ]
+
+[items.coin_pub]
+name = "sixpence"
+aliases = ["coin", "silver coin", "change"]
+location = "grace_print"
+coin = true
+description = "A sixpence."
+
+[characters.catchpole]
+name = "Joe Catchpole"
+aliases = ["catchpole", "joe catchpole", "joe", "young fellow", "young fellow in a cap", "balloon hand", "ravenhill's man"]
+location = "cricketers"
+description = "Joe Catchpole, Mr Ravenhill's balloon hand: a lanky young man with a cap on the back of his head, red-eyed, with a good deal of loose silver in front of him on the bar."
+presence = "Joe Catchpole was drinking at the bar."
+unknown_topic = '''Catchpole stared into his glass. "Dunno nothing about it."'''
+unknown_show = '''Catchpole glanced at it and away. "Never seen it."'''
+
+[[characters.catchpole.greeting]]
+text = '''"Who's asking?" He looked at the card and went pale. "I'm Catchpole. Mr Ravenhill's man, I was. I done his ballast and his ropes Saturday, same as always, and I never went up; ask anybody. Ask me about the master, if you want. He was a hard man but he was fair."'''
+
+[[characters.catchpole.topics.master]]
+aliases = ["the master", "master", "mr ravenhill", "ravenhill", "his ballast", "ballast", "ropes", "saturday", "the sand"]
+text = '''"Five years I worked for him, sir, every ascent. Saturday I bagged his sand, twenty bags, and tied 'em on, and done the ropes, and he went up at three, and he said, 'She's heavy, Joe, what've you done to her?' and I said nothing, sir, the sand's the sand. And that's the last he ever said to me." He drank. "I never done nothing to him."'''
+
+[[characters.catchpole.topics.doggett]]
+aliases = ["doggett", "mr doggett", "the bookmaker", "bookmaker", "the betting", "betting", "his book", "the money", "your money", "loose silver", "silver"]
+when = "clue:doggett_book|clue:standpipe|clue:wet_bags"
+text = '''Catchpole looked at the silver on the bar, and at the corner where Doggett sat, and his face crumpled. "All right. All right. He give me five pound, Doggett did, Friday night, to put a bucket of water to every bag. He said it'd only make her slow; she'd come down at Croydon and the knowing ones'd lose and he'd win, and nobody hurt. I done it at six Saturday, under the tap in the sand store, before anybody come. Twenty bags, sir; it'd be a hundredweight of water and more. And then the master said 'She's heavy, Joe,' and I couldn't look at him." He put his head down on the bar. "I never thought he'd come to harm. I never thought nothing."'''
+effects = ["clue:catchpole_owns"]
+
+[[characters.catchpole.shows.bucket]]
+text = '''Catchpole looked at the bucket, at J.C. on the handle, at the crust of sand in the bottom; and then at the silver on the bar, and at the corner where Doggett sat, and his face crumpled. "All right. He give me five pound, Doggett did, Friday night, to put a bucket of water to every bag. He said it'd only make her slow, and the knowing ones'd lose and he'd win, and nobody hurt. I done it at six Saturday, under the tap in the sand store. Twenty bags, sir. And the master said 'She's heavy, Joe,' and I couldn't look at him. I never thought he'd come to harm."'''
+effects = ["clue:catchpole_owns"]
+
+[characters.doggett]
+name = "Mr Doggett"
+aliases = ["doggett", "mr doggett", "stout man", "bookmaker", "the bookmaker", "man in a check suit", "check suit"]
+location = "cricketers"
+description = "Mr Doggett, a commission agent, as his card says, and a bookmaker, as everyone else says: stout, rosy, gold-ringed, with a little red book under his hand and a glass of port at his elbow."
+presence = "Mr Doggett sat in his corner with his little book."
+unknown_topic = '''"Couldn't tell you, sir," said Doggett comfortably.'''
+unknown_show = '''Doggett glanced at it. "Means nothing to me, sir."'''
+
+[[characters.doggett.greeting]]
+text = '''"Doggett, sir, commission agent. A gentleman from the police, is it? I do a little business on the sporting events, all very respectable. Ask me about the race, if you like; I made a book on it. Not that it'll pay now, with the cup in the air and a gentleman dead."'''
+
+[[characters.doggett.topics.race]]
+aliases = ["the race", "race", "a book", "your book", "the book", "little book", "business", "the betting", "betting", "the cup"]
+text = '''He opened the little red book on the table, quite openly. "There's no law against a book on a balloon race, sir. The Halcyon was favourite: Mr Ravenhill's the best amateur in England, and the knowing ones were all on him at seven to four. I laid against him, and laid heavy; I don't mind telling you, if he'd won I'd have been a poor man this morning. As it is, the Club may give the cup to the Captain, and I'll pay out on the Sirocco, and come out about square." He shut the book. "Bad luck for the gentleman, of course."'''
+effects = ["clue:doggett_book"]
+
+# ---------------------------------------------------------------- Piccadilly and the Club
+
+[rooms.piccadilly]
+name = "Piccadilly"
+aliases = ["piccadilly", "street"]
+description = """
+Piccadilly in the sun, with the Green Park across the road and the traffic going by in a long glittering stream. To the north, a narrow house with a stone front and a brass plate: THE AERO CLUB OF THE UNITED KINGDOM. Half Moon Street ran off to the west, and Vigo Street, with its gunmakers and tailors, to the east.
+"""
+[rooms.piccadilly.exits]
+north = { to = "club_hall", aliases = ["aero club", "the aero club", "club", "the club", "brass plate", "narrow house", "in"] }
+in = { to = "club_hall", aliases = ["club"] }
+west = { to = "hm_street", aliases = ["half moon street", "half moon"] }
+east = { to = "vigo_street", aliases = ["vigo street", "vigo"] }
+
+[rooms.club_hall]
+name = "The Hall of the Aero Club"
+aliases = ["hall", "club hall"]
+description = """
+A narrow hall with a black-and-white floor, a porter's box, and a green baize notice board. On the walls hung photographs of balloons going up from the Crystal Palace and the Hurlingham Club. A stair went up to the secretary's office, and a door to the west led to the smoking-room. The street was to the south.
+"""
+[rooms.club_hall.exits]
+south = { to = "piccadilly", aliases = ["street", "piccadilly", "out", "door"] }
+out = { to = "piccadilly", aliases = ["street"] }
+up = { to = "club_office", aliases = ["stair", "secretary's office", "office", "upstairs"] }
+west = { to = "club_smoking", aliases = ["smoking-room", "smoking room", "door"] }
+
+[items.notice_board]
+name = "notice board"
+aliases = ["board", "green baize board", "notices", "notice"]
+location = "club_hall"
+scenery = true
+description = """
+Among the notices of dinners and ascents, two in the secretary's hand:
+
+| THE GAYTHORNE CHALLENGE CUP. Saturday 13 September, from the Nine Elms works.
+| Order of ascent, as drawn: 1. Halcyon (Mr A. Ravenhill), 3:00. 2. Vesper (Mr D.
+| Dunkley, with Miss L. Askew), 3:15. 3. Sirocco (Capt. M. Rainsford, R.E., retd.),
+| 3:30. Barographs to be sealed by the starter and opened by the Committee.
+
+| COMMITTEE: MONDAY 15 SEPTEMBER, 9 P.M. Business: the Gaythorne Cup; claims
+| and barographs. A matter raised by Mr A. Ravenhill touching a record certificate.
+"""
+clue = "agenda"
+
+[items.photographs]
+name = "photographs"
+aliases = ["photographs of balloons", "pictures", "walls"]
+location = "club_hall"
+scenery = true
+description = "Balloons going up from the Crystal Palace, from Hurlingham, from Nine Elms; and in the place of honour, a balloon striped red and white coming down in a stubble field at dusk, with a gentleman in the car waving his cap: SIROCCO AT UPWELL, 21 JUNE 1902. THE RECORD FOR A FLIGHT WITHIN THE KINGDOM, 88 MILES."
+clue = "record_photo"
+
+[characters.twyman]
+name = "Twyman"
+aliases = ["twyman", "porter", "the porter", "hall porter"]
+location = "club_hall"
+description = "Twyman, the hall porter, magnificent in a gold-banded hat and a manner to match."
+presence = "Twyman, the porter, stood in his box."
+unknown_topic = '''"I could not say, sir," said Twyman.'''
+unknown_show = '''Twyman regarded it without interest. "Indeed, sir."'''
+
+[[characters.twyman.greeting]]
+when = "ge:left:661"
+text = '''"Mr Lumsden, the secretary, comes in at ten, sir. You may wait, or go up and wait in his office. The members are in the smoking-room."'''
+
+[[characters.twyman.greeting]]
+text = '''"Mr Lumsden is in his office, sir, up the stair. The members are in the smoking-room."'''
+
+[rooms.club_office]
+name = "The Secretary's Office"
+aliases = ["secretary's office", "office"]
+description = """
+A neat room over the street, with a roll-top desk, a cabinet of files, and a heavy door to the north with a brass lock, marked INSTRUMENTS. On the desk lay the starter's book from Saturday; a sheaf of papers in a clip, with the Captain's claim on top; and a note from Mr Ravenhill. The stair went down to the hall.
+"""
+[rooms.club_office.exits]
+down = { to = "club_hall", aliases = ["stair", "hall", "out"] }
+out = { to = "club_hall", aliases = ["hall"] }
+north = { to = "club_instruments", when = "flag:instr_open", blocked = "The door marked INSTRUMENTS was locked, and the key was on Mr Lumsden's chain.", aliases = ["instruments", "instrument room", "heavy door", "door", "door marked instruments"] }
+[[rooms.club_office.details]]
+when = "flag:instr_open"
+text = "The door marked INSTRUMENTS stood unlocked."
+
+[items.starter_book]
+name = "starter's book"
+aliases = ["starter's book", "book", "starters book"]
+location = "club_office"
+scenery = true
+description = """
+The starter's book for Saturday, in pencil:
+
+| Halcyon. Mr A. Ravenhill, alone. 20 bags. Barograph No. 3 sealed 2:40. Up 3:00.
+| Vesper. Mr D. Dunkley; Miss L. Askew. 22 bags. Barograph No. 7 sealed 2:52. Up 3:15.
+| Sirocco. Capt. M. Rainsford, alone. 24 bags. Barograph No. 5 sealed 3:05. Up 3:30.
+| Wind at ground W., light. Fine.
+"""
+clue = "ascents"
+
+[items.claims]
+name = "sheaf of papers"
+aliases = ["papers", "sheaf", "clip", "claims", "the claims", "claim"]
+location = "club_office"
+scenery = true
+description = "The claims for the cup, pinned together: Vesper's, written by Mr Dunkley at Tonbridge; and Captain Rainsford's, with a fair copy of his log. (Mr Lumsden keeps them for the committee.)"
+
+[items.rainsford_claim_paper]
+name = "Captain Rainsford's claim"
+aliases = ["captain's claim", "rainsford's claim", "his claim", "sirocco's claim", "fair copy", "his log", "rainsford's log", "captain's log", "log"]
+location = "club_office"
+scenery = true
+description = """
+The Captain's claim, in a bold square hand: "Sirocco, Capt. M. Rainsford. Up from Nine Elms 3:30. Found a N.W. wind at once at 2,000 ft (it had come down since the pilot balloon of 2:30) and made away S.E. over the Surrey border and the Weald. Over Sevenoaks about 5 p.m.; rose to 4,000-6,000 ft; Goudhurst about 6; Cranbrook about 7. Descended at 7:30 near Biddenden, in a field of Mr Hickmott's, who signs the certificate. 46 miles."
+
+With it, his log, fair-copied:
+
+| 3:30 Up, 2 bags. 3:40 1,500. 3:45 2,000. 4:20 1,500, valved. 4:30 2,000, 1 bag.
+| 4:40 2,200. 4:55 Ballast 6 bags. 5:00 4,000. 5:10 5,000, 2 bags. 5:45 6,000,
+| 2 bags. 6:10 5,500, 2 bags. 6:40 5,000. 7:05 4,000, 1 bag. 7:15 3,500.
+| 7:30 Down, 8 bags left.
+"""
+clue = "rainsford_log"
+
+[items.ravenhill_note]
+name = "Mr Ravenhill's note"
+aliases = ["ravenhill's note", "note", "his note", "note from ravenhill"]
+location = "club_office"
+scenery = true
+description = "A note on Mr Ravenhill's paper, from Cumberland Terrace, dated Friday 12 September: \"Dear Lumsden, Please put me down for Monday's committee: a matter touching a record certificate. I have the letters, and will bring them. Say nothing to anyone. A.R.\""
+clue = "agenda"
+
+[characters.lumsden]
+name = "Mr Lumsden"
+aliases = ["lumsden", "mr lumsden", "secretary", "the secretary", "archibald lumsden"]
+location = "club_office"
+visible_when = "lt:left:661"
+description = "Mr Archibald Lumsden, the Club's secretary: plump, pink, careful, with a gold chain of keys across his waistcoat."
+presence = "Mr Lumsden sat at the roll-top desk."
+unknown_topic = '''"I'm afraid I can't help you there, Doctor," said Lumsden.'''
+unknown_show = '''Lumsden looked at it through his glasses. "No, Doctor, I don't know it."'''
+
+[[characters.lumsden.greeting]]
+text = '''"Dr Watson? From Mr Holmes, and Hopkins's card; very good." Lumsden shook hands. "A dreadful business for the Club, dreadful. Ask me what you like: the race, the barographs, the claims, Mr Ravenhill's matter for the committee. I have all three barographs in the instrument room, sealed, as the rules require."'''
+
+[[characters.lumsden.topics.barographs]]
+aliases = ["the barographs", "barographs", "barograph", "the instruments", "instruments", "instrument room", "the instrument room", "seals"]
+text = '''"Sealed by the starter before the ascent, Doctor, and to be opened by the committee tonight. The drum and the pen are under glass; you may read the trace without breaking the seal, and you're welcome to. The Halcyon's came up from Gravesend last night with the Kent police; Mr Dunkley sent Vesper's from Tonbridge; the Captain brought his own on Sunday. He said any gentleman might look at it who liked: it bears out his claim to the inch." He unhooked a key from his chain and unlocked the door marked INSTRUMENTS.'''
+effects = ["set:instr_open"]
+
+[[characters.lumsden.topics.race]]
+aliases = ["the race", "race", "the cup", "gaythorne cup", "the gaythorne cup", "saturday"]
+text = '''"The Gaythorne Cup, Doctor: a hundred guineas and a silver cup, for the longest flight from Nine Elms. Three entries, drawn for order. Vesper came down at Tonbridge after some fool shot at her; Halcyon at Higham with poor Ravenhill; Sirocco at Biddenden, forty-six miles, the longest. Unless the committee finds otherwise, the cup is the Captain's."'''
+effects = ["clue:ascents", "clue:cup_standing", "set:heard_biddenden"]
+
+[[characters.lumsden.topics.claims]]
+aliases = ["the claims", "claims", "the captain's claim", "captain's claim", "his claim", "rainsford's claim", "the captain's log"]
+text = '''"Vesper's claim, from Mr Dunkley, and the Captain's, with a fair copy of his log; they're there on the desk. Read them, by all means; they'll be read aloud tonight in any case."'''
+effects = ["clue:rainsford_log", "set:heard_sevenoaks", "set:heard_biddenden"]
+
+[[characters.lumsden.topics.matter]]
+aliases = ["mr ravenhill's matter", "ravenhill's matter", "the matter", "his matter", "the committee", "committee", "a record certificate", "record certificate", "the certificate", "the record"]
+text = '''"He wrote to me on Friday, Doctor: there's his note. He wouldn't say what it was. 'A matter touching a record certificate' can mean only one thing in this Club, for we're a year old and there's only one record on our books: the Captain's, from the Crystal Palace to Upwell, near Wisbech, in June, eighty-eight miles, the longest flight ever made within the kingdom. The certificate was signed by the vicar of Upwell, who saw him land. I don't know what Ravenhill had found, and now we never shall."'''
+effects = ["clue:record_1901", "clue:agenda"]
+
+[rooms.club_instruments]
+name = "The Instrument Room"
+aliases = ["instrument room", "instruments"]
+description = """
+A small, close room with a skylight, lined with glass-fronted cases of aneroids, thermometers, statoscopes, and valves. On a baize table under the skylight stood three barographs in a row, each a little clockwork drum in a mahogany case with a glass lid, its edges sealed with red wax and the Club's seal: labelled HALCYON, SIROCCO and VESPER. The office was to the south.
+"""
+[rooms.club_instruments.exits]
+south = { to = "club_office", aliases = ["office", "out", "door"] }
+out = { to = "club_office", aliases = ["office"] }
+
+[items.glass_cases]
+name = "glass-fronted cases"
+aliases = ["cases", "aneroids", "thermometers", "statoscopes", "valves", "skylight", "baize table"]
+location = "club_instruments"
+scenery = true
+description = "The Club's instruments: aneroid barometers graduated in feet, thermometers, statoscopes for telling at a glance whether a balloon is rising or falling, and a balloon valve cut in half to show its workings."
+
+[items.baro_halcyon]
+name = "Halcyon's barograph"
+aliases = ["halcyon barograph", "halcyon's barograph", "halcyon", "barograph labelled halcyon"]
+location = "club_instruments"
+scenery = true
+description = "The barograph from Halcyon's car, its seal intact, the drum stopped where its clockwork ran down on Sunday morning. Through the glass the trace was quite plain, and I copied it into my notebook square by square."
+clue = "chart_halcyon"
+
+[items.baro_sirocco]
+name = "Sirocco's barograph"
+aliases = ["sirocco barograph", "sirocco's barograph", "sirocco", "barograph labelled sirocco"]
+location = "club_instruments"
+scenery = true
+description = "The barograph from Sirocco's car, sealed, its drum stopped. Through the glass the trace was plain, and I copied it into my notebook square by square. It agreed, height for height, with the Captain's log."
+clue = "chart_sirocco"
+
+[items.baro_vesper]
+name = "Vesper's barograph"
+aliases = ["vesper barograph", "vesper's barograph", "vesper", "barograph labelled vesper"]
+location = "club_instruments"
+scenery = true
+description = "The barograph from Vesper's car, sealed, its drum stopped. I copied the trace into my notebook."
+clue = "chart_vesper"
+
+[rooms.club_smoking]
+name = "The Smoking-Room"
+aliases = ["smoking-room", "smoking room"]
+description = """
+A long room with deep leather chairs, a great deal of tobacco smoke, and windows on the Green Park. Over the mantelpiece hung a framed chart of the British Isles with the record flights drawn on it in red ink. The hall was to the east.
+"""
+[rooms.club_smoking.exits]
+east = { to = "club_hall", aliases = ["hall", "out", "door"] }
+out = { to = "club_hall", aliases = ["hall"] }
+
+[items.record_map]
+name = "framed chart"
+aliases = ["chart of the british isles", "record flights", "red ink", "framed chart of the british isles", "mantelpiece", "leather chairs", "chairs"]
+location = "club_smoking"
+scenery = true
+container = true
+description = "The record flights in red ink: the longest of all, a line from the Crystal Palace north-east across Hertfordshire and Cambridgeshire to Upwell, by Wisbech, marked SIROCCO, JUNE 1902, 88 M."
+details = [ { when = "loc:coin_club:record_map", text = "Down the side of a leather chair under it, a sixpence had slipped out of some member's pocket." } ]
+
+[items.coin_club]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "record_map"
+coin = true
+description = "A sixpence."
+
+[characters.peverell]
+name = "Mr Peverell"
+aliases = ["peverell", "mr peverell", "mervyn peverell", "member", "old member", "old gentleman"]
+location = "club_smoking"
+description = "Mr Mervyn Peverell, one of the Club's founders: a little old gentleman with a white beard and a voice like a corncrake, who has been going up in balloons since the siege of Paris."
+presence = "Mr Peverell sat in a leather chair by the window."
+unknown_topic = '''"Eh? No idea, sir," said Peverell.'''
+unknown_show = '''Peverell peered at it. "No, sir, no."'''
+
+[[characters.peverell.greeting]]
+text = '''"Watson? Holmes's man? Sit down, sir, sit down. Poor Ravenhill. Ask me about him; or about the race; or about the record, if you want an old man's opinion, which nobody in this Club does."'''
+
+[[characters.peverell.topics.ravenhill]]
+aliases = ["him", "ravenhill", "mr ravenhill", "poor ravenhill", "aylmer ravenhill"]
+text = '''"The best amateur in England, sir, and the most obstinate man. He'd been at something all August: went up to Bedfordshire, and wrote letters, and asked me about the record flight, and what time the sun set on the 21st of June, and whether I'd ever seen Upwell church. I told him what I'll tell you. Then he shut up like an oyster and said, 'Monday, Peverell, Monday.'"'''
+effects = ["clue:peverell_august"]
+
+[[characters.peverell.topics.record]]
+aliases = ["the record", "record", "the record flight", "upwell", "june", "the captain's record", "an old man's opinion", "opinion"]
+text = '''"Eighty-eight miles from the Crystal Palace to Upwell, sir, in four hours and a quarter, with the sun going down. I never believed it. I said so in this room, and they told me I was jealous. The wind that evening wasn't fit to carry a balloon so far; and Rainsford came down in the dusk, alone, with nobody to see him but the vicar, who signed his certificate, and who I'm told was abroad half that summer. That's all I know, sir, and it's not evidence, and I know it."'''
+effects = ["clue:record_1901"]
+
+[[characters.peverell.topics.race]]
+aliases = ["the race", "race", "saturday", "the gaythorne cup"]
+text = '''"Fine day for it, sir. Light westerly at the ground, freshening aloft. I watched them go from the ground at Nine Elms. Halcyon was sluggish; Ravenhill had to throw out sand before she'd leave the ground. Vesper went up like a rocket. The Captain went up last, very neat. Then I lost all three in the haze and the smoke over Deptford; and the Crystal Palace had its captive balloon up at Sydenham all the afternoon, as it does every fine Saturday, a great brown thing at a shilling a go, to confuse the eye."'''
+effects = ["clue:peverell_saw"]
+
+[characters.rainsford]
+name = "Captain Rainsford"
+aliases = ["rainsford", "captain rainsford", "the captain", "captain", "miles rainsford"]
+location = "rainsford_rooms"
+description = "Captain Miles Rainsford, late of the Royal Engineers: tall, lean, sunburnt, with a soldier's straight back, a fair moustache, and a pair of very steady grey eyes. He wore a black band on his sleeve for Ravenhill."
+presence = "Captain Rainsford stood by the window."
+unknown_topic = '''"I'm afraid I can't help you there, Doctor," said Rainsford pleasantly.'''
+unknown_show = '''Rainsford glanced at it. "No, Doctor. Should I?"'''
+
+[[characters.rainsford.greeting]]
+text = '''"Dr Watson? Holmes's friend. Come in." He shook hands, firmly. "A wretched business; Ravenhill and I were never friends, but I'd not have wished him that. Ask me what you like: my flight, the race, Ravenhill. I've nothing to hide; my claim and my barograph are at the Club for anybody to read."'''
+
+[[characters.rainsford.topics.flight]]
+aliases = ["my flight", "flight", "your flight", "the flight", "saturday", "sirocco", "the wind", "where you went", "your claim", "claim"]
+text = '''"I went up at half past three, last of the three, and found a north-westerly breeze at once, at two thousand feet, and went away south-east over the Surrey border. I rose to four and five and six thousand feet as the evening went on, to keep the breeze. Burgoyne's pilot balloon? That was at half past two, Doctor; by half past three the north-wester had come down to two thousand feet, as the upper wind does on a fine afternoon, and I took it. Over Sevenoaks about five, Goudhurst about six, Cranbrook about seven, and I came down at half past seven at Biddenden, in a farmer's field, Hickmott his name was. Forty-six miles. Not a record, but enough to win, it seems; I'd sooner have lost."'''
+effects = ["clue:rainsford_claim", "set:heard_sevenoaks", "set:heard_biddenden"]
+
+[[characters.rainsford.topics.ravenhill]]
+aliases = ["ravenhill", "mr ravenhill", "him", "never friends", "the words", "words", "the quarrel", "the race"]
+text = '''"We had words at the start, Doctor, I don't deny it: about the ballast, his man's work; I said his balloon was heavy and he took it ill. He was a man who took most things ill. I never saw him again after he went up. He went off east, low, I believe, and I went south-east; we must have been twenty miles apart by five o'clock."'''
+effects = ["clue:rainsford_words"]
+
+[[characters.rainsford.topics.pistol]]
+aliases = ["the revolver", "revolver", "the pistol", "pistol", "pyle and fremlin", "pyle & fremlin", "the bill", "cartridges", "a revolver"]
+text = '''He did not hesitate. "I bought a revolver on Friday, yes, for signalling: a balloon that comes down in the dark in strange country wants some way of calling for help, and I've been caught so before. I fired no shot from it. It went overboard at the landing, with an armful of sand, when I was emptying the bags in a hurry, and lies in a ditch at Biddenden for all I know. Careless of me."'''
+effects = ["clue:rainsford_pistol"]
+
+[rooms.hm_street]
+name = "Half Moon Street"
+aliases = ["half moon street", "street"]
+description = """
+A quiet street of bachelors' lodgings running up from Piccadilly, with window-boxes and brass knockers. At No. 14, to the north, a door stood open on a narrow stair. Piccadilly was to the east.
+"""
+[rooms.hm_street.exits]
+east = { to = "piccadilly", aliases = ["piccadilly"] }
+north = { to = "rainsford_rooms", aliases = ["no 14", "14", "door", "stair", "in", "lodgings", "the captain's rooms", "rainsford's rooms"] }
+in = { to = "rainsford_rooms", aliases = ["no 14"] }
+
+[rooms.rainsford_rooms]
+name = "Captain Rainsford's Rooms"
+aliases = ["captain's rooms", "rainsford's rooms", "rooms", "sitting-room"]
+description = """
+A soldier's rooms, very neat: a writing-table in the window, a rack of whips and walking-sticks, a sword over the mantel, and on every wall photographs of balloons and of men in uniform beside them. A printed prospectus lay on a side table with a newspaper cutting tucked into it. The stair went down to the street.
+"""
+[rooms.rainsford_rooms.exits]
+down = { to = "hm_street", aliases = ["stair", "street", "out"] }
+out = { to = "hm_street", aliases = ["street"] }
+
+[items.writing_table]
+name = "writing-table"
+aliases = ["writing table", "table in the window", "bills", "letters"]
+location = "rainsford_rooms"
+scenery = true
+container = true
+surface = true
+description = "Letters, bills, a blotter, and a silver inkstand."
+details = [ { when = "loc:gun_bill:writing_table", text = "On top of the bills, a gunmaker's bill, receipted." } ]
+
+[items.gun_bill]
+name = "gunmaker's bill"
+aliases = ["bill", "gunmaker's bill", "receipt", "pyle's bill"]
+location = "writing_table"
+description = "A bill on the heading of PYLE & FREMLIN, GUNMAKERS, 9 VIGO STREET: \"Capt. M. Rainsford. Sept. 12. To one revolver, .320, five chambers, with holster; one box of cartridges, .320, fifty. £3 8s. 6d. Received with thanks.\""
+clue = "gun_bill"
+take_text = "I took the bill. Gosnell watched me do it and said nothing."
+
+[items.prospectus]
+name = "prospectus"
+aliases = ["printed prospectus", "side table", "the syndicate"]
+location = "rainsford_rooms"
+scenery = true
+description = "THE RAINSFORD AERONAUTICAL SYNDICATE, LIMITED. Capital £40,000 in £1 shares. \"Captain Rainsford, holder of the record for distance within the kingdom (88 miles, Crystal Palace to Upwell, 21 June 1902), has consented to act as Managing Director...\" On the strength of the record, the Syndicate proposes to build dirigible balloons for the War Office."
+clue = "syndicate"
+
+[items.cutting]
+name = "newspaper cutting"
+aliases = ["cutting", "the cutting", "morning post"]
+location = "rainsford_rooms"
+scenery = true
+description = "From the Morning Post: \"A marriage has been arranged between Captain Miles Rainsford, late R.E., and Evadne, only daughter of Mr Silvester Thorold, of Park Lane.\""
+
+[items.rf_photos]
+name = "photographs"
+aliases = ["photographs of balloons", "men in uniform", "walls", "sword", "rack", "whips", "walking-sticks"]
+location = "rainsford_rooms"
+scenery = true
+description = "Balloons at Aldershot, in South Africa, at Upwell; the Captain in khaki with a captive balloon at Ladysmith; a sword with a regimental knot. A rack of whips and sticks by the door."
+
+[characters.gosnell]
+name = "Gosnell"
+aliases = ["gosnell", "servant", "the captain's man", "man", "valet"]
+location = "rainsford_rooms"
+description = "Gosnell, the Captain's soldier-servant: square, silent, grey, and devoted."
+presence = "Gosnell stood by the door."
+unknown_topic = '''"I couldn't say, sir," said Gosnell.'''
+unknown_show = '''Gosnell looked at it, and at me. "No, sir."'''
+
+[[characters.gosnell.greeting]]
+text = '''"Sir." Gosnell looked at Hopkins's card a long while. "I've been with the Captain eleven years. I packed his car for him Saturday, as always. You may ask me what I did, sir; what the Captain does is the Captain's business."'''
+
+[[characters.gosnell.topics.packed]]
+aliases = ["what i did", "packed", "the car", "his car", "saturday", "packing", "what you did", "what he did"]
+text = '''"The instruments, sir: aneroid, statoscope, compass, his glasses. The grapnel and the trail-rope. Sandwiches and a flask of coffee. And the new revolver in its holster, on the hoop, for signals; the Captain bought it Friday. When I unpacked on Sunday the holster was empty. He said he'd dropped it overboard landing, sir. He's not a careless man, as a rule."'''
+effects = ["clue:gosnell_pistol"]
+
+# ---------------------------------------------------------------- Vigo Street
+
+[rooms.vigo_street]
+name = "Vigo Street"
+aliases = ["vigo street", "street"]
+description = """
+A short smart street of tailors and gunmakers between Regent Street and the Albany. At No. 9, to the north, a narrow window full of guns: PYLE & FREMLIN, GUNMAKERS. Piccadilly was to the west.
+"""
+[rooms.vigo_street.exits]
+west = { to = "piccadilly", aliases = ["piccadilly"] }
+north = { to = "gunmaker", when = "ge:left:181", blocked = "Pyle & Fremlin had put up their shutters for the night.", aliases = ["pyle and fremlin", "pyle & fremlin", "gunmakers", "gunmaker's", "no 9", "9", "shop", "in", "window"] }
+in = { to = "gunmaker", when = "ge:left:181", blocked = "The gunmakers were shut.", aliases = ["shop"] }
+
+[rooms.gunmaker]
+name = "Pyle & Fremlin's Shop"
+aliases = ["gunmakers", "gunmaker's", "shop"]
+description = """
+A long narrow shop smelling of gun-oil, with racks of shot-guns behind glass, a counter with a green cloth, and pistols laid out in a case under it. A ledger lay open at the end of the counter. The street was to the south.
+"""
+[rooms.gunmaker.exits]
+south = { to = "vigo_street", aliases = ["street", "out", "door"] }
+out = { to = "vigo_street", aliases = ["street"] }
+
+[items.pistol_case]
+name = "pistol case"
+aliases = ["case", "pistols", "case under the counter", "counter", "green cloth", "racks", "shot-guns", "guns"]
+location = "gunmaker"
+scenery = true
+description = "Pocket revolvers in rows: .320, .380, .450, bulldogs with stubby barrels, and a pair of ladies' pistols with ivory grips. A card: THE .320 FIVE-SHOT, THE TRAVELLER'S AND MOTORIST'S FRIEND."
+
+[items.sale_ledger]
+name = "ledger"
+aliases = ["sale book", "sales ledger", "open ledger", "book"]
+location = "gunmaker"
+scenery = true
+description = "The shop's day-book, open at today's sales; Mr Pyle shut it gently. \"The customers' business is their own, sir.\""
+
+[characters.pyle]
+name = "Mr Pyle"
+aliases = ["pyle", "mr pyle", "gunmaker", "the gunmaker", "ebenezer pyle"]
+location = "gunmaker"
+description = "Mr Ebenezer Pyle, gunmaker: a small bald precise man with a jeweller's glass screwed into one eye."
+presence = "Mr Pyle stood behind his counter."
+unknown_topic = '''"I couldn't say, sir," said Pyle.'''
+unknown_show = '''Pyle looked at it through his glass. "Not ours, sir."'''
+
+[[characters.pyle.greeting]]
+text = '''"Good day, sir. Pyle, of Pyle & Fremlin. A revolver for the country, sir? Or a fowling-piece? Ask me about our revolvers; we sell more to aeronauts and motorists now than to officers."'''
+
+[[characters.pyle.topics.revolvers]]
+aliases = ["revolvers", "our revolvers", "revolver", "aeronauts", "motorists", "pistols", "a revolver for the country"]
+text = '''"The .320 five-shot is the one for a gentleman who travels, sir: small, light, and enough to stop a tramp or a dog. The motoring gentlemen all carry one now; and the balloon gentlemen want them for signalling when they come down in the dark. I sold one to Mr Lanyon, the motorist, in the spring." He would not say more of his customers.'''
+effects = ["set:heard_lanyon", "clue:pyle_lanyon"]
+
+[[characters.pyle.shows.gun_bill]]
+text = '''Pyle took the bill, looked at it through his glass, and then at me. "Our bill, sir; I wrote it myself. Since you have it from the gentleman's own rooms, and the Inspector's card..." He opened the ledger. "Friday the 12th, half past four. Captain Rainsford. A .320 five-shot, No. 41207, holster, and fifty cartridges. He asked particularly for a light one, to carry on a belt. He'd never had a pistol of us before; the officers mostly have their service revolvers, the big .455. He paid in gold."'''
+effects = ["clue:pyle_book"]

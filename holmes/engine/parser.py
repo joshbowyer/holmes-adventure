@@ -76,6 +76,9 @@ BUILTIN_VERBS = {
     "handbooks": ["handbooks", "books"],
     "handbook": ["handbook"],
     "lookup": ["lookup"],
+    "chart": ["chart", "tracks"],
+    "plot": ["plot"],
+    "unplot": ["unplot", "erase"],
     "again": ["again", "g"],
 }
 

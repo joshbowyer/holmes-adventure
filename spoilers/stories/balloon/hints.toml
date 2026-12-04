@@ -1,0 +1,104 @@
+# Hints, in order; they follow the player once the case is well along (see hints.py).
+
+[[hints]]
+id = "h_home"
+done = ["clue:hopkins_case", "clue:holmes_method"]
+texts = [
+  "\"Begin where you stand, Watson. Hopkins has what the police have, and I have what I know of balloons.\"",
+]
+parts = [
+  { done = "clue:hopkins_case", text = "\"Ask Hopkins about the case.\"" },
+  { done = "clue:holmes_method", text = "\"Ask me about the balloons.\"" },
+]
+
+[[hints]]
+id = "h_paper"
+done = "clue:courier_vesper"
+texts = [
+  "\"One of the three balloons has already told its story, Watson, in print, and the paper is on this floor.\"",
+  "\"Read the Daily Courier, Watson: Miss Askew was in the Vesper.\"",
+]
+
+[[hints]]
+id = "h_winds"
+done = "clue:pilot_low_mid"
+texts = [
+  "\"The balloons went up from a gasworks, Watson, and a careful engineer watches the air before he lets a balloon go into it.\"",
+  "\"Mr Burgoyne, at Nine Elms, sends up a pilot balloon before every ascent. Ask him about the wind, or read his book.\"",
+]
+
+[[hints]]
+id = "h_halcyon_chart"
+done = "clue:chart_halcyon"
+texts = [
+  "\"Each car carried an honest witness, Watson, sealed, and the Club has all three.\"",
+  "\"Ask Mr Lumsden at the Aero Club about the barographs, and copy Halcyon's trace.\"",
+]
+
+[[hints]]
+id = "h_claim"
+done = "clue:rainsford_log|clue:rainsford_claim"
+texts = [
+  "\"The winner of the cup has put down in writing where he went, Watson.\"",
+  "\"Ask Captain Rainsford about his flight; or read his claim on Mr Lumsden's desk.\"",
+]
+
+[[hints]]
+id = "h_sirocco_chart"
+done = "clue:chart_sirocco"
+when = "clue:rainsford_log|clue:rainsford_claim"
+texts = [
+  "\"A claim is a man's word, Watson. There is another witness to that flight, under seal.\"",
+  "\"Sirocco's barograph is at the Club beside Halcyon's. Copy it.\"",
+]
+
+[[hints]]
+id = "h_ball"
+done = "clue:bullet_320"
+texts = [
+  "\"Mabb's case rests on a rook rifle, Watson. What does the ball itself say?\"",
+  "\"Dr Ogilvie at Gravesend took the ball out. Ask him about it.\"",
+]
+
+[[hints]]
+id = "h_last"
+done = "clue:halcyon_log|clue:crack"
+texts = [
+  "\"When did Ravenhill stop working his balloon, Watson? A careful aeronaut writes as he goes.\"",
+  "\"Superintendent Mabb has Ravenhill's things at Gravesend. Ask him about the effects, and read the log.\"",
+]
+
+[[hints]]
+id = "h_motive"
+done = "clue:nethercott_letter|clue:leeder_letter"
+texts = [
+  "\"Ravenhill meant to say something to the committee tonight, Watson, and he had letters to say it with.\"",
+  "\"He kept copies of his own letters at home, and carried the answers with him.\"",
+  "\"The bureau in his study at Cumberland Terrace; or his pocket-book, with Mabb at Gravesend.\"",
+]
+
+[[hints]]
+id = "h_sand"
+when = "clue:sand_wet_log|clue:wet_bags|clue:standpipe|clue:heavy_start|clue:bucket"
+done = "clue:doggett_book|clue:catchpole_owns"
+texts = [
+  "\"Wet sand does not wet itself, Watson, and somebody at Nine Elms had money on the race.\"",
+  "\"Across the lane from the gasworks there is a public-house where a man makes a book. Ask him about it.\"",
+]
+
+[[hints]]
+id = "h_fagg"
+done = "clue:vesper_shot|clue:vesper_patch|clue:mrs_fagg_dark|clue:fagg_dark"
+texts = [
+  "\"Fagg fired at a balloon, Watson. Did anybody in a balloon feel it?\"",
+  "\"Ask Fagg himself what colour it was; or read the Courier again.\"",
+]
+
+[[hints]]
+id = "h_reckoning"
+ready = true
+texts = [
+  "\"Plot them, Watson, hour by hour. The barograph gives the height at each hour; the height gives the wind; the wind gives so many squares an hour, and which way. Count from Nine Elms, in the middle of A1.\"",
+  "\"Under a thousand feet, a square an hour to the east. From a thousand to three thousand, two squares an hour to the east. Above three thousand, two squares east and two south in the hour. Halcyon's own sightings will tell you if you have it right.\"",
+  "\"Then lay the Captain's places beside the winds his own heights put him in, and ask who was beside Halcyon at ten minutes to five.\"",
+]

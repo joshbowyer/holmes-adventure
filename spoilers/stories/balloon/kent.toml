@@ -1,0 +1,670 @@
+# ====================================================================================
+# KENT: DARTFORD, GRAVESEND, HIGHAM, SEVENOAKS, HILDENBOROUGH, BIDDENDEN
+# ====================================================================================
+
+# ---------------------------------------------------------------- Dartford
+
+[rooms.dartford_station]
+name = "Dartford Station Yard"
+aliases = ["dartford", "station yard", "station", "yard"]
+description = """
+The station yard at Dartford, with the town climbing the hill behind it. East along the line, by the junction where the loop line goes off towards Sidcup, stood a tall signal box on brick legs. A road ran north from the yard over the level crossing, out on to the flat marshes towards the river and the long walls of the powder works.
+"""
+[rooms.dartford_station.exits]
+east = { to = "dartford_box", aliases = ["signal box", "box", "junction", "line"] }
+north = { to = "dartford_marsh", aliases = ["road", "marshes", "marsh road", "level crossing", "powder works", "river"] }
+
+[rooms.dartford_box]
+name = "Dartford Junction Signal Box"
+aliases = ["signal box", "box"]
+description = """
+A long glass-sided box high over the junction, with its row of polished levers, a block instrument ticking on the shelf, and the train register open on a desk under the window. The windows looked every way over the town, the line, and the marshes running down to the river. The steps went down to the station yard to the west.
+"""
+[rooms.dartford_box.exits]
+west = { to = "dartford_station", aliases = ["steps", "station", "yard", "out", "down"] }
+out = { to = "dartford_station", aliases = ["station"] }
+down = { to = "dartford_station", aliases = ["steps"] }
+
+[items.levers]
+name = "levers"
+aliases = ["polished levers", "block instrument", "instrument", "windows", "shelf"]
+location = "dartford_box"
+scenery = true
+description = "Thirty-odd levers, red, blue and black, polished till they shone, with a duster on every handle; the signalman never touches them with a bare hand."
+
+[items.train_register]
+name = "train register"
+aliases = ["register", "book", "desk", "register book"]
+location = "dartford_box"
+scenery = true
+description = """
+The train register for Saturday: every train offered, accepted and cleared, to the minute, in a fair round hand. And in the margin, against the 4:52 down goods, in the same hand:
+
+| 4:58 p.m. Balloon (yellow) passed over box, low, going E. towards Greenhithe.
+| No sign of persons in car. Reported to the station master as a curiosity.
+"""
+clue = "box_458"
+
+[characters.wenban]
+name = "Wenban"
+aliases = ["wenban", "signalman", "the signalman"]
+location = "dartford_box"
+description = "Wenban, the signalman: a lean, grizzled, watchful man, who looked at his clock every time he spoke."
+presence = "Wenban, the signalman, stood at his levers."
+unknown_topic = '''"Don't know, sir," said Wenban, his eye on the clock.'''
+unknown_show = '''Wenban looked at it. "No, sir."'''
+
+[[characters.wenban.greeting]]
+text = '''"Sir. You'll be about the balloon, I expect; I wrote it in my register Saturday, a thing I never did before. Ask me about it, sir, between trains."'''
+
+[[characters.wenban.topics.balloon]]
+aliases = ["the balloon", "balloon", "it", "saturday", "your register", "register", "between trains"]
+text = '''"Two minutes to five, sir, by that clock, which is right by Greenwich, a yellow balloon come over from the west, over the town, low, a thousand or fifteen hundred feet I'd say, and went off east along the marshes towards Greenhithe. I looked for the gentleman in the car, sir, being curious; I never saw nobody move. There was another away off to the west at the time, I think, higher up, dark against the sun, I couldn't say what colour; but I'd a train to see to, and when I looked again it was gone in the haze."'''
+effects = ["clue:box_458", "clue:wenban_other"]
+
+[rooms.dartford_marsh]
+name = "The Marsh Road"
+aliases = ["marsh road", "road", "marshes", "dartford marshes"]
+description = """
+A straight road running out over the levels from the level crossing, between dykes full of reeds, with cattle grazing and the river shining far off to the north. Ahead, behind a high wall with a red flag on a pole, lay the powder works, its sheds scattered far apart among mounds of earth. A little brick lodge stood at the gate, to the east. The station was back to the south.
+"""
+[rooms.dartford_marsh.exits]
+south = { to = "dartford_station", aliases = ["station", "crossing", "level crossing", "town", "back"] }
+east = { to = "powder_lodge", aliases = ["lodge", "brick lodge", "gate", "powder works", "works"] }
+
+[items.dykes]
+name = "dykes"
+aliases = ["dyke", "reeds", "cattle", "levels", "river", "red flag", "flag", "wall", "high wall", "mounds", "sheds"]
+location = "dartford_marsh"
+scenery = true
+container = true
+description = "Reedy dykes, grazing cattle, and the wide sky over the marshes, where a balloon would be seen for miles. The red flag on the works wall means they are proving powder; it hung limp."
+details = [ { when = "loc:coin_marsh:dykes", text = "On the edge of the road by a dyke, half in the dust, lay a sixpence." } ]
+
+[items.coin_marsh]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "dykes"
+coin = true
+description = "A sixpence."
+
+[rooms.powder_lodge]
+name = "The Powder Works Lodge"
+aliases = ["lodge", "powder works lodge"]
+description = """
+A tiny brick lodge by the powder works gate, with a fire, a kettle, a cot, a row of lanterns, and a notice in large letters: NO MATCHES. NO IRON NAILS IN BOOTS. The road was to the west.
+"""
+[rooms.powder_lodge.exits]
+west = { to = "dartford_marsh", aliases = ["road", "out", "marsh road"] }
+out = { to = "dartford_marsh", aliases = ["road"] }
+
+[items.lodge_notice]
+name = "notice"
+aliases = ["no matches", "lanterns", "cot", "fire", "kettle"]
+location = "powder_lodge"
+scenery = true
+description = "NO MATCHES. NO IRON NAILS IN BOOTS. PROVING DAYS: TUESDAY AND FRIDAY, WHEN THE RED FLAG IS FLOWN. The flag is flown every day, by the look of it, and nobody takes it down."
+
+[characters.cruttenden]
+name = "Cruttenden"
+aliases = ["cruttenden", "watchman", "the watchman", "old watchman"]
+location = "powder_lodge"
+description = "Cruttenden, the watchman of the powder works: an old man in a sealskin cap, very deaf in one ear and very sharp in the other."
+presence = "Cruttenden, the watchman, sat by his fire."
+unknown_topic = '''"Eh? Don't know nothing about that," said Cruttenden.'''
+unknown_show = '''Cruttenden looked at it with his good eye. "No."'''
+
+[[characters.cruttenden.greeting]]
+text = '''"Eh? The balloons? I seen 'em Saturday. And I heard something I didn't like. Ask me, then, ask me; nobody else has."'''
+
+[[characters.cruttenden.topics.balloons]]
+aliases = ["the balloons", "balloons", "saturday", "something", "what you heard", "the noise", "the shot", "something i didn't like"]
+text = '''"I'd had my tea at half past four, and come out to look at the cattle, and there was two balloons over towards the river, westward of me, close together, as close as two boats; one yellow, and one dark against the sun, I couldn't say what colour. And there come a crack, a little one, like a whip or a pistol. I thought it was the proving ground, and then I thought, no, it's Saturday. When I looked again the dark one was gone, I couldn't say where, with the sun in my eyes; the yellow one come on over the marsh, low, and went off east. Quarter to five, ten to five, about. I never thought no more of it till I heard of the poor gentleman."'''
+effects = ["clue:crack"]
+
+# ---------------------------------------------------------------- Gravesend
+
+[rooms.gravesend_street]
+name = "Gravesend High Street"
+aliases = ["gravesend", "high street", "street"]
+description = """
+Gravesend's steep old High Street, running down to the river between tall narrow houses. The county police station, with its blue lamp, stood to the east; a brass plate on a door to the west said DR A. OGILVIE, SURGEON; at the foot of the street, to the north, the Town Pier ran out into the Thames, and beside it the Clarendon Hotel looked over the water to the west.
+"""
+[rooms.gravesend_street.exits]
+east = { to = "police_station", aliases = ["police station", "station", "blue lamp", "police"] }
+west = { to = "surgery", when = "ge:left:121", blocked = "Dr Ogilvie's surgery hour had begun, and the waiting-room was full; he would see nobody else today.", aliases = ["surgery", "dr ogilvie's", "ogilvie", "brass plate", "door"] }
+north = { to = "town_pier", aliases = ["pier", "town pier", "river", "thames", "foot of the street"] }
+down = { to = "town_pier", aliases = ["river"] }
+
+[rooms.police_station]
+name = "Gravesend Police Station"
+aliases = ["police station", "station"]
+description = """
+The borough's police station, lent to the county men for the case: a bare front office with a counter, a bench, a rack of truncheons, and a clock, and a door at the back to the cells. A table under the window was spread with a sheet. The street was to the west.
+"""
+[rooms.police_station.exits]
+west = { to = "gravesend_street", aliases = ["street", "out", "high street"] }
+out = { to = "gravesend_street", aliases = ["street"] }
+east = { to = "police_cells", aliases = ["cells", "door at the back", "back", "door"] }
+[[rooms.police_station.details]]
+when = "flag:mabb_effects"
+text = "The sheet on the table had been turned back from the dead man's things."
+
+[items.effects_table]
+name = "table under the window"
+aliases = ["table", "sheet", "dead man's things", "effects", "the effects"]
+location = "police_station"
+scenery = true
+description = "A table spread with a sheet, which Superintendent Mabb keeps covered."
+details = [ { when = "flag:mabb_effects", text = "On it, in a row: Mr Ravenhill's watch, stopped; his field-glasses; an aneroid; a pencil; his log-book, open; his pocket-book; and Jesse Fagg's rook rifle, with a label on its trigger-guard." } ]
+
+[items.halcyon_log]
+name = "log-book"
+aliases = ["log", "log-book", "logbook", "his log", "ravenhill's log", "halcyon's log"]
+location = "police_station"
+scenery = true
+visible_when = "flag:mabb_effects"
+description = """
+A little leather-bound log-book, the last page in pencil, in a big hurried hand:
+
+| 13 Sept. Halcyon. Nine Elms.
+| 3:00 Up. Very heavy. Out 2 bags at the ground.
+| 3:20 600. Sand very wet. Must speak to Catchpole.
+| 3:40 700. Half a bag.
+| 3:55 Out 2 bags. Rising.
+| 4:05 2,000.
+| 4:15 Sinking. Sand like lead.
+| 4:30 600. Out 1 bag.
+| 4:40 2,100.
+| 4:45 2,200. Half a bag.
+| 4:48 2,200. Hailed from
+
+The pencil ran off the edge of the page in a long stroke. There was nothing more.
+"""
+clue = "halcyon_log"
+on_examine = [ { effects = ["clue:sand_wet_log"] } ]
+
+[items.pocket_book]
+name = "pocket-book"
+aliases = ["pocketbook", "pocket book", "his pocket-book", "letters", "the letters"]
+location = "police_station"
+scenery = true
+visible_when = "flag:mabb_effects"
+description = """
+A fat Russia-leather pocket-book. Among the cards and banknotes, two letters, both dated the 10th of September and both opened, as Ottaway might have said, with a laugh.
+
+The first, from the Vicarage, Upwell: "Dear Sir, I did not witness the descent of any balloon at Upwell on the 21st of June, nor sign any certificate of it. On that day I was at Grindelwald with my family, as my churchwardens will testify. The signature on the copy you enclose is not mine. Yours faithfully, J. Nethercott."
+
+The second, from the station master at Biggleswade: "Sir, In reply: on the night of 21 June one balloon and car, weight 7 cwt., were consigned from this station by the 11:40 goods to Wisbech, consignor Capt. Rainsford, to be called for. Yours obediently, H. Cottingham."
+"""
+clue = "nethercott_letter"
+
+[items.rook_rifle]
+name = "rook rifle"
+aliases = ["rifle", "fagg's rifle", "label", "trigger-guard"]
+location = "police_station"
+scenery = true
+visible_when = "flag:mabb_effects"
+description = "A little single-shot rook rifle, .230 bore, with a worn stock. The label: J. FAGG, HILDENBOROUGH. ONE ROUND FIRED (OWN ADMISSION) ABOUT 5:15 P.M. 13 SEPT."
+clue = "fagg_rookrifle"
+
+[characters.mabb]
+name = "Superintendent Mabb"
+aliases = ["mabb", "superintendent mabb", "superintendent", "the superintendent"]
+location = "police_station"
+description = "Superintendent Mabb of the Kent County Constabulary: a big, slow, red-faced man with a great moustache and a habit of nodding at everything he agreed with, which was mostly his own opinion."
+presence = "Superintendent Mabb stood behind the counter."
+unknown_topic = '''"Nothing to do with the case, Doctor," said Mabb.'''
+unknown_show = '''Mabb looked at it and nodded slowly. "Very likely, Doctor, very likely."'''
+
+[[characters.mabb.greeting]]
+text = '''"Dr Watson? Inspector Hopkins's card, I see." Mabb nodded. "Well, Doctor, we've got our man in the cells, and a very good case. You can see the dead man's things if you want, and you can see the farmer. Ask me about the effects, or the farmer, or the landing; I've had the whole county through my hands since Sunday."'''
+
+[[characters.mabb.topics.effects]]
+aliases = ["the effects", "effects", "the dead man's things", "dead man's things", "his things", "the things", "the log", "the pocket-book"]
+text = '''"There you are, Doctor." Mabb turned back the sheet on the table. "Everything that was in the car, but the instruments, and the sand, and the balloon itself, which is at Pett's farm at Higham. The barograph went up to London, sealed. You may look, but you'll not take."'''
+effects = ["set:mabb_effects"]
+
+[[characters.mabb.topics.farmer]]
+aliases = ["the farmer", "farmer", "fagg", "jesse fagg", "our man", "your man", "a very good case", "the case", "the rifle"]
+text = '''"Jesse Fagg, Doctor. Hates balloons. Fired his rook rifle at one going over his place at a quarter past five Saturday, and said so in the Chequers to anybody who'd listen. The gentleman in the balloon was shot in the head with a small ball. If that's not a case, I never saw one. The doctor's been fussing about the size of the ball; doctors do. He's in the cells, through there; talk to him, if you like."'''
+effects = ["clue:fagg_custody"]
+
+[[characters.mabb.topics.landing]]
+aliases = ["the landing", "landing", "where she came down", "higham", "the marsh", "pett", "the tracks", "motor tracks", "the motor"]
+text = '''"She came down on the Higham marshes, Doctor, about five past seven, in the last of the light: Pett, the farmer there, saw her come down, but he couldn't get to her over the dykes in the dark, and found her at first light. Dragged a hundred yards and fetched up in a dyke by the sea wall. And there were motor tracks on the sea-wall road beside her, fresh, studded covers. I've a man asking after every motor car in Kent."'''
+effects = ["clue:landing_time", "clue:motor_tracks"]
+
+[rooms.police_cells]
+name = "The Cells"
+aliases = ["cells", "cell"]
+description = """
+A whitewashed passage with three cell doors, one of them open on a cell where a man sat on a plank bed with his elbows on his knees. The front office was to the west.
+"""
+[rooms.police_cells.exits]
+west = { to = "police_station", aliases = ["office", "front office", "out", "passage"] }
+out = { to = "police_station", aliases = ["office"] }
+
+[characters.fagg]
+name = "Jesse Fagg"
+aliases = ["fagg", "jesse fagg", "jesse", "farmer", "the farmer", "man on the plank bed", "prisoner"]
+location = "police_cells"
+description = "Jesse Fagg, of Hildenborough: a big, sullen, weather-beaten farmer in his Sunday coat, which he had been arrested in."
+presence = "Jesse Fagg sat on his plank bed."
+unknown_topic = '''"I don't know nothing about that," said Fagg.'''
+unknown_show = '''Fagg glared at it. "What's that to me?"'''
+
+[[characters.fagg.greeting]]
+text = '''"Who are you? A doctor? I don't want no doctor." Fagg glowered. "They say I murdered a man. I never. I fired at a balloon, and I'd fire again; ask me about it, and I'll tell you what I told them, and much good it'll do."'''
+
+[[characters.fagg.topics.balloon]]
+aliases = ["the balloon", "balloon", "it", "saturday", "what i told them", "the shot", "firing"]
+text = '''"A quarter past five, I was in my yard, and there come one of them things over, coming down low, not so very high, over my coverts with the birds going mad under it. A dark one, dark red, like a plum. I fetched the rook rifle and put a ball in it, and I heard it hit. It went off south-east, sinking, towards Tonbridge. There was no yellow one, and no man shot that I know of. If I'd killed a man, mister, I'd say so, same as I said I hit the balloon."'''
+effects = ["clue:fagg_dark"]
+
+[rooms.surgery]
+name = "Dr Ogilvie's Consulting-Room"
+aliases = ["consulting-room", "consulting room", "surgery"]
+description = """
+A shabby, comfortable consulting-room with a roll-top desk, a couch, a skeleton in a cupboard with the door ajar, and a smell of carbolic and pipe. On the desk lay a pill-box with its lid off. The street was to the east.
+"""
+[rooms.surgery.exits]
+east = { to = "gravesend_street", aliases = ["street", "out", "door"] }
+out = { to = "gravesend_street", aliases = ["street"] }
+
+[items.pill_box]
+name = "pill-box"
+aliases = ["pill box", "box", "ball", "the ball", "bullet", "the bullet", "lid"]
+location = "surgery"
+scenery = true
+description = "In the pill-box, on a wad of cotton wool, a small lead ball, flattened on one side and scored by the rifling. A label in Dr Ogilvie's hand: FROM THE BRAIN OF A. RAVENHILL. WT. 80 GR. DIAM. .32 IN. REVOLVER."
+clue = "bullet_320"
+
+[items.skeleton]
+name = "skeleton"
+aliases = ["cupboard", "couch", "roll-top desk", "desk"]
+location = "surgery"
+scenery = true
+description = "A medical student's skeleton, much repaired with wire, grinning in its cupboard."
+
+[characters.ogilvie]
+name = "Dr Ogilvie"
+aliases = ["ogilvie", "dr ogilvie", "doctor", "the doctor", "surgeon", "police surgeon"]
+location = "surgery"
+description = "Dr Alexander Ogilvie, the police surgeon at Gravesend: a long, lean, grey Scot with spectacles on his forehead and a pipe going."
+presence = "Dr Ogilvie sat at his desk with his pipe."
+unknown_topic = '''"That's out of my line, Doctor," said Ogilvie.'''
+unknown_show = '''Ogilvie looked at it. "No, I can't help you there."'''
+
+[[characters.ogilvie.greeting]]
+text = '''"Watson? A medical man, Hopkins wired. Good; I'll speak plain. Ask me about the post-mortem; or the ball; or the time of death, for all the good I can be to you there."'''
+
+[[characters.ogilvie.topics.postmortem]]
+aliases = ["the post-mortem", "post-mortem", "post mortem", "postmortem", "the wound", "wound", "the body", "how he died"]
+text = '''"One wound, Doctor: a ball in at the left temple, a little in front of the ear, and lodged in the brain; death at once. The track runs level, or a shade downward if anything, from left to right. Now think of a man standing in a balloon's car, with the rim at his waist, and a farmer firing at him from a field a mile below. The ball comes up from beneath, through the floor of the car or up past the rim; it goes in under the jaw or the chin, travelling upward, if it reaches his head at all. This ball came in level, from his own height or a little above, and from his left. Mabb won't hear of it. He says the man may have been leaning over."'''
+effects = ["clue:wound_level"]
+
+[[characters.ogilvie.topics.ball]]
+aliases = ["the ball", "ball", "the bullet", "bullet", "the size of the ball", "the pill-box", "size"]
+text = '''"Eighty grains, Doctor, and a third of an inch across: a .320 revolver ball, of the commonest pocket kind. Fagg's rook rifle is a .230; its ball is under a quarter of an inch and weighs forty-five grains, a little over half as much. Mabb says the ball may have been flattened bigger. Flattened, Doctor, it would not have grown heavier. I'd swear to it."'''
+effects = ["clue:bullet_320"]
+
+[[characters.ogilvie.topics.time]]
+aliases = ["the time of death", "time of death", "time", "when he died", "when"]
+text = '''"I saw him at ten on Sunday morning, and he'd been dead a good fourteen hours, I'd say; maybe more. Up in the air of a September evening a body cools quick. I can't put it nearer than between four o'clock and eight on Saturday. I'm sorry; that's the truth of it, and a better man than I couldn't do better."'''
+effects = ["clue:ogilvie_time"]
+
+[rooms.town_pier]
+name = "The Town Pier"
+aliases = ["town pier", "pier"]
+description = """
+The old iron Town Pier running out into the grey Thames, with the tugs and barges going by and the great ships lying in the stream. A waterman sat on a bollard, mending a rowlock, with his skiff tied below. The High Street was to the south, and the Clarendon Hotel along the waterside to the west.
+"""
+[rooms.town_pier.exits]
+south = { to = "gravesend_street", aliases = ["high street", "street", "town", "up"] }
+up = { to = "gravesend_street", aliases = ["street"] }
+west = { to = "clarendon", aliases = ["clarendon", "clarendon hotel", "hotel", "waterside"] }
+
+[items.ships]
+name = "ships"
+aliases = ["great ships", "tugs", "barges", "thames", "river", "skiff", "bollard"]
+location = "town_pier"
+scenery = true
+description = "Tugs, sailing barges with red sails, a P. & O. liner going down on the tide. Across the river, the flat Essex shore and Tilbury fort."
+
+[characters.lusted]
+name = "Lusted"
+aliases = ["lusted", "waterman", "the waterman"]
+location = "town_pier"
+description = "Lusted, a waterman: a little brown man like a walnut, who had been on the river sixty years."
+presence = "Lusted, a waterman, sat on a bollard."
+unknown_topic = '''"Can't say, sir," said Lusted.'''
+unknown_show = '''Lusted squinted at it. "No, sir."'''
+
+[[characters.lusted.greeting]]
+text = '''"Boat, sir? No? Then it's the balloon, I'll lay. I seen it Saturday, the yellow one, closer than I ever want to see another. Ask me, sir."'''
+
+[[characters.lusted.topics.balloon]]
+aliases = ["the balloon", "balloon", "the yellow one", "yellow one", "saturday", "it"]
+text = '''"Six o'clock, sir, by the church; I was just casting off. She come over from up-river, the west, low, four or five hundred feet, very slow, with her rope a-trailing and her basket a-swinging, and she went over my head and off east down the reach, towards Higham, sinking all the while. I hollered up to her. There was nobody at the ropes, sir. There was a man in the basket, I could see his cap over the edge; he never moved, never answered. It give me a turn."'''
+effects = ["clue:lusted_six"]
+
+[rooms.clarendon]
+name = "The Clarendon Hotel"
+aliases = ["clarendon", "clarendon hotel", "hotel", "coffee-room"]
+description = """
+An old-fashioned waterside hotel with a bow-windowed coffee-room looking straight out over the river, white tablecloths, and a landlady at a little desk with the visitors' book. The pier was to the east.
+"""
+[rooms.clarendon.exits]
+east = { to = "town_pier", aliases = ["pier", "out", "river", "waterside"] }
+out = { to = "town_pier", aliases = ["pier"] }
+
+[items.visitors_book]
+name = "visitors' book"
+aliases = ["visitors book", "book", "little desk", "bow window", "tablecloths"]
+location = "clarendon"
+scenery = true
+description = "Saturday's page: nothing for the coffee-room but a line, \"Teas, 2, 5:30 p.m., motor party\", and the bill: 4s. 6d."
+
+[characters.wellard]
+name = "Mrs Wellard"
+aliases = ["wellard", "mrs wellard", "landlady", "the landlady"]
+location = "clarendon"
+description = "Mrs Wellard, the landlady: stout, kind, and devoted to gossip."
+presence = "Mrs Wellard sat at her desk."
+unknown_topic = '''"Well, I'm sure I couldn't say, sir," said Mrs Wellard.'''
+unknown_show = '''Mrs Wellard looked at it. "No, sir."'''
+
+[[characters.wellard.greeting]]
+text = '''"Good day, sir. Tea in the coffee-room, sir, with a view of the river? Or is it about Saturday? Everybody's asking about Saturday. Ask me about my visitors, sir; I notice people."'''
+
+[[characters.wellard.topics.visitors]]
+aliases = ["my visitors", "visitors", "saturday", "the motor party", "motor party", "people", "the lady", "the gentleman"]
+text = '''"A motor party, sir, at half past five: a lady in a veil, very pretty, and a gentleman in a long coat, very handsome, and their man stayed with the motor in the yard. They had tea in the bow window and sat on and on, till ten past seven, looking out. At six o'clock the yellow balloon went over the river, very low, and they jumped up and watched it go, and the gentleman said, 'Nobody's working her, Cynthia,' like that, and she went white. And they stayed on another hour, quarrelling quiet, and then went off in the motor towards Higham with the lamps lit. I said to my girl, that's no husband and wife."'''
+effects = ["clue:clarendon_tea"]
+
+# ---------------------------------------------------------------- Higham
+
+[rooms.higham_station]
+name = "Higham Lane"
+aliases = ["higham", "lane", "station", "higham station"]
+description = """
+The little station at Higham, and a lane running north from it between hop gardens and orchards to the edge of the marshes. A farmhouse with oast-houses stood to the north; beyond it the flat levels ran grey and green to the sea wall and the river.
+"""
+[rooms.higham_station.exits]
+north = { to = "pett_farm", aliases = ["farm", "farmhouse", "oast-houses", "pett's farm", "lane"] }
+
+[rooms.pett_farm]
+name = "Pett's Farmyard"
+aliases = ["farmyard", "pett's farm", "farm"]
+description = """
+A muddy farmyard with oast-houses and a duck-pond, and a great tarred barn on the east side with its doors shut and a constable leaning on them. A path ran north over the marsh towards the sea wall. The lane was to the south.
+"""
+[rooms.pett_farm.exits]
+south = { to = "higham_station", aliases = ["lane", "station", "out"] }
+east = { to = "pett_barn", aliases = ["barn", "tarred barn", "doors", "great barn"] }
+north = { to = "higham_marsh", aliases = ["path", "marsh", "marshes", "sea wall", "the landing"] }
+
+[characters.pett]
+name = "Mr Pett"
+aliases = ["pett", "mr pett", "farmer pett", "the farmer"]
+location = "pett_farm"
+description = "Mr Pett, the farmer: a stocky, slow, kindly man in gaiters, who had found the balloon and would never forget it."
+presence = "Mr Pett stood in his yard."
+unknown_topic = '''"Couldn't tell you, sir," said Pett.'''
+unknown_show = '''Pett turned it over. "No, sir."'''
+
+[[characters.pett.greeting]]
+text = '''"Good day, sir. From the police? The balloon's in my barn, what's left of it, and the constable minding it. Ask me about the landing if you like; I've told it twenty times."'''
+
+[[characters.pett.topics.landing]]
+aliases = ["the landing", "landing", "the balloon", "balloon", "saturday", "sunday", "how you found him", "found him"]
+text = '''"About five past seven Saturday, sir, in the last of the light, I saw her coming down over the marsh from the west, low and slow, with her rope trailing. She touched, and bounced, and dragged, out by the sea wall, a mile off. I couldn't get to her; the dykes are bad in the dark. I went at first light Sunday with my boy, and there she was in Long Dyke, the bag half in the water, and the poor gentleman in the basket, dead. There'd been a motor on the sea-wall road in the night, too; I saw its lamps about half past seven, and I thought it was them coming for her."'''
+effects = ["clue:landing_time", "clue:motor_lamps"]
+
+[rooms.pett_barn]
+name = "Pett's Barn"
+aliases = ["barn", "pett's barn"]
+description = """
+A great dim barn with the yellow silk of the Halcyon heaped up in it like a collapsed marquee, smelling of gas and varnish, and the wicker car standing on its side on the threshing-floor, its ropes cut. The yard was to the west.
+"""
+[rooms.pett_barn.exits]
+west = { to = "pett_farm", aliases = ["yard", "farmyard", "out", "doors"] }
+out = { to = "pett_farm", aliases = ["yard"] }
+
+[items.halcyon_silk]
+name = "yellow silk"
+aliases = ["silk", "envelope", "halcyon", "the halcyon", "marquee", "valve", "valve line", "valve-line"]
+location = "pett_barn"
+scenery = true
+description = "The envelope, torn by the drag but whole above. The valve at the crown was sound and shut, its line unbroken and neatly made fast to the hoop; nobody had touched it, or tampered with it, all the way from Nine Elms."
+clue = "valve_ok"
+
+[items.halcyon_car]
+name = "wicker car"
+aliases = ["car", "basket", "wicker", "ropes", "hoop", "sandbags", "bags", "ballast", "threshing-floor"]
+location = "pett_barn"
+scenery = true
+container = true
+description = "Halcyon's car, four feet square, its wicker scored by the drag. Fourteen ballast bags were still tied round the inside of the rim. I cut one open with my knife: the sand inside was caked and dark, still damp at the heart after two days, and the bag weighed half as much again as it should."
+clue = "wet_bags"
+details = [ { when = "loc:coin_barn:halcyon_car", text = "Wedged in the wicker of the floor was a sixpence." } ]
+
+[items.coin_barn]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "halcyon_car"
+coin = true
+description = "A sixpence."
+
+[rooms.higham_marsh]
+name = "The Marsh by the Sea Wall"
+aliases = ["marsh", "sea wall", "the landing", "long dyke"]
+description = """
+The flat grey marsh under an enormous sky, criss-crossed with dykes, the grass flattened in a long furrow where the Halcyon had dragged, ending in a dyke under the green bank of the sea wall. Along the top of the wall ran a cart road. A boy was minding sheep on the bank. The farm was to the south.
+"""
+[rooms.higham_marsh.exits]
+south = { to = "pett_farm", aliases = ["farm", "path", "back"] }
+[[rooms.higham_marsh.details]]
+when = "loc:glove:higham_marsh"
+text = "Something pale lay in the reeds at the edge of the dyke."
+
+[items.furrow]
+name = "furrow"
+aliases = ["long furrow", "drag", "grass", "dykes", "dyke", "reeds"]
+location = "higham_marsh"
+scenery = true
+description = "A hundred yards of flattened grass and torn turf where the grapnel had bitten and the car had bumped, ending at the dyke."
+
+[items.cart_road]
+name = "cart road"
+aliases = ["road", "bank", "sea-wall road", "sea wall road", "tracks", "tyre marks"]
+location = "higham_marsh"
+scenery = true
+description = "A rutted road along the top of the sea wall. In the dust, still plain where the police had not trodden it out, the marks of motor tyres: broad, and ribbed, coming from the west, stopping opposite the dyke, turning short and going back."
+clue = "motor_tracks"
+
+[items.glove]
+name = "glove"
+aliases = ["lady's glove", "pale glove", "something pale", "grey glove"]
+location = "higham_marsh"
+description = "A lady's grey suède glove, small, good, and quite new, wet from the dyke. Inside the wrist: a Bond Street maker's name, and in ink the owner's name, Mrs A. Ravenhill."
+clue = "glove"
+
+[characters.iggulden]
+name = "Iggulden"
+aliases = ["iggulden", "boy", "the boy", "shepherd boy", "pett's boy"]
+location = "higham_marsh"
+description = "Iggulden, Pett's boy: twelve, barefoot, freckled, with a crook taller than himself."
+presence = "Iggulden, Pett's boy, sat on the bank with his sheep."
+unknown_topic = '''"Dunno, sir," said Iggulden.'''
+unknown_show = '''Iggulden looked at it with great interest. "No, sir."'''
+
+[[characters.iggulden.greeting]]
+text = '''"'Day, sir. I found him, me and the master. Ask me about it if you like, sir. I'll tell you about the gentleman."'''
+
+[[characters.iggulden.topics.gentleman]]
+aliases = ["the gentleman", "gentleman", "it", "found him", "sunday", "the basket"]
+text = '''"He was lying in the bottom of the basket, sir, on his side, with his cap off, and his pencil in his hand still, and a little book by him. Master wouldn't let me look close. There was a hole in his head, this side." He touched his left temple. "And the sand bags was all wet, sir. I felt one."'''
+effects = ["clue:iggulden_saw"]
+
+# ---------------------------------------------------------------- Sevenoaks
+
+[rooms.sevenoaks_street]
+name = "Sevenoaks High Street"
+aliases = ["sevenoaks", "high street", "street"]
+description = """
+The old town of Sevenoaks on its ridge, with the gates of Knole at one end and the market house at the other. Under an arch to the east lay the yard of the Royal Oak, a coaching inn.
+"""
+[rooms.sevenoaks_street.exits]
+east = { to = "oak_yard", aliases = ["royal oak", "arch", "yard", "inn", "coaching inn"] }
+
+[rooms.oak_yard]
+name = "The Royal Oak Yard"
+aliases = ["royal oak yard", "yard"]
+description = """
+A cobbled inn yard with stables round it, a pump, and a horse-trough. An ostler in a striped waistcoat was polishing harness on an upturned bucket. The street was to the west.
+"""
+[rooms.oak_yard.exits]
+west = { to = "sevenoaks_street", aliases = ["street", "arch", "out"] }
+out = { to = "sevenoaks_street", aliases = ["street"] }
+
+[items.trough]
+name = "horse-trough"
+aliases = ["trough", "pump", "stables", "harness"]
+location = "oak_yard"
+scenery = true
+container = true
+description = "A stone horse-trough under an iron pump, green with moss."
+details = [ { when = "loc:coin_oak:trough", text = "A sixpence glinted at the bottom of the trough." } ]
+
+[items.coin_oak]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "trough"
+coin = true
+description = "A wet sixpence."
+
+[characters.botting]
+name = "Botting"
+aliases = ["botting", "ostler", "the ostler"]
+location = "oak_yard"
+description = "Botting, the ostler: a bandy-legged cheerful man of sixty who has looked up at the sky, he says, more than any man in Kent."
+presence = "Botting, the ostler, was polishing harness."
+unknown_topic = '''"Couldn't say, sir," said Botting.'''
+unknown_show = '''Botting looked at it. "No, sir."'''
+
+[[characters.botting.greeting]]
+text = '''"Day to you, sir. Balloons? Oh, I seen a balloon Saturday. Ask me, sir; I'm the only man in Sevenoaks as did, to hear 'em talk."'''
+
+[[characters.botting.topics.balloon]]
+aliases = ["a balloon", "balloon", "balloons", "saturday", "the balloon"]
+text = '''"About five, sir, I was watering the coach horses, and I looked up, and there was a balloon away over the south end of the town, high, ever so high, going away south-east toward Tonbridge. Dark it looked to me, red or brown; but it was that high, and the light going yellow, it might've been striped for all I could swear. Just the one, sir. I watched it a good while and never saw another."'''
+effects = ["clue:botting_one"]
+
+# ---------------------------------------------------------------- Hildenborough
+
+[rooms.fagg_lane]
+name = "The Lane at Hildenborough"
+aliases = ["hildenborough", "lane"]
+description = """
+A deep lane under hazel hedges, with oast-houses showing over the fields and the wooded ridge behind. A farm gate to the north stood open on a yard: FAGG, it said on the gate.
+"""
+[rooms.fagg_lane.exits]
+north = { to = "fagg_farm", aliases = ["farm", "gate", "farm gate", "yard", "fagg's farm", "in"] }
+
+[rooms.fagg_farm]
+name = "Fagg's Farmyard"
+aliases = ["farmyard", "fagg's farm", "farm", "yard"]
+description = """
+A farmyard among oast-houses, with a woman at the door of the house and hens everywhere. Beyond a hedge to the east lay a wood full of pheasant coops: the coverts. The lane was to the south.
+"""
+[rooms.fagg_farm.exits]
+south = { to = "fagg_lane", aliases = ["lane", "gate", "out"] }
+east = { to = "fagg_coverts", aliases = ["coverts", "wood", "pheasant coops", "hedge"] }
+
+[characters.mrs_fagg]
+name = "Mrs Fagg"
+aliases = ["mrs fagg", "rhoda fagg", "woman", "the woman", "his wife"]
+location = "fagg_farm"
+description = "Mrs Rhoda Fagg: a gaunt, anxious woman in an apron, with flour on her arms."
+presence = "Mrs Fagg stood at the door of the house."
+unknown_topic = '''"I don't know, sir," said Mrs Fagg.'''
+unknown_show = '''Mrs Fagg shook her head. "No, sir."'''
+
+[[characters.mrs_fagg.greeting]]
+text = '''"Are you from the police? Have you come about Jesse? He never killed nobody, sir. Ask me about Saturday; I was here, I saw it all."'''
+
+[[characters.mrs_fagg.topics.saturday]]
+aliases = ["saturday", "jesse", "it all", "what you saw", "the balloon", "the shot"]
+text = '''"Quarter past five, sir, by the kitchen clock. The balloon come over from the north-west, coming down low over the coverts, and the birds went mad, and Jesse run in for the little rifle and fired the once. A dark one, sir, a dark red, like a plum; I saw it plain against the sky. And it went on south-east, sinking, toward Tonbridge, and we heard after it come down at Mr Wickens's by the Medway. There wasn't no other balloon, sir. There wasn't no yellow one."'''
+effects = ["clue:mrs_fagg_dark"]
+
+[rooms.fagg_coverts]
+name = "The Coverts"
+aliases = ["coverts", "wood"]
+description = """
+A hazel wood full of pheasant coops and young birds running among the leaves, with a keeper's gibbet of crows and stoats on a fence. The yard was to the west.
+"""
+[rooms.fagg_coverts.exits]
+west = { to = "fagg_farm", aliases = ["yard", "farm", "out"] }
+
+[items.coops]
+name = "pheasant coops"
+aliases = ["coops", "birds", "pheasants", "gibbet", "crows", "stoats", "fence", "leaves"]
+location = "fagg_coverts"
+scenery = true
+description = "Rows of coops, and young pheasants by the hundred. A balloon's shadow going over would set them all screaming; I could see why Fagg hated balloons."
+
+# ---------------------------------------------------------------- Biddenden
+
+[rooms.biddenden_lane]
+name = "The Lane at Biddenden"
+aliases = ["biddenden", "lane"]
+description = """
+A green lane deep in the Weald, between orchards, outside the half-timbered village of Biddenden. A field gate to the east opened on a long meadow where a man was mending a fence.
+"""
+[rooms.biddenden_lane.exits]
+east = { to = "sirocco_field", aliases = ["field", "gate", "field gate", "long meadow", "meadow"] }
+
+[rooms.sirocco_field]
+name = "The Long Meadow"
+aliases = ["long meadow", "meadow", "field"]
+description = """
+A long meadow sloping to a stream, with a ditch along the lane hedge, still trampled where a balloon had come down and been packed on Saturday evening. A man was mending the fence by the gate. The lane was to the west.
+"""
+[rooms.sirocco_field.exits]
+west = { to = "biddenden_lane", aliases = ["lane", "gate", "out"] }
+
+[items.ditch]
+name = "ditch"
+aliases = ["ditch along the lane hedge", "hedge", "stream", "trampled grass", "fence"]
+location = "sirocco_field"
+scenery = true
+container = true
+description = "A wet ditch along the hedge, half full of new sand where a balloon's ballast had been emptied. I poked about in it with my stick for some time, and found sand, and water, and nothing else."
+details = [ { when = "loc:coin_bidd:ditch", text = "At the edge of the sand lay a sixpence, dropped by somebody in the packing." } ]
+
+[items.coin_bidd]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "ditch"
+coin = true
+description = "A sixpence."
+
+[characters.hickmott]
+name = "Hickmott"
+aliases = ["hickmott", "man", "farmer", "the man mending the fence"]
+location = "sirocco_field"
+description = "Hickmott, whose field it is: a slow, broad, red Wealden farmer with a mallet in his hand."
+presence = "Hickmott was mending his fence."
+unknown_topic = '''"Couldn't tell you," said Hickmott.'''
+unknown_show = '''Hickmott looked at it. "No."'''
+
+[[characters.hickmott.greeting]]
+text = '''"Good day. You come all this way about the Captain's balloon? Well, I'll tell you about it, then. Not that there's much."'''
+
+[[characters.hickmott.topics.balloon]]
+aliases = ["the captain's balloon", "balloon", "the captain", "saturday", "it", "the landing"]
+text = '''"Half past seven, near dark, she come down out of the sky in a hurry and bumped twice and stopped by the ditch; I saw she was red and white when we got the lanterns to her. The Captain had her gas out and the car on its side very smart, like a soldier. Very cheerful; give me a sovereign and had me sign his paper. Eight bags left in her when we packed her, and he made me count 'em twice; then he emptied 'em into the ditch to lighten the cart."'''
+effects = ["clue:hickmott_landing"]

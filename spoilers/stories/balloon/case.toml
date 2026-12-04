@@ -1,0 +1,490 @@
+[case]
+id = "balloon"
+title = "The Balloon Race"
+year = 1902
+date = "Monday 15 September 1902"
+order = 260
+start = "bs_room"
+coin_name = "sixpence"
+coin_plural = "sixpences"
+wait_turns = 1
+wait_text = "I waited a quarter of an hour."
+hint_intro = "I laid a sixpence on the rug by Holmes's sofa. He reached down for it without lifting his head from the cushion."
+hint_none = "\"You have it all, Watson,\" said Holmes. \"A balloon goes where the air goes. Put the heights beside the winds, and the places will come of themselves.\""
+hint_broke = "I had no sixpence about me. \"Look down as you go, Watson,\" said Holmes. \"Half the coin in London lies in the gutters of the other half.\""
+hint_ready = "[You have found everything the answers need. You may ACCUSE whenever you are ready, without waiting for nine o'clock; a hint now will only help you put it together.]"
+help = [
+  "| This case:      STATUS (or TIME) shows the hour; WAIT lets a quarter of an hour pass",
+  "|                 CHART draws Holmes's squared map of Kent; PLOT <balloon> <hour> AT",
+  "|                 <square> marks where you reckon a balloon was at that hour",
+  "|                 ACCUSE puts your case whenever you are ready; at nine the committee",
+  "|                 sits, and asks for it whatever you have",
+]
+intro = """
+On the morning of Monday, the 15th of September, 1902, I came down to breakfast to find Sherlock Holmes stretched upon the sofa with his right foot bound up in a cold compress, a litter of newspapers on the floor about him, and young Stanley Hopkins of Scotland Yard sitting very upright in the basket-chair with his hat upon his knees.
+
+"You have read of it, Watson?" said Holmes, waving a hand at the papers. "The balloon race. Three balloons went up from the gasworks at Nine Elms on Saturday afternoon for the Gaythorne Cup, the longest flight to win. One of them, the Halcyon, came down at dusk on the marshes by Higham, in Kent, with her owner dead in the car: Mr Aylmer Ravenhill, shot through the head. The Kent police have a farmer in the cells at Gravesend who fired at a balloon that evening and has boasted of it in every public-house between Tonbridge and the sea. Hopkins is not satisfied, and neither, from what he tells me, am I."
+
+"The committee of the Aero Club meets at nine tonight, Doctor," said Hopkins, "to hear what's known and to award the cup. The Chief Constable of Kent will be there, and I'm to lay before them whatever case I have. If I have none, the farmer goes before the Gravesend bench in the morning, and that's the end of it."
+
+"And I," said Holmes bitterly, "slipped on a wet roof in Lambeth on Friday night, and can no more go down to Kent than fly there. You must be my legs, Watson. I will be at the Club at nine if I have to be carried. Go where you like, see whom you like, and bring me what you find; but mind the clock."
+"""
+intro_note = "[This is a big case, and an open one. You have until nine tonight, when the Aero Club's committee sits and you must lay your case before it, ready or not. Everything takes time: a look a minute or two, a question five, a cab across London twenty minutes or more, a train into Kent an hour. Not every road you can take leads anywhere; there is not time to follow them all, so choose. From the street you may CAB TO a place you have heard of in London, or TAKE THE TRAIN TO one in Kent (or simply GO TO it); MAP lists them, with the time each takes. STATUS shows the hour. Holmes's squared map of Kent is yours to mark: CHART shows it, PLOT marks where you reckon a balloon was at an hour. Sixpences found while exploring buy hints from Holmes with HINT. A wrong case laid before the committee for want of the facts sends you back to this morning, to begin again.]"
+parts = [
+  { id = "baker", title = "Baker Street" },
+  { id = "start", title = "Nine Elms" },
+  { id = "club", title = "The Aero Club and Piccadilly" },
+  { id = "town", title = "About London" },
+  { id = "kent", title = "Kent" },
+  { id = "air", title = "Winds, heights and the charts" },
+]
+
+[case.counters]
+left = 750
+
+# ================================================================ the clock
+# `left`: minutes before nine at night (750 is 8:30 a.m.). At nine the committee sits and
+# the accusation is put (forced). After that the clock stops.
+
+[case.clock]
+counter = "left"
+end = "21:00"
+when = "!flag:committee"
+default = 1
+costs = { go = 1, take = 1, drop = 1, open = 1, close = 1, examine = 1, use = 1, talk = 1, ask = 5, show = 5, tell = 5, wait = 15 }
+
+[[case.status]]
+when = "!flag:committee"
+text = "[Monday 15 September, {time}; the committee sits at nine.]"
+
+[[case.status]]
+when = "flag:committee"
+text = "[The committee has adjourned until tomorrow. ACCUSE lays your case before it again when you are ready.]"
+
+# ---- people who come and go
+
+[[case.every_turn]]
+when = ["!at:bs_room", "loc:hopkins:bs_room"]
+effects = ["move:hopkins:yard_room"]
+
+[[case.every_turn]]
+when = ["lt:left:511", "loc:rainsford:rainsford_rooms", "at:rainsford_rooms"]
+text = "Captain Rainsford glanced at the clock on the mantel, begged my pardon, and took up his hat. \"Luncheon, Doctor, and then the Club; I am there all the afternoon, if you want me.\" Gosnell showed him out."
+effects = ["move:rainsford:nowhere"]
+
+[[case.every_turn]]
+when = ["lt:left:511", "loc:rainsford:rainsford_rooms"]
+effects = ["move:rainsford:nowhere"]
+
+[[case.every_turn]]
+when = ["lt:left:481", "loc:rainsford:nowhere", "!flag:rf_club"]
+effects = ["move:rainsford:club_smoking", "set:rf_club"]
+
+[[case.every_turn]]
+when = ["lt:left:121", "loc:hopkins:yard_room", "at:yard_room"]
+text = "Hopkins looked at his watch and reached for his hat. \"Seven, Doctor. I must dine and go on to the Club; I'll see you there at nine.\""
+effects = ["move:hopkins:nowhere", "goto:whitehall"]
+
+[[case.every_turn]]
+when = ["lt:left:121", "loc:hopkins:yard_room"]
+effects = ["move:hopkins:nowhere"]
+
+# ---- doors that shut
+
+[[case.every_turn]]
+when = ["lt:left:211", "at:ne_office|at:ne_mess"]
+text = "A hooter sounded across the works: half past five. Mr Burgoyne's office was shutting, and the fitters going home; I was seen out to the yard gate."
+effects = ["goto:ne_gate"]
+
+[[case.every_turn]]
+when = ["lt:left:241", "at:met_office"]
+text = "Five o'clock. Mr Corfield put the cover on his inkstand and saw me down to Victoria Street."
+effects = ["goto:victoria_street"]
+
+[[case.every_turn]]
+when = ["lt:left:181", "at:gunmaker"]
+text = "Six o'clock. Mr Pyle's assistant began to put up the shutters, and I went out into Vigo Street."
+effects = ["goto:vigo_street"]
+
+[[case.every_turn]]
+when = ["lt:left:181", "at:dunkley_yard|at:dunkley_shed"]
+text = "Six o'clock, and the works were knocking off. Cudlipp saw me out to the road."
+effects = ["goto:highbury"]
+
+[[case.every_turn]]
+when = ["lt:left:121", "at:motor_depot"]
+text = "Seven o'clock. The depot was shutting its great doors for the night, and I went out into Long Acre."
+effects = ["goto:long_acre"]
+
+[[case.every_turn]]
+when = ["lt:left:121", "at:surgery"]
+text = "Seven o'clock: Dr Ogilvie's surgery hour was beginning, with a waiting-room full of coughs, and I took my leave."
+effects = ["goto:gravesend_street"]
+
+[[case.every_turn]]
+when = ["lt:left:61", "at:police_station|at:police_cells"]
+text = "Eight o'clock. Superintendent Mabb was off duty, and the night sergeant had no orders to admit me further. I went out into the street."
+effects = ["goto:gravesend_street"]
+
+# ---- nine o'clock
+
+[[case.every_turn]]
+when = ["lt:left:1", "!flag:committee"]
+text = """
+It was nine o'clock. Whatever I had, it must do now.
+
+I was in the committee room of the Aero Club in Piccadilly, as I had promised: a long table under a green-shaded lamp; the committee down one side; the Chief Constable of Kent, a red-faced old soldier, at its head; Hopkins at his elbow with his notebook; and Holmes in an armchair they had carried in for him, his bound foot on a stool. Captain Rainsford sat at the end of the table with his claim before him, and Mr Lumsden, the secretary, with the sealed barographs. "Gentlemen," said the Chief Constable, "Dr Watson has been looking into this business for Mr Holmes. Doctor, we will hear you."
+"""
+effects = ["set:committee", "accuse"]
+
+# ================================================================ the flight: clues of the air
+
+[clues.holmes_method]
+part = "air"
+text = "Holmes: a balloon has no will of its own; it goes where the air goes, and the air is not the same at every height. Find the winds at each height, and where each balloon was in height and when; the places follow."
+
+[clues.chart_given]
+part = "air"
+text = "Holmes's map of Kent, ruled in five-mile squares, A to J from west to east and 1 to 6 from north to south; Nine Elms lies in the middle of A1. Along row 1 runs the river, with the North Kent line beside it through Woolwich, Dartford, Gravesend and Higham to Rochester. (CHART shows it; PLOT marks where I reckon a balloon was.)"
+
+[clues.ascents]
+part = "air"
+text = "The ascents on Saturday, from Nine Elms: Halcyon (yellow, Mr Ravenhill alone) at three o'clock; Vesper (dark red, Mr Dunkley with Miss Askew of the Courier) at a quarter past three; Sirocco (red and white stripes, Captain Rainsford alone) at half past three."
+
+[clues.pilot_low_mid]
+part = "air"
+text = "Mr Burgoyne's pilot balloon at Nine Elms, 2:30 on Saturday, watched with the theodolite: up to a thousand feet it drifted due east, slowly, about five miles an hour; from a thousand feet up to about three thousand, still due east, faster, about ten miles an hour; at about three thousand feet it went into a haze and was lost. At the ground the wind held steady all afternoon, by the smoke of the works chimneys. (For the air above the haze, Mr Burgoyne says, the Meteorological Office in Victoria Street records the high cloud.)"
+
+[clues.courier_vesper]
+part = "air"
+text = "Miss Askew's account of Vesper's flight (Daily Courier, Monday): up at a quarter past three; up through a haze at about three thousand feet into 'a new wind', the haze below drifting east while Vesper went away south-east, 'a mile high' or more; over Orpington at a quarter past four; over Sevenoaks at a quarter to five. Then, the sun getting low and her copy to be sent, Mr Dunkley let out gas and brought Vesper down to look for a field; at a quarter past five, coming down over a farmyard near Hildenborough at about fifteen hundred feet, she was fired at from the ground, a ball through the skirt of the balloon, and came down two miles on, short of Tonbridge, at a quarter to six. No other balloon seen near them all the afternoon."
+
+[clues.met_winds]
+part = "air"
+text = "The Meteorological Office's Daily Weather Report for Saturday 13 September: a fine dry day. Over London and Kent the low cloud and haze moved from the west all afternoon; the high cloud (cirrus) from the north-west. The wind at the ground light westerly. No rain since Tuesday."
+
+[clues.chart_halcyon]
+part = "air"
+text = """Halcyon's sealed barograph (copied from the drum, through the glass):
+
+|       |
+| 6,000 |.......................................................
+|       |
+| 5,000 |.......................................................
+|       |
+| 4,000 |.......................................................
+|       |
+| 3,000 |-------------------------------------------------------
+|       |
+| 2,000 |.............*......****...............................
+|       |            * *         ***
+| 1,000 |-----------*---*---*-------*---------------------------
+|       | **********     ***         *********************
+|     0 |*................................................******
+|       +|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+|      3:00  3:30  4:00  4:30  5:00  5:30  6:00  6:30  7:00  7:30
+
+(Each mark is five minutes; the heavy rules at 1,000 and 3,000 feet. A sharp rise is ballast thrown out. A balloon sinks when gas is let out by the valve, or of itself, as the gas cools or the load grows too heavy for it.)"""
+
+[clues.chart_sirocco]
+part = "air"
+text = """Sirocco's sealed barograph (copied from the drum, through the glass):
+
+|       |
+| 6,000 |      ...........................*****.................
+|       |                            *****     ******
+| 5,000 |      ....................**................***........
+|       |                         *                     **
+| 4,000 |      ..................*........................**....
+|       |                                                   *
+| 3,000 |      -----------------*-------------------------------
+|       |
+| 2,000 |      ...*******..*****.............................*..
+|       |        *       **
+| 1,000 |      -*---------------------------------------------*-
+|       |
+|     0 |      *...............................................*
+|       +|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+|      3:00  3:30  4:00  4:30  5:00  5:30  6:00  6:30  7:00  7:30
+
+(Each mark is five minutes; the heavy rules at 1,000 and 3,000 feet.)"""
+
+[clues.chart_vesper]
+part = "air"
+text = """Vesper's sealed barograph (copied from the drum, through the glass):
+
+|       |
+| 6,000 |   ...............****.................................
+|       |            ******    *
+| 5,000 |   .....****...........................................
+|       |      **               *
+| 4,000 |   ....................................................
+|       |     *                  *
+| 3,000 |   ----------------------------------------------------
+|       |                         *
+| 2,000 |   .*.....................*............................
+|       |                           **
+| 1,000 |   --------------------------**------------------------
+|       |                               **
+|     0 |   *.............................**********************
+|       +|-----|-----|-----|-----|-----|-----|-----|-----|-----|
+|      3:00  3:30  4:00  4:30  5:00  5:30  6:00  6:30  7:00  7:30"""
+
+# ================================================================ travel
+
+[case.travel]
+title = "PLACES IN LONDON AND KENT"
+from = ["bs_street", "ne_lane", "piccadilly", "ct_terrace", "whitehall", "victoria_street", "fleet_street", "highbury", "long_acre", "dartford_station", "gravesend_street", "higham_station", "sevenoaks_street", "fagg_lane", "biddenden_lane"]
+not_here = "There was no cab or train to be had indoors. I must go out into the street first."
+text = "I took a hansom to {name}."
+
+[case.travel.time]
+counter = "left"
+same = 8
+default = 30
+[case.travel.time.between]
+"baker regents" = 10
+"baker west" = 20
+"baker south" = 35
+"baker city" = 30
+"baker whitehall" = 25
+"baker north" = 30
+"baker strand" = 25
+"regents west" = 20
+"regents south" = 40
+"regents city" = 30
+"regents whitehall" = 30
+"regents north" = 25
+"regents strand" = 25
+"west south" = 25
+"west city" = 20
+"west whitehall" = 10
+"west north" = 35
+"west strand" = 10
+"south city" = 30
+"south whitehall" = 20
+"south north" = 50
+"south strand" = 25
+"city whitehall" = 15
+"city north" = 30
+"city strand" = 10
+"whitehall north" = 35
+"whitehall strand" = 10
+"north strand" = 30
+"london dartford" = 60
+"london gravesend" = 75
+"london higham" = 85
+"london sevenoaks" = 70
+"london hildenborough" = 95
+"london biddenden" = 180
+"dartford gravesend" = 20
+"dartford higham" = 30
+"gravesend higham" = 15
+"dartford sevenoaks" = 100
+"gravesend sevenoaks" = 110
+"higham sevenoaks" = 115
+"dartford hildenborough" = 120
+"gravesend hildenborough" = 125
+"higham hildenborough" = 120
+"sevenoaks hildenborough" = 25
+"dartford biddenden" = 170
+"gravesend biddenden" = 160
+"higham biddenden" = 150
+"sevenoaks biddenden" = 120
+"hildenborough biddenden" = 100
+
+[case.travel.places.bs_street]
+zone = "baker"
+region = "london"
+name = "Baker Street"
+aliases = ["baker street", "home", "221b", "our rooms", "holmes"]
+text = "I took a hansom back to Baker Street."
+
+[case.travel.places.ne_lane]
+zone = "south"
+region = "london"
+name = "Nine Elms"
+aliases = ["nine elms", "nine elms lane", "the gasworks", "gasworks", "gas works", "the gas works", "the works", "burgoyne", "mr burgoyne", "the ascent ground", "the start"]
+text = "I drove south over Vauxhall Bridge and down Nine Elms Lane, between the railway arches and the river wharves, to where the gasholders of the Nine Elms works stood up like great iron drums against the sky."
+
+[case.travel.places.piccadilly]
+zone = "west"
+region = "london"
+name = "Piccadilly"
+aliases = ["piccadilly", "the aero club", "aero club", "the club", "club", "lumsden", "mr lumsden", "the secretary", "half moon street", "rainsford's rooms", "captain rainsford", "rainsford", "vigo street"]
+text = "I drove to Piccadilly, to the Aero Club's house, a narrow stone-fronted building facing the Green Park, with a brass plate and a porter in a gold-banded hat."
+
+[case.travel.places.ct_terrace]
+zone = "regents"
+region = "london"
+name = "Cumberland Terrace"
+aliases = ["cumberland terrace", "regent's park", "regents park", "the ravenhills'", "ravenhill's house", "the ravenhill house", "mrs ravenhill", "the widow", "ravenhill"]
+when = "flag:heard_ct"
+text = "I drove up through Regent's Park to Cumberland Terrace, its long white columned front looking over the trees like a palace in a picture."
+
+[case.travel.places.whitehall]
+zone = "whitehall"
+region = "london"
+name = "Scotland Yard"
+aliases = ["scotland yard", "the yard", "yard", "whitehall", "hopkins", "inspector hopkins", "new scotland yard"]
+text = "I drove down Whitehall to New Scotland Yard, Norman Shaw's red-and-white castle on the Embankment."
+
+[case.travel.places.victoria_street]
+zone = "whitehall"
+region = "london"
+name = "Victoria Street"
+aliases = ["victoria street", "the meteorological office", "meteorological office", "met office", "the met office", "the weather office", "weather office", "mr corfield", "corfield"]
+when = "flag:heard_met"
+text = "I drove to Victoria Street, to the Meteorological Office, where the day's weather is drawn on a map of the British Isles and hung in the window for anyone to read."
+
+[case.travel.places.fleet_street]
+zone = "city"
+region = "london"
+name = "Fleet Street"
+aliases = ["fleet street", "the daily courier", "daily courier", "the courier", "courier", "courier office", "miss askew", "askew"]
+when = "flag:heard_courier"
+text = "I drove to Fleet Street, all newspaper offices and printers' drays, and found the Daily Courier's building by the gilt clock over its door."
+
+[case.travel.places.highbury]
+zone = "north"
+region = "london"
+name = "Highbury"
+aliases = ["highbury", "dunkley's", "dunkleys", "dunkley's works", "the balloon works", "balloon works", "the works at highbury", "mr dunkley", "dunkley", "the maker"]
+when = "flag:heard_dunkley"
+text = "I drove north to Highbury, to a quiet road of yards and small works behind the Grove, where Dunkley & Son, Aeronauts, have their balloon factory."
+
+[case.travel.places.long_acre]
+zone = "strand"
+region = "london"
+name = "Long Acre"
+aliases = ["long acre", "the motor depot", "motor depot", "the garage", "garage", "mr lanyon", "lanyon", "tozer", "the motor car", "motor car"]
+when = "flag:heard_lanyon"
+text = "I drove to Long Acre, where the coach-builders have begun to put motor cars in their windows beside the broughams."
+
+[case.travel.places.dartford_station]
+zone = "dartford"
+region = "kent"
+name = "Dartford"
+aliases = ["dartford", "dartford station", "dartford junction", "the signal box", "signal box", "wenban", "the powder works", "powder works", "dartford marshes", "the marshes by dartford", "cruttenden"]
+when = "flag:heard_dartford"
+text = "I took the train from Charing Cross down the North Kent line, through Woolwich and Erith, and got down at Dartford, a busy little market town in a valley, with paper mills and powder mills along the creek."
+
+[case.travel.places.gravesend_street]
+zone = "gravesend"
+region = "kent"
+name = "Gravesend"
+aliases = ["gravesend", "gravesend police", "the police station at gravesend", "superintendent mabb", "mabb", "dr ogilvie", "ogilvie", "the surgeon", "fagg", "the farmer", "the cells"]
+text = "I took the train from Charing Cross down the North Kent line to Gravesend, and came out into its steep old High Street, running down to the river and the ships."
+
+[case.travel.places.higham_station]
+zone = "higham"
+region = "kent"
+name = "Higham"
+aliases = ["higham", "higham station", "higham marshes", "the marshes", "the landing", "where she came down", "pett's farm", "pett", "mr pett", "the barn"]
+text = "I took the train down to Higham, a little station on the edge of the marshes, with a lane running north from it between the hop gardens to the flat grey levels by the river."
+
+[case.travel.places.sevenoaks_street]
+zone = "sevenoaks"
+region = "kent"
+name = "Sevenoaks"
+aliases = ["sevenoaks", "the royal oak", "royal oak", "the inn at sevenoaks"]
+when = "flag:heard_sevenoaks"
+text = "I took the train from Charing Cross down through the chalk to Sevenoaks, and walked up from the station to the old town on its ridge."
+
+[case.travel.places.fagg_lane]
+zone = "hildenborough"
+region = "kent"
+name = "Hildenborough"
+aliases = ["hildenborough", "fagg's farm", "faggs farm", "the farm at hildenborough", "mrs fagg", "tonbridge"]
+when = "flag:heard_hildenborough"
+text = "I took the train down through Sevenoaks tunnel to Hildenborough, a straggle of farms and oast-houses under the wooded ridge."
+
+[case.travel.places.biddenden_lane]
+zone = "biddenden"
+region = "kent"
+name = "Biddenden"
+aliases = ["biddenden", "where sirocco came down", "sirocco's landing", "the captain's landing", "hickmott"]
+when = "flag:heard_biddenden"
+text = "It was a long way: the train to Tonbridge, another to Headcorn, and a fly over seven miles of lanes to Biddenden, deep in the Weald, among orchards and hop gardens and half-timbered villages."
+
+# ================================================================ tests
+
+[test]
+pressure = { at = "accuse", counter = "left", spare = [300] }
+walkthrough = [
+  # ---- Baker Street
+  "talk to holmes", "ask holmes about the case", "ask holmes about the balloons",
+  "talk to hopkins", "ask hopkins about the case", "ask hopkins about the farmer",
+  "examine papers", "examine daily courier", "take courier", "examine map of kent", "examine slipper", "take sixpence",
+  "go down",
+  # ---- Nine Elms
+  "cab to nine elms", "examine chalked board", "go south", "examine gatekeeper's window", "talk to elphick", "ask elphick about saturday",
+  "go west", "examine theodolite", "examine pressure charts", "talk to burgoyne", "ask burgoyne about the filling", "ask burgoyne about the wind", "examine notebook", "go east",
+  "go east", "examine long table", "talk to gurr", "ask gurr about the words", "go west",
+  "go south", "examine gasholders", "examine stand-pipes", "examine yellow sand", "take sixpence",
+  "go east", "examine water stand-pipe", "examine ballast bags", "take bucket", "examine bucket", "go west", "go north", "go north",
+  "go east", "examine print", "take sixpence", "talk to doggett", "ask doggett about the race",
+  "talk to catchpole", "ask catchpole about the master", "show bucket to catchpole", "go west",
+  # ---- Half Moon Street and Vigo Street
+  "cab to piccadilly", "go west", "go north", "talk to rainsford", "ask rainsford about my flight", "ask rainsford about ravenhill",
+  "talk to gosnell", "ask gosnell about what i did", "examine writing-table", "take bill", "examine bill", "ask rainsford about the revolver",
+  "examine prospectus", "examine cutting", "examine photographs", "go down", "go east",
+  "go east", "go north", "examine pistols", "examine ledger", "talk to pyle", "ask pyle about revolvers", "show bill to pyle", "go south", "go west",
+  # ---- the Aero Club
+  "go north", "talk to twyman", "examine notice board", "examine photographs",
+  "go up", "talk to lumsden", "ask lumsden about the barographs", "ask lumsden about the race", "ask lumsden about the claims",
+  "ask lumsden about mr ravenhill's matter", "examine starter's book", "examine sheaf of papers", "examine captain's claim", "examine note",
+  "go north", "examine glass-fronted cases", "examine halcyon", "examine sirocco", "examine vesper", "go south", "go down",
+  "go west", "talk to peverell", "ask peverell about him", "ask peverell about the record", "ask peverell about the race",
+  "examine framed chart", "take sixpence", "go east", "go south",
+  # ---- Cumberland Terrace
+  "cab to cumberland terrace", "go north", "examine hall table", "talk to ottaway", "ask ottaway about saturday", "ask ottaway about the master",
+  "go west", "examine big desk", "take sixpence", "examine bills", "examine walnut bureau", "examine barometer", "go east",
+  "go up", "examine photograph", "talk to mrs ravenhill", "ask mrs ravenhill about him", "ask mrs ravenhill about his balloons", "ask mrs ravenhill about lanyon",
+  "go down", "go out",
+  # ---- Dartford
+  "take the train to dartford", "go east", "examine levers", "talk to wenban", "ask wenban about the balloon", "examine train register", "go west",
+  "go north", "examine dykes", "take sixpence", "go east", "examine notice", "talk to cruttenden", "ask cruttenden about the balloons", "go west", "go south",
+  # ---- Gravesend
+  "take the train to gravesend", "go east", "talk to mabb", "ask mabb about the effects", "examine table under the window", "examine log-book", "examine pocket-book",
+  "examine rook rifle", "ask mabb about the farmer", "ask mabb about the landing",
+  "go east", "talk to fagg", "ask fagg about the balloon", "go west", "go west",
+  "go west", "examine skeleton", "examine pill-box", "talk to ogilvie", "ask ogilvie about the post-mortem", "ask ogilvie about the ball", "ask ogilvie about the time of death", "go east",
+  "go north", "examine ships", "talk to lusted", "ask lusted about the balloon",
+  # ---- the chart, and the case
+  "chart", "hint", "y",
+  "accuse",
+  "plot halcyon 4 at b1", "plot halcyon 5 at d1", "plot halcyon 6 at e1", "plot halcyon 7 at f1",
+  "plot sirocco 4 at b1", "plot sirocco 5 at d1", "plot sirocco 6 at f3", "plot sirocco 7 at h5", "",
+  "rainsford", "revolver", "dartford", "places", "june", "catchpole", "vesper", "y",
+]
+wrong_path = [
+  "go down", "go up", "accuse",
+  "plot halcyon 4 at a1", "plot halcyon 5 at a1", "plot halcyon 6 at a1", "plot halcyon 7 at a1", "",
+  "fagg", "rook rifle", "hildenborough", "nothing", "cup", "rain", "halcyon", "y", "",
+]
+noise = [
+  [
+    # ---- London: the Yard, the Met Office, the Courier, Highbury, Long Acre, Biddenden
+    "examine daily courier", "go down", "cab to scotland yard", "go south", "talk to hopkins", "ask hopkins about the motor tracks", "ask hopkins about the kent police",
+    "examine deal desk", "take sixpence", "examine map", "go down",
+    "cab to nine elms", "go south", "talk to elphick", "ask elphick about saturday", "go west", "talk to burgoyne", "ask burgoyne about the wind", "go east", "go north",
+    "cab to victoria street", "examine weather map", "go south", "examine bound files", "talk to corfield", "ask corfield about saturday", "go north",
+    "cab to highbury", "go east", "examine wicker cars", "talk to cudlipp", "ask cudlipp about the halcyon", "go east", "examine desk", "go west",
+    "go north", "talk to dunkley", "ask dunkley about ravenhill", "ask dunkley about saturday", "examine dark-red envelope", "take sixpence", "go south", "go west",
+    "cab to long acre", "go north", "examine long green car", "examine little revolver", "talk to tozer", "ask tozer about her", "talk to lanyon", "ask lanyon about saturday",
+    "ask tozer about saturday", "go south",
+    "cab to fleet street", "go north", "examine desks", "take sixpence", "talk to miss askew", "ask miss askew about the flight", "ask miss askew about the shot", "go down",
+    "cab to piccadilly", "go north", "go up", "talk to lumsden", "ask lumsden about the race", "go down", "go south",
+    "take the train to biddenden", "go east", "talk to hickmott", "ask hickmott about the balloon", "examine ditch", "take sixpence",
+  ],
+  [
+    # ---- Kent: Higham, the Clarendon, Sevenoaks, Hildenborough
+    "examine daily courier", "go down", "take the train to higham", "go north", "talk to pett", "ask pett about the landing",
+    "go east", "examine yellow silk", "examine wicker car", "take sixpence", "go west",
+    "go north", "examine furrow", "examine cart road", "take glove", "examine glove", "talk to iggulden", "ask iggulden about the gentleman", "go south", "go south",
+    "take the train to gravesend", "go north", "go west", "examine visitors' book", "talk to mrs wellard", "ask mrs wellard about my visitors", "go east", "go south",
+    "take the train to sevenoaks", "go east", "examine horse-trough", "take sixpence", "talk to botting", "ask botting about the balloon", "go west",
+    "take the train to hildenborough", "go north", "talk to mrs fagg", "ask mrs fagg about saturday", "go east", "examine pheasant coops", "go west",
+  ],
+]

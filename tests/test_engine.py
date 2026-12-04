@@ -674,6 +674,68 @@ class GameTests(unittest.TestCase):
         g.handle("look up")                                   # alone, it still looks upward
         self.assertEqual(parse("look up", build_verb_map()).verb, "go")
 
+    def _track_data(self):
+        import copy
+        data = copy.deepcopy(FIXTURE)
+        data["final"] = {
+            "type": "track",
+            "questions": [{"id": "who", "prompt": "Who?",
+                           "options": [{"id": "bob", "label": "Bob", "when": "clue:rope_pulled"},
+                                       {"id": "nob", "label": "Nob"}]}],
+            "solution": {"who": "bob"}, "good": "win", "default_wrong": "lose",
+            "wrong_track": {"ending": "astray"},
+            "track": {"cols": "ABC", "rows": 2,
+                      "marks": {"A1": {"short": "Start", "name": "the start"}},
+                      "craft": {"kite": {"name": "Kite", "mark": "K"},
+                                "hawk": {"name": "Hawk", "mark": "W", "when": "clue:found_key"}},
+                      "hours": [{"id": "4", "label": "4 p.m.", "aliases": ["four"]},
+                                {"id": "5", "label": "5 p.m."}],
+                      "answer": {"kite:4": "B1", "kite:5": "C1", "hawk:4": "A2", "hawk:5": "B2"},
+                      "wrong_ending": "lose", "incomplete_ending": "lose"}}
+        data["endings"]["astray"] = {"text": "Astray."}
+        return data
+
+    def test_track_plotting(self):
+        data = self._track_data()
+        self.assertEqual(validate(data), [])
+        g = Game(Story(data), ScriptedConsole([]), autosave=False)
+        g.handle("plot hawk 4 at a2")
+        self.assertTrue(g.failed)                             # not known of yet
+        g.handle("plot kite at four o'clock in b1")
+        g.handle("plot the kite 5 c1")
+        self.assertEqual(g.state.attribution, {"kite:4": "B1", "kite:5": "C1"})
+        g.handle("plot kite 6 at a1")
+        self.assertTrue(g.failed)                             # no such hour
+        g.handle("unplot kite 5")
+        self.assertEqual(g.state.attribution, {"kite:4": "B1"})
+        g.handle("chart")
+        self.assertIn("K4", "".join(g.io.output))
+
+    def test_wrong_track_begins_the_case_again(self):
+        # user, 2026-12-02: wrong without the evidence for the right answer → from the start
+        data = self._track_data()
+        g = Game(Story(data), ScriptedConsole(["plot kite 4 at b1", "plot kite 5 at c1", "",
+                                                "1", "y", ""]), autosave=False)
+        g.handle("north")
+        g.add_clue("found_key")                               # hawk known, rope not pulled
+        g.state.attribution.update({"hawk:4": "A2", "hawk:5": "B2"})
+        g.handle("accuse")                                    # Nob, the only choice offered
+        self.assertEqual((g.state.wrong, g.state.room, g.state.clues), (1, "a", []))
+        self.assertIn("Astray.", "".join(g.io.output))
+        # with the evidence in hand, a wrong answer is an ordinary wrong ending
+        g = Game(Story(data), ScriptedConsole(["", "2", "y", ""]), autosave=False)
+        g.state.clues += ["found_key", "rope_pulled"]
+        g.state.attribution.update({"kite:4": "B1", "kite:5": "C1", "hawk:4": "A2", "hawk:5": "B2"})
+        g.handle("north")
+        g.handle("accuse")
+        self.assertEqual((g.state.wrong, g.state.room), (1, "b"))
+        # forced (the `accuse` effect): Enter cannot draw back
+        g = Game(Story(data), ScriptedConsole(["", "", "1"]), autosave=False)
+        g.state.clues += ["found_key", "rope_pulled"]
+        g.state.attribution.update({"kite:4": "B1", "kite:5": "C1", "hawk:4": "A2", "hawk:5": "B2"})
+        g.apply(["accuse"])
+        self.assertTrue(g.state.solved)
+
     def test_wrong_then_right_accusation(self):
         g, _ = new_game(["2", "y", "", "1", "y"])
         g.handle("accuse")

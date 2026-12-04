@@ -1,0 +1,275 @@
+# ====================================================================================
+# THE NOTEBOOK
+# ====================================================================================
+
+# ---------------------------------------------------------------- Baker Street
+
+[clues.hopkins_case]
+part = "baker"
+text = "Hopkins: Mr Aylmer Ravenhill, 46, of Cumberland Terrace, Regent's Park, went up alone in Halcyon from Nine Elms at three on Saturday; she came down at dusk on the marshes beyond Higham, and Pett, a farmer, found her at first light on Sunday with Ravenhill dead in the car, shot in the head. The body is at Gravesend; Dr Ogilvie took out the ball; Superintendent Mabb has the dead man's things. Halcyon's sealed barograph went up to the Aero Club, Piccadilly; the committee opens all three tonight."
+
+[clues.fagg_custody]
+part = "baker"
+text = "Jesse Fagg, farmer, of Hildenborough near Tonbridge, fired his rook rifle at a balloon over his farm at about a quarter past five on Saturday, and boasted of it; he is in the cells at Gravesend. He says the balloon he fired at was 'a dark one'."
+
+# ---------------------------------------------------------------- Nine Elms
+
+[clues.elphick_gate]
+part = "start"
+text = "Elphick, the gatekeeper at Nine Elms: Joe Catchpole, Mr Ravenhill's man, came at six on Saturday morning to bag his master's ballast, an hour before anyone else, in and out of the sand store with buckets. The Captain came at one, alone. After the ascents a motor car that had waited in the lane went off after the balloons: Mr Lanyon driving, a lady in a veil, a chauffeur. Lanyon keeps his car at the motor depot in Long Acre."
+
+[clues.sand_dry]
+part = "start"
+text = "The sand heap at Nine Elms, from which all three balloons bagged their ballast, is dry as dust a foot down; no rain since Tuesday."
+
+[clues.standpipe]
+part = "start"
+text = "In the sand store at Nine Elms, the drain under the water tap is choked with sand, and the floor round it still caked and dark two days later: a great deal of sand was wetted there, lately."
+
+[clues.bucket]
+part = "start"
+text = "A galvanised bucket under the tap in the sand store, with wet sand dried hard in the bottom and J.C. scratched on the handle."
+
+[clues.heavy_start]
+part = "start"
+text = "Mr Burgoyne: Halcyon was heavy at the start; Mr Ravenhill had to throw out two bags before she would lift, and swore at his man about damp ballast."
+
+[clues.quarrel]
+part = "start"
+text = "Gurr, the fitter, at half past two on Saturday heard Mr Ravenhill say quietly to Captain Rainsford: 'I've had the vicar's letter, Rainsford, and the other one. Monday night, before the committee. You'll answer for that certificate.' The Captain went white, then laughed: 'You always were a fool about evidence.'"
+
+[clues.doggett_book]
+part = "start"
+text = "Doggett, a bookmaker at the Cricketers in Nine Elms Lane, made a book on the race: Halcyon was favourite at seven to four, and he laid heavily against her."
+
+[clues.catchpole_owns]
+part = "start"
+text = "Catchpole confesses: Doggett paid him five pounds on Friday night to put a bucket of water to every bag of Halcyon's ballast, to make her slow; he did it at six on Saturday under the tap in the sand store. Twenty bags. He never thought harm would come of it."
+
+# ---------------------------------------------------------------- the Club
+
+[clues.agenda]
+part = "club"
+text = "Mr Ravenhill wrote to Lumsden on Friday to be put down for tonight's committee: 'a matter touching a record certificate. I have the letters, and will bring them. Say nothing to anyone.'"
+
+[clues.record_photo]
+part = "club"
+text = "In the Club's hall: a photograph, SIROCCO AT UPWELL, 21 JUNE 1902. THE RECORD FOR A FLIGHT WITHIN THE KINGDOM, 88 MILES."
+
+[clues.cup_standing]
+part = "club"
+text = "Lumsden: Vesper came down at Tonbridge, Halcyon at Higham, Sirocco at Biddenden, forty-six miles, the longest; unless the committee finds otherwise, the Gaythorne Cup (a hundred guineas) is Captain Rainsford's."
+
+[clues.rainsford_log]
+part = "club"
+text = """Captain Rainsford's claim, at the Club: up 3:30; 'found a N.W. wind at once at 2,000 ft (it had come down since the pilot balloon of 2:30) and made away S.E.'; over Sevenoaks about 5; Goudhurst about 6; Cranbrook about 7; down at 7:30 near Biddenden, 46 miles. His log, fair-copied:
+
+| 3:30 Up, 2 bags. 3:40 1,500. 3:45 2,000. 4:20 1,500, valved. 4:30 2,000, 1 bag.
+| 4:40 2,200. 4:55 Ballast 6 bags. 5:00 4,000. 5:10 5,000, 2 bags. 5:45 6,000,
+| 2 bags. 6:10 5,500, 2 bags. 6:40 5,000. 7:05 4,000, 1 bag. 7:15 3,500.
+| 7:30 Down, 8 bags left."""
+
+[clues.record_1901]
+part = "club"
+text = "The only record on the Club's books (the Club is a year old): Captain Rainsford's, 21 June 1902, Crystal Palace to Upwell near Wisbech, 88 miles in four and a quarter hours, the longest flight within the kingdom. The certificate of the landing was signed by the vicar of Upwell. Old Mr Peverell never believed it (the wind that evening was too light), and says the vicar was abroad half that summer."
+
+[clues.peverell_august]
+part = "club"
+text = "Peverell: all August Mr Ravenhill was 'at something': went to Bedfordshire, wrote letters, asked about the record flight and the sunset on 21 June; then said 'Monday, Peverell, Monday.'"
+
+[clues.peverell_saw]
+part = "club"
+text = "Peverell watched from Nine Elms: Halcyon sluggish; Vesper went straight up; the Captain went up last; then all three were lost in the haze over Deptford. The Crystal Palace's captive balloon, a great brown one, was up at Sydenham all the afternoon, as every fine Saturday."
+
+[clues.rainsford_claim]
+part = "club"
+text = "Captain Rainsford's own account: up at 3:30; found a north-westerly breeze at once at two thousand feet (he says the upper wind had come down since Burgoyne's pilot balloon of 2:30, as it does on a fine afternoon) and went away south-east; rose to four, five and six thousand feet as the evening went on; over Sevenoaks about five, Goudhurst about six, Cranbrook about seven; down at Biddenden at 7:30 in Hickmott's field."
+
+[clues.rainsford_words]
+part = "club"
+text = "The Captain: he and Ravenhill had words at the start 'about the ballast'; he never saw him after the ascent; by five they 'must have been twenty miles apart'."
+
+[clues.rainsford_pistol]
+part = "club"
+text = "The Captain: he bought a revolver on Friday 'for signalling' on a night landing, fired no shot, and lost it overboard with an armful of sand at the landing at Biddenden."
+
+[clues.gun_bill]
+part = "club"
+text = "In the Captain's rooms in Half Moon Street, a receipted bill from Pyle & Fremlin, gunmakers, 9 Vigo Street, dated 12 September: one revolver, .320, five chambers, with holster; fifty .320 cartridges."
+
+[clues.syndicate]
+part = "club"
+text = "The Rainsford Aeronautical Syndicate, capital £40,000, floated in the summer on the strength of the June record, with the Captain as managing director; and a cutting: his marriage arranged with Miss Evadne Thorold, of Park Lane."
+
+[clues.gosnell_pistol]
+part = "club"
+text = "Gosnell, the Captain's servant, packed Sirocco's car on Saturday: instruments, grapnel, food, and the new revolver in its holster on the hoop. On Sunday the holster was empty."
+
+[clues.pyle_book]
+part = "club"
+text = "Pyle's day-book: Friday 12 September, half past four, Captain Rainsford bought a .320 five-shot revolver, No. 41207, with holster and fifty cartridges; asked for a light one, to carry on a belt; had never bought a pistol there before."
+
+[clues.pyle_lanyon]
+part = "town"
+text = "Pyle, gunmaker: the .320 five-shot is what every motorist carries now; he sold one to Mr Lanyon, the motorist, in the spring."
+
+# ---------------------------------------------------------------- about London
+
+[clues.lanyon_card]
+part = "town"
+text = "Among the cards of condolence at Cumberland Terrace: MR CLIVE LANYON, with 'Long Acre will always find me' pencilled on it."
+
+[clues.ottaway_motor]
+part = "town"
+text = "Ottaway, the butler: Mrs Ravenhill saw her husband off at Nine Elms and sent the carriage home without her; she came in after midnight in Mr Lanyon's motor car, set down by his man Tozer, with mud on her skirt. She told Ottaway to say she came home at half past three and was at home all day with a headache."
+
+[clues.ottaway_letters]
+part = "town"
+text = "Ottaway: all the summer Mr Ravenhill wrote letters at night and twice went into Bedfordshire; on Friday two letters came that made him laugh aloud, and he took them with him in his pocket-book on Saturday. He kept copies of his own letters in the bureau."
+
+[clues.unpaid_bill]
+part = "town"
+text = "Mr Ravenhill never paid Dunkley & Son, of Highbury, the £400 for Halcyon, saying the valve was faulty; Dunkley threatened the law, and they quarrelled in the hall at Cumberland Terrace in July."
+
+[clues.lanyon_found]
+part = "town"
+text = "Mrs Ravenhill and Mr Lanyon followed Halcyon by motor down the Dover road, lost her at Dartford, had tea at the Clarendon in Gravesend, saw her pass over the river at six with nobody working her, and found her down by the sea wall at Higham at half past seven. Lanyon climbed to the car: Ravenhill was dead, and cold. They ran away for fear of the scandal."
+
+[clues.leeder_letter]
+part = "town"
+text = "In Mr Ravenhill's bureau: copies of his July letters to the Rev. Mr Nethercott of Upwell (did he witness Rainsford's landing and sign a certificate?) and to William Leeder, carter, of Biggleswade; and Leeder's answer: on the night of 21 June he carted a balloon from a stubble field near Biggleswade to the goods yard there for a tall soldier gentleman, who gave him a sovereign to say nothing; it went off by the night goods to Wisbech."
+
+[clues.askew_speck]
+part = "air"
+text = "Miss Askew, from Vesper at five or six thousand feet: about four o'clock a yellow speck far to the north, low over the river (Halcyon), and once a second speck by it, which she took for a cloud's shadow; the striped balloon she never saw after the start."
+
+[clues.vesper_shot]
+part = "air"
+text = "Miss Askew: at a quarter past five near Hildenborough, with Vesper coming down to land at about fifteen hundred feet, a man in a farmyard fired a small gun; the ball went through the skirt of the balloon, and they came down two miles on near Tonbridge."
+
+[clues.vesper_patch]
+part = "town"
+text = "At Dunkley's works in Highbury, Vesper's dark-red envelope has two patched holes near the skirt, a ball's way in and way out. Dunkley: 'a rook rifle, from a farmyard at Hildenborough, a quarter past five.'"
+
+[clues.dunkley_threat]
+part = "town"
+text = "Dunkley owns he threatened Ravenhill with the law and is not sorry he is dead; but he was twenty miles south and a mile high all the afternoon, with Miss Askew of the Courier beside him."
+
+[clues.dunkley_flight]
+part = "air"
+text = "Dunkley: they went up through the haze into the north-west wind at three thousand feet, as he meant, 'the top wind's the one to take you far'; Orpington at a quarter past four, Sevenoaks at a quarter to five; never saw the others after the start."
+
+[clues.studded_covers]
+part = "town"
+text = "Mr Lanyon's green Panhard at the Long Acre depot runs on broad ribbed Michelin covers, caked with pale grey marsh mud."
+
+[clues.lanyon_pistol]
+part = "town"
+text = "In the door pocket of Lanyon's car, a .320 five-shot revolver, every chamber loaded, dust in the barrel and no fouling: not fired since it was last cleaned, and that not lately."
+
+[clues.tozer_drive]
+part = "town"
+text = "Tozer, Lanyon's chauffeur: down the Dover road after the yellow balloon with his master and a lady; lost it at Dartford; tea at the Clarendon, Gravesend, half past five to ten past seven; along the marsh road to Higham with the lamps lit, found it by the sea wall at half past seven; Lanyon went to it, came back white, and said 'Drive.'"
+
+# ---------------------------------------------------------------- Kent
+
+[clues.box_458]
+part = "kent"
+text = "Wenban's train register at Dartford Junction box: '4:58 p.m. Balloon (yellow) passed over box, low, going E. towards Greenhithe. No sign of persons in car.' (He puts it at a thousand or fifteen hundred feet.)"
+
+[clues.wenban_other]
+part = "kent"
+text = "Wenban thought there was another balloon off to the west at about five, higher, dark against the sun; he could not say what colour, and lost it in the haze."
+
+[clues.crack]
+part = "kent"
+text = "Cruttenden, watchman at the powder works on the Dartford marshes: after his tea at half past four, at about a quarter to five or ten to five, two balloons close together over towards the river, westward of him, one yellow and one dark against the sun; a crack like a whip or a pistol (no proving on a Saturday); when he looked again the dark one was gone, he could not say where, with the sun in his eyes; the yellow one came on east over the marsh, low."
+
+[clues.halcyon_log]
+part = "kent"
+text = """Mr Ravenhill's log (at Gravesend police station), the last page:
+
+| 3:00 Up. Very heavy. Out 2 bags at the ground.
+| 3:20 600. Sand very wet. Must speak to Catchpole.
+| 3:40 700. Half a bag.     3:55 Out 2 bags. Rising.
+| 4:05 2,000.   4:15 Sinking. Sand like lead.   4:30 600. Out 1 bag.
+| 4:40 2,100.   4:45 2,200. Half a bag.
+| 4:48 2,200. Hailed from
+
+The pencil runs off the page; there is nothing more."""
+
+[clues.sand_wet_log]
+part = "kent"
+text = "Ravenhill's log at 3:20: 'Sand very wet. Must speak to Catchpole.'"
+
+[clues.nethercott_letter]
+part = "kent"
+text = "In Ravenhill's pocket-book, two letters of 10 September. The Rev. J. Nethercott of Upwell: he witnessed no balloon's descent at Upwell on 21 June and signed no certificate; he was at Grindelwald; the signature is not his. H. Cottingham, station master at Biggleswade: on the night of 21 June one balloon and car were consigned by the 11:40 goods to Wisbech, consignor Capt. Rainsford."
+
+[clues.fagg_rookrifle]
+part = "kent"
+text = "Fagg's rook rifle, at Gravesend police station: single-shot, .230 bore; one round fired at about 5:15 on Saturday, by his own admission."
+
+[clues.landing_time]
+part = "kent"
+text = "Halcyon came down on the Higham marshes at about five past seven, in the last of the light (Pett saw her), dragged a hundred yards, and fetched up in Long Dyke by the sea wall, where Pett found her at first light."
+
+[clues.motor_tracks]
+part = "kent"
+text = "On the cart road along the sea wall at Higham, by the dyke where Halcyon came down, the tracks of a motor car with broad ribbed covers, come from the west, stopped, turned short, and gone back."
+
+[clues.fagg_dark]
+part = "kent"
+text = "Fagg: at a quarter past five a balloon came over his coverts, coming down low: dark red, like a plum. He fired once with the rook rifle and heard it hit; it went off south-east, sinking, towards Tonbridge. He saw no yellow one."
+
+[clues.bullet_320]
+part = "kent"
+text = "Dr Ogilvie: the ball from Ravenhill's head weighs eighty grains, a third of an inch across, a .320 revolver ball; Fagg's .230 rook rifle fires a ball of forty-five grains, little more than half the weight."
+
+[clues.wound_level]
+part = "kent"
+text = "Dr Ogilvie: the ball went in at the left temple and ran level, or a shade downward, from left to right: fired from his own height or a little above, on his left. A shot from the ground at a man in a balloon's car would come from beneath, travelling upward."
+
+[clues.ogilvie_time]
+part = "kent"
+text = "Dr Ogilvie can put the death only between four and eight on Saturday evening."
+
+[clues.lusted_six]
+part = "kent"
+text = "Lusted, waterman at Gravesend: at six by the church, the yellow balloon came over from the west, low (four or five hundred feet), very slow, rope trailing, and went off east down the reach towards Higham, sinking; a man in the basket, his cap showing, never moved or answered."
+
+[clues.clarendon_tea]
+part = "kent"
+text = "Mrs Wellard of the Clarendon, Gravesend: a motor party, a lady in a veil and a handsome gentleman, took tea in the bow window from half past five till ten past seven; at six they jumped up to watch the yellow balloon go over the river, and he said, 'Nobody's working her, Cynthia.' They left towards Higham with the lamps lit."
+
+[clues.motor_lamps]
+part = "kent"
+text = "Pett saw a motor's lamps on the sea-wall road at about half past seven on Saturday."
+
+[clues.valve_ok]
+part = "kent"
+text = "Halcyon's valve is sound and shut, its line unbroken and made fast to the hoop: nobody tampered with it."
+
+[clues.wet_bags]
+part = "kent"
+text = "Fourteen ballast bags still tied in Halcyon's car at Pett's barn: the sand inside caked and damp at the heart two days later, each bag half as heavy again as it should be."
+
+[clues.glove]
+part = "kent"
+text = "In the reeds by the dyke where Halcyon came down: a lady's grey suède glove, new, from a Bond Street maker, marked \"Mrs A. Ravenhill\" in ink inside the wrist."
+
+[clues.iggulden_saw]
+part = "kent"
+text = "Iggulden, Pett's boy: the gentleman lay on his side in the bottom of the basket, cap off, his pencil still in his hand and a little book by him; a hole in his left temple; the sand bags all wet."
+
+[clues.botting_one]
+part = "kent"
+text = "Botting, ostler at the Royal Oak, Sevenoaks: about five, one balloon away over the south end of the town, very high, going south-east towards Tonbridge; dark, red or brown, though so high it might have been striped. Only the one."
+
+[clues.mrs_fagg_dark]
+part = "kent"
+text = "Mrs Fagg: at a quarter past five by the kitchen clock a balloon came over the coverts from the north-west, coming down low; dark red, like a plum, plain against the sky. Jesse fired once; it went on south-east, sinking, and came down by the Medway near Tonbridge. There was no yellow one."
+
+[clues.hickmott_landing]
+part = "kent"
+text = "Hickmott, at Biddenden: Sirocco came down in a hurry at half past seven, near dark (red and white, by the lanterns); the Captain had her gas out very smart; very cheerful; eight bags left when packed, which he emptied into the ditch to lighten the cart."

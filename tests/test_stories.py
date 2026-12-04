@@ -643,7 +643,13 @@ class StoryTests(unittest.TestCase):
                     continue
                 self.assertTrue(g.state.solved, "walkthrough does not solve the case")
                 self.assertEqual(g.state.wrong, 0)
-                missing = sorted(set(data["clues"]) - set(g.state.clues))
+                found = set(g.state.clues)
+                # a case with noise that costs time cannot be done entire in its day: the
+                # threads the walkthrough leaves are walked from the start in [test] noise
+                # (each a list of commands from a fresh game), and must hit no misfire
+                for walk in tests.get("noise", []):
+                    found |= set(play(data, walk).state.clues)
+                missing = sorted(set(data["clues"]) - found)
                 self.assertEqual(missing, [], "walkthrough leaves clues unfound")
 
                 if "wrong_path" in tests:

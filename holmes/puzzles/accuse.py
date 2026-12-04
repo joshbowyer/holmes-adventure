@@ -29,6 +29,15 @@ spec:
                  case is staked. Right: `right_text`, then the good ending. Wrong:
                  `wrong_ending`. Enter at the prompt draws back, as at any question.
 
+  wrong_track = {ending, text?}   optional, the worst ending (user, 2026-12-02): when an
+                 answer is wrong and the player LACKS what the right answers need (some
+                 right choice was never offered), Watson went off on the wrong track:
+                 `ending` plays, and the case starts again from the very beginning
+                 (`text` says so). A wrong answer given with the evidence in hand keeps
+                 the usual wrong ending.
+  forced_text    said when the player tries to draw back from an accusation the case
+                 forced on them (the `accuse` effect: the committee sits at nine)
+
 A wrong answer plays its bad ending in full, is counted, and returns the player to
 the investigation.
 """
@@ -51,6 +60,21 @@ class AccusePuzzle:
         if answers is None or not self.confirm():
             return self.stop()
         self.conclude(answers)
+
+    def forced(self) -> bool:
+        """The case put the question (the `accuse` effect), and there is no drawing back."""
+        return bool(getattr(self.game, "forced_accuse", False))
+
+    def lacking(self) -> bool:
+        """Is some right answer still not offered? Then a wrong answer is no honest
+        mistake but the wrong track (the right choices were never opened)."""
+        st, spec = self.game.state, self.spec
+        sol = spec.get("solution") or {}
+        for q in spec.get("questions", []):
+            right = next((o for o in q["options"] if o["id"] == sol.get(q["id"])), None)
+            if right is None or not check(st, right.get("when")):
+                return True
+        return False
 
     # --- the steps, shared with puzzles built on this one ------------------------------
 
@@ -88,6 +112,8 @@ class AccusePuzzle:
         return answers
 
     def confirm(self) -> bool:
+        if self.forced():
+            return True                      # the committee has it, word for word
         confirm = self.game.io.read("Is that your final word? (y/n) ")
         return (confirm or "").strip().lower() in YES
 
@@ -133,6 +159,17 @@ class AccusePuzzle:
 
     def judge(self, ending: str, good: bool) -> None:
         g, st = self.game, self.game.state
+        track = self.spec.get("wrong_track")
+        if not good and track and self.lacking():
+            # off on the wrong track: the worst ending, and the case begins again
+            g.show_ending(track["ending"])
+            st.wrong += 1
+            g.note(track.get("text", f"[Watson went off on the wrong track. Wrong conclusions "
+                                     f"so far: {st.wrong}. The case begins again from the "
+                                     "start.]").format(wrong=st.wrong))
+            g.io.read("Press Enter to begin the case again. ")
+            g.restart_case()
+            return
         g.show_ending(ending)
         if good:
             g.case_closed()
@@ -152,9 +189,17 @@ class AccusePuzzle:
         g = self.game
         g.say(prompt, "heading")
         g.io.raw("\n".join(f"  {i}. {o['label']}" for i, o in enumerate(opts, 1)) + "\n")
+        forced = self.forced()
         while True:
-            line = g.io.read("Your answer (a number, or Enter to stop): ")
-            if line is None or not line.strip():
+            line = g.io.read("Your answer (a number): " if forced
+                             else "Your answer (a number, or Enter to stop): ")
+            if line is None:
+                return None
+            if not line.strip():
+                if forced:
+                    g.say(self.spec.get("forced_text", "There is no drawing back now. "
+                                        "Choose one of the numbers above."), "system")
+                    continue
                 return None
             line = line.strip().lower()
             if line.isdigit() and 1 <= int(line) <= len(opts):

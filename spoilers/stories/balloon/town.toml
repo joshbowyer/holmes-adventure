@@ -1,0 +1,481 @@
+# ====================================================================================
+# ABOUT LONDON: CUMBERLAND TERRACE, VICTORIA STREET, FLEET STREET, HIGHBURY, LONG ACRE
+# ====================================================================================
+
+# ---------------------------------------------------------------- Cumberland Terrace
+
+[rooms.ct_terrace]
+name = "Cumberland Terrace"
+aliases = ["cumberland terrace", "terrace", "street"]
+description = """
+The long white palace-front of Cumberland Terrace, all columns and statues, looking over the trees of Regent's Park. At No. 11, to the north, the blinds were down and a black wreath hung on the door.
+"""
+[rooms.ct_terrace.exits]
+north = { to = "rv_hall", aliases = ["no 11", "11", "door", "wreath", "house", "in", "the ravenhills'"] }
+in = { to = "rv_hall", aliases = ["no 11", "house"] }
+
+[rooms.rv_hall]
+name = "The Hall, 11 Cumberland Terrace"
+aliases = ["hall"]
+description = """
+A cool marble hall in half-darkness behind the drawn blinds, with a stair curving up and a clock ticking somewhere. Over the hall table hung a framed print of a balloon among clouds. The drawing-room was up the stair, and Mr Ravenhill's study through a door to the west. The street door was to the south.
+"""
+[rooms.rv_hall.exits]
+south = { to = "ct_terrace", aliases = ["street", "door", "out", "terrace"] }
+out = { to = "ct_terrace", aliases = ["street"] }
+up = { to = "rv_drawing", aliases = ["stair", "drawing-room", "drawing room", "upstairs"] }
+west = { to = "rv_study", aliases = ["study", "door", "mr ravenhill's study"] }
+
+[items.hall_table]
+name = "hall table"
+aliases = ["table", "print", "framed print", "balloon among clouds", "clock"]
+location = "rv_hall"
+scenery = true
+description = "A marble-topped table with a silver tray of cards of condolence, under a print of Mr Green's balloon over Vauxhall Gardens. Among the cards was one engraved MR CLIVE LANYON, with \"Long Acre will always find me\" pencilled on it."
+clue = "lanyon_card"
+on_examine = [ { effects = ["set:heard_lanyon"] } ]
+
+[characters.ottaway]
+name = "Ottaway"
+aliases = ["ottaway", "butler", "the butler"]
+location = "rv_hall"
+description = "Ottaway, the butler: grey, pale and correct, in black, with a face that had been crying and had stopped."
+presence = "Ottaway, the butler, stood in the hall."
+unknown_topic = '''"I couldn't say, sir," said Ottaway.'''
+unknown_show = '''Ottaway looked at it and shook his head. "No, sir."'''
+
+[[characters.ottaway.greeting]]
+text = '''"Dr Watson, sir. Inspector Hopkins said you might call. The mistress is in the drawing-room; she'll see you, I believe. You'll wish to ask about Saturday, sir, and the master. And the master's study is through there; the Inspector said you were to see anything you liked."'''
+
+[[characters.ottaway.topics.saturday]]
+aliases = ["saturday", "the mistress", "mistress", "mrs ravenhill", "her"]
+text = '''Ottaway hesitated, and then spoke low. "The mistress went with the master to Nine Elms, sir, to see him off, and she sent the carriage home without her: she'd go home with friends, she said. She came in after midnight, sir, in Mr Lanyon's motor car, with mud on her skirt; Tozer, his man, set her down. She told me, sir, to say she'd come home at half past three and been at home all day with a headache. I've said so to the police. I'll not say it to you."'''
+effects = ["clue:ottaway_motor", "set:heard_lanyon"]
+
+[[characters.ottaway.topics.master]]
+aliases = ["the master", "master", "mr ravenhill", "ravenhill", "him"]
+text = '''"A just master, sir, and a hard one. All the summer he was writing letters in the study at night, and twice he went into the country, Bedfordshire, sir, by the tickets, and came back very pleased with himself. On Friday morning two letters came by the first post that made him laugh out loud; he locked them in his pocket-book, sir, and took them with him on Saturday. Copies he kept in the bureau; he always kept copies."'''
+effects = ["clue:ottaway_letters"]
+
+[rooms.rv_drawing]
+name = "The Drawing-Room"
+aliases = ["drawing-room", "drawing room"]
+description = """
+A great pale room with the blinds half down, full of flowers that nobody had arranged. On the piano stood a photograph of Mr Ravenhill in a balloon car, and on a sofa by the window sat a young woman in black, very still. The stair went down to the hall.
+"""
+[rooms.rv_drawing.exits]
+down = { to = "rv_hall", aliases = ["stair", "hall", "out"] }
+out = { to = "rv_hall", aliases = ["hall"] }
+
+[items.piano_photo]
+name = "photograph on the piano"
+aliases = ["photograph", "piano", "flowers", "sofa", "window"]
+location = "rv_drawing"
+scenery = true
+description = "Aylmer Ravenhill in the car of the Halcyon: a broad, bearded, scowling man with a yachting cap and a pair of field-glasses, looking as if he defied the photographer to take him."
+
+[characters.mrs_ravenhill]
+name = "Mrs Ravenhill"
+aliases = ["mrs ravenhill", "cynthia ravenhill", "the widow", "young woman", "woman in black", "widow", "his wife"]
+location = "rv_drawing"
+description = "Mrs Cynthia Ravenhill: thirty or so, fair, very pretty, and very frightened under a stillness she had put on like her black dress."
+presence = "Mrs Ravenhill sat on the sofa by the window."
+unknown_topic = '''"I don't know, Doctor," she said faintly.'''
+unknown_show = '''She looked at it and turned her face away. "I don't know it."'''
+
+[[characters.mrs_ravenhill.greeting]]
+text = '''"Dr Watson." She gave me a cold little hand. "I have told the police everything. I saw my husband off at Nine Elms, and came home with a headache, and was here all Saturday. You may ask me about him, if you must; or about his balloons, which I hated."'''
+
+[[characters.mrs_ravenhill.topics.him]]
+aliases = ["him", "my husband", "husband", "mr ravenhill", "ravenhill", "saturday", "here all saturday", "a headache"]
+text = '''"He was twenty years older than I, Doctor, and he loved balloons and the sea and being right, and not much else. I was a fool to marry him. I am not a fool to be sorry he is dead." She would not say more of Saturday, and kept to her headache.'''
+
+[[characters.mrs_ravenhill.topics.balloons]]
+aliases = ["his balloons", "balloons", "halcyon", "which i hated", "the money", "money", "debts", "dunkley", "mr dunkley"]
+text = '''"Thousands of pounds, Doctor, on gas-bags. Halcyon alone cost four hundred, and he wouldn't pay for her; he said the valve was faulty and he'd see Mr Dunkley in court first. Mr Dunkley came here in July and they shouted at each other in the hall. Dunkley & Son, of Highbury. They'll be paid now, I suppose."'''
+effects = ["clue:unpaid_bill", "set:heard_dunkley"]
+
+[[characters.mrs_ravenhill.topics.lanyon]]
+aliases = ["lanyon", "mr lanyon", "clive lanyon", "the motor car", "motor car", "the motor", "kent", "gravesend", "the marsh", "the clarendon"]
+when = "clue:ottaway_motor|clue:clarendon_tea|clue:tozer_drive|clue:motor_tracks"
+text = '''She was silent a long time. Then she said, "You know, then. Very well. Clive took me in his motor, after Halcyon, down the Dover road; we often followed the ascents so; it was the only way we could be together and not be seen. We lost her at Dartford, and had tea at the Clarendon at Gravesend, and from the window at six we saw her go over the river very low, and Clive said nobody was working her. We went after her along the marsh road in the dusk, and found her down in a field by the sea wall at half past seven. Clive climbed up to the car." She shut her eyes. "He was dead, Doctor, and cold. Quite cold. We ran away. We should have gone for help and we ran away, for fear of what would be said. That is what I have done. It is bad enough."'''
+effects = ["clue:lanyon_found", "set:heard_lanyon"]
+
+[[characters.mrs_ravenhill.shows.glove]]
+text = '''She looked at the glove a long time, and then held out her hand for it. "Mine. You found it there." Then she told me the truth: how Mr Lanyon had taken her in his motor after Halcyon, down the Dover road; how they had had tea at the Clarendon in Gravesend, and seen Halcyon go over the river at six, very low, with nobody working her; how they had found her down by the sea wall at half past seven, and Mr Lanyon had climbed up to the car. "He was dead, Doctor, and cold. Quite cold. And we ran away, for fear of what would be said."'''
+effects = ["clue:lanyon_found", "set:heard_lanyon"]
+
+[rooms.rv_study]
+name = "Mr Ravenhill's Study"
+aliases = ["study"]
+description = """
+A dark, masculine room of leather and mahogany, smelling of cigars: a big desk, a tall walnut bureau with a sloping lid, a barometer on the wall, and shelves of books on ballooning and the sea. The hall was to the east.
+"""
+[rooms.rv_study.exits]
+east = { to = "rv_hall", aliases = ["hall", "out", "door"] }
+out = { to = "rv_hall", aliases = ["hall"] }
+
+[items.study_desk]
+name = "big desk"
+aliases = ["desk", "big desk"]
+location = "rv_study"
+scenery = true
+container = true
+surface = true
+description = "A leather-topped desk with a heap of bills held down by a brass anchor."
+details = [ { when = "loc:coin_rv:study_desk", text = "A sixpence lay in the pen-tray." } ]
+
+[items.coin_rv]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "study_desk"
+coin = true
+description = "A sixpence."
+
+[items.bills]
+name = "bills"
+aliases = ["heap of bills", "brass anchor", "dunkley's bill"]
+location = "rv_study"
+scenery = true
+description = "On top: \"Dunkley & Son, Aeronauts, Highbury. To the balloon Halcyon, 52,000 cubic feet, with car, net and valve, as per contract: £400. THIRD APPLICATION.\" And under it, a solicitor's letter threatening proceedings."
+clue = "unpaid_bill"
+on_examine = [ { effects = ["set:heard_dunkley"] } ]
+
+[items.bureau]
+name = "walnut bureau"
+aliases = ["bureau", "sloping lid", "tall walnut bureau", "copies"]
+location = "rv_study"
+scenery = true
+description = """
+The bureau was not locked. In a pigeon-hole by itself was a bundle marked in red ink "R. June", and in it Mr Ravenhill's copies of two letters he wrote in July, and one answer.
+
+To the Rev. Mr Nethercott, the Vicarage, Upwell: "...whether you witnessed the descent of Captain Rainsford's balloon at Upwell on the evening of 21 June last, and signed a certificate of it..."
+
+To Mr William Leeder, carter, Biggleswade: "...whether on the evening of 21 June last you carted a balloon and car from a field near Biggleswade to the railway station, and for whom..."
+
+And Leeder's answer, in pencil on a sheet of ruled paper: "Sir, I did cart a ballune that night from Mr Dixons stubble to the goods yard Biggleswade for a gentleman a soldier, tall, he give me a sovrin and said say nothing as it was a wager. It went off by the night goods to Wisbech. Yours respeckfully W. Leeder."
+
+There was no copy of the vicar's answer; Ottaway had said the master took Friday's letters with him.
+"""
+clue = "leeder_letter"
+
+[items.barometer]
+name = "barometer"
+aliases = ["barometer on the wall", "shelves", "books", "books on ballooning"]
+location = "rv_study"
+scenery = true
+description = "A ship's barometer, set fair. The books were Glaisher's Travels in the Air, Coxwell, Flammarion, and the Admiralty's sailing directions for the Channel."
+
+# ---------------------------------------------------------------- Victoria Street
+
+[rooms.victoria_street]
+name = "Victoria Street"
+aliases = ["victoria street", "street"]
+description = """
+Victoria Street, long and new and dull, of red-brick offices and flats. At No. 63, to the south, the Meteorological Office, with the day's weather map hung in its window behind glass.
+"""
+[rooms.victoria_street.exits]
+south = { to = "met_office", when = ["ge:left:241", "lt:left:661"], blocked = "The Meteorological Office keeps office hours: ten till five.", aliases = ["meteorological office", "met office", "no 63", "63", "office", "in", "door"] }
+in = { to = "met_office", when = ["ge:left:241", "lt:left:661"], blocked = "The office was shut.", aliases = ["office"] }
+
+[items.weather_window]
+name = "weather map"
+aliases = ["window", "day's weather map", "map in the window"]
+location = "victoria_street"
+scenery = true
+description = "Today's weather: fine, a high over the North Sea. Saturday's has been taken down."
+
+[rooms.met_office]
+name = "The Meteorological Office"
+aliases = ["meteorological office", "met office", "office"]
+description = """
+A long room of desks and clerks and great maps of the British Isles covered with pencilled figures and curving lines. Bound files of the Daily Weather Report stood on a shelf by the counter. The street was to the north.
+"""
+[rooms.met_office.exits]
+north = { to = "victoria_street", aliases = ["street", "out", "door"] }
+out = { to = "victoria_street", aliases = ["street"] }
+
+[items.weather_files]
+name = "files of the Daily Weather Report"
+aliases = ["files", "daily weather report", "weather report", "shelf", "bound files", "maps", "great maps"]
+location = "met_office"
+scenery = true
+description = "The Daily Weather Report, day by day, with the readings from every station at eight in the morning and six in the evening, the wind at the ground, and the movements of the clouds as the observers saw them."
+
+[characters.corfield]
+name = "Mr Corfield"
+aliases = ["corfield", "mr corfield", "clerk", "the clerk"]
+location = "met_office"
+description = "Mr Corfield, a young clerk with ink on his cuffs and a passion for clouds."
+presence = "Mr Corfield stood at the counter."
+unknown_topic = '''"That's not in our records, sir," said Corfield.'''
+unknown_show = '''Corfield looked at it. "Not ours, sir."'''
+
+[[characters.corfield.greeting]]
+text = '''"Good day, sir. Saturday's weather, is it? Everybody's been in about the balloons. Ask me about Saturday, and I'll show you what we have; it's not much above the ground, I'm afraid. Nobody knows much about the upper air."'''
+
+[[characters.corfield.topics.saturday]]
+aliases = ["saturday", "saturday's weather", "the weather", "weather", "the balloons", "the upper air", "upper air", "the clouds", "clouds", "the wind"]
+text = '''He fetched the file and laid it open. "Saturday the 13th, sir. Fine and dry over the south of England; no rain since Tuesday. Wind at the ground light westerly. Our observers at Greenwich and at Tunbridge Wells both noted the clouds: the low haze and cumulus moving from the west all the afternoon, and the high cirrus from the north-west. That's a common enough thing, sir, the wind turning with the height; the higher you go the more it comes round. We've no figures for the speeds, though; you'd want a man with a theodolite."'''
+effects = ["clue:met_winds"]
+
+# ---------------------------------------------------------------- Fleet Street
+
+[rooms.fleet_street]
+name = "Fleet Street"
+aliases = ["fleet street", "street"]
+description = """
+Fleet Street in full roar, with the printers' drays backing into the alleys and the newsboys shouting the midday editions. Under a gilt clock, to the north, the doors of the Daily Courier.
+"""
+[rooms.fleet_street.exits]
+north = { to = "courier_office", aliases = ["daily courier", "courier", "doors", "gilt clock", "in", "office"] }
+in = { to = "courier_office", aliases = ["courier"] }
+
+[rooms.courier_office]
+name = "The Courier's Reporters' Room"
+aliases = ["reporters' room", "office", "courier office"]
+description = """
+A big untidy room up two flights of stairs, full of desks and spikes and the clatter of a dozen typewriters, with a speaking-tube to the composing room and a window on the chimney-pots. The stair went down to the street.
+"""
+[rooms.courier_office.exits]
+down = { to = "fleet_street", aliases = ["stair", "street", "out"] }
+out = { to = "fleet_street", aliases = ["street"] }
+[[rooms.courier_office.details]]
+when = "ge:left:601"
+text = "A copy-boy told me that Miss Askew, who had written the balloon race, did not come in until eleven."
+
+[items.courier_desks]
+name = "desks"
+aliases = ["desk", "spikes", "typewriters", "speaking-tube", "window", "chimney-pots"]
+location = "courier_office"
+scenery = true
+container = true
+description = "Desks heaped with proofs and cuttings, and spikes of copy."
+details = [ { when = "loc:coin_courier:courier_desks", text = "A sixpence lay on an empty desk, under a paperweight shaped like a pig." } ]
+
+[items.coin_courier]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "courier_desks"
+coin = true
+description = "A sixpence."
+
+[characters.askew]
+name = "Miss Askew"
+aliases = ["askew", "miss askew", "leonora askew", "lady journalist", "journalist", "the correspondent"]
+location = "courier_office"
+visible_when = "lt:left:601"
+description = "Miss Leonora Askew: small, quick, freckled, with her hat on the back of her head and a pencil through her hair, typing furiously with two fingers."
+presence = "Miss Askew sat at a typewriter by the window."
+unknown_topic = '''"No idea, Doctor," said Miss Askew, still typing.'''
+unknown_show = '''She glanced at it. "No. Should I know it?"'''
+
+[[characters.askew.greeting]]
+text = '''"Dr Watson? From Sherlock Holmes? Oh, glorious." She stopped typing. "Sit down. You'll want the flight, I suppose; I've told it once in print and I'll tell it again for nothing. Or the shot; I've still got sand in my ears."'''
+
+[[characters.askew.topics.flight]]
+aliases = ["the flight", "flight", "vesper", "the vesper", "your flight", "saturday", "the other balloons", "halcyon", "sirocco"]
+text = '''She pulled out a notebook full of shorthand. "We went straight up through the haze at three thousand feet, and the wind changed the moment we were through it; Mr Dunkley said it always does on such a day. We were six thousand at the most. Looking back about four o'clock I could see a yellow speck far off to the north, low over the river, that must have been Halcyon, and once a second speck by it, which I took for a cloud's shadow; at that distance I couldn't swear to anything. The striped balloon I never saw at all after the start. It's all in the paper, Doctor, except the bits the sub-editor cut."'''
+effects = ["clue:askew_speck"]
+
+[[characters.askew.topics.shot]]
+aliases = ["the shot", "shot", "the gun", "sand in my ears", "the farmer", "hildenborough"]
+text = '''"A quarter past five, near Hildenborough. The sun was getting low and I had my copy to send, so Mr Dunkley was bringing her down to look for a field: we were at fifteen hundred feet or so, and a man in a farmyard below put up a gun, a little one, and fired. We heard the ball go through the skirt over our heads: a crack and a sort of rip. Mr Dunkley swore, and the gas began to go, and we came down two miles on, near Tonbridge. If he'd hit one of us, Doctor! The police say he's the one who killed poor Mr Ravenhill. I don't see how he could have been in two places."'''
+effects = ["clue:vesper_shot"]
+
+# ---------------------------------------------------------------- Highbury
+
+[rooms.highbury]
+name = "Highbury"
+aliases = ["highbury", "road", "street"]
+description = """
+A quiet road of yards and workshops behind Highbury Grove. A pair of tall double doors to the east were painted DUNKLEY & SON, AERONAUTS. BALLOONS FOR EXHIBITION, SPORT AND WAR.
+"""
+[rooms.highbury.exits]
+east = { to = "dunkley_yard", when = "ge:left:181", blocked = "The works had shut for the night.", aliases = ["dunkley & son", "dunkley and son", "doors", "double doors", "works", "yard", "in"] }
+in = { to = "dunkley_yard", when = "ge:left:181", blocked = "The works were shut.", aliases = ["works"] }
+
+[rooms.dunkley_yard]
+name = "Dunkley's Yard"
+aliases = ["yard", "dunkley's yard"]
+description = """
+A cobbled yard full of wicker cars, coils of rope, iron grapnels, and drums of varnish, with a smell like a ship's chandler's. A long shed opened off it to the north, where women were sewing at long tables; a little office stood to the east. The road was to the west.
+"""
+[rooms.dunkley_yard.exits]
+west = { to = "highbury", aliases = ["road", "street", "out", "doors"] }
+out = { to = "highbury", aliases = ["road"] }
+north = { to = "dunkley_shed", aliases = ["shed", "long shed", "varnishing shed"] }
+east = { to = "dunkley_office", aliases = ["office", "little office"] }
+
+[items.wicker_cars]
+name = "wicker cars"
+aliases = ["cars", "wicker", "rope", "coils of rope", "grapnels", "iron grapnels", "drums of varnish", "varnish"]
+location = "dunkley_yard"
+scenery = true
+description = "Balloon cars of osier wicker, new and old, with their rope handles and leather-bound rims; grapnels; trail-ropes; varnish for the envelopes."
+
+[characters.cudlipp]
+name = "Cudlipp"
+aliases = ["cudlipp", "foreman", "the foreman"]
+location = "dunkley_yard"
+description = "Cudlipp, the foreman: a short, broad, deaf, cheerful man with a rope over his shoulder."
+presence = "Cudlipp, the foreman, was coiling rope."
+unknown_topic = '''"Eh? Don't know, sir," said Cudlipp.'''
+unknown_show = '''Cudlipp peered at it. "No, sir."'''
+
+[[characters.cudlipp.greeting]]
+text = '''"Eh? Mr Dunkley? In the shed, sir, with the Vesper; she's come home with a hole in her. Ask me about the Halcyon if you like; I built her car."'''
+
+[[characters.cudlipp.topics.halcyon]]
+aliases = ["the halcyon", "halcyon", "her car", "built her car", "the car"]
+text = '''"Fine car, sir, osier, four foot square, waist-high, with a hoop over for the instruments. Mr Ravenhill said the valve was wrong and wouldn't pay. There was nothing wrong with that valve, sir. He just didn't like paying."'''
+
+[rooms.dunkley_shed]
+name = "The Long Shed"
+aliases = ["long shed", "shed"]
+description = """
+A long whitewashed shed with skylights, where a great dark-red envelope of varnished silk lay spread over the floor in billows, with women kneeling on it, sewing. A tall stout man in his shirt-sleeves walked about on it in his socks, giving orders. The yard was to the south.
+"""
+[rooms.dunkley_shed.exits]
+south = { to = "dunkley_yard", aliases = ["yard", "out"] }
+out = { to = "dunkley_yard", aliases = ["yard"] }
+
+[items.vesper_envelope]
+name = "dark-red envelope"
+aliases = ["envelope", "vesper", "the vesper", "silk", "billows", "dark red envelope", "skirt", "hole", "patch", "women"]
+location = "dunkley_shed"
+scenery = true
+container = true
+description = "Vesper's envelope. Near the skirt, where the silk narrows to the neck, two small round holes had been cut out square and patched, a hand's breadth apart, one where a ball went in and one where it went out. \"A rook rifle,\" said Mr Dunkley, \"from a farmyard at Hildenborough, a quarter past five. I could have wrung the man's neck.\""
+clue = "vesper_patch"
+details = [ { when = "loc:coin_shed:vesper_envelope", text = "A sixpence lay in a fold of the silk, dropped by one of the sewing women." } ]
+
+[items.coin_shed]
+name = "sixpence"
+aliases = ["coin", "silver coin"]
+location = "vesper_envelope"
+coin = true
+description = "A sixpence."
+
+[characters.dunkley]
+name = "Mr Dunkley"
+aliases = ["dunkley", "mr dunkley", "digby dunkley", "stout man", "tall stout man", "the maker"]
+location = "dunkley_shed"
+description = "Mr Digby Dunkley, aeronaut and balloon-maker: a big red-faced man of fifty in his shirt-sleeves and socks, with a voice made for shouting at balloon crews."
+presence = "Mr Dunkley walked about on the envelope in his socks."
+unknown_topic = '''"Don't know and don't care, sir," said Dunkley.'''
+unknown_show = '''Dunkley glanced at it. "Never seen it."'''
+
+[[characters.dunkley.greeting]]
+text = '''"Watson? Holmes's man? Mind the silk, sir, take your boots off or stand on the boards. You'll want to know about Ravenhill and his money, I suppose; everybody does. Or Saturday."'''
+
+[[characters.dunkley.topics.ravenhill]]
+aliases = ["ravenhill", "mr ravenhill", "his money", "money", "the money", "the bill", "four hundred", "the valve", "halcyon"]
+text = '''"Four hundred pounds he owed me for the Halcyon, sir, and the best balloon I ever built, and he said the valve was faulty to get out of paying. I said I'd have the law of him. I'm not sorry he's dead, and I'll say so, and his widow will pay. But I was twenty miles south and a mile high the whole afternoon, with a lady from the Courier writing down every word I said, and you may ask her."'''
+effects = ["clue:unpaid_bill", "clue:dunkley_threat"]
+
+[[characters.dunkley.topics.saturday]]
+aliases = ["saturday", "the flight", "flight", "vesper", "the vesper", "the race", "the wind", "the upper wind"]
+text = '''"We went up fast, through the haze, into the north-west wind at three thousand, as I meant to: on a day like that the top wind's the one to take you far. Orpington at a quarter past four, Sevenoaks a quarter to five; then I let out gas to come down and find a field, and that lunatic at Hildenborough fired at us. Ravenhill hung about low over the river, I'm told, with his heavy sand; and Rainsford, they say, went off south-east like us. I never saw either of 'em after the start."'''
+effects = ["clue:dunkley_flight"]
+
+[rooms.dunkley_office]
+name = "Dunkley's Office"
+aliases = ["office"]
+description = """
+A little office of matchboard, with a desk, a copying-press, a calendar, and a photograph of the old Mr Dunkley going up from Cremorne in 1868. The yard was to the west.
+"""
+[rooms.dunkley_office.exits]
+west = { to = "dunkley_yard", aliases = ["yard", "out"] }
+out = { to = "dunkley_yard", aliases = ["yard"] }
+
+[items.dunkley_desk]
+name = "desk"
+aliases = ["copying-press", "calendar", "photograph", "letter-book", "letters"]
+location = "dunkley_office"
+scenery = true
+description = "The letter-book, open: copies of three demands to Mr Ravenhill for £400, each angrier than the last, and a letter to a solicitor in Gray's Inn. Business as usual in the balloon trade, by the look of it."
+clue = "unpaid_bill"
+
+# ---------------------------------------------------------------- Long Acre
+
+[rooms.long_acre]
+name = "Long Acre"
+aliases = ["long acre", "street"]
+description = """
+Long Acre, the street of the coach-builders, where broughams and landaus stand in the windows beside the first motor cars. On the north side, a pair of great doors stood open on a cavern smelling of petrol: THE CITY AND WEST END MOTOR DEPOT.
+"""
+[rooms.long_acre.exits]
+north = { to = "motor_depot", when = "ge:left:121", blocked = "The motor depot's doors were shut for the night.", aliases = ["motor depot", "depot", "doors", "great doors", "cavern", "garage", "in"] }
+in = { to = "motor_depot", when = "ge:left:121", blocked = "The depot was shut.", aliases = ["depot"] }
+
+[rooms.motor_depot]
+name = "The Motor Depot"
+aliases = ["motor depot", "depot", "garage"]
+description = """
+A great echoing coach-house with a glass roof, full of motor cars in every stage of undress, and men in overalls lying under them. A long green car with brass lamps stood near the doors, its covers caked with grey mud; a chauffeur in livery was washing it down, and a gentleman in a motoring coat stood watching him and smoking. The street was to the south.
+"""
+[rooms.motor_depot.exits]
+south = { to = "long_acre", aliases = ["street", "out", "doors"] }
+out = { to = "long_acre", aliases = ["street"] }
+
+[items.green_car]
+name = "green motor car"
+aliases = ["car", "motor car", "green car", "long green car", "panhard", "covers", "mud", "brass lamps", "lamps"]
+location = "motor_depot"
+scenery = true
+container = true
+description = "A twelve horse-power Panhard, green, with brass lamps and a hood. The tyres were on broad Michelin covers with a ribbed tread, and caked with a pale grey mud, salt-smelling: marsh mud. In a leather pocket on the driver's door was a little revolver."
+clue = "studded_covers"
+
+[items.door_pistol]
+name = "little revolver"
+aliases = ["revolver", "pistol", "leather pocket", "pocket", "driver's door", "lanyon's revolver"]
+location = "motor_depot"
+scenery = true
+description = "A .320 five-shot, nickelled, every chamber loaded. I broke it open and looked down the barrel against the glass roof: dust and a little fluff in the rifling, and no fouling at all. It had not been fired since it was last cleaned, and that was not lately."
+clue = "lanyon_pistol"
+
+[characters.tozer]
+name = "Tozer"
+aliases = ["tozer", "chauffeur", "the chauffeur", "man in livery"]
+location = "motor_depot"
+description = "Tozer, Mr Lanyon's chauffeur: a sharp young man in a green livery, with his sleeves rolled up and a sponge in his hand."
+presence = "Tozer, the chauffeur, was washing the green car."
+unknown_topic = '''"Ask the guv'nor, sir," said Tozer.'''
+unknown_show = '''Tozer looked at it and went on with his sponge. "No, sir."'''
+
+[[characters.tozer.greeting]]
+text = '''"Sir? The car? Twelve horse Panhard, the best on the road; she'll do thirty on the level if the police ain't looking. You can ask me about her, sir."'''
+
+[[characters.tozer.topics.car]]
+aliases = ["her", "the car", "car", "the panhard", "panhard", "the covers", "covers", "the mud", "mud"]
+text = '''"Michelins, sir, ribbed; they'll hold on anything. That's marsh mud on 'em, from Saturday; I'm getting it off." He grinned. "You'll want to know where, I expect."'''
+
+[[characters.tozer.topics.saturday]]
+aliases = ["saturday", "where", "the guv'nor", "guv'nor", "kent", "the drive"]
+when = "!met:lanyon"
+text = '''Tozer's sponge stopped, and he looked across at the gentleman in the motoring coat. "Saturday's the guv'nor's business, sir, not mine. The car I'll talk about all day."'''
+
+[[characters.tozer.topics.saturday]]
+aliases = ["saturday", "where", "the guv'nor", "guv'nor", "kent", "the drive"]
+when = "met:lanyon"
+text = '''Tozer looked at Mr Lanyon, who nodded wearily. "Down the Dover road after the yellow balloon, sir, the guv'nor and a lady. Lost it at Dartford. Tea at the Clarendon at Gravesend, half past five till ten past seven, me in the yard with the car. Then out along the marsh road to Higham, slow, with the lamps lit, looking for it; and we found it, down by the sea wall, half past seven. The guv'nor got out and went to it, and come back white, and said 'Drive.' And I drove."'''
+effects = ["clue:tozer_drive"]
+
+[characters.lanyon]
+name = "Mr Lanyon"
+aliases = ["lanyon", "mr lanyon", "clive lanyon", "gentleman", "gentleman in a motoring coat", "the motorist", "motorist"]
+location = "motor_depot"
+description = "Mr Clive Lanyon: thirty-four, handsome, sunburnt, in a long motoring coat, with the look of a man who has not slept since Saturday."
+presence = "Mr Lanyon stood watching, and smoking."
+unknown_topic = '''"I've nothing to say about that," said Lanyon.'''
+unknown_show = '''Lanyon looked at it, and away. "No."'''
+
+[[characters.lanyon.greeting]]
+text = '''"Watson? Holmes's friend." He threw his cigarette away. "I suppose I knew somebody would come. You'll want to know about Saturday. Ask me, then. I'll tell you as much as I can, for a lady's sake, which may not be much."'''
+
+[[characters.lanyon.topics.saturday]]
+aliases = ["saturday", "the race", "the drive", "kent", "the balloon", "halcyon", "a lady's sake", "the lady", "mrs ravenhill"]
+text = '''"I drove down into Kent on Saturday afternoon to watch the race; I often do. I won't tell you who was with me. I had tea at Gravesend. I saw the Halcyon pass over the river at six, low, and later I saw her down on the marsh by Higham, and I went to her, and Ravenhill was dead in the car. I did not kill him, Watson. He'd been dead some time; he was cold. I should have gone for the police, and I didn't, and I shall be ashamed of it all my life. That's all."'''
+effects = ["clue:lanyon_found"]

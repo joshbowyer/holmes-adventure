@@ -16,7 +16,8 @@ from holmes.engine.parser import DIRECTIONS, Command, build_verb_map, parse
 PRONOUNS = {"him", "her", "them", "he", "she"}
 from holmes.engine.state import GameState
 from holmes.engine.story import Story, as_list
-from holmes.puzzles import cipher, compartments, cylinder, morse, playfair, posy, shadows, switchboard
+from holmes.puzzles import (cipher, compartments, cylinder, morse, playfair, posy, shadows,
+                            switchboard, track)
 from holmes.puzzles.seating import has_seating, seat, show_plan, unseat
 from holmes.puzzles.timeline import arrange, has_timeline, show_board
 
@@ -44,7 +45,8 @@ UNTIMED = {"notebook", "hint", "help", "save", "quit", "inventory", "exits", "ac
            "cylinders", "play", "source", "plates", "date",
            "problems", "problem", "keys", "train", "place", "unplace", "map",
            "wires", "square", "board", "plug", "unplug",
-           "bouquets", "bouquet", "handbooks", "handbook", "lookup"}
+           "bouquets", "bouquet", "handbooks", "handbook", "lookup",
+           "chart", "plot", "unplot"}
 
 CAB_WORDS = {"cab", "hansom", "growler", "four-wheeler", "a", "the", "to", "back", "by",
              "in", "please", "us", "me", "fly", "train", "rail", "railway"}
@@ -87,6 +89,7 @@ class Game:
         self.failed = False
         self.verb_now: str | None = None     # the verb of the command being played
         self.rode = False                    # it was a cab ride, which spends its own time
+        self.forced_accuse = False           # the case itself put the question (no backing out)
 
     @staticmethod
     def _moved_things(story) -> set[str]:
@@ -386,10 +389,15 @@ class Game:
                 from holmes.puzzles.court import run_sitting
                 run_sitting(self, args[0])
             elif kind == "accuse":
+                # the case puts the question now (an inquest, a committee): no drawing back
                 from holmes.puzzles import run_final
-                run_final(self)
-                if self.finished:
-                    return
+                self.forced_accuse = True
+                try:
+                    run_final(self)
+                finally:
+                    self.forced_accuse = False
+                if self.finished or self.state is not st:
+                    return                   # closed, or begun again from the start
             elif kind == "ending":
                 # a bad ending met in play (too late, the wrong place): shown in full and
                 # counted like a wrong accusation; the effects after it set the case back
@@ -1119,7 +1127,15 @@ class Game:
         between = t.get("between", {})
         if a == b:                           # "city city" may override `same`
             return int(between.get(f"{a} {a}", t.get("same", t.get("default", 0))))
-        return int(between.get(f"{a} {b}", between.get(f"{b} {a}", t.get("default", 0))))
+        # a place may also have a `region` ("london", "kent"), so one entry ("london
+        # gravesend") can stand for a ride from any zone of it
+        ra, rb = places[src].get("region"), places[dst].get("region")
+        for x, y in ((a, b), (a, rb), (ra, b), (ra, rb)):
+            if x and y and x != y:
+                for key in (f"{x} {y}", f"{y} {x}"):
+                    if key in between:
+                        return int(between[key])
+        return int(t.get("default", 0))
 
     def do_cab(self, cmd: Command) -> None:
         if not self.story.case.get("travel"):
@@ -1147,7 +1163,7 @@ class Game:
             if minutes is not None and not mark:
                 mark = f"  (about {minutes} minutes)"
             lines.append(f"  {p.get('name', self.story.rooms[rid]['name'])}{mark}")
-        self.say("PLACES IN LONDON", "heading")
+        self.say(self.story.case["travel"].get("title", "PLACES IN LONDON"), "heading")
         self.io.raw("\n".join(lines) + "\n")
         self.note("[CAB TO <place> from the street, or GO TO <place>.]")
         if self.story.case["travel"].get("time") and not here:
@@ -1244,8 +1260,12 @@ class Game:
                      "\n|                 PLUG <letter> INTO <position> puts a call there,"
                      "\n|                 PLUG <letter> NOWHERE if it was never connected,"
                      "\n|                 UNPLUG <letter> takes one off")
+        if track.has_track(self):
+            text += ("\n| Chart:          CHART draws the squared map, and what you have plotted;"
+                     "\n|                 PLOT <name> <hour> AT <square> marks where one was"
+                     "\n|                 at that hour; UNPLOT <name> <hour> clears it")
         if compartments.has_compartments(self):
-            text += ("\n| Carriage:       TRAIN shows who sat in which compartment;"
+            text += ("\n| Carriage:      TRAIN shows who sat in which compartment;"
                      "\n|                 PLACE <name> IN <number> puts a passenger there,"
                      "\n|                 UNPLACE <name> takes one out")
         if playfair.has_playfair(self):
@@ -1335,6 +1355,24 @@ class Game:
         if not self._no_posies():
             text = cmd.obj if cmd.word == "look up" else self._rest(cmd)
             posy.look_up(self, text)
+
+    def _no_chart(self) -> bool:
+        if track.has_track(self):
+            return False
+        self.fail("There is no chart to be plotted in this case.")
+        return True
+
+    def do_chart(self, cmd: Command) -> None:
+        if not self._no_chart():
+            track.show_chart(self)
+
+    def do_plot(self, cmd: Command) -> None:
+        if not self._no_chart():
+            track.plot(self, self._rest(cmd))
+
+    def do_unplot(self, cmd: Command) -> None:
+        if not self._no_chart():
+            track.unplot(self, self._rest(cmd))
 
     def _no_carriage(self) -> bool:
         if compartments.has_compartments(self):
@@ -1483,6 +1521,21 @@ class Game:
         if e.get("title"):
             self.say(e["title"], "title")
         self.say(e["text"])
+
+    def restart_case(self) -> None:
+        """Off on the wrong track: the case begins again from the very start. Only the
+        tally survives (wrong conclusions, hints bought, turns): the notebook, the purse
+        and the world are as they were at the beginning."""
+        old = self.state
+        new = GameState.new(self.story)
+        new.wrong, new.hints_bought, new.turns = old.wrong, old.hints_bought, old.turns
+        self.state = new
+        self.last = None
+        self.say(self.story.title.upper(), "heading")
+        self.say(self.story.case.get("intro", ""))
+        if self.story.case.get("intro_note"):
+            self.say(self.story.case["intro_note"], "system")
+        self.enter(new.room)
 
     def case_closed(self) -> None:
         st, story = self.state, self.story

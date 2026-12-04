@@ -1,0 +1,258 @@
+[final]
+type = "track"
+intro = "\"Before you name anybody, Doctor,\" said the Chief Constable, \"show us where these balloons were. Mr Holmes says that is the whole of it.\" Lumsden spread Holmes's squared map upon the table under the lamp."
+forced_text = "The committee was waiting, and the Chief Constable was drumming his fingers. There was no drawing back now: I must answer, one way or the other."
+good = "good"
+default_wrong = "wrong_default"
+
+[final.wrong_track]
+ending = "astray"
+text = "[Watson went off on the wrong track: the facts that would have shown the truth were never found. Wrong conclusions so far: {wrong}. The case begins again, on Monday morning in Baker Street.]"
+
+[final.track]
+title = "HOLMES'S MAP OF KENT, IN FIVE-MILE SQUARES"
+intro = "I laid my pencil upon the squares, and began."
+cols = "ABCDEFGHIJ"
+rows = 6
+legend = [
+  "Each square is five miles a side; Nine Elms lies in the middle of A1. Mark where each balloon was at each hour, as best the evidence shows.",
+]
+hours = [
+  { id = "4", label = "4 p.m.", aliases = ["four", "4pm", "4 00", "four o'clock"] },
+  { id = "5", label = "5 p.m.", aliases = ["five", "5pm", "5 00", "five o'clock"] },
+  { id = "6", label = "6 p.m.", aliases = ["six", "6pm", "6 00", "six o'clock"] },
+  { id = "7", label = "7 p.m.", aliases = ["seven", "7pm", "7 00", "seven o'clock"] },
+]
+answer = { "halcyon:4" = "B1", "halcyon:5" = "D1", "halcyon:6" = "E1", "halcyon:7" = "F1", "sirocco:4" = "B1", "sirocco:5" = "D1", "sirocco:6" = "F3", "sirocco:7" = "H5" }
+wrong_ending = "wrong_chart"
+incomplete_ending = "wrong_chart"
+
+[final.track.craft.halcyon]
+name = "Halcyon"
+mark = "H"
+aliases = ["halcyon", "ravenhill's balloon", "the yellow balloon", "yellow"]
+
+[final.track.craft.sirocco]
+name = "Sirocco"
+mark = "S"
+aliases = ["sirocco", "rainsford's balloon", "the captain's balloon", "striped", "the striped balloon"]
+when = "clue:ascents|met:rainsford|clue:rainsford_claim"
+
+[final.track.marks]
+A1 = { short = "N.Elms", name = "Nine Elms" }
+B1 = { short = "Grnwch", name = "Greenwich" }
+C1 = { short = "Woolw.", name = "Woolwich" }
+D1 = { short = "Dartf.", name = "Dartford" }
+E1 = { short = "Gravs.", name = "Gravesend" }
+F1 = { short = "Higham", name = "Higham" }
+G1 = { short = "Roch.", name = "Rochester" }
+H1 = { short = "Rainhm", name = "Rainham" }
+I1 = { short = "Sittbn", name = "Sittingbourne" }
+J1 = { short = "Favshm", name = "Faversham" }
+A2 = { short = "Clapm", name = "Clapham" }
+B2 = { short = "Lewish", name = "Lewisham" }
+C2 = { short = "Bexley", name = "Bexley" }
+D2 = { short = "Swanly", name = "Swanley" }
+E2 = { short = "Meophm", name = "Meopham" }
+G2 = { short = "Aylesf", name = "Aylesford" }
+A3 = { short = "Croydn", name = "Croydon" }
+C3 = { short = "Orping", name = "Orpington" }
+E3 = { short = "Wrothm", name = "Wrotham" }
+F3 = { short = "Mallng", name = "West Malling" }
+G3 = { short = "Maidst", name = "Maidstone" }
+I3 = { short = "Lenham", name = "Lenham" }
+B4 = { short = "Westrm", name = "Westerham" }
+D4 = { short = "Svnoks", name = "Sevenoaks" }
+G4 = { short = "Marden", name = "Marden" }
+J4 = { short = "Ashfd", name = "Ashford" }
+E4 = { short = "Hldnbr", name = "Hildenborough" }
+E5 = { short = "Tonbr.", name = "Tonbridge" }
+H5 = { short = "Staplh", name = "Staplehurst" }
+C6 = { short = "E.Grin", name = "East Grinstead" }
+F6 = { short = "Goudh.", name = "Goudhurst" }
+H6 = { short = "Cranbk", name = "Cranbrook" }
+I6 = { short = "Biddn.", name = "Biddenden" }
+
+# ---------------------------------------------------------------- the questions
+
+[[final.questions]]
+id = "who"
+prompt = "Who killed Aylmer Ravenhill?"
+options = [
+  { id = "fagg", label = "Jesse Fagg, the farmer of Hildenborough" },
+  { id = "rainsford", label = "Captain Rainsford, alone in the Sirocco", when = "met:rainsford" },
+  { id = "lanyon", label = "Mr Clive Lanyon, the motorist", when = "met:lanyon|clue:ottaway_motor|clue:clarendon_tea|clue:motor_tracks" },
+  { id = "mrs", label = "Mrs Ravenhill, his young wife", when = "met:mrs_ravenhill" },
+  { id = "dunkley", label = "Mr Dunkley, aloft in the Vesper", when = "met:dunkley|clue:courier_vesper" },
+  { id = "catchpole", label = "Joe Catchpole, his balloon hand", when = "met:catchpole|clue:sand_wet_log|clue:wet_bags" },
+]
+
+[[final.questions]]
+id = "how"
+prompt = "How was he killed?"
+options = [
+  { id = "rifle", label = "Shot from the ground below with a rook rifle" },
+  { id = "air", label = "Shot with a revolver from another balloon", when = "clue:bullet_320" },
+  { id = "landing", label = "Shot with a pocket pistol at the landing", when = "clue:motor_tracks|clue:glove|met:lanyon" },
+  { id = "climbed", label = "Struck down by a man who got into the car" },
+]
+
+[[final.questions]]
+id = "where"
+prompt = "Where, and when?"
+options = [
+  { id = "hild", label = "Over Hildenborough, at a quarter past five" },
+  { id = "dartford", label = "Over the Dartford marshes, at about ten to five", when = ["clue:chart_halcyon", "clue:halcyon_log|clue:crack"] },
+  { id = "higham", label = "On the Higham marsh, at about half past seven", when = "clue:motor_tracks|clue:glove|clue:landing_time" },
+  { id = "gravesend", label = "Over Gravesend, at about six in the evening", when = "clue:lusted_six|clue:clarendon_tea" },
+]
+
+[[final.questions]]
+id = "log"
+prompt = "What is false in Captain Rainsford's log?"
+options = [
+  { id = "nothing", label = "Nothing: it is a true record of the Sirocco's flight" },
+  { id = "heights", label = "Its heights: he flew lower than he wrote it down", when = "clue:rainsford_log|clue:rainsford_claim" },
+  { id = "places", label = "Its places: below three thousand feet the wind was west", when = ["clue:chart_sirocco", "clue:rainsford_log|clue:rainsford_claim", "clue:pilot_low_mid|clue:met_winds", "clue:box_458|clue:lusted_six|clue:met_winds|clue:crack"] },
+  { id = "times", label = "Its times: he came down an hour later than he says", when = "clue:rainsford_log|clue:rainsford_claim" },
+]
+
+[[final.questions]]
+id = "why"
+prompt = "Why was he killed?"
+options = [
+  { id = "cup", label = "To win the Gaythorne Cup, its 100 guineas and its name" },
+  { id = "record", label = "To keep the June record from being shown a fraud on Monday", when = "clue:nethercott_letter|clue:leeder_letter" },
+  { id = "love", label = "For love of his wife, and for the fortune she would bring", when = "clue:ottaway_motor|clue:clarendon_tea|clue:lanyon_found" },
+  { id = "debt", label = "Over the £400 he would not pay Mr Dunkley for Halcyon", when = "clue:unpaid_bill" },
+  { id = "birds", label = "Out of a farmer's hatred of balloons over his pheasants" },
+]
+
+[[final.questions]]
+id = "sand"
+prompt = "Who wetted Halcyon's ballast, and why?"
+options = [
+  { id = "rain", label = "Nobody: the sand lay out in the rain on Friday night" },
+  { id = "captain", label = "The Captain, so as to slow Halcyon and come up with her", when = "clue:sand_wet_log|clue:wet_bags" },
+  { id = "catchpole", label = "Catchpole, his own hand, paid by a bookmaker to slow her", when = "clue:doggett_book|clue:catchpole_owns" },
+  { id = "dunkley", label = "Mr Dunkley, so that his own Vesper should win the cup", when = "met:dunkley" },
+]
+
+[[final.questions]]
+id = "fagg"
+prompt = "At which balloon did Jesse Fagg fire on Saturday evening?"
+options = [
+  { id = "halcyon", label = "The Halcyon, Mr Ravenhill's yellow balloon" },
+  { id = "vesper", label = "The Vesper, Mr Dunkley's dark red balloon", when = "clue:courier_vesper|clue:vesper_shot|clue:vesper_patch|clue:mrs_fagg_dark|clue:fagg_dark" },
+  { id = "sirocco", label = "The Sirocco, the Captain's striped balloon", when = "met:rainsford" },
+  { id = "none", label = "At none: he shot at rooks, and boasted after" },
+]
+
+[final.solution]
+who = "rainsford"
+how = "air"
+where = "dartford"
+log = "places"
+why = "record"
+sand = "catchpole"
+fagg = "vesper"
+
+[[final.wrong]]
+answers = { who = "fagg" }
+ending = "wrong_fagg"
+
+[[final.wrong]]
+answers = { who = "lanyon" }
+ending = "wrong_lovers"
+
+[[final.wrong]]
+answers = { who = "mrs" }
+ending = "wrong_lovers"
+
+[[final.wrong]]
+answers = { who = "dunkley" }
+ending = "wrong_dunkley"
+
+[[final.wrong]]
+answers = { who = "catchpole" }
+ending = "wrong_catchpole"
+
+# ---------------------------------------------------------------- endings
+
+[endings.good]
+title = "The Wind at Two Thousand Feet"
+text = """
+"The Captain's log is true in every height, gentlemen," I said, "and false in every place. He copied his heights from his aneroid, honestly, for he knew this instrument would be opened tonight and compared with them. But a barograph shows only how high a balloon flew, and when. Where it went depends on the wind at that height; and on Saturday, as Mr Burgoyne's pilot balloon, the Meteorological Office, and Halcyon's own course down the river at two thousand feet as late as six o'clock all agree, the wind below three thousand feet blew from the west all the afternoon, and only above it from the north-west."
+
+I laid the two charts side by side. "Until five minutes to five Sirocco never rose above three thousand feet. She went due east, down the river, as Halcyon did; at four o'clock they were together over Greenwich, and at ten minutes to five, over the Dartford marshes, at the same height, within hail. Mr Ravenhill wrote 'Hailed from' in his log at 4:48 and wrote no more. A watchman on the marshes heard the shot. After it, Sirocco threw out ballast, rose into the north-west wind, and was carried away south-east, to come down at Biddenden at half past seven, the longest flight of the day. The Captain wrote his two winds into his log in the wrong order: the same end, by another road. Over Sevenoaks at five he never was."
+
+"And why?" said the Chief Constable.
+
+"Because tonight Mr Ravenhill meant to show this committee that the Captain's record of June was a fraud: that he came down at Biggleswade, not at Upwell, and that the vicar who signed his certificate was in Switzerland at the time. He had the carter's letter and the vicar's. A record is a small thing to kill for; but on that record stand a company, a marriage, and a name. He bought the revolver in Vigo Street on Friday."
+
+Captain Rainsford had not moved while I spoke. When I had done, he took his claim from the table, folded it once, and laid it down again. "You have made a very pretty chart, Doctor," said he. Then Hopkins's hand was on his shoulder, and he rose and went with him without another word.
+
+The farmer Fagg was let out of the cells at Gravesend the next morning, with a caution about rook rifles and balloons. Joe Catchpole lost his place, and Mr Doggett his licence. The Gaythorne Cup, by a vote of the committee, was not awarded that year.
+
+"A balloon has no will of its own, Watson," said Holmes, as they carried him down the Club's steps to the cab. "It is the most honest witness in the world, if one will only ask it the right question. You asked it. I could not have done better; I should only have done it sitting down."
+"""
+
+[endings.astray]
+title = "Off on the Wrong Track"
+text = """
+I said what I had, and I watched the committee's faces as I said it, and I knew before I had done that it would not serve. I had been to a great many places that day and seen a great many people, and I had a great many facts; but they were not the facts that mattered, and I could not make them into a case. The Chief Constable heard me out with a soldier's courtesy and thanked me.
+
+The farmer went before the Gravesend bench in the morning and was committed for trial. The Gaythorne Cup was awarded, by a vote of the committee, to Captain Rainsford for the longest flight of the day.
+
+"You went off on the wrong track, Watson," said Holmes in the cab, not unkindly. "We all do. The art is to know it before nine o'clock." He was silent for a long while after that, looking out at the lamps. "We will begin again," he said at last. "From the beginning."
+"""
+
+[endings.wrong_chart]
+title = "A Chart That Would Not Serve"
+text = """
+I marked my squares, and Lumsden held the lamp, and the committee leaned over the map; and the Captain, at the end of the table, very politely pointed out where the balloons could not have been. The winds would not carry them so; the sightings were against me; my squares contradicted my own story. I had the facts in my notebook, I think, but I had put them together wrongly, and a wrong chart before men who know the air is worse than none.
+
+"Work it again, Watson," said Holmes, afterwards. "Height and hour, and the wind at that height. It is only arithmetic."
+"""
+
+[endings.wrong_default]
+title = "Not the Whole of It"
+text = """
+I laid my case before the committee, and they heard it gravely. But it did not hang together: one piece or another was wrong, and the Captain, the Chief Constable and Mr Lumsden each in turn found the place where it gave. The committee adjourned until the morning without a word to the police, and the farmer stayed in the cells at Gravesend.
+
+"Some of it was right, Watson," said Holmes. "Not enough. Look again at what you have."
+"""
+
+[endings.wrong_fagg]
+title = "The Farmer's Rifle"
+text = """
+I told them that the Kent police were right, and that Jesse Fagg had fired his rook rifle at Halcyon and killed her owner. The Chief Constable nodded with every sign of satisfaction. But Hopkins sat silent, and Holmes looked at the ceiling.
+
+The farmer was committed for trial at the Maidstone assizes. A fortnight later his counsel put Miss Askew of the Daily Courier in the box, with Vesper's skirt and the hole in it, and the jury acquitted him in eleven minutes. Nobody else was ever charged.
+
+"A man fires at a balloon, Watson, and a man in a balloon is shot," said Holmes. "It is not the same as saying that the one is the other."
+"""
+
+[endings.wrong_lovers]
+title = "Two Who Ran Away"
+text = """
+I told them that Mrs Ravenhill and Mr Lanyon had followed Halcyon down into Kent in his motor car, found her down on the Higham marsh, and killed her owner there. It was true that they had followed her, and true that they had found her, and true that they had fled. It was not true that they had killed him; and when the police surgeon came to give his evidence on how long the man had been dead, and the barograph showed what it showed, the case fell to pieces, and took two reputations with it.
+
+"They ran away, Watson," said Holmes. "People who have done murder do that. So do people who have only done something foolish."
+"""
+
+[endings.wrong_dunkley]
+title = "The Unpaid Maker"
+text = """
+I told them that Digby Dunkley, who had built Halcyon and had not been paid for her, had shot her owner from Vesper's car. It was a fine motive. But Miss Askew had been in that car all the afternoon, and Vesper had been a mile high and twenty miles to the south; and Miss Askew, who writes for the Courier, wrote about me.
+
+"You chose the man with a reason, Watson," said Holmes. "The air does not care for reasons."
+"""
+
+[endings.wrong_catchpole]
+title = "The Wet Sand"
+text = """
+I told them that Joe Catchpole, who had wetted his master's ballast, had killed him. He had wetted it, and he had been paid for it, and he wept and said so. But he had never left the ground at Nine Elms, and no man has yet shot another through the head at twenty miles.
+
+"A small rogue, Watson," said Holmes, "and you have hanged a great crime on him. He will not thank you, and neither will the real one, who will laugh."
+"""

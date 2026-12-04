@@ -976,7 +976,37 @@ Exploration premises:
   (now clock timers); ASK <person> TO <request> and TELL <person> ABOUT <subject> now
   reach topics; **two answer choices of the same kind (two money motives) must each say
   whose or which**, or a player's right idea reads as the wrong choice.
-- Next step from here (2026-12-02): The Balloon Race, then the user chooses again from
+- **The Balloon Race, the user's choices** (2026-12-03): **accusation only** (no
+  followup, no chase); **plot the track**: the final puzzle places the balloon on a
+  gridded map hour by hour from winds aloft, ballast and gas, checked against
+  sightings, with an hour or two left to infer; **the two-thirds clock** (the
+  solution's work about two-thirds of the time; everything, noise included, far more);
+  **bigger still** than Flowers (50+ rooms, more noise threads to get lost in).
+- **The Balloon Race built** (2026-12-03): case id `balloon`, Monday 15 September 1902,
+  London and Kent, sixpences: 55 rooms, 33 people, 71 clues, 12 sixpences. One day, 8:30
+  a.m. to 9 p.m., when the Aero Club's committee sits and the accusation is put (forced:
+  no drawing back). The solution's work takes about 65% of the day; the noise threads
+  together take about twice the day. HINT "ready" at about 93% of the walkthrough. Plan
+  in `spoilers/stories/balloon/bible.md`. New engine:
+  - Final type `track` (`holmes/puzzles/track.py`): `final.track` = {title, intro, cols
+    ("ABCDEFGHIJ"), rows, legend, marks {square: {short (6 letters at most), name}},
+    craft {key: {name, mark (one letter), aliases, when}}, hours [{id, label, aliases}],
+    answer {"craft:hour": square}, wrong_ending, incomplete_ending}. CHART draws the
+    squared map with what is plotted, PLOT <craft> <hour> AT <square>, UNPLOT; kept in
+    `state.attribution`. The chart is settled before the questions, like the carriage.
+  - **The wrong track** (the rule above): `final.wrong_track` = {ending, text} plays when
+    an answer is wrong and some right choice was never offered (or a craft never known);
+    `Game.restart_case()` then begins the case again from the start, keeping only the
+    tally (wrong conclusions, hints bought, turns). A wrong answer with the evidence in
+    hand is an ordinary wrong ending.
+  - The `accuse` effect now forces the question: no Enter to draw back, no "final word?"
+    (`final.forced_text` says so).
+  - Travel places may have a `region` ("london", "kent"), so one `between` entry
+    ("london gravesend") times a ride from any zone of it; `case.travel.title` heads MAP.
+  - `[test] noise`: lists of commands, each from a fresh game, that walk the threads the
+    walkthrough cannot fit into the day; with the walkthrough they must find every clue.
+  Not yet played.
+- Next step from here (2026-12-03): the user plays The Balloon Race, then chooses again from
   the hooks left above (Coronation, Thousand Miles, Game Book, Polling Day, Reading
   Room), bigger and more open, per the direction above. Census Night stays the
   finale (built last of the main cases); Letters from Sussex (the Wiggins unlockable)

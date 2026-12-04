@@ -16,6 +16,7 @@ from holmes.puzzles.seating import SeatingPuzzle
 from holmes.puzzles.shadows import ShadowsPuzzle
 from holmes.puzzles.switchboard import SwitchboardPuzzle
 from holmes.puzzles.timeline import TimelinePuzzle
+from holmes.puzzles.track import TrackPuzzle
 
 PUZZLES = {
     "accuse": AccusePuzzle,
@@ -27,6 +28,7 @@ PUZZLES = {
     "cipher": CipherPuzzle,
     "compartments": CompartmentsPuzzle,
     "switchboard": SwitchboardPuzzle,
+    "track": TrackPuzzle,
 }
 
 
