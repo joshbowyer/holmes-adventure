@@ -969,7 +969,13 @@ Exploration premises:
   `state.decoded` as "qid:bid"; finds that deal a bouquet or book say where to see it.
   The validator checks every reading fits its book. HINT "ready" at about 95% of the
   walkthrough. A fresh reviewer's subtlety and fairness pass was applied before play. Plan
-  in `spoilers/stories/flowers/bible.md`. Not yet played.
+  in `spoilers/stories/flowers/bible.md`. Played and finished 2026-12-03: "that was
+  good". Fixed in play: a bare exit name ("back") did not move; a find's note implied
+  a book was taken; a book a character held could not be had (now she hands it over);
+  a hint named a place not on the map; a reply due "in ten minutes" counted commands
+  (now clock timers); ASK <person> TO <request> and TELL <person> ABOUT <subject> now
+  reach topics; **two answer choices of the same kind (two money motives) must each say
+  whose or which**, or a player's right idea reads as the wrong choice.
 - Next step from here (2026-12-02): The Balloon Race, then the user chooses again from
   the hooks left above (Coronation, Thousand Miles, Game Book, Polling Day, Reading
   Room), bigger and more open, per the direction above. Census Night stays the
