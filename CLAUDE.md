@@ -1004,6 +1004,15 @@ Exploration premises:
     `wrong_note` (user, 2026-12-05: a wrong chart gave no idea where it went wrong) notes
     which craft's track is wrong, never which hour. **A hint that teaches a method must
     teach it exactly**: "the height at each hour" sent the player to the wrong square.
+  **Played 2026-12-05, given up at the chart** (every answer right, one square wrong;
+  the user asked to have it explained). The user's verdict: the killer was plain from the
+  start (only three balloons aloft, and an early account cleared the man on the ground),
+  so the case was all proof and no doubt; and an exact chart with no slack made one
+  square a whole failure. Lessons: **the setting must not shrink the field to one by
+  itself** (who could physically have done it has to include several people, with the
+  doubt lasting until late, per "Never only two real suspects"); **a worked final
+  puzzle should judge what matters, with slack where the evidence is loose** (a
+  tolerance, or only the hours a deduction rests on), and should help find the error.
   - **The wrong track** (the rule above): `final.wrong_track` = {ending, text} plays when
     an answer is wrong and some right choice was never offered (or a craft never known);
     `Game.restart_case()` then begins the case again from the start, keeping only the
