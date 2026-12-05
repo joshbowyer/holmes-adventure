@@ -175,8 +175,8 @@ description = """
 Victoria Street, long and new and dull, of red-brick offices and flats. At No. 63, to the south, the Meteorological Office, with the day's weather map hung in its window behind glass.
 """
 [rooms.victoria_street.exits]
-south = { to = "met_office", when = ["ge:left:241", "lt:left:661"], blocked = "The Meteorological Office keeps office hours: ten till five.", aliases = ["meteorological office", "met office", "no 63", "63", "office", "in", "door"] }
-in = { to = "met_office", when = ["ge:left:241", "lt:left:661"], blocked = "The office was shut.", aliases = ["office"] }
+south = { to = "met_office", when = ["ge:left:421", "lt:left:841", "eq:day:2"], blocked = "The Meteorological Office keeps office hours: ten till five, and not on Sundays.", aliases = ["meteorological office", "met office", "no 63", "63", "office", "in", "door"] }
+in = { to = "met_office", when = ["ge:left:421", "lt:left:841", "eq:day:2"], blocked = "The office was shut.", aliases = ["office"] }
 
 [items.weather_window]
 name = "weather map"
@@ -241,7 +241,11 @@ A big untidy room up two flights of stairs, full of desks and spikes and the cla
 down = { to = "fleet_street", aliases = ["stair", "street", "out"] }
 out = { to = "fleet_street", aliases = ["street"] }
 [[rooms.courier_office.details]]
-when = "ge:left:601"
+when = ["eq:day:1", "ge:left:481"]
+text = "A copy-boy told me that Miss Askew, who had written the balloon race, would be in at four to write it up for Monday's paper."
+
+[[rooms.courier_office.details]]
+when = ["eq:day:2", "ge:left:781"]
 text = "A copy-boy told me that Miss Askew, who had written the balloon race, did not come in until eleven."
 
 [items.courier_desks]
@@ -264,7 +268,7 @@ description = "A sixpence."
 name = "Miss Askew"
 aliases = ["askew", "miss askew", "leonora askew", "lady journalist", "journalist", "the correspondent"]
 location = "courier_office"
-visible_when = "lt:left:601"
+visible_when = ["lt:left:781", "eq:day:2|lt:left:481"]
 description = "Miss Leonora Askew: small, quick, freckled, with her hat on the back of her head and a pencil through her hair, typing furiously with two fingers."
 presence = "Miss Askew sat at a typewriter by the window."
 unknown_topic = '''"No idea, Doctor," said Miss Askew, still typing.'''
@@ -275,8 +279,8 @@ text = '''"Dr Watson? From Sherlock Holmes? Oh, glorious." She stopped typing. "
 
 [[characters.askew.topics.flight]]
 aliases = ["the flight", "flight", "vesper", "the vesper", "your flight", "saturday", "the other balloons", "halcyon", "sirocco"]
-text = '''She pulled out a notebook full of shorthand. "We went straight up through the haze at three thousand feet, and the wind changed the moment we were through it; Mr Dunkley said it always does on such a day. We were six thousand at the most. Looking back about four o'clock I could see a yellow speck far off to the north, low over the river, that must have been Halcyon, and once a second speck by it, which I took for a cloud's shadow; at that distance I couldn't swear to anything. The striped balloon I never saw at all after the start. It's all in the paper, Doctor, except the bits the sub-editor cut."'''
-effects = ["clue:askew_speck"]
+text = '''She pulled out a notebook full of shorthand. "Up at a quarter past three, and straight up through the haze at three thousand feet, and the wind changed the moment we were through it, and carried us off south-east; Mr Dunkley said it always does on such a day. We were six thousand at the most. Over Orpington at a quarter past four, Sevenoaks at a quarter to five; then Mr Dunkley let out gas to come down and find a field, the sun getting low, and we were fired at near Hildenborough at a quarter past five, at fifteen hundred feet or so, and came down two miles on, short of Tonbridge, at a quarter to six. Looking back about four o'clock I could see a yellow speck far off to the north, low over the river, that must have been Halcyon, and once a second speck by it, which I took for a cloud's shadow; at that distance I couldn't swear to anything. The striped balloon I never saw at all after the start. It's all in Monday's paper, Doctor, except the bits the sub-editor cuts."'''
+effects = ["clue:askew_speck", "clue:courier_vesper"]
 
 [[characters.askew.topics.shot]]
 aliases = ["the shot", "shot", "the gun", "sand in my ears", "the farmer", "hildenborough"]
@@ -292,8 +296,8 @@ description = """
 A quiet road of yards and workshops behind Highbury Grove. A pair of tall double doors to the east were painted DUNKLEY & SON, AERONAUTS. BALLOONS FOR EXHIBITION, SPORT AND WAR.
 """
 [rooms.highbury.exits]
-east = { to = "dunkley_yard", when = "ge:left:181", blocked = "The works had shut for the night.", aliases = ["dunkley & son", "dunkley and son", "doors", "double doors", "works", "yard", "in"] }
-in = { to = "dunkley_yard", when = "ge:left:181", blocked = "The works were shut.", aliases = ["works"] }
+east = { to = "dunkley_yard", when = ["ge:left:361", "eq:day:2"], blocked = "The works were shut: they knock off at six, and do not open on Sundays.", aliases = ["dunkley & son", "dunkley and son", "doors", "double doors", "works", "yard", "in"] }
+in = { to = "dunkley_yard", when = ["ge:left:361", "eq:day:2"], blocked = "The works were shut.", aliases = ["works"] }
 
 [rooms.dunkley_yard]
 name = "Dunkley's Yard"
@@ -406,8 +410,8 @@ description = """
 Long Acre, the street of the coach-builders, where broughams and landaus stand in the windows beside the first motor cars. On the north side, a pair of great doors stood open on a cavern smelling of petrol: THE CITY AND WEST END MOTOR DEPOT.
 """
 [rooms.long_acre.exits]
-north = { to = "motor_depot", when = "ge:left:121", blocked = "The motor depot's doors were shut for the night.", aliases = ["motor depot", "depot", "doors", "great doors", "cavern", "garage", "in"] }
-in = { to = "motor_depot", when = "ge:left:121", blocked = "The depot was shut.", aliases = ["depot"] }
+north = { to = "motor_depot", when = ["ge:left:301", "eq:day:2"], blocked = "The motor depot's doors were shut: it closes at seven, and all Sunday.", aliases = ["motor depot", "depot", "doors", "great doors", "cavern", "garage", "in"] }
+in = { to = "motor_depot", when = ["ge:left:301", "eq:day:2"], blocked = "The depot was shut.", aliases = ["depot"] }
 
 [rooms.motor_depot]
 name = "The Motor Depot"

@@ -982,11 +982,18 @@ Exploration premises:
   sightings, with an hour or two left to infer; **the two-thirds clock** (the
   solution's work about two-thirds of the time; everything, noise included, far more);
   **bigger still** than Flowers (50+ rooms, more noise threads to get lost in).
-- **The Balloon Race built** (2026-12-03): case id `balloon`, Monday 15 September 1902,
-  London and Kent, sixpences: 55 rooms, 33 people, 71 clues, 12 sixpences. One day, 8:30
-  a.m. to 9 p.m., when the Aero Club's committee sits and the accusation is put (forced:
-  no drawing back). The solution's work takes about 65% of the day; the noise threads
-  together take about twice the day. HINT "ready" at about 93% of the walkthrough. Plan
+- **The Balloon Race built** (2026-12-03): case id `balloon`, Sunday 14 September 1902,
+  London and Kent, sixpences: 55 rooms, 33 people, 71 clues, 12 sixpences. **A day and
+  a half** (user, 2026-12-05, after running out of time twice): Sunday from 1 p.m. to
+  midnight (RETIRE ends it), then Monday 8:30 a.m. to 9 p.m., when the Aero Club's
+  committee sits and the accusation is put (forced: no drawing back). On Sunday offices
+  and shops are shut and the scene in Kent is fresh. The first build was one Monday, and
+  it **forced an order**: the scene a rational player makes for first (where the balloon
+  came down) could not be used until the start (Nine Elms) and two London offices had
+  been seen. **In a timed case, the place a sensible player goes first must pay, and no
+  map place or key find may hang on visiting one particular place first.** Costs: go,
+  look, talk 2 minutes; ask, show, tell 7. The solution's work takes about 60% of the
+  time; the noise threads take more than all of it. HINT "ready" at about 96%. Plan
   in `spoilers/stories/balloon/bible.md`. New engine:
   - Final type `track` (`holmes/puzzles/track.py`): `final.track` = {title, intro, cols
     ("ABCDEFGHIJ"), rows, legend, marks {square: {short (6 letters at most), name}},

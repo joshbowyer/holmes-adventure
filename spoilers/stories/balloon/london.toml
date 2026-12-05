@@ -8,7 +8,7 @@
 name = "Our Sitting-Room, 221B Baker Street"
 aliases = ["sitting-room", "sitting room", "221b", "our rooms"]
 description = """
-Our old sitting-room in the September sun, the breakfast things still on the table and the morning papers all over the floor round Holmes's sofa, where he lay with his bound foot on a cushion. Hopkins sat in the basket-chair. On the table, among the cups, lay a map of Kent ruled in squares, and on the mantelpiece the Persian slipper held Holmes's tobacco. The stair went down to the street.
+Our old sitting-room in the September sun, with the newspapers all over the floor round Holmes's sofa, where he lay with his bound foot on a cushion. Hopkins sat in the basket-chair. On the table, among the cups, lay a map of Kent ruled in squares, and on the mantelpiece the Persian slipper held Holmes's tobacco. The stair went down to the street.
 """
 [rooms.bs_room.exits]
 down = { to = "bs_street", aliases = ["stair", "stairs", "street", "out", "downstairs"] }
@@ -29,13 +29,14 @@ name = "morning papers"
 aliases = ["papers", "newspapers", "the papers", "floor"]
 location = "bs_room"
 scenery = true
-description = "The Times, the Telegraph, the Morning Post, and the Standard, all open at the balloon race."
-details = [ { when = "loc:courier:bs_room", text = "The Daily Courier lay on top, folded back at a long column and marked by Holmes in blue pencil." } ]
+description = "Every paper Mrs Hudson could find, open at the balloon race, with Holmes's blue pencil all over them: thin first reports from Saturday night, and not much more."
+details = [ { when = ["loc:courier:bs_room", "eq:day:2"], text = "On top lay Monday's Daily Courier, folded back at a long column and marked by Holmes in blue pencil." } ]
 
 [items.courier]
 name = "Daily Courier"
 aliases = ["courier", "the courier", "daily courier", "column", "long column", "account", "miss askew's account", "newspaper"]
 location = "bs_room"
+visible_when = "eq:day:2"
 description = """
 The Daily Courier, Monday, folded back at a column headed A MILE ABOVE KENT: THE GAYTHORNE CUP FROM THE CAR OF THE VESPER, by our own correspondent, Miss Leonora Askew, with a note that her account was written at Tonbridge on Saturday night and telegraphed to the office.
 
@@ -92,13 +93,13 @@ text = '''"Well, Watson? Ask me about the case, and I will tell you how I would 
 
 [[characters.holmes.topics.case]]
 aliases = ["the case", "case", "how you would go at it", "go at it", "where to begin", "the race"]
-text = '''"A man is shot in the air, Watson, and found on the ground. Between the one and the other his balloon travelled some thirty miles, and in that time a great many people saw a great many balloons. Before you decide who was near him, you must know where he was, and when. Hopkins will tell you what the police have. The other two balloons went up beside his; find out where they went. And the Club has all three barographs under seal. See them."'''
+text = '''"A man is shot in the air, Watson, and found on the ground. Between the one and the other his balloon travelled some thirty miles, and in that time a great many people saw a great many balloons. Before you decide who was near him, you must know where he was, and when. Hopkins will tell you what the police have. The other two balloons went up beside his; find out where they went. And every car carried a sealed barograph; the Club will have all three by Monday. See them."'''
 effects = ["clue:holmes_method"]
 
 [[characters.holmes.topics.balloons]]
 aliases = ["the balloons", "balloons", "ballooning", "barographs", "barograph", "the barographs", "how a balloon goes", "the wind"]
-text = '''"A free balloon cannot be steered, Watson. It has no will of its own: it goes where the air goes, at the air's own pace. The aeronaut can only make it rise, by throwing out sand, or fall, by letting out gas from the valve; and the wind at one height is not the wind at another. Sailors know it; so do the men who fly kites. The Club seals a barograph into every car before a race: a little clockwork drum and a pen, which draws the height against the hour, so that no man can come down and go up again unseen. A barograph tells you how high and when. The wind at each height tells you which way, and how fast. Put the two together, and you have where. That is the whole of it, and I cannot walk a step to get it."'''
-effects = ["clue:holmes_method"]
+text = '''"A free balloon cannot be steered, Watson. It has no will of its own: it goes where the air goes, at the air's own pace. The aeronaut can only make it rise, by throwing out sand, or fall, by letting out gas from the valve; and the wind at one height is not the wind at another. Sailors know it; so do the men who fly kites, and the Meteorological Office in Victoria Street, which watches the clouds. The Club seals a barograph into every car before a race: a little clockwork drum and a pen, which draws the height against the hour, so that no man can come down and go up again unseen. A barograph tells you how high and when. The wind at each height tells you which way, and how fast. Put the two together, and you have where. That is the whole of it, and I cannot walk a step to get it."'''
+effects = ["clue:holmes_method", "set:heard_met"]
 
 [characters.hopkins]
 name = "Inspector Hopkins"
@@ -119,8 +120,8 @@ text = '''"Doctor! Any luck?" Hopkins pushed a chair at me. "Ask me what you lik
 
 [[characters.hopkins.topics.case]]
 aliases = ["the case", "case", "what the kent police have", "what the police have", "ravenhill", "mr ravenhill", "the body", "the dead man"]
-text = '''"Mr Aylmer Ravenhill, Doctor, forty-six, of Cumberland Terrace, Regent's Park: shipping money, and balloons for a hobby; one of the founders of the Aero Club. He went up alone in the Halcyon at three o'clock on Saturday from the Nine Elms gasworks. She was seen coming down at dusk on the marshes beyond Higham, in Kent, and a farmer called Pett found her at first light on Sunday in a dyke, with Mr Ravenhill dead in the car: shot in the head. He's at Gravesend now, and their police surgeon, Dr Ogilvie, has had the ball out of him. Superintendent Mabb of Gravesend has the case and the dead man's things. The barograph out of the car was sent up to the Club last night, sealed, as their rules require; the committee will open all three tonight."'''
-effects = ["clue:hopkins_case", "set:heard_ct"]
+text = '''"Mr Aylmer Ravenhill, Doctor, forty-six, of Cumberland Terrace, Regent's Park: shipping money, and balloons for a hobby; one of the founders of the Aero Club. He went up alone in the Halcyon at three o'clock on Saturday from the Nine Elms gasworks. She was seen coming down at dusk on the marshes beyond Higham, in Kent, and a farmer called Pett found her at first light on Sunday in a dyke, with Mr Ravenhill dead in the car: shot in the head. He's at Gravesend now, and their police surgeon, Dr Ogilvie, has had the ball out of him. Superintendent Mabb of Gravesend has the case and the dead man's things, and the barograph out of the car, sealed, until it goes up to the Club; the committee opens all three on Monday night. The other two balloons came down in Kent too: the Vesper near Tonbridge, with Mr Dunkley, the maker, of Highbury, and a lady from the Daily Courier, Miss Askew, aboard; and Captain Rainsford's Sirocco at Biddenden."'''
+effects = ["clue:hopkins_case", "set:heard_ct", "set:heard_courier", "set:heard_dunkley", "set:heard_biddenden"]
 
 [[characters.hopkins.topics.farmer]]
 aliases = ["the farmer", "farmer", "fagg", "jesse fagg", "the kent men", "their man", "the man in the cells"]
@@ -541,7 +542,11 @@ unknown_topic = '''"I could not say, sir," said Twyman.'''
 unknown_show = '''Twyman regarded it without interest. "Indeed, sir."'''
 
 [[characters.twyman.greeting]]
-when = "ge:left:661"
+when = "eq:day:1"
+text = '''"Mr Lumsden, the secretary, is not here on a Sunday, sir; he comes in tomorrow at ten, and the instrument room is locked till then. The members are in the smoking-room."'''
+
+[[characters.twyman.greeting]]
+when = "ge:left:841"
 text = '''"Mr Lumsden, the secretary, comes in at ten, sir. You may wait, or go up and wait in his office. The members are in the smoking-room."'''
 
 [[characters.twyman.greeting]]
@@ -612,7 +617,7 @@ clue = "agenda"
 name = "Mr Lumsden"
 aliases = ["lumsden", "mr lumsden", "secretary", "the secretary", "archibald lumsden"]
 location = "club_office"
-visible_when = "lt:left:661"
+visible_when = ["eq:day:2", "lt:left:841"]
 description = "Mr Archibald Lumsden, the Club's secretary: plump, pink, careful, with a gold chain of keys across his waistcoat."
 presence = "Mr Lumsden sat at the roll-top desk."
 unknown_topic = '''"I'm afraid I can't help you there, Doctor," said Lumsden.'''
@@ -662,6 +667,7 @@ description = "The Club's instruments: aneroid barometers graduated in feet, the
 name = "Halcyon's barograph"
 aliases = ["halcyon barograph", "halcyon's barograph", "halcyon", "barograph labelled halcyon"]
 location = "club_instruments"
+visible_when = "eq:day:2"
 scenery = true
 description = "The barograph from Halcyon's car, its seal intact, the drum stopped where its clockwork ran down on Sunday morning. Through the glass the trace was quite plain, and I copied it into my notebook square by square."
 clue = "chart_halcyon"
@@ -837,7 +843,7 @@ text = '''"Sir." Gosnell looked at Hopkins's card a long while. "I've been with 
 
 [[characters.gosnell.topics.packed]]
 aliases = ["what i did", "packed", "the car", "his car", "saturday", "packing", "what you did", "what he did"]
-text = '''"The instruments, sir: aneroid, statoscope, compass, his glasses. The grapnel and the trail-rope. Sandwiches and a flask of coffee. And the new revolver in its holster, on the hoop, for signals; the Captain bought it Friday. When I unpacked on Sunday the holster was empty. He said he'd dropped it overboard landing, sir. He's not a careless man, as a rule."'''
+text = '''"The instruments, sir: aneroid, statoscope, compass, his glasses. The grapnel and the trail-rope. Sandwiches and a flask of coffee. And the new revolver in its holster, on the hoop, for signals; the Captain bought it Friday. When I unpacked the car after it came home, the holster was empty. He said he'd dropped it overboard landing, sir. He's not a careless man, as a rule."'''
 effects = ["clue:gosnell_pistol"]
 
 # ---------------------------------------------------------------- Vigo Street
@@ -850,8 +856,8 @@ A short smart street of tailors and gunmakers between Regent Street and the Alba
 """
 [rooms.vigo_street.exits]
 west = { to = "piccadilly", aliases = ["piccadilly"] }
-north = { to = "gunmaker", when = "ge:left:181", blocked = "Pyle & Fremlin had put up their shutters for the night.", aliases = ["pyle and fremlin", "pyle & fremlin", "gunmakers", "gunmaker's", "no 9", "9", "shop", "in", "window"] }
-in = { to = "gunmaker", when = "ge:left:181", blocked = "The gunmakers were shut.", aliases = ["shop"] }
+north = { to = "gunmaker", when = ["ge:left:361", "eq:day:2"], blocked = "Pyle & Fremlin were shut: they close at six, and all Sunday.", aliases = ["pyle and fremlin", "pyle & fremlin", "gunmakers", "gunmaker's", "no 9", "9", "shop", "in", "window"] }
+in = { to = "gunmaker", when = ["ge:left:361", "eq:day:2"], blocked = "The gunmakers were shut.", aliases = ["shop"] }
 
 [rooms.gunmaker]
 name = "Pyle & Fremlin's Shop"

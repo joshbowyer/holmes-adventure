@@ -7,7 +7,7 @@ default_wrong = "wrong_default"
 
 [final.wrong_track]
 ending = "astray"
-text = "[Watson went off on the wrong track: the facts that would have shown the truth were never found. Wrong conclusions so far: {wrong}. The case begins again, on Monday morning in Baker Street.]"
+text = "[Watson went off on the wrong track: the facts that would have shown the truth were never found. Wrong conclusions so far: {wrong}. The case begins again, on Sunday afternoon in Baker Street.]"
 
 [final.track]
 title = "HOLMES'S MAP OF KENT, IN FIVE-MILE SQUARES"

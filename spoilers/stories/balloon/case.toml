@@ -2,7 +2,7 @@
 id = "balloon"
 title = "The Balloon Race"
 year = 1902
-date = "Monday 15 September 1902"
+date = "Sunday 14 September 1902"
 order = 260
 start = "bs_room"
 coin_name = "sixpence"
@@ -12,24 +12,25 @@ wait_text = "I waited a quarter of an hour."
 hint_intro = "I laid a sixpence on the rug by Holmes's sofa. He reached down for it without lifting his head from the cushion."
 hint_none = "\"You have it all, Watson,\" said Holmes. \"A balloon goes where the air goes. Put the heights beside the winds, and the places will come of themselves.\""
 hint_broke = "I had no sixpence about me. \"Look down as you go, Watson,\" said Holmes. \"Half the coin in London lies in the gutters of the other half.\""
-hint_ready = "[You have found everything the answers need. You may ACCUSE whenever you are ready, without waiting for nine o'clock; a hint now will only help you put it together.]"
+hint_ready = "[You have found everything the answers need. You may ACCUSE whenever you are ready, without waiting for nine o'clock on Monday; a hint now will only help you put it together.]"
 help = [
   "| This case:      STATUS (or TIME) shows the hour; WAIT lets a quarter of an hour pass",
+  "|                 RETIRE (or SLEEP) ends Sunday early; Monday begins at half past eight",
   "|                 CHART draws Holmes's squared map of Kent; PLOT <balloon> <hour> AT",
   "|                 <square> marks where you reckon a balloon was at that hour",
-  "|                 ACCUSE puts your case whenever you are ready; at nine the committee",
-  "|                 sits, and asks for it whatever you have",
+  "|                 ACCUSE puts your case whenever you are ready; at nine on Monday",
+  "|                 evening the committee sits, and asks for it whatever you have",
 ]
 intro = """
-On the morning of Monday, the 15th of September, 1902, I came down to breakfast to find Sherlock Holmes stretched upon the sofa with his right foot bound up in a cold compress, a litter of newspapers on the floor about him, and young Stanley Hopkins of Scotland Yard sitting very upright in the basket-chair with his hat upon his knees.
+It was a little after one o'clock on Sunday, the 14th of September, 1902, and I had just come in from church, when I found Sherlock Holmes stretched upon the sofa with his right foot bound up in a cold compress, a litter of Sunday newspapers on the floor about him, and young Stanley Hopkins of Scotland Yard sitting very upright in the basket-chair with his hat upon his knees.
 
-"You have read of it, Watson?" said Holmes, waving a hand at the papers. "The balloon race. Three balloons went up from the gasworks at Nine Elms on Saturday afternoon for the Gaythorne Cup, the longest flight to win. One of them, the Halcyon, came down at dusk on the marshes by Higham, in Kent, with her owner dead in the car: Mr Aylmer Ravenhill, shot through the head. The Kent police have a farmer in the cells at Gravesend who fired at a balloon that evening and has boasted of it in every public-house between Tonbridge and the sea. Hopkins is not satisfied, and neither, from what he tells me, am I."
+"You have heard of it, Watson?" said Holmes, waving a hand at the papers. "The balloon race. Three balloons went up from the gasworks at Nine Elms yesterday afternoon for the Gaythorne Cup, the longest flight to win. One of them, the Halcyon, came down at dusk on the marshes by Higham, in Kent, and was found at first light this morning with her owner dead in the car: Mr Aylmer Ravenhill, shot through the head. The Kent police already have a farmer in the cells at Gravesend who fired at a balloon last evening and has boasted of it in every public-house between Tonbridge and the sea. Hopkins is not satisfied, and neither, from what he tells me, am I."
 
-"The committee of the Aero Club meets at nine tonight, Doctor," said Hopkins, "to hear what's known and to award the cup. The Chief Constable of Kent will be there, and I'm to lay before them whatever case I have. If I have none, the farmer goes before the Gravesend bench in the morning, and that's the end of it."
+"The committee of the Aero Club meets at nine tomorrow night, Doctor," said Hopkins, "to open the barographs, certify the flights, and award the cup. The Chief Constable of Kent will be there, and I'm to lay before them whatever case I have. If I have none, the farmer goes before the Gravesend bench on Tuesday morning, and that's the end of it."
 
-"And I," said Holmes bitterly, "slipped on a wet roof in Lambeth on Friday night, and can no more go down to Kent than fly there. You must be my legs, Watson. I will be at the Club at nine if I have to be carried. Go where you like, see whom you like, and bring me what you find; but mind the clock."
+"And I," said Holmes bitterly, "slipped on a wet roof in Lambeth on Friday night, and can no more go down to Kent than fly there. You must be my legs, Watson. I will be at the Club tomorrow at nine if I have to be carried. Go where you like, see whom you like, and bring me what you find; but mind the clock. It is Sunday, and half London is shut until the morning."
 """
-intro_note = "[This is a big case, and an open one. You have until nine tonight, when the Aero Club's committee sits and you must lay your case before it, ready or not. Everything takes time: a look a minute or two, a question five, a cab across London twenty minutes or more, a train into Kent an hour. Not every road you can take leads anywhere; there is not time to follow them all, so choose. From the street you may CAB TO a place you have heard of in London, or TAKE THE TRAIN TO one in Kent (or simply GO TO it); MAP lists them, with the time each takes. STATUS shows the hour. Holmes's squared map of Kent is yours to mark: CHART shows it, PLOT marks where you reckon a balloon was at an hour. Sixpences found while exploring buy hints from Holmes with HINT. A wrong case laid before the committee for want of the facts sends you back to this morning, to begin again.]"
+intro_note = "[This is a big case, and an open one. You have this Sunday afternoon and evening, and Monday until nine at night, when the Aero Club's committee sits and you must lay your case before it, ready or not. On Sunday the scene in Kent is fresh and the people are at home, but offices and shops are shut; they open on Monday. Everything takes time: a step or a look two minutes, a question seven, a cab across London twenty minutes or more, a train into Kent an hour. Not every road you can take leads anywhere; there is not time to follow them all, so choose. From the street you may CAB TO a place you have heard of in London, or TAKE THE TRAIN TO one in Kent (or simply GO TO it); MAP lists them, with the time each takes. STATUS shows the hour; RETIRE ends Sunday early. Holmes's squared map of Kent is yours to mark: CHART shows it, PLOT marks where you reckon a balloon was at an hour. Sixpences found while exploring buy hints from Holmes with HINT. A wrong case laid before the committee for want of the facts sends you back to Sunday afternoon, to begin again.]"
 parts = [
   { id = "baker", title = "Baker Street" },
   { id = "start", title = "Nine Elms" },
@@ -40,26 +41,56 @@ parts = [
 ]
 
 [case.counters]
-left = 750
+left = 660
+day = 1
+
+[verbs]
+retire = ["retire", "sleep", "rest", "bed"]
 
 # ================================================================ the clock
-# `left`: minutes before nine at night (750 is 8:30 a.m.). At nine the committee sits and
-# the accusation is put (forced). After that the clock stops.
+# `left`: minutes before midnight (660 is 1 p.m.; 930 is 8:30 a.m.). `day`: 1 Sunday,
+# 2 Monday. Sunday ends at midnight (or RETIRE) and Monday begins at 8:30 at Baker Street.
+# At nine on Monday evening (left 180) the committee sits and the accusation is put
+# (forced). After that the clock stops.
 
 [case.clock]
 counter = "left"
-end = "21:00"
+end = "24:00"
 when = "!flag:committee"
 default = 1
-costs = { go = 1, take = 1, drop = 1, open = 1, close = 1, examine = 1, use = 1, talk = 1, ask = 5, show = 5, tell = 5, wait = 15 }
+costs = { go = 2, take = 1, drop = 1, open = 1, close = 1, examine = 2, use = 2, talk = 2, ask = 7, show = 7, tell = 7, wait = 15, retire = 0 }
 
 [[case.status]]
-when = "!flag:committee"
+when = ["eq:day:1", "!flag:committee"]
+text = "[Sunday 14 September, {time}; the committee sits tomorrow at nine in the evening.]"
+
+[[case.status]]
+when = ["eq:day:2", "!flag:committee"]
 text = "[Monday 15 September, {time}; the committee sits at nine.]"
 
 [[case.status]]
 when = "flag:committee"
 text = "[The committee has adjourned until tomorrow. ACCUSE lays your case before it again when you are ready.]"
+
+# ---- the night
+
+[[case.every_turn]]
+when = ["eq:day:1", "lt:left:1"]
+text = "It was midnight, and I could do no more that night. I went home to Baker Street, told Holmes what I had, and went to bed. In the morning Mrs Hudson brought up the Monday papers with the coffee."
+effects = ["setn:day:2", "setn:left:930", "goto:bs_room"]
+
+[[actions]]
+id = "retire_sunday"
+verb = "retire"
+when = "eq:day:1"
+text = "I went home to Baker Street, told Holmes what I had, and went to bed early. In the morning Mrs Hudson brought up the Monday papers with the coffee."
+effects = ["setn:day:2", "setn:left:930", "goto:bs_room"]
+
+[[actions]]
+id = "retire_monday"
+verb = "retire"
+when = "eq:day:2"
+text = "There was no going to bed now. The committee sat at nine."
 
 # ---- people who come and go
 
@@ -68,68 +99,72 @@ when = ["!at:bs_room", "loc:hopkins:bs_room"]
 effects = ["move:hopkins:yard_room"]
 
 [[case.every_turn]]
-when = ["lt:left:511", "loc:rainsford:rainsford_rooms", "at:rainsford_rooms"]
+when = ["eq:day:2", "loc:hopkins:nowhere", "!flag:hopkins_monday"]
+effects = ["move:hopkins:yard_room", "set:hopkins_monday"]
+
+[[case.every_turn]]
+when = ["eq:day:2", "lt:left:691", "loc:rainsford:rainsford_rooms", "at:rainsford_rooms"]
 text = "Captain Rainsford glanced at the clock on the mantel, begged my pardon, and took up his hat. \"Luncheon, Doctor, and then the Club; I am there all the afternoon, if you want me.\" Gosnell showed him out."
 effects = ["move:rainsford:nowhere"]
 
 [[case.every_turn]]
-when = ["lt:left:511", "loc:rainsford:rainsford_rooms"]
+when = ["eq:day:2", "lt:left:691", "loc:rainsford:rainsford_rooms"]
 effects = ["move:rainsford:nowhere"]
 
 [[case.every_turn]]
-when = ["lt:left:481", "loc:rainsford:nowhere", "!flag:rf_club"]
+when = ["eq:day:2", "lt:left:661", "loc:rainsford:nowhere", "!flag:rf_club"]
 effects = ["move:rainsford:club_smoking", "set:rf_club"]
 
 [[case.every_turn]]
-when = ["lt:left:121", "loc:hopkins:yard_room", "at:yard_room"]
-text = "Hopkins looked at his watch and reached for his hat. \"Seven, Doctor. I must dine and go on to the Club; I'll see you there at nine.\""
+when = ["lt:left:301", "loc:hopkins:yard_room", "at:yard_room"]
+text = "Hopkins looked at his watch and reached for his hat. \"Seven, Doctor. I must be off; I'll be here again in the morning.\""
 effects = ["move:hopkins:nowhere", "goto:whitehall"]
 
 [[case.every_turn]]
-when = ["lt:left:121", "loc:hopkins:yard_room"]
+when = ["lt:left:301", "loc:hopkins:yard_room"]
 effects = ["move:hopkins:nowhere"]
 
 # ---- doors that shut
 
 [[case.every_turn]]
-when = ["lt:left:211", "at:ne_office|at:ne_mess"]
-text = "A hooter sounded across the works: half past five. Mr Burgoyne's office was shutting, and the fitters going home; I was seen out to the yard gate."
+when = ["lt:left:391", "at:ne_office|at:ne_mess"]
+text = "A hooter sounded across the works: half past five. Mr Burgoyne's office was shutting, and the fitters going off; I was seen out to the yard gate."
 effects = ["goto:ne_gate"]
 
 [[case.every_turn]]
-when = ["lt:left:241", "at:met_office"]
+when = ["lt:left:421", "at:met_office"]
 text = "Five o'clock. Mr Corfield put the cover on his inkstand and saw me down to Victoria Street."
 effects = ["goto:victoria_street"]
 
 [[case.every_turn]]
-when = ["lt:left:181", "at:gunmaker"]
+when = ["lt:left:361", "at:gunmaker"]
 text = "Six o'clock. Mr Pyle's assistant began to put up the shutters, and I went out into Vigo Street."
 effects = ["goto:vigo_street"]
 
 [[case.every_turn]]
-when = ["lt:left:181", "at:dunkley_yard|at:dunkley_shed"]
+when = ["lt:left:361", "at:dunkley_yard|at:dunkley_shed|at:dunkley_office"]
 text = "Six o'clock, and the works were knocking off. Cudlipp saw me out to the road."
 effects = ["goto:highbury"]
 
 [[case.every_turn]]
-when = ["lt:left:121", "at:motor_depot"]
+when = ["lt:left:301", "at:motor_depot"]
 text = "Seven o'clock. The depot was shutting its great doors for the night, and I went out into Long Acre."
 effects = ["goto:long_acre"]
 
 [[case.every_turn]]
-when = ["lt:left:121", "at:surgery"]
+when = ["lt:left:301", "at:surgery"]
 text = "Seven o'clock: Dr Ogilvie's surgery hour was beginning, with a waiting-room full of coughs, and I took my leave."
 effects = ["goto:gravesend_street"]
 
 [[case.every_turn]]
-when = ["lt:left:61", "at:police_station|at:police_cells"]
+when = ["lt:left:241", "at:police_station|at:police_cells"]
 text = "Eight o'clock. Superintendent Mabb was off duty, and the night sergeant had no orders to admit me further. I went out into the street."
 effects = ["goto:gravesend_street"]
 
-# ---- nine o'clock
+# ---- nine o'clock on Monday
 
 [[case.every_turn]]
-when = ["lt:left:1", "!flag:committee"]
+when = ["eq:day:2", "lt:left:181", "!flag:committee"]
 text = """
 It was nine o'clock. Whatever I had, it must do now.
 
@@ -141,7 +176,7 @@ effects = ["set:committee", "accuse"]
 
 [clues.holmes_method]
 part = "air"
-text = "Holmes: a balloon has no will of its own; it goes where the air goes, and the air is not the same at every height. Find the winds at each height, and where each balloon was in height and when; the places follow."
+text = "Holmes: a balloon has no will of its own; it goes where the air goes, and the air is not the same at every height. Find the winds at each height (the Meteorological Office in Victoria Street watches the clouds), and where each balloon was in height and when; the places follow."
 
 [clues.chart_given]
 part = "air"
@@ -410,47 +445,53 @@ text = "It was a long way: the train to Tonbridge, another to Headcorn, and a fl
 # ================================================================ tests
 
 [test]
-pressure = { at = "accuse", counter = "left", spare = [300] }
+pressure = { at = "accuse", counter = "left", spare = [800] }
 walkthrough = [
-  # ---- Baker Street
+  # ---- Sunday, Baker Street
   "talk to holmes", "ask holmes about the case", "ask holmes about the balloons",
   "talk to hopkins", "ask hopkins about the case", "ask hopkins about the farmer",
-  "examine papers", "examine daily courier", "take courier", "examine map of kent", "examine slipper", "take sixpence",
+  "examine newspapers", "examine map of kent", "examine slipper", "take sixpence",
   "go down",
-  # ---- Nine Elms
-  "cab to nine elms", "examine chalked board", "go south", "examine gatekeeper's window", "talk to elphick", "ask elphick about saturday",
-  "go west", "examine theodolite", "examine pressure charts", "talk to burgoyne", "ask burgoyne about the filling", "ask burgoyne about the wind", "examine notebook", "go east",
-  "go east", "examine long table", "talk to gurr", "ask gurr about the words", "go west",
-  "go south", "examine gasholders", "examine stand-pipes", "examine yellow sand", "take sixpence",
-  "go east", "examine water stand-pipe", "examine ballast bags", "take bucket", "examine bucket", "go west", "go north", "go north",
-  "go east", "examine print", "take sixpence", "talk to doggett", "ask doggett about the race",
-  "talk to catchpole", "ask catchpole about the master", "show bucket to catchpole", "go west",
-  # ---- Half Moon Street and Vigo Street
-  "cab to piccadilly", "go west", "go north", "talk to rainsford", "ask rainsford about my flight", "ask rainsford about ravenhill",
-  "talk to gosnell", "ask gosnell about what i did", "examine writing-table", "take bill", "examine bill", "ask rainsford about the revolver",
-  "examine prospectus", "examine cutting", "examine photographs", "go down", "go east",
-  "go east", "go north", "examine pistols", "examine ledger", "talk to pyle", "ask pyle about revolvers", "show bill to pyle", "go south", "go west",
-  # ---- the Aero Club
-  "go north", "talk to twyman", "examine notice board", "examine photographs",
-  "go up", "talk to lumsden", "ask lumsden about the barographs", "ask lumsden about the race", "ask lumsden about the claims",
-  "ask lumsden about mr ravenhill's matter", "examine starter's book", "examine sheaf of papers", "examine captain's claim", "examine note",
-  "go north", "examine glass-fronted cases", "examine halcyon", "examine sirocco", "examine vesper", "go south", "go down",
-  "go west", "talk to peverell", "ask peverell about him", "ask peverell about the record", "ask peverell about the race",
-  "examine framed chart", "take sixpence", "go east", "go south",
+  # ---- Gravesend
+  "take the train to gravesend", "go east", "talk to mabb", "ask mabb about the effects", "examine table under the window", "examine log-book", "examine pocket-book",
+  "examine rook rifle", "examine barograph", "ask mabb about the farmer", "ask mabb about the landing",
+  "go east", "talk to fagg", "ask fagg about the balloon", "go west", "go west",
+  "go west", "examine skeleton", "examine pill-box", "talk to ogilvie", "ask ogilvie about the post-mortem", "ask ogilvie about the ball", "ask ogilvie about the time of death", "go east",
+  "go north", "examine ships", "talk to lusted", "ask lusted about the balloon", "go south",
+  # ---- Dartford
+  "take the train to dartford", "go east", "examine levers", "talk to wenban", "ask wenban about the balloon", "examine train register", "go west",
+  "go north", "examine dykes", "take sixpence", "go east", "examine notice", "talk to cruttenden", "ask cruttenden about the balloons", "go west", "go south",
+  # ---- Fleet Street
+  "cab to fleet street", "go north", "examine desks", "talk to miss askew", "ask miss askew about the flight", "ask miss askew about the shot", "go down",
   # ---- Cumberland Terrace
   "cab to cumberland terrace", "go north", "examine hall table", "talk to ottaway", "ask ottaway about saturday", "ask ottaway about the master",
   "go west", "examine big desk", "take sixpence", "examine bills", "examine walnut bureau", "examine barometer", "go east",
   "go up", "examine photograph", "talk to mrs ravenhill", "ask mrs ravenhill about him", "ask mrs ravenhill about his balloons", "ask mrs ravenhill about lanyon",
   "go down", "go out",
-  # ---- Dartford
-  "take the train to dartford", "go east", "examine levers", "talk to wenban", "ask wenban about the balloon", "examine train register", "go west",
-  "go north", "examine dykes", "take sixpence", "go east", "examine notice", "talk to cruttenden", "ask cruttenden about the balloons", "go west", "go south",
-  # ---- Gravesend
-  "take the train to gravesend", "go east", "talk to mabb", "ask mabb about the effects", "examine table under the window", "examine log-book", "examine pocket-book",
-  "examine rook rifle", "ask mabb about the farmer", "ask mabb about the landing",
-  "go east", "talk to fagg", "ask fagg about the balloon", "go west", "go west",
-  "go west", "examine skeleton", "examine pill-box", "talk to ogilvie", "ask ogilvie about the post-mortem", "ask ogilvie about the ball", "ask ogilvie about the time of death", "go east",
-  "go north", "examine ships", "talk to lusted", "ask lusted about the balloon",
+  # ---- Half Moon Street and the Club
+  "cab to piccadilly", "go west", "go north", "talk to rainsford", "ask rainsford about my flight", "ask rainsford about ravenhill",
+  "talk to gosnell", "ask gosnell about what i did", "examine writing-table", "take bill", "examine bill", "ask rainsford about the revolver",
+  "examine prospectus", "examine cutting", "examine photographs", "go down", "go east",
+  "go north", "talk to twyman", "examine notice board", "examine photographs",
+  "go west", "talk to peverell", "ask peverell about him", "ask peverell about the record", "ask peverell about the race",
+  "examine framed chart", "take sixpence", "go east", "go south",
+  # ---- Nine Elms by night
+  "cab to nine elms", "examine chalked board", "go south", "examine gatekeeper's window", "talk to elphick", "ask elphick about saturday",
+  "go south", "examine gasholders", "examine stand-pipes", "examine yellow sand", "take sixpence",
+  "go east", "examine water stand-pipe", "examine ballast bags", "take bucket", "examine bucket", "go west", "go north", "go north",
+  "go east", "examine print", "take sixpence", "talk to doggett", "ask doggett about the race",
+  "talk to catchpole", "ask catchpole about the master", "show bucket to catchpole", "go west",
+  "retire",
+  # ---- Monday: Baker Street, Nine Elms
+  "examine daily courier", "go down",
+  "cab to nine elms", "go south",
+  "go west", "examine theodolite", "examine pressure charts", "talk to burgoyne", "ask burgoyne about the filling", "ask burgoyne about the wind", "examine notebook", "go east",
+  "go east", "examine long table", "talk to gurr", "ask gurr about the words", "go west", "go north",
+  # ---- Vigo Street and the Club
+  "cab to piccadilly", "go east", "go north", "examine pistols", "examine ledger", "talk to pyle", "ask pyle about revolvers", "show bill to pyle", "go south", "go west",
+  "go north", "go up", "talk to lumsden", "ask lumsden about the barographs", "ask lumsden about the race", "ask lumsden about the claims",
+  "ask lumsden about mr ravenhill's matter", "examine starter's book", "examine sheaf of papers", "examine captain's claim", "examine note",
+  "go north", "examine glass-fronted cases", "examine halcyon", "examine sirocco", "examine vesper", "go south", "go down",
   # ---- the chart, and the case
   "chart", "hint", "y",
   "accuse",
@@ -465,22 +506,21 @@ wrong_path = [
 ]
 noise = [
   [
-    # ---- London: the Yard, the Met Office, the Courier, Highbury, Long Acre, Biddenden
-    "examine daily courier", "go down", "cab to scotland yard", "go south", "talk to hopkins", "ask hopkins about the motor tracks", "ask hopkins about the kent police",
+    # ---- London on Monday: the Yard, the Met Office, Highbury, Long Acre, the Courier; then Biddenden
+    "retire", "go down", "cab to scotland yard", "go south", "talk to hopkins", "ask hopkins about the case", "ask hopkins about the motor tracks", "ask hopkins about the kent police",
     "examine deal desk", "take sixpence", "examine map", "go down",
     "cab to nine elms", "go south", "talk to elphick", "ask elphick about saturday", "go west", "talk to burgoyne", "ask burgoyne about the wind", "go east", "go north",
     "cab to victoria street", "examine weather map", "go south", "examine bound files", "talk to corfield", "ask corfield about saturday", "go north",
     "cab to highbury", "go east", "examine wicker cars", "talk to cudlipp", "ask cudlipp about the halcyon", "go east", "examine desk", "go west",
     "go north", "talk to dunkley", "ask dunkley about ravenhill", "ask dunkley about saturday", "examine dark-red envelope", "take sixpence", "go south", "go west",
-    "cab to long acre", "go north", "examine long green car", "examine little revolver", "talk to tozer", "ask tozer about her", "talk to lanyon", "ask lanyon about saturday",
+    "cab to long acre", "go north", "examine long green car", "examine little revolver", "talk to tozer", "ask tozer about her", "ask tozer about saturday", "talk to lanyon", "ask lanyon about saturday",
     "ask tozer about saturday", "go south",
     "cab to fleet street", "go north", "examine desks", "take sixpence", "talk to miss askew", "ask miss askew about the flight", "ask miss askew about the shot", "go down",
-    "cab to piccadilly", "go north", "go up", "talk to lumsden", "ask lumsden about the race", "go down", "go south",
     "take the train to biddenden", "go east", "talk to hickmott", "ask hickmott about the balloon", "examine ditch", "take sixpence",
   ],
   [
-    # ---- Kent: Higham, the Clarendon, Sevenoaks, Hildenborough
-    "examine daily courier", "go down", "take the train to higham", "go north", "talk to pett", "ask pett about the landing",
+    # ---- Kent: Higham, the Clarendon, Sevenoaks, Hildenborough (on Monday, after the paper)
+    "retire", "examine daily courier", "go down", "take the train to higham", "go north", "talk to pett", "ask pett about the landing",
     "go east", "examine yellow silk", "examine wicker car", "take sixpence", "go west",
     "go north", "examine furrow", "examine cart road", "take glove", "examine glove", "talk to iggulden", "ask iggulden about the gentleman", "go south", "go south",
     "take the train to gravesend", "go north", "go west", "examine visitors' book", "talk to mrs wellard", "ask mrs wellard about my visitors", "go east", "go south",

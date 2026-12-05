@@ -132,7 +132,7 @@ Gravesend's steep old High Street, running down to the river between tall narrow
 """
 [rooms.gravesend_street.exits]
 east = { to = "police_station", aliases = ["police station", "station", "blue lamp", "police"] }
-west = { to = "surgery", when = "ge:left:121", blocked = "Dr Ogilvie's surgery hour had begun, and the waiting-room was full; he would see nobody else today.", aliases = ["surgery", "dr ogilvie's", "ogilvie", "brass plate", "door"] }
+west = { to = "surgery", when = "ge:left:301", blocked = "Dr Ogilvie's surgery hour had begun, and the waiting-room was full; he would see nobody else today.", aliases = ["surgery", "dr ogilvie's", "ogilvie", "brass plate", "door"] }
 north = { to = "town_pier", aliases = ["pier", "town pier", "river", "thames", "foot of the street"] }
 down = { to = "town_pier", aliases = ["river"] }
 
@@ -156,7 +156,7 @@ aliases = ["table", "sheet", "dead man's things", "effects", "the effects"]
 location = "police_station"
 scenery = true
 description = "A table spread with a sheet, which Superintendent Mabb keeps covered."
-details = [ { when = "flag:mabb_effects", text = "On it, in a row: Mr Ravenhill's watch, stopped; his field-glasses; an aneroid; a pencil; his log-book, open; his pocket-book; and Jesse Fagg's rook rifle, with a label on its trigger-guard." } ]
+details = [ { when = "flag:mabb_effects", text = "On it, in a row: Mr Ravenhill's watch, stopped; his field-glasses; an aneroid; a pencil; his log-book, open; his pocket-book; and Jesse Fagg's rook rifle, with a label on its trigger-guard." }, { when = ["flag:mabb_effects", "eq:day:1"], text = "At the end, in its mahogany case under glass and red wax, Halcyon's barograph, waiting for the last train up to the Club." } ]
 
 [items.halcyon_log]
 name = "log-book"
@@ -208,6 +208,15 @@ visible_when = "flag:mabb_effects"
 description = "A little single-shot rook rifle, .230 bore, with a worn stock. The label: J. FAGG, HILDENBOROUGH. ONE ROUND FIRED (OWN ADMISSION) ABOUT 5:15 P.M. 13 SEPT."
 clue = "fagg_rookrifle"
 
+[items.baro_gravesend]
+name = "Halcyon's barograph"
+aliases = ["barograph", "halcyon's barograph", "halcyon barograph", "mahogany case", "drum"]
+location = "police_station"
+scenery = true
+visible_when = ["eq:day:1", "flag:mabb_effects"]
+description = "The barograph from Halcyon's car, its glass lid sealed with red wax and the Club's seal, the drum stopped where the clockwork ran down. Through the glass the trace was quite plain, and I copied it into my notebook square by square."
+clue = "chart_halcyon"
+
 [characters.mabb]
 name = "Superintendent Mabb"
 aliases = ["mabb", "superintendent mabb", "superintendent", "the superintendent"]
@@ -222,7 +231,7 @@ text = '''"Dr Watson? Inspector Hopkins's card, I see." Mabb nodded. "Well, Doct
 
 [[characters.mabb.topics.effects]]
 aliases = ["the effects", "effects", "the dead man's things", "dead man's things", "his things", "the things", "the log", "the pocket-book"]
-text = '''"There you are, Doctor." Mabb turned back the sheet on the table. "Everything that was in the car, but the instruments, and the sand, and the balloon itself, which is at Pett's farm at Higham. The barograph went up to London, sealed. You may look, but you'll not take."'''
+text = '''"There you are, Doctor." Mabb turned back the sheet on the table. "Everything that was in the car, but the sand and the balloon itself, which are at Pett's farm at Higham. The barograph goes up to the Club in London, sealed, by tonight's last train; till then you may read it through the glass like anybody else. You may look, but you'll not take."'''
 effects = ["set:mabb_effects"]
 
 [[characters.mabb.topics.farmer]]

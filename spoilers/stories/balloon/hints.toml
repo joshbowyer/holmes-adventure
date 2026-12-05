@@ -15,8 +15,8 @@ parts = [
 id = "h_paper"
 done = "clue:courier_vesper"
 texts = [
-  "\"One of the three balloons has already told its story, Watson, in print, and the paper is on this floor.\"",
-  "\"Read the Daily Courier, Watson: Miss Askew was in the Vesper.\"",
+  "\"One of the three balloons carried a lady who writes for the papers, Watson. She will have told her story to somebody.\"",
+  "\"Miss Askew of the Daily Courier was in the Vesper: find her at the Courier's office in Fleet Street, or read her in Monday's paper.\"",
 ]
 
 [[hints]]
@@ -32,7 +32,7 @@ id = "h_halcyon_chart"
 done = "clue:chart_halcyon"
 texts = [
   "\"Each car carried an honest witness, Watson, sealed, and the Club has all three.\"",
-  "\"Ask Mr Lumsden at the Aero Club about the barographs, and copy Halcyon's trace.\"",
+  "\"Halcyon's barograph is with Superintendent Mabb at Gravesend on Sunday, and at the Aero Club, with Mr Lumsden, on Monday. Copy its trace.\"",
 ]
 
 [[hints]]
@@ -49,7 +49,7 @@ done = "clue:chart_sirocco"
 when = "clue:rainsford_log|clue:rainsford_claim"
 texts = [
   "\"A claim is a man's word, Watson. There is another witness to that flight, under seal.\"",
-  "\"Sirocco's barograph is at the Club beside Halcyon's. Copy it.\"",
+  "\"Sirocco's barograph is at the Club, in Mr Lumsden's instrument room; he is there on Monday from ten. Copy it.\"",
 ]
 
 [[hints]]

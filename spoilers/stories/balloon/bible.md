@@ -209,3 +209,16 @@ differ):
 - Mrs Ravenhill slipped away from Nine Elms with Lanyon after the ascent (carriage sent home);
   her glove is marked "Mrs A. Ravenhill"; covers are "ribbed", not studded.
 - Clock costs as built: go, look, take, talk 1 minute; ask, show, tell 5.
+
+**2026-12-05, after the user's second play-through ran out of time** ("most rational
+players will start at the end"; the old day forced Nine Elms, then Victoria Street, then
+Piccadilly): the case now opens **Sunday 14 September at 1 p.m.** and runs to **Monday at
+9 p.m.** (counters `left` to midnight and `day`; RETIRE ends Sunday). On Sunday the Met
+Office, the gunmaker, Dunkley's works and the motor depot are shut, Lumsden is away (the
+instrument room locked), and Monday's Courier is not out; but Halcyon's barograph is at
+Gravesend with Mabb (`baro_gravesend`), Miss Askew is at the Courier from four writing
+Monday's account (her flight topic now gives `courier_vesper`), and Hopkins names the
+Vesper's people and Biddenden. Holmes names the Met Office. Costs: go, look, talk 2;
+take 1; ask, show, tell 7. The walkthrough (Kent and the witnesses on Sunday, Nine Elms,
+Vigo Street and the Club on Monday) uses about 60% of the day and a half; HINT "ready"
+at about 96%.
