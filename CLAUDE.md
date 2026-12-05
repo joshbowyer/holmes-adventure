@@ -1001,6 +1001,9 @@ Exploration premises:
     answer {"craft:hour": square}, wrong_ending, incomplete_ending}. CHART draws the
     squared map with what is plotted, PLOT <craft> <hour> AT <square>, UNPLOT; kept in
     `state.attribution`. The chart is settled before the questions, like the carriage.
+    `wrong_note` (user, 2026-12-05: a wrong chart gave no idea where it went wrong) notes
+    which craft's track is wrong, never which hour. **A hint that teaches a method must
+    teach it exactly**: "the height at each hour" sent the player to the wrong square.
   - **The wrong track** (the rule above): `final.wrong_track` = {ending, text} plays when
     an answer is wrong and some right choice was never offered (or a craft never known);
     `Game.restart_case()` then begins the case again from the start, keeping only the

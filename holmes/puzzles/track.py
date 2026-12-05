@@ -16,6 +16,8 @@ spec: everything an `accuse` spec has, plus
     hours = [{id, label, aliases?}]   the times plotted ("4", "4 p.m.")
     answer = {"craft:hour": square}   where each craft truly was at each hour
     wrong_ending       ending id when any plotted square is wrong
+    wrong_note         optional: noted before the wrong ending, {names} = the craft
+                       whose tracks are wrong (not which hours)
     incomplete_ending  ending id when every plotted square is right but some are missing
   }
 
@@ -191,6 +193,9 @@ class TrackPuzzle(AccusePuzzle):
         if answers is None or not self.confirm():
             return self.stop()
         verdict = self.verdict()
+        if verdict == "wrong" and sp.get("wrong_note"):
+            names = [sp["craft"][k]["name"] for k in self.wrong_craft()]
+            self.game.note(sp["wrong_note"].format(names=" and ".join(names)))
         if verdict != "right":
             return self.judge(sp["incomplete_ending"] if verdict == "incomplete"
                               else sp["wrong_ending"], False)
@@ -229,8 +234,13 @@ class TrackPuzzle(AccusePuzzle):
         crafts = {k.split(":")[0] for k in self.spec["track"]["answer"]}
         return super().lacking() or not crafts <= set(known(self.game))
 
-    def verdict(self) -> str:
+    def wrong_craft(self) -> list[str]:
         answer, at = self.spec["track"]["answer"], plotted(self.game)
-        if any(answer.get(k) != v for k, v in at.items() if k in answer):
+        bad = {k.split(":")[0] for k, v in at.items() if k in answer and answer[k] != v}
+        return [k for k in self.spec["track"]["craft"] if k in bad]
+
+    def verdict(self) -> str:
+        if self.wrong_craft():
             return "wrong"
+        answer, at = self.spec["track"]["answer"], plotted(self.game)
         return "right" if all(k in at for k in answer) else "incomplete"

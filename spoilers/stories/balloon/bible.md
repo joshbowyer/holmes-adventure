@@ -222,3 +222,11 @@ Vesper's people and Biddenden. Holmes names the Met Office. Costs: go, look, tal
 take 1; ask, show, tell 7. The walkthrough (Kent and the witnesses on Sunday, Nine Elms,
 Vigo Street and the Club on Monday) uses about 60% of the day and a half; HINT "ready"
 at about 96%.
+
+**2026-12-05, after the third play-through** (everything right but Halcyon at 4:00, put in
+C1): the reckoning hint's first tier said "the barograph gives the height at each hour",
+which teaches taking the 4:00 height (middle) for the whole first hour, giving two squares
+and C1. Both tiers now say to count the minutes in each band. Miss Askew's four o'clock
+sighting said "to the north", and a player who has Vesper over Orpington (C3) reads that
+as C1; it now says "a little west of north" (true: Vesper was in B2 at four). A wrong chart
+now notes which balloon's track the committee objected to (`wrong_note`), not which hour.

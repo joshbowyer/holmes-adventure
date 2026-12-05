@@ -98,7 +98,7 @@ texts = [
 id = "h_reckoning"
 ready = true
 texts = [
-  "\"Plot them, Watson, hour by hour. The barograph gives the height at each hour; the height gives the wind; the wind gives so many squares an hour, and which way. Count from Nine Elms, in the middle of A1.\"",
-  "\"Under a thousand feet, a square an hour to the east. From a thousand to three thousand, two squares an hour to the east. Above three thousand, two squares east and two south in the hour. Halcyon's own sightings will tell you if you have it right.\"",
+  "\"Plot them, Watson, hour by hour. The barograph gives the height all through the hour, five minutes to a mark; the height gives the wind; the wind gives so many miles, and which way. Count from Nine Elms, in the middle of A1.\"",
+  "\"Under a thousand feet, a square an hour to the east. From a thousand to three thousand, two squares an hour to the east. Above three thousand, two squares east and two south in the hour. Do not take the height at the stroke of the hour for the whole hour before it: count the minutes in each band, and the miles they give. Halcyon's own sightings will tell you if you have it right.\"",
   "\"Then lay the Captain's places beside the winds his own heights put him in, and ask who was beside Halcyon at ten minutes to five.\"",
 ]

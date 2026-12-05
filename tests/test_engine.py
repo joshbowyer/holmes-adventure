@@ -711,6 +711,18 @@ class GameTests(unittest.TestCase):
         g.handle("chart")
         self.assertIn("K4", "".join(g.io.output))
 
+    def test_wrong_chart_names_the_craft(self):
+        # user, 2026-12-05: a wrong chart said nothing of where it went wrong
+        data = self._track_data()
+        data["final"]["track"]["wrong_note"] = "[Wrong: {names}.]"
+        g = Game(Story(data), ScriptedConsole(["", "1", "y", ""]), autosave=False)
+        g.state.clues += ["found_key", "rope_pulled"]
+        g.state.attribution.update({"kite:4": "C1", "kite:5": "C1", "hawk:4": "A2", "hawk:5": "B2"})
+        g.handle("accuse")
+        out = "".join(g.io.output)
+        self.assertIn("[Wrong: Kite.]", out)
+        self.assertEqual(g.state.wrong, 1)
+
     def test_wrong_track_begins_the_case_again(self):
         # user, 2026-12-02: wrong without the evidence for the right answer → from the start
         data = self._track_data()

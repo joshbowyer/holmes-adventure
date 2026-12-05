@@ -26,6 +26,7 @@ hours = [
 answer = { "halcyon:4" = "B1", "halcyon:5" = "D1", "halcyon:6" = "E1", "halcyon:7" = "F1", "sirocco:4" = "B1", "sirocco:5" = "D1", "sirocco:6" = "F3", "sirocco:7" = "H5" }
 wrong_ending = "wrong_chart"
 incomplete_ending = "wrong_chart"
+wrong_note = "[The committee's objections fell on the track of {names}; whatever else you plotted, they let stand.]"
 
 [final.track.craft.halcyon]
 name = "Halcyon"
